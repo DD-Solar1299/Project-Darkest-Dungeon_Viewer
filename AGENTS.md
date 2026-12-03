@@ -2,7 +2,7 @@
 
 ## Authority and scope
 - Notion SDD-BASELINE-001 is authoritative: https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68 . Use the current approved source document and version for each task. Figma is UI design evidence; GitHub is implementation evidence. If Notion is inaccessible, request a task-specific approved excerpt; do not infer missing requirements from old code.
-- v1: common foundation, AppShell, data sources, search, favorites, settings, MCP, hero (list/viewer/build/codex/skin/settings), tools (translation/mod manager/mod builder/document export). Standalone codex, monster, curio, dungeon and hamlet detail are out of scope; required references only.
+- v1: common foundation, AppShell, data sources, search, favorites, settings, MCP, hero (list/viewer/build/codex/skin/settings), tools (translation/mod manager/mod builder/document export). Home is included. Standalone codex, monster, curio, dungeon and hamlet are sidebar-only in v1; detailed views/functions deferred to v2; required references only.
 - Do not silently change scope, approved requirements, contracts or technology. Report conflicts and request approval for affected changes. Full ID/AC mapping remains a Plan/Tasks prerequisite.
 
 ## Non-negotiable safety
@@ -26,11 +26,11 @@
 ## Git and CI
 - Use approved integration branch chore/sdd-v1-environment during environment setup; later task branches from latest main. No direct AI push to main, force push, branch deletion or merge without explicit user approval. Preserve existing branches. Stop on unexpected local changes; do not discard them.
 - Conventional-style commits type(scope): subject; atomic logical changes. PR includes scope, requirement IDs, AC, actual tests, safety and rollback. User approval before merge; squash recommended. Revert via new PR.
-- Do not trigger redundant Actions or full builds for docs-only changes; ENV-10 will implement filters/concurrency. Never skip required validation for quota; report blocker.
+- Do not trigger redundant Actions or full builds for docs-only changes; ENV-10 implements filters/concurrency; cumulative PR diffs may still trigger CI. Never skip required validation for quota; report blocker.
 - Do not claim independent review of your own work. User approval and technical verification are separate.
 
 ## Current gates
-ENV-08 local installation and Windows dependency lock verification completed; ENV-10 CI, ENV-11 Figma, ENV-12 smoke/packaging pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
+ENV-08 local installation and Windows dependency lock verification completed; ENV-10 original CI passed (run 47115652789); ENV-11 work areas configured and scope corrected. ENV-12 minimal entrypoint and CI lock integration committed; new CI result pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
 
 ## Approval record
-2026-12-03: user approved ENV-09 rules. Codex automatic instruction discovery remains unverified.
+2026-12-03: user approved ENV-09 rules. User reports Codex checked the instructions; automatic discovery remains NOT VERIFIED. Explicitly read and apply AGENTS.md at task start; verify compliance through task evidence.
