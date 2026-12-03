@@ -328,3 +328,27 @@ ENV-04 AUDIT-01과 최신 표의 ID 집합 129/129 일치, 추가/누락 0. 문�
 - API 논리 책임/COM-AC01~12 승인, 실제 타입/메서드/오류 코드/IPC/페이지/캐시/동시성 미확정. ModCreationService 단일 책임 유지. CSET 라우팅 v2 제외.
 - DATA-001 UUID 영속화, HeroRecord/HeroData 통합, 레벨 매핑, 기본 스킨 fallback 실제 규칙 미검증. 기본 스킨 정렬 후보를 게임 규칙으로 확정 금지.
 - 개별 설정 AC는 원문 기반 검토 후보이며 구체 Given/When/Then 전수 작성 미완료. 모든 테스트 미실행.
+
+### 공통 서비스 책임 추적 (원문 논리 계약, 시그니처 후보)
+| 서비스 | 논리 호출 후보 | 책임 |
+|---|---|---|
+| SourceService | discover(), register(path,type), validate(source\_id), list() | 후보/검증/출처 상태; 등록은 설정 변경, 원본 쓰기 금지 |
+| ScannerService | scan(source\_id), rescan(source\_id) | 파일 목록/진행/부분 오류; 정상 출처 독립 |
+| ParserService | parse(FileRef) | 정규화 후보/raw/evidence/diagnostics; 미지원 문법 추측 금지 |
+| IndexService | refresh(scope), get(record\_id), resolve(type,data\_id,source?) | revision/정확 레코드 또는 후보 목록; 임의 Override 금지 |
+| SearchService | search(Query) | Page; Global/Favorite/Viewer/Translation scope, Mod Manager 독립 필터 |
+| ViewerService | getDataList(type,filter), getData(record\_id) | 목록 projection/상세; 기존 이름 유지, 페이지 확장 |
+| LocalizationService | resolve(record\_id,language), getLocalization(record\_id,language) | 표시값/실제 언어/근거/fallback 상태; UI 번역 별도 |
+| RelationService | getRelations(record\_id,direction,filter) | 직접/역참조 및 근거; 사용자/AI 제안 별도 |
+| NavigationService | resolve(RecordRef,capability), back(context) | route 또는 미구현 사유; UI만 이동, MCP 조회와 분리 |
+| FavoriteService / Pin | list(scope), add/remove(target), setPin(record\_id,view) | 메뉴·화면/개별 데이터 등록, Pin은 목록 고정 별도 상태; 해제 UX 미확정 |
+| SettingsService | get(section), validate(patch), apply(patch) | CFG-01\~09 정책 및 적용 결과; 비밀정보 제외, 실제 저장 포맷 보류 |
+| ResourceService | resolve(FileRef), getSpineResources(record\_id,action,skin?) | 파일/리소스 참조와 지원 상태; RuntimeAdapter 재생·해제, 도메인 스킨 규칙 분리 |
+| WorkspaceService | create/copy, import\_files(paths), preview(changes), apply(preview,revision), save/recover | workspace/ref/revision, 파일별 copied/skipped/conflict/error; Main Content Drop은 보관→편집 복사, 원본 불변 |
+| ValidationService | validate(workspace\_id,revision,scope) | 오류/경고/미검증/근거; 필수 오류 또는 미확인 필수 규칙 출력 차단 |
+| ModManagementService | list/filter, diff, inspect, preview\_metadata | 목록/차이/충돌 후보; 실제 게임 적용 및 Override 미확정 |
+| ModCreationService | preview\_merge(inputs), stage(approved\_plan) | 통합 Workspace 및 의존성/충돌; 최종 출력은 ModExport |
+| ModExportService | preview(workspace,revision,destination), export(approved\_preview) | Custom Mod 출력/검증/실패/복구 결과; 별도 승인, 원본 경로 금지 |
+| DocumentExportService | preview(dataset,format), export(request) | PPTX/XLSX/DOCX/TXT; 데이터 읽기 전용, PDF/MD 현행 범위 제외 |
+| DiagnosticsService | list\_errors(scope), log(event) | 상태 코드/표시 메시지/근거, 민감정보 제거 |
+| MCP Adapter | list\_tools(), invoke(tool,args,context) | 동일 Backend 결과; 기본 OFF, 권한 범위, 승인/revision 확인, 미구현 미노출 |
