@@ -1,1 +1,1 @@
-Connection test v1
+Connection test v2
