@@ -14,7 +14,7 @@
 ## Architecture and environment
 - Read relevant sections of docs/architecture/ENV-06-LAYOUT.md and ENV-07-GIT-POLICY.md. Target package src/dd_viewer; shared pure models/contracts, frontend UI, backend services/storage; bootstrap wires implementations. No frontend direct parser/index/storage access; no backend frontend imports. Workspace owns edit/recovery; validation gates export.
 - Current root backend is legacy pending selective migration; no duplicate implementations or bulk empty folders. Use absolute dd_viewer imports after migration.
-- Windows x64 Python 3.14.10, PySide6 6.11.3, pytest 9.2.0 selected; installation not yet verified. Follow docs/architecture/ENV-08-SETUP.md. Do not silently substitute versions. No new dependencies without justification and approval.
+- Windows x64 Python 3.14.10, PySide6 6.11.3, pytest 9.2.0 verified in the local Windows .venv; ENV-08 installation and dependency lock verification completed (pip check passed; 9 tests passed). Follow docs/architecture/ENV-08-SETUP.md. Do not silently substitute versions. No new dependencies without justification and approval.
 
 ## Task workflow and context economy
 1. Read this file, task ID, relevant approved requirement/AC, current branch/status and relevant handoff. Inspect only affected files, direct dependencies, shared contracts and relevant tests. Expand scope only when evidence requires it; avoid repeated full repository scans.
@@ -30,7 +30,7 @@
 - Do not claim independent review of your own work. User approval and technical verification are separate.
 
 ## Current gates
-ENV-08 installation and dependency lock pending; ENV-10 CI, ENV-11 Figma, ENV-12 smoke/packaging pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
+ENV-08 local installation and Windows dependency lock verification completed; ENV-10 CI, ENV-11 Figma, ENV-12 smoke/packaging pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
 
 ## Approval record
 2026-12-03: user approved ENV-09 rules. Codex automatic instruction discovery remains unverified.
