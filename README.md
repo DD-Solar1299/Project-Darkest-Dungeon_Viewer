@@ -1,46 +1,20 @@
 # Project-Darkest-Dungeon_Viewer
 
-Darkest Dungeon 1 **Data Viewer + Mod Tool** (read-only on original game/mod files).
+Darkest Dungeon 1 Data Viewer & Mod Tool. Requirements: [SDD-BASELINE-001](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68).
 
-## Status
+## Development environment
+Windows x64 Python 3.14.10, PySide6 6.11.3, pytest 9.2.0, SQLite 3.50.4 (verified). From repository root:
 
-- **Frontend**: Hero Viewer Phase 1 contracts confirmed (REQ / UI / FLOW / COMMON-HERO).
-- **Backend**: Phase 1 scaffold only. See `docs/BACKEND_PHASE1.md` and `STATUS.md`.
-- Official docs: Notion project **Darkest Dungeon Mod Tool** (sections 00–14).
-- Code repo: this repository (private).
-
-## Tech direction (confirmed)
-
-- Python 3.12+
-- PySide6 (GUI)
-- SQLite (Index / Relation store)
-- dataclasses or pydantic for models
-- QThread for background work
-- PyInstaller for packaging
-- **No web stack for core tool**
-
-## Architecture order (do not invert)
-
-```
-Source Manager → Parser → Normalization → Data Index + Relation Index
-→ Localization → Viewer Hub → Workspace → Export
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.lock
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m dd_viewer
 ```
 
-Do **not** build individual Viewers first.
+Use --smoke for automatic exit. This is a blank Qt startup check, not a working viewer. See docs/architecture/ENV-08-SETUP.md and ENV-12-VERIFICATION.md. Packaging and legacy backend migration pending.
 
-## Hero Backend Phase 1
+## Scope and rules
+v1: common foundation, AppShell, Home, data sources, search, favorites, settings, MCP, hero and tools. Monster, curio, dungeon, hamlet and standalone codex sidebar only. Read AGENTS.md and docs/HANDOFF.md before work. All original sources including User Custom Mods and Save are read-only; edit Workspace Copy only, explicit approved Export. No guessed relationships or game rules.
 
-Implementation order and completion criteria are defined in:
-
-- `docs/BACKEND_PHASE1.md` (from Notion 05.07 Handoff)
-- `STATUS.md` (what is TODO / NEEDED / out of scope)
-
-Module layout under `backend/`.
-
-## Rules
-
-- Never modify original Base Game / Local Mod / Steam Mod files.
-- Edit only Workspace / User Custom copies.
-- Phase 1 relations: **Direct ID / actual file references only**, confidence 1.0.
-- No guessing, no heuristic name matching, no fake relations.
-- If evidence is insufficient → mark **보류 (deferred)**, do not invent.
+Target layout: docs/architecture/ENV-06-LAYOUT.md. Existing root backend scaffold and STATUS.md / docs/BACKEND_PHASE1.md are historical implementation evidence, not current requirements. Build shared foundations before individual viewers. Plan/Tasks require approved requirement IDs and acceptance criteria.
