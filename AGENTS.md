@@ -24,13 +24,13 @@
 5. Update handoff or PR with task ID, source/version, AC, changed files, branch/base/head, tests, unresolved issues and next step. Keep concise; no full conversation transcript. Distinguish planned, implemented, tested, accepted.
 
 ## Git and CI
-- Use approved integration branch chore/sdd-v1-environment during environment setup; later task branches from latest main. No direct AI push to main, force push, branch deletion or merge without explicit user approval. Preserve existing branches. Stop on unexpected local changes; do not discard them.
+- Use approved integration branch chore/sdd-v1-environment until environment merge; subsequent task branches from latest main. No direct AI push to main, force push, branch deletion or merge without explicit user approval. Preserve existing branches. Stop on unexpected local changes; do not discard them.
 - Conventional-style commits type(scope): subject; atomic logical changes. PR includes scope, requirement IDs, AC, actual tests, safety and rollback. User approval before merge; squash recommended. Revert via new PR.
 - Do not trigger redundant Actions or full builds for docs-only changes; ENV-10 implements filters/concurrency; cumulative PR diffs may still trigger CI. Never skip required validation for quota; report blocker.
 - Do not claim independent review of your own work. User approval and technical verification are separate.
 
 ## Current gates
-ENV-08 local installation and Windows dependency lock verification completed; ENV-10 original CI passed (run 47115652789); ENV-11 work areas configured and scope corrected. ENV-12 minimal entrypoint and CI lock integration committed; new CI result pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
+ENV-08 local installation and Windows dependency lock verification completed; ENV-10 original CI passed (run 47115652789); ENV-11 work areas configured and scope corrected. ENV-12 minimal entrypoint and CI lock integration committed; CI run 47119387217, tested head 936775531dbfef56f1720684f8e1335adab07042: SUCCESS; 9 tests passed (0.04s), pip check, imports, compile, python -m dd_viewer --smoke and wheel build passed. User approved PR #1 closeout and squash merge conditional on final CI. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
 
 ## Approval record
 2026-12-03: user approved ENV-09 rules. User reports Codex checked the instructions; automatic discovery remains NOT VERIFIED. Explicitly read and apply AGENTS.md at task start; verify compliance through task evidence.
