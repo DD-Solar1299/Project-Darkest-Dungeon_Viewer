@@ -31,3 +31,6 @@
 
 ## Current gates
 ENV-08 installation and dependency lock pending; ENV-10 CI, ENV-11 Figma, ENV-12 smoke/packaging pending. DD1 parser/override/loc2/Spine/calculation/skin rules, Workspace recovery, actual game package recognition, MCP connection and license verification remain technical gates. Unverified mandatory export rules block export. No v2 implementation without change approval.
+
+## Approval record
+2026-12-03: user approved ENV-09 rules. Codex automatic instruction discovery remains unverified.
