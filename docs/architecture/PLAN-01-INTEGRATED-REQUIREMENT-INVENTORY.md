@@ -1374,3 +1374,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Source recovery latest
 [Source recovery](PLAN-01-INVENTORY-SOURCE-RECOVERY.md): all 237 previously unlinked IDs inspected; 80 direct mentions, 79 group references, 54 derived AC sources, 17 derived references, 2 number-gap spellings, 5 unresolved (FIN-01, FIN-03, SDD-DATA-001, SDD-LOC-001, SDD-TEST-001). These are evidence categories, not approved definition coverage. Group mappings and exact historical clauses remain open. No new IDs or semantic merges. NOT_RUN.
+
+## Semantic relation first pass
+[808-row relation index](PLAN-01-INVENTORY-SEMANTIC-RELATION-INDEX.md): 743 leaf candidates, 54 group/contract, 4 historical crosswalk, 3 shared implementation, 2 excluded, 1 ownership open, 1 number gap. 753 manifest rows compared for exact normalized text, zero identical groups. Family labels are not formal parent IDs. Semantic comparison and prose gaps remain, no deletion or final count. NOT_RUN.
