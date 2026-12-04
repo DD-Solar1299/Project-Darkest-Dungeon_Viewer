@@ -30,7 +30,7 @@ Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; cu
 | SETTING-P025 | - 실제 DD1 UI 파일 형식, 좌표·색상·변수·Hover·클릭 동작 지원 범위, 영웅별/공용 UI 적용 범위와 충돌 규칙을 검증한다. | DELEGATED_DECISION | §8; SET-09 | PARTIAL | UI 좌표/색상/변수/동작 검증은 포괄 유지; 영웅별/공용 UI 적용 범위 및 충돌 검증 명시 부족 |
 | SETTING-P026 | - 원본 이미지 크기가 곧 엔진의 필수 규격이라는 가정은 금지한다. 실제 허용 규격과 참조 구조를 검증한다. | DELEGATED_DECISION | SET-09 Image Editor | RETAINED | 원본 크기 필수 규격 가정 금지 |
 | SETTING-P027 | - Spine 및 FX Atlas는 일반 이미지와 구분하며 좌표·텍스처·애니메이션 호환성 검증 없이 임의 자르기 또는 크기 변경을 적용하지 않는다. 기존 사용자 직접 제작 및 가이드 제공 원칙 유지. | DELEGATED_DECISION | SET-09; SET-06; §5 | RETAINED | Atlas 임의 변형 금지 및 제작 안내 |
-| SETTING-P028 | - GIF 등 움직이는 이미지의 게임 직접 적용은 지원이 확인되기 전까지 범위에서 제외한다. 프로그램 내부 GIF 미리보기, 선택 프레임 PNG 변환 및 전체 프레임 추출은 추가 검토 후보이며 사용자 승인 전 확정하지 않는다. GIF 자동 Spine 변환은 확정 범위에 포함하지 않는다. | DELEGATED_DECISION | SET-10 | SUPERSEDED | 내부 GIF 기능 승인, 직접 적용/자동 Spine 제외 |
+| SETTING-P028 | - GIF 등 움직이는 이미지의 게임 직접 적용은 지원이 확인되기 전까지 범위에서 제외한다. 프로그램 내부 GIF 미리보기, 선택 프레임 PNG 변환 및 전체 프레임 추출은 추가 검토 후보이며 사용자 승인 전 확정하지 않는다. GIF 자동 Spine 변환은 확정 범위에 포함하지 않는다. | DELEGATED_DECISION | SET-10 | SUPERSEDED | SET-10 위임 채택: 내부 재생/정지/프레임 선택, 선택·전체 PNG 추출, 순서·타이밍 관리; 직접 게임 적용/자동 Spine 제외; 기술 미검증 |
 | SETTING-P029 | - 실제 이미지 규격, 화면 예시의 수치, 구체적인 엔진 API 및 컴포넌트 계약은 미확정. | DELEGATED_DECISION | §8; SET-09 | RETAINED | 규격/API/컴포넌트 후속 설계 |
 | SETTING-P030 | - 2026-11-27: 공통 편집 엔진을 영웅 설정에서 호출하는 구조와 UI·이미지 편집 기능 요구사항 추가. 기존 v1.0/Draft 및 검증 상태 유지. 기존 내용 보존. | HISTORY_ONLY | §9 | NON_REQUIREMENT | 변경 이력 |
 | SETTING-P031 | - 기존 공통 편집 엔진을 영웅 설정에서 호출하는 구조를 유지한다. | DELEGATED_DECISION | SET-09 | RETAINED | 공통 엔진 재사용 |
@@ -87,3 +87,6 @@ Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; cu
 | SETTING-P082 | - 프로그램 내부 GIF 미리보기(재생/정지/프레임 선택), 선택 프레임 PNG 변환, 전체 프레임 추출을 지원한다. 원본 보존, Workspace 저장, 대상 이미지 규격 검증. 프레임 순서 및 타이밍 정보 유지 가능한 형태로 관리. | DELEGATED_DECISION | SET-10 | RETAINED | GIF 재생/추출/순서/타이밍 |
 | SETTING-P083 | - GIF 게임 직접 적용 및 자동 Spine 변환은 제외한다. 추출 PNG도 실제 대상 규격 검증 후에만 사용한다. | DELEGATED_DECISION | SET-10 | RETAINED | 직접 적용/자동 Spine 제외 |
 | SETTING-P084 | SET-01\~10 Clarify 요구사항 논의 종료. SET-01/02 개별 사용자 승인, SET-03\~10 위임 결정. 기존 문서 내 후보 및 이전 수락 기준은 이력이며 최신 결정 절 우선. 문서 v1.0/Draft 및 미검증 유지(최종 기준 문서 통합·버전 승인 별도). 구현 우선순위 권장: P0 원본 보호/Workspace/검증/전달/기본 편집·템플릿, P1 전용 콘텐츠·의존성·가이드·공통 편집 연동, P2 GIF 및 고급 편집 보조. 실제 필수 파일/문법/기본값/충돌/게임 UI 지원/리소스 호환성/코드 라이선스는 Backend 기술 검증, 화면·단축키는 Frontend, 서비스/전달 계약은 Interface, 개별 테스트 및 게임 적용은 Test로 이관. 다른 소분류 및 모드 생성/내보내기 자체 문서는 수정하지 않는다. | DELEGATED_DECISION | §1/7/8/9 | SUPERSEDED | 현행 Confirmed 기준, 우선순위 및 후속 단계 유지 |
+## 2026-12-04 독립 검토 반영
+
+사용자 추천안 적용 요청에 따라 근거 및 GIF 결정 표현을 보완했다. 승인 근거의 문서 기록과 원 대화 검증을 구별한다. [보완 검토](PLAN-01-CODEX-REVIEW-SUPPLEMENT-2026-12-04.md). PLAN-01 진행 중.
