@@ -3,79 +3,79 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 {"source":997,"ac":850,"both":738,"added":52}
 | ID | Inventory membership | Disposition | Source page | Full manifest clauses | AC evidence file/line | AC/TV literal references | Execution |
 |---|---|---|---|---|---|---|---|
-| AC-B-001 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:5](PLAN-01-AC-COMMON-DATA.md#L5) | unresolved | NOT_RUN |
-| AC-B-002 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:6](PLAN-01-AC-COMMON-DATA.md#L6) | unresolved | NOT_RUN |
-| AC-B-003 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:7](PLAN-01-AC-COMMON-DATA.md#L7) | unresolved | NOT_RUN |
-| AC-B-004 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:8](PLAN-01-AC-COMMON-DATA.md#L8) | unresolved | NOT_RUN |
-| AC-B-005 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:9](PLAN-01-AC-COMMON-DATA.md#L9) | unresolved | NOT_RUN |
-| AC-B-006 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:10](PLAN-01-AC-COMMON-DATA.md#L10) | unresolved | NOT_RUN |
-| AC-B-007 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:11](PLAN-01-AC-COMMON-DATA.md#L11) | unresolved | NOT_RUN |
-| AC-B-008 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:12](PLAN-01-AC-COMMON-DATA.md#L12) | unresolved | NOT_RUN |
-| AC-B-009 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:13](PLAN-01-AC-COMMON-DATA.md#L13) | unresolved | NOT_RUN |
-| AC-B-010 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:14](PLAN-01-AC-COMMON-DATA.md#L14) | unresolved | NOT_RUN |
-| AC-B-011 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:15](PLAN-01-AC-COMMON-DATA.md#L15) | unresolved | NOT_RUN |
-| AC-B-012 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:16](PLAN-01-AC-COMMON-DATA.md#L16) | unresolved | NOT_RUN |
-| AC-B-013 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:17](PLAN-01-AC-COMMON-DATA.md#L17) | unresolved | NOT_RUN |
-| AC-B-014 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:18](PLAN-01-AC-COMMON-DATA.md#L18) | unresolved | NOT_RUN |
-| AC-B-015 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:19](PLAN-01-AC-COMMON-DATA.md#L19) | unresolved | NOT_RUN |
-| AC-B-016 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:20](PLAN-01-AC-COMMON-DATA.md#L20) | unresolved | NOT_RUN |
-| AC-B-017 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:21](PLAN-01-AC-COMMON-DATA.md#L21) | unresolved | NOT_RUN |
-| AC-B-018 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:22](PLAN-01-AC-COMMON-DATA.md#L22) | unresolved | NOT_RUN |
-| AC-B-019 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:23](PLAN-01-AC-COMMON-DATA.md#L23) | unresolved | NOT_RUN |
-| AC-B-020 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:24](PLAN-01-AC-COMMON-DATA.md#L24) | unresolved | NOT_RUN |
-| AC-B-021 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:25](PLAN-01-AC-COMMON-DATA.md#L25) | unresolved | NOT_RUN |
-| AC-B-022 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:26](PLAN-01-AC-COMMON-DATA.md#L26) | unresolved | NOT_RUN |
-| AC-B-023 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:27](PLAN-01-AC-COMMON-DATA.md#L27) | unresolved | NOT_RUN |
-| AC-B-024 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:28](PLAN-01-AC-COMMON-DATA.md#L28) | unresolved | NOT_RUN |
-| AC-B-025 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:29](PLAN-01-AC-COMMON-DATA.md#L29) | unresolved | NOT_RUN |
-| AC-B-026 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:30](PLAN-01-AC-COMMON-DATA.md#L30) | unresolved | NOT_RUN |
-| AC-B-027 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:31](PLAN-01-AC-COMMON-DATA.md#L31) | unresolved | NOT_RUN |
-| AC-B-028 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:32](PLAN-01-AC-COMMON-DATA.md#L32) | unresolved | NOT_RUN |
-| AC-B-029 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:33](PLAN-01-AC-COMMON-DATA.md#L33) | unresolved | NOT_RUN |
-| AC-B-030 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:34](PLAN-01-AC-COMMON-DATA.md#L34) | unresolved | NOT_RUN |
-| AC-B-031 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:35](PLAN-01-AC-COMMON-DATA.md#L35) | unresolved | NOT_RUN |
-| AC-B-032 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:36](PLAN-01-AC-COMMON-DATA.md#L36) | unresolved | NOT_RUN |
-| AC-B-033 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:37](PLAN-01-AC-COMMON-DATA.md#L37) | unresolved | NOT_RUN |
-| AC-B-034 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:38](PLAN-01-AC-COMMON-DATA.md#L38) | unresolved | NOT_RUN |
-| AC-B-035 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:39](PLAN-01-AC-COMMON-DATA.md#L39) | unresolved | NOT_RUN |
-| AC-B-036 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:40](PLAN-01-AC-COMMON-DATA.md#L40) | unresolved | NOT_RUN |
-| AC-B-037 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:41](PLAN-01-AC-COMMON-DATA.md#L41) | unresolved | NOT_RUN |
-| AC-B-038 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:42](PLAN-01-AC-COMMON-DATA.md#L42) | unresolved | NOT_RUN |
-| AC-B-039 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:43](PLAN-01-AC-COMMON-DATA.md#L43) | unresolved | NOT_RUN |
-| AC-B-040 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:44](PLAN-01-AC-COMMON-DATA.md#L44) | unresolved | NOT_RUN |
-| AC-B-041 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:45](PLAN-01-AC-COMMON-DATA.md#L45) | unresolved | NOT_RUN |
-| AC-B-042 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:46](PLAN-01-AC-COMMON-DATA.md#L46) | unresolved | NOT_RUN |
-| AC-B-043 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:47](PLAN-01-AC-COMMON-DATA.md#L47) | unresolved | NOT_RUN |
-| AC-B-044 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:48](PLAN-01-AC-COMMON-DATA.md#L48) | unresolved | NOT_RUN |
-| AC-B-045 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:49](PLAN-01-AC-COMMON-DATA.md#L49) | unresolved | NOT_RUN |
-| AC-B-046 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:50](PLAN-01-AC-COMMON-DATA.md#L50) | unresolved | NOT_RUN |
-| AC-B-047 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:51](PLAN-01-AC-COMMON-DATA.md#L51) | unresolved | NOT_RUN |
-| AC-B-048 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:52](PLAN-01-AC-COMMON-DATA.md#L52) | unresolved | NOT_RUN |
-| AC-B-049 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:53](PLAN-01-AC-COMMON-DATA.md#L53) | unresolved | NOT_RUN |
-| AC-B-050 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:54](PLAN-01-AC-COMMON-DATA.md#L54) | unresolved | NOT_RUN |
-| AC-B-051 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:55](PLAN-01-AC-COMMON-DATA.md#L55) | unresolved | NOT_RUN |
-| AC-B-052 | additional candidate | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:56](PLAN-01-AC-COMMON-DATA.md#L56) | unresolved | NOT_RUN |
-| AC-G01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G04 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G05 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G06 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G07 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G08 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G09 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G10 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G11 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G12 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G13 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G14 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-G15 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| AC-MB-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-B-001 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:5](PLAN-01-AC-COMMON-DATA.md#L5) | unresolved | NOT_RUN |
+| AC-B-002 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:6](PLAN-01-AC-COMMON-DATA.md#L6) | unresolved | NOT_RUN |
+| AC-B-003 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:7](PLAN-01-AC-COMMON-DATA.md#L7) | unresolved | NOT_RUN |
+| AC-B-004 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:8](PLAN-01-AC-COMMON-DATA.md#L8) | unresolved | NOT_RUN |
+| AC-B-005 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:9](PLAN-01-AC-COMMON-DATA.md#L9) | unresolved | NOT_RUN |
+| AC-B-006 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:10](PLAN-01-AC-COMMON-DATA.md#L10) | unresolved | NOT_RUN |
+| AC-B-007 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:11](PLAN-01-AC-COMMON-DATA.md#L11) | unresolved | NOT_RUN |
+| AC-B-008 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:12](PLAN-01-AC-COMMON-DATA.md#L12) | unresolved | NOT_RUN |
+| AC-B-009 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:13](PLAN-01-AC-COMMON-DATA.md#L13) | unresolved | NOT_RUN |
+| AC-B-010 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:14](PLAN-01-AC-COMMON-DATA.md#L14) | unresolved | NOT_RUN |
+| AC-B-011 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:15](PLAN-01-AC-COMMON-DATA.md#L15) | unresolved | NOT_RUN |
+| AC-B-012 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:16](PLAN-01-AC-COMMON-DATA.md#L16) | unresolved | NOT_RUN |
+| AC-B-013 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:17](PLAN-01-AC-COMMON-DATA.md#L17) | unresolved | NOT_RUN |
+| AC-B-014 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:18](PLAN-01-AC-COMMON-DATA.md#L18) | unresolved | NOT_RUN |
+| AC-B-015 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:19](PLAN-01-AC-COMMON-DATA.md#L19) | unresolved | NOT_RUN |
+| AC-B-016 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:20](PLAN-01-AC-COMMON-DATA.md#L20) | unresolved | NOT_RUN |
+| AC-B-017 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:21](PLAN-01-AC-COMMON-DATA.md#L21) | unresolved | NOT_RUN |
+| AC-B-018 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:22](PLAN-01-AC-COMMON-DATA.md#L22) | unresolved | NOT_RUN |
+| AC-B-019 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:23](PLAN-01-AC-COMMON-DATA.md#L23) | unresolved | NOT_RUN |
+| AC-B-020 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:24](PLAN-01-AC-COMMON-DATA.md#L24) | unresolved | NOT_RUN |
+| AC-B-021 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:25](PLAN-01-AC-COMMON-DATA.md#L25) | unresolved | NOT_RUN |
+| AC-B-022 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:26](PLAN-01-AC-COMMON-DATA.md#L26) | unresolved | NOT_RUN |
+| AC-B-023 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:27](PLAN-01-AC-COMMON-DATA.md#L27) | unresolved | NOT_RUN |
+| AC-B-024 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:28](PLAN-01-AC-COMMON-DATA.md#L28) | unresolved | NOT_RUN |
+| AC-B-025 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:29](PLAN-01-AC-COMMON-DATA.md#L29) | unresolved | NOT_RUN |
+| AC-B-026 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:30](PLAN-01-AC-COMMON-DATA.md#L30) | unresolved | NOT_RUN |
+| AC-B-027 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:31](PLAN-01-AC-COMMON-DATA.md#L31) | unresolved | NOT_RUN |
+| AC-B-028 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:32](PLAN-01-AC-COMMON-DATA.md#L32) | unresolved | NOT_RUN |
+| AC-B-029 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:33](PLAN-01-AC-COMMON-DATA.md#L33) | unresolved | NOT_RUN |
+| AC-B-030 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:34](PLAN-01-AC-COMMON-DATA.md#L34) | unresolved | NOT_RUN |
+| AC-B-031 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:35](PLAN-01-AC-COMMON-DATA.md#L35) | unresolved | NOT_RUN |
+| AC-B-032 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:36](PLAN-01-AC-COMMON-DATA.md#L36) | unresolved | NOT_RUN |
+| AC-B-033 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:37](PLAN-01-AC-COMMON-DATA.md#L37) | unresolved | NOT_RUN |
+| AC-B-034 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:38](PLAN-01-AC-COMMON-DATA.md#L38) | unresolved | NOT_RUN |
+| AC-B-035 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:39](PLAN-01-AC-COMMON-DATA.md#L39) | unresolved | NOT_RUN |
+| AC-B-036 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:40](PLAN-01-AC-COMMON-DATA.md#L40) | unresolved | NOT_RUN |
+| AC-B-037 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:41](PLAN-01-AC-COMMON-DATA.md#L41) | unresolved | NOT_RUN |
+| AC-B-038 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:42](PLAN-01-AC-COMMON-DATA.md#L42) | unresolved | NOT_RUN |
+| AC-B-039 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:43](PLAN-01-AC-COMMON-DATA.md#L43) | unresolved | NOT_RUN |
+| AC-B-040 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:44](PLAN-01-AC-COMMON-DATA.md#L44) | unresolved | NOT_RUN |
+| AC-B-041 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:45](PLAN-01-AC-COMMON-DATA.md#L45) | unresolved | NOT_RUN |
+| AC-B-042 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:46](PLAN-01-AC-COMMON-DATA.md#L46) | unresolved | NOT_RUN |
+| AC-B-043 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:47](PLAN-01-AC-COMMON-DATA.md#L47) | unresolved | NOT_RUN |
+| AC-B-044 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:48](PLAN-01-AC-COMMON-DATA.md#L48) | unresolved | NOT_RUN |
+| AC-B-045 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:49](PLAN-01-AC-COMMON-DATA.md#L49) | unresolved | NOT_RUN |
+| AC-B-046 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:50](PLAN-01-AC-COMMON-DATA.md#L50) | unresolved | NOT_RUN |
+| AC-B-047 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:51](PLAN-01-AC-COMMON-DATA.md#L51) | unresolved | NOT_RUN |
+| AC-B-048 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:52](PLAN-01-AC-COMMON-DATA.md#L52) | unresolved | NOT_RUN |
+| AC-B-049 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:53](PLAN-01-AC-COMMON-DATA.md#L53) | unresolved | NOT_RUN |
+| AC-B-050 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:54](PLAN-01-AC-COMMON-DATA.md#L54) | unresolved | NOT_RUN |
+| AC-B-051 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:55](PLAN-01-AC-COMMON-DATA.md#L55) | unresolved | NOT_RUN |
+| AC-B-052 | additional candidate | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-DATA.md:56](PLAN-01-AC-COMMON-DATA.md#L56) | unresolved | NOT_RUN |
+| AC-G01 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G02 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G03 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G04 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G05 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G06 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G07 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G08 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G09 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G10 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G11 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G12 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G13 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G14 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-G15 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| AC-MB-01 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | ADV-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:44](PLAN-01-RESIDUAL-TOOLS-AC.md#L44) | unresolved | NOT_RUN |
 | ADV-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:45](PLAN-01-RESIDUAL-TOOLS-AC.md#L45) | unresolved | NOT_RUN |
 | ADV-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:46](PLAN-01-RESIDUAL-TOOLS-AC.md#L46) | unresolved | NOT_RUN |
 | ADV-004 | existing | EXCLUDED_V1 | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9); [회수 원문](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351); [회수 원문](https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:47](PLAN-01-RESIDUAL-TOOLS-AC.md#L47) | unresolved | NOT_RUN |
-| API-COM-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| API-COM-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | B-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  B-01  /  Data Sources  /  최초 실행 시 네 가지 데이터 출처 전체 선택.  /  | [PLAN-01-AC-COMMON-UI.md:49](PLAN-01-AC-COMMON-UI.md#L49) | AC-A-B-01 | NOT_RUN |
 | B-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  B-02  /  Data Sources  /  마지막 적용 선택값 저장 및 재시작 시 복원.  /  | [PLAN-01-AC-COMMON-UI.md:50](PLAN-01-AC-COMMON-UI.md#L50) | AC-A-B-02 | NOT_RUN |
 | B-03 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  B-03  /  Data Sources  /  전체 해제 허용. 빈 결과 및 출처 선택 안내 표시.  /  | [PLAN-01-AC-COMMON-UI.md:51](PLAN-01-AC-COMMON-UI.md#L51) | AC-A-B-03 | NOT_RUN |
@@ -141,31 +141,31 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | COM-X10 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | COM-X11 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | COM-X12 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COMMON-HERO-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-001 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-002 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-003 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-004 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-005 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-006 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-007 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-008 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-009 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-010 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-011 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-012 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-013 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-014 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-015 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-016 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-017 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-018 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-019 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-020 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-021 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-022 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-023 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CSET-024 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COMMON-HERO-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-001 | existing | V2_SCOPE | [원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-002 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-003 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-004 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-005 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-006 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-007 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-008 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-009 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-010 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-011 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-012 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-013 | existing | V2_SCOPE | [원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-014 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-015 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-016 | existing | V2_SCOPE | [원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-017 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-018 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-019 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-020 | existing | V2_SCOPE | [원문](https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-021 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-022 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-023 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CSET-024 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CUR-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CUR-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CUR-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -173,21 +173,21 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | CUR-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CUR-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CUR-007 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-01 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-02 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-03 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-04 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-05 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-06 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-07 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-08 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-09 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-10 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-11 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-12 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-13 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-14 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CV-15 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-01 | existing | V2_SCOPE | [원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a); [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-02 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-03 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-04 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-05 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-06 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-07 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-08 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-09 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-10 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-11 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-12 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-13 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-14 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CV-15 | existing | V2_SCOPE | [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | D-01 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-01  /  HL-006  /  장신구는 확인된 관련 레코드 수, 버프·디버프는 전투 스킬 전체에서 참조하는 고유 효과/버프 레코드를 유형별 집계, 대사는 고유 대사 항목 수, 스킨은 확인된 팔레트/스킨 수. 중복 참조 제외. 능력치는 기본 1레벨 기준, DMG는 최소·최대 평균으로 정렬. 불완전 집계는 미확인 표시.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:32](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L32) | unresolved | NOT_RUN |
 | D-02 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-02  /  HL-006  /  기본 이름 오름차순, 정순/역순 지원. 동률은 이름→ID→출처→레코드 식별자 순으로 고정. 누락값은 양방향 모두 마지막, 실제 0과 구분.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:33](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L33) | unresolved | NOT_RUN |
 | D-03 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-03  /  HL-003\~007  /  동일 ID라도 출처 및 모드별 별도 항목 유지. 중복 시 출처·모드명 표시. 자동 병합 및 임의 Override 금지.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:34](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L34) | unresolved | NOT_RUN |
@@ -201,8 +201,8 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | D-11 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-11  /  HC-006  /  기존 Custom 바로가기를 영웅 설정으로 연결. 영웅 뷰어·구성·도감·스킨·설정 모두 선택 레코드 및 출처 유지. 미구현 목적지는 비활성화하고 안내. 복귀 시 검색·필터·정렬·보기 모드·스크롤·선택 상태 복원.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:42](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L42) | unresolved | NOT_RUN |
 | D-12 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-12  /  HC-007  /  전체 모드 또는 해당 영웅 관련 파일 및 확인된 필수 의존 파일 복사 선택. 복사 전 목록·출처·대상·누락 의존성 표시. Base Game 전체 복사는 제공하지 않고 관련 파일 복사만 허용. 추측 의존성 복사 금지. 성공 시 Workspace 영웅 설정으로 연결, 미구현 시 복사 결과 표시.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:43](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L43) | unresolved | NOT_RUN |
 | D-13 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  D-13  /  HC-007  /  기본 기존 파일 유지·신규 충돌 파일 Skip·결과 통지. 명시 승인 없는 덮어쓰기 금지. 성공·Skip·실패 구분 및 실패 파일 재시도 제공. 원본 불변, Export 별도 실행.  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:44](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L44) | unresolved | NOT_RUN |
-| DATA-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| DATA-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| DATA-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c8120805ec33a3a862dad) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| DATA-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | EL-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  EL-01  /  홈의 커뮤니티/모드/Patreon 그룹 및 사용자 정의 링크 지원  /  | [PLAN-01-AC-COMMON-UI.md:242](PLAN-01-AC-COMMON-UI.md#L242) | AC-A-EL-01 | NOT_RUN |
 | EL-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  EL-02  /  링크 고유 ID, 표시 이름, URL, 그룹, 활성 여부, 표시 순서, 기본/사용자 출처 관리  /  | [PLAN-01-AC-COMMON-UI.md:243](PLAN-01-AC-COMMON-UI.md#L243) | AC-A-EL-02 | NOT_RUN |
 | EL-03 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  EL-03  /  추가/수정/삭제/활성화/비활성화 및 순서 변경  /  | [PLAN-01-AC-COMMON-UI.md:244](PLAN-01-AC-COMMON-UI.md#L244) | AC-A-EL-03 | NOT_RUN |
@@ -234,10 +234,10 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | FAV-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | FAV-004 | existing | NUMBER_GAP | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | FAV-005 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:262](PLAN-01-AC-COMMON-UI.md#L262) | unresolved | NOT_RUN |
-| FAV004 | existing | NUMBER_GAP | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FE-COM-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FIN-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FIN-03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FAV004 | existing | NUMBER_GAP | [원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FE-COM-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81008de6df630089c114) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FIN-01 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FIN-03 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | G-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  G-01  /  테마  /  밝은 테마 / 어두운 테마 / 시스템 선택  /  | [PLAN-01-AC-COMMON-UI.md:58](PLAN-01-AC-COMMON-UI.md#L58) | AC-A-G-01 | NOT_RUN |
 | G-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  G-02  /  기본 테마  /  어두운 테마  /  | [PLAN-01-AC-COMMON-UI.md:59](PLAN-01-AC-COMMON-UI.md#L59) | AC-A-G-02 | NOT_RUN |
 | G-03 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  G-03  /  테마 적용  /  변경 즉시 화면 반영, 적용 버튼으로 영구 저장  /  | [PLAN-01-AC-COMMON-UI.md:60](PLAN-01-AC-COMMON-UI.md#L60) | AC-A-G-03 | NOT_RUN |
@@ -294,22 +294,22 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HD-U02 | existing | REVIEW_PENDING | [CODEX](https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7) | CODEX:  /  HD-U02  /  사용자가 등록한 영웅 관계  /  공식·데이터·분석·사용자 유형과 근거·설명 연결  /  기본 관계 및 자동 추론 없음; 등록 관계만 표시, 없으면 조회 영역 숨김; 사용자 관계 추가·수정·삭제 지원, 담당 화면은 Plan  /  P1  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:51](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L51) | unresolved | NOT_RUN |
 | HD-U03 | existing | REVIEW_PENDING | [CODEX](https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7) | CODEX:  /  HD-U03  /  콘텐츠 연결 근거  /  전용/관련 콘텐츠 분류  /  근거·유형·요약·링크 표시, 동일 모드 포함만으로 판정 금지; 영웅 간 관계와 별개  /  P2  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:52](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L52) | unresolved | NOT_RUN |
 | HD-U04 | existing | REVIEW_PENDING | [CODEX](https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7) | CODEX:  /  HD-U04  /  등록 관계·조회 방식  /  목록 기본 및 관계도 추가 조회  /  동일 등록 관계 데이터 표시, 자동 생성 없음  /  P2  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:53](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L53) | unresolved | NOT_RUN |
-| HDATA-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:16](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L16) | unresolved | NOT_RUN |
-| HDATA-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:17](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L17) | unresolved | NOT_RUN |
-| HDATA-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:18](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L18) | unresolved | NOT_RUN |
-| HDATA-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:19](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L19) | unresolved | NOT_RUN |
-| HDATA-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:20](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L20) | unresolved | NOT_RUN |
-| HDATA-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:21](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L21) | unresolved | NOT_RUN |
-| HDATA-007 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:22](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L22) | unresolved | NOT_RUN |
-| HDATA-008 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:23](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L23) | unresolved | NOT_RUN |
-| HDATA-009 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:24](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L24) | unresolved | NOT_RUN |
-| HDATA-010 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:25](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L25) | unresolved | NOT_RUN |
-| HDATA-011 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:26](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L26) | unresolved | NOT_RUN |
-| HDATA-012 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:27](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L27) | unresolved | NOT_RUN |
-| HDATA-013 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:28](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L28) | unresolved | NOT_RUN |
-| HDATA-014 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:29](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L29) | unresolved | NOT_RUN |
-| HDATA-015 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:30](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L30) | unresolved | NOT_RUN |
-| HDATA-016 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:31](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L31) | unresolved | NOT_RUN |
+| HDATA-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0); [원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:16](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L16) | unresolved | NOT_RUN |
+| HDATA-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:17](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L17) | unresolved | NOT_RUN |
+| HDATA-003 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:18](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L18) | unresolved | NOT_RUN |
+| HDATA-004 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:19](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L19) | unresolved | NOT_RUN |
+| HDATA-005 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:20](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L20) | unresolved | NOT_RUN |
+| HDATA-006 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:21](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L21) | unresolved | NOT_RUN |
+| HDATA-007 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:22](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L22) | unresolved | NOT_RUN |
+| HDATA-008 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:23](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L23) | unresolved | NOT_RUN |
+| HDATA-009 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:24](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L24) | unresolved | NOT_RUN |
+| HDATA-010 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:25](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L25) | unresolved | NOT_RUN |
+| HDATA-011 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:26](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L26) | unresolved | NOT_RUN |
+| HDATA-012 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:27](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L27) | unresolved | NOT_RUN |
+| HDATA-013 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:28](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L28) | unresolved | NOT_RUN |
+| HDATA-014 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:29](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L29) | unresolved | NOT_RUN |
+| HDATA-015 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:30](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L30) | unresolved | NOT_RUN |
+| HDATA-016 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:31](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L31) | unresolved | NOT_RUN |
 | HERO-001 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049); [BUILD](https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c) | HERO:  /  HERO-001  /  기본정보  /  뷰어 REQ-HERO-020, 구성 HB-001, 카드 HC-004\~005  /  대응  /  ; BUILD:  /  HERO-001  /  HB-001  /    /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:6](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L6) | unresolved | NOT_RUN |
 | HERO-002 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049); [BUILD](https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c) | HERO:  /  HERO-002  /  Skill  /  구성 HB-002, 뷰어 REQ-HERO-040\~043/HV-RANGE-001\~003  /  대응  /  ; BUILD:  /  HERO-002  /  HB-002  /    /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:7](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L7) | unresolved | NOT_RUN |
 | HERO-003 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049); [BUILD](https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c) | HERO:  /  HERO-003  /  전용 장신구  /  구성 HB-003  /  대응  /  ; BUILD:  /  HERO-003  /  HB-003  /    /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:8](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L8) | unresolved | NOT_RUN |
@@ -320,7 +320,7 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HERO-008 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049) | HERO:  /  HERO-008  /  Skin 적용  /  스킨 HS-06\~07/20, 뷰어 REQ-HERO-031/050  /  대응  /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:13](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L13) | unresolved | NOT_RUN |
 | HERO-009 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049); [CODEX](https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7) | HERO:  /  HERO-009  /  전용 몬스터  /  도감 HD-007  /  대응  /  ; CODEX:  /  HERO-009  /  HD-007  /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:14](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L14) | unresolved | NOT_RUN |
 | HERO-010 | existing | REVIEW_PENDING | [HERO](https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049); [BUILD](https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c) | HERO:  /  HERO-010  /  역할군 메타  /  구성 HB-011 후보, 설정 HSET-001 후보  /  담당 미확정  /  ; BUILD:  /  HERO-010  /  HB-U01/U02, SM-001\~012  /    /  | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:15](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L15) | unresolved | NOT_RUN |
-| HERO-DATA-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-DATA-01 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | HERO-LINK-01 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-01  /  몬스터  /  Viewer의 실제 적 대상 선택, 점유·스탯·저항·리소스 참조, 상세 이동  /  | unlinked | unresolved | NOT_RUN |
 | HERO-LINK-02 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-02  /  장신구/세트  /  구성 장착 조건·효과 조회, 전용 장신구 도감 및 상세 이동  /  | unlinked | unresolved | NOT_RUN |
 | HERO-LINK-03 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-03  /  Effect/Buff  /  스킬·장비·상태 효과 정의 참조, 현재/가능 효과 구분, 역참조  /  | unlinked | unresolved | NOT_RUN |
@@ -330,11 +330,11 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HERO-LINK-07 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-07  /  골동품/아이템  /  영웅 기벽·효과·상호작용 조건을 근거로 간접 연동 후보; 실제 관계 미검증  /  | unlinked | unresolved | NOT_RUN |
 | HERO-LINK-08 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-08  /  Localization/리소스  /  공통 번역·이미지·애니메이션 참조  /  | unlinked | unresolved | NOT_RUN |
 | HERO-LINK-09 | existing | REVIEW_PENDING | [HERO-DATA](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79) | HERO-DATA:  /  HERO-LINK-09  /  모드 생성/내보내기  /  검증 Workspace 및 의존성 전달, 최종 출력 분리  /  | unlinked | unresolved | NOT_RUN |
-| HERO-NAME-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| HERO-NAME-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| HERO-NAME-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| HERO-NAME-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| HERO-NAME-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-NAME-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-NAME-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-NAME-003 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-NAME-004 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| HERO-NAME-005 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | HL-001 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  HL-001  /  기본 6열, 좁은 화면 열 축소, 횡스크롤 전환 및 복귀 상태 유지  /  ; LIST:  /  HL-001  /  영웅 데이터  /  기본 Grid 가로 6개, Grid/횡스크롤 전환  /  | [PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md:16](PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md#L16) | CAND-HL-001 | NOT_RUN |
 | HL-002 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  HL-002  /  영웅 이미지  /  서 있는 이미지 우선, 없으면 Hero Viewer 렌더링 결과 사용. Dropdown roster portrait와 구분  /  | [PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md:17](PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md#L17) | CAND-HL-002 | NOT_RUN |
 | HL-003 | existing | REVIEW_PENDING | [LIST](https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1) | LIST:  /  HL-003  /  Localization  /  우측 하단 이름 표시, 누락 시 data\_id 표시  /  | [PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md:18](PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md#L18) | CAND-HL-003 | NOT_RUN |
@@ -793,21 +793,21 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HV-AC-015 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-AC-015  /  스킬 / 범위 조회  /  실제 사용 위치·대상 유형 일치  /  | unlinked | unresolved | NOT_RUN |
 | HV-AC-027 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-AC-027  /  파티 / 매칭  /  원본 규칙 일치 시 이름  /  | unlinked | unresolved | NOT_RUN |
 | HV-AC-031 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-AC-031  /  임시 상태 / 초기화  /  초기 상태 복원  /  | unlinked | unresolved | NOT_RUN |
-| HV-NFR-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:32](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L32) | unresolved | NOT_RUN |
-| HV-NFR-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:33](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L33) | unresolved | NOT_RUN |
-| HV-NFR-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:34](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L34) | unresolved | NOT_RUN |
-| HV-NFR-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:35](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L35) | unresolved | NOT_RUN |
-| HV-NFR-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:36](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L36) | unresolved | NOT_RUN |
-| HV-NFR-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:37](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L37) | unresolved | NOT_RUN |
-| HV-NFR-007 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:38](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L38) | unresolved | NOT_RUN |
-| HV-NFR-008 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:39](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L39) | unresolved | NOT_RUN |
-| HV-NFR-009 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:40](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L40) | unresolved | NOT_RUN |
-| HV-NFR-010 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:41](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L41) | unresolved | NOT_RUN |
-| HV-NFR-011 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:42](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L42) | unresolved | NOT_RUN |
-| HV-NFR-012 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:43](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L43) | unresolved | NOT_RUN |
-| HV-NFR-013 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:44](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L44) | unresolved | NOT_RUN |
-| HV-NFR-014 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:45](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L45) | unresolved | NOT_RUN |
-| HV-NFR-015 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:46](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L46) | unresolved | NOT_RUN |
+| HV-NFR-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:32](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L32) | unresolved | NOT_RUN |
+| HV-NFR-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:33](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L33) | unresolved | NOT_RUN |
+| HV-NFR-003 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:34](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L34) | unresolved | NOT_RUN |
+| HV-NFR-004 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:35](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L35) | unresolved | NOT_RUN |
+| HV-NFR-005 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:36](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L36) | unresolved | NOT_RUN |
+| HV-NFR-006 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:37](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L37) | unresolved | NOT_RUN |
+| HV-NFR-007 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:38](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L38) | unresolved | NOT_RUN |
+| HV-NFR-008 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:39](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L39) | unresolved | NOT_RUN |
+| HV-NFR-009 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:40](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L40) | unresolved | NOT_RUN |
+| HV-NFR-010 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:41](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L41) | unresolved | NOT_RUN |
+| HV-NFR-011 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:42](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L42) | unresolved | NOT_RUN |
+| HV-NFR-012 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:43](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L43) | unresolved | NOT_RUN |
+| HV-NFR-013 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:44](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L44) | unresolved | NOT_RUN |
+| HV-NFR-014 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:45](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L45) | unresolved | NOT_RUN |
+| HV-NFR-015 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:46](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L46) | unresolved | NOT_RUN |
 | HV-PARTY-001 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-PARTY-001  /  확장  /  원본 규칙 일치 시 파티 이름 표시  /  기존  /  | unlinked | unresolved | NOT_RUN |
 | HV-RANGE-001 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-RANGE-001  /  기본/확장  /  선택 스킬 사용 가능 아군 1\~4열 표시  /  기존  /  | [PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md:5](PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md#L5) | HV-TECH-002 | NOT_RUN |
 | HV-RANGE-002 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-RANGE-002  /  기본/확장  /  공격·회복·지원 대상 위치, 단일/다중, 자신/아군/적군/무작위 유형 표시  /  기존  /  | [PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md:6](PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md#L6) | HV-TECH-002 | NOT_RUN |
@@ -828,21 +828,21 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HV-TECH-012 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-TECH-012  /  성능 측정  /  | unlinked | unresolved | NOT_RUN |
 | HV-TECH-013 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-TECH-013  /  Figma·UI 상세 설계  /  | unlinked | unresolved | NOT_RUN |
 | HV-TECH-014 | existing | REVIEW_PENDING | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  HV-TECH-014  /  원본/모드 테스트 데이터·Localization 검증  /  | unlinked | unresolved | NOT_RUN |
-| HV-US-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:47](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L47) | unresolved | NOT_RUN |
-| HV-US-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:48](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L48) | unresolved | NOT_RUN |
-| HV-US-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:49](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L49) | unresolved | NOT_RUN |
-| HV-US-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:50](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L50) | unresolved | NOT_RUN |
-| HV-US-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:51](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L51) | unresolved | NOT_RUN |
-| HV-US-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:52](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L52) | unresolved | NOT_RUN |
-| HV-US-007 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:53](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L53) | unresolved | NOT_RUN |
-| HV-US-008 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:54](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L54) | unresolved | NOT_RUN |
-| HV-US-009 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:55](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L55) | unresolved | NOT_RUN |
-| HV-US-010 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:56](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L56) | unresolved | NOT_RUN |
-| HV-US-011 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:57](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L57) | unresolved | NOT_RUN |
-| HV-US-012 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:58](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L58) | unresolved | NOT_RUN |
-| HV-US-013 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:59](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L59) | unresolved | NOT_RUN |
-| HV-US-014 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:60](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L60) | unresolved | NOT_RUN |
-| HV-US-015 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:61](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L61) | unresolved | NOT_RUN |
+| HV-US-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:47](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L47) | unresolved | NOT_RUN |
+| HV-US-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:48](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L48) | unresolved | NOT_RUN |
+| HV-US-003 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:49](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L49) | unresolved | NOT_RUN |
+| HV-US-004 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:50](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L50) | unresolved | NOT_RUN |
+| HV-US-005 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:51](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L51) | unresolved | NOT_RUN |
+| HV-US-006 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:52](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L52) | unresolved | NOT_RUN |
+| HV-US-007 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:53](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L53) | unresolved | NOT_RUN |
+| HV-US-008 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:54](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L54) | unresolved | NOT_RUN |
+| HV-US-009 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:55](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L55) | unresolved | NOT_RUN |
+| HV-US-010 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:56](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L56) | unresolved | NOT_RUN |
+| HV-US-011 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:57](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L57) | unresolved | NOT_RUN |
+| HV-US-012 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:58](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L58) | unresolved | NOT_RUN |
+| HV-US-013 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:59](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L59) | unresolved | NOT_RUN |
+| HV-US-014 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:60](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L60) | unresolved | NOT_RUN |
+| HV-US-015 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:61](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L61) | unresolved | NOT_RUN |
 | IMP-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | IMP-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | IMP-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -850,9 +850,9 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | IMP-005 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | IMP-006 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:40](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L40) | COM-AC06 | NOT_RUN |
 | IMP-007 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:41](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L41) | COM-AC06 | NOT_RUN |
-| INT-02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| INT-09 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| INT-12 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| INT-02 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81e0b700d7274fe7ac87) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| INT-09 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2); [원문](https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| INT-12 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | ISSUE-CODE-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | ISSUE-EXPORT-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | ISSUE-HERO-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -1182,12 +1182,12 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | R-08 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  R-08  /  공통 화면 역할 통일  /  목록: 탐색·선택, 뷰어: 시각화, 구성: 구조·수치 조회, 도감: 설명·관계 조회, 스킨: 외형 관리, 설정: 데이터 편집. 모든 대분류에 동일한 메뉴를 강제하지 않음  /  | unlinked | unresolved | NOT_RUN |
 | R-09 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  R-09  /  기타 게임 설정 통합 검토  /  게임 데이터 설정으로 통합하는 방향 승인, 세부 범위 및 실제 통합 여부는 후속 검토  /  | unlinked | unresolved | NOT_RUN |
 | READ-001 | existing | REVIEW_PENDING | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | EDIT:  /  READ-001  /  Base/Local/Steam/User Custom 파일  /  읽기 전용 조회  /  원본 Record  /  | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:37](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L37) | COM-AC05 | NOT_RUN |
-| REQ-COM-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| REQ-COM-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| REQ-EDIT-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| REQ-COM-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| REQ-COM-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| REQ-EDIT-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | REQ-HERO-020 | existing | RETAINED_BY_REFERENCE | [VIEW](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926) | VIEW:  /  REQ-HERO-020  /  기본  /  Data ID, Source, Localization, Skin, Combat Skill, Action/Animation, Weapon/Armour, Art Resource, Related Files; Basic/Source/Raw/Localization/User Changes/Related 조회  /  기존  /  | unlinked | unresolved | NOT_RUN |
-| REQ-HERO-SKIN-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| REQ-MOD-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| REQ-HERO-SKIN-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79); [원문](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586); [원문](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| REQ-MOD-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | RPT-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | RPT-02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | RPT-03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -1235,21 +1235,21 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | SAVE-07 | existing | RETAINED_BY_REFERENCE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | SAVE-08 | existing | RETAINED_BY_REFERENCE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | SAVE-09 | existing | RETAINED_BY_REFERENCE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-CODEX-SETTING-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-CORE-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-DATA-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-DOC-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-DS-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-HERO-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-LOC-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-MCP-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-MOD-BUILDER-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-TEST-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-UI-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-VIEW-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| SDD-WORK-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:43](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L43) | COM-AC08 | NOT_RUN |
-| SEARCH-ARCH-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:263](PLAN-01-AC-COMMON-UI.md#L263) | unresolved | NOT_RUN |
-| SEARCH-ARCH-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:264](PLAN-01-AC-COMMON-UI.md#L264) | unresolved | NOT_RUN |
+| SDD-CODEX-SETTING-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-CORE-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c811dbe02f4052abffb36) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-DATA-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81079e30f2d3429bbffe) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-DOC-004 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-DS-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81e0b700d7274fe7ac87) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-HERO-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c816b8295dbc37eb3324b) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-LOC-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c811fbf9fcc4665c6b09d) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-MCP-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-MOD-BUILDER-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-TEST-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-UI-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81ef93bbf2ef9db55680) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-VIEW-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| SDD-WORK-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:43](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L43) | COM-AC08 | NOT_RUN |
+| SEARCH-ARCH-001 | existing | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:263](PLAN-01-AC-COMMON-UI.md#L263) | unresolved | NOT_RUN |
+| SEARCH-ARCH-002 | existing | REVIEW_PENDING | [출처 계보](PLAN-01-PROVENANCE-192-REVIEW.md) — DERIVED_AC_SOURCE | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:264](PLAN-01-AC-COMMON-UI.md#L264) | unresolved | NOT_RUN |
 | SET-02-01 | existing | REVIEW_PENDING | [SETTING](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc) | SETTING:  /  SET-02-01  /  기본/참조/빈 템플릿 선택  /  검증된 기본 구조/참조 기반/최소 Workspace  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:14](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L14) | unresolved | NOT_RUN |
 | SET-02-02 | existing | REVIEW_PENDING | [SETTING](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc) | SETTING:  /  SET-02-02  /  단계별 제작 마법사  /  방식→정보→Workspace→데이터→리소스→추가 콘텐츠→편집→검증  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:15](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L15) | unresolved | NOT_RUN |
 | SET-02-03 | existing | REVIEW_PENDING | [SETTING](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc) | SETTING:  /  SET-02-03  /  Hero ID 입력·검사  /  유효 ID 또는 중복/오류 안내  /  | [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md:16](PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md#L16) | unresolved | NOT_RUN |
@@ -1284,8 +1284,8 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | SRC-002 | existing | REVIEW_PENDING | [COM1](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee) | COM1:  /  SRC-002  /  로컬 Mod 폴더  /  모드 파일 재귀 탐색 및 구분  /  Local Mod 데이터  /  | unlinked | unresolved | NOT_RUN |
 | SRC-003 | existing | REVIEW_PENDING | [COM1](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee) | COM1:  /  SRC-003  /  Steam Workshop 경로  /  Workshop 모드 구조 분석  /  Steam Mod 데이터  /  | unlinked | unresolved | NOT_RUN |
 | SRC-004 | existing | REVIEW_PENDING | [COM1](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee) | COM1:  /  SRC-004  /  사용자 지정 파일/폴더  /  지정 리소스 분석  /  User Custom Mod 데이터  /  | unlinked | unresolved | NOT_RUN |
-| STATUS-LOC-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| STATUS-LOC-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| STATUS-LOC-001 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| STATUS-LOC-002 | existing | REVIEW_PENDING | [원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | T-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  T-01  /  검색 대상  /  이름, ID, 설명, 데이터 값, 파일명. 데이터 유형별 검색 필드를 정의한다. Raw Data 전체 문자열 및 번역 도구의 독립 번역 검색은 제외한다.  /  | [PLAN-01-AC-COMMON-UI.md:17](PLAN-01-AC-COMMON-UI.md#L17) | AC-A-T-01 | NOT_RUN |
 | T-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  T-02  /  정렬  /  이름·ID 완전 일치 → 시작 부분 일치 → 일부 일치 → 설명 → 데이터 값·파일명 일치. 동일 순위는 이름순, 출처 별도 표시.  /  | [PLAN-01-AC-COMMON-UI.md:18](PLAN-01-AC-COMMON-UI.md#L18) | AC-A-T-02 | NOT_RUN |
 | T-03 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  T-03  /  그룹화  /  동일 레코드의 여러 일치 필드를 하나의 결과로 그룹화. 서로 다른 모드의 동일 ID는 별도 레코드로 표시.  /  | [PLAN-01-AC-COMMON-UI.md:19](PLAN-01-AC-COMMON-UI.md#L19) | AC-A-T-03 | NOT_RUN |
@@ -1398,3 +1398,7 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 ## 2026-12-04 재대조
 
 [808개 AC·TV 재연결](PLAN-01-808-AC-TV-RECONCILIATION.md), [원문·범위 재검사](PLAN-01-SOURCE-SCOPE-RECONCILIATION.md). 원문 URL 45개 추가 회수. 1,200개 연결/192개 미연결. 승인·의미 정합성 및 실제 실행 검증은 별도 상태다.
+
+## 출처 계보 정정
+
+이전 Notion URL 빈칸 192개는 [개별 계보표](PLAN-01-PROVENANCE-192-REVIEW.md)에 모두 연결했다. 파생 AC 54, 원문 절18, 문서 참조22, 직접 언급26, 그룹 참조71, 번호 공백1. 그룹 참조에는 개별 정의 불명확성이 남으며 출처 회수와 요구사항 의미 확정은 별도다.
