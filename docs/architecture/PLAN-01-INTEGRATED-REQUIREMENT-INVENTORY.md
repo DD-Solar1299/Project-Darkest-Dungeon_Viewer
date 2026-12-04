@@ -1356,3 +1356,6 @@ Original IDs preserved; literal union, not semantic feature denominator. Prefix 
 - PLAN-01-REQUIREMENT-SDD-SOURCES.md
 ## Unnumbered clauses
 Use PROSE-GROUP-INDEX and Common/SDD source snapshots; preserve as clauses, not new official IDs. REM07 semantic dedup, REM08 version, REM09 exact AC/TV pending. No final denominator or approval change.
+
+## REM-07 responsibility overlay
+See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 groups, explicit aliases and historical mapping. No lexical rows deleted; 1340 remains lexical count. Per-ID semantic ownership and denominator pending. NOT_RUN.
