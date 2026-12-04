@@ -15,7 +15,7 @@ Historical source https://app.notion.com/p/418c68f5db4c81f39f68dbbd195822bd (Dra
 | HERO-P016 | - 변경 시 문서 버전과 변경 이유를 기록한다. | CURRENT_BASELINE: https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049 — 현행 공통 기준; 2026-12-04 사용자 문서 확정 요청 | PLAN-001 변경관리 | PARTIAL | 개별 버전 및 변경 이유 필드 미완 |
 | HERO-P017 | - v1.0: 기존 자료에서 주제·문서 역할을 분리한 최초 이관 초안. | HISTORY_ONLY: https://app.notion.com/p/418c68f5db4c81f39f68dbbd195822bd — 문서 관리/이력 | 공통 변경 이력 | NON_REQUIREMENT | 대응 조건 확인 |
 | HERO-P018 | - 기본 Grid: 가로 6개. 횡스크롤 보기로 전환 가능. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — Confirmed v1 목록/카드; 최신 D-01~13 우선 | HL-001/D-09 | RETAINED | 대응 조건 확인 |
-| HERO-P019 | - 목록 이미지: 서 있는 Hero 이미지 우선, 없으면 Viewer 렌더링 결과. 선택 Dropdown 내 식별 아이콘은 별도의 <code>{HeroID}_portrait_roster.png</code> 사용. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — Confirmed v1 목록/카드; 최신 D-01~13 우선 | HL-002/D-08; REQ-HERO-010~012 | PARTIAL | 정확한 roster 파일명 현행 요약 미기재 |
+| HERO-P019 | - 목록 이미지: 서 있는 Hero 이미지 우선, 없으면 Viewer 렌더링 결과. 선택 Dropdown 내 식별 아이콘은 별도의 <code>{HeroID}_portrait_roster.png</code> 사용. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — 목록/카드 근거; Dropdown 정확한 파일명은 https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d REQ-HERO-011로 확인 | HL-002/D-08; REQ-HERO-010~012 | PARTIAL | 정확한 roster 파일명 현행 요약 미기재 |
 | HERO-P020 | - 목록 우측 하단에 Localization 이름 표시. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — Confirmed v1 목록/카드; 최신 D-01~13 우선 | HL-003 | RETAINED | 대응 조건 확인 |
 | HERO-P021 | - 아이콘 클릭 시 화면 대부분을 차지하는 Hero Card 상세 팝업. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — Confirmed v1 목록/카드; 최신 D-01~13 우선 | HL-004 | RETAINED | 대응 조건 확인 |
 | HERO-P022 | - 검색: Localization 이름, 현재 언어의 게임 데이터 이름, Hero ID, 원본 Hero 기본 이름·별칭. | LEGACY_CONFIRMED: https://app.notion.com/p/40fc68f5db4c800bb5f7d7c5df8a50af — Confirmed v1 목록/카드; 최신 D-01~13 우선 | HL-005/D-07 | RETAINED | 대응 조건 확인 |
@@ -141,3 +141,9 @@ User requested confirmation of existing draft and individual approval evidence. 
 ## 2026-12-04 독립 검토 반영
 
 사용자 추천안 적용 요청에 따라 근거 및 GIF 결정 표현을 보완했다. 승인 근거의 문서 기록과 원 대화 검증을 구별한다. [보완 검토](PLAN-01-CODEX-REVIEW-SUPPLEMENT-2026-12-04.md). PLAN-01 진행 중.
+
+## 2026-12-04 HERO-VIS 개별 ID 최종 처분
+
+사용자 결정 ‘그건 없는 걸로 처리하자’에 따라 HERO-VIS-001~005를 개별 정의가 없는 역사적 참조로 처분한다. 복원·번호별 기능 배정 대상에서 제외하고 원문 이력은 보존한다. 확인된 Dropdown/Portrait/Skin/Pan/Zoom/Focus/Flip/Bone/Background/Playback/Action/Related Files/Import 및 Vector 제외 조건은 현행 Viewer 요구사항과 기존 AC에서 계속 추적한다. 실제 기술 검증 상태는 미검증이다. RES-06 원문 복원 항목은 사용자 처분으로 종료한다.
+
+[기존 조건 보존 및 책임·AC 보완](PLAN-01-PRESERVATION-AC-AMENDMENT.md). HERO-P011의 과거 미확정 표기는 이 사용자 처분과 HERO-010 역할/메타 경계 계약을 함께 적용한다.
