@@ -12,3 +12,5 @@ Searches: HERO-VIS-001, FAV-004, REQ-HERO-001, 즐겨찾기. Reopened 13 distinc
 | 424c68f5db4c816d9a5ae61032342277 / 42bc68f5db4c81668da3f9389b1cb59d / 419c68f5db4c8102ad33cfa98ef1edc1 | decision/common design/master no exact FAV004 |
 | 418c68f5db4c81f8a56cc0faaf7c64c7 / 418c68f5db4c81318692dfd661a72ad7 | migration index/change history preserve originals, REQ-HERO duplicate document ID consolidated |
 REM-02 remains open: six individual IDs not recovered; known functional evidence retained without assigning numbers. Search results not exhaustive archive or revision history. REM-08 partial: explicit v1.0→v1.1 link verified; full registry matrix pending. No approved source edits, no tests, no main merge. Next registry version matrix and remaining source search; independent AC work may proceed without inventing missing IDs.
+
+2026-12-04 사용자 결정: FAV-004는 원래 없는 번호 공백으로 처리. 복원 대상 제외, FAV-005 및 기존 기능 유지, 재번호화 금지. RES-07 종료(사용자 처분, 원문 복원 아님). RES-06 HERO-VIS 개별 원문 및 전체 기능 보존 검사는 계속.
