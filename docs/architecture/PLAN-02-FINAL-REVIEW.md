@@ -1,0 +1,136 @@
+# PLAN-02 — Final review (incomplete; closure BLOCKED)
+2026-12-05 KST. Review ID P02-REVIEW-20261205. Notion authoritative. Existing draft PR #2 retained. Review is by ChatGPT, not an independent approval or a Codex/Windows runtime run.
+
+## 1. Source baseline and coverage
+- PR #2 original head 5706adae069fa99941f8c4724b41493b7cab91a0, base main f690cfc6a140fcba535ce1736ae03bd869b7f49b. AGENTS.md and ENV-06/07 read. No main push/merge/source code or dependency changes.
+- Notion: [PLAN-02](https://app.notion.com/p/42cc68f5db4c81a09e92e89e1ba9928e), its 02-01–09 pages read (02-10 had no child at time of review); [PLAN-01 closure](https://app.notion.com/p/42cc68f5db4c81398c71e1a73bd57bf6), [reverse index](https://app.notion.com/p/42cc68f5db4c817c93a5d059298e752d); [SDD-CORE](https://app.notion.com/p/41cc68f5db4c811dbe02f4052abffb36), [SDD-BASELINE](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68), [API-COM](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def), [DATA-001](https://app.notion.com/p/418c68f5db4c8120805ec33a3a862dad), [DATA-002](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0); [PLAN-03](https://app.notion.com/p/42cc68f5db4c81bbbdfec29e96f46a4f) 03-01–08 read, approved states preserved. API and baseline contain old historical sections: latest explicit approval/scope overrides old drafts.
+- PLAN-01 branch docs/plan-01-traceability head 44e3f9b6d13cea41f638f9c4bda24783c26ecb86: docs/architecture/PLAN-01-CLOSURE-RECORD-2026-12-04.md, GOAL-REQUIREMENT-INDEX, 808-AC-TV-RECONCILIATION, NONSKIN-TV-SEMANTIC-REVIEW, SKIN-TV-SEMANTIC-REVIEW, integrated inventory, historical 503 and Viewer 33 references and AC documents. See traceability artifact for exact blob hashes.
+- [ENV-06-DD1-TECHNICAL-VERIFICATION](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/fce9e16abfbedffd69f2821b60b2f91dfae4899a/docs/audit/ENV-06-DD1-TECHNICAL-VERIFICATION.md): located on chore/env-04-codex-review, not PR #2. Read historical evidence: real build 27064903, 18,604 game files, 26,562 Workshop files, 92/93 XML, manifest 15,869 size matches/61 mismatches/5 missing, WAL probe only. No fresh local game test.
+- PLAN-02-01-REFERENCE-SOURCE-AUDIT.md referenced by Notion but not present in PR head/main tree or checked branches (chore/env-04-audit, chore/env-04-codex-review, chore/sdd-v1-environment, docs/plan-01-traceability, feature/backend-scaffold). Original 32-row table not located; prior counts 0/7/18/4/3 not independently verified. Do not infer missing rows.
+- Uploaded DDTools_Source_0.2.0.zip and SkinPacker-main.zip directly read, no extraction or execution of app. Hero Viewer interface Draft/Backend response and two analysis summaries read as historical evidence, not current contract.
+- Notion versus GitHub snapshot: parent and child status consistent on 02-01–04 complete, 05–08 confirmation deferred, 09 partial, 10 pending; Notion parent additionally has Codex handoff. Design DEP-02 graph identical in both. Full semantic diff of all Notion sources vs GitHub not complete. No Notion design changes.
+- No access to actual local Windows installation or runtime fixtures from repository checkout; no new runtime/fixture/game-engine tests. Source ZIP syntax inspection only. Full AST scan of repository not completed; bulk retrieval exceeded tool call limit.
+
+## 2. Review by PLAN
+| ID | Design review | Finding/remaining |
+|---|---|---|
+| 02-01 | PARTIAL | Prior audit evidence located; 32-row source audit unavailable. Legacy code and ZIP sampled. |
+| 02-02 | PASS (document only) | Five logical layers; modular monolith in-process appropriate, source external not import layer. Shared/Bootstrap crosscutting, no requirement to instantiate 40 classes. Actual package migration pending. |
+| 02-03 | PARTIAL | 40 logical modules, 20 contract responsibilities A01–19+I13 accounted for, ModBuilder alias A16 consistent. Capability, lifecycle and state ownership clarifications below. |
+| 02-04 | PARTIAL | Direct graph count and DAG pass; missing registration/notification choreography and capability paths; full code AST/hidden dependency checks not run. |
+| 02-05 | PARTIAL | Most migration choices sound; legacy path resolver omitted from explicit matrix; license and source audit gate. |
+| 02-06 | PARTIAL | Result/error families sensible; enum/cancel and item-level semantics need contract decision. |
+| 02-07 | PARTIAL | GUI/worker, serial writer, generation, cancellation sound; cross-process locks and snapshot lifetime need contract. |
+| 02-08 | PARTIAL | RO/staging/journal/approval principles preserved; safe filesystem execution and external editor boundary need clarification; no writes tested. |
+| 02-09 | PARTIAL | 808 IDs joined, 689 active heuristic primary candidates, 116 unresolved; 805 semantic decisions not complete. |
+| 02-10 | PARTIAL | Final review performed within access/time bounds; closure gate failed; unresolved BLOCKER/HIGH. |
+
+## 3. Architecture / dependency evidence
+Independent calculation of DEP-02 table: 40 nodes, 97 directed edges, DFS back-edge count 0, Notion graph equals snapshot. This is document-level PASS only. Explicit graph excludes shared contracts, composition/DI, event/callback, dynamic imports; not a proof of runtime DAG or permissions. X01 is a combined logical unit; split shared/bootstrap for code analysis. P03 UI runtime / I07 metadata / A12 contract coherent. A13 Workspace owner and A16 ModCreation planning / A17 Export coordination / I08,I09 adapters distinct. Shared pure models and Domain rules must not acquire Qt/SQLite/IO. I13 is MCP adapter not business implementation. API-COM logical services count matches 19 A modules + I13, but API method-level ownership incomplete. Application can depend on pure domain and injected shared Protocols; adapter never imports UI/application implementation. Python/PySide6/SQLite feasible in principle; Windows target version evidence historical, not fresh execution. No new dependency recommended without approval.
+
+Observed paths on original PR head (textual static inspection, not AST):
+- backend/discovery/path_resolver.py:16–32 all 3 methods stub; source_discovery.py:32–38 only exists/resolve/append, discover/find_game_root stubs 40–61.
+- backend/models/data_record.py:31 UUID factory uuid4, not persistent ID; file_ref.py:26 model; relation.py:32–36 confidence/evidence-type only (empty details not checked by that validator); hero.py:42 projection; spine.py:11 metadata.
+- backend/parser/loader.py:9–18 missing path returns None, errors="replace"; darkest_parser.py:31–42 three stubs; spine_meta.py:25–33 stub with old "port from DDTools" comment; independent implementation supersedes comment.
+- backend/processing/normalizer.py:15–30 stub; 32–44 provisional _A/_B/_C/_D fallback vs current approved workspace→explicit default→sorted first rule.
+- backend/index/store.py:16–32 stub; hero_service.py:17–58 ten stub methods; workspace_service.py:25–31 stub.
+- src/dd_viewer/bootstrap.py:2–17 Qt smoke only, not DI service composition; __main__.py delegates bootstrap. Target shared/frontend/backend packages not yet created. Existing legacy imports backend.* visible; planned migration exception, not target DEP-AC08 pass.
+- tests/test_models.py five model tests; tests/test_phase1_not_implemented.py four characterization tests expecting unimplemented behavior. Historical 9/9 not acceptance. No frontend implementation, SQLite store, MCP adapter or Workspace protection to verify. No executed runtime call/hidden dependency audit.
+
+### Design-specific findings
+- A05→A07→A13→I08 and A06→A07→A13→I08 are reachable in explicit graph. This is a potential capability exposure, not proof of write bypass. Separate read-only localization resolve Protocol from edit workflow; DI restrict injected interfaces, ensure MCP capabilities and final effect gates.
+- A01 register/apply→rescan: PLAN-03-01/02 require A04 orchestration, but A01 only I01/A11; A04→A02→I02 exists. Define caller-side orchestrator or approved explicit edge after graph check; no implicit callback.
+- MB-01: API-COM save successful registration event → ModCreation list upsert; A16→A13 allowed, reverse A13→A16 absent and would cycle. Use explicit committed-event projection/consumer or query committed Workspace registry (candidate); idempotent event/outbox, distinguish auto-save recovery. Decide ownership before implementation.
+- PLAN-03-05 A05 only A04 contract vs PLAN-02-04 A05→A07 permitted. Allowed vs required distinguish. A04 index aggregation vs A07 localization resolve must have consistent read path/snapshot. A03 delegation wording 03-03 should mean A04 orchestration of I06/I07 rather than A03/ I03 reverse calls.
+- API-COM historical Mod Builder paragraph routes Effect/Buff edit to standalone codex settings, superseded by latest explicit V1 baseline excluding standalone codex. Do not reintroduce v2; mark old statement superseded rather than deleting history. API-COM Result candidate ok/partial/error vs TASK cancellation/ERR status; PLAN04 define canonical enum and commit cancellation semantics.
+- P03 not required to be standalone class; 40 roles are logical boundaries, not folder proliferation. I12 worker/logging and I11 settings/favorites may be separate internal components. I05 identity map persistence must survive index recreation (03-05 explicitly notes).
+- Original related-file opening must not launch unrestricted editor on RO game files. Historical Hero Backend response suggests OS explorer via Frontend; DDTools file opener starts external editor. Provide internal read-only view or OS directory reveal only, edit via Workspace. No promise OS shell protects originals outside app.
+
+## 4. External reference source audit (sampled; 32-row reclassification pending)
+| Source path | Observation | Proposed disposition under existing policy |
+|---|---|---|
+| DD_Skin_Tester/installation.py and DD_효과검색기/installation.py | duplicate path/config functions; os.replace settings | ADAPT behavior only, shared discovery, license gate |
+| DD_Skin_Tester/spine21.py:40–41 | allows 2.1.25/2.1.27 | REFERENCE; independent runtime/metadata implementation |
+| DD_Skin_Tester/assets.py, web/renderer.js, web/app.js | reference file resolution/replay; old analysis confirms browser runtime | REFERENCE, no code copy; target compatibility unverified |
+| DD_Skin_Tester/save_reader.py | historical DSON decode | HOLD until Save sample and license |
+| DD_효과검색기/indexer.py | parsing/search behavior | ADAPT behavior candidate; preserve raw fields, no unapproved copy |
+| DD_효과검색기/file_opener.py:24–32 | subprocess.Popen shell=False, editor invocation | REPLACE direct original editing with safe navigation |
+| skinpacker/core/slots.py:10 | E–Z allocation constant | REFERENCE, not engine slot bound |
+| skinpacker/core/scanner.py:82–100,195 | modfiles allowlist, error handling | REFERENCE; compare manifest separately, no winner inference |
+| skinpacker/core/builder.py:96,170,280,1119–1132 | output game/mods, manifest write | REPLACE output boundary; no installation path write |
+| skinpacker/core/safety.py:11,25,34 | linklike/within/relative helpers | REFERENCE; hardlinks and TOCTOU still require own design/fixtures |
+| skinpacker/gui/workers.py | source file exists, Qt worker design candidate | REFERENCE; no integration test |
+License: DDTools includes Python/Tcl-Tk/PyInstaller notices under both licenses directories. SkinPacker includes THIRD_PARTY_NOTICES.md and GPL/LGPL/Python/PyInstaller texts; not sufficient proof of app code reuse authorization. No source copied or dependencies added. Original 32-row disposition 0 REUSE/7 ADAPT/18 REFERENCE/4 REPLACE/3 HOLD retained as prior record only. Local ZIP AST parse: DDTools 16/16 .py; SkinPacker project 27 .py excluding bundled .venv/build/dist/.git (all passed within initial 477/477 archive .py parse); syntax only, not imports/test/license. Do not count bundled dependencies as project source. Previous ENV tests are not rerun. Translation tool source unavailable.
+
+## 5. Issue register (proposed identifiers; not GitHub issue creation)
+Issue ID / Severity / Document / code path / requirement / finding / evidence / proposed action / target / status. “Confirmed” indicates documentary/code observation; suggested remediation requires user approval for substantive design change. No reported actual bypass or runtime failure.
+| ID | Severity | Document/code | Requirement | Finding and evidence | Proposed correction | Target PLAN | Status |
+|---|---|---|---|---|---|---|---|
+| P02-R01 | BLOCKER | 02-09 / traceability | all 805 active | confirmed: full semantic validation not done; 689 candidates, 116 blocked | review each approved clause against primary/support, dependency, AC/TV, stage; sign off | 02-09/10 | OPEN |
+| P02-R02 | HIGH | 02-09 / traceability | 116 rows with BLOCKED | no heuristic primary within candidate flow; not evidence of 116 design flaws | inspect each clause, update candidate/flow only if justified | 02-09 | OPEN |
+| P02-R03 | HIGH | PLAN-01 AC rows / traceability | 805 active | 751 linked line IDs match, 643 explicit AC/candidate references; 54 no direct line, 108 matched without explicit AC identifier | resolve group links and exact AC conditions, check TV and scope; no invented IDs | 02-09 | OPEN |
+| P02-R04 | HIGH | 02-03/04; 03-06; API-COM | COM-AC05/07/09/10, MCP, LOC | potential read→write authority via A05/A06→A07→A13; no implemented bypass | separate read/edit Protocol and authorization at effect boundary; test permission path | 02-04/04/06/09; 03-06 | OPEN approval |
+| P02-R05 | HIGH | 02-04/07; 03-01/02 | SRC-001–004, P-01–32 | confirmed graph A01 no A04/A02; 03-02 expressly flags direct call | define explicit orchestration, generation/revision, cancellation; rerun graph | 02-04/03/04 | OPEN approval |
+| P02-R06 | HIGH | API-COM / 02-04/07 | MB-01, CSET-016/020 historical refs | save→registration contract but A13→A16 forbidden; adding reverse produces cycle | committed registry query/event projection, idempotence and recovery; keep v1 scope | 02-04/06/08 | OPEN approval |
+| P02-R07 | MEDIUM | 02-04; 03-03/05/06 | COM-AC01/03/12 | A05→A07 allowed but 03-05 only A04; A03 delegation ambiguity | distinguish allowed vs required calls, define snapshot-bound read paths and orchestration | 03/04 | OPEN |
+| P02-R08 | HIGH | 02-08; API-COM; legacy Hero response; DDTools file_opener.py:24–32 | COM-AC05/06; REQ-HERO-001 | external editor on original bypasses app write intent; old design not current approval | read-only internal view / reveal folder, edit copy only, no unrestricted write API | 04/05/06 | OPEN approval |
+| P02-R09 | HIGH | 02-08; 03-01; I08/I09 | SAFE-AC02/03/04/05/09, COM-AC05/07/08 | safety design requires operational handle-based or equivalent verified strategy; path prefix/recheck alone insufficient against link/rename race | define root identity, reparse/hardlink rejection, safe creation and same-volume staging, revalidate handles and deny if cannot prove safe; fixture test Windows only | 06/09; 03-01 | OPEN gate |
+| P02-R10 | HIGH | 02-07/08; 03-05 | TASK-AC04/05, SAFE-AC04–07 | in-process locks alone not enough across two instances; SQLite/files not one atomic unit | single app or cross-process locks, durable immutable snapshot pointer, idempotent journal and recovery, approval bind dependency fingerprint/target state; fail closed | 06/09 | OPEN gate |
+| P02-R11 | MEDIUM | 02-06/07; API-COM | ERR-AC01–08, TASK-AC03/07 | candidate statuses differ ok/partial/error vs CANCELLED; item partial/cancel after commit ambiguous | canonical result enum plus operation status, missing/empty/unsupported separate, safe errors and bounded retries | 04 | OPEN |
+| P02-R12 | MEDIUM | 02-05 / backend/discovery/path_resolver.py | SRC-001–004; resource | path_resolver.py absent from explicit matrix though ENV-06 includes backend/discovery/*.py | add explicit REPLACE/ADAPT decision, consolidate into discovery/resource; all 3 methods stub | 02-05/03 | OPEN approval |
+| P02-R13 | HIGH | 02-01/05 | external 32 rows; P1-TV-RIGHTS | 32-row source audit unavailable, external code license unresolved | obtain exact original report, version/path/license/review classification; keep hold on copy | 02-01/05 | OPEN |
+| P02-R14 | MEDIUM | API-COM old Mod Builder paragraph; SDD-BASELINE | ADV-004, CSET, V1 scope | old codex routing conflicts latest explicit baseline; superseded not scope change | add historical supersession marker if user approves; no standalone codex v1 | 02/04/08 | OPEN |
+| P02-R15 | MEDIUM | 02-04/05; legacy backend/* | DEP-AC01/02/03/08 | code target not migrated; complete AST/hidden import audit not done | Codex checkout pinned head; AST incl relative/type-checking, import graph SCC, dynamic/event review and package tests | 03/04/05 | OPEN |
+| P02-R16 | MEDIUM | 02-01/03/05; legacy models, loader, normalizer | COM-AC01/12, HV-RANGE-001–003 | UUID factory, replace decoding, weak evidence validator, A-D fallback and stubs; current 03 policies correct direction | implement under approved PLAN03, regression fixture; no direct raw-value guess | 03/04/07 | OPEN |
+| P02-R17 | MEDIUM | 02-08/03-01 | path protection / SRC | approved 03-01 allows explicit read-only Base/mods nesting; 02-08 protects write areas, clarify nesting vs all RO roots | preserve RO structural nesting only with ownership/exclusion; reject write overlap; no arbitrary nested roots | 03/06 | OPEN clarification |
+| P02-R18 | LOW | 02-02/03/05; ENV-06 | architecture | I12 Worker/Logging and X01 shared/bootstrap combined logical IDs may confuse physical placement | retain IDs; map package/contract and explicit owner, do not create unnecessary classes | 04/05 | OPEN |
+| P02-R19 | MEDIUM | 02-09 / historic 33,503,55 | historical clauses | reference links preserved, individual semantic reverse mapping not verified | verify changes, exclusions, approval and historical aliases | 02-09 | OPEN |
+| P02-R20 | LOW | traceability | all rows | large generated MD, some source excerpts shortened; not authoritative requirements | use full original link and stable commit/blob anchors in semantic review, split into reviewed groups if needed | 02-09 | OPEN |
+
+## 6. AC and verification results
+Status vocabulary PASS/FAIL/PARTIAL/NOT_RUN/BLOCKED. Document calculation is separate from execution. No existing AC marked as passed.
+| ID/range | Document review | Actual test |
+|---|---|---|
+| DEP-AC01 | PARTIAL legacy text imports | NOT_RUN AST |
+| DEP-AC02 | PASS explicit logical graph only; implementation unverified | NOT_RUN code graph |
+| DEP-AC03 | PARTIAL target separation; no target shared/domain yet | NOT_RUN |
+| DEP-AC04 | PARTIAL bootstrap smoke present, DI absent | NOT_RUN |
+| DEP-AC05 | PARTIAL potential A07 authority path | NOT_RUN |
+| DEP-AC06 | PARTIAL design, no safety fixture | NOT_RUN |
+| DEP-AC07 | PARTIAL event gaps; dynamic analysis incomplete | NOT_RUN |
+| DEP-AC08 | PARTIAL legacy migration pending | NOT_RUN |
+| ERR-AC01–08 | PARTIAL policy and Result candidate | NOT_RUN all |
+| TASK-AC01–08 | PARTIAL policy, prior WAL limited probe | NOT_RUN all |
+| SAFE-AC01–10 | PARTIAL policy, prior single-file hash/WAL not full test | NOT_RUN all |
+| COM-AC01–12 | PARTIAL 20 responsibility coverage, contracts not implemented | NOT_RUN all |
+| 02-09 semantic closure | BLOCKED 805 not reviewed/approved individually | NOT_RUN |
+| ZIP Python syntax | PASS limited AST syntax for 16 DDTools + 27 SkinPacker project files | Not runtime |
+| Fixture/actual implementation/game engine | no new execution | NOT_RUN |
+
+## 7. PLAN-03 impact (approved documents not edited)
+| PLAN | Impact / action candidate | Priority |
+|---|---|---|
+| 03-01 Source/Discovery | A01→A04 registration orchestration; RO nested ownership and safe identity handles; DS-AC03/04/05 | HIGH |
+| 03-02 Scanner | explicit refresh orchestration, expected source revision/generation; avoid callbacks to service; SCAN-AC07 | HIGH |
+| 03-03 Parser | A04 orchestrates dedicated LOC/resource adapter; strict raw/encoding already approved, no redesign; PAR-AC03/07 | MEDIUM |
+| 03-04 Normalization/Identity | persistent source/record IDs and Evidence already addressed, protect identity map lifecycle; ID-AC01/05/06 | MEDIUM |
+| 03-05 Index | A05 A04-only vs A07 read protocol, immutable snapshot/cursor, WAL/cross-process ownership, identity backup; IDX-AC04–07/09 | HIGH |
+| 03-06 Localization | separate read-only resolve from edit capability; preserve fallback and LOC2/roundtrip gate; LDB-AC02/06 | HIGH |
+| 03-07 Relation | no new conflict; use consistent snapshot; REL-AC03/05/06 | MEDIUM |
+| 03-08 Resource | no new conflict; keep independent runtime, exact source/handle and resource fingerprint; RES-AC02/03/06/08 | MEDIUM |
+03-09 fixture plan and 03-10 integration inherit these items. Do not revoke approved 03-01–08. PLAN03 read-only work can continue where unaffected; do not implement changed edge/capability contract until approved.
+
+## 8. Seven risks (all OPEN)
+| Risk | Existing evidence | Release/closure gate | Owner |
+|---|---|---|---|
+| RISK-IDENTITY | UUID factory legacy; 03-04/05 candidate | persisted IDs on restart/rescan, duplicate context, move/reorder and evidence fixtures | 03/04 |
+| RISK-RUNTIME | Spine headers, reference supports 2.1.25/27; actual replay not verified | sample resource/FX/texture, supported runtime/release/Windows packaging; independent implementation | 03/07 |
+| RISK-LOC2 | XML and byte observations only | real versioned LOC2/hash/collision/multi-dialogue/token roundtrip | 03/08 |
+| RISK-WRITE | historical WAL probe + one source hash, no Workspace engine | Windows isolated path/reparse/hardlink/rename/race, failure injection, journal/revision/recovery, no originals touched | 06 |
+| RISK-PACKAGE | manifest/XML examples; mismatch observed | supported package metadata and manifest, failure recovery, isolated game recognition before accepted export | 08/09 |
+| RISK-LOADORDER | multiple sources, no winner proof | game/profiles controlled override test; no automatic winner until validated | 03/08 |
+| RISK-SAVE | file names only; reference decoder | copied Save sample parse, entity/class/missing fields and original invariance | 03/07 |
+OPEN risks alone do not prevent architecture closure if gated. Current blockers are semantic coverage, unresolved design boundaries and evidence limitations, not mere risk count.
+
+## 9. Conclusion
+BLOCKED, not READY_TO_CLOSE. Explicit user handover authorizes closure only if gates met. Preserve existing Notion approvals, PR draft and all risks. No code changes, game writes, merge, approval or new dependency. Required next action: review 805 rows (first 116 unresolved and AC groups), approve or reject proposed design corrections, retrieve external audit, complete actual static evidence at pinned head and repeat final review; downstream runtime gates remain separate. Rollback doc commits via normal revert PR if merged; no direct main change.
