@@ -33,7 +33,7 @@ Old: https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d (Confirmed as rec
 | VIEW-P029 | Confirmed Phase 1 원문 §기존 명세 | HV-C-09; §7 | EXCLUDED | 대응 조건 확인; 추가 누락 미발견 |
 | VIEW-P030 | Confirmed Phase 1 원문 §기존 명세 | HV-NFR 실제 데이터; HV-C-09 | RETAINED | 명시적 임의 Vector 금지 문구는 공통 근거 적용 |
 | VIEW-P031 | Confirmed Phase 1 원문 §기존 명세 | §5 Skill/Action 연결 없음; HV-NFR | RETAINED | 대응 조건 확인; 추가 누락 미발견 |
-| VIEW-P032 | Confirmed Phase 1 원문 §기존 명세 | §5 Skill/Action 연결 없음; HV-NFR | RETAINED | 대응 조건 확인; 추가 누락 미발견 |
+| VIEW-P032 | 역사 Confirmed Phase 1 문서의 원본 직접 수정 제외 절; 개별 대화 미검증 | HV-NFR 원본 읽기 전용; HV-AC-018~020 Import 원본 불변; COMMON-HERO §02 | RETAINED | 대응 조건 확인; 추가 누락 미발견 |
 | VIEW-P033 | Confirmed Phase 1 원문 §기존 명세 | HV-NFR; COMMON-HERO §02 | RETAINED | 대응 조건 확인; 추가 누락 미발견 |
 | VIEW-P034 | Confirmed Phase 1 원문 §기존 명세 | COMMON-HERO §02 | SUPERSEDED | User Custom 원본 편집 금지, Workspace만 |
 | VIEW-P035 | Confirmed Phase 1 원문 §기존 명세 | HV-NFR; COMMON-HERO §02 | RETAINED | 대응 조건 확인; 추가 누락 미발견 |
@@ -163,3 +163,6 @@ Old: https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d (Confirmed as rec
 | VIEW-P159 | Confirmed Phase 1 원문 §기존 명세 | PLAN-001 변경관리 방향 | RELOCATED | 승인 절차 보존; 구체 버전 필드 미완 |
 | VIEW-P160 | Confirmed Phase 1 원문 §기존 명세 | PLAN-001 변경관리 방향 | RELOCATED | 승인 절차 보존; 구체 버전 필드 미완 |
 | VIEW-P161 | Confirmed Phase 1 원문 §기존 명세 | PLAN-001 변경관리 방향 | RELOCATED | 승인 절차 보존; 구체 버전 필드 미완 |
+## 2026-12-04 독립 검토 반영
+
+사용자 추천안 적용 요청에 따라 근거 및 GIF 결정 표현을 보완했다. 승인 근거의 문서 기록과 원 대화 검증을 구별한다. [보완 검토](PLAN-01-CODEX-REVIEW-SUPPLEMENT-2026-12-04.md). PLAN-01 진행 중.
