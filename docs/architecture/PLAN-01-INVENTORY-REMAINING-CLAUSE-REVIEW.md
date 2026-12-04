@@ -269,3 +269,57 @@
 | W-25 | DIRECT_TABLE | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1):  /  W-25  /  Workspace 오류는 해당 작업만 제한, 홈/설정/다른 정상 데이터 조회 유지  /  |
 | W-26 | DIRECT_TABLE | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1): ## 2026-12-01 위임 승인 설계 — CFG-06 Workspace 설정 (W-01\~W-26) ;  /  W-26  /  설정 적용/초기화는 사용자 작업본·백업·Export 결과 삭제를 유발하지 않음. 경로 기본값 변경은 P-23/26 준수  /  |
 | WRITE-001 | DIRECT_TABLE | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): READ-001, WRITE-001, EXPORT-001, Import 충돌 상태, Excel/PowerPoint. ;  /  WRITE-001  /  편집 대상  /  원본 복사 → Workspace 변경값 별도 저장  /  User Changes  /  |
+## Secondary source review
+{"MENTION":20,"GROUP_REFERENCE":7}
+| ID | Status | Evidence |
+|---|---|---|
+| COM-X01 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a): COM-X01\~12 및 NAV/VIEW-COM의 사용자 동작 기준 채택. 타입/서비스명은 설계 후보. 도감 CV-01\~15에 적용. 데이터 없음/탐색 실패/미지원/미검증 구분, 출처별 Pin 및 복귀 상태 유지. ;  /  COM-X01  /  Source/Scanner: 등록 경로, 상대 경로, DLC/feature/mode 문맥 보존  /  같은 이름의 파일이 다른 출처에 있어도 구분  /  |
+| COM-X02 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X02  /  Parser/Index: 원문 및 근거, 유형별 정규화, 오류 보존  /  미지원 필드를 추측하지 않고 부분 결과 표시  /  |
+| COM-X03 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X03  /  RecordRef: entity\_type, record\_id, data\_id, source, source\_mod\_id, revision 참조  /  동일 ID 복수 후보를 임의 병합하지 않음  /  |
+| COM-X04 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X04  /  Relation Index: 직접 관계, 역참조, 근거 및 사용자/AI 관계 분리  /  미확인 관계로 자동 이동하지 않음  /  |
+| COM-X05 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X05  /  Localization: 언어 선택, ID fallback, 원문/사용자 표시값 분리  /  번역 누락과 파싱 실패 구분  /  |
+| COM-X06 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X06  /  검색/필터/정렬/Pin/Favorite 공통 동작  /  출처별 레코드 상태 유지, 화면별 필터 허용  /  |
+| COM-X07 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X07  /  NavigationService/RouteRegistry/NavigationContext  /  메뉴 재배치 후에도 정확한 레코드 이동 및 복귀 상태 복원  /  |
+| COM-X08 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X08  /  공통 상세/설명/Raw/Related/FileRef 표시  /  데이터 없음, 오류, 미검증, 미지원 구분  /  |
+| COM-X09 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X09  /  Workspace/Validation/Export 공통 경계  /  원본 불변, 명시 승인 없는 덮어쓰기 금지, 필수 오류 출력 차단  /  |
+| COM-X10 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X10  /  UI/MCP 동일 서비스 및 권한  /  MCP 기본 OFF, 조회와 변경 승인 분리, revision 충돌 거부  /  |
+| COM-X11 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X11  /  변경 감지 및 Index refresh  /  수정 대상만 재조회 가능한 구조, 오래된 결과 표시  /  |
+| COM-X12 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  COM-X12  /  검증 근거와 상태  /  폴더 확인/파일 파싱/엔진 동작/구현 테스트를 독립 기록  /  |
+| FAV-002 | GROUP_REFERENCE | [COM2](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8): - FAV-001\~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면. ; 사용자 지정 원문 구간 <mention url="https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8#424c68f5db4c81e998bcf7d9479b5aae">FAV-001~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면.</mention> 재조회 결과 FAV-001\~003 다음에 FAV-005가 직접 이어진다. 문서 작성 시 번호 누락 가능성이 있으나 원래 FAV-004 기능 존재 여부는 입증되지 않았다. 기존 등록/해제·상태 동기화·전용 화면·3개 탭·통합 목록은 유지한다. FAV-004는 원문 미확보/번호 공백으로 기록하고 임의 기능 배정 또는 재번호화하지 않는다. REM-02 최종 처분은 사용자 확인 후 결정. |
+| FAV-003 | GROUP_REFERENCE | [COM2](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8): - FAV-001\~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면. ; 사용자 지정 원문 구간 <mention url="https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8#424c68f5db4c81e998bcf7d9479b5aae">FAV-001~003: 메뉴·화면 및 개별 데이터 모두 등록 가능; 사이드바 즐겨찾기 클릭 시 전용 Main Content 화면.</mention> 재조회 결과 FAV-001\~003 다음에 FAV-005가 직접 이어진다. 문서 작성 시 번호 누락 가능성이 있으나 원래 FAV-004 기능 존재 여부는 입증되지 않았다. 기존 등록/해제·상태 동기화·전용 화면·3개 탭·통합 목록은 유지한다. FAV-004는 원문 미확보/번호 공백으로 기록하고 임의 기능 배정 또는 재번호화하지 않는다. REM-02 최종 처분은 사용자 확인 후 결정. |
+| IMP-002 | GROUP_REFERENCE | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |
+| IMP-003 | GROUP_REFERENCE | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |
+| IMP-004 | GROUP_REFERENCE | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |
+| IMP-005 | GROUP_REFERENCE | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |
+| LOC-002 | MENTION | [LOCOLD](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad):  /  LOC-002  /  프로그램 UI 언어 파일  /  UI 자체의 다국어 선택, 별도 번역 파일 확장  /  UI 텍스트  /  |
+| LOC-003 | MENTION | [LOCOLD](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad):  /  LOC-003  /  실제 Data ID  /  Localization 키/값 누락 탐지  /  Missing 목록  /  |
+| LOC-004 | MENTION | [LOCOLD](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad):  /  LOC-004  /  게임 설정·기존/타 언어 loc2·다른 Source  /  Localization 생성 후보 및 사용자 검토  /  사용자 변경/Export  /  |
+| MODMETA-002 | GROUP_REFERENCE | [MOD](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9): MODMETA-001\~002, MOD-001\~005, ADV-001\~004. |
+| NAV-002 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  NAV-002  /  특정 데이터 직접 이동  /  대상 record\_id 등 식별자를 전달하여 상세 데이터 자동 선택. 동일 ID의 출처 구분 유지  /  |
+| NAV-003 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  NAV-003  /  미구현 Viewer 처리  /  목적지를 등록하고 미구현 안내 또는 비활성화. 가짜 상세 화면 생성 금지  /  |
+| NAV-004 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  NAV-004  /  이전 화면 복귀  /  기존 영웅 및 선택 상태 복원  /  |
+| NAV-005 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  NAV-005  /  공통 연결 컴포넌트  /  모든 Viewer에서 재사용하며 대상 Viewer 구현과 분리  /  |
+| NAV-006 | MENTION | [VIEW](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a):  /  NAV-006  /  데이터 연결 검증  /  Direct ID 또는 실제 파일 참조 등 근거가 확인된 관계만 연결  /  |
+## Semantic crosswalk — explicit reviewed groups
+| IDs | Relationship | Retained condition |
+|---|---|---|
+| HERO-001 / HB-001 / HC-004–005 | shared stats data | viewer/card display vs virtual build |
+| HERO-002 / HB-002 / HV-RANGE-001–003 | shared skill data | launch, target type, current formation validity separate |
+| HB-006 / HV-RESULT-001 | shared calculation | verified final stats vs damage and remaining HP |
+| HERO-003/004 / HB-003/004 | historical mapping | exclusive equipment and set effects distinct |
+| HERO-006 / HD-001 / HSET-009 | read vs edit | dialogue lookup vs Workspace modification |
+| SM-010 (Build/Codex) | same ID shared | one mechanism reference, calculation vs lore |
+| HC-007 / IMP-001–007 | shared import | explicit copy scope, Base whole-copy excluded, skip/notify, index refresh |
+| READ-001 / WRITE-001 / W-02 | common boundary | original read-only, Workspace only writes |
+| CFG-02 / W-01 / SRC-001–004 | shared paths | settings registration vs scan vs workspace path display |
+| W-20 / T-11 | explicit reuse | safe shutdown and failure stops |
+| W-23 / UI-HOME-005/006 | shared completion state | first successful Export, not save, subsequent edits do not reset |
+| MCP-008/009/010/011 / W-24 | shared services | preview, revision approval, validation, separate export approval |
+| MCP-014 / W-09/10/11 | shared failure protection | retries, partial results, concurrency and last valid copy |
+| ADV-003 / HS-20-01 | shared skin export | no independent skin packaging pipeline |
+| SET-07 / MB-19 | superseded routing | supported destination or reason/context retained, no mandatory v2 fallback |
+| MOD-004 / HS-15 | distinct priorities | game load order vs FX priority |
+| MOD-005 / HS-13-04 | distinct semantics | same ID/resource candidate is not confirmed conflict |
+| EXPORT-001 / HS-20-01 / MCP-011 | split outputs | Custom Mod vs document export, shared gates where applicable |
+| LOC-014 / ADV-004 | excluded v1 | historical preserved, not counted as mandatory |
+No merge or deletion; crosswalk is explicit selected relations, not exhaustive pairwise audit.
