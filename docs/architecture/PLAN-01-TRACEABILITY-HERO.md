@@ -853,3 +853,162 @@ Source: https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc
 - Hero Codex remains v1; standalone Codex v2. Older settings routing to standalone Codex must not be mandatory; unsupported destinations explain/disable.
 - Skin independent implementation; same-priority conflict blocks, no legacy tie-break. Actual game data supplied at Verify; no game validation claimed.
 - Candidate AC: each requirement row needs fixture, action, expected output and failure boundary; source AC rows preserved separately. Full per-ID mapping and semantic historical comparison remain PLAN-01-08/09.
+
+## Existing acceptance criteria in non-AC-numbered tables / prose
+
+Source: https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1
+## 확정 수락 기준 (미검증)
+
+| 요구사항 | 검증 가능한 기대 결과 |
+| --- | --- |
+| HL-001 | 기본 6열, 좁은 화면 열 축소, 횡스크롤 전환 및 복귀 상태 유지 |
+| HL-002\~004 | 이미지 3단계 fallback, 우측 하단 이름/ID, 선택 출처의 카드 호출 |
+| HL-005\~006 | 지정 검색 대상 일치, 정렬 집계 중복 제외, 역순·동률·누락값 규칙 적용 |
+| HL-007 | 4개 출처 및 전체 필터, Save 슬롯별 현재 보유 클래스 조회, 실패·출처 불명 안내 |
+| HL-008 | Pin 상단·재실행 유지, 즐겨찾기 독립 등록 및 공통 화면 동기화 |
+| HC-001\~003 | 현재 카드 한정 강조, 배경 fallback 및 독립 표시 토글 |
+| HC-004\~005 | 기존 능력치 8종 및 저항력 8종 아이콘 4×2, 누락값은 미확인 표시 |
+| HC-006 | 5개 목적지의 선택 레코드·출처 유지, 미구현 안내, 이전 상태 복원 |
+| HC-007 | 복사 범위 미리보기, 기본 Skip, 결과 보고, 설정 연동, 원본 불변 |
+
+
+## 수락 기준 (초안)
+
+- [ ] 6열 Grid 및 횡스크롤 전환, 이미지 fallback, 이름 표시, 카드 호출이 작동한다.
+- [ ] 명시된 검색 대상과 정렬·필터를 지원한다.
+- [ ] 카드 표시 토글과 현재 카드 한정 강조, 기본 능력치 8종, 저항력 아이콘 4×2를 확인한다.
+- [ ] 관련 화면 이동 시 선택 영웅과 출처를 유지하고 복귀 규칙은 공통 NAV를 따른다.
+- [ ] 두 복사 옵션을 구분하고 원본을 변경하지 않는다.
+- [ ] 공통 Pin 및 즐겨찾기와 연동한다.
+
+
+## 미확정 / Plan 단계 검토
+
+- 장신구·버프·디버프·스킨 정렬의 집계 기준, 동률 및 누락값 처리.
+- Save 파서와 세이브 선택·실제 보유 영웅 판정, 중복 ID 표시 정책.
+- Pin 저장 형식, 즐겨찾기 표시 위치, 검색 fallback 및 별칭 확장.
+- 렌더링 실패 시 표시, 이미지 캐시, 실제 게임 아이콘 매핑.
+- Custom 바로가기와 영웅 설정 관계, 복사 파일 범위·충돌 처리.
+- HeroListItem 확장 또는 별도 조회 모델, SearchService/관계 인덱스/WorkspaceService 계약은 Plan에서 결정. 기존 API를 임의 변경하지 않는다.
+- 우선순위는 별도 확정 전 미지정.
+
+
+## 2026-12-02 — 통일 수락 기준 (AC, Draft)
+
+기존 수락 기준을 추적 가능한 표로 구체화한다. 아래 표를 검토 기준으로 사용하고 이전 기록은 보존한다. 모든 행은 미검증이며 후보 행은 승인 전 구현 완료 판정에서 제외한다. HB/HD/HSET-CORE는 신규 추적 ID이며 원본 기능 승인 상태를 변경하지 않는다. 공통 원본 보호·실제 데이터·Backend 정규화 기준 적용. 기술 검증이 필요한 항목은 검증 전 통과 처리하지 않는다.
+
+| 요구사항 ID | Given (입력·전제) | When (동작) | Then (기대 결과) | 검증 상태 |
+| --- | --- | --- | --- | --- |
+| HL-001\~004 | 실제 영웅 목록 | Grid/횡스크롤 전환 및 클릭 | 6열 기본, 서 있는 이미지 우선/렌더 fallback, 이름 또는 ID, 카드 표시 | 미검증 |
+| HL-005\~008 | 검색·정렬·필터·Pin 입력 | 각 조건 적용 | 문서에 명시된 검색/정렬/출처 필터 및 Pin·즐겨찾기 구분; Save 판정 검증 전 보류 | 미검증 |
+| HC-001\~005 | 영웅 카드 | 표시 토글·강조 | 배경 fallback, 현재 카드만 강조, 스탯 8종·저항력 4×2 | 미검증 |
+| HC-006 | 선택 카드 | 확정 바로가기 실행 | Hero ID·Source 유지 및 공통 복귀 | 미검증 |
+| HC-007 | 전체/관련 파일 복사 선택 | Workspace 복사 | 두 범위 구분 및 원본 불변 | 미검증 |
+| HC-006\~007 후보 | 설정 이동·복사 연동 | 설정 호출 | 승인 후 대상·출처·Workspace 유지 | 미검증 |
+
+Source: https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c
+## 2. 기능 요구사항 및 수락 기준
+
+| ID | 입력 | 처리·기능 | 출력 및 수락 기준 | 우선순위 확정 |
+| --- | --- | --- | --- | --- |
+| HB-001 | 영웅 ID·출처·레벨·장비 | 기본 스탯 조회 및 레벨·무기·방어구 단계 가상 변경 | Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance 및 Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap 저항력 표시; 레벨·무기·방어구 단계 구분 | P0 |
+| HB-002 | 전투·야영 스킬 및 레벨 | 스킬 선택·레벨 가상 변경 및 조건 조회 | 전투 스킬 사용 가능 아군 1\~4열, 아군/적군 대상 위치, 단일·다중·자신·무작위 등 실제 대상 유형과 레벨 표시; 야영 스킬은 별도 실제 사용 조건 표시 | P0 |
+| HB-003 | 장신구 및 클래스 조건 | 일반·전용 장신구 가상 장착 | 전용 조건·효과·관련 링크 표시 | P0 |
+| HB-004 | 장신구 세트 | 세트 조건 판정 | 세트 충족 여부 및 효과 표시 | P0 |
+| HB-005 | 기벽·질병·효과·스킬 | 가상 적용 및 효과 구분 | 현재 적용 효과와 부여 가능 효과 분리; 기절·출혈·중독·표식·이동 등 표시 | P0 |
+| HB-006 | 기본 스탯 및 가상 구성 | 검증된 조건·효과 기반 계산 | 기본값·최종값 구분, 영웅 뷰어에 최종값·스킬 범위·대상 유형 전달; 미검증 값 명시 | P0 |
+| HB-007 | 건물·영웅·기벽·효과 | 관련 건물 조회 | 장비/스킬 강화·치료·스트레스 해소, 이용 제한·비용·회복량·조건 중 근거 있는 값 및 링크 | P1 |
+| HB-008 | 전역/화면별 설정·Hover·클릭 | 설명 토글·짧은/상세 설명·Pin·ESC | 화면별 설정 우선; Hover 이탈 닫힘, Pin 유지, ESC 닫힘, OFF에서도 클릭 상세 및 관련 링크; 존재하는 수치·조건·지속·범위·출처 표시 | P1 |
+| HB-009 | 기본/사용자/세이브 모드 | 모드 선택 및 슬롯→클래스→캐릭터 선택 | 동일 클래스 복수 캐릭터 Dropdown, 이름·레벨 및 고유 ID 구분; 별도 사이드바 없음 | P0 |
+| HB-010 | 세이브 및 게임/모드 정의 | 읽기 전용 조회·가상 복사 | 이름·ID·클래스·레벨·XP·HP·스트레스·장비·스킬·장신구·기벽·질병·효과·스킨·특수 상태 중 추출 가능한 값; 저장값/계산값 구분, 원본 불변, 뷰어 전달 | P1 |
+| HB-U01 | 초기 추천표·원본 정보·분석·사용자 선택 | 딜러/탱커(보호)/힐러/스트레스 힐러/서포터(기절·표식·도트) 복수 분류 | 주력·보조·추천 배치 표시, 화면 하단 사용자 역할군 해시태그 지정·저장·재조회; 추천과 공식 원본 구분 | P1 |
+| HB-U02 | 원본·분석·사용자 태그 | 출처별 분류 및 사용자 태그 관리 | 원본 불변, 사용자 태그 추가·수정·삭제·저장, 분석 태그 구분 | P1 |
+| HB-U03 | 기본 또는 세이브 복사 구성 | 기벽·질병·장신구·장비·스킬·효과·특수 상태 등 가상 구성 저장/불러오기/복사/삭제/공유 | 복수 독립 구성 관리; 공유 Import/Export 및 누락 의존성 표시; Custom Mod와 구분 | P1 |
+| HB-U04 | 동일 영웅의 두 구성 | 기본↔사용자 및 사용자↔사용자 구성 비교 | 능력치·저항력·장비·스킬·장신구·기벽·질병·효과 및 차이 표시 | P1 |
+| HB-U05 | 가상 구성 및 직접 수치 입력 | 일반 계산 모드와 별도 직접 변경 모드 | 정상 계산값과 직접 변경값 구분, 직접 변경값 초기화 및 정상 계산 모드 복귀 가능, 원본·실제 모드 불변 | P1 |
+
+
+Source: https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7
+## 2. 기능 요구사항 및 수락 기준
+
+| ID | 입력 | 처리·기능 | 출력 및 수락 기준 | 우선순위 확정 |
+| --- | --- | --- | --- | --- |
+| HD-001 | 상황별 대사·언어·기본 이름 | 전투·야영·상호작용·이동·소개·강화 대사 조회·검색 | 기본 이름(클래스) 표시, 두 이름 별도 데이터 및 현재 언어 적용; 작성·번역·수정은 설정 | P0 |
+| HD-002 | 스토리·일지·배경 자료 | 근거 있는 배경 및 일지 조회 | 관련 콘텐츠 설명 및 링크; 영웅 간 기본 관계 생성 없음 | P0 |
+| HD-003 | 파티 정의·영웅 ID | 해당 영웅 포함 파티 조회 | 실제 파티 이름 및 구성원, 뷰어 매칭/설정 편집 연동 | P1 |
+| HD-004 | 전용 마을 이벤트·건물 | 영입 등 마을 이벤트 및 관련 건물 조회 | 이벤트 이름·설명·발동·진행·결과·보상 중 근거 있는 값, 건물 설명과 링크, 구성과 동일 원본 참조 | P1 |
+| HD-005 | 전용 특수 이벤트 | 야영·전투·던전 이벤트를 별도 영역으로 조회 | 이름·설명·발동·진행·결과·보상 중 근거 있는 값 및 관련 링크; 특수 메커니즘과 구분 | P1 |
+| HD-006 | 이벤트 탐색 결과 | 존재·미존재·실패 구분 | 미존재 영역 숨김, 탐색 실패 별도 표시; 원본·모드 동일 기준 | P0 |
+| HD-007 | 전용/관련 데이터 참조 | 더보기 유형별 요약 | 몬스터·보스·인카운터·일지·퀘스트·버프/디버프·효과·아이템·장신구·기벽·질병 등 이름·짧은 요약·링크; 상세 편집 없음 | P1 |
+| HD-U01 | 공식 배경 만화 사용자 업로드 또는 지정 폴더 영웅이름.cartoon | 영웅 매칭 후 내부 저장된 자료 조회 | 등록된 해당 영웅 만화만 표시; 미등록/불일치 구분; 외부 경로 참조 제외; 등록·수정·삭제 설정 담당 | P1 |
+| HD-U02 | 사용자가 등록한 영웅 관계 | 공식·데이터·분석·사용자 유형과 근거·설명 연결 | 기본 관계 및 자동 추론 없음; 등록 관계만 표시, 없으면 조회 영역 숨김; 사용자 관계 추가·수정·삭제 지원, 담당 화면은 Plan | P1 |
+| HD-U03 | 콘텐츠 연결 근거 | 전용/관련 콘텐츠 분류 | 근거·유형·요약·링크 표시, 동일 모드 포함만으로 판정 금지; 영웅 간 관계와 별개 | P2 |
+| HD-U04 | 등록 관계·조회 방식 | 목록 기본 및 관계도 추가 조회 | 동일 등록 관계 데이터 표시, 자동 생성 없음 | P2 |
+| SM-010 | 특수 메커니즘 참조 | 배경·스토리·전용 콘텐츠 연결 | 게임 동작·계산은 구성, 도감은 근거 있는 배경 및 링크 | P2 |
+
+
+Source: https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc
+## 2. 기능 요구사항 및 수락 기준
+
+공통 입력: 대상 영웅/Source/Workspace 및 선택 데이터. 공통 처리: Backend 실제 데이터 기반 생성·조회·수정·Workspace 삭제·복제·참조·복원·검증. 공통 출력: 변경 데이터/참조/검증 결과. 모든 수락 기준 미검증; 원본 불변 및 지원되는 게임 필드만 출력. 프로그램 메타데이터와 게임 데이터 구분.
+
+| ID | 기능 | 상세 처리 및 기대 출력 | 우선순위 |
+| --- | --- | --- | --- |
+| HSET-001 | 기본 정보 | Hero ID/클래스명/기본 이름/태그/역할군/설명/제작 메타데이터; 게임 태그와 프로그램 분류 구분 | P0 |
+| HSET-002 | 능력치 | HP/ACC/DMG 최소·최대/CRIT/DODGE/PROT/SPD, 기절·중독·출혈·이동·질병·약화·죽음의 일격·함정 저항, 성장 및 지원 특수 능력치; 실제 원본 필드와 계산값 구분 | P0 |
+| HSET-003 | 전투 스킬 | ID/이름/설명/아이콘, 공격 유형, 사용 위치 1\~4, 아군·적군·자신 및 단일/복수/무작위 대상, 명중/피해/치명타, 이동, 제한/조건, 효과, 강화, Animation/FX/Sound, 지원 특수 메커니즘 | P0 |
+| HSET-004 | 야영 스킬 | ID/이름/설명/아이콘, 시간 비용, 대상, HP/스트레스 회복, 효과, 조건, 제한, 대사 | P0 |
+| HSET-005 | 효과 | Effect ID 생성/수정/참조, 발동 조건/대상/확률/지속/중첩, Buff/Debuff/상태 변화 및 관련 데이터 연결 | P0 |
+| HSET-006 | 장비 | 무기/방어구 이름·설명·이미지·수치, 강화 단계·비용·조건·리소스 | P0 |
+| HSET-007 | 전용 콘텐츠 | 장신구/세트/기벽/질병/아이템, 마을/특수 이벤트, 몬스터/보스/인카운터/퀘스트, 특수 메커니즘 구성·연결 | P1 |
+| HSET-008 | 마을 건물 | 영웅별 이용 가능 여부/제한/비용/회복/효과/대사; 공용 건물 설정 구분 | P1 |
+| HSET-009 | 대사·스토리 | 전투/야영/탐험/마을/특수 대사, 만화 등록·교체·순서, 일지, 파티 이름·구성·배치, 번역 | P1 |
+| HSET-010 | 리소스 | Skill/Action/Animation/Spine Skeleton·Atlas·Texture/FX/Icon/Portrait/Background/Sound 등록·참조·연결 | P1 |
+| HSET-011 | Localization | 문자열 ID, 언어별 편집, 누락 생성, 타 언어 참조, 검색, 중복 검사, 변경 비교, 지원 형식 출력용 데이터 | P0 |
+| HSET-012 | 변경 관리 | Raw Data/User Changes, 비교, 이력, Undo/Redo, Reset, 검증 | P0 |
+| HSET-013 | 파일 관리 | 전체/선택 복사, Import, Workspace 파일 생성/수정/삭제, 경로·의존성·충돌 검사 | P0 |
+| HSET-014 | 스킨 연동 | 등록/선택/팔레트/병합/기본 스킨/호환성/미리보기 공통 기능 재사용 | P1 |
+
+
+## 3. 핵심 기능 추적 및 수락 기준
+
+| ID | Given | When | Then | 우선순위 |
+| --- | --- | --- | --- | --- |
+| HSET-CORE-001 | 기존 영웅 | 수정 | Workspace 변경 데이터 | P0 |
+| HSET-CORE-002 | 신규 정보 | 생성 | 검증된 기본 구조·데이터·가이드 (SET-02) | P0 |
+| HSET-CORE-003 | 문자열·리소스 | 번역·등록 | Localization 및 참조 구성 | P0/P1 |
+| HSET-CORE-004 | 전용 콘텐츠 | 생성·수정 | 마을/특수 이벤트 구분, 근거 있는 조건·결과·관계 | P1 |
+| HSET-CORE-005 | 파티 이름·구성원 | 생성·수정 | 원본 ID/조합/배치/Localization 규칙 준용 | P1 |
+| HSET-CORE-006 | 영웅 Workspace | 충돌 검사 | 영웅 단위 데이터·참조 충돌 결과 및 해결 | P0 |
+| HSET-CORE-007 | UI 대상 | 공통 편집기 호출 | 지원 속성 편집 및 미리보기 | P1 |
+| HSET-CORE-008 | 이미지 대상 | 공통 편집기 호출 | 규격에 맞는 Workspace 결과, Atlas 보호 | P1 |
+| HSET-CORE-009 | 검증 Workspace | 제작 완료 | 기본 모드 내보내기 전달, 추가 통합 시 모드 생성 경유 | P0 |
+
+
+## 6. 통일 수락 기준 — 상세
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| HSET-001\~014 | 각 편집 대상 | 해당 필드 편집 | 지원 필드 변경/참조/오류 확인, Workspace 저장, 원본 불변 |
+| SET-02-01\~04 | 신규 정보/템플릿 | 생성 | 방식별 구조 및 ID 오류 |
+| SET-02-05\~08 | 참조 영웅/리소스/언어 | 복사·연결 | 선택 범위, 올바른 참조 및 Localization |
+| SET-02-09\~10 | 미완성/완성 Workspace | 저장·검증 | 상태/누락 안내, 오류 전달 차단 |
+| SET-03 | 선택 콘텐츠 | 추가/제거 | 선택 범위 및 의존성, 근거 있는 관계 |
+| SET-04 | 충돌 데이터 | 검사·해결 | 출처/근거/해결 결과, 무단 덮어쓰기 없음 |
+| SET-05 | 리소스 | 등록·검증 | 의존성/누락/경로 오류, 원본 불변 |
+| SET-06 | 필드/누락 | 도움말 | 근거 있는 규격/예시/제작법 및 미검증 표시 |
+| SET-07 | 목적/검증 결과 | 전달 | 담당 도구 전달, 직접 패키징 없음 |
+| SET-08 | Workspace | 편집·저장·검증 | 중간 복구/오류 복귀/재검증/기본 내보내기 경로 |
+| SET-09 | UI/이미지 | 공통 엔진 호출 | 지원 편집/미리보기/Workspace 결과, Atlas 보호 |
+| SET-10 | GIF | 미리보기·추출 | 선택/전체 PNG, 원본 불변, 직접 게임 적용 제외 |
+
+모든 행 미검증. 개별 테스트 케이스·fixture·로그·게임 적용 증거는 Test 단계에서 작성.
+
+
+## Proposed individual AC examples (not approved)
+- HL-007: select a Save slot containing duplicate living classes and historical/dead entries; return each current class once, unknown source marked; parsing failure preserves original and offers filter reset.
+- HV-RANGE-001/002/003: fixture with verified launch/target rules, change formation and target; show original ranks and valid target result, unsupported rule unknown, no guessed eligibility.
+- HB-003/004: select verified exclusive trinket/set; show conditions and effects, missing evidence marked unknown.
+- HD-007: show exclusive monster only with direct evidence; unavailable destination disabled with reason.
+- HS-15-05: equal-priority different content at same output path blocks until user resolves; original hashes unchanged.
+- HSET-CORE-009: explicit saved validated revision can be transferred; recovery draft or failed validation cannot export; no standalone Codex dependency.
