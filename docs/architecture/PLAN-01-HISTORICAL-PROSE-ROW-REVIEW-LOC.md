@@ -25,5 +25,6 @@ Historical Draft: https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad ; cu
 | LOC-P020 | - 언어 선택 Dropdown에 UI 언어 파일 드롭 → 검증·등록 성공 시 해당 언어로 자동 전환. | HISTORICAL_APPROVAL | DEC-UI-002; UI Master 언어 설정; CFG-03 L-06/11 | RELOCATED | 검증 등록 성공 후 자동 전환; 실패 기존 언어 유지 |
 | LOC-P021 | - 언어 설정에서 영웅 기본 이름의 언어별 표시 번역(예: Reynauld → 레이널드)을 수정 가능. 원문 기본 이름은 보존. | LEGACY_CONFIRMED | DATA-HERO-NAME-001; DEC-UI-002; COMMON-HERO §10 | RETAINED | 표시 번역 편집, 원문 보존 |
 | LOC-P022 | - 상태바 사용자 표시 문구는 선택한 프로그램 UI 언어에 맞춰 갱신. | HISTORICAL_APPROVAL | DEC-UI-002; UI Master 상태바/언어 설정 | RELOCATED | 선택 UI 언어에 따라 상태바 문구 갱신 |
-| LOC-P023 | - 언어 파일 .txt 문법, 누락 번역 fallback, 중복 언어 코드 처리 방식은 미확정. | HISTORICAL_DECISION | CFG-03 L-03/10/11/18 및 INT-06 | SUPERSEDED | TXT 문법 대체; fallback/중복 정책 현행 우선; 수정 시각 동률 세부 규칙 별도 |
+| LOC-P023 | - 언어 파일 .txt 문법, 누락 번역 fallback, 중복 언어 코드 처리 방식은 미확정. | HISTORICAL_DECISION | CFG-03 L-03/10/11/18 및 INT-06 | SUPERSEDED | TXT→JSON; UI fallback/중복 정책 현행 우선; 언어 충돌 T-06 동률 기존 유지/신규 적용/취소 선택. 게임 번역 충돌에는 적용 금지 |
 | LOC-P024 | 영웅 이름 데이터: <mention url="https://app.notion.com/p/424c68f5db4c8146a765c7e18efce99e">DATA-HERO-NAME-001 — 영웅 기본 이름·표시 번역 기준 — v1.0</mention>. 확정 기록: <mention url="https://app.notion.com/p/424c68f5db4c816d9a5ae61032342277">DEC-UI-002 — UI·검색·즐겨찾기 확정 결정 — v1.0</mention>. | HISTORY_ONLY | DATA-HERO-NAME-001; DEC-UI-002 | NON_REQUIREMENT | 참조 문서 기록 |
+2026-12-04 독립 원문 재대조: UI Master 언어 충돌 T-06에서 수정 시각 동률 선택 규칙을 확인하여 LOC-P023 note를 정정했다. [조건별 재검사](PLAN-01-SUPERSESSION-RECHECK.md).
