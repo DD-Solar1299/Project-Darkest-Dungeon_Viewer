@@ -1386,3 +1386,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Historical prose audit and review policy
 [Historical prose audit](PLAN-01-INVENTORY-HISTORICAL-PROSE-AUDIT.md): 6 old/current pairs, 503 non-table text lines, 19 exact substring matches, 484 semantic-review lines (includes metadata and nonrequirements). User approved relevant-domain semantic exhaustive review, separate duplicate/conflict registry, historical condition preservation, version management and inventory completion before implementation. No automatic all-pairs comparison, no technical execution claim. Historical semantic review remains open.
+
+## Historical Hero common prose row review
+[132 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-HERO.md): 100 retained, 3 relocated, 3 superseded, 7 partial, 3 unresolved, 16 nonrequirements. Historical Draft has mixed approval evidence; individual approval links remain to refine. Partial wording gaps not confirmed global omissions. Together with viewer 161 provisional row dispositions, 293/484 recorded. No source modification or test.
