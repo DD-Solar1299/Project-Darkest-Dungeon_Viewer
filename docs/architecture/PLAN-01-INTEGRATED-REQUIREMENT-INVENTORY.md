@@ -1362,3 +1362,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## REM-07–09 integrated review checkpoint
 [Review](PLAN-01-REM07-09-INTEGRATED-REVIEW.md), [historical body crosswalk](PLAN-01-REM08-BODY-CROSSWALK.md), [gate definitions/reverse](PLAN-01-REM09-GATE-DEFINITIONS.md). 1340 lexical rows; 10 spelling candidate clusters; no automatic merges. Final semantic denominator and approval pending.
+
+## Row-level enrichment (latest)
+[Row enrichment](PLAN-01-INVENTORY-ROW-ENRICHMENT.md) joins 1392 literal IDs, 997 with direct pass-1 source rows, 850 with candidate AC document rows, 738 both. 52 additional candidates outside original 1340, not automatically accepted. Exact joins only; preserve original inventory as raw index. Source labels in old index can be stale; use linked source manifest pages where available. Remaining 395 without pass-1 source links, 542 without candidate AC row (includes non-requirements); do not treat as missing functions. Priority/version/owner and semantic checks remain open.
