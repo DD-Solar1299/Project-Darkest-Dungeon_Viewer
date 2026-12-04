@@ -37,3 +37,17 @@
 VIEW-P032 원본 보호 근거, HERO-P133/SETTING-P028 SET-10 위임 결정을 판정표에 반영했다. AP-07 문구 정정은 완료했다. AP-01~06은 원문·조항별 전수 확인이 남아 있다.
 
 [독립 검토 및 근거](PLAN-01-CODEX-REVIEW-SUPPLEMENT-2026-12-04.md)
+
+## 2026-12-04 잔여 추적성 재대조 결과
+
+현재 단계 PLAN-01, 종료 판정 OPEN.
+
+- 808개 후보 전부의 행을 생성하고 기존 AC 문서 9개와 재대조했다. 직접 ID 행 736개를 확인했으며 처분별 집계는 직접 행 검토 735, 그룹/언급 16, 개별 AC 연결 미확정 54, v1 제외 2, 번호 공백 1이다. 연결은 후보 근거이며 의미 승인 또는 시험 통과를 뜻하지 않는다.
+- 원문 미연결 237개 중 45개 문서 URL을 회수해 인벤토리에 반영했다. 전체 1,392개 중 문서 위치 연결 1,200개, 미연결 192개다. 192개를 ID·유형별로 기록했다.
+- 범위 검토 42개를 재처리했다. REPORT 현행 원문에서 RPT26개의 v1 제외/v2 Proposed를 직접 확인했다. EXP-CUR10/QUIRK6은 기준선에 따라 전용 상세 v2, v1 필수 데이터 참조 유지로 기록했다.
+- 대체24/제외2 전부의 역사행을 재검사표에 보존했다. Vector, GIF, TXT/JSON, Build 책임, 관계 자동 생성 등의 변경과 유지 조건을 명시했다. 나머지 복합 조건의 개별 AC 의미 대조는 OPEN이다.
+- 기술 검증 참조가 없는 행은 적용성 검토 대기다. 실제 실행 상태 NOT_RUN. 조항별 의미 전수 검토, 미연결 원문192개, 개별 AC54개와 TV 적용성 검토가 PLAN-01 종료 전 남아 있다.
+
+[808개 후보 AC·TV 표](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/docs/plan-01-traceability/docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md)
+[원문 및 범위 처분표](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/docs/plan-01-traceability/docs/architecture/PLAN-01-SOURCE-SCOPE-RECONCILIATION.md)
+[대체·제외 26행 재검사](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/docs/plan-01-traceability/docs/architecture/PLAN-01-SUPERSESSION-RECHECK.md)
