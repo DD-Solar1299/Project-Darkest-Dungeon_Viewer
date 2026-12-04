@@ -1,0 +1,1358 @@
+# Integrated requirement inventory — REM-06 draft
+Original IDs preserved; literal union, not semantic feature denominator. Prefix classification provisional; no alias merge without source confirmation. Table excerpt first occurrence is not necessarily latest. Source links and full clauses in input manifests. Priority, exact AC/TV, version and semantic owner unresolved per item unless original explicitly states them. v2 scope follows baseline; HERO codex retained. FAV004 absent; HERO-VIS originals unresolved.
+{"AC":109,"requirement/reference candidate":971,"excluded-v1 candidate":53,"decision/audit":54,"data evidence":17,"verification/planning":106,"NFR":15,"scenario":15}
+| ID | Candidate type/scope | Evidence | Source references | Source excerpt | Distinct evidence rows | Verification |
+|---|---|---|---|---|---|---|
+| AC-G01 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G01  /  CORE/COM-X09  /  원본 조회·편집·출력  /  원본 및 Save 불변, Workspace만 변경  /  | 1 | NOT_RUN |
+| AC-G02 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G02  /  DS/COM-X01/11  /  복수 출처 및 삭제·실패  /  정상 출처 유지, 오래된 결과·오류 구분  /  | 1 | NOT_RUN |
+| AC-G03 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G03  /  DATA/COM-X02/03  /  동일 ID·미지원 필드  /  출처별 후보 유지, 원문 보존  /  | 1 | NOT_RUN |
+| AC-G04 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G04  /  VIEW-COM/COM-X06  /  검색·정렬·Pin  /  선택 출처 유지 및 재조회  /  | 1 | NOT_RUN |
+| AC-G05 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G05  /  NAV/COM-X04/07  /  관계 이동·복귀  /  근거 있는 대상만 이동, 미구현 안내, 이전 상태 복원  /  | 1 | NOT_RUN |
+| AC-G06 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G06  /  UI  /  로딩·빈 결과·오류·종료  /  상태 구분, 미저장 확인, 저장 실패 종료 보류  /  | 1 | NOT_RUN |
+| AC-G07 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G07  /  HL/HV/HB/HD/HS/HSET  /  영웅 6개 소분류  /  원문 AC 적용, 스킬 범위·가상 변경·전용 편집 분리  /  | 1 | NOT_RUN |
+| AC-G08 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G08  /  CV-01\~15  /  도감 조회  /  실제 필드·출처·관계, 누락/실패 구분  /  | 1 | NOT_RUN |
+| AC-G09 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G09  /  CSET-001\~024  /  범용 편집  /  전문 설정 중복 없음, 미확인 필수 규칙 출력 차단  /  | 1 | NOT_RUN |
+| AC-G10 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G10  /  LOC/COM-X05  /  번역 생성·수정  /  보호 토큰·정상 복수 대사 보존, 후보 자동 적용 금지  /  | 1 | NOT_RUN |
+| AC-G11 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G11  /  WORK/MB-01\~20  /  저장·병합·재검증  /  입력 불변, 정상본 보호, 중복 등록 방지, 변경 후 재검증  /  | 1 | NOT_RUN |
+| AC-G12 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G12  /  MOD  /  설치 모드 관리  /  내부 계획과 실제 적용 구분, 충돌 근거  /  | 1 | NOT_RUN |
+| AC-G13 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G13  /  DOC-001\~007  /  문서 출력  /  PPTX/XLSX/DOCX/TXT, 내용 일관성·한글·누락 표시·실패 보호  /  | 1 | NOT_RUN |
+| AC-G14 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G14  /  MCP/COM-X10  /  외부 AI  /  기본 OFF, 권한 없는 변경 거부, 승인 및 revision 충돌 처리  /  | 1 | NOT_RUN |
+| AC-G15 | AC | table evidence | 2026-12-03 — SDD v1 공통 수락 기준 및 종료 검사 |  /  AC-G15  /  COM-X12/TEST  /  검증 기록  /  ID·입력·기대·실제·증거·결과 기록, 미실행 통과 금지  /  | 1 | NOT_RUN |
+| AC-MB-01 | AC | reference only | 2026-12-03 — 모드 생성 개별 AC 매핑 종료 | <mention url="https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351">SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0</mention> MB-01\~20 → AC-MB-01\~20 전수 매핑 완료(20/20). 정상/실패/예외 기준 및 기존 MB-AC 참조 기록. 모드 생성 Clarify 종료 권장, Plan 착수 가능. 모든 테스트 미실행. 프로젝트 전체의 나머지 Confirmed 24개 SDD 문서 및 참조 원문의 개별 ID 전수 매핑은 이번 모드 생성 범위에서 수행하지 않았으므로 전체 Clarify 종료 판정은 기존 조건부 유지. | 1 | NOT_RUN |
+| ADV-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD | 1 | NOT_RUN |
+| ADV-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD | 1 | NOT_RUN |
+| ADV-003 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD | 1 | NOT_RUN |
+| ADV-004 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD | 1 | NOT_RUN |
+| API-COM-001 | requirement/reference candidate | reference only | 2026-12-03 — 모드 생성 연동 Plan; 기준 문서; 2026-12-03 — FIN-03/07 종료 및 인계 | ModCreationService 단일 구현, Workspace/Relation/Validation/Navigation/Export 재사용. 상세 계약 <mention url="https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def">API-COM-001 — 공통 Viewer Service 계약 — v1.0</mention>. 도감 설정·영웅 설정·스킨·번역 연동, 후속 대분류 확장. Plan 초안. | 5 | NOT_RUN |
+| B-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-01  /  Data Sources  /  최초 실행 시 네 가지 데이터 출처 전체 선택.  /  | 2 | NOT_RUN |
+| B-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-02  /  Data Sources  /  마지막 적용 선택값 저장 및 재시작 시 복원.  /  | 2 | NOT_RUN |
+| B-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-03  /  Data Sources  /  전체 해제 허용. 빈 결과 및 출처 선택 안내 표시.  /  | 2 | NOT_RUN |
+| B-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-04  /  Data Sources  /  완료 버튼 클릭 시 일괄 적용. 취소 시 기존 적용값 유지.  /  | 2 | NOT_RUN |
+| B-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-05  /  Workspace  /  대표 상태 표시 우선순위: 오류 → 작업 진행 → 저장 필요 → 완료 → 대기.  /  | 2 | NOT_RUN |
+| B-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-06  /  Error  /  동일 오류 원인이 재검사 또는 관련 작업 성공으로 해소되었을 때 해결 처리.  /  | 2 | NOT_RUN |
+| B-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-07  /  Error  /  로그 삭제와 오류 해결 상태 분리. 로그 삭제만으로 미해결 오류 개수 감소하지 않음.  /  | 2 | NOT_RUN |
+| B-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-08  /  Back  /  최근 방문 기록 최대 100개, 초과 시 가장 오래된 기록 제거.  /  | 2 | NOT_RUN |
+| B-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  B-09  /  Back  /  삭제된 데이터 상세 화면 대신 해당 목록 화면으로 이동.  /  | 2 | NOT_RUN |
+| C-01 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-01  /  명칭  /  사이드바 대분류는 데이터 파일로 통일. Data Sources는 데이터 출처 및 공통 필터 기술 용어로 유지.  /  | 2 | NOT_RUN |
+| C-02 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-02  /  명칭  /  대분류는 도감으로 통일. 영웅 도감과 구분.  /  | 2 | NOT_RUN |
+| C-03 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-03  /  내보내기  /  데이터 파일 > 모드 내보내기(Custom Mod)와 도구 > 내보내기(Excel, PPT, TXT, Word)를 구분.  /  | 2 | NOT_RUN |
+| C-04 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-04  /  Workspace / 모드 생성  /  Workspace Copy는 복사·편집·저장·변경 이력 관리, 모드 생성은 작업 데이터 구성·검증·메타데이터 관리, 모드 내보내기는 결과물 생성 담당.  /  | 2 | NOT_RUN |
+| C-05 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-05  /  경로 관리  /  설정에서 경로 자동 탐지·등록·변경·삭제. 데이터 파일에서 등록 경로 확인·파일 조회·스캔·갱신 및 설정 바로가기. 유효성 검사는 공통 백엔드 사용.  /  | 2 | NOT_RUN |
+| C-06 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-06  /  Sidebar  /  펼침 상태에서 대분류 클릭 시 소분류 펼침 고정, 재클릭 시 접기 및 고정 해제. 접힘 상태에서 대분류 아이콘 클릭 시 해당 대분류 목록 화면으로 이동.  /  | 2 | NOT_RUN |
+| C-07 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-07  /  필터  /  공통 Data Sources 필터와 모드 관리 독립 필터 분리. 홈 카드 클릭 시 해당 조건을 모드 관리에 전달하며 이후 독립 필터 변경은 공통 필터에 영향 없음.  /  | 2 | NOT_RUN |
+| C-08 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-08  /  Records  /  현재 화면의 검색·필터 결과 개수 / 해당 조회 범위의 전체 개수. 화면별 레코드 유형에 따라 집계. 모드 관리는 독립 필터 기준.  /  | 2 | NOT_RUN |
+| C-09 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-09  /  Workspace 분류  /  기존 네 가지 원본 데이터 소스 유지. 원본 출처와 작업 상태를 분리하고 Workspace는 독립 작업 영역으로 관리. 원본 READ ONLY, 복사본 EDITABLE.  /  | 2 | NOT_RUN |
+| C-10 | decision/audit | table evidence | UI; RES-04 경로 정책 정합화 |  /  C-10  /  경로  /  Source Path / Workspace Path / Export Path 분리. 프로그램 폴더 내부 Export/ 폴더를 생성하여 Export Path로 사용.  /  | 2 | NOT_RUN |
+| CFG-01 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | COM2, UI, BASELINE | 2 | NOT_RUN |
+| CFG-02 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위; 2026-12-03 — FIN 승인 정리; Clarify 보완 추천 — 데이터 파일; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02) | EDIT, UI, DS | 5 | NOT_RUN |
+| CFG-03 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | LOC-OLD, UI | 2 | NOT_RUN |
+| CFG-04 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | UI | 2 | NOT_RUN |
+| CFG-05 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | UI | 1 | NOT_RUN |
+| CFG-06 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | UI | 2 | NOT_RUN |
+| CFG-07 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | UI | 2 | NOT_RUN |
+| CFG-08 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | UI | 1 | NOT_RUN |
+| CFG-09 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 목적 및 적용 범위 | HERO-DATA, UI | 2 | NOT_RUN |
+| CG-R01 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R01  /  내부 Program Guide / Help: 시작·Source 경로·Sidebar·검색/정렬/필터·Viewer·Workspace/Custom Mod·Import/복사·경로/오류·번역기·사용자 커스텀·단축키  /  해당 주제별 가이드 조회 가능  /  | 1 | NOT_RUN |
+| CG-R02 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R02  /  화면/기능별 가이드 확장, 이미지/GIF/동영상/외부 링크 추가 가능  /  각 유형의 콘텐츠 추가 및 표시 지원  /  | 1 | NOT_RUN |
+| CG-R03 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R03  /  사용자 프로그램 이미지 리소스 선택/교체, 사용자 UI 설정 저장 및 기본값 복원, 원본/사용자 리소스 분리  /  사용자 이미지 적용·저장·복원 후 배포 원본 불변  /  | 1 | NOT_RUN |
+| CG-R04 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R04  /  Settings에서 사용자 단축키 전체 ON/OFF  /  OFF에서 등록된 사용자 단축키 실행 안 됨; OS/기본 편집 키 유지(K16)  /  | 1 | NOT_RUN |
+| CG-R05 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R05  /  언어 파일 등록/불러오기/목록/선택 및 원문·번역 결과 확인  /  UI 언어 파일은 최신 L01–12 JSON UTF-8 적용, 게임 번역은 L13–27 및 REQ-LOC-001 담당; TXT UI 형식은 이전 기록으로 보존  /  | 1 | NOT_RUN |
+| CG-R06 | requirement/reference candidate | table evidence | RES-04 경로 정책 정합화 |  /  CG-R06  /  즐겨찾기 메뉴/화면 및 개별 데이터, 전용 화면 전체/메뉴·화면/개별 데이터 탭, 재클릭 해제  /  T09/10 및 DEC-UI-002 유지; FAV004 원문 미확보로 임의 의미 부여 금지  /  | 1 | NOT_RUN |
+| CL-01 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-01  /  Data Sources, 영웅 식별, 기준 리소스, 실제 적용 파일  /  실제 기본·DLC·모드 영웅 파일 사례 및 출처  /  | 2 | NOT_RUN |
+| CL-02 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-02  /  영웅별 팔레트 범위, 폴더명, 보호 슬롯, 로드 순서  /  게임 적용 사례 및 슬롯 테스트  /  | 2 | NOT_RUN |
+| CL-03 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-03  /  Spine 버전·파서·Runtime·참조·병합 호환성  /  정상·누락·커스텀 사례별 검사 결과  /  | 2 | NOT_RUN |
+| CL-04 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-04  /  FX 제공자, 세트 일관성, 우선순위 및 실제 게임 적용  /  충돌 및 재생 테스트  /  | 2 | NOT_RUN |
+| CL-05 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-05  /  병합 경로, 참조 수정, 무결성, 링크 및 경로 안전  /  정상·실패·경계 테스트  /  | 2 | NOT_RUN |
+| CL-06 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-06  /  구성 저장·복원, staging, 메타데이터, Export·백업·복구  /  복원 및 장애 테스트, 게임 인식 결과  /  | 2 | NOT_RUN |
+| CL-07 | decision/audit | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  CL-07  /  기존 소스 라이선스·재사용 범위, 공통 서비스 계약, 지원 환경 및 성능  /  라이선스 근거, 인터페이스 확인, 측정 기준  /  | 2 | NOT_RUN |
+| COM-AC01 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC01  /  동일 ID 복수 출처 조회  /  정확 참조 또는 후보 반환, 임의 병합 없음  /  | 2 | NOT_RUN |
+| COM-AC02 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC02  /  경로 하나 오류 후 스캔  /  정상 출처 조회 유지, 오류 구분  /  | 2 | NOT_RUN |
+| COM-AC03 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC03  /  검색 범위/언어 변경  /  해당 scope 및 출처 유지, fallback 근거 표시  /  | 2 | NOT_RUN |
+| COM-AC04 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC04  /  관계 대상 미구현/복귀  /  잘못된 이동 금지, 이전 상태 복원  /  | 2 | NOT_RUN |
+| COM-AC05 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC05  /  원본 쓰기/경로 이탈 요청  /  거부 및 원본 해시 불변  /  | 2 | NOT_RUN |
+| COM-AC06 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC06  /  Drop 충돌/부분 실패  /  기존 파일 보존, 항목별 결과, 정상본 보호  /  | 2 | NOT_RUN |
+| COM-AC07 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC07  /  오래된 revision/중복 승인  /  충돌 거부, 중복 적용 없음  /  | 2 | NOT_RUN |
+| COM-AC08 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC08  /  필수 검증 실패/미승인 Export  /  출력 차단  /  | 2 | NOT_RUN |
+| COM-AC09 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC09  /  UI와 MCP 동일 조회  /  동일 record\_id/source/value/evidence, 권한 차이만 적용  /  | 2 | NOT_RUN |
+| COM-AC10 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC10  /  MCP OFF/연결 실패  /  외부 호출 거부, UI 독립 작동  /  | 2 | NOT_RUN |
+| COM-AC11 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC11  /  지원 문서 형식 출력  /  PPTX/XLSX/DOCX/TXT 일관성, 원본 불변  /  | 2 | NOT_RUN |
+| COM-AC12 | AC | table evidence | API; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  COM-AC12  /  누락/파싱 실패/미지원  /  별도 상태, 가짜 값 없음  /  | 2 | NOT_RUN |
+| COM-X01 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X01  /  Source/Scanner: 등록 경로, 상대 경로, DLC/feature/mode 문맥 보존  /  같은 이름의 파일이 다른 출처에 있어도 구분  /  | 2 | NOT_RUN |
+| COM-X02 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X02  /  Parser/Index: 원문 및 근거, 유형별 정규화, 오류 보존  /  미지원 필드를 추측하지 않고 부분 결과 표시  /  | 2 | NOT_RUN |
+| COM-X03 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X03  /  RecordRef: entity\_type, record\_id, data\_id, source, source\_mod\_id, revision 참조  /  동일 ID 복수 후보를 임의 병합하지 않음  /  | 2 | NOT_RUN |
+| COM-X04 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X04  /  Relation Index: 직접 관계, 역참조, 근거 및 사용자/AI 관계 분리  /  미확인 관계로 자동 이동하지 않음  /  | 2 | NOT_RUN |
+| COM-X05 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X05  /  Localization: 언어 선택, ID fallback, 원문/사용자 표시값 분리  /  번역 누락과 파싱 실패 구분  /  | 2 | NOT_RUN |
+| COM-X06 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X06  /  검색/필터/정렬/Pin/Favorite 공통 동작  /  출처별 레코드 상태 유지, 화면별 필터 허용  /  | 2 | NOT_RUN |
+| COM-X07 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X07  /  NavigationService/RouteRegistry/NavigationContext  /  메뉴 재배치 후에도 정확한 레코드 이동 및 복귀 상태 복원  /  | 2 | NOT_RUN |
+| COM-X08 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X08  /  공통 상세/설명/Raw/Related/FileRef 표시  /  데이터 없음, 오류, 미검증, 미지원 구분  /  | 2 | NOT_RUN |
+| COM-X09 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X09  /  Workspace/Validation/Export 공통 경계  /  원본 불변, 명시 승인 없는 덮어쓰기 금지, 필수 오류 출력 차단  /  | 2 | NOT_RUN |
+| COM-X10 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X10  /  UI/MCP 동일 서비스 및 권한  /  MCP 기본 OFF, 조회와 변경 승인 분리, revision 충돌 거부  /  | 2 | NOT_RUN |
+| COM-X11 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X11  /  변경 감지 및 Index refresh  /  수정 대상만 재조회 가능한 구조, 오래된 결과 표시  /  | 2 | NOT_RUN |
+| COM-X12 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 대분류 공통 요구사항 확장 초안 — 2026-12-03 |  /  COM-X12  /  검증 근거와 상태  /  폴더 확인/파일 파싱/엔진 동작/구현 테스트를 독립 기록  /  | 2 | NOT_RUN |
+| COMMON-HERO-001 | requirement/reference candidate | reference only | 기준 문서; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02); 2026-12-03 — 현행 요구사항 정합화 / 설계 보류; 대분류 공통 요구사항 확장 초안 — 2026-12-03; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-09/12); 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12) | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention> | 12 | NOT_RUN |
+| CSET-001 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-12-03 — 상세 요구사항 승인 및 연동 정합화; 목적 및 승인 범위; 상세 요구사항 |  /  CSET-001  /  유형 탐색  /  Index/파일  /  유형·지원 수준·출처 표시  /  분류 목록; 미분류 보존  /  P0  /  | 4 | NOT_RUN |
+| CSET-002 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-002  /  신규 생성  /  유형/ID  /  확인된 등록 규칙 적용  /  Workspace 신규 레코드  /  P0  /  | 2 | NOT_RUN |
+| CSET-003 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-003  /  복사 수정  /  원본 레코드  /  선택 범위 복사  /  원본 불변·변경본  /  P0  /  | 2 | NOT_RUN |
+| CSET-004 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-004  /  템플릿  /  검증된 예시  /  필수 필드 안내  /  초안; 미확인 기본값 금지  /  P0  /  | 2 | NOT_RUN |
+| CSET-005 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-005  /  필드 편집  /  지원 스키마  /  타입·범위 검사  /  변경값  /  P0  /  | 2 | NOT_RUN |
+| CSET-006 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-006  /  Raw 편집  /  텍스트  /  원문 비교·구문 검사  /  미지원 필드 보존  /  P0  /  | 2 | NOT_RUN |
+| CSET-007 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-007  /  가져오기  /  외부 파일  /  공통 Import; Skip+알림  /  보관본/Workspace  /  P0  /  | 2 | NOT_RUN |
+| CSET-008 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-008  /  사용자 분류  /  유형 정의  /  내부 분류 등록  /  게임 지원으로 오인 금지  /  P1  /  | 2 | NOT_RUN |
+| CSET-009 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-009  /  ID 검사  /  ID/출처/유형  /  중복 후보 검사  /  근거 및 충돌 후보  /  P0  /  | 2 | NOT_RUN |
+| CSET-010 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-010  /  참조 연결  /  참조 ID  /  관계 서비스 조회  /  해결/누락/미확인 구분  /  P0  /  | 2 | NOT_RUN |
+| CSET-011 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-011  /  Localization  /  키/언어  /  공통 번역 기능 호출  /  언어별 변경본  /  P0  /  | 2 | NOT_RUN |
+| CSET-012 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-012  /  리소스  /  파일/경로  /  참조 또는 복사 구분  /  누락/경로 검사  /  P1  /  | 2 | NOT_RUN |
+| CSET-013 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-013  /  게임 규칙  /  설정값  /  확인된 Override만 지원  /  변경본; 미검증 표시  /  P1  /  | 2 | NOT_RUN |
+| CSET-014 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-014  /  누락 보완  /  검증 이슈  /  기존 참조 연결 또는 신규 제작  /  해결 후보  /  P0  /  | 2 | NOT_RUN |
+| CSET-015 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-015  /  변경 비교  /  원본/변경본  /  공통 Diff  /  추가/삭제/수정 표시  /  P0  /  | 2 | NOT_RUN |
+| CSET-016 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-016  /  저장 복구  /  편집 상태  /  W-01\~26 재사용  /  저장본/복구 초안 구분  /  P0  /  | 2 | NOT_RUN |
+| CSET-017 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-017  /  개별 검증  /  Workspace  /  구문/필수/참조 검사  /  오류·경고·미확인  /  P0  /  | 2 | NOT_RUN |
+| CSET-018 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-018  /  도움말  /  필드/유형  /  근거 있는 예시  /  규격/출처/한계  /  P1  /  | 2 | NOT_RUN |
+| CSET-019 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-019  /  기본 메타  /  이름/목적/버전  /  공통 메타 편집  /  초안 메타  /  P0  /  | 2 | NOT_RUN |
+| CSET-020 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-12-03 — 상세 요구사항 승인 및 연동 정합화; 상세 요구사항 |  /  CSET-020  /  자동 등록  /  저장 Workspace  /  중복 없이 작업 목록 갱신  /  모드 생성에서 조회  /  P0  /  | 3 | NOT_RUN |
+| CSET-021 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-021  /  수정 요청  /  이슈/레코드/Workspace  /  문맥 유지 이동  /  수정 후 재검증 요청  /  P0  /  | 2 | NOT_RUN |
+| CSET-022 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-022  /  직접 Export  /  검증 Workspace  /  데이터 파일 > 모드 내보내기 전달  /  최종 검증 요청  /  P0  /  | 2 | NOT_RUN |
+| CSET-023 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-023  /  지원 한계  /  미지원 규칙  /  지원 수준 구분  /  필수 미확인 출력 차단  /  P0  /  | 2 | NOT_RUN |
+| CSET-024 | excluded-v1 candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 상세 요구사항 |  /  CSET-024  /  전문 설정 연결  /  전용 담당 데이터  /  공통 이동 서비스 호출  /  중복 편집기 없음  /  P0  /  | 2 | NOT_RUN |
+| CUR-001 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-001  /  Curio ID  /  Name, ID, Localization, Source, Raw Data  /  기본 정보  /  | 1 | NOT_RUN |
+| CUR-002 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-002  /  Dungeon  /  던전별 골동품 조회  /  Curio 목록  /  | 1 | NOT_RUN |
+| CUR-003 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-003  /  Interaction Item  /  사용 가능 아이템별 Curio 조회  /  Item → Curio  /  | 1 | NOT_RUN |
+| CUR-004 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-004  /  Game Type / Viewer Category  /  원본 유형과 프로그램 편의 분류 구분  /  유형 필터  /  | 1 | NOT_RUN |
+| CUR-005 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-005  /  Curio + Item  /  상호작용 조건·결과, Loot, Buff, Debuff, Effect  /  상호작용 상세  /  | 1 | NOT_RUN |
+| CUR-006 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-006  /  Curio ID  /  관련 Dialogue / Localization 조회  /  대사  /  | 1 | NOT_RUN |
+| CUR-007 | excluded-v1 candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  CUR-007  /  관련 Quirk  /  강제/특별 상호작용과 행동 조건 표시  /  Quirk ↔ Curio  /  | 1 | NOT_RUN |
+| CV-01 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-12-03 — CL-A 권장 처리 결과; 2026-12-03 — CL-A 권장 처리 및 현행 기준 | UI, VIEW-COM, BASELINE | 3 | NOT_RUN |
+| CV-02 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-03 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-04 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-05 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-06 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-07 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-08 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-09 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-10 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-11 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-12 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-13 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-14 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| CV-15 | excluded-v1 candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | BASELINE  /  v2 excluded | 1 | NOT_RUN |
+| D-01 | decision/audit | table evidence | LIST |  /  D-01  /  HL-006  /  장신구는 확인된 관련 레코드 수, 버프·디버프는 전투 스킬 전체에서 참조하는 고유 효과/버프 레코드를 유형별 집계, 대사는 고유 대사 항목 수, 스킨은 확인된 팔레트/스킨 수. 중복 참조 제외. 능력치는 기본 1레벨 기준, DMG는 최소·최대 평균으로 정렬. 불완전 집계는 미확인 표시.  /  | 1 | NOT_RUN |
+| D-02 | decision/audit | table evidence | LIST |  /  D-02  /  HL-006  /  기본 이름 오름차순, 정순/역순 지원. 동률은 이름→ID→출처→레코드 식별자 순으로 고정. 누락값은 양방향 모두 마지막, 실제 0과 구분.  /  | 1 | NOT_RUN |
+| D-03 | decision/audit | table evidence | LIST |  /  D-03  /  HL-003\~007  /  동일 ID라도 출처 및 모드별 별도 항목 유지. 중복 시 출처·모드명 표시. 자동 병합 및 임의 Override 금지.  /  | 1 | NOT_RUN |
+| D-04 | decision/audit | table evidence | LIST |  /  D-04  /  HL-007  /  사용자가 Save 슬롯을 선택하면 해당 슬롯의 현재 보유 영웅 클래스만 필터링. 사망·해고·과거 기록 제외. 동일 클래스 복수 보유는 목록 중복 생성하지 않음. 출처 불명은 미확인으로 표시하고 임의 연결 금지. 파싱 실패 시 오류 및 필터 해제 선택 제공. Save는 읽기 전용.  /  | 1 | NOT_RUN |
+| D-05 | decision/audit | table evidence | LIST |  /  D-05  /  HL-008  /  Pin은 목록 상단 고정, 고정 그룹 내부도 현재 정렬 적용. 검색·필터 적용 대상이며 재실행 후 유지. 해제 시 일반 정렬 복귀.  /  | 1 | NOT_RUN |
+| D-06 | decision/audit | table evidence | LIST |  /  D-06  /  HL-008  /  개별 영웅 항목과 카드에서 즐겨찾기 등록·해제, 상태 동기화. 기존 공통 즐겨찾기 개별 데이터 탭에서 조회. Pin과 독립, 출처별 관리.  /  | 1 | NOT_RUN |
+| D-07 | decision/audit | table evidence | LIST |  /  D-07  /  HL-003, HL-005  /  표시 이름은 현재 언어 Localization 우선, 누락 시 ID. 검색은 현재 언어·영어·ID·등록된 기본 이름 및 별칭·사용자 편집 표기 포함, 대소문자 무시 및 부분 일치. 임의 별칭 생성 금지.  /  | 1 | NOT_RUN |
+| D-08 | decision/audit | table evidence | LIST |  /  D-08  /  HL-002, HC-002  /  서 있는 이미지→Hero Viewer 렌더→공통 대체 이미지 순. 실패 안내 및 다른 데이터 조회 유지. 카드 배경은 guild header→기본 배경.  /  | 1 | NOT_RUN |
+| D-09 | decision/audit | table evidence | LIST |  /  D-09  /  HL-001  /  충분한 화면 폭에서 기본 6열, 좁은 화면은 카드 가독성을 유지하도록 열 수 축소. 횡스크롤 모드는 사용자 선택 유지.  /  | 1 | NOT_RUN |
+| D-10 | decision/audit | table evidence | LIST |  /  D-10  /  HC-001\~003  /  이름 체크 시 현재 카드 이름 강조 및 배경 표시 활성화. 이후 배경 토글로 독립 숨김 가능. 이름 해제 시 강조 제거, 다른 카드에 전파 금지. 이름·이미지·경로 표시 독립 유지.  /  | 1 | NOT_RUN |
+| D-11 | decision/audit | table evidence | LIST |  /  D-11  /  HC-006  /  기존 Custom 바로가기를 영웅 설정으로 연결. 영웅 뷰어·구성·도감·스킨·설정 모두 선택 레코드 및 출처 유지. 미구현 목적지는 비활성화하고 안내. 복귀 시 검색·필터·정렬·보기 모드·스크롤·선택 상태 복원.  /  | 1 | NOT_RUN |
+| D-12 | decision/audit | table evidence | LIST |  /  D-12  /  HC-007  /  전체 모드 또는 해당 영웅 관련 파일 및 확인된 필수 의존 파일 복사 선택. 복사 전 목록·출처·대상·누락 의존성 표시. Base Game 전체 복사는 제공하지 않고 관련 파일 복사만 허용. 추측 의존성 복사 금지. 성공 시 Workspace 영웅 설정으로 연결, 미구현 시 복사 결과 표시.  /  | 1 | NOT_RUN |
+| D-13 | decision/audit | table evidence | LIST |  /  D-13  /  HC-007  /  기본 기존 파일 유지·신규 충돌 파일 Skip·결과 통지. 명시 승인 없는 덮어쓰기 금지. 성공·Skip·실패 구분 및 실패 파일 재시도 제공. 원본 불변, Export 별도 실행.  /  | 1 | NOT_RUN |
+| DATA-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/418c68f5db4c8120805ec33a3a862dad">DATA-001 — 공통 데이터 모델 — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention> | 1 | NOT_RUN |
+| DATA-002 | requirement/reference candidate | reference only | 수락 기준 (초안) | - <b>실파일 파싱 입력.</b> 정보/아트는 기술 <code>.id</code>로 연결하고 정보 쪽 <code>.level</code>을 보존한다. <code>.effect</code>·<code>.buff_ids</code>는 복수 참조를 각각 저장한다. DLC의 중첩 경로와 Workshop 숫자형 아이콘 키를 확인했다. 입력값 및 출처 예외는 <mention url="https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0">DATA-002 — 게임 파일 구조 및 Parser 입력 — v1.0</mention> 참조. | 1 | NOT_RUN |
+| EL-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-01  /  홈의 커뮤니티/모드/Patreon 그룹 및 사용자 정의 링크 지원  /  | 2 | NOT_RUN |
+| EL-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-02  /  링크 고유 ID, 표시 이름, URL, 그룹, 활성 여부, 표시 순서, 기본/사용자 출처 관리  /  | 2 | NOT_RUN |
+| EL-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-03  /  추가/수정/삭제/활성화/비활성화 및 순서 변경  /  | 2 | NOT_RUN |
+| EL-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-04  /  기본 링크는 사용자 변경값 또는 숨김 상태로 관리, 배포 기본 리소스를 직접 수정하지 않음  /  | 2 | NOT_RUN |
+| EL-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-05  /  언어별 기본 표시 이름/URL은 UI 언어 리소스에서 제공  /  | 2 | NOT_RUN |
+| EL-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-06  /  사용자 재정의 > 현재 UI 언어 기본값 > 영어 기본값. 사용자 비활성/숨김은 최우선으로 유지하여 대체 링크가 다시 표시되지 않음  /  | 2 | NOT_RUN |
+| EL-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-07  /  기본 URL은 사용자 제공 전까지 미등록, 유효 URL 없는 항목 홈에서 숨김  /  | 2 | NOT_RUN |
+| EL-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-08  /  신규/변경 URL은 HTTP/HTTPS만 허용, 정상 URL 구조 검사. 파일/스크립트 등 다른 스킴 차단  /  | 2 | NOT_RUN |
+| EL-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-09  /  사용자가 클릭할 때만 OS 기본 브라우저로 실행, 앱 실행 시 자동 접속하지 않음  /  | 2 | NOT_RUN |
+| EL-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-10  /  링크 이름과 도메인/URL을 설정 및 Tooltip에서 확인 가능  /  | 2 | NOT_RUN |
+| EL-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-11  /  연결 상태 확인은 선택적 수동 브라우저 열기로 수행, 네트워크 불통만으로 등록 차단하지 않음  /  | 2 | NOT_RUN |
+| EL-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-12  /  브라우저 열기 실패 시 오류 안내, URL 복사 지원, 다른 기능 사용 유지  /  | 2 | NOT_RUN |
+| EL-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-13  /  UI 언어 변경 및 언어 리소스 갱신에도 사용자 추가/변경/숨김/순서 유지  /  | 2 | NOT_RUN |
+| EL-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-14  /  개별 기본 링크 재정의 초기화 또는 전체 기본값 복원. 사용자 링크 삭제 여부 별도 확인  /  | 2 | NOT_RUN |
+| EL-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  EL-15  /  적용 버튼으로 저장, 적용 전 취소 시 기존값 복원. 게임/모드 파일 변경 없음  /  | 2 | NOT_RUN |
+| EXP-CUR-001 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-001  /  지역별 출력  /  상단에 공용 골동품, 폐허 골동품 등 지역 제목 및 지역별 페이지 번호 표시. 카드 내 지역 중복 표기 제외  /  | 1 | NOT_RUN |
+| EXP-CUR-002 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-002  /  출처 및 상태  /  원본, 로컬 모드, 스팀 모드, 커스텀 모드, 편집 결과, 최종 적용 데이터 표시. 출처와 편집/적용 상태는 내부적으로 분리. 모드명, DLC 구분 지원  /  | 1 | NOT_RUN |
+| EXP-CUR-003 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-003  /  Data Status 통합  /  Override, Modified, Added, Conflict, Load Priority를 한 컴포넌트에서 확인. 정상 덮어쓰기와 충돌 구분  /  | 1 | NOT_RUN |
+| EXP-CUR-004 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-004  /  Localization & Dialogue 통합  /  번역 ID, 현재/원본 이름, 번역 상태, 기본 조사 및 아이템 상호작용 대사를 함께 확인  /  | 1 | NOT_RUN |
+| EXP-CUR-005 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-005  /  기본 언어  /  프로그램 설정 언어로 출력  /  | 1 | NOT_RUN |
+| EXP-CUR-006 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-006  /  언어 대체  /  해당 번역 파일이 없으면 영어 출력  /  | 1 | NOT_RUN |
+| EXP-CUR-007 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-007  /  출력물 구분  /  공략형, 상세형, 비교형, 검증형 선택  /  | 1 | NOT_RUN |
+| EXP-CUR-008 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-008  /  기본 템플릿  /  기존 골동품 공략.pptx를 공략형 기본 템플릿으로 지정  /  | 1 | NOT_RUN |
+| EXP-CUR-009 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-009  /  자동 페이지 분할  /  기본 2개 카드 배치, 홀수 종료 및 긴 골동품의 연속 분할 지원  /  | 1 | NOT_RUN |
+| EXP-CUR-010 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  EXP-CUR-010  /  표시 항목 선택  /  이미지, ID, 유형, 출처, DLC, 통합 상태, 통합 번역/대사, 조사/아이템 결과, 관련 기벽, 상세 효과, 누락/참조 오류, 경로, 버전, 출력일 선택  /  | 1 | NOT_RUN |
+| EXPORT-001 | requirement/reference candidate | table evidence | EDIT; 2026-11-28 — 도구(Export) 범위 변경 결정 |  /  EXPORT-001  /  Workspace 변경 데이터  /  개별 데이터, Localization, 사용자 모드, Excel, PowerPoint Export  /  별도 결과 파일  /  | 2 | NOT_RUN |
+| FAV-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2 | 1 | NOT_RUN |
+| FAV-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2  /  group; 004 absent | 1 | NOT_RUN |
+| FAV-003 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2  /  group; 004 absent | 1 | NOT_RUN |
+| FAV-004 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2, UI | 1 | NOT_RUN |
+| FAV-005 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2, UI | 1 | NOT_RUN |
+| FAV004 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | UI | 1 | NOT_RUN |
+| FE-COM-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/418c68f5db4c81008de6df630089c114">FE-COM-001 — AppShell·Toolbar·Sidebar — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> | 1 | NOT_RUN |
+| FIN-01 | requirement/reference candidate | reference only | 2026-12-03 — SDD v1 요구사항 단계 종료 판정 (조건부) | FIN-01\~07 처리 결과 DB 28건: Confirmed 25, 후속 범위 Draft 2, 이전 버전 Deprecated 1. 현행 기능 요구사항 기준선 확정 및 Specify/Clarify 조건부 종료 권장, Plan 진입 가능. 개별 ID별 수락 기준 전수 매핑은 미완료로 Plan 진입 시 우선 확인하며 누락 발견 시 해당 요구사항만 재개한다. 실제 기술 검증·구현·테스트는 미완료. 이전 종료 보류 기록은 당시 이력. 사용자 최종 종료 승인 여부는 별도이며 이번 기록은 판정 및 인계 기준이다. | 1 | NOT_RUN |
+| FIN-03 | requirement/reference candidate | reference only | 2026-12-03 — FIN-03/07 종료 및 인계 | ## 2026-12-03 — FIN-03/07 종료 및 인계 | 1 | NOT_RUN |
+| G-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-01  /  테마  /  밝은 테마 / 어두운 테마 / 시스템 선택  /  | 2 | NOT_RUN |
+| G-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-02  /  기본 테마  /  어두운 테마  /  | 2 | NOT_RUN |
+| G-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-03  /  테마 적용  /  변경 즉시 화면 반영, 적용 버튼으로 영구 저장  /  | 2 | NOT_RUN |
+| G-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-04  /  시작 화면  /  기본 홈, 설정에서 홈 / 마지막 화면 선택  /  | 2 | NOT_RUN |
+| G-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-05  /  창 상태  /  마지막 창 크기 및 위치 유지, 기억 기본 활성화  /  | 2 | NOT_RUN |
+| G-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-06  /  최대화  /  마지막 최대화 상태 유지, 기억 기본 활성화  /  | 2 | NOT_RUN |
+| G-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-07  /  화면 변경  /  모니터 및 해상도 변경 시 화면 영역에 맞춰 자동 보정  /  | 2 | NOT_RUN |
+| G-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-08  /  UI 배율  /  80\~150%, 10% 단위 선택  /  | 2 | NOT_RUN |
+| G-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-09  /  기본 배율  /  100%  /  | 2 | NOT_RUN |
+| G-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-10  /  UI 애니메이션  /  메뉴 전환 애니메이션 활성화/비활성화 선택, 기본 활성화  /  | 2 | NOT_RUN |
+| G-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-11  /  효과음  /  프로그램 효과음 활성화/비활성화 선택, 기본 비활성화. 게임 사운드 및 영상 재생 설정과 분리  /  | 2 | NOT_RUN |
+| G-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-12  /  설정 저장  /  적용 버튼 클릭 시 영구 저장  /  | 2 | NOT_RUN |
+| G-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-13  /  초기화  /  현재 설정 분류 또는 전체 설정 기본값 복원  /  | 2 | NOT_RUN |
+| G-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  G-14  /  설정 손상  /  정상 백업 복원, 불가능하면 기본값 적용  /  | 2 | NOT_RUN |
+| H-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-01  /  메인 이미지  /  사용자 제공 야영지 이미지, 영웅 캐릭터 제외. PNG/JPG/WebP 지원, 내부 이미지 리소스에서 교체 가능, 기본 정적 이미지. 누락·로드 실패 시 기본 배경, 실패 로그 기록. 실제 파일 제공 대기.  /  | 2 | NOT_RUN |
+| H-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-02  /  이미지 비율  /  Contain 방식, 원본 비율 유지, 잘림·강제 변형 금지, 남는 공간은 배경색 처리. 최대 높이는 와이어프레임에서 결정.  /  | 2 | NOT_RUN |
+| H-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-03  /  게임 버전  /  등록 게임 경로와 실제 설치 파일 검증 기반 검출. 프로그램 버전 및 Steam Build ID와 구분. 실제 검출 파일·파싱 방식은 분석 후 확정.  /  | 2 | NOT_RUN |
+| H-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-04  /  모드 식별  /  출처와 고유 ID 기준 식별. Local Mods 내부 ID, Steam Workshop ID, User Custom Mod ID, Workspace Project ID 사용 방향. 동일 실제 경로 중복 등록은 1회 집계. 구체적 ID 구조 검증 필요.  /  | 2 | NOT_RUN |
+| H-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-05  /  완료 집계  /  프로젝트별 최초 성공 Export 기준 1회 집계. 재Export 성공·실패로 완료 수 증가하지 않음.  /  | 2 | NOT_RUN |
+| H-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-06  /  완료 유지  /  결과물 삭제 및 후속 수정에도 완료 상태 유지. 프로젝트 자체 삭제 시 완료 집계 제외. 결과물 존재 여부 별도 관리.  /  | 2 | NOT_RUN |
+| H-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-07  /  외부 링크  /  사용자 제공 기본 URL 및 사용자 추가·수정·삭제, 활성화, 표시 순서 변경 지원. HTTP/HTTPS 검증, OS 기본 브라우저 실행, 미등록 URL 숨김.  /  | 2 | NOT_RUN |
+| H-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-08  /  언어별 링크  /  프로그램 언어 파일에서 언어별 기본 링크 관리, 사용자 변경·추가 링크는 별도 사용자 설정에 보존. 사용자 설정 → 현재 언어 → 기본 영어 → 유효 링크 없으면 숨김.  /  | 2 | NOT_RUN |
+| H-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  H-09  /  화면 배치  /  컴포넌트 및 정보 우선순위 정의, 실제 이미지·카드·경로 위치는 와이어프레임 단계에서 확정.  /  | 2 | NOT_RUN |
+| HB-001 | requirement/reference candidate | table evidence | BUILD |  /  HB-001  /  영웅 ID·출처·레벨·장비  /  기본 스탯 조회 및 레벨·무기·방어구 단계 가상 변경  /  Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance 및 Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap 저항력 표시; 레벨·무기·방어구 단계 구분  /  P0  /  | 1 | NOT_RUN |
+| HB-002 | requirement/reference candidate | table evidence | BUILD; SDD v1 기능 책임 검사 AUD-D01\~16 |  /  HB-002  /  전투·야영 스킬 및 레벨  /  스킬 선택·레벨 가상 변경 및 조건 조회  /  전투 스킬 사용 가능 아군 1\~4열, 아군/적군 대상 위치, 단일·다중·자신·무작위 등 실제 대상 유형과 레벨 표시; 야영 스킬은 별도 실제 사용 조건 표시  /  P0  /  | 2 | NOT_RUN |
+| HB-003 | requirement/reference candidate | table evidence | BUILD |  /  HB-003  /  장신구 및 클래스 조건  /  일반·전용 장신구 가상 장착  /  전용 조건·효과·관련 링크 표시  /  P0  /  | 1 | NOT_RUN |
+| HB-004 | requirement/reference candidate | table evidence | BUILD |  /  HB-004  /  장신구 세트  /  세트 조건 판정  /  세트 충족 여부 및 효과 표시  /  P0  /  | 1 | NOT_RUN |
+| HB-005 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-005  /  기벽·질병·효과·스킬  /  가상 적용 및 효과 구분  /  현재 적용 효과와 부여 가능 효과 분리; 기절·출혈·중독·표식·이동 등 표시  /  P0  /  | 2 | NOT_RUN |
+| HB-006 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-006  /  기본 스탯 및 가상 구성  /  검증된 조건·효과 기반 계산  /  기본값·최종값 구분, 영웅 뷰어에 최종값·스킬 범위·대상 유형 전달; 미검증 값 명시  /  P0  /  | 2 | NOT_RUN |
+| HB-007 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-007  /  건물·영웅·기벽·효과  /  관련 건물 조회  /  장비/스킬 강화·치료·스트레스 해소, 이용 제한·비용·회복량·조건 중 근거 있는 값 및 링크  /  P1  /  | 2 | NOT_RUN |
+| HB-008 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-008  /  전역/화면별 설정·Hover·클릭  /  설명 토글·짧은/상세 설명·Pin·ESC  /  화면별 설정 우선; Hover 이탈 닫힘, Pin 유지, ESC 닫힘, OFF에서도 클릭 상세 및 관련 링크; 존재하는 수치·조건·지속·범위·출처 표시  /  P1  /  | 2 | NOT_RUN |
+| HB-009 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-009  /  기본/사용자/세이브 모드  /  모드 선택 및 슬롯→클래스→캐릭터 선택  /  동일 클래스 복수 캐릭터 Dropdown, 이름·레벨 및 고유 ID 구분; 별도 사이드바 없음  /  P0  /  | 2 | NOT_RUN |
+| HB-010 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-010  /  세이브 및 게임/모드 정의  /  읽기 전용 조회·가상 복사  /  이름·ID·클래스·레벨·XP·HP·스트레스·장비·스킬·장신구·기벽·질병·효과·스킨·특수 상태 중 추출 가능한 값; 저장값/계산값 구분, 원본 불변, 뷰어 전달  /  P1  /  | 2 | NOT_RUN |
+| HB-U01 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-U01  /  초기 추천표·원본 정보·분석·사용자 선택  /  딜러/탱커(보호)/힐러/스트레스 힐러/서포터(기절·표식·도트) 복수 분류  /  주력·보조·추천 배치 표시, 화면 하단 사용자 역할군 해시태그 지정·저장·재조회; 추천과 공식 원본 구분  /  P1  /  | 2 | NOT_RUN |
+| HB-U02 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-U02  /  원본·분석·사용자 태그  /  출처별 분류 및 사용자 태그 관리  /  원본 불변, 사용자 태그 추가·수정·삭제·저장, 분석 태그 구분  /  P1  /  | 2 | NOT_RUN |
+| HB-U03 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-U03  /  기본 또는 세이브 복사 구성  /  기벽·질병·장신구·장비·스킬·효과·특수 상태 등 가상 구성 저장/불러오기/복사/삭제/공유  /  복수 독립 구성 관리; 공유 Import/Export 및 누락 의존성 표시; Custom Mod와 구분  /  P1  /  | 2 | NOT_RUN |
+| HB-U04 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-U04  /  동일 영웅의 두 구성  /  기본↔사용자 및 사용자↔사용자 구성 비교  /  능력치·저항력·장비·스킬·장신구·기벽·질병·효과 및 차이 표시  /  P1  /  | 2 | NOT_RUN |
+| HB-U05 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HB-U05  /  가상 구성 및 직접 수치 입력  /  일반 계산 모드와 별도 직접 변경 모드  /  정상 계산값과 직접 변경값 구분, 직접 변경값 초기화 및 정상 계산 모드 복귀 가능, 원본·실제 모드 불변  /  P1  /  | 2 | NOT_RUN |
+| HC-001 | requirement/reference candidate | table evidence | LIST |  /  HC-001  /  선택 영웅  /  큰 상세 팝업. 이름 체크 시 강조 효과 및 Card 배경 표시, 현재 열린 카드에만 적용  /  | 1 | NOT_RUN |
+| HC-002 | requirement/reference candidate | table evidence | LIST |  /  HC-002  /  이미지 리소스  /  \{HeroID\}\_guild\_header.png 배경, 없으면 기본 배경  /  | 1 | NOT_RUN |
+| HC-003 | requirement/reference candidate | table evidence | LIST |  /  HC-003  /  표시 설정  /  영웅 이름, 배경, 이미지, 경로 각각 표시 토글  /  | 1 | NOT_RUN |
+| HC-004 | requirement/reference candidate | table evidence | LIST |  /  HC-004  /  기본 능력치  /  Max HP, DMG, Protection, DODGE, SPD, ACC, CRIT, Virtue Chance  /  | 1 | NOT_RUN |
+| HC-005 | requirement/reference candidate | table evidence | LIST |  /  HC-005  /  저항력  /  Stun, Debuff, Move, Blight, Disease, Bleed, Deathblow, Trap. 아이콘 포함 4×2  /  | 1 | NOT_RUN |
+| HC-006 | requirement/reference candidate | table evidence | LIST |  /  HC-006  /  5개 목적지의 선택 레코드·출처 유지, 미구현 안내, 이전 상태 복원  /  | 3 | NOT_RUN |
+| HC-007 | requirement/reference candidate | table evidence | LIST |  /  HC-007  /  복사 범위 미리보기, 기본 Skip, 결과 보고, 설정 연동, 원본 불변  /  | 3 | NOT_RUN |
+| HD-001 | requirement/reference candidate | table evidence | CODEX |  /  HD-001  /  상황별 대사·언어·기본 이름  /  전투·야영·상호작용·이동·소개·강화 대사 조회·검색  /  기본 이름(클래스) 표시, 두 이름 별도 데이터 및 현재 언어 적용; 작성·번역·수정은 설정  /  P0  /  | 1 | NOT_RUN |
+| HD-002 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-002  /  스토리·일지·배경 자료  /  근거 있는 배경 및 일지 조회  /  관련 콘텐츠 설명 및 링크; 영웅 간 기본 관계 생성 없음  /  P0  /  | 2 | NOT_RUN |
+| HD-003 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-003  /  파티 정의·영웅 ID  /  해당 영웅 포함 파티 조회  /  실제 파티 이름 및 구성원, 뷰어 매칭/설정 편집 연동  /  P1  /  | 2 | NOT_RUN |
+| HD-004 | requirement/reference candidate | table evidence | CODEX |  /  HD-004  /  전용 마을 이벤트·건물  /  영입 등 마을 이벤트 및 관련 건물 조회  /  이벤트 이름·설명·발동·진행·결과·보상 중 근거 있는 값, 건물 설명과 링크, 구성과 동일 원본 참조  /  P1  /  | 1 | NOT_RUN |
+| HD-005 | requirement/reference candidate | table evidence | CODEX |  /  HD-005  /  전용 특수 이벤트  /  야영·전투·던전 이벤트를 별도 영역으로 조회  /  이름·설명·발동·진행·결과·보상 중 근거 있는 값 및 관련 링크; 특수 메커니즘과 구분  /  P1  /  | 1 | NOT_RUN |
+| HD-006 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-006  /  이벤트 탐색 결과  /  존재·미존재·실패 구분  /  미존재 영역 숨김, 탐색 실패 별도 표시; 원본·모드 동일 기준  /  P0  /  | 2 | NOT_RUN |
+| HD-007 | requirement/reference candidate | table evidence | CODEX |  /  HD-007  /  전용/관련 데이터 참조  /  더보기 유형별 요약  /  몬스터·보스·인카운터·일지·퀘스트·버프/디버프·효과·아이템·장신구·기벽·질병 등 이름·짧은 요약·링크; 상세 편집 없음  /  P1  /  | 1 | NOT_RUN |
+| HD-U01 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-U01  /  공식 배경 만화 사용자 업로드 또는 지정 폴더 영웅이름.cartoon  /  영웅 매칭 후 내부 저장된 자료 조회  /  등록된 해당 영웅 만화만 표시; 미등록/불일치 구분; 외부 경로 참조 제외; 등록·수정·삭제 설정 담당  /  P1  /  | 2 | NOT_RUN |
+| HD-U02 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-U02  /  사용자가 등록한 영웅 관계  /  공식·데이터·분석·사용자 유형과 근거·설명 연결  /  기본 관계 및 자동 추론 없음; 등록 관계만 표시, 없으면 조회 영역 숨김; 사용자 관계 추가·수정·삭제 지원, 담당 화면은 Plan  /  P1  /  | 2 | NOT_RUN |
+| HD-U03 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-U03  /  콘텐츠 연결 근거  /  전용/관련 콘텐츠 분류  /  근거·유형·요약·링크 표시, 동일 모드 포함만으로 판정 금지; 영웅 간 관계와 별개  /  P2  /  | 2 | NOT_RUN |
+| HD-U04 | requirement/reference candidate | table evidence | CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  HD-U04  /  등록 관계·조회 방식  /  목록 기본 및 관계도 추가 조회  /  동일 등록 관계 데이터 표시, 자동 생성 없음  /  P2  /  | 2 | NOT_RUN |
+| HDATA-001 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-002 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-003 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-004 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-005 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-006 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-007 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-008 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-009 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-010 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-011 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-012 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-013 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HDATA-014 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-015 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA  /  data verification, not feature | 1 | NOT_RUN |
+| HDATA-016 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HERO-001 | requirement/reference candidate | table evidence | HERO; BUILD; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-001  /  기본정보  /  뷰어 REQ-HERO-020, 구성 HB-001, 카드 HC-004\~005  /  대응  /  | 3 | NOT_RUN |
+| HERO-002 | requirement/reference candidate | table evidence | HERO; BUILD; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-002  /  Skill  /  구성 HB-002, 뷰어 REQ-HERO-040\~043/HV-RANGE-001\~003  /  대응  /  | 3 | NOT_RUN |
+| HERO-003 | requirement/reference candidate | table evidence | HERO; BUILD; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-003  /  전용 장신구  /  구성 HB-003  /  대응  /  | 3 | NOT_RUN |
+| HERO-004 | requirement/reference candidate | table evidence | HERO; BUILD; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-004  /  세트  /  구성 HB-004  /  대응  /  | 3 | NOT_RUN |
+| HERO-005 | requirement/reference candidate | table evidence | HERO; CODEX; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-005  /  이벤트  /  도감 HD-004\~005, 설정 HSET-CORE-004  /  대응  /  | 3 | NOT_RUN |
+| HERO-006 | requirement/reference candidate | table evidence | HERO; CODEX; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-006  /  대사  /  도감 HD-001, 설정 HSET-009 후보  /  대응  /  | 3 | NOT_RUN |
+| HERO-007 | requirement/reference candidate | table evidence | HERO; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-007  /  Skin  /  스킨 HS-01, 뷰어 REQ-HERO-030\~033  /  대응  /  | 2 | NOT_RUN |
+| HERO-008 | requirement/reference candidate | table evidence | HERO; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-008  /  Skin 적용  /  스킨 HS-06\~07/20, 뷰어 REQ-HERO-031/050  /  대응  /  | 2 | NOT_RUN |
+| HERO-009 | requirement/reference candidate | table evidence | HERO; CODEX; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-009  /  전용 몬스터  /  도감 HD-007  /  대응  /  | 3 | NOT_RUN |
+| HERO-010 | requirement/reference candidate | table evidence | HERO; BUILD; 2026-12-03 — 현행 SDD 기준 갱신 |  /  HERO-010  /  역할군 메타  /  구성 HB-011 후보, 설정 HSET-001 후보  /  담당 미확정  /  | 3 | NOT_RUN |
+| HERO-DATA-01 | data evidence | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA | 1 | NOT_RUN |
+| HERO-LINK-01 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-01  /  몬스터  /  Viewer의 실제 적 대상 선택, 점유·스탯·저항·리소스 참조, 상세 이동  /  | 1 | NOT_RUN |
+| HERO-LINK-02 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-02  /  장신구/세트  /  구성 장착 조건·효과 조회, 전용 장신구 도감 및 상세 이동  /  | 1 | NOT_RUN |
+| HERO-LINK-03 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-03  /  Effect/Buff  /  스킬·장비·상태 효과 정의 참조, 현재/가능 효과 구분, 역참조  /  | 1 | NOT_RUN |
+| HERO-LINK-04 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-04  /  기벽/질병/성향/미덕  /  영웅 상태·스탯 영향·조건 참조, 검증된 관계 조회  /  | 1 | NOT_RUN |
+| HERO-LINK-05 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-05  /  마을/건물/이벤트  /  강화·이용 조건·비용·회복·전용 이벤트 및 대사 참조  /  | 1 | NOT_RUN |
+| HERO-LINK-06 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-06  /  던전/퀘스트/Encounter  /  영웅 관련 콘텐츠의 직접 근거 조회 및 이동  /  | 1 | NOT_RUN |
+| HERO-LINK-07 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-07  /  골동품/아이템  /  영웅 기벽·효과·상호작용 조건을 근거로 간접 연동 후보; 실제 관계 미검증  /  | 1 | NOT_RUN |
+| HERO-LINK-08 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-08  /  Localization/리소스  /  공통 번역·이미지·애니메이션 참조  /  | 1 | NOT_RUN |
+| HERO-LINK-09 | requirement/reference candidate | table evidence | HERO-DATA |  /  HERO-LINK-09  /  모드 생성/내보내기  /  검증 Workspace 및 의존성 전달, 최종 출력 분리  /  | 1 | NOT_RUN |
+| HERO-NAME-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | HERO-DATA, LOC-OLD, NAME | 1 | NOT_RUN |
+| HERO-NAME-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | NAME | 1 | NOT_RUN |
+| HERO-NAME-003 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | NAME | 1 | NOT_RUN |
+| HERO-NAME-004 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | NAME | 1 | NOT_RUN |
+| HERO-NAME-005 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | NAME | 1 | NOT_RUN |
+| HL-001 | requirement/reference candidate | table evidence | LIST |  /  HL-001  /  기본 6열, 좁은 화면 열 축소, 횡스크롤 전환 및 복귀 상태 유지  /  | 2 | NOT_RUN |
+| HL-002 | requirement/reference candidate | table evidence | LIST |  /  HL-002  /  영웅 이미지  /  서 있는 이미지 우선, 없으면 Hero Viewer 렌더링 결과 사용. Dropdown roster portrait와 구분  /  | 1 | NOT_RUN |
+| HL-003 | requirement/reference candidate | table evidence | LIST |  /  HL-003  /  Localization  /  우측 하단 이름 표시, 누락 시 data\_id 표시  /  | 1 | NOT_RUN |
+| HL-004 | requirement/reference candidate | table evidence | LIST |  /  HL-004  /  영웅 클릭  /  화면 대부분을 차지하는 Hero Card 팝업 호출  /  | 1 | NOT_RUN |
+| HL-005 | requirement/reference candidate | table evidence | LIST |  /  HL-005  /  검색어  /  Localization 이름, 현재 언어 게임 데이터 이름, Hero ID, 기본 고유 이름·별칭, 기본 이름의 언어별 표시 검색. 공통 SearchService의 Hero 범위 사용  /  | 1 | NOT_RUN |
+| HL-006 | requirement/reference candidate | table evidence | LIST |  /  HL-006  /  정렬 조건  /  이름, ID, 공격력·생명력·회피 등 스탯, 관련 장신구, 스킬 버프/디버프, 대사 횟수, 스킨, 역순  /  | 1 | NOT_RUN |
+| HL-007 | requirement/reference candidate | table evidence | LIST |  /  HL-007  /  4개 출처 및 전체 필터, Save 슬롯별 현재 보유 클래스 조회, 실패·출처 불명 안내  /  | 2 | NOT_RUN |
+| HL-008 | requirement/reference candidate | table evidence | LIST |  /  HL-008  /  Pin 상단·재실행 유지, 즐겨찾기 독립 등록 및 공통 화면 동기화  /  | 2 | NOT_RUN |
+| HS-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01  /  스킨 탐색 및 선택  /  Hero ID, Source  /  실제 스킨 목록, 출처, 경로, Portrait 및 선택 상태 표시  /  | 2 | NOT_RUN |
+| HS-01-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-01  /  영웅 선택  /  기본·모드 영웅 선택  /  | 2 | NOT_RUN |
+| HS-01-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-02  /  전체 탐색  /  등록된 데이터 소스에서 스킨 탐색  /  | 2 | NOT_RUN |
+| HS-01-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-03  /  개별 탐색  /  특정 데이터 소스 또는 모드 탐색  /  | 2 | NOT_RUN |
+| HS-01-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-04  /  스킨 식별  /  영웅 ID, 스킨 폴더, 원본 팔레트 식별  /  | 2 | NOT_RUN |
+| HS-01-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-05  /  리소스 식별  /  스킨 관련 이미지·Spine·FX 파일 연결  /  | 2 | NOT_RUN |
+| HS-01-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-06  /  출처 식별  /  원본 모드 및 파일 경로 확인  /  | 2 | NOT_RUN |
+| HS-01-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-07  /  목록 갱신  /  재탐색을 통한 변경사항 반영  /  | 2 | NOT_RUN |
+| HS-01-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-08  /  기본 스킨  /  영웅 뷰어와 동일한 기본 스킨 규칙 적용  /  | 2 | NOT_RUN |
+| HS-01-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-09  /  탐색 상태  /  진행 상태, 발견 수, 오류 표시  /  | 2 | NOT_RUN |
+| HS-01-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-01-10  /  중복 후보  /  동일 팔레트라도 출처별 개별 후보 유지  /  | 2 | NOT_RUN |
+| HS-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03  /  스킨 미리보기 및 공통 Runtime 연동  /  승인  /  검증 필요  /  | 4 | NOT_RUN |
+| HS-03-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-01  /  Portrait  /  선택한 스킨의 실제 초상화 표시  /  | 2 | NOT_RUN |
+| HS-03-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-02  /  기본 이미지  /  실제 스킨의 기본 이미지 표시  /  | 2 | NOT_RUN |
+| HS-03-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-03  /  이미지 선택  /  스킨에 존재하는 이미지 목록 및 개별 조회  /  | 2 | NOT_RUN |
+| HS-03-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-04  /  원본 Texture  /  원본 PNG 및 Atlas 이미지 확인  /  | 2 | NOT_RUN |
+| HS-03-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-05  /  스킨 변경  /  선택한 스킨에 맞춰 이미지 갱신  /  | 2 | NOT_RUN |
+| HS-03-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-06  /  리소스 정보  /  이미지 출처, 파일명, 경로 확인  /  | 2 | NOT_RUN |
+| HS-03-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-07  /  Spine 로드  /  Spine 2.1.25 / 2.1.27 지원 목표  /  | 2 | NOT_RUN |
+| HS-03-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-08  /  리소스 연결  /  Skeleton·Atlas·Texture 연결  /  | 2 | NOT_RUN |
+| HS-03-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-09  /  공용 리소스  /  Shared Animation과 스킨별 Texture 연결  /  | 2 | NOT_RUN |
+| HS-03-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-10  /  커스텀 Spine  /  스킨이 제공하는 별도 Spine 리소스 조회 및 재생  /  | 2 | NOT_RUN |
+| HS-03-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-11  /  PNG 전용 스킨  /  연결 가능한 공용 Spine을 사용하여 재생  /  | 2 | NOT_RUN |
+| HS-03-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-12  /  Animation 목록  /  실제 리소스에 존재하는 애니메이션 표시  /  | 2 | NOT_RUN |
+| HS-03-13 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-13  /  Animation 선택  /  선택한 애니메이션 재생  /  | 2 | NOT_RUN |
+| HS-03-14 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-14  /  스킨 전환  /  변경된 스킨 리소스로 재생 화면 갱신  /  | 2 | NOT_RUN |
+| HS-03-15 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-15  /  버전 확인  /  Spine 버전 및 지원 여부 표시  /  | 2 | NOT_RUN |
+| HS-03-16 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-16  /  Action 선택  /  실제 존재하는 Action 목록 표시  /  | 2 | NOT_RUN |
+| HS-03-17 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-17  /  Skill 선택  /  영웅의 실제 스킬 목록 표시  /  | 2 | NOT_RUN |
+| HS-03-18 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-18  /  스킬 모션  /  선택한 스킬에 연결된 애니메이션 재생  /  | 2 | NOT_RUN |
+| HS-03-19 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-19  /  FX 재생  /  스킬에 연결된 FX 재생  /  | 2 | NOT_RUN |
+| HS-03-20 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-20  /  FX 개별 조회  /  실제 FX 애니메이션 선택 및 재생  /  | 2 | NOT_RUN |
+| HS-03-21 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-21  /  FX 표시 전환  /  FX 표시·숨김  /  | 2 | NOT_RUN |
+| HS-03-22 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-22  /  커스텀 FX  /  스킨 모드가 제공하는 FX 미리보기  /  | 2 | NOT_RUN |
+| HS-03-23 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-23  /  FX 연결 정보  /  FX 출처, 연결 대상, 누락 정보 표시  /  | 2 | NOT_RUN |
+| HS-03-24 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-24  /  자세 전환  /  실제 데이터에 정의된 자세 및 변신 동작 반영  /  | 2 | NOT_RUN |
+| HS-03-25 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-25  /  지속 FX  /  실제 리소스에 존재하는 지속형 FX 표시  /  | 2 | NOT_RUN |
+| HS-03-26 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-26  /  Play  /  애니메이션 재생  /  | 2 | NOT_RUN |
+| HS-03-27 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-27  /  Pause  /  현재 위치에서 일시 정지  /  | 2 | NOT_RUN |
+| HS-03-28 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-28  /  Stop  /  재생 정지 및 시작 위치 복귀  /  | 2 | NOT_RUN |
+| HS-03-29 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-29  /  Reset  /  재생 상태 초기화  /  | 2 | NOT_RUN |
+| HS-03-30 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-30  /  Loop  /  반복 재생 설정  /  | 2 | NOT_RUN |
+| HS-03-31 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-31  /  Speed  /  재생 속도 조절  /  | 2 | NOT_RUN |
+| HS-03-32 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-32  /  Seek  /  타임라인을 통한 재생 위치 이동  /  | 2 | NOT_RUN |
+| HS-03-33 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-33  /  Step  /  이전·다음 시간 단위 이동  /  | 2 | NOT_RUN |
+| HS-03-34 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-34  /  Time  /  현재 재생 시간 및 전체 길이 표시  /  | 2 | NOT_RUN |
+| HS-03-35 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-35  /  Zoom  /  확대·축소  /  | 2 | NOT_RUN |
+| HS-03-36 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-36  /  Pan  /  미리보기 화면 이동  /  | 2 | NOT_RUN |
+| HS-03-37 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-37  /  Focus / Fit  /  영웅 중심으로 화면 맞춤  /  | 2 | NOT_RUN |
+| HS-03-38 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-38  /  Flip  /  좌우 반전  /  | 2 | NOT_RUN |
+| HS-03-39 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-39  /  Bone  /  실제 Runtime Bone 표시·숨김  /  | 2 | NOT_RUN |
+| HS-03-40 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-40  /  Background  /  미리보기 배경 변경  /  | 2 | NOT_RUN |
+| HS-03-41 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-41  /  View Reset  /  확대·이동 등 화면 상태 초기화  /  | 2 | NOT_RUN |
+| HS-03-42 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-42  /  Mouse Control  /  마우스를 통한 화면 조작  /  | 2 | NOT_RUN |
+| HS-03-43 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-43  /  Keyboard Control  /  키보드 조작 및 Focus 이동  /  | 2 | NOT_RUN |
+| HS-03-44 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-44  /  Candidate Preview  /  원본 스킨 후보의 리소스 미리보기  /  | 2 | NOT_RUN |
+| HS-03-45 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-45  /  Planned Preview  /  팔레트·FX 구성에 따라 결정된 예정 리소스 미리보기  /  | 2 | NOT_RUN |
+| HS-03-46 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-46  /  Preview Source  /  현재 재생 중인 리소스 출처 표시  /  | 2 | NOT_RUN |
+| HS-03-47 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-47  /  Preview State  /  원본·작업 구성 미리보기 구분  /  | 2 | NOT_RUN |
+| HS-03-48 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-48  /  Selection Link  /  스킨 탐색 및 선택 기능과 연동  /  | 2 | NOT_RUN |
+| HS-03-49 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-03-49  /  Read Only  /  미리보기 과정에서 원본 수정 금지  /  | 2 | NOT_RUN |
+| HS-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06  /  팔레트 배열  /  선택 스킨  /  영웅별 팔레트 구성 및 배열 설정, 변경 결과 표시  /  | 2 | NOT_RUN |
+| HS-06-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-01  /  영웅별 배열  /  영웅별 독립적인 팔레트 구성 관리  /  | 2 | NOT_RUN |
+| HS-06-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-02  /  원본 슬롯  /  스킨의 실제 원본 팔레트 표시  /  | 2 | NOT_RUN |
+| HS-06-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-03  /  배정 슬롯  /  작업 구성에서 사용할 팔레트 표시  /  | 2 | NOT_RUN |
+| HS-06-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-04  /  팔레트 이미지  /  슬롯별 스킨 Portrait 표시  /  | 2 | NOT_RUN |
+| HS-06-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-05  /  배열 변경  /  스킨의 배정 슬롯 및 순서 변경  /  | 2 | NOT_RUN |
+| HS-06-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-06  /  슬롯 교환  /  두 스킨의 배정 슬롯 교환  /  | 2 | NOT_RUN |
+| HS-06-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-07  /  기본 팔레트  /  실제 영웅의 기본 팔레트 식별  /  | 2 | NOT_RUN |
+| HS-06-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-08  /  보호 슬롯  /  기본 및 보호 대상 팔레트 구분  /  | 2 | NOT_RUN |
+| HS-06-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-09  /  배열 미리보기  /  변경 예정 팔레트 구성 확인  /  | 2 | NOT_RUN |
+| HS-06-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-06-10  /  변경 정보  /  원본 슬롯과 배정 슬롯의 변경 내역 표시  /  | 2 | NOT_RUN |
+| HS-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07  /  스킨 병합  /  복수 스킨  /  동일 영웅의 스킨을 하나의 구성으로 병합하고 Workspace에 저장  /  | 2 | NOT_RUN |
+| HS-07-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-01  /  동일 영웅 선택 스킨 병합 계획 생성  /  | 2 | NOT_RUN |
+| HS-07-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-02  /  복수 영웅은 독립 계획으로 구성  /  | 2 | NOT_RUN |
+| HS-07-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-03  /  배정 슬롯 기준 목적 경로 표시  /  | 2 | NOT_RUN |
+| HS-07-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-04  /  공용 리소스 및 FX 적용 계획 표시  /  | 2 | NOT_RUN |
+| HS-07-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-05  /  동일 파일 중복 제거 후보 식별  /  | 2 | NOT_RUN |
+| HS-07-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-06  /  다른 내용 동일 경로 충돌 차단  /  | 2 | NOT_RUN |
+| HS-07-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-07  /  참조 변경 필요 파일 표시  /  | 2 | NOT_RUN |
+| HS-07-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-08  /  자동 Skeleton 변환 제외  /  | 2 | NOT_RUN |
+| HS-07-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-09  /  검증된 계획만 Workspace에 복사  /  | 2 | NOT_RUN |
+| HS-07-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-10  /  실패 시 부분 결과 폐기 또는 격리  /  | 2 | NOT_RUN |
+| HS-07-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-11  /  원본 불변  /  | 2 | NOT_RUN |
+| HS-07-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-07-12  /  계획과 실제 결과 차이 표시  /  | 2 | NOT_RUN |
+| HS-08-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-01  /  슬롯 정책  /  영웅별 사용 가능 슬롯 정책 적용  /  | 2 | NOT_RUN |
+| HS-08-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-02  /  자동 배정  /  선택된 스킨을 빈 슬롯에 자동 배정  /  | 2 | NOT_RUN |
+| HS-08-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-03  /  선택 우선  /  선택된 스킨에 슬롯 우선 배정  /  | 2 | NOT_RUN |
+| HS-08-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-04  /  잠금 우선  /  잠긴 슬롯을 먼저 확보  /  | 2 | NOT_RUN |
+| HS-08-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-05  /  기존 배정 유지  /  유효한 이전 배정값 우선 유지  /  | 2 | NOT_RUN |
+| HS-08-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-06  /  빈 슬롯 탐색  /  사용 가능한 슬롯 식별  /  | 2 | NOT_RUN |
+| HS-08-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-07  /  일관된 배정  /  동일 입력과 정책에서 동일한 결과 제공  /  | 2 | NOT_RUN |
+| HS-08-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-08  /  미선택 스킨  /  잔여 슬롯에 임시 배정 표시  /  | 2 | NOT_RUN |
+| HS-08-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-09  /  배정 갱신  /  선택·해제 및 슬롯 변경 시 배정 상태 갱신  /  | 2 | NOT_RUN |
+| HS-08-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-10  /  영웅별 독립 배정  /  다른 영웅의 슬롯 사용량과 분리  /  | 2 | NOT_RUN |
+| HS-08-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-11  /  슬롯 부족  /  배정 불가능한 스킨 및 부족 수 표시  /  | 2 | NOT_RUN |
+| HS-08-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-08-12  /  자동 배정 결과  /  배정·유지·변경·미배정 결과 표시  /  | 2 | NOT_RUN |
+| HS-09-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-01  /  수동 배정  /  사용자가 특정 슬롯 직접 지정  /  | 2 | NOT_RUN |
+| HS-09-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-02  /  슬롯 선택 목록  /  사용 가능·사용 중·보호 슬롯 구분  /  | 2 | NOT_RUN |
+| HS-09-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-03  /  슬롯 잠금  /  지정된 배정값 고정  /  | 2 | NOT_RUN |
+| HS-09-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-04  /  잠금 해제  /  자동 배정 가능한 상태로 변경  /  | 2 | NOT_RUN |
+| HS-09-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-05  /  자동 배정 보호  /  자동 배정 시 잠긴 값 유지  /  | 2 | NOT_RUN |
+| HS-09-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-06  /  개별 초기화  /  특정 스킨의 배정 및 잠금 초기화  /  | 2 | NOT_RUN |
+| HS-09-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-07  /  일괄 초기화  /  현재 영웅의 배정 구성 초기화  /  | 2 | NOT_RUN |
+| HS-09-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-08  /  초기화 확인  /  잠금 포함 초기화 전 사용자 확인  /  | 2 | NOT_RUN |
+| HS-09-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-09  /  수동 변경 확인  /  기존 잠금 슬롯 변경 시 사용자 확인  /  | 2 | NOT_RUN |
+| HS-09-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-10  /  변경 취소  /  적용 전 수동 배정 변경 취소  /  | 2 | NOT_RUN |
+| HS-09-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-09-11  /  배정 상태 보존  /  Workspace 저장·복원 기능 연동  /  | 2 | NOT_RUN |
+| HS-10-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-01  /  중복 검사  /  동일 영웅의 배정 슬롯 중복 검사  /  | 2 | NOT_RUN |
+| HS-10-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-02  /  보호 슬롯 검사  /  보호 슬롯과의 충돌 검사  /  | 2 | NOT_RUN |
+| HS-10-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-03  /  범위 검사  /  허용되지 않은 슬롯 배정 검사  /  | 2 | NOT_RUN |
+| HS-10-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-04  /  충돌 대상  /  충돌 스킨, 출처 및 슬롯 표시  /  | 2 | NOT_RUN |
+| HS-10-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-05  /  사용량 표시  /  사용 가능·사용 중·잔여 슬롯 수  /  | 2 | NOT_RUN |
+| HS-10-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-06  /  잠금 현황  /  잠긴 슬롯 수 및 대상 표시  /  | 2 | NOT_RUN |
+| HS-10-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-07  /  미배정 현황  /  선택됐지만 배정되지 않은 스킨 표시  /  | 2 | NOT_RUN |
+| HS-10-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-08  /  충돌 해결  /  수동 재배정·교환·선택 해제 지원  /  | 2 | NOT_RUN |
+| HS-10-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-09  /  재검사  /  배정 변경 후 충돌 상태 갱신  /  | 2 | NOT_RUN |
+| HS-10-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-10  /  출력 차단  /  미해결 충돌 및 미배정 상태에서 Export 차단  /  | 2 | NOT_RUN |
+| HS-10-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-11  /  검사 범위  /  선택 스킨과 실제 적용 예정 구성 검사  /  | 2 | NOT_RUN |
+| HS-10-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-10-12  /  정책 미확인  /  슬롯 정책 검증 불가 시 정상 판정 금지  /  | 2 | NOT_RUN |
+| HS-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11  /  선택 관리  /  스킨 포함·제외, 검색·정렬·출처 및 호환성 필터  /  | 2 | NOT_RUN |
+| HS-11-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-01  /  검색  /  영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명  /  | 2 | NOT_RUN |
+| HS-11-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-02  /  정렬  /  이름, 영웅, 출처, 원본 슬롯, 호환성  /  | 2 | NOT_RUN |
+| HS-11-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-03  /  영웅 필터  /  전체·특정 영웅  /  | 2 | NOT_RUN |
+| HS-11-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-04  /  출처 필터  /  데이터 소스 및 모드  /  | 2 | NOT_RUN |
+| HS-11-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-05  /  호환성 필터  /  호환성 분류별 조회  /  | 2 | NOT_RUN |
+| HS-11-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-06  /  선택 필터  /  전체·선택·미선택  /  | 2 | NOT_RUN |
+| HS-11-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-07  /  오류 필터  /  정상·경고·오류·미확인  /  | 2 | NOT_RUN |
+| HS-11-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-08  /  조건 초기화  /  검색·필터 초기화  /  | 2 | NOT_RUN |
+| HS-11-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-09  /  결과 수  /  전체·검색 결과·선택 수 표시  /  | 2 | NOT_RUN |
+| HS-11-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-10  /  개별 선택  /  스킨 병합 대상 포함·제외  /  | 2 | NOT_RUN |
+| HS-11-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-11  /  다중 선택  /  복수 스킨 선택  /  | 2 | NOT_RUN |
+| HS-11-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-12  /  일괄 선택  /  현재 검색·필터 결과 전체 선택  /  | 2 | NOT_RUN |
+| HS-11-13 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-13  /  선택 해제  /  개별·일괄 선택 해제  /  | 2 | NOT_RUN |
+| HS-11-14 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-14  /  선택 유지  /  검색·필터·정렬 변경 시 선택 상태 유지  /  | 2 | NOT_RUN |
+| HS-11-15 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-15  /  상세 정보  /  선택한 스킨의 정보 및 리소스 확인  /  | 2 | NOT_RUN |
+| HS-11-16 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-16  /  경로 열기  /  원본 스킨 폴더 위치 확인  /  | 2 | NOT_RUN |
+| HS-11-17 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-11-17  /  미리보기 연동  /  선택한 스킨을 공통 Runtime에 전달  /  | 2 | NOT_RUN |
+| HS-12-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-01  /  Skeleton 식별  /  | 2 | NOT_RUN |
+| HS-12-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-02  /  Atlas 식별  /  | 2 | NOT_RUN |
+| HS-12-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-03  /  Texture 식별  /  | 2 | NOT_RUN |
+| HS-12-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-04  /  공용 anim 식별  /  | 2 | NOT_RUN |
+| HS-12-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-05  /  슬롯 내부 리소스 식별  /  | 2 | NOT_RUN |
+| HS-12-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-06  /  커스텀 Skeleton 식별  /  | 2 | NOT_RUN |
+| HS-12-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-07  /  PNG 전용 스킨 식별  /  | 2 | NOT_RUN |
+| HS-12-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-08  /  버전 및 파서 지원 확인  /  | 2 | NOT_RUN |
+| HS-12-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-09  /  Bone·IK·Slot 검사  /  | 2 | NOT_RUN |
+| HS-12-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-10  /  Attachment 검사  /  | 2 | NOT_RUN |
+| HS-12-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-11  /  Mesh·Weighted Mesh 검사  /  | 2 | NOT_RUN |
+| HS-12-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-12  /  Animation·Timeline·Event 검사  /  | 2 | NOT_RUN |
+| HS-12-13 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-13  /  Atlas Page·Region 검사  /  | 2 | NOT_RUN |
+| HS-12-14 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-14  /  리소스 참조 연결 검사  /  | 2 | NOT_RUN |
+| HS-12-15 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-15  /  파싱 상태 구분  /  | 2 | NOT_RUN |
+| HS-12-16 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-16  /  Base Game·DLC 기준 식별  /  | 2 | NOT_RUN |
+| HS-12-17 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-17  /  모드 영웅 기준 모드 식별  /  | 2 | NOT_RUN |
+| HS-12-18 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-18  /  기준 출처 표시  /  | 2 | NOT_RUN |
+| HS-12-19 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-19  /  modfiles.txt 적용 파일 확인  /  | 2 | NOT_RUN |
+| HS-12-20 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-20  /  동일 상대경로 SHA256 비교  /  | 2 | NOT_RUN |
+| HS-12-21 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-21  /  동일 파일 식별  /  | 2 | NOT_RUN |
+| HS-12-22 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-22  /  변경 파일 식별  /  | 2 | NOT_RUN |
+| HS-12-23 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-23  /  신규 파일 식별  /  | 2 | NOT_RUN |
+| HS-12-24 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-24  /  필수 누락 파일 식별  /  | 2 | NOT_RUN |
+| HS-12-25 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-25  /  비교 불가 표시  /  | 2 | NOT_RUN |
+| HS-12-26 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-26  /  경로·출처·해시·결과 표시  /  | 2 | NOT_RUN |
+| HS-12-27 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-27  /  기존 4개 분류 활용  /  | 2 | NOT_RUN |
+| HS-12-28 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-28  /  SAFE 공용 변경 없음  /  | 2 | NOT_RUN |
+| HS-12-29 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-29  /  SAFE\_CUSTOM\_FX 공용 FX 변경  /  | 2 | NOT_RUN |
+| HS-12-30 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-30  /  WARNING 추가 검사 필요  /  | 2 | NOT_RUN |
+| HS-12-31 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-31  /  CUSTOM\_SPINE 공용 Skeleton 변경  /  | 2 | NOT_RUN |
+| HS-12-32 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-32  /  UNKNOWN 정보 부족  /  | 2 | NOT_RUN |
+| HS-12-33 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-33  /  분류 우선순위 적용  /  | 2 | NOT_RUN |
+| HS-12-34 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-34  /  분류 사유 및 파일 표시  /  | 2 | NOT_RUN |
+| HS-12-35 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-35  /  원본 변경 시 재분류  /  | 2 | NOT_RUN |
+| HS-12-36 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-12-36  /  분류·재생·병합 독립 판정  /  | 2 | NOT_RUN |
+| HS-13-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-01  /  공용 Skeleton 충돌  /  | 2 | NOT_RUN |
+| HS-13-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-02  /  공용 Atlas 충돌  /  | 2 | NOT_RUN |
+| HS-13-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-03  /  공용 Texture 충돌  /  | 2 | NOT_RUN |
+| HS-13-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-04  /  동일 경로·내용 식별  /  | 2 | NOT_RUN |
+| HS-13-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-05  /  Attachment-Region 연결  /  | 2 | NOT_RUN |
+| HS-13-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-06  /  Page-Texture 연결  /  | 2 | NOT_RUN |
+| HS-13-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-07  /  Region 이미지 범위  /  | 2 | NOT_RUN |
+| HS-13-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-08  /  Animation 의존성  /  | 2 | NOT_RUN |
+| HS-13-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-09  /  공용 리소스 의존성  /  | 2 | NOT_RUN |
+| HS-13-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-10  /  외부 모드 의존성  /  | 2 | NOT_RUN |
+| HS-13-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-11  /  원본 슬롯명 참조  /  | 2 | NOT_RUN |
+| HS-13-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-12  /  재배정 경로 참조  /  | 2 | NOT_RUN |
+| HS-13-13 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-13  /  전체 예정 구성 검사  /  | 2 | NOT_RUN |
+| HS-13-14 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-14  /  충돌 경로·출처·근거  /  | 2 | NOT_RUN |
+| HS-13-15 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-15  /  변경 시 재검사  /  | 2 | NOT_RUN |
+| HS-13-16 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-16  /  자동 병합 후보 식별  /  | 2 | NOT_RUN |
+| HS-13-17 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-17  /  미확인·충돌 자동 제외  /  | 2 | NOT_RUN |
+| HS-13-18 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-18  /  수동 제외  /  | 2 | NOT_RUN |
+| HS-13-19 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-19  /  슬롯 파일 강제 포함 요청  /  | 2 | NOT_RUN |
+| HS-13-20 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-20  /  공용 Spine 덮어쓰기 금지  /  | 2 | NOT_RUN |
+| HS-13-21 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-21  /  위험 확인  /  | 2 | NOT_RUN |
+| HS-13-22 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-22  /  필수 참조·경로 오류 우회 금지  /  | 2 | NOT_RUN |
+| HS-13-23 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-23  /  허용·경고·차단·미확인 표시  /  | 2 | NOT_RUN |
+| HS-13-24 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-24  /  미해결 필수 오류 Export 차단  /  | 2 | NOT_RUN |
+| HS-13-25 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-25  /  검사 및 선택 기록  /  | 2 | NOT_RUN |
+| HS-13-C01 | requirement/reference candidate | table evidence | 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-C01  /  Spine 구조 비교 뷰어 — P2 후속 확장 승인  /  | 1 | NOT_RUN |
+| HS-13-C02 | requirement/reference candidate | table evidence | 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-C02  /  공용 Spine 제공자 직접 선택 — P2 후속 확장 승인  /  | 1 | NOT_RUN |
+| HS-13-C03 | requirement/reference candidate | table evidence | 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-C03  /  커스텀 Spine 전용 팩 제작 — P2 후속 확장 승인  /  | 1 | NOT_RUN |
+| HS-13-C04 | requirement/reference candidate | table evidence | 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-13-C04  /  호환성 비교 보고서 내보내기 — P2 후속 확장 승인  /  | 1 | NOT_RUN |
+| HS-14-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-01  /  영웅별 FX 제공자 탐색  /  | 2 | NOT_RUN |
+| HS-14-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-02  /  실제 적용 파일 및 출처 표시  /  | 2 | NOT_RUN |
+| HS-14-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-03  /  기본·커스텀 FX 구분  /  | 2 | NOT_RUN |
+| HS-14-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-04  /  Skill·Action 연결 근거 표시  /  | 2 | NOT_RUN |
+| HS-14-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-05  /  공용 Runtime 미리보기  /  | 2 | NOT_RUN |
+| HS-14-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-06  /  제공자 활성화·비활성화  /  | 2 | NOT_RUN |
+| HS-14-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-07  /  선택 스킨과 FX 선택 독립 관리  /  | 2 | NOT_RUN |
+| HS-14-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-08  /  필수 FX 의존성 표시  /  | 2 | NOT_RUN |
+| HS-14-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-14-09  /  누락·미지원 상태 표시  /  | 2 | NOT_RUN |
+| HS-15 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15  /  낮은 숫자 FX 우선, 동순위 충돌은 사용자 해결. 게임 로드 순서와 별개  /  | 2 | NOT_RUN |
+| HS-15-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-01  /  동일 출력 상대경로 충돌 탐지  /  | 2 | NOT_RUN |
+| HS-15-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-02  /  동일 내용 중복 식별  /  | 2 | NOT_RUN |
+| HS-15-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-03  /  제공자 우선순위 수동 변경  /  | 2 | NOT_RUN |
+| HS-15-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-04  /  최종 승자 및 제외 파일 표시  /  | 2 | NOT_RUN |
+| HS-15-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-05  /  동순위 충돌 해결 요청  /  | 2 | NOT_RUN |
+| HS-15-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-06  /  Skeleton·Atlas·Texture 세트 참조 일관성 검사  /  | 2 | NOT_RUN |
+| HS-15-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-07  /  선택 변경 시 재계산  /  | 2 | NOT_RUN |
+| HS-15-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-08  /  Planned Preview 연동  /  | 2 | NOT_RUN |
+| HS-15-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-09  /  우선순위 저장·복원  /  | 2 | NOT_RUN |
+| HS-15-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-15-10  /  미해결 필수 충돌 출력 차단  /  | 2 | NOT_RUN |
+| HS-16 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16  /  리소스 무결성 및 경로 안전 검사  /  승인  /  검증 필요  /  | 4 | NOT_RUN |
+| HS-16-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-01  /  필수 파일 존재 검사  /  | 2 | NOT_RUN |
+| HS-16-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-02  /  파일 읽기 가능 여부  /  | 2 | NOT_RUN |
+| HS-16-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-03  /  SHA256 변경 검사  /  | 2 | NOT_RUN |
+| HS-16-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-04  /  Skeleton·Atlas·Texture 참조 검사 공유  /  | 2 | NOT_RUN |
+| HS-16-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-05  /  목적 경로 충돌 검사  /  | 2 | NOT_RUN |
+| HS-16-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-06  /  절대 경로 및 경로 탈출 차단  /  | 2 | NOT_RUN |
+| HS-16-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-07  /  symlink·junction 등 우회 경로 차단  /  | 2 | NOT_RUN |
+| HS-16-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-08  /  Windows 대소문자 및 예약명 충돌 검사  /  | 2 | NOT_RUN |
+| HS-16-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-09  /  허용 Workspace 경계 확인  /  | 2 | NOT_RUN |
+| HS-16-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-10  /  원본 변경 시 검증 무효화  /  | 2 | NOT_RUN |
+| HS-16-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-11  /  출력 직전 재검사  /  | 2 | NOT_RUN |
+| HS-16-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-12  /  오류·경고·미확인 근거 표시  /  | 2 | NOT_RUN |
+| HS-16-13 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-16-13  /  강제 포함으로 안전 검사 우회 금지  /  | 2 | NOT_RUN |
+| HS-17 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17  /  가져오기  /  외부 파일·폴더를 공통 WorkspaceService로 가져오기  /  | 2 | NOT_RUN |
+| HS-17-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-01  /  파일 가져오기  /  외부 스킨 관련 파일 선택  /  | 2 | NOT_RUN |
+| HS-17-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-02  /  폴더 가져오기  /  외부 스킨 폴더 선택  /  | 2 | NOT_RUN |
+| HS-17-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-03  /  Drag & Drop  /  파일·폴더 드래그 앤 드롭  /  | 2 | NOT_RUN |
+| HS-17-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-04  /  대상 영웅 식별  /  스킨의 대상 영웅 확인  /  | 2 | NOT_RUN |
+| HS-17-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-05  /  수동 지정  /  자동 식별 실패 시 대상 영웅 지정  /  | 2 | NOT_RUN |
+| HS-17-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-06  /  유효성 검사  /  파일 구조 및 필수 리소스 검사  /  | 2 | NOT_RUN |
+| HS-17-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-07  /  Workspace 복사  /  검증된 외부 리소스 복사  /  | 2 | NOT_RUN |
+| HS-17-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-08  /  목록 반영  /  가져온 스킨을 후보 목록에 추가  /  | 2 | NOT_RUN |
+| HS-17-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-17-09  /  실패 처리  /  오류 원인 표시 및 불완전한 가져오기 방지  /  | 2 | NOT_RUN |
+| HS-18 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18  /  스킨 구성 저장·복원  /  승인  /  검증 필요  /  | 4 | NOT_RUN |
+| HS-18-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-01  /  Workspace별 구성 저장  /  | 2 | NOT_RUN |
+| HS-18-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-02  /  팩 이름 및 구성 식별자 저장  /  | 2 | NOT_RUN |
+| HS-18-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-03  /  영웅·후보·출처 식별 정보 저장  /  | 2 | NOT_RUN |
+| HS-18-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-04  /  선택·배정·잠금·수동 제외 저장  /  | 2 | NOT_RUN |
+| HS-18-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-05  /  FX 제공자 및 우선순위 저장  /  | 2 | NOT_RUN |
+| HS-18-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-06  /  구성 형식 버전 기록  /  | 2 | NOT_RUN |
+| HS-18-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-07  /  저장되지 않은 변경 표시  /  | 2 | NOT_RUN |
+| HS-18-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-08  /  불러오기 전 변경 확인  /  | 2 | NOT_RUN |
+| HS-18-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-09  /  누락·변경된 원본 표시  /  | 2 | NOT_RUN |
+| HS-18-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-10  /  복원 후 재검사  /  | 2 | NOT_RUN |
+| HS-18-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-11  /  이전 형식 호환 여부 표시  /  | 2 | NOT_RUN |
+| HS-18-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-18-12  /  저장 실패 시 이전 정상 구성 보호  /  | 2 | NOT_RUN |
+| HS-19 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19  /  스킨 팩 생성 및 백업·복구  /  승인  /  검증 필요  /  | 4 | NOT_RUN |
+| HS-19-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-01  /  팩 이름 입력 및 검증  /  | 2 | NOT_RUN |
+| HS-19-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-02  /  영웅별 포함 스킨 요약  /  | 2 | NOT_RUN |
+| HS-19-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-03  /  최종 팔레트·FX·공용 리소스 목록  /  | 2 | NOT_RUN |
+| HS-19-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-04  /  필요 모드 의존성 표시  /  | 2 | NOT_RUN |
+| HS-19-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-05  /  파일 작업 계획 확인  /  | 2 | NOT_RUN |
+| HS-19-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-06  /  검증 결과 표시  /  | 2 | NOT_RUN |
+| HS-19-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-07  /  Custom Mod 메타데이터 생성 요구  /  | 2 | NOT_RUN |
+| HS-19-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-08  /  manifest 및 작업 로그 생성  /  | 2 | NOT_RUN |
+| HS-19-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-09  /  Workspace staging 생성  /  | 2 | NOT_RUN |
+| HS-19-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-10  /  미해결 오류 시 제작 차단  /  | 2 | NOT_RUN |
+| HS-19-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-19-11  /  기존 팩과 변경 내역 표시  /  | 2 | NOT_RUN |
+| HS-20 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20  /  Workspace 검증 후 사용자 지정 경로 Export. 기존 생성 팩 교체 확인 및 백업 필수  /  | 6 | NOT_RUN |
+| HS-20-01 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-01  /  공통 Export 호출  /  | 2 | NOT_RUN |
+| HS-20-02 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-02  /  출력 경로 사용자 확인  /  | 2 | NOT_RUN |
+| HS-20-03 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-03  /  원본 및 기존 모드 직접 수정 금지  /  | 2 | NOT_RUN |
+| HS-20-04 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-04  /  기존 생성 팩 교체 전 확인  /  | 2 | NOT_RUN |
+| HS-20-05 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-05  /  교체 전 백업 생성 및 검증  /  | 2 | NOT_RUN |
+| HS-20-06 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-06  /  임시 출력 검증 후 반영  /  | 2 | NOT_RUN |
+| HS-20-07 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-07  /  실패 시 이전 정상 출력 복원  /  | 2 | NOT_RUN |
+| HS-20-08 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-08  /  복구 실패 시 백업 보존 및 경로 표시  /  | 2 | NOT_RUN |
+| HS-20-09 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-09  /  출력 결과·파일 수·오류 로그 표시  /  | 2 | NOT_RUN |
+| HS-20-10 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-10  /  실제 게임 인식 검증 상태 별도 기록  /  | 2 | NOT_RUN |
+| HS-20-11 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-11  /  백업 복구 요청 시 대상 및 덮어쓰기 확인  /  | 2 | NOT_RUN |
+| HS-20-12 | requirement/reference candidate | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-20-12  /  동시 출력 충돌 방지  /  | 2 | NOT_RUN |
+| HS-AC-01 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-01  /  등록된 데이터 소스  /  스킨 탐색  /  실제 스킨 및 출처 표시  /  | 2 | NOT_RUN |
+| HS-AC-02 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-02  /  모드 영웅  /  영웅 선택  /  해당 영웅 스킨 조회  /  | 2 | NOT_RUN |
+| HS-AC-03 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-03  /  동일 팔레트 복수 모드  /  탐색  /  개별 후보 유지  /  | 2 | NOT_RUN |
+| HS-AC-04 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-04  /  스킨 목록  /  검색·필터  /  조건에 맞는 결과 표시  /  | 2 | NOT_RUN |
+| HS-AC-05 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-05  /  선택된 스킨  /  정렬·필터 변경  /  병합 선택 상태 유지  /  | 2 | NOT_RUN |
+| HS-AC-06 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-06  /  스킨 목록  /  상세 정보 조회  /  병합 선택 상태 불변  /  | 2 | NOT_RUN |
+| HS-AC-07 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-07  /  유효한 외부 스킨  /  가져오기  /  Workspace 복사 및 목록 반영  /  | 2 | NOT_RUN |
+| HS-AC-08 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-08  /  잘못된 외부 스킨  /  가져오기  /  오류 표시 및 작업 중단  /  | 2 | NOT_RUN |
+| HS-AC-09 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-09  /  일부 경로 오류  /  탐색  /  정상 출처의 결과 유지  /  | 2 | NOT_RUN |
+| HS-AC-10 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-10  /  원본 스킨 파일  /  모든 작업 수행  /  원본 파일 변경 없음  /  | 2 | NOT_RUN |
+| HS-AC-11 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-11  /  실제 스킨  /  선택  /  해당 Portrait 및 이미지 표시  /  | 2 | NOT_RUN |
+| HS-AC-12 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-12  /  정상 Spine 리소스  /  재생  /  올바른 스킨 애니메이션 표시  /  | 2 | NOT_RUN |
+| HS-AC-13 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-13  /  PNG 전용 스킨  /  미리보기  /  연결 가능한 공용 Spine 사용  /  | 2 | NOT_RUN |
+| HS-AC-14 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-14  /  실제 Animation 목록  /  선택  /  해당 Animation 재생  /  | 2 | NOT_RUN |
+| HS-AC-15 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-15  /  Skill·FX 연결 데이터  /  스킬 선택  /  연결된 모션 및 FX 재생  /  | 2 | NOT_RUN |
+| HS-AC-16 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-16  /  재생 중인 Animation  /  재생 제어  /  선택한 재생 제어 정상 반영  /  | 2 | NOT_RUN |
+| HS-AC-17 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-17  /  미리보기 화면  /  확대·이동·반전  /  화면 조작 정상 반영  /  | 2 | NOT_RUN |
+| HS-AC-18 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-18  /  실제 Bone 정보  /  Bone 활성화  /  실제 Bone 구조 표시  /  | 2 | NOT_RUN |
+| HS-AC-19 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-19  /  스킨 후보  /  다른 스킨 선택  /  해당 리소스로 갱신  /  | 2 | NOT_RUN |
+| HS-AC-20 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-20  /  리소스 누락  /  재생 요청  /  오류 표시 및 잘못된 연결 방지  /  | 2 | NOT_RUN |
+| HS-AC-21 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-21  /  작업 구성  /  미리보기  /  구성에 맞는 리소스 및 출처 표시  /  | 2 | NOT_RUN |
+| HS-AC-22 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-22  /  영웅 뷰어 및 영웅 스킨  /  동일 리소스 재생  /  공통 Runtime 사용  /  | 2 | NOT_RUN |
+| HS-AC-23 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-23  /  원본 파일  /  모든 미리보기 작업  /  원본 변경 없음  /  | 2 | NOT_RUN |
+| HS-AC-24 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-24  /  복수 영웅  /  자동 배정  /  영웅별 독립 배정  /  | 2 | NOT_RUN |
+| HS-AC-25 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-25  /  선택 스킨  /  자동 배정  /  사용 가능한 빈 슬롯 배정  /  | 2 | NOT_RUN |
+| HS-AC-26 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-26  /  보호 슬롯  /  자동 배정  /  보호 슬롯 제외  /  | 2 | NOT_RUN |
+| HS-AC-27 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-27  /  잠긴 스킨  /  재배정  /  잠금값 유지  /  | 2 | NOT_RUN |
+| HS-AC-28 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-28  /  유효한 이전 배정  /  재배정  /  기존 배정 우선 유지  /  | 2 | NOT_RUN |
+| HS-AC-29 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-29  /  선택·미선택 스킨  /  자동 배정  /  선택 스킨 우선 배정  /  | 2 | NOT_RUN |
+| HS-AC-30 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-30  /  사용 가능한 슬롯  /  수동 배정  /  지정 슬롯 반영  /  | 2 | NOT_RUN |
+| HS-AC-31 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-31  /  두 배정 스킨  /  슬롯 교환  /  두 배정값 교환  /  | 2 | NOT_RUN |
+| HS-AC-32 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-32  /  중복 배정  /  충돌 검사  /  충돌 대상 및 슬롯 표시  /  | 2 | NOT_RUN |
+| HS-AC-33 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-33  /  중복 잠금  /  자동 배정  /  잠금 유지 및 충돌 표시  /  | 2 | NOT_RUN |
+| HS-AC-34 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-34  /  슬롯 부족  /  자동 배정  /  미배정 스킨 및 부족 수 표시  /  | 2 | NOT_RUN |
+| HS-AC-35 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-35  /  미해결 충돌  /  Export 요청  /  출력 차단  /  | 2 | NOT_RUN |
+| HS-AC-36 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-36  /  기존 배정 구성  /  저장·복원  /  배정 및 잠금 상태 복원  /  | 2 | NOT_RUN |
+| HS-AC-37 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-37  /  정책 미확인 영웅  /  배정 검증  /  검증 필요 상태 표시  /  | 2 | NOT_RUN |
+| HS-AC-38 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-38  /  원본 스킨 파일  /  모든 배정 작업  /  원본 변경 없음  /  | 2 | NOT_RUN |
+| HS-AC-39 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-39  /  정상 Spine에서 세 리소스 식별  /  | 2 | NOT_RUN |
+| HS-AC-40 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-40  /  기본 영웅 기준 출처 표시  /  | 2 | NOT_RUN |
+| HS-AC-41 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-41  /  모드 영웅 기준 또는 미확인 표시  /  | 2 | NOT_RUN |
+| HS-AC-42 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-42  /  동일 해시 동일 판정  /  | 2 | NOT_RUN |
+| HS-AC-43 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-43  /  변경 파일 경로·근거 표시  /  | 2 | NOT_RUN |
+| HS-AC-44 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-44  /  공용 Skeleton 변경 CUSTOM\_SPINE  /  | 2 | NOT_RUN |
+| HS-AC-45 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-45  /  FX만 변경 SAFE\_CUSTOM\_FX  /  | 2 | NOT_RUN |
+| HS-AC-46 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-46  /  복수 조건 분류 우선순위  /  | 2 | NOT_RUN |
+| HS-AC-47 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-47  /  Texture 누락 출력 차단  /  | 2 | NOT_RUN |
+| HS-AC-48 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-48  /  Region 누락 Attachment 오류  /  | 2 | NOT_RUN |
+| HS-AC-49 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-49  /  재생 가능·병합 차단 독립 표시  /  | 2 | NOT_RUN |
+| HS-AC-50 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-50  /  공용 Skeleton 충돌 제공자 표시  /  | 2 | NOT_RUN |
+| HS-AC-51 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-51  /  슬롯 변경 참조 검사  /  | 2 | NOT_RUN |
+| HS-AC-52 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-52  /  외부 의존 리소스 표시  /  | 2 | NOT_RUN |
+| HS-AC-53 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-53  /  검사 불가 정상 판정 금지  /  | 2 | NOT_RUN |
+| HS-AC-54 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-54  /  수동 제외 반영  /  | 2 | NOT_RUN |
+| HS-AC-55 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-55  /  강제 포함 경고 및 슬롯 제한  /  | 2 | NOT_RUN |
+| HS-AC-56 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-56  /  필수 오류 강제 포함 우회 금지  /  | 2 | NOT_RUN |
+| HS-AC-57 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-57  /  원본 변경 후 재검사  /  | 2 | NOT_RUN |
+| HS-AC-58 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-58  /  원본 불변  /  | 2 | NOT_RUN |
+| HS-AC-59 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-59  /  FX 제공자 선택 시 출처 표시  /  | 2 | NOT_RUN |
+| HS-AC-60 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-60  /  우선순위 변경 시 승자 갱신  /  | 2 | NOT_RUN |
+| HS-AC-61 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-61  /  동순위 충돌 해결 전 차단  /  | 2 | NOT_RUN |
+| HS-AC-62 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-62  /  FX 세트 참조 불일치 차단  /  | 2 | NOT_RUN |
+| HS-AC-63 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-63  /  검증된 선택 구성만 병합  /  | 2 | NOT_RUN |
+| HS-AC-64 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-64  /  다른 내용 동일 경로 차단  /  | 2 | NOT_RUN |
+| HS-AC-65 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-65  /  병합 실패 시 부분 결과 격리  /  | 2 | NOT_RUN |
+| HS-AC-66 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-66  /  경로 탈출 및 링크 우회 차단  /  | 2 | NOT_RUN |
+| HS-AC-67 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-67  /  원본 변경 시 검사 무효화  /  | 2 | NOT_RUN |
+| HS-AC-68 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-68  /  구성 저장·복원 시 선택·잠금·FX 유지  /  | 2 | NOT_RUN |
+| HS-AC-69 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-69  /  누락 원본 복원 시 경고 및 재검사  /  | 2 | NOT_RUN |
+| HS-AC-70 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-70  /  저장 실패 이전 구성 보존  /  | 2 | NOT_RUN |
+| HS-AC-71 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-71  /  팩 이름·목록·의존성 확인  /  | 2 | NOT_RUN |
+| HS-AC-72 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-72  /  검증 실패 staging 차단  /  | 2 | NOT_RUN |
+| HS-AC-73 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-73  /  출력 직전 재검사  /  | 2 | NOT_RUN |
+| HS-AC-74 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-74  /  기존 팩 교체 전 백업  /  | 2 | NOT_RUN |
+| HS-AC-75 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-75  /  출력 실패 이전 정상 출력 복구  /  | 2 | NOT_RUN |
+| HS-AC-76 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-76  /  복구 실패 백업 보존 및 오류 표시  /  | 2 | NOT_RUN |
+| HS-AC-77 | AC | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-AC-77  /  성공 출력 로그 및 실제 게임 검증 별도 표시  /  | 2 | NOT_RUN |
+| HS-T01 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T01  /  4개 소스, 동일 ID, modfiles.txt  /  출처 구분 및 노출 파일 존중  /  | 1 | NOT_RUN |
+| HS-T02 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T02  /  기존 배정, 잠금, 슬롯 부족·중복  /  배정 보존, 충돌 시 출력 차단  /  | 1 | NOT_RUN |
+| HS-T03 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T03  /  바닐라/FX/공용 Spine 변경  /  분류 근거 및 미확인 상태 표시  /  | 1 | NOT_RUN |
+| HS-T04 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T04  /  동일 FX 상대경로  /  우선순위 승자 일치  /  | 1 | NOT_RUN |
+| HS-T05 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T05  /  누락 파일, symlink/junction, 경로 탈출  /  안전 검사 실패, 쓰기 없음  /  | 1 | NOT_RUN |
+| HS-T06 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T06  /  저장 후 복원, 소스 변경  /  구성 복원 및 재검증  /  | 1 | NOT_RUN |
+| HS-T07 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T07  /  Spine 2.1.25/27, Action/FX  /  기존 Runtime 재생 및 오류 표시  /  | 1 | NOT_RUN |
+| HS-T08 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T08  /  출력 중 실패, 기존 팩 존재  /  원본 해시 불변, 기존 출력 보호  /  | 1 | NOT_RUN |
+| HS-T09 | requirement/reference candidate | table evidence | 테스트 초안 |  /  HS-T09  /  실제 게임 적용  /  팩 인식 및 팔레트/FX 동작 확인  /  | 1 | NOT_RUN |
+| HS-TV-10 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-10  /  Spine 2.1.25 / 2.1.27 파싱 정확성  /  | 2 | NOT_RUN |
+| HS-TV-11 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-11  /  DDTools WebGL 렌더러 재사용 가능 여부  /  | 2 | NOT_RUN |
+| HS-TV-12 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-12  /  공통 RuntimeAdapter 연동  /  | 2 | NOT_RUN |
+| HS-TV-13 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-13  /  Shared Animation 및 PNG 전용 스킨 연결  /  | 2 | NOT_RUN |
+| HS-TV-14 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-14  /  커스텀 Spine 재생  /  | 2 | NOT_RUN |
+| HS-TV-15 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-15  /  Action·Skill·Animation 연결 규칙  /  | 2 | NOT_RUN |
+| HS-TV-16 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-16  /  FX 위치·타이밍·지속형 FX 재생  /  | 2 | NOT_RUN |
+| HS-TV-17 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-17  /  Seek·Step 및 FX 시간 동기화  /  | 2 | NOT_RUN |
+| HS-TV-18 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-18  /  Bone·Mesh·IK 렌더링 정확성  /  | 2 | NOT_RUN |
+| HS-TV-19 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-19  /  작업 구성의 미리보기 재현 정확성  /  | 2 | NOT_RUN |
+| HS-TV-20 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-20  /  Runtime 메모리·성능 및 배포 환경  /  | 2 | NOT_RUN |
+| HS-TV-21 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-21  /  기존 소스 라이선스  /  | 2 | NOT_RUN |
+| HS-TV-22 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-22  /  실제 게임의 팔레트 문자 및 최대 슬롯 범위  /  | 2 | NOT_RUN |
+| HS-TV-23 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-23  /  기본 영웅별 기본 팔레트 구성  /  | 2 | NOT_RUN |
+| HS-TV-24 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-24  /  모드 영웅별 팔레트 지원 범위  /  | 2 | NOT_RUN |
+| HS-TV-25 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-25  /  A\~D 보호 정책의 적용 조건  /  | 2 | NOT_RUN |
+| HS-TV-26 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-26  /  스킨 폴더 Prefix 및 슬롯 변경 규칙  /  | 2 | NOT_RUN |
+| HS-TV-27 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-27  /  게임의 실제 팔레트 표시 순서  /  | 2 | NOT_RUN |
+| HS-TV-28 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-28  /  기존 활성 모드와 슬롯 충돌 판정  /  | 2 | NOT_RUN |
+| HS-TV-29 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-29  /  데이터 소스 간 영웅 식별 및 배정 순서  /  | 2 | NOT_RUN |
+| HS-TV-30 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-30  /  기존 배정값 및 잠금 복원 방식  /  | 2 | NOT_RUN |
+| HS-TV-31 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-31  /  SkinPacker 슬롯 로직 재사용 및 테스트  /  | 2 | NOT_RUN |
+| HS-TV-32 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-32  /  실제 게임에서 배정 결과 인식 여부  /  | 2 | NOT_RUN |
+| HS-TV-33 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-33  /  기본·DLC 기준 선정  /  | 2 | NOT_RUN |
+| HS-TV-34 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-34  /  모드 영웅 기준 선정  /  | 2 | NOT_RUN |
+| HS-TV-35 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-35  /  게임 공용 Spine 우선순위  /  | 2 | NOT_RUN |
+| HS-TV-36 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-36  /  해시 차이와 구조 호환성  /  | 2 | NOT_RUN |
+| HS-TV-37 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-37  /  Skeleton 구조 비교  /  | 2 | NOT_RUN |
+| HS-TV-38 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-38  /  Atlas Region 범위  /  | 2 | NOT_RUN |
+| HS-TV-39 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-39  /  Mesh·IK 참조  /  | 2 | NOT_RUN |
+| HS-TV-40 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-40  /  PNG 전용 스킨 호환  /  | 2 | NOT_RUN |
+| HS-TV-41 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-41  /  커스텀 Spine 슬롯 독립 적용  /  | 2 | NOT_RUN |
+| HS-TV-42 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-42  /  팔레트 변경 내부 참조  /  | 2 | NOT_RUN |
+| HS-TV-43 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-43  /  외부 모드 의존성  /  | 2 | NOT_RUN |
+| HS-TV-44 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-44  /  modfiles.txt 범위  /  | 2 | NOT_RUN |
+| HS-TV-45 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-45  /  강제 포함 게임 호환  /  | 2 | NOT_RUN |
+| HS-TV-46 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-46  /  분류·파서 재사용  /  | 2 | NOT_RUN |
+| HS-TV-47 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-47  /  실제 병합 게임 테스트  /  | 2 | NOT_RUN |
+| HS-TV-48 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-48  /  FX 제공자 및 게임 적용 순서  /  | 2 | NOT_RUN |
+| HS-TV-49 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-49  /  FX 세트 일관성 및 타이밍  /  | 2 | NOT_RUN |
+| HS-TV-50 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-50  /  동일 경로 우선순위 정책  /  | 2 | NOT_RUN |
+| HS-TV-51 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-51  /  병합 경로·참조 변경 규칙  /  | 2 | NOT_RUN |
+| HS-TV-52 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-52  /  Workspace staging 및 실패 처리  /  | 2 | NOT_RUN |
+| HS-TV-53 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-53  /  symlink·junction·경로 경계 테스트  /  | 2 | NOT_RUN |
+| HS-TV-54 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-54  /  Windows 파일명 충돌  /  | 2 | NOT_RUN |
+| HS-TV-55 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-55  /  구성 스키마·revision·이관  /  | 2 | NOT_RUN |
+| HS-TV-56 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-56  /  원본 변경 탐지 및 복원  /  | 2 | NOT_RUN |
+| HS-TV-57 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-57  /  project.xml·modfiles.txt 필수 필드  /  | 2 | NOT_RUN |
+| HS-TV-58 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-58  /  manifest·로그 형식  /  | 2 | NOT_RUN |
+| HS-TV-59 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-59  /  백업·교체·복구 원자성 및 장애 테스트  /  | 2 | NOT_RUN |
+| HS-TV-60 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-60  /  실제 게임 Custom Mod 인식  /  | 2 | NOT_RUN |
+| HS-TV-61 | verification/planning | table evidence | SKIN; 2026-12-04 — PLAN-01 승인 방향 정합화 |  /  HS-TV-61  /  성능·지원 환경·라이선스  /  | 2 | NOT_RUN |
+| HSET-001 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-001  /  기본 정보  /  Hero ID/클래스명/기본 이름/태그/역할군/설명/제작 메타데이터; 게임 태그와 프로그램 분류 구분  /  P0  /  | 3 | NOT_RUN |
+| HSET-002 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-002  /  능력치  /  HP/ACC/DMG 최소·최대/CRIT/DODGE/PROT/SPD, 기절·중독·출혈·이동·질병·약화·죽음의 일격·함정 저항, 성장 및 지원 특수 능력치; 실제 원본 필드와 계산값 구분  /  P0  /  | 3 | NOT_RUN |
+| HSET-003 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-003  /  전투 스킬  /  ID/이름/설명/아이콘, 공격 유형, 사용 위치 1\~4, 아군·적군·자신 및 단일/복수/무작위 대상, 명중/피해/치명타, 이동, 제한/조건, 효과, 강화, Animation/FX/Sound, 지원 특수 메커니즘  /  P0  /  | 3 | NOT_RUN |
+| HSET-004 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-004  /  야영 스킬  /  ID/이름/설명/아이콘, 시간 비용, 대상, HP/스트레스 회복, 효과, 조건, 제한, 대사  /  P0  /  | 3 | NOT_RUN |
+| HSET-005 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-005  /  효과  /  Effect ID 생성/수정/참조, 발동 조건/대상/확률/지속/중첩, Buff/Debuff/상태 변화 및 관련 데이터 연결  /  P0  /  | 3 | NOT_RUN |
+| HSET-006 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-006  /  장비  /  무기/방어구 이름·설명·이미지·수치, 강화 단계·비용·조건·리소스  /  P0  /  | 3 | NOT_RUN |
+| HSET-007 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-007  /  전용 콘텐츠  /  장신구/세트/기벽/질병/아이템, 마을/특수 이벤트, 몬스터/보스/인카운터/퀘스트, 특수 메커니즘 구성·연결  /  P1  /  | 3 | NOT_RUN |
+| HSET-008 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-008  /  마을 건물  /  영웅별 이용 가능 여부/제한/비용/회복/효과/대사; 공용 건물 설정 구분  /  P1  /  | 3 | NOT_RUN |
+| HSET-009 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-009  /  대사·스토리  /  전투/야영/탐험/마을/특수 대사, 만화 등록·교체·순서, 일지, 파티 이름·구성·배치, 번역  /  P1  /  | 3 | NOT_RUN |
+| HSET-010 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-010  /  리소스  /  Skill/Action/Animation/Spine Skeleton·Atlas·Texture/FX/Icon/Portrait/Background/Sound 등록·참조·연결  /  P1  /  | 3 | NOT_RUN |
+| HSET-011 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-011  /  Localization  /  문자열 ID, 언어별 편집, 누락 생성, 타 언어 참조, 검색, 중복 검사, 변경 비교, 지원 형식 출력용 데이터  /  P0  /  | 3 | NOT_RUN |
+| HSET-012 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-012  /  변경 관리  /  Raw Data/User Changes, 비교, 이력, Undo/Redo, Reset, 검증  /  P0  /  | 3 | NOT_RUN |
+| HSET-013 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-013  /  파일 관리  /  전체/선택 복사, Import, Workspace 파일 생성/수정/삭제, 경로·의존성·충돌 검사  /  P0  /  | 3 | NOT_RUN |
+| HSET-014 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-014  /  스킨 연동  /  등록/선택/팔레트/병합/기본 스킨/호환성/미리보기 공통 기능 재사용  /  P1  /  | 3 | NOT_RUN |
+| HSET-CORE-001 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-001  /  기존 영웅  /  수정  /  Workspace 변경 데이터  /  P0  /  | 2 | NOT_RUN |
+| HSET-CORE-002 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-002  /  신규 정보  /  생성  /  검증된 기본 구조·데이터·가이드 (SET-02)  /  P0  /  | 2 | NOT_RUN |
+| HSET-CORE-003 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-003  /  문자열·리소스  /  번역·등록  /  Localization 및 참조 구성  /  P0/P1  /  | 2 | NOT_RUN |
+| HSET-CORE-004 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-004  /  전용 콘텐츠  /  생성·수정  /  마을/특수 이벤트 구분, 근거 있는 조건·결과·관계  /  P1  /  | 2 | NOT_RUN |
+| HSET-CORE-005 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-005  /  파티 이름·구성원  /  생성·수정  /  원본 ID/조합/배치/Localization 규칙 준용  /  P1  /  | 2 | NOT_RUN |
+| HSET-CORE-006 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-006  /  영웅 Workspace  /  충돌 검사  /  영웅 단위 데이터·참조 충돌 결과 및 해결  /  P0  /  | 3 | NOT_RUN |
+| HSET-CORE-007 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-007  /  UI 대상  /  공통 편집기 호출  /  지원 속성 편집 및 미리보기  /  P1  /  | 2 | NOT_RUN |
+| HSET-CORE-008 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-008  /  이미지 대상  /  공통 편집기 호출  /  규격에 맞는 Workspace 결과, Atlas 보호  /  P1  /  | 2 | NOT_RUN |
+| HSET-CORE-009 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  HSET-CORE-009  /  검증 Workspace  /  제작 완료  /  기본 모드 내보내기 전달, 추가 통합 시 모드 생성 경유  /  P0  /  | 3 | NOT_RUN |
+| HV-AC-004 | AC | table evidence | VIEW |  /  HV-AC-004  /  유효 선택 / 전환  /  영웅·스킨·스킬 유지  /  | 1 | NOT_RUN |
+| HV-AC-015 | AC | table evidence | VIEW |  /  HV-AC-015  /  스킬 / 범위 조회  /  실제 사용 위치·대상 유형 일치  /  | 1 | NOT_RUN |
+| HV-AC-027 | AC | table evidence | VIEW |  /  HV-AC-027  /  파티 / 매칭  /  원본 규칙 일치 시 이름  /  | 1 | NOT_RUN |
+| HV-AC-031 | AC | table evidence | VIEW |  /  HV-AC-031  /  임시 상태 / 초기화  /  초기 상태 복원  /  | 1 | NOT_RUN |
+| HV-NFR-001 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW | 1 | NOT_RUN |
+| HV-NFR-002 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-003 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-004 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-005 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-006 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-007 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-008 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-009 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-010 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-011 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-012 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-013 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-014 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-NFR-015 | NFR | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  NFR | 1 | NOT_RUN |
+| HV-PARTY-001 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결 |  /  HV-PARTY-001  /  확장  /  원본 규칙 일치 시 파티 이름 표시  /  기존  /  | 3 | NOT_RUN |
+| HV-RANGE-001 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결; SDD v1 기능 책임 검사 AUD-D01\~16 |  /  HV-RANGE-001  /  기본/확장  /  선택 스킬 사용 가능 아군 1\~4열 표시  /  기존  /  | 3 | NOT_RUN |
+| HV-RANGE-002 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결 |  /  HV-RANGE-002  /  기본/확장  /  공격·회복·지원 대상 위치, 단일/다중, 자신/아군/적군/무작위 유형 표시  /  기존  /  | 2 | NOT_RUN |
+| HV-RANGE-003 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결 |  /  HV-RANGE-003  /  확장  /  현재 배치 기반 스킬 사용 가능 여부 및 유효 대상 판별  /  기존  /  | 2 | NOT_RUN |
+| HV-RESULT-001 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결 |  /  HV-RESULT-001  /  확장  /  구성 최종 능력치·선택 스킬·대상 방어력/HP 기반 피해량 및 잔여 HP  /  기존  /  | 2 | NOT_RUN |
+| HV-RESULT-002 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결 |  /  HV-RESULT-002  /  확장  /  Skill/Effect/Monster 바로가기 및 기존 애니메이션 유지  /  기존  /  | 2 | NOT_RUN |
+| HV-TECH-001 | verification/planning | table evidence | VIEW |  /  HV-TECH-001  /  Spine 실제 호환성·QWebEngineView 배포  /  | 1 | NOT_RUN |
+| HV-TECH-002 | verification/planning | table evidence | VIEW |  /  HV-TECH-002  /  스킬 위치·대상 파싱  /  | 1 | NOT_RUN |
+| HV-TECH-003 | verification/planning | table evidence | VIEW |  /  HV-TECH-003  /  Action/FX 매핑  /  | 1 | NOT_RUN |
+| HV-TECH-004 | verification/planning | table evidence | VIEW |  /  HV-TECH-004  /  DD1 전투 계산식  /  | 1 | NOT_RUN |
+| HV-TECH-005 | verification/planning | table evidence | VIEW |  /  HV-TECH-005  /  효과·발동 조건  /  | 1 | NOT_RUN |
+| HV-TECH-006 | verification/planning | table evidence | VIEW |  /  HV-TECH-006  /  저항·확률 판정  /  | 1 | NOT_RUN |
+| HV-TECH-007 | verification/planning | table evidence | VIEW |  /  HV-TECH-007  /  파티 매칭  /  | 1 | NOT_RUN |
+| HV-TECH-008 | verification/planning | table evidence | VIEW |  /  HV-TECH-008  /  세이브 파서·캐릭터 식별  /  | 1 | NOT_RUN |
+| HV-TECH-009 | verification/planning | table evidence | VIEW |  /  HV-TECH-009  /  몬스터 점유·배치 규칙  /  | 1 | NOT_RUN |
+| HV-TECH-010 | verification/planning | table evidence | VIEW |  /  HV-TECH-010  /  API·데이터 모델  /  | 1 | NOT_RUN |
+| HV-TECH-011 | verification/planning | table evidence | VIEW |  /  HV-TECH-011  /  Renderer·리소스 관리  /  | 1 | NOT_RUN |
+| HV-TECH-012 | verification/planning | table evidence | VIEW |  /  HV-TECH-012  /  성능 측정  /  | 1 | NOT_RUN |
+| HV-TECH-013 | verification/planning | table evidence | VIEW |  /  HV-TECH-013  /  Figma·UI 상세 설계  /  | 1 | NOT_RUN |
+| HV-TECH-014 | verification/planning | table evidence | VIEW |  /  HV-TECH-014  /  원본/모드 테스트 데이터·Localization 검증  /  | 1 | NOT_RUN |
+| HV-US-001 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW | 1 | NOT_RUN |
+| HV-US-002 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-003 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-004 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-005 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-006 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-007 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-008 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-009 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-010 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-011 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-012 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-013 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-014 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| HV-US-015 | scenario | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | VIEW  /  scenario | 1 | NOT_RUN |
+| IMP-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT, BASELINE | 1 | NOT_RUN |
+| IMP-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT  /  001–005 group mapping unresolved | 1 | NOT_RUN |
+| IMP-003 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT  /  001–005 group mapping unresolved | 1 | NOT_RUN |
+| IMP-004 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT  /  001–005 group mapping unresolved | 1 | NOT_RUN |
+| IMP-005 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT  /  001–005 group mapping unresolved | 1 | NOT_RUN |
+| IMP-006 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT | 1 | NOT_RUN |
+| IMP-007 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | EDIT | 1 | NOT_RUN |
+| INT-02 | requirement/reference candidate | reference only | 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02) | ## 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02) | 1 | NOT_RUN |
+| INT-09 | requirement/reference candidate | reference only | 2026-12-03 — Plan 진입 전 공통 정합화 (INT-09/12) | ## 2026-12-03 — Plan 진입 전 공통 정합화 (INT-09/12) | 1 | NOT_RUN |
+| INT-12 | requirement/reference candidate | reference only | 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12) | ## 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12) | 1 | NOT_RUN |
+| ISSUE-CODE-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-CODE-01  /  실제 GitHub 최신 구현 상태 미검증  /  진행률 표기  /  저장소·테스트 확인  /  | 1 | NOT_RUN |
+| ISSUE-EXPORT-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-EXPORT-01  /  파일별 내보내기/모드 참조 무결성 정책 필요  /  Mod 제작  /  실제 DD1 출력 규칙 테스트  /  | 1 | NOT_RUN |
+| ISSUE-HERO-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-HERO-01  /  HeroRecord UI 확장 필드와 HeroData 서비스 필드 차이  /  Hero Card 표시  /  ViewModel/Service 필드 매핑  /  | 1 | NOT_RUN |
+| ISSUE-HERO-02 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-HERO-02  /  실제 Spine 2.1 <code>.skel</code> 샘플 로드 미검증  /  Preview 배포  /  실파일/렌더 테스트  /  | 1 | NOT_RUN |
+| ISSUE-LOC-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-LOC-01  /  <code>.loc2</code> 키/텍스트 매핑 미확정  /  Localization 정확성  /  게임·모드 실파일/파서 테스트  /  | 1 | NOT_RUN |
+| ISSUE-MOD-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-MOD-01  /  중복 ID vs 실제 충돌 판정 규칙 미확정  /  Mod Analyzer  /  게임 로딩·Override 규칙  /  | 1 | NOT_RUN |
+| ISSUE-PLAN-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-PLAN-01  /  과거 Phase 순서 불일치  /  개발 일정  /  PLAN-001 권장안 승인  /  | 1 | NOT_RUN |
+| ISSUE-SRC-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-SRC-01  /  Workshop 및 비표준 모드 탐색 규칙 미검증  /  Source 로딩  /  실제 모드 경로 표본  /  | 1 | NOT_RUN |
+| ISSUE-UX-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-UX-01  /  Save 실제 보유 Hero 필터의 Save 파서 미확정  /  Hero 필터  /  Save 파일 구조  /  | 1 | NOT_RUN |
+| ISSUE-VIS-01 | verification/planning | table evidence | 종합 Open Issues (설계 근거 기준) |  /  ISSUE-VIS-01  /  원본 08 시각 자료의 중복 페이지·이미지/Figma 자료 이관 필요  /  화면 기준  /  실제 원본 자산 확인  /  | 1 | NOT_RUN |
+| K-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-01  /  구현된 지원 기능을 단축키 등록 대상으로 제공  /  | 2 | NOT_RUN |
+| K-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-02  /  실제 키 조합 입력 감지  /  | 2 | NOT_RUN |
+| K-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-03  /  Ctrl/Alt/Shift/일반 키/기능 키 지원  /  | 2 | NOT_RUN |
+| K-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-04  /  단일 키 허용, 입력 충돌 방지  /  | 2 | NOT_RUN |
+| K-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-05  /  기능별 최대 2개 등록  /  | 2 | NOT_RUN |
+| K-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-06  /  신규 조합으로 기존 키 변경  /  | 2 | NOT_RUN |
+| K-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-07  /  개별 삭제  /  | 2 | NOT_RUN |
+| K-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-08  /  기능명/키 조합 검색  /  | 2 | NOT_RUN |
+| K-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-09  /  기능 분류 필터  /  | 2 | NOT_RUN |
+| K-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-10  /  전체/지정/미지정 필터  /  | 2 | NOT_RUN |
+| K-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-11  /  Global/Screen/Component 실행 범위  /  | 2 | NOT_RUN |
+| K-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-12  /  실행 범위가 겹치는 동일 조합 차단  /  | 2 | NOT_RUN |
+| K-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-13  /  겹치지 않는 범위의 동일 조합 허용  /  | 2 | NOT_RUN |
+| K-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-14  /  충돌 기능 및 범위 표시  /  | 2 | NOT_RUN |
+| K-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-15  /  기존 등록 해제 후 신규 등록 또는 취소를 명시적으로 선택  /  | 2 | NOT_RUN |
+| K-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-16  /  OS 예약 키 및 기본 편집 키 보호  /  | 2 | NOT_RUN |
+| K-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-17  /  텍스트 입력 및 IME 조합 중 일반 단축키 제한  /  | 2 | NOT_RUN |
+| K-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-18  /  Modal/Dialog 내부 입력 우선, 외부 명령 제한  /  | 2 | NOT_RUN |
+| K-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-19  /  현재 실행 불가 기능 차단  /  | 2 | NOT_RUN |
+| K-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-20  /  안전한 이동 기능만 키 반복 허용  /  | 2 | NOT_RUN |
+| K-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-21  /  Tooltip에 등록 키 표시  /  | 2 | NOT_RUN |
+| K-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-22  /  메뉴 우측에 등록 키 표시  /  | 2 | NOT_RUN |
+| K-23 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-23  /  미등록은 미지정 표시  /  | 2 | NOT_RUN |
+| K-24 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-24  /  키 등록 모드 중 다른 프로그램 단축키 차단  /  | 2 | NOT_RUN |
+| K-25 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-25  /  Esc/취소 버튼으로 등록 취소  /  | 2 | NOT_RUN |
+| K-26 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-26  /  Ctrl + Shift + S 형태 표기 통일  /  | 2 | NOT_RUN |
+| K-27 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-27  /  현재 화면 사용 가능 단축키 안내 팝업  /  | 2 | NOT_RUN |
+| K-28 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-28  /  적용 버튼으로 저장  /  | 2 | NOT_RUN |
+| K-29 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-29  /  적용 전 취소 시 기존 설정 복원  /  | 2 | NOT_RUN |
+| K-30 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-30  /  개별 초기화 시 미지정  /  | 2 | NOT_RUN |
+| K-31 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-31  /  확인 후 전체 사용자 단축키 미지정  /  | 2 | NOT_RUN |
+| K-32 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-32  /  재시작 시 마지막 저장값 유지  /  | 2 | NOT_RUN |
+| K-33 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-33  /  단축키 설정 JSON UTF-8 백업 내보내기  /  | 2 | NOT_RUN |
+| K-34 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-34  /  가져오기 시 형식/충돌 검사 및 확인 후 적용  /  | 2 | NOT_RUN |
+| K-35 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-35  /  설정 손상 시 정상 백업, 실패 시 미지정 복원  /  | 2 | NOT_RUN |
+| K-36 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-36  /  제거/미지원 기능의 등록값 비활성화 및 안내  /  | 2 | NOT_RUN |
+| K-37 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  K-37  /  삭제/종료/Export 등 기존 확인 및 검증 절차 우회 금지  /  | 2 | NOT_RUN |
+| L-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화; 목적 및 적용 범위 |  /  L-01  /  기본 제공 UI 언어 한국어/영어  /  | 3 | NOT_RUN |
+| L-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-02  /  사용자 언어 파일 등록으로 확장  /  | 2 | NOT_RUN |
+| L-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-03  /  UI 언어 파일 JSON UTF-8  /  | 2 | NOT_RUN |
+| L-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-04  /  언어 ID, 표시 이름, 버전, 작성자, 번역 키  /  | 2 | NOT_RUN |
+| L-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-05  /  프로그램 폴더 Languages/ 기본 위치  /  | 2 | NOT_RUN |
+| L-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-06  /  파일 선택/Drag & Drop/폴더 스캔  /  | 2 | NOT_RUN |
+| L-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-07  /  사용자 추가 언어만 삭제 가능  /  | 2 | NOT_RUN |
+| L-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-08  /  기본 제공 언어 삭제 및 직접 수정 방지  /  | 2 | NOT_RUN |
+| L-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-09  /  시작 시 자동 검사 및 수동 새로고침  /  | 2 | NOT_RUN |
+| L-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-10  /  누락 키 대체 언어 사용, 미사용 키 무시  /  | 2 | NOT_RUN |
+| L-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-11  /  잘못된 형식/인코딩 등록 차단, 기존 정상 언어 유지  /  | 2 | NOT_RUN |
+| L-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-12  /  언어 목록은 해당 언어 고유 표기  /  | 2 | NOT_RUN |
+| L-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-13  /  최초 게임 언어는 최초 UI 언어 기준, 미지원 시 영어  /  | 2 | NOT_RUN |
+| L-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-14  /  등록 게임 및 모드에서 지원 언어 자동 탐색  /  | 2 | NOT_RUN |
+| L-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-15  /  Viewer 표시 언어 즉시 변경 및 선택값 유지  /  | 2 | NOT_RUN |
+| L-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-16  /  별도 참조 언어 선택 및 동시 조회  /  | 2 | NOT_RUN |
+| L-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-17  /  참조 언어 기본 영어  /  | 2 | NOT_RUN |
+| L-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-18  /  번역 누락 시 참조 언어 → 영어 → 내부 ID  /  | 2 | NOT_RUN |
+| L-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-19  /  번역 출처 원본/모드/Workspace 구분 표시  /  | 2 | NOT_RUN |
+| L-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-20  /  동일 Localization Key 출처별 값 보존, 적용값 별도 표시  /  | 2 | NOT_RUN |
+| L-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-21  /  대체 언어 사용 시 Tooltip 및 상태 표시  /  | 2 | NOT_RUN |
+| L-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-22  /  손상/파싱 오류 파일만 제외, 정상 데이터 유지  /  | 2 | NOT_RUN |
+| L-23 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-23  /  파일 추가/변경/삭제 시 해당 파일 및 관련 데이터만 갱신  /  | 2 | NOT_RUN |
+| L-24 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-24  /  선택 언어 기본 검색, 참조 언어 및 내부 ID 검색 지원  /  | 2 | NOT_RUN |
+| L-25 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-25  /  번역 수정은 Workspace Copy에서만  /  | 2 | NOT_RUN |
+| L-26 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-26  /  번역 파일 미존재 시 번역 도구에서 신규 생성 지원  /  | 2 | NOT_RUN |
+| L-27 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  L-27  /  LOC2/Localization XML 지원  /  | 2 | NOT_RUN |
+| LG-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화; 목적 및 적용 범위 |  /  LG-01  /  설정 내 프로그램 정보/로그/미해결 오류 관리 영역 구분  /  | 3 | NOT_RUN |
+| LG-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-02  /  프로그램 이름, 실제 버전, 빌드 정보, 실행 환경, 라이선스/고지 표시. 게임 버전과 구분  /  | 2 | NOT_RUN |
+| LG-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-03  /  게임 버전·경로 상태·등록 출처 현황 및 인덱스 상태는 해당 공통 서비스 값 참조  /  | 2 | NOT_RUN |
+| LG-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-04  /  로그는 내부 코드와 사용자 표시 메시지 분리, 현재 UI 언어로 메시지 표시 가능  /  | 2 | NOT_RUN |
+| LG-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-05  /  발생 시각, 심각도, 코드, 분류, 메시지, 화면/기능, 출처, 관련 파일/레코드, 작업 ID(해당 시) 기록  /  | 2 | NOT_RUN |
+| LG-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-06  /  DEBUG/INFO/WARN/ERROR 레벨 지원, 기본 INFO 이상 저장. 오류 상태는 로그 레벨과 무관하게 유지  /  | 2 | NOT_RUN |
+| LG-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-07  /  경로/로드/모드/스킨/번역/검색/Workspace/Export/설정 등 기능 분류 지원  /  | 2 | NOT_RUN |
+| LG-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-08  /  로그 검색, 기간/레벨/분류/출처/해결 여부 필터, 최신순 기본  /  | 2 | NOT_RUN |
+| LG-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-09  /  상세 보기, 오류 코드/메시지 복사, 관련 화면 및 경로 열기. 대상이 없으면 안내  /  | 2 | NOT_RUN |
+| LG-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-10  /  동일 미해결 오류는 원인·대상 식별 기준으로 1건 집계, 최초/최근 발생 및 반복 횟수 기록  /  | 2 | NOT_RUN |
+| LG-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-11  /  관련 재검사/작업 성공 등 원인 해소가 확인된 경우에만 해결 처리  /  | 2 | NOT_RUN |
+| LG-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-12  /  로그 삭제/보존기간 만료와 미해결 오류 상태 분리, 오류 개수 임의 감소 금지  /  | 2 | NOT_RUN |
+| LG-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-13  /  로그 보존 기본 30일, 선택 7/30/90일. 만료 로그만 정리, 작업 데이터와 미해결 오류 상태 유지  /  | 2 | NOT_RUN |
+| LG-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-14  /  파일 로그 순환 저장. 파일당 10MB, 총 100MB 초기 상한 후보; 초과 시 오래된 로그부터 정리, 미해결 오류 정보 별도 유지  /  | 2 | NOT_RUN |
+| LG-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-15  /  개별/선택/전체 로그 삭제 확인. 해결 여부 및 작업 파일은 변경하지 않음  /  | 2 | NOT_RUN |
+| LG-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-16  /  필터 결과/전체 로그 내보내기 TXT/CSV/JSON UTF-8, CFG-02 Export 경로 사용  /  | 2 | NOT_RUN |
+| LG-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-17  /  내보내기 전 경로 등 민감 정보 가리기 기본 활성, 포함 범위 사용자 확인  /  | 2 | NOT_RUN |
+| LG-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-18  /  로그 파일 위치 열기, 초기 경로는 앱 사용자 데이터 Logs/ 제안. 원본 및 Workspace 내부에 로그 기록하지 않음  /  | 2 | NOT_RUN |
+| LG-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-19  /  로그에 비밀번호/토큰/불필요한 번역 원문·전체 파일 내용 저장 금지  /  | 2 | NOT_RUN |
+| LG-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-20  /  진단 정보 복사/내보내기 수동 실행, 자동 외부 전송하지 않음  /  | 2 | NOT_RUN |
+| LG-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-21  /  로그 저장 실패 시 메모리 범위 내 오류 안내 유지, 프로그램 전체 차단 금지  /  | 2 | NOT_RUN |
+| LG-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  LG-22  /  하단 Error 클릭은 미해결 오류 목록, Version 클릭은 프로그램 정보. 로그 화면 및 상태 동기화  /  | 2 | NOT_RUN |
+| LOC-001 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시 |  /  LOC-001  /  게임·모드 Localization  /  한국어/영어 및 확장 언어 문자열 표시  /  현지화 이름·문장  /  | 2 | NOT_RUN |
+| LOC-002 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시 |  /  LOC-002  /  프로그램 UI 언어 파일  /  UI 자체의 다국어 선택, 별도 번역 파일 확장  /  UI 텍스트  /  | 2 | NOT_RUN |
+| LOC-003 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시 |  /  LOC-003  /  실제 Data ID  /  Localization 키/값 누락 탐지  /  Missing 목록  /  | 2 | NOT_RUN |
+| LOC-004 | requirement/reference candidate | table evidence | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md; 2026-11-26 확정 보강 — UI 언어와 영웅 이름 표시 |  /  LOC-004  /  게임 설정·기존/타 언어 loc2·다른 Source  /  Localization 생성 후보 및 사용자 검토  /  사용자 변경/Export  /  | 2 | NOT_RUN |
+| LOC-005 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-005  /  파일 읽기·생성  /  LOC/LOC2/string\_table.xml  /  파싱, 편집, 재생성  /  게임 번역 파일  /  P1  /  | 2 | NOT_RUN |
+| LOC-006 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-006  /  번역 편집  /  원문·기존 번역  /  비교·직접 수정  /  Workspace 변경  /  P1  /  | 2 | NOT_RUN |
+| LOC-007 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-007  /  사용자 번역 자료  /  단어장·어투집·규칙  /  등록·수정·작업별 선택  /  참조 자료  /  P1  /  | 2 | NOT_RUN |
+| LOC-008 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-008  /  외부 AI 번역  /  문자열·참조 자료  /  JSONL 및 프롬프트 생성, 결과 가져오기  /  번역 후보  /  P1  /  | 2 | NOT_RUN |
+| LOC-009 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-009  /  검증  /  원문·번역 후보  /  ID·Hash·태그·변수·누락·중복 검사  /  오류 목록·검수 결과  /  P1  /  | 2 | NOT_RUN |
+| LOC-010 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-010  /  파일 변환  /  XML/LOC2  /  키·Hash 매핑 검증 및 변환  /  대상 형식  /  P2  /  | 2 | NOT_RUN |
+| LOC-011 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-011  /  버전 비교·동기화  /  기존/최신 번역  /  신규·변경·동일 분류, 기존 번역 유지  /  최신 번역 후보  /  P2  /  | 2 | NOT_RUN |
+| LOC-012 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-012  /  번역 메모리  /  승인된 번역  /  검색·재사용  /  참조 후보  /  P2  /  | 2 | NOT_RUN |
+| LOC-013 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-013  /  작업 관리·Export  /  Workspace  /  저장·이력·승인·출력  /  LOC/LOC2/XML/Custom Mod  /  P1  /  | 2 | NOT_RUN |
+| LOC-014 | excluded-v1 candidate | table evidence | LOC; 변경 이력 |  /  LOC-014  /  내부 AI API  /  모델·키·프롬프트  /  자동 요청·응답  /  번역 후보  /  P3, 제안  /  | 2 | NOT_RUN |
+| LOC-015 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-015  /  외부 참조 자료 관리  /  공식 XML 및 사용자 자료  /  독립 경로 등록, 버전별 보관, 활성 버전 선택  /  참조 데이터  /  P1  /  | 2 | NOT_RUN |
+| LOC-016 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-016  /  공식 자료 갱신  /  신규 게임 번역 파일  /  가져오기, 검증, 신규·변경·삭제 비교, 인덱스 재생성  /  최신 참조 버전  /  P1  /  | 2 | NOT_RUN |
+| LOC-017 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-017  /  백업 및 복구  /  기존 참조 버전  /  이전 버전 보존 및 복원, 실패 시 기존 활성 버전 유지  /  복구된 참조 데이터  /  P1  /  | 2 | NOT_RUN |
+| LOC-018 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-018  /  XML 자동 생성  /  LOC2·언어 정보  /  XML 헤더, 언어 블록, Entry 및 CDATA 생성  /  Workspace XML  /  P1  /  | 2 | NOT_RUN |
+| LOC-019 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-019  /  XML·LOC2 양방향 매핑  /  XML·LOC2  /  ID/Hash/문자열 그룹 매핑, 불일치 비교  /  연동 데이터  /  P1  /  | 2 | NOT_RUN |
+| LOC-020 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-020  /  ID·Hash 복원  /  Hash·게임 데이터·참조 XML  /  후보 ID 검색 및 검증  /  확인된 ID·미복원 목록  /  P1  /  | 2 | NOT_RUN |
+| LOC-021 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-021  /  통합 번역 검색  /  작업 범위 전체 파일  /  ID·원문·부분 용어·유사 문자열 검색  /  파일별 검색 결과  /  P1  /  | 2 | NOT_RUN |
+| LOC-022 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-022  /  일관성 검사  /  단어장·번역·어투집  /  파일 간 용어 및 문체 충돌 탐지  /  검토 목록  /  P1  /  | 2 | NOT_RUN |
+| LOC-023 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-023  /  동일 용어 그룹·일괄 수정  /  검색 결과·승인 번역  /  변경 미리보기·선택 적용·예외 관리  /  Workspace 변경  /  P1  /  | 2 | NOT_RUN |
+| LOC-024 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-024  /  ID 구조 분석  /  Localization ID  /  명명 규칙 및 대상 분류  /  ID 구성 설명  /  P1  /  | 2 | NOT_RUN |
+| LOC-025 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-025  /  게임 데이터 문맥 분석  /  ID·관련 데이터  /  참조 관계 및 사용 조건 분석  /  상황 설명·근거·신뢰도  /  P1  /  | 2 | NOT_RUN |
+| LOC-026 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-026  /  관련 Viewer 연결  /  관련 데이터 ID  /  공통 인덱스로 탐색  /  Viewer 상세 연결  /  P2  /  | 2 | NOT_RUN |
+| LOC-027 | requirement/reference candidate | table evidence | LOC; 변경 이력 |  /  LOC-027  /  AI 문맥 자동 전달  /  문맥·용어 그룹·참조 자료  /  관련 정보만 프롬프트에 포함  /  AI 번역 입력  /  P2  /  | 2 | NOT_RUN |
+| MB-01 | requirement/reference candidate | table evidence | MB; 2026-12-03 — 상세 요구사항 승인 및 연동 정합화; 2026-12-03 — 모드 생성 개별 AC 매핑 종료; 2026-12-03 — FIN-03/07 종료 및 인계 |  /  MB-01  /  AC-MB-01  /  명시 저장된 작업 자동 등록  /  저장 후 목록에 한 건 표시; 재저장/재시작 중복 없음  /  자동저장·저장 실패는 신규 등록하지 않음  /  01  /  | 6 | NOT_RUN |
+| MB-02 | requirement/reference candidate | table evidence | MB |  /  MB-02  /  AC-MB-02  /  구성 포함/제외  /  선택 변경 및 출처가 구성 명세에 반영  /  필수 참조 제외 시 영향 표시, 원본 불변  /  02,05  /  | 2 | NOT_RUN |
+| MB-03 | requirement/reference candidate | table evidence | MB |  /  MB-03  /  AC-MB-03  /  복수 모드 병합  /  비교 및 승인 후 새 Workspace 생성  /  취소/실패 시 입력과 정상본 불변; 스킨 전문 기능 재사용  /  03,06  /  | 2 | NOT_RUN |
+| MB-04 | requirement/reference candidate | table evidence | MB |  /  MB-04  /  AC-MB-04  /  구성 분리  /  선택 항목으로 새 Workspace 생성  /  필수 참조 누락 표시; 실패 시 입력 불변  /  03,05  /  | 2 | NOT_RUN |
+| MB-05 | requirement/reference candidate | table evidence | MB |  /  MB-05  /  AC-MB-05  /  누락 확인  /  누락 항목과 근거 및 담당 설정 표시  /  탐색 실패와 실제 누락 구분  /  04  /  | 2 | NOT_RUN |
+| MB-06 | requirement/reference candidate | table evidence | MB |  /  MB-06  /  AC-MB-06  /  관계 조회  /  직접/역참조와 근거 표시  /  미확인 관계를 확정하지 않음  /  02,04  /  | 2 | NOT_RUN |
+| MB-07 | requirement/reference candidate | table evidence | MB |  /  MB-07  /  AC-MB-07  /  의존성  /  필수/선택/외부 및 버전 조건 표시  /  필수 누락·순환 후보 표시, 필수 오류 출력 차단  /  05  /  | 2 | NOT_RUN |
+| MB-08 | requirement/reference candidate | table evidence | MB |  /  MB-08  /  AC-MB-08  /  상하위 관계  /  부모/자식 관계 별도 기록  /  상하위 관계만으로 필수 의존성 단정 금지  /  05,07  /  | 2 | NOT_RUN |
+| MB-09 | requirement/reference candidate | table evidence | MB |  /  MB-09  /  AC-MB-09  /  호환 패치  /  대상 버전과 변경 근거 비교 후 새 패치 Workspace  /  대상 변경 시 재검증; 미확인 호환성 표시  /  03,07  /  | 2 | NOT_RUN |
+| MB-10 | requirement/reference candidate | table evidence | MB |  /  MB-10  /  AC-MB-10  /  충돌  /  ID/경로/언어 키 비교 및 사용자 해결 이력  /  동일 ID만으로 확정 금지; 승인 없는 덮어쓰기 금지  /  02,03  /  | 2 | NOT_RUN |
+| MB-11 | requirement/reference candidate | table evidence | MB |  /  MB-11  /  AC-MB-11  /  권장 순서  /  근거와 제약을 포함한 권장 순서 표시  /  순환/미확인 규칙 표시; 실제 적용 금지  /  05,09  /  | 2 | NOT_RUN |
+| MB-12 | requirement/reference candidate | table evidence | MB |  /  MB-12  /  AC-MB-12  /  메타데이터  /  편집된 최종 정보가 출력 대상에 반영  /  내부 메타와 게임 메타 구분; 필수 누락 표시  /  08  /  | 2 | NOT_RUN |
+| MB-13 | requirement/reference candidate | table evidence | MB |  /  MB-13  /  AC-MB-13  /  버전  /  저장 이력 조회 및 승인 복원  /  복원 실패 시 정상본 보존; 복원 후 재검증  /  03,07  /  | 2 | NOT_RUN |
+| MB-14 | requirement/reference candidate | table evidence | MB |  /  MB-14  /  AC-MB-14  /  관계 시각화  /  관계 목록과 일치하는 그래프 표시  /  근거와 추정 구분; 미확인 관계 표시  /  04,05  /  | 2 | NOT_RUN |
+| MB-15 | requirement/reference candidate | table evidence | MB |  /  MB-15  /  AC-MB-15  /  완성도 검증  /  오류/경고/미확인 및 근거 표시  /  필수 오류 및 미확인 필수 규칙 출력 차단  /  05  /  | 2 | NOT_RUN |
+| MB-16 | requirement/reference candidate | table evidence | MB |  /  MB-16  /  AC-MB-16  /  Export 전달  /  선택 저장본과 검증 결과를 모드 내보내기로 전달  /  직접/통합 경로 동일 최종 검증; 실패 기존 결과 보호  /  08,09  /  | 2 | NOT_RUN |
+| MB-17 | requirement/reference candidate | table evidence | MB |  /  MB-17  /  AC-MB-17  /  유형별 구성  /  유형별 개수·ID·출처·포함 상태 표시  /  미분류 항목 Custom/Unknown 표시; 중복 집계 금지  /  02  /  | 2 | NOT_RUN |
+| MB-18 | requirement/reference candidate | table evidence | MB |  /  MB-18  /  AC-MB-18  /  다중 조회  /  출처/상태/관계/파일 전환 시 동일 구성 및 선택 유지  /  전환으로 구성 변경·중복 집계 금지  /  02  /  | 2 | NOT_RUN |
+| MB-19 | requirement/reference candidate | table evidence | MB |  /  MB-19  /  AC-MB-19  /  설정 연동  /  전문 설정 우선, 없으면 도감 설정으로 이슈 문맥 전달  /  미지원 편집을 성공으로 표시하지 않음  /  04  /  | 2 | NOT_RUN |
+| MB-20 | requirement/reference candidate | table evidence | MB |  /  MB-20  /  AC-MB-20  /  재검증  /  수정 후 영향 참조·상하위·패치 상태 갱신  /  이전 검증 무효화; 최신 검증 전 출력 차단  /  07,08  /  | 2 | NOT_RUN |
+| MCP-001 | requirement/reference candidate | table evidence | MCP |  /  MCP-001  /  설정 ON/OFF  /  외부 연결 허용 상태 관리, 기본 OFF  /  비활성 상태 호출 거부, 일반 UI 유지  /  P0  /  | 1 | NOT_RUN |
+| MCP-002 | requirement/reference candidate | table evidence | MCP |  /  MCP-002  /  외부 클라이언트 연결  /  MCP 초기화·기능 협상·연결 확인  /  연결 상태, 실패 사유, 재연결 가능  /  P1  /  | 1 | NOT_RUN |
+| MCP-003 | requirement/reference candidate | table evidence | MCP |  /  MCP-003  /  도구 목록 요청  /  구현 및 권한 확인된 서비스만 등록  /  도구 이름·설명·입력 규격, 미구현 도구 미노출  /  P1  /  | 1 | NOT_RUN |
+| MCP-004 | requirement/reference candidate | table evidence | MCP |  /  MCP-004  /  검색어·필터·Source  /  기존 Search/Data Index 조회  /  페이지 단위 결과, record\_id·data\_id·Source 보존  /  P1  /  | 1 | NOT_RUN |
+| MCP-005 | requirement/reference candidate | table evidence | MCP |  /  MCP-005  /  record\_id·언어  /  기존 Viewer/Localization 서비스 호출  /  정규화 값·원본 근거·누락 상태, ID fallback 유지  /  P1  /  | 1 | NOT_RUN |
+| MCP-006 | requirement/reference candidate | table evidence | MCP |  /  MCP-006  /  record\_id·관계 범위  /  기존 Relation Index 정방향/역방향 조회  /  근거 있는 연결, 추론은 별도 제안으로만 표시  /  P1  /  | 1 | NOT_RUN |
+| MCP-007 | requirement/reference candidate | table evidence | MCP |  /  MCP-007  /  분석 대상·비교 기준  /  검증된 스탯·스킬·효과·전투/던전 데이터 제공  /  외부 AI 분석에 필요한 수치·조건·출처·미지원 상태  /  P1  /  | 1 | NOT_RUN |
+| MCP-008 | requirement/reference candidate | table evidence | MCP |  /  MCP-008  /  Workspace 대상·변경 요청  /  기존 편집 서비스로 변경안 미리보기  /  변경 전후·영향 범위·충돌·검증 결과; 아직 저장 안 함  /  P1  /  | 1 | NOT_RUN |
+| MCP-009 | requirement/reference candidate | table evidence | MCP |  /  MCP-009  /  승인된 변경안·revision  /  승인과 현재 상태 재확인 후 Workspace에만 적용  /  성공/Skip/실패 구분, 변경 이력, 원본 불변  /  P0  /  | 1 | NOT_RUN |
+| MCP-010 | requirement/reference candidate | table evidence | MCP |  /  MCP-010  /  Workspace·검증 요청  /  기존 Validation 서비스 호출  /  오류·경고·미검증 구분, 오류 시 Export 차단  /  P1  /  | 1 | NOT_RUN |
+| MCP-011 | requirement/reference candidate | table evidence | MCP |  /  MCP-011  /  검증된 Workspace·출력 요청  /  별도 승인 후 기존 Custom Mod Export  /  출력 경로·결과·실패 원인; 원본 덮어쓰기 금지  /  P1  /  | 1 | NOT_RUN |
+| MCP-012 | requirement/reference candidate | table evidence | MCP |  /  MCP-012  /  접근 정책·도구 호출  /  최소 권한·등록 경로·대상 검사  /  범위 밖/원본 쓰기/임의 명령 거부  /  P0  /  | 1 | NOT_RUN |
+| MCP-013 | requirement/reference candidate | table evidence | MCP |  /  MCP-013  /  요청 및 결과  /  작업 이력·오류 기록, 민감정보 제외  /  시각·도구·대상·승인·결과 추적  /  P0  /  | 1 | NOT_RUN |
+| MCP-014 | requirement/reference candidate | table evidence | MCP |  /  MCP-014  /  실패·중단·동시 변경  /  중복 적용 방지, 저장 충돌 검출, 기존 저장본 보호  /  안전 실패 및 재시도 가능, 부분 성공 명시  /  P0  /  | 1 | NOT_RUN |
+| MCP-015 | requirement/reference candidate | table evidence | MCP |  /  MCP-015  /  지원 기능 요청  /  기존 모드/스킨/번역/설명집 서비스 재사용  /  기존 기능의 범위 내 결과; 미구현은 미지원  /  P2  /  | 1 | NOT_RUN |
+| MCP-C01 | decision/audit | table evidence | MCP |  /  MCP-C01  /  외부 AI 주도, 자체 AI Provider/Orchestrator/채팅 UI 제외  /  | 1 | NOT_RUN |
+| MCP-C02 | decision/audit | table evidence | MCP |  /  MCP-C02  /  로컬 stdio 우선 후보; 원격 HTTP는 v1 필수 아님. 실제 클라이언트 호환 검증 전 전송 방식 확정 금지  /  | 1 | NOT_RUN |
+| MCP-C03 | decision/audit | table evidence | MCP |  /  MCP-C03  /  기본 OFF, 활성화 후 조회 도구만 기본 허용; 사용자 선택 Source/Workspace 범위  /  | 1 | NOT_RUN |
+| MCP-C04 | decision/audit | table evidence | MCP |  /  MCP-C04  /  수정·삭제·덮어쓰기·Export는 사용자 명시 승인; 일괄 변경은 승인된 변경안 범위만 자동 실행  /  | 1 | NOT_RUN |
+| MCP-C05 | decision/audit | table evidence | MCP |  /  MCP-C05  /  원본 게임·모드·세이브 수정/삭제 금지, 임의 파일 접근·셸 실행 금지  /  | 1 | NOT_RUN |
+| MCP-C06 | decision/audit | table evidence | MCP |  /  MCP-C06  /  AI 분석과 실제 계산값 구분; 검증된 계산 서비스만 확정 수치 제공  /  | 1 | NOT_RUN |
+| MCP-C07 | decision/audit | table evidence | MCP |  /  MCP-C07  /  Direct/Derived 근거 관계와 AI 제안 분리. 도감 영웅 관계 자동 생성 금지  /  | 1 | NOT_RUN |
+| MCP-C08 | decision/audit | table evidence | MCP |  /  MCP-C08  /  기존 ID 및 Source 보존; 적용 우선순위 미확정 정책을 AI가 임의 결정하지 않음  /  | 1 | NOT_RUN |
+| MCP-C09 | decision/audit | table evidence | MCP |  /  MCP-C09  /  일반 UI와 MCP의 동시 변경은 revision 확인 및 충돌 거부; 재시도 중복 적용 금지  /  | 1 | NOT_RUN |
+| MCP-C10 | decision/audit | table evidence | MCP |  /  MCP-C10  /  다중 게임, 범용 Adapter 구현, 자체 분석 엔진, 무인 예약 실행은 v2 또는 후속 검토  /  | 1 | NOT_RUN |
+| MCP-C11 | decision/audit | table evidence | MCP |  /  MCP-C11  /  외부 AI로 전송될 데이터 범위를 사용자가 확인; 세이브 및 민감한 경로 기본 제외, 로그에 비밀정보 저장 금지  /  | 1 | NOT_RUN |
+| MCP-C12 | decision/audit | table evidence | MCP |  /  MCP-C12  /  기존 기능 구현 순서 유지; 미구현 서비스에 가짜 결과/도구 제공 금지  /  | 1 | NOT_RUN |
+| MCP-D01 | decision/audit | table evidence | MCP |  /  MCP-D01  /  <mention url="https://app.notion.com/p/41cc68f5db4c811dbe02f4052abffb36">SDD-CORE-001 — 프로젝트 공통 원칙 — v1.0</mention>  /  원본 보호 재사용, AI 예외 금지  /  | 1 | NOT_RUN |
+| MCP-D02 | decision/audit | table evidence | MCP |  /  MCP-D02  /  <mention url="https://app.notion.com/p/41cc68f5db4c81e0b700d7274fe7ac87">SDD-DS-001 — 데이터 소스 등록 및 탐색 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81079e30f2d3429bbffe">SDD-DATA-001 — Parser·Normalization·Index — v1.0</mention>  /  별도 파서/인덱스 금지, Source 및 실제 참조 유지; Override 미확정 유지  /  | 1 | NOT_RUN |
+| MCP-D03 | decision/audit | table evidence | MCP |  /  MCP-D03  /  <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention>  /  검색·상세·관계 재사용, UI 이동과 API 조회 분리  /  | 1 | NOT_RUN |
+| MCP-D04 | decision/audit | table evidence | MCP |  /  MCP-D04  /  <mention url="https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926">SDD-HERO-001 — Hero Viewer 요구사항 — v1.1</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c">SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0</mention>  /  스킬 범위·가상 구성·전투 계산 재사용; 미검증 계산 및 연속 턴 시뮬레이션 강제 추가 금지  /  | 1 | NOT_RUN |
+| MCP-D05 | decision/audit | table evidence | MCP |  /  MCP-D05  /  <mention url="https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7">SDD-HERO-CODEX-001 — 영웅 도감 요구사항 정의서 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c817a95dbd2b7efd232d9">SDD-CURIO-001 — Curio·Quirk·Trinket 관계 Viewer — v1.0</mention>  /  자동 관계 생성 금지, 실제 근거 및 사용자 등록 정책 유지  /  | 1 | NOT_RUN |
+| MCP-D06 | decision/audit | table evidence | MCP |  /  MCP-D06  /  <mention url="https://app.notion.com/p/41cc68f5db4c811fbf9fcc4665c6b09d">SDD-LOC-001 — Localization 조회 및 다국어 처리 — v1.0</mention>  /  기존 조회·fallback 재사용, 미확정 loc2 병합 및 생성 정책 확대 금지  /  | 1 | NOT_RUN |
+| MCP-D07 | decision/audit | table evidence | MCP |  /  MCP-D07  /  <mention url="https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83">SDD-WORK-001 — Workspace Copy 및 Export — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1">SDD-HERO-LIST-001 — 영웅 목록·영웅 카드 요구사항 — v1.1</mention>  /  기본 Skip·통지, 승인 없는 덮어쓰기 금지  /  | 1 | NOT_RUN |
+| MCP-D08 | decision/audit | table evidence | MCP |  /  MCP-D08  /  <mention url="https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc">영웅 설정 — SDD 요구사항 정의서</mention>  /  영웅 설정/스킨/모드 생성/내보내기 책임 분리 유지, 가상 구성과 실제 편집 분리  /  | 1 | NOT_RUN |
+| MCP-D09 | decision/audit | table evidence | MCP |  /  MCP-D09  /  <mention url="https://app.notion.com/p/41cc68f5db4c81ef93bbf2ef9db55680">SDD-UI-001 — Toolbar·Sidebar·Viewer UI 동작 — v1.0</mention>  /  기존 설정 메뉴에 MCP 항목만 추가; AI 채팅 UI 제외  /  | 1 | NOT_RUN |
+| MCP-D10 | decision/audit | table evidence | MCP |  /  MCP-D10  /  <mention url="https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c">SDD-TEST-001 — 수락 기준 및 변경 검증 — v1.0</mention>  /  요구사항 승인과 실제 검증 분리  /  | 1 | NOT_RUN |
+| MCP-D11 | decision/audit | table evidence | MCP |  /  MCP-D11  /  <mention url="https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad">SDD-DOC-003 — 해석 및 설명 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b">SDD-DOC-007 — 근거 및 오류 표시 — v1.0</mention>  /  원본값·해석값 구분, 설명집 Export와 Custom Mod Export 구분; DOC 형식 충돌은 기존 검토 유지  /  | 1 | NOT_RUN |
+| MCP-D12 | decision/audit | table evidence | MCP |  /  MCP-D12  /  <mention url="https://app.notion.com/p/41cc68f5db4c811588f6db13ef91fd64">SDD-MON-001 — Monster 및 Dungeon Viewer — v1.0</mention>  /  몬스터/던전 상세 필드 미확정, 전체 난이도 엔진을 신규 필수 범위로 확대하지 않음  /  | 1 | NOT_RUN |
+| MCP-T01 | verification/planning | table evidence | MCP |  /  MCP-T01  /  실제 서버/클라이언트 연결  /  initialize, 기능 협상, tools/list  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T02 | verification/planning | table evidence | MCP |  /  MCP-T02  /  실제 읽기 도구 호출  /  UI와 동일 Source/record\_id/값  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T03 | verification/planning | table evidence | MCP |  /  MCP-T03  /  OFF/권한 없음/미등록 경로  /  접근 거부  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T04 | verification/planning | table evidence | MCP |  /  MCP-T04  /  원본 쓰기/경로 이탈 요청  /  거부, 전후 파일 해시 동일  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T05 | verification/planning | table evidence | MCP |  /  MCP-T05  /  변경안 생성/승인/적용  /  승인 전 불변, 승인 범위만 Workspace 수정  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T06 | verification/planning | table evidence | MCP |  /  MCP-T06  /  오래된 revision/중복 요청/동시 수정  /  충돌 거부, 중복 적용 없음  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T07 | verification/planning | table evidence | MCP |  /  MCP-T07  /  오류 Workspace/Export 요청  /  오류 시 차단, 승인된 정상 출력만 생성  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T08 | verification/planning | table evidence | MCP |  /  MCP-T08  /  서버 종료/클라이언트 실패  /  UI 정상, 오류 기록  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T09 | verification/planning | table evidence | MCP |  /  MCP-T09  /  미검증 계산/추론 관계  /  미지원/제안 표시, 확정값 생성 금지  /  미실행  /  | 1 | NOT_RUN |
+| MCP-T10 | verification/planning | table evidence | MCP |  /  MCP-T10  /  대량 조회/로그/민감 데이터  /  페이지 처리, 범위 제한, 비밀정보 미기록  /  미실행  /  | 1 | NOT_RUN |
+| MOD-001 | requirement/reference candidate | table evidence | MOD; 통합 상세 요구사항 — Mod Manager / Game Settings |  /  MOD-001  /  이름/Title/Version/Language/Tags/Source 목록  /  원본 메타 존재 여부 확인  /  | 2 | NOT_RUN |
+| MOD-002 | requirement/reference candidate | table evidence | MOD; 통합 상세 요구사항 — Mod Manager / Game Settings |  /  MOD-002  /  Local/Steam 등 Source 구분  /  Source Manager 연동  /  | 2 | NOT_RUN |
+| MOD-003 | requirement/reference candidate | table evidence | MOD; 통합 상세 요구사항 — Mod Manager / Game Settings |  /  MOD-003  /  Mod 활성화 관리  /  프로그램 내부 상태와 실제 게임 적용 분리  /  | 2 | NOT_RUN |
+| MOD-004 | requirement/reference candidate | table evidence | MOD; 통합 상세 요구사항 — Mod Manager / Game Settings |  /  MOD-004  /  Mod 적용 순서 관리  /  게임의 실제 Load/Override 규칙 조사 필요  /  | 2 | NOT_RUN |
+| MOD-005 | requirement/reference candidate | table evidence | MOD; 통합 상세 요구사항 — Mod Manager / Game Settings |  /  MOD-005  /  동일 Data ID/Resource 변경으로 충돌 후보 탐지  /  동일 ID ≠ 실제 충돌, 유형별 분석 규칙 필요  /  | 2 | NOT_RUN |
+| MODMETA-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD, BASELINE | 1 | NOT_RUN |
+| MODMETA-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | MOD  /  group mapping unresolved | 1 | NOT_RUN |
+| MON-001 | excluded-v1 candidate | table evidence | 통합 상세 요구사항 — Monster Viewer |  /  MON-001  /  Monster 기록  /  이름·Data ID·Localization·Source·Stats·Resistances·Skills 표시  /  기본 상세  /  | 1 | NOT_RUN |
+| MON-002 | excluded-v1 candidate | table evidence | 통합 상세 요구사항 — Monster Viewer |  /  MON-002  /  Dungeon / Region  /  등장 Dungeon별 Monster 분류  /  Dungeon → Monster  /  | 1 | NOT_RUN |
+| MON-003 | excluded-v1 candidate | table evidence | 통합 상세 요구사항 — Monster Viewer |  /  MON-003  /  Race / Species  /  종족·유형별 분류  /  종족별 목록  /  | 1 | NOT_RUN |
+| MON-004 | excluded-v1 candidate | table evidence | 통합 상세 요구사항 — Monster Viewer |  /  MON-004  /  Encounter Table  /  테이블 구성 Monster 조회  /  Encounter별 목록  /  | 1 | NOT_RUN |
+| MON-005 | excluded-v1 candidate | table evidence | 통합 상세 요구사항 — Monster Viewer |  /  MON-005  /  관련 ID  /  Dungeon, Interior, Encounter, Skill, Effect, Quirk 연결  /  관계 Viewer 이동  /  | 1 | NOT_RUN |
+| NAV-001 | requirement/reference candidate | table evidence | 목적 및 적용 범위; 2026-12-03 — 현행 요구사항 정합화 / 설계 보류; 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-001  /  뷰어 간 바로가기  /  관련 대분류·소분류 Viewer로 이동  /  | 4 | NOT_RUN |
+| NAV-002 | requirement/reference candidate | table evidence | 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-002  /  특정 데이터 직접 이동  /  대상 record\_id 등 식별자를 전달하여 상세 데이터 자동 선택. 동일 ID의 출처 구분 유지  /  | 1 | NOT_RUN |
+| NAV-003 | requirement/reference candidate | table evidence | 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-003  /  미구현 Viewer 처리  /  목적지를 등록하고 미구현 안내 또는 비활성화. 가짜 상세 화면 생성 금지  /  | 1 | NOT_RUN |
+| NAV-004 | requirement/reference candidate | table evidence | 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-004  /  이전 화면 복귀  /  기존 영웅 및 선택 상태 복원  /  | 1 | NOT_RUN |
+| NAV-005 | requirement/reference candidate | table evidence | 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-005  /  공통 연결 컴포넌트  /  모든 Viewer에서 재사용하며 대상 Viewer 구현과 분리  /  | 1 | NOT_RUN |
+| NAV-006 | requirement/reference candidate | table evidence | 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  NAV-006  /  데이터 연결 검증  /  Direct ID 또는 실제 파일 참조 등 근거가 확인된 관계만 연결  /  | 1 | NOT_RUN |
+| P-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화; 목적 및 적용 범위; Clarify 보완 추천 — 데이터 파일; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02) |  /  P-01  /  최초 실행 시 자동 탐색  /  | 5 | NOT_RUN |
+| P-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-02  /  Steam/GOG/수동 설치 지원 방향  /  | 2 | NOT_RUN |
+| P-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-03  /  레지스트리, Steam 라이브러리, 기본 설치 경로 중심 탐색  /  | 2 | NOT_RUN |
+| P-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-04  /  복수 게임 설치 후보 발견 시 사용자 선택  /  | 2 | NOT_RUN |
+| P-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-05  /  탐색 실패 시 수동 등록 안내  /  | 2 | NOT_RUN |
+| P-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-06  /  직접 입력, 폴더 선택, Drag & Drop  /  | 2 | NOT_RUN |
+| P-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-07  /  Base Game/Workspace/Export 각 단일, Local Mods/Workshop/User Custom Mods 복수 등록  /  | 2 | NOT_RUN |
+| P-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-08  /  사용자 요청 시 자동 탐색 재실행  /  | 2 | NOT_RUN |
+| P-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-09  /  검증 후 적용 버튼으로 저장  /  | 2 | NOT_RUN |
+| P-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-10  /  필수 폴더 및 실행 파일 기반 설치 검증  /  | 2 | NOT_RUN |
+| P-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-11  /  모드 파일 및 디렉터리 구조 검증  /  | 2 | NOT_RUN |
+| P-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-12  /  동일 실제 경로 중복 등록 차단  /  | 2 | NOT_RUN |
+| P-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-13  /  상하위 중첩 충돌 검사 및 중복 탐색 방지  /  | 2 | NOT_RUN |
+| P-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-14  /  경로별 필요 읽기/쓰기 권한 검사  /  | 2 | NOT_RUN |
+| P-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-15  /  폴더 소실 시 등록값 유지 및 오류 표시  /  | 2 | NOT_RUN |
+| P-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-16  /  재검사 성공 시 정상 상태 복원  /  | 2 | NOT_RUN |
+| P-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-17  /  빈 모드 폴더 등록 허용, 0개 표시  /  | 2 | NOT_RUN |
+| P-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-18  /  미존재 Workspace/Export 폴더는 사용자 확인 후 생성  /  | 2 | NOT_RUN |
+| P-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-19  /  Symlink/Junction 실제 경로 검증 및 허용 범위 탈출 차단  /  | 2 | NOT_RUN |
+| P-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-20  /  변경 출처만 재탐색 및 인덱스 갱신  /  | 2 | NOT_RUN |
+| P-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-21  /  경로 삭제는 등록 정보만 제거  /  | 2 | NOT_RUN |
+| P-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-22  /  게임 경로 변경 시 기존 Workspace 유지  /  | 2 | NOT_RUN |
+| P-23 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-23  /  Workspace 변경 시 기존 파일 유지/이동/취소 선택  /  | 2 | NOT_RUN |
+| P-24 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-24  /  Export 변경 시 기존 결과물 유지, 이후 새 경로 사용  /  | 2 | NOT_RUN |
+| P-25 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-25  /  저장/Export 진행 중 관련 경로 변경 제한  /  | 2 | NOT_RUN |
+| P-26 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-26  /  확인 후 기본 경로 복원, 실제 파일 유지  /  | 2 | NOT_RUN |
+| P-27 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-27  /  OS 파일 탐색기로 경로 열기  /  | 2 | NOT_RUN |
+| P-28 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-28  /  DDTools 및 SkinPacker 실제 소스의 경로 탐색 알고리즘 분석 후 재사용  /  | 2 | NOT_RUN |
+| P-29 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-29  /  게임/모드 경로 미등록·오류에도 프로그램 실행 및 접근 보장  /  | 2 | NOT_RUN |
+| P-30 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-30  /  오류 경로에 의존하는 기능만 제한, 정상 출처 및 독립 기능 유지  /  | 2 | NOT_RUN |
+| P-31 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-31  /  사용 중 자동 재탐색 및 수동 등록으로 복구 가능  /  | 2 | NOT_RUN |
+| P-32 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  P-32  /  공통 경로 탐색 서비스로 통합, Viewer별 중복 탐색 금지  /  | 2 | NOT_RUN |
+| PL-01 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-01  /  아키텍처 및 책임 경계  /  공통 서비스 의존성, 모듈 구조  /  | 1 | NOT_RUN |
+| PL-02 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-02  /  데이터 모델 및 상태  /  후보, 슬롯, FX, 계획, 검사 결과, revision  /  | 1 | NOT_RUN |
+| PL-03 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-03  /  백엔드 처리 규칙  /  탐색, 배정, 호환성, 병합, 안전 검사  /  | 1 | NOT_RUN |
+| PL-04 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-04  /  공통 서비스 인터페이스  /  API 계약, RuntimeAdapter, Workspace/Export  /  | 1 | NOT_RUN |
+| PL-05 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-05  /  프론트엔드 및 UX  /  화면 구조, 컴포넌트, 상태 전이  /  | 1 | NOT_RUN |
+| PL-06 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-06  /  저장·출력 및 복구  /  구성 형식, staging, 백업, 실패 처리  /  | 1 | NOT_RUN |
+| PL-07 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-07  /  검증 설계  /  AC 77개 및 TV 61개 추적, fixture, 실제 게임·Windows 검증 게이트  /  | 1 | NOT_RUN |
+| PL-08 | requirement/reference candidate | table evidence | 테스트 초안 |  /  PL-08  /  설계 통합 검토  /  FE/API/PLAN 정합성, 미결 사항, Tasks 진입 기준  /  | 1 | NOT_RUN |
+| PLAN-01 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-01  /  요구사항 추적  /  최신 원문·ID·AC·충돌·누락 매핑, 미확정 분리  /  | 1 | NOT_RUN |
+| PLAN-01-09-05 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-01-09-05  /  다음 진행 가능 항목 — 문서 기반 검토만  /  | 1 | NOT_RUN |
+| PLAN-02 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-02  /  공통 아키텍처  /  모듈 책임, 의존성, selective migration, 오류/스레드 경계  /  | 1 | NOT_RUN |
+| PLAN-03 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-03  /  데이터 기반  /  Source/Scanner/Parser/Normalization/Index/Localization/Relation/Resource, 출처·revision·Evidence, 실제 파일 검증  /  | 1 | NOT_RUN |
+| PLAN-04 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-04  /  공통 서비스  /  DTO/Protocol, Search/Viewer/Navigation/Favorites/Settings, 오류·권한 계약  /  | 1 | NOT_RUN |
+| PLAN-05 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-05  /  공통 UI  /  Figma Design System, AppShell, Home, 데이터 파일, 검색·즐겨찾기·설정, 상태 및 반응형. 05\~09 sidebar only  /  | 1 | NOT_RUN |
+| PLAN-06 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-06  /  Workspace/Validation  /  저장·복구·충돌·revision·원본 보호, 저장 엔진 후보 검증  /  | 1 | NOT_RUN |
+| PLAN-07 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-07  /  영웅  /  목록/뷰어/구성/도감/스킨/설정 6개, 스킬 범위·Spine·계산·독립 스킨 검증  /  | 1 | NOT_RUN |
+| PLAN-08 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-08  /  도구  /  번역/모드 관리/모드 생성/문서 내보내기, Custom Mod export 분리  /  | 1 | NOT_RUN |
+| PLAN-09 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-09  /  Export/MCP  /  검증된 게임 패키지 규칙, PPTX/XLSX/DOCX/TXT, 외부 AI 기본 OFF 및 권한  /  | 1 | NOT_RUN |
+| PLAN-10 | verification/planning | table evidence | REM-06 2차 본문·그룹 인벤토리 |  /  PLAN-10  /  검증·인계  /  수락 테스트 매핑, 기술 게이트, Figma handoff, Tasks 진입 승인  /  | 1 | NOT_RUN |
+| Q-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화; 목적 및 적용 범위 |  /  Q-01  /  자동 검색/Enter 검색 선택  /  | 3 | NOT_RUN |
+| Q-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-02  /  기본 자동 검색  /  | 2 | NOT_RUN |
+| Q-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-03  /  마지막 입력 후 300ms 지연  /  | 2 | NOT_RUN |
+| Q-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-04  /  최소 1글자  /  | 2 | NOT_RUN |
+| Q-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-05  /  대소문자 구분 옵션, 기본 미구분  /  | 2 | NOT_RUN |
+| Q-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-06  /  앞뒤 공백 제거  /  | 2 | NOT_RUN |
+| Q-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-07  /  AND/OR 지원, 기본 AND  /  | 2 | NOT_RUN |
+| Q-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-08  /  큰따옴표 정확한 문구 검색  /  | 2 | NOT_RUN |
+| Q-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-09  /  X 및 Esc 검색어 초기화  /  | 2 | NOT_RUN |
+| Q-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-10  /  이전 검색 취소, 최신 검색 우선  /  | 2 | NOT_RUN |
+| Q-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-11  /  한글 조합 완료 후 검색  /  | 2 | NOT_RUN |
+| Q-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-12  /  전체/시작/부분 일치  /  | 2 | NOT_RUN |
+| Q-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-13  /  기본 부분 일치  /  | 2 | NOT_RUN |
+| Q-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-14  /  이름/ID/설명/값/파일명 필드 검색  /  | 2 | NOT_RUN |
+| Q-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-15  /  데이터 유형 복수 선택  /  | 2 | NOT_RUN |
+| Q-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-16  /  공통 출처 범위 내 모드 추가 필터  /  | 2 | NOT_RUN |
+| Q-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-17  /  현재 표시/참조/전체 언어 검색  /  | 2 | NOT_RUN |
+| Q-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-18  /  제외 단어 검색  /  | 2 | NOT_RUN |
+| Q-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-19  /  Regex 옵션, 기본 비활성  /  | 2 | NOT_RUN |
+| Q-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-20  /  유사 검색 옵션, 기본 비활성  /  | 2 | NOT_RUN |
+| Q-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-21  /  검색 옵션 기본값 복원  /  | 2 | NOT_RUN |
+| Q-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-22  /  이름/ID/유형/출처/일치 문장 표시  /  | 2 | NOT_RUN |
+| Q-23 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-23  /  검색어 강조 옵션, 기본 활성  /  | 2 | NOT_RUN |
+| Q-24 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-24  /  관련도/이름/ID/유형/출처 정렬, 기본 관련도  /  | 2 | NOT_RUN |
+| Q-25 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-25  /  유형별 그룹화 선택, 통합검색 기본 활성  /  | 2 | NOT_RUN |
+| Q-26 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-26  /  그룹별 결과 수  /  | 2 | NOT_RUN |
+| Q-27 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-27  /  간단한 결과 미리보기  /  | 2 | NOT_RUN |
+| Q-28 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-28  /  결과 없음 시 검색어/필터 확인 안내  /  | 2 | NOT_RUN |
+| Q-29 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-29  /  가상 스크롤 또는 페이지 로딩  /  | 2 | NOT_RUN |
+| Q-30 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-30  /  Back 정책에 따라 검색 조건 복원  /  | 2 | NOT_RUN |
+| Q-31 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-31  /  삭제된 결과는 해당 목록 이동 및 안내  /  | 2 | NOT_RUN |
+| Q-32 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-32  /  최근 검색어 20개  /  | 2 | NOT_RUN |
+| Q-33 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-33  /  중복 검색어 최신 위치 이동  /  | 2 | NOT_RUN |
+| Q-34 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-34  /  재시작 후 기록 유지  /  | 2 | NOT_RUN |
+| Q-35 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-35  /  개별/전체 기록 삭제  /  | 2 | NOT_RUN |
+| Q-36 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-36  /  기록 저장 기본 활성, 비활성 가능  /  | 2 | NOT_RUN |
+| Q-37 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-37  /  이름/ID 자동완성 옵션, 기본 활성  /  | 2 | NOT_RUN |
+| Q-38 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-38  /  자동완성 최대 10개  /  | 2 | NOT_RUN |
+| Q-39 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-39  /  검색 및 필터 조건 저장, 데이터 즐겨찾기와 분리  /  | 2 | NOT_RUN |
+| Q-40 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-40  /  인덱스 디스크 저장 및 재사용  /  | 2 | NOT_RUN |
+| Q-41 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-41  /  수정 시간/크기 확인, 필요 시 해시  /  | 2 | NOT_RUN |
+| Q-42 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-42  /  변경 데이터 자동 백그라운드 증분 갱신, 기본 활성  /  | 2 | NOT_RUN |
+| Q-43 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-43  /  수동 변경 검사 및 갱신  /  | 2 | NOT_RUN |
+| Q-44 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-44  /  확인 후 전체 재구축  /  | 2 | NOT_RUN |
+| Q-45 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-45  /  정상/갱신 중/오류/미생성 상태  /  | 2 | NOT_RUN |
+| Q-46 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-46  /  마지막 갱신/레코드 수/용량  /  | 2 | NOT_RUN |
+| Q-47 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-47  /  갱신 중 기존 정상 인덱스 사용  /  | 2 | NOT_RUN |
+| Q-48 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-48  /  오류 데이터만 제외, 정상 데이터 유지  /  | 2 | NOT_RUN |
+| Q-49 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-49  /  안전 시점 취소 및 기존 인덱스 유지  /  | 2 | NOT_RUN |
+| Q-50 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-50  /  백그라운드 처리, UI 응답 유지  /  | 2 | NOT_RUN |
+| Q-51 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-51  /  업데이트 시 인덱스 호환성 검사 및 필요 시 재구축  /  | 2 | NOT_RUN |
+| Q-52 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  Q-52  /  DDTools 효과 검색기 [indexer.py](http://indexer.py) 파싱/검색/요약 로직 분석 및 재사용  /  | 2 | NOT_RUN |
+| QUIRK-001 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-001  /  기본 목록·Type·Effect·Localization  /  | 1 | NOT_RUN |
+| QUIRK-002 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-002  /  관련 Building 탐색  /  | 1 | NOT_RUN |
+| QUIRK-003 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-003  /  Curio 강제/특별 상호작용 탐색  /  | 1 | NOT_RUN |
+| QUIRK-004 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-004  /  Monster 관계  /  | 1 | NOT_RUN |
+| QUIRK-005 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-005  /  관련 Stat Modifier  /  | 1 | NOT_RUN |
+| QUIRK-006 | requirement/reference candidate | table evidence | Curio Export Specification — 2026-11-26 사용자 승인 사항 |  /  QUIRK-006  /  Provision/Item 관계  /  | 1 | NOT_RUN |
+| R-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-01  /  몬스터 도감 추가  /  출현 정보, 출현 던전, 관련 퀘스트를 몬스터 구성에서 도감으로 이동  /  | 2 | NOT_RUN |
+| R-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-02  /  질병 독립 메뉴 분리  /  기벽과 질병의 데이터 분류 분리, 관련 데이터 참조 유지  /  | 2 | NOT_RUN |
+| R-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-03  /  스킬 독립 메뉴 추가  /  영웅·몬스터 공통 스킬 조회 후보  /  | 2 | NOT_RUN |
+| R-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-04  /  나레이션 복원  /  공통 나레이션 관리 후보  /  | 2 | NOT_RUN |
+| R-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-05  /  일지 복원  /  게임 내 일지 데이터 관리 후보  /  | 2 | NOT_RUN |
+| R-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-06  /  사운드 / 영상 복원  /  공통 미디어 리소스 관리 후보  /  | 2 | NOT_RUN |
+| R-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-07  /  마을 설정 명칭 통일  /  마을 상세 설정 → 마을 설정  /  | 2 | NOT_RUN |
+| R-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-08  /  공통 화면 역할 통일  /  목록: 탐색·선택, 뷰어: 시각화, 구성: 구조·수치 조회, 도감: 설명·관계 조회, 스킨: 외형 관리, 설정: 데이터 편집. 모든 대분류에 동일한 메뉴를 강제하지 않음  /  | 2 | NOT_RUN |
+| R-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  R-09  /  기타 게임 설정 통합 검토  /  게임 데이터 설정으로 통합하는 방향 승인, 세부 범위 및 실제 통합 여부는 후속 검토  /  | 2 | NOT_RUN |
+| READ-001 | requirement/reference candidate | table evidence | EDIT; 2026-11-28 — 도구(Export) 범위 변경 결정 |  /  READ-001  /  Base/Local/Steam/User Custom 파일  /  읽기 전용 조회  /  원본 Record  /  | 2 | NOT_RUN |
+| REQ-COM-001 | requirement/reference candidate | reference only | 기준 문서; 원본 근거 | <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> / <mention url="https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee">REQ-COM-001 — Source 및 공통 Viewer 요구사항 — v1.0</mention> | 2 | NOT_RUN |
+| REQ-COM-002 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8">REQ-COM-002 — 화면 공통 상태·검색·즐겨찾기 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> | 1 | NOT_RUN |
+| REQ-EDIT-001 | requirement/reference candidate | reference only | 기준 문서; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-09/12); 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12); 공통 기준 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83">SDD-WORK-001 — Workspace Copy 및 Export — v1.0</mention> / <mention url="https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> | 5 | NOT_RUN |
+| REQ-HERO-020 | requirement/reference candidate | table evidence | VIEW; 2026-12-03 — Specify 최종 정리본 연결; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  REQ-HERO-020  /  기본  /  Data ID, Source, Localization, Skin, Combat Skill, Action/Animation, Weapon/Armour, Art Resource, Related Files; Basic/Source/Raw/Localization/User Changes/Related 조회  /  기존  /  | 3 | NOT_RUN |
+| REQ-HERO-SKIN-001 | requirement/reference candidate | reference only | SDD v1 기능 책임 검사 AUD-D01\~16 | D01 목록/카드 공통, D02 검색 공통(번역 검색 UI 별도), D03 리소스 공통+영웅 스킨, D04 전문/범용 설정 구분, D05 구성 계산/뷰어 결과, D06 출현 참조만, D07 기벽/골동품 관계 참조, D08/09 후속 버전, D10 충돌 공통, D11 스킨 병합 전문 기능, D12 번역 공통, D13 Workspace 공통, D14 문서 출력 공통, D15 MCP 권한 있는 기존 기능 호출, D16 검증 범위별 재사용. 기존 결정 유지, 중복 구현 검증 아님.<br />영웅 6개: 목록 HL/HC, 뷰어 HV-RANGE-001\~003, 구성 HB-002/006, 도감 HD, 스킨 REQ-HERO-SKIN-001, 설정 HSET 참조. 스킬 범위 최신 문서 존재. 영웅 구성 가상 변경과 실제 설정 편집 분리. 신규 추천: 사용자 | 1 | NOT_RUN |
+| REQ-MOD-001 | requirement/reference candidate | reference only | 기준 문서; 공통 기준 | <mention url="https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> / <mention url="https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9">REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043">SDD-DOC-004 — 다중 형식 Export — v1.0</mention> | 2 | NOT_RUN |
+| RPT-01 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-01  /  세이브 관리  /  경로/프로필 → 탐색·읽기·수동 갱신 → 프로필 및 분석 시점  /  P0  /  | 1 | NOT_RUN |
+| RPT-02 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-02  /  종합 현황  /  세이브 → 주차·난이도·인원·원정·사망 집계 → 요약  /  P0  /  | 1 | NOT_RUN |
+| RPT-03 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-03  /  건물  /  건물 상태/정의 → 업그레이드 단계·완료율 → 건물별 현황  /  P0  /  | 1 | NOT_RUN |
+| RPT-04 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-04  /  구역 건물  /  건설 상태/정의 → 건설·미건설·해금 구분 → 현황  /  P0  /  | 1 | NOT_RUN |
+| RPT-05 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-05  /  영웅 현황  /  roster → 직업·레벨·생존 집계 → 목록  /  P0  /  | 1 | NOT_RUN |
+| RPT-06 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-06  /  영웅 출전  /  원정 종료 로그 → GUID/직업 집계 → 횟수·비율  /  P0  /  | 1 | NOT_RUN |
+| RPT-07 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-07  /  영웅 업그레이드  /  개체별 장비·스킬 → 무기/방어구/전투·캠핑 스킬 해금 및 단계 → 상세·대표 요약  /  P0  /  | 1 | NOT_RUN |
+| RPT-08 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-08  /  영웅 상태  /  현재 기벽·질병·스트레스 → ID 연결 → 상태  /  P1  /  | 1 | NOT_RUN |
+| RPT-09 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-09  /  원정 기록  /  보존 로그 → 결과·참여자 집계 → 성공/실패/포기/미확인  /  P0  /  | 1 | NOT_RUN |
+| RPT-10 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-10  /  파티 분석  /  원정 파티 → 조합·동반 출전 집계 → 순위  /  P1  /  | 1 | NOT_RUN |
+| RPT-11 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-11  /  던전 진행도  /  지역·퀘스트·보스 상태 → 해금/완료 구분 → 지역별 진행  /  P0  /  | 1 | NOT_RUN |
+| RPT-12 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-12  /  회차 진행도  /  프로필·주차·이벤트 → 캠페인 목표 및 기록 → 타임라인  /  P0  /  | 1 | NOT_RUN |
+| RPT-13 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-13  /  사망자  /  사망 기록 → 개체·직업·레벨·원인·주차 집계 → 손실 통계  /  P0  /  | 1 | NOT_RUN |
+| RPT-14 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-14  /  경제  /  현재 자원 → 유형별 집계 → 보유량  /  P1  /  | 1 | NOT_RUN |
+| RPT-15 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-15  /  장신구  /  보유/장착 기록 → ID 연결 → 수집 현황  /  P1  /  | 1 | NOT_RUN |
+| RPT-16 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-16  /  모드  /  세이브의 모드 참조 → 출처 연결 → 확인된 모드 목록  /  P1  /  | 1 | NOT_RUN |
+| RPT-17 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-17  /  프로필 비교  /  기존 세이브 2개 → 동일 지표 비교 → 차이 및 조건  /  P2  /  | 2 | NOT_RUN |
+| RPT-18 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-18  /  내보내기  /  선택 범위 → 기존 Export 서비스 → 보고서  /  P1  /  | 1 | NOT_RUN |
+| RPT-19 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-19  /  챌린지 프리셋  /  프리셋 선택 → 규칙 로드 → 적용 규칙  /  P1  /  | 1 | NOT_RUN |
+| RPT-20 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-20  /  다크런  /  세이브/로그·규칙 → 확인 가능한 조건 평가 → 결과  /  P1  /  | 1 | NOT_RUN |
+| RPT-21 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-21  /  하이랜더  /  세이브/로그·규칙 → 직업별 제한 평가 → 결과  /  P1  /  | 1 | NOT_RUN |
+| RPT-22 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-22  /  사용자 정의 챌린지  /  규칙·목표 입력 → 검증 → 프리셋  /  P2  /  | 1 | NOT_RUN |
+| RPT-23 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-23  /  규칙 검증  /  규칙·근거 → 평가 → 충족/위반/검증 불가  /  P1  /  | 1 | NOT_RUN |
+| RPT-24 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-24  /  목표 진행도  /  목표·현재 상태 → 달성 판단 → 진행 중/달성/검증 불가  /  P1  /  | 1 | NOT_RUN |
+| RPT-25 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-25  /  챌린지 내보내기  /  규칙·결과·근거 → Export → 보고서  /  P2  /  | 1 | NOT_RUN |
+| RPT-26 | requirement/reference candidate | table evidence | 종료 판정 |  /  RPT-26  /  프리셋 Import/Export  /  버전 있는 규칙 파일 → 스키마 검증 → 프리셋 공유  /  P2  /  | 1 | NOT_RUN |
+| S-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-01  /  반응형  /  창 너비 부족 시 아이콘 전용 자동 축소, 공간 확보 시 이전 상태 복원. 수동 접힘과 자동 축소 상태 분리.  /  | 2 | NOT_RUN |
+| S-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-02  /  최소 창 크기  /  와이어프레임 제작 및 주요 Viewer 검증 후 결정. 수치는 미확정.  /  | 2 | NOT_RUN |
+| S-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-03  /  메뉴 확장  /  화면 이동 후 고정 상태 유지. 사이드바 접기/펼치기 시 고정 상태 보존.  /  | 2 | NOT_RUN |
+| S-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-04  /  재시작  /  모든 소분류 접힘 및 고정 초기화.  /  | 2 | NOT_RUN |
+| S-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-05  /  Hover  /  고정 상태 우선. 임시 확장은 최대 한 개, 동시 고정 메뉴 수 제한 없음.  /  | 2 | NOT_RUN |
+| S-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-06  /  최소화  /  화면 렌더링, 애니메이션, 소리, 영상 즉시 중지 또는 일시 정지.  /  | 2 | NOT_RUN |
+| S-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-07  /  데이터 작업  /  저장, Export, 검색 인덱스 갱신, 파일 스캔은 최소화 중에도 계속 실행.  /  | 2 | NOT_RUN |
+| S-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-08  /  복원  /  최소화 이전 재생 위치 및 재생/정지 상태 복원. 일회성 효과음은 재생하지 않음.  /  | 2 | NOT_RUN |
+| S-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-09  /  단축키  /  충돌 대상 표시 및 중복 등록 차단. OS 예약 키 제한.  /  | 2 | NOT_RUN |
+| S-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-10  /  초기화  /  확인 후 전체 사용자 지정 단축키 미지정 상태로 복원. 개별 초기화 지원.  /  | 2 | NOT_RUN |
+| S-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-11  /  현재 메뉴  /  Toolbar 프로그램 이름과 통합검색 사이에 대분류 : 소분류 표시. 홈 및 대분류 목록은 해당 이름만 표시.  /  | 2 | NOT_RUN |
+| S-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  S-12  /  공간 부족  /  말줄임 및 전체 메뉴 경로 Tooltip. 개별 데이터 이름과 ID는 Viewer 내부 제목에 표시.  /  | 2 | NOT_RUN |
+| SAVE-01 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-01  /  Steam 및 로컬 세이브 경로 탐색  /  | 2 | NOT_RUN |
+| SAVE-02 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-02  /  세이브 바이너리 형식과 디코딩  /  | 2 | NOT_RUN |
+| SAVE-03 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-03  /  캐릭터 고유 식별 및 클래스 매핑  /  | 2 | NOT_RUN |
+| SAVE-04 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-04  /  세이브의 모드 구성 및 데이터 연결  /  | 2 | NOT_RUN |
+| SAVE-05 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-05  /  수동 갱신 또는 자동 변경 감지  /  | 2 | NOT_RUN |
+| SAVE-06 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-06  /  던전 진행, 사망, 마을 시설 이용 등 특수 상태  /  | 2 | NOT_RUN |
+| SAVE-07 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-07  /  저장값과 계산값 구분 및 계산 검증  /  | 2 | NOT_RUN |
+| SAVE-08 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-08  /  사용자 구성 복사 방식  /  | 2 | NOT_RUN |
+| SAVE-09 | requirement/reference candidate | table evidence | 2026-12-02 — 사용자 확정: 미확정 요구사항 결정; 2026-11-27 확정 보강 — Game UI Editor 조작 및 가시성 |  /  SAVE-09  /  게임 실행 중 일관된 읽기 및 원본 보호  /  | 2 | NOT_RUN |
+| SDD-CODEX-SETTING-001 | requirement/reference candidate | reference only | 2026-12-03 — 상세 요구사항 승인 및 연동 정합화; 2026-12-03 — 도감 설정·모드 생성 정합화 | 기준: <mention url="https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d">SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0</mention>, <mention url="https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351">SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0</mention>. 기술 검증 미완료. 기존 문서의 다른 승인 상태 및 버전 유지. | 2 | NOT_RUN |
+| SDD-CORE-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/41cc68f5db4c811dbe02f4052abffb36">SDD-CORE-001 — 프로젝트 공통 원칙 — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention> | 1 | NOT_RUN |
+| SDD-DATA-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/41cc68f5db4c81079e30f2d3429bbffe">SDD-DATA-001 — Parser·Normalization·Index — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> | 1 | NOT_RUN |
+| SDD-DOC-004 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> / <mention url="https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9">REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043">SDD-DOC-004 — 다중 형식 Export — v1.0</mention> | 1 | NOT_RUN |
+| SDD-DS-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81e0b700d7274fe7ac87">SDD-DS-001 — 데이터 소스 등록 및 탐색 — v1.0</mention> | 1 | NOT_RUN |
+| SDD-HERO-001 | requirement/reference candidate | reference only | 추가 요구사항 — Cross-Viewer Navigation (NAV) | 관련 문서: <mention url="https://app.notion.com/p/41cc68f5db4c816b8295dbc37eb3324b">SDD-HERO-001 — Hero Viewer Phase 1 요구사항 — v1.0</mention>, <mention url="https://app.notion.com/p/41cc68f5db4c81ef93bbf2ef9db55680">SDD-UI-001 — Toolbar·Sidebar·Viewer UI 동작 — v1.0</mention>. | 1 | NOT_RUN |
+| SDD-LOC-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c811fbf9fcc4665c6b09d">SDD-LOC-001 — Localization 조회 및 다국어 처리 — v1.0</mention> | 1 | NOT_RUN |
+| SDD-MCP-001 | requirement/reference candidate | reference only | 기준 문서; 목적 및 적용 범위; 대분류 공통 요구사항 확장 초안 — 2026-12-03 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d">SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0</mention> | 7 | NOT_RUN |
+| SDD-MOD-BUILDER-001 | requirement/reference candidate | reference only | 2026-12-03 — 상세 요구사항 승인 및 연동 정합화; 2026-12-03 — 도감 설정·모드 생성 정합화; 2026-12-03 — 모드 생성 개별 AC 매핑 종료 | 기준: <mention url="https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d">SDD-CODEX-SETTING-001 — 도감 설정 요구사항 — v1.0</mention>, <mention url="https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351">SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0</mention>. 기술 검증 미완료. 기존 문서의 다른 승인 상태 및 버전 유지. | 3 | NOT_RUN |
+| SDD-TEST-001 | requirement/reference candidate | reference only | 기준 문서; 2026-12-03 — CL-A 권장 처리 결과 | <mention url="https://app.notion.com/p/41cc68f5db4c81b09533fb6dc500f47c">SDD-TEST-001 — 수락 기준 및 변경 검증 — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d">SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0</mention> | 2 | NOT_RUN |
+| SDD-UI-001 | requirement/reference candidate | reference only | 기준 문서; 추가 요구사항 — Cross-Viewer Navigation (NAV) | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81ef93bbf2ef9db55680">SDD-UI-001 — Toolbar·Sidebar·Viewer UI 동작 — v1.0</mention> | 2 | NOT_RUN |
+| SDD-VIEW-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a">SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0</mention> / <mention url="https://app.notion.com/p/42ac68f5db4c81569ac7f88ebeb76f79">COMMON-HERO-001 — 영웅 공통 데이터·서비스 설계 — v2.0</mention> | 7 | NOT_RUN |
+| SDD-WORK-001 | requirement/reference candidate | reference only | 기준 문서 | <mention url="https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1">UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1</mention> / <mention url="https://app.notion.com/p/41cc68f5db4c815dad90f2931cf3eb83">SDD-WORK-001 — Workspace Copy 및 Export — v1.0</mention> / <mention url="https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> | 1 | NOT_RUN |
+| SEARCH-ARCH-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2 | 1 | NOT_RUN |
+| SEARCH-ARCH-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2 | 1 | NOT_RUN |
+| SET-02-01 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-01  /  기본/참조/빈 템플릿 선택  /  검증된 기본 구조/참조 기반/최소 Workspace  /  | 2 | NOT_RUN |
+| SET-02-02 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-02  /  단계별 제작 마법사  /  방식→정보→Workspace→데이터→리소스→추가 콘텐츠→편집→검증  /  | 2 | NOT_RUN |
+| SET-02-03 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-03  /  Hero ID 입력·검사  /  유효 ID 또는 중복/오류 안내  /  | 2 | NOT_RUN |
+| SET-02-04 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-04  /  템플릿별 자동 생성  /  검증된 폴더·데이터; 빈 템플릿 최소 구조  /  | 2 | NOT_RUN |
+| SET-02-05 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-05  /  참조 영웅 항목 선택  /  선택 복사 또는 지원되는 참조  /  | 2 | NOT_RUN |
+| SET-02-06 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-06  /  ID 변경  /  소유 데이터/공용 참조 구분 및 내부 참조 검사; 일괄 치환 금지  /  | 2 | NOT_RUN |
+| SET-02-07 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-07  /  기존/사용자 리소스  /  등록·연결  /  | 2 | NOT_RUN |
+| SET-02-08 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-08  /  언어/문자열  /  Localization 초기 구조  /  | 2 | NOT_RUN |
+| SET-02-09 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-09  /  작업 중 저장·재개  /  Created/Editing/Incomplete/Invalid/Ready/Transferred 상태(명칭 설계용)  /  | 2 | NOT_RUN |
+| SET-02-10 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-02-10  /  필수 파일/ID/참조 검증  /  누락 안내, 미완성 저장 허용, 오류 전달 차단  /  | 2 | NOT_RUN |
+| SET-03 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-03  /  선택 콘텐츠  /  추가/제거  /  선택 범위 및 의존성, 근거 있는 관계  /  | 2 | NOT_RUN |
+| SET-04 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-04  /  충돌 데이터  /  검사·해결  /  출처/근거/해결 결과, 무단 덮어쓰기 없음  /  | 2 | NOT_RUN |
+| SET-05 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-05  /  리소스  /  등록·검증  /  의존성/누락/경로 오류, 원본 불변  /  | 2 | NOT_RUN |
+| SET-06 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-06  /  필드/누락  /  도움말  /  근거 있는 규격/예시/제작법 및 미검증 표시  /  | 2 | NOT_RUN |
+| SET-07 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-07  /  목적/검증 결과  /  전달  /  담당 도구 전달, 직접 패키징 없음  /  | 2 | NOT_RUN |
+| SET-08 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-08  /  Workspace  /  편집·저장·검증  /  중간 복구/오류 복귀/재검증/기본 내보내기 경로  /  | 2 | NOT_RUN |
+| SET-09 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-09  /  UI/이미지  /  공통 엔진 호출  /  지원 편집/미리보기/Workspace 결과, Atlas 보호  /  | 2 | NOT_RUN |
+| SET-10 | requirement/reference candidate | table evidence | SETTING; 2026-12-03 (KST) — SET-02\~10 요구사항 결정 |  /  SET-10  /  GIF  /  미리보기·추출  /  선택/전체 PNG, 원본 불변, 직접 게임 적용 제외  /  | 2 | NOT_RUN |
+| SM-001 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-001  /  고유 규칙 및 관련 데이터 탐색  /  | 3 | NOT_RUN |
+| SM-002 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-002  /  존재하는 영웅만 표시  /  | 3 | NOT_RUN |
+| SM-003 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-003  /  복수 메커니즘 지원  /  | 3 | NOT_RUN |
+| SM-004 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-004  /  형태·태세·자원·단계 상태 표시  /  | 3 | NOT_RUN |
+| SM-005 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-005  /  발동 조건·사용 제한 표시  /  | 3 | NOT_RUN |
+| SM-006 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-006  /  지원 가능한 가상 상태 변경  /  | 3 | NOT_RUN |
+| SM-007 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-007  /  최종 능력치 연동  /  | 3 | NOT_RUN |
+| SM-008 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-008  /  사용 가능 스킬 연동  /  | 3 | NOT_RUN |
+| SM-009 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-009  /  뷰어에 상태 및 관련 데이터 전달  /  | 3 | NOT_RUN |
+| SM-010 | requirement/reference candidate | table evidence | BUILD; CODEX; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-010  /  도감 배경·스토리·전용 콘텐츠 연결  /  | 4 | NOT_RUN |
+| SM-011 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-011  /  원본·모드 동일 기준  /  | 3 | NOT_RUN |
+| SM-012 | requirement/reference candidate | table evidence | BUILD; 2026-12-02 — 사용자 확정: 미확정 요구사항 결정 |  /  SM-012  /  분석 불가·미지원 구분  /  | 3 | NOT_RUN |
+| SRC-001 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 목적 및 적용 범위 |  /  SRC-001  /  게임 설치 폴더  /  게임 파일 스캔, 유형 분류, Index 구성  /  Base Game 데이터  /  | 3 | NOT_RUN |
+| SRC-002 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준) |  /  SRC-002  /  로컬 Mod 폴더  /  모드 파일 재귀 탐색 및 구분  /  Local Mod 데이터  /  | 2 | NOT_RUN |
+| SRC-003 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준) |  /  SRC-003  /  Steam Workshop 경로  /  Workshop 모드 구조 분석  /  Steam Mod 데이터  /  | 2 | NOT_RUN |
+| SRC-004 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준) |  /  SRC-004  /  사용자 지정 파일/폴더  /  지정 리소스 분석  /  User Custom Mod 데이터  /  | 2 | NOT_RUN |
+| STATUS-LOC-001 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2 | 1 | NOT_RUN |
+| STATUS-LOC-002 | requirement/reference candidate | reference only | PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md | COM2  /  group | 1 | NOT_RUN |
+| T-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-01  /  검색 대상  /  이름, ID, 설명, 데이터 값, 파일명. 데이터 유형별 검색 필드를 정의한다. Raw Data 전체 문자열 및 번역 도구의 독립 번역 검색은 제외한다.  /  | 2 | NOT_RUN |
+| T-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-02  /  정렬  /  이름·ID 완전 일치 → 시작 부분 일치 → 일부 일치 → 설명 → 데이터 값·파일명 일치. 동일 순위는 이름순, 출처 별도 표시.  /  | 2 | NOT_RUN |
+| T-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-03  /  그룹화  /  동일 레코드의 여러 일치 필드를 하나의 결과로 그룹화. 서로 다른 모드의 동일 ID는 별도 레코드로 표시.  /  | 2 | NOT_RUN |
+| T-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-04  /  이동·강조  /  결과 클릭 시 해당 Viewer 레코드 및 가능한 경우 해당 탭·필드로 이동. 검색어 강조 유지, 검색 해제 또는 새 검색 시 초기화.  /  | 2 | NOT_RUN |
+| T-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-05  /  인덱스  /  변경 레코드 증분 갱신. 최초 실행 및 손상 시 전체 생성, 일반 실행 시 검증·재사용.  /  | 2 | NOT_RUN |
+| T-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-06  /  언어 충돌  /  동일 내용은 중복 차단, 동일 언어·역할의 다른 내용은 최신 수정 시각 우선. 수정 시각 동률이면 기존 유지/신규 적용/취소 선택.  /  | 2 | NOT_RUN |
+| T-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-07  /  대체 언어  /  영어를 기본 언어로 지정. 선택 언어에 키가 없으면 영어, 영어에도 없으면 내부 번역 키 표시. 누락 키는 중복 없이 로그 기록.  /  | 2 | NOT_RUN |
+| T-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-08  /  언어 유지  /  최초 실행 시 OS 언어 감지, 미지원 시 영어. 변경 즉시 적용·저장, 재시작 시 마지막 선택 유지. 선택 언어 파일 삭제 시 영어 적용 및 알림.  /  | 2 | NOT_RUN |
+| T-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-09  /  페이지 즐겨찾기  /  Toolbar 아이콘 클릭으로 현재 페이지 등록, 재클릭으로 해제.  /  | 2 | NOT_RUN |
+| T-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-10  /  데이터 즐겨찾기  /  목록 및 Viewer 상세 화면에 개별 레코드 즐겨찾기 버튼 배치.  /  | 2 | NOT_RUN |
+| T-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  T-11  /  종료  /  미저장 변경 확인, 진행 중인 저장·Export 완료 대기 또는 안전한 취소. 실패 시 오류 표시 및 종료 중단.  /  | 2 | NOT_RUN |
+| T01 | requirement/reference candidate | table evidence | 변경 이력 |  /  T01  /  데이터 모델·출처 식별·기본 스탯 검증  /  HL-003, HC-004\~005  /  없음  /  실제 파일 샘플과 필드·단위 대조  /  | 1 | NOT_RUN |
+| T02 | requirement/reference candidate | table evidence | 변경 이력 |  /  T02  /  검색·정렬·관계 집계  /  HL-005\~006  /  T01  /  검색 대상 전체 및 역순 테스트  /  | 1 | NOT_RUN |
+| T03 | requirement/reference candidate | table evidence | 변경 이력 |  /  T03  /  Source/Save 필터  /  HL-007  /  T01  /  출처별·실제 보유·파싱 실패 구분  /  | 1 | NOT_RUN |
+| T04 | requirement/reference candidate | table evidence | 변경 이력 |  /  T04  /  이미지 resolver·렌더 fallback  /  HL-002, HC-002  /  T01  /  standing/렌더/누락, guild header fallback  /  | 1 | NOT_RUN |
+| T05 | requirement/reference candidate | table evidence | 변경 이력 |  /  T05  /  목록 UI 및 공통 Pin/Favorite  /  HL-001\~008  /  T02\~04  /  6열·횡스크롤·카드 호출·상태 유지  /  | 1 | NOT_RUN |
+| T06 | requirement/reference candidate | table evidence | 변경 이력 |  /  T06  /  카드 UI 및 조회 연결  /  HC-001\~005  /  T01,T04,T05  /  토글·강조·8종 스탯·4×2 저항  /  | 1 | NOT_RUN |
+| T07 | requirement/reference candidate | table evidence | 변경 이력 |  /  T07  /  화면 이동·복귀  /  HC-006  /  T06  /  record/source 유지 및 미구현 안내  /  | 1 | NOT_RUN |
+| T08 | requirement/reference candidate | table evidence | 변경 이력 |  /  T08  /  Workspace 복사 연결  /  HC-007  /  T01,T06  /  두 범위·충돌·원본 불변 검증  /  | 1 | NOT_RUN |
+| T09 | requirement/reference candidate | table evidence | 변경 이력 |  /  T09  /  통합 회귀 검증  /  전체 15개  /  T01\~08  /  테스트 증거 및 이슈 기록  /  | 1 | NOT_RUN |
+| TD-GEN-001 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-GEN-001  /  Base/Local/Steam Read Only, Workspace 복사본 편집  /  원본 보호 정책  /  | 1 | NOT_RUN |
+| TD-GEN-002 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-GEN-002  /  Relation Phase 1 = Direct ID/File Reference 및 Evidence  /  이름 유사도 추론 금지  /  | 1 | NOT_RUN |
+| TD-HERO-001 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-001  /  Spine 2.1.25/2.1.27, QWebEngineView + 기존 WebGL 재사용 우선  /  DDTools <code>spine21.py</code>, <code>renderer.js</code>; 실 skel 로드 확인 필요  /  | 1 | NOT_RUN |
+| TD-HERO-002 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-002  /  Bone Overlay 지원  /  Bone 파싱 및 WebGL 선 표시 근거  /  | 1 | NOT_RUN |
+| TD-HERO-003 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-003  /  Vector Overlay Phase 1 UI 제거  /  별도 Vector 리소스·필드 확인 불가  /  | 1 | NOT_RUN |
+| TD-HERO-004 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-004  /  Playback 시간 기반  /  Play/Pause/Stop/Loop/Speed/Seek; Frame 버튼은 Δt 또는 Keytime  /  | 1 | NOT_RUN |
+| TD-HERO-005 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-005  /  기본 Skin은 Service가 선택  /  UserChange > 명시 Source 메타 > Skin ID 정렬 첫 항목  /  | 1 | NOT_RUN |
+| TD-HERO-006 | requirement/reference candidate | table evidence | 확정·검토된 기술 결정 |  /  TD-HERO-006  /  Related Files = Read Only FileRef / Drop = WorkspaceService  /  충돌 skip+사용자 알림 기본  /  | 1 | NOT_RUN |
+| TV-H01 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H01  /  실제 info/art 파일에서 ID·스탯·성장·저항 원문과 정규화 결과 대조  /  부분 확인 · info/art 원문  /  | 1 | NOT_RUN |
+| TV-H02 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H02  /  launch/target 실제 토큰, 방향, 복수/자신/예외 및 레벨 차이 대조  /  부분 확인 · 위치 토큰 원문  /  | 1 | NOT_RUN |
+| TV-H03 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H03  /  스킬→effect→buff 및 장비/장신구 참조를 실제 ID로 해석; 누락·중복 보고  /  부분 확인 · 기술→효과→버프 및 강화 코드 표본  /  | 1 | NOT_RUN |
+| TV-H04 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H04  /  skel 헤더 버전, atlas 페이지, PNG 존재 및 애니/FX 참조 확인 후 최소 재생 시험  /  부분 확인 · Atlas/Skel/PNG 및 FX 참조  /  | 1 | NOT_RUN |
+| TV-H05 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H05  /  DLC/난이도/모드 동일 ID 후보 보존 및 실제 적용 규칙 별도 확인  /  부분 확인 · DLC/Workshop 경로와 중복 파일  /  | 1 | NOT_RUN |
+| TV-H06 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H06  /  loc2/XML 키, 대사, 기본 이름, 파티 조건 원문 대조  /  부분 확인 · XML 키 및 LOC2 파일 존재  /  | 1 | NOT_RUN |
+| TV-H07 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H07  /  세이브 캐릭터 식별, 클래스 연결, 원본 해시 불변 확인  /  미실행  /  | 1 | NOT_RUN |
+| TV-H08 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H08  /  몬스터 점유/대상 유효성, 전투 공식 및 특수 메커니즘 실제 게임 비교  /  미실행  /  | 1 | NOT_RUN |
+| TV-H09 | verification/planning | table evidence | 실파일 입력 및 화면 매핑 — Steam 빌드 27064903 |  /  TV-H09  /  Workspace 복사/충돌/원본 불변 및 MCP 권한·승인 시험  /  구현 이후  /  | 1 | NOT_RUN |
+| UI-CUR-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-CUR-001  /  Dungeon/Item/Type 분류  /  Curio Viewer  /  | 1 | NOT_RUN |
+| UI-HERO-CARD-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-HERO-CARD-001  /  Hero Card 큰 상세 팝업, 배경  /  Card  /  | 1 | NOT_RUN |
+| UI-HERO-LIST-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-HERO-LIST-001  /  Hero Grid(가로 6개), 횡스크롤  /  Hero 목록  /  | 1 | NOT_RUN |
+| UI-HERO-VIEWER-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-HERO-VIEWER-001  /  Hero Select / Skin / Preview / Action  /  Hero Viewer  /  | 1 | NOT_RUN |
+| UI-HOME-001 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-001  /  기본 화면  /  프로그램 실행 시 표시한다.  /  | 2 | NOT_RUN |
+| UI-HOME-002 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-002  /  로고 버튼  /  상단 로고 클릭 시 기본 화면으로 이동한다.  /  | 2 | NOT_RUN |
+| UI-HOME-003 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-003  /  게임 버전  /  설치된 다키스트 던전의 게임 버전을 표시한다. 프로그램 버전과 구분한다.  /  | 2 | NOT_RUN |
+| UI-HOME-004 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-004  /  로드된 모드  /  Data Sources에서 정상 로드한 모드 개수를 표시한다. 카드 클릭 시 모드 관리 화면으로 이동한다.  /  | 2 | NOT_RUN |
+| UI-HOME-005 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-005  /  미완료 모드  /  Workspace에서 작업 중인 미완료 모드 개수를 표시한다. 카드 클릭 시 미완료 작업 목록으로 이동한다.  /  | 2 | NOT_RUN |
+| UI-HOME-006 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-006  /  완료 모드  /  Export가 완료된 제작 모드 개수를 표시한다. 카드 클릭 시 완료 작업 목록으로 이동한다.  /  | 2 | NOT_RUN |
+| UI-HOME-007 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-007  /  경로 표시  /  설정에 등록한 경로를 표시한다. 클릭 시 OS 파일 탐색기를 열며 미설정 및 접근 불가 상태를 표시한다.  /  | 2 | NOT_RUN |
+| UI-HOME-008 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-008  /  외부 링크  /  커뮤니티 / 모드 / Patreon 링크를 제공하며 기본 웹 브라우저에서 연다.  /  | 2 | NOT_RUN |
+| UI-HOME-009 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-009  /  링크 설정  /  프로그램 언어 설정에서 외부 링크의 표시 이름과 URL을 수정할 수 있다.  /  | 2 | NOT_RUN |
+| UI-HOME-010 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-010  /  메인 이미지  /  영웅이 없는 야영 화면을 사용한다. 실제 이미지 파일은 사용자가 추후 제공한다.  /  | 2 | NOT_RUN |
+| UI-HOME-011 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-HOME-011  /  자동 갱신  /  모드 로드 및 작업 상태 변경 시 표시 데이터를 자동 갱신한다.  /  | 2 | NOT_RUN |
+| UI-MASTER-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법; 기준 문서; 2026-12-03 — Plan 진입 전 공통 정합화 (INT-02); 2026-12-03 — Plan 진입 전 공통 정합화 (INT-09/12); 2026-12-03 — Plan 진입 전 공통 정합화 (INT-12) |  /  UI-MASTER-001  /  전체 프로그램 UI Frame  /  AppShell / Toolbar / Sidebar / Status  /  | 11 | NOT_RUN |
+| UI-MON-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-MON-001  /  Dungeon/Species/Encounter 분류  /  Monster Viewer  /  | 1 | NOT_RUN |
+| UI-SB-001 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-001  /  다중 대분류 확장  /  여러 대분류의 하위 메뉴를 동시에 펼칠 수 있다. 다른 대분류를 열어도 기존에 열린 메뉴를 자동으로 닫지 않는다.  /  | 2 | NOT_RUN |
+| UI-SB-002 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-002  /  창 크기  /  전체화면, 최소화, 창 크기에 따른 반응형 UI를 지원한다. 최소화 시 소리 및 리소스를 사용하는 동작을 중지한다.  /  | 2 | NOT_RUN |
+| UI-SB-003 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-003  /  키보드 조작  /  설정창에서 사용자 단축키를 지정할 수 있다. 기본 단축키는 지정하지 않는다.  /  | 2 | NOT_RUN |
+| UI-SB-004 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-004  /  현재 메뉴 표시  /  현재 메뉴 경로를 상단 Toolbar의 프로그램 로고와 통합검색 사이에 표시한다.  /  | 2 | NOT_RUN |
+| UI-SB-005 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-005  /  스크롤 연동  /  대분류 및 펼쳐진 모든 하위 메뉴를 사이드바 전체의 단일 스크롤 영역으로 처리한다. 여러 메뉴를 펼칠수록 전체 스크롤 가능 길이가 증가한다.  /  | 2 | NOT_RUN |
+| UI-SB-006 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-006  /  Version  /  실제 프로그램 버전 표시, Hover 상세 버전·빌드 정보, 클릭 시 설정 > 로그 및 정보 이동  /  | 2 | NOT_RUN |
+| UI-SB-007 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-007  /  Data Sources  /  다중 선택 기반 공통 조회 범위 필터  /  | 2 | NOT_RUN |
+| UI-SB-008 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-008  /  Path  /  현재 메인 콘텐츠의 데이터 소스 경로 확인 및 OS 파일 탐색기 실행  /  | 2 | NOT_RUN |
+| UI-SB-009 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-009  /  Records  /  검색·필터 결과 개수 / 전체 개수 표시  /  | 2 | NOT_RUN |
+| UI-SB-010 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-010  /  Workspace  /  제작·수정·저장·Export 상태 표시  /  | 2 | NOT_RUN |
+| UI-SB-011 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-011  /  Error  /  오류 개수만 표시, 클릭 시 설정 > 로그 및 정보 > 오류 로그 이동  /  | 2 | NOT_RUN |
+| UI-SB-012 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  UI-SB-012  /  Back  /  이전 방문 화면 및 화면 상태 복원  /  | 2 | NOT_RUN |
+| UI-SIDEBAR-001 | requirement/reference candidate | table evidence | 시각 자료의 공식 관리 방법 |  /  UI-SIDEBAR-001  /  Sidebar 축소·Hover·고정  /  Main Navigation  /  | 1 | NOT_RUN |
+| V01 | requirement/reference candidate | table evidence | 변경 이력 |  /  V01  /  6열 기본, 횡스크롤 전환, 이름 우하단, 클릭 카드  /  HL-001,003,004  /  | 1 | NOT_RUN |
+| V02 | requirement/reference candidate | table evidence | 변경 이력 |  /  V02  /  standing 존재/부재/렌더 실패 각각 검증, roster와 구분  /  HL-002  /  | 1 | NOT_RUN |
+| V03 | requirement/reference candidate | table evidence | 변경 이력 |  /  V03  /  번역명/현재 언어/ID/기본명/별칭 검색 및 누락 fallback  /  HL-003,005  /  | 1 | NOT_RUN |
+| V04 | requirement/reference candidate | table evidence | 변경 이력 |  /  V04  /  모든 정렬 항목·역순·동률·누락값 (기준 승인 후)  /  HL-006  /  | 1 | NOT_RUN |
+| V05 | requirement/reference candidate | table evidence | 변경 이력 |  /  V05  /  4개 출처 및 전체, 실제 보유/미보유/세이브 오류  /  HL-007  /  | 1 | NOT_RUN |
+| V06 | requirement/reference candidate | table evidence | 변경 이력 |  /  V06  /  Pin과 Favorite 독립 동작 및 저장 정책  /  HL-008  /  | 1 | NOT_RUN |
+| V07 | requirement/reference candidate | table evidence | 변경 이력 |  /  V07  /  현재 카드만 강조, 4개 토글, guild header/기본 배경  /  HC-001\~003  /  | 1 | NOT_RUN |
+| V08 | requirement/reference candidate | table evidence | 변경 이력 |  /  V08  /  기본 스탯 8종 및 저항 8종 아이콘 4×2, null≠0  /  HC-004\~005  /  | 1 | NOT_RUN |
+| V09 | requirement/reference candidate | table evidence | 변경 이력 |  /  V09  /  Viewer/Build/Codex/Skins 이동, 출처 유지, 복귀, 미구현 안내  /  HC-006  /  | 1 | NOT_RUN |
+| V10 | requirement/reference candidate | table evidence | 변경 이력 |  /  V10  /  전체 모드/관련 파일 복사, 충돌·실패, 원본 해시 불변  /  HC-007  /  | 1 | NOT_RUN |
+| VIEW-COM-001 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 목적 및 적용 범위; 요구사항 |  /  VIEW-COM-001  /  Viewer 종류·Source  /  데이터 목록 및 이름 오름/내림, Data ID, Source 정렬  /  목록  /  | 4 | NOT_RUN |
+| VIEW-COM-002 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 요구사항 |  /  VIEW-COM-002  /  Pin 대상  /  일반 목록과 고정 목록 구분, 재실행 후 유지 가능 구조  /  고정 목록  /  | 3 | NOT_RUN |
+| VIEW-COM-003 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 요구사항 |  /  VIEW-COM-003  /  이름·ID·Localization·사용자 입력  /  해당 조건 검색  /  검색 결과  /  | 3 | NOT_RUN |
+| VIEW-COM-004 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 요구사항 |  /  VIEW-COM-004  /  선택 Record  /  기본 정보·Source·Raw Data·Localization·User Changes·Related Data 조회  /  상세 보기  /  | 3 | NOT_RUN |
+| VIEW-COM-005 | requirement/reference candidate | table evidence | COM1; 통합 상세 요구사항 (원본 기준); 요구사항; 추가 요구사항 — Cross-Viewer Navigation (NAV) |  /  VIEW-COM-005  /  관련 Record 선택  /  데이터 유형에 해당하는 Viewer로 이동  /  관련 Viewer  /  | 4 | NOT_RUN |
+| W-01 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화; 목적 및 적용 범위; Clarify 보완 추천 — Workspace/모드 내보내기 |  /  W-01  /  Workspace 경로는 CFG-02 단일 설정 참조, 기본 프로그램 폴더 Workspace/. 이 화면에서 경로 확인 및 경로 설정 이동  /  | 4 | NOT_RUN |
+| W-02 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-02  /  원본은 읽기 전용. 모든 편집은 작업 복사본 또는 Workspace 신규 데이터에서만  /  | 2 | NOT_RUN |
+| W-03 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-03  /  프로젝트별 독립 작업 디렉터리 및 고유 ID, 원본 출처/ID/파일 상대경로 연결 보존  /  | 2 | NOT_RUN |
+| W-04 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-04  /  기존 복사본 발견 시 기존 열기/별도 작업 복사본 생성/취소. 묵시적 덮어쓰기 금지  /  | 2 | NOT_RUN |
+| W-05 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-05  /  자동 저장 활성 기본. 기본 주기 5분, 선택 1/3/5/10/15분 및 비활성  /  | 2 | NOT_RUN |
+| W-06 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-06  /  자동 저장 대상은 변경된 작업 데이터의 별도 복구 초안. 명시적 저장본 및 Export 결과에 덮어쓰지 않음  /  | 2 | NOT_RUN |
+| W-07 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-07  /  자동 저장과 수동 저장 구분 표시. 복구 초안 존재만으로 저장 필요 상태 해제 금지  /  | 2 | NOT_RUN |
+| W-08 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-08  /  수동 저장은 검증 후 작업본에 반영, 성공한 경우에만 해당 변경의 dirty 상태 해제  /  | 2 | NOT_RUN |
+| W-09 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-09  /  저장 실패 시 미저장 변경 유지, 재시도/경로 확인 안내, 마지막 정상 저장본 보호  /  | 2 | NOT_RUN |
+| W-10 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-10  /  작업 파일 저장 전 임시 파일/검증/안전 교체. 여러 파일 작업 중 실패 시 복구 가능한 상태 보존  /  | 2 | NOT_RUN |
+| W-11 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-11  /  저장 중 동시 쓰기 충돌 차단, 프로젝트 단위 작업 잠금. 다른 프로젝트 읽기 및 독립 작업 허용  /  | 2 | NOT_RUN |
+| W-12 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-12  /  비정상 종료 후 복구 초안 감지, 복구/기존 저장본 열기/나중에 선택. 묵시적 덮어쓰기 금지  /  | 2 | NOT_RUN |
+| W-13 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-13  /  복구 초안 삭제는 명시적 확인. 정상 저장 성공 시 해당 변경을 포함하는 오래된 초안만 안전 정리  /  | 2 | NOT_RUN |
+| W-14 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-14  /  자동 백업 기본 활성, 성공적인 명시 저장 전 이전 정상본 보존  /  | 2 | NOT_RUN |
+| W-15 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-15  /  자동 백업 프로젝트별 최근 10개 기본, 5/10/20 선택. 정상 저장본 및 사용자가 별도 보관한 백업 제외  /  | 2 | NOT_RUN |
+| W-16 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-16  /  백업 복원 전 현재 작업본 보호, 미저장 변경 확인. 복원 결과를 새 작업 상태로 표시  /  | 2 | NOT_RUN |
+| W-17 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-17  /  원본 변경 감지 시 알림 및 비교 제공, 작업본 자동 덮어쓰기/자동 재병합 금지  /  | 2 | NOT_RUN |
+| W-18 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-18  /  원본 사라져도 작업본 유지. 원본 연결 누락 표시, 가능한 편집/저장 유지  /  | 2 | NOT_RUN |
+| W-19 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-19  /  프로젝트 변경·닫기 시 미저장 변경 저장/폐기/취소, 일반 Viewer 이동은 미저장 상태 보존  /  | 2 | NOT_RUN |
+| W-20 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-20  /  프로그램 종료는 T-11 준수. 저장/Export 실패 시 종료 중단, 안전한 취소만 허용  /  | 2 | NOT_RUN |
+| W-21 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-21  /  Workspace 삭제는 프로젝트 이름/대상/영향 확인 후 해당 작업 데이터만 처리. 원본 및 Export 결과는 삭제하지 않음  /  | 2 | NOT_RUN |
+| W-22 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-22  /  Workspace 경로 변경 시 P-23 유지/이동/취소. 이동은 대상 권한·용량·충돌 검증 및 복사 검증 후 전환, 실패 시 기존 경로 유지  /  | 2 | NOT_RUN |
+| W-23 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-23  /  Workspace 저장 및 모드 Export는 독립. 최초 성공 Export만 완료 집계, 후속 수정/실패/결과 삭제에도 완료 상태 유지  /  | 2 | NOT_RUN |
+| W-24 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-24  /  Export 대상은 명시적으로 저장 및 검증된 작업 상태. 미저장 변경이 있으면 저장 후 진행/취소 선택  /  | 2 | NOT_RUN |
+| W-25 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-25  /  Workspace 오류는 해당 작업만 제한, 홈/설정/다른 정상 데이터 조회 유지  /  | 2 | NOT_RUN |
+| W-26 | requirement/reference candidate | table evidence | UI; RES-04 경로 정책 정합화 |  /  W-26  /  설정 적용/초기화는 사용자 작업본·백업·Export 결과 삭제를 유발하지 않음. 경로 기본값 변경은 P-23/26 준수  /  | 2 | NOT_RUN |
+| WRITE-001 | requirement/reference candidate | table evidence | EDIT; 2026-11-28 — 도구(Export) 범위 변경 결정 |  /  WRITE-001  /  편집 대상  /  원본 복사 → Workspace 변경값 별도 저장  /  User Changes  /  | 2 | NOT_RUN |
+## Inputs
+- PLAN-01-REQUIREMENT-SOURCE-MANIFEST.md
+- PLAN-01-REQUIREMENT-PROSE-GROUP-INDEX.md
+- PLAN-01-REQUIREMENT-REGISTRY-LIBRARY-SCAN.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-B.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-C.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-D.md
+- PLAN-01-REQUIREMENT-REGISTRY-SCAN-E.md
+- PLAN-01-REQUIREMENT-COMMON-SOURCES-A.md
+- PLAN-01-REQUIREMENT-COMMON-SOURCES-B.md
+- PLAN-01-REQUIREMENT-SDD-SOURCES.md
+## Unnumbered clauses
+Use PROSE-GROUP-INDEX and Common/SDD source snapshots; preserve as clauses, not new official IDs. REM07 semantic dedup, REM08 version, REM09 exact AC/TV pending. No final denominator or approval change.
