@@ -1,6 +1,6 @@
 # Hero Settings historical prose review
-Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; current SDD https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc . Approval evidence: historical SET-01 approval and SET-02 individual 10/10; SET-03~10 delegated recommendations, current §1/9 and Dec 3/4 amendments. Earlier historical decisions are documentary evidence, not individual chat approvals. Partial means explicit trace gap in reviewed documents, not global omission. P050 viewer link and P034 common naming need separate source confirmation. No code/test.
-{"counts":{"NON_REQUIREMENT":9,"RELOCATED":1,"RETAINED":58,"UNRESOLVED":1,"PARTIAL":7,"SUPERSEDED":5,"EXPANDED":3},"approval":{"HISTORY_ONLY":9,"HISTORICAL_DECISION":19,"DELEGATED_DECISION":47,"OPEN":1,"HISTORICAL_APPROVAL":8}}
+Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; current SDD https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc . Approval evidence: historical SET-01 approval and SET-02 individual 10/10; SET-03~10 delegated recommendations, current §1/9 and Dec 3/4 amendments. Earlier historical decisions are documentary evidence, not individual chat approvals. Partial means explicit trace gap in reviewed documents, not global omission. P050 and P034 resolved by reopened viewer, common and codex sources: https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926 ; https://app.notion.com/p/42ac68f5db4c8125a96bdad453fb2049 ; https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7 . No code/test.
+{"counts":{"NON_REQUIREMENT":9,"RELOCATED":1,"RETAINED":60,"UNRESOLVED":1,"PARTIAL":5,"SUPERSEDED":5,"EXPANDED":3},"approval":{"HISTORY_ONLY":9,"HISTORICAL_DECISION":19,"DELEGATED_DECISION":47,"OPEN":1,"HISTORICAL_APPROVAL":8}}
 | Row | Historical clause | Approval basis | Current correspondence | Disposition | Gap/note |
 |---|---|---|---|---|---|
 | SETTING-P001 | 현행 요구사항은 <mention url="https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc">영웅 설정 — SDD 요구사항 정의서</mention>에서 단일 관리한다. 이 페이지는 기존 논의 및 결정 이력으로 보존하며 신규 요구사항은 SDD 기준 문서에서 수정한다. 기존 내용과 ID는 삭제하지 않는다. | HISTORY_ONLY | §1/9 | NON_REQUIREMENT | 단일 기준 및 이력 보존 |
@@ -36,7 +36,7 @@ Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; cu
 | SETTING-P031 | - 기존 공통 편집 엔진을 영웅 설정에서 호출하는 구조를 유지한다. | DELEGATED_DECISION | SET-09 | RETAINED | 공통 엔진 재사용 |
 | SETTING-P032 | - Canvas에서 문자, 이미지, 변수, Tooltip 영역 등 개별 요소를 마우스로 직접 선택·이동하고 경계선 및 모서리 핸들로 크기를 조절한다. Properties에서 좌표와 크기를 정밀하게 입력할 수 있도록 한다. | DELEGATED_DECISION | SET-09 | RETAINED | 직접 선택/이동/Resize/정밀 입력 |
 | SETTING-P033 | - 복잡한 게임 UI를 Screen → Group → Element → Properties 계층으로 관리한다. 그룹과 개별 요소를 독립적으로 선택·편집할 수 있도록 한다. | DELEGATED_DECISION | SET-09 | RETAINED | 계층 및 그룹/개별 편집 |
-| SETTING-P034 | - 영웅 상태창(게임 화면)의 이름·초상화·배경·기벽·질병·장신구·장비·기본 능력치·저항력·스킬·설명 영역 등을 그룹화한다. 프로그램 소분류 명칭인 영웅 구성(Hero Build)은 변경하지 않는다. | DELEGATED_DECISION | SET-09; SET-01 | PARTIAL | 상태창 그룹 유지; Hero Build 명칭 불변은 공통 명칭 기준과 명시 연결 필요 |
+| SETTING-P034 | - 영웅 상태창(게임 화면)의 이름·초상화·배경·기벽·질병·장신구·장비·기본 능력치·저항력·스킬·설명 영역 등을 그룹화한다. 프로그램 소분류 명칭인 영웅 구성(Hero Build)은 변경하지 않는다. | DELEGATED_DECISION | SET-09; common §03 Hero Build | RETAINED | 상태창 그룹 및 공통 Hero Build 명칭 확인 |
 | SETTING-P035 | - Group/Ungroup, Collapse/Expand, 그룹·개별 요소 Visibility 및 Lock. | DELEGATED_DECISION | SET-09 | RETAINED | 그룹/접기/가시성/잠금 |
 | SETTING-P036 | - Isolation Mode(선택 요소/그룹만 표시), 이름·ID·유형 검색, 문자·이미지·변수·Tooltip 유형 필터. | DELEGATED_DECISION | SET-09 | PARTIAL | Isolation/검색/유형 필터 유지; 이름·ID 검색 및 문자/이미지/변수/Tooltip 필터 종류 축약 |
 | SETTING-P037 | - Multi Selection(Ctrl/Shift), Box Selection, Outline Mode, Focus Selection, 그룹별 Color Label. | DELEGATED_DECISION | SET-09 | RETAINED | 복수/박스/Outline/Focus/Color Label; Ctrl/Shift는 후속 단축키 설계 |
@@ -52,7 +52,7 @@ Historical source https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24 ; cu
 | SETTING-P047 | - 2026-12-02: 기존 요구사항 소분류별 재통합. 원본 기록 보존. 수락 기준은 검토 초안. | HISTORY_ONLY | §9 | NON_REQUIREMENT | 이관 기록 |
 | SETTING-P048 | - 파티 이름 및 구성원을 생성·수정·관리한다. | HISTORICAL_DECISION | HSET-009; CORE-005 | RETAINED | 파티 이름/구성원 편집 |
 | SETTING-P049 | - DD1 원본 파일 형식, 식별자, 영웅 조합 및 배치 규칙, Localization 구조를 그대로 준용한다. 임의 게임 규칙을 만들지 않는다. | HISTORICAL_DECISION | CORE-005; §8 | RETAINED | 원본 ID/조합/배치/언어 규칙 |
-| SETTING-P050 | - 사용자 추가·수정은 Workspace에서 처리한다. 영웅 뷰어는 원본 규칙에 일치하는 파티 이름을 표시하고 도감은 조회한다. | HISTORICAL_DECISION | CORE-005; SET-01 | PARTIAL | Workspace 편집 및 도감 조회 유지; 뷰어 일치 파티명 표시는 별도 HV-PARTY-001 대조 필요 |
+| SETTING-P050 | - 사용자 추가·수정은 Workspace에서 처리한다. 영웅 뷰어는 원본 규칙에 일치하는 파티 이름을 표시하고 도감은 조회한다. | HISTORICAL_DECISION | CORE-005; HV-PARTY-001; HD-003 | RETAINED | Workspace 편집, 뷰어 원본 규칙 매칭, 도감 조회 확인 |
 | SETTING-P051 | - 정확한 파일 위치·문법·순서·중복 영웅 매칭 규칙은 기술 검증 필요. | HISTORICAL_DECISION | §8 | RETAINED | 파티 매칭/문법 기술 검증 유지 |
 | SETTING-P052 | - 근거: <mention url="https://app.notion.com/p/418c68f5db4c81f39f68dbbd195822bd">REQ-HERO-001 — Hero Viewer 요구사항 — v1.0</mention>. | HISTORY_ONLY | §1 | NON_REQUIREMENT | 근거 링크 |
 | SETTING-P053 | 기존 확정 제작·수정 기능을 구체화한다. 아래 세부 필드 및 편집 가능 범위는 승인·게임 검증 전 후보로 유지한다. ID는 HSET 접두사를 사용하여 스킨 HS ID와 구분한다. | HISTORICAL_DECISION | §2; SET-01 | SUPERSEDED | HSET 후보 승인, HS와 ID 분리 |
