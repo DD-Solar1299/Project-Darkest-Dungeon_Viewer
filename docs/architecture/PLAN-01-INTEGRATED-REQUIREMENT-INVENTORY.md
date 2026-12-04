@@ -1377,3 +1377,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Semantic relation first pass
 [808-row relation index](PLAN-01-INVENTORY-SEMANTIC-RELATION-INDEX.md): 743 leaf candidates, 54 group/contract, 4 historical crosswalk, 3 shared implementation, 2 excluded, 1 ownership open, 1 number gap. 753 manifest rows compared for exact normalized text, zero identical groups. Family labels are not formal parent IDs. Semantic comparison and prose gaps remain, no deletion or final count. NOT_RUN.
+
+## Skin/UI clause review
+[Current clauses and semantic crosswalk](PLAN-01-INVENTORY-SKIN-UI-CLAUSE-REVIEW.md): 542/542 exact current table IDs (270 skin,272 UI), 17 explicit relation groups. Earlier 291 UI estimate not exact. Remaining 266 outside extraction; exhaustive semantic review still open. No deletion or final denominator. NOT_RUN.
