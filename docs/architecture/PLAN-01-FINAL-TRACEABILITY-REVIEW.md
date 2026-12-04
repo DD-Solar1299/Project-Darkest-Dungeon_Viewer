@@ -1,3 +1,9 @@
+# 최신 PLAN-01 종료 검토
+
+2026-12-04. [문서 보완 최종 검토본](PLAN-01-REMEDIATION-EXIT-EVIDENCE.md)이 현재 유효 종료 검토다. READY_FOR_CLOSURE_REVIEW. HERO-VIS 사용자 처분, 원문·AC·TV·조건 개정 및1424개 인덱스 정정을 반영했다. EXIT-12 최종 사용자 승인 기록 대기. PLAN-02 착수는 별도 지시 대상이다.
+
+## 이전 검토 기록
+
 # PLAN-01-10 최종 요구사항 추적성 검토 — Draft
 2026-12-04. Final review checkpoint, not closure. Reopened 14 GitHub documents: AUDIT-RESOLUTION, USER-APPROVAL, AC-INVENTORY, TRACEABILITY-COMMON/HERO/TOOLS/WORKSPACE/MCP, AC-COMMON-UI/DATA, AC-HERO-SKIN-UNIFIED, AC-HERO-NONSKIN-REFINEMENT, AUDIT-AC-TV, CODEX-LOCAL-SCOPE-CORRECTION; Notion PLAN-001 42bc68f5db4c812490dfef16ad798921. Reviewed document excerpts and recorded audit counts, not exhaustive source comparison.
 ## Exit review
