@@ -1371,3 +1371,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Ambiguous classification refinement
 [146-row refinement](PLAN-01-INVENTORY-CLASSIFICATION-REFINEMENT.md) supersedes type candidates for 79 unclassified and 67 mixed IDs. 97 function, 10 contract/function, 11 parent groups, 17 plan/task, 10 verification, 1 number gap. Scope: {"V2_DETAIL":51,"SCOPE_REVIEW":42,"NONE":1,"V1_REVIEW":10,"V1_GROUP":11,"P2_FOLLOWUP":4,"NOT_FUNCTION":27}. RPT, EXP-CUR, QUIRK scope review retained, not silently excluded. No final denominator or semantic merge; 808 prior candidates still need leaf review. NOT_RUN.
+
+## Source recovery latest
+[Source recovery](PLAN-01-INVENTORY-SOURCE-RECOVERY.md): all 237 previously unlinked IDs inspected; 80 direct mentions, 79 group references, 54 derived AC sources, 17 derived references, 2 number-gap spellings, 5 unresolved (FIN-01, FIN-03, SDD-DATA-001, SDD-LOC-001, SDD-TEST-001). These are evidence categories, not approved definition coverage. Group mappings and exact historical clauses remain open. No new IDs or semantic merges. NOT_RUN.
