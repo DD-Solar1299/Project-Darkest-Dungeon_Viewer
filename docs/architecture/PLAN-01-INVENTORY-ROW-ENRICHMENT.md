@@ -71,10 +71,10 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | AC-G14 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | AC-G15 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | AC-MB-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| ADV-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:44](PLAN-01-RESIDUAL-TOOLS-AC.md#L44) | unresolved | NOT_RUN |
-| ADV-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:45](PLAN-01-RESIDUAL-TOOLS-AC.md#L45) | unresolved | NOT_RUN |
-| ADV-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:46](PLAN-01-RESIDUAL-TOOLS-AC.md#L46) | unresolved | NOT_RUN |
-| ADV-004 | existing | EXCLUDED_V1 | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:47](PLAN-01-RESIDUAL-TOOLS-AC.md#L47) | unresolved | NOT_RUN |
+| ADV-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:44](PLAN-01-RESIDUAL-TOOLS-AC.md#L44) | unresolved | NOT_RUN |
+| ADV-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:45](PLAN-01-RESIDUAL-TOOLS-AC.md#L45) | unresolved | NOT_RUN |
+| ADV-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:46](PLAN-01-RESIDUAL-TOOLS-AC.md#L46) | unresolved | NOT_RUN |
+| ADV-004 | existing | EXCLUDED_V1 | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9); [회수 원문](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351); [회수 원문](https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-TOOLS-AC.md:47](PLAN-01-RESIDUAL-TOOLS-AC.md#L47) | unresolved | NOT_RUN |
 | API-COM-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | B-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  B-01  /  Data Sources  /  최초 실행 시 네 가지 데이터 출처 전체 선택.  /  | [PLAN-01-AC-COMMON-UI.md:49](PLAN-01-AC-COMMON-UI.md#L49) | AC-A-B-01 | NOT_RUN |
 | B-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  B-02  /  Data Sources  /  마지막 적용 선택값 저장 및 재시작 시 복원.  /  | [PLAN-01-AC-COMMON-UI.md:50](PLAN-01-AC-COMMON-UI.md#L50) | AC-A-B-02 | NOT_RUN |
@@ -95,15 +95,15 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | C-08 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  C-08  /  Records  /  현재 화면의 검색·필터 결과 개수 / 해당 조회 범위의 전체 개수. 화면별 레코드 유형에 따라 집계. 모드 관리는 독립 필터 기준.  /  | [PLAN-01-AC-COMMON-UI.md:14](PLAN-01-AC-COMMON-UI.md#L14) | AC-A-C-08 | NOT_RUN |
 | C-09 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  C-09  /  Workspace 분류  /  기존 네 가지 원본 데이터 소스 유지. 원본 출처와 작업 상태를 분리하고 Workspace는 독립 작업 영역으로 관리. 원본 READ ONLY, 복사본 EDITABLE.  /  | [PLAN-01-AC-COMMON-UI.md:15](PLAN-01-AC-COMMON-UI.md#L15) | AC-A-C-09 | NOT_RUN |
 | C-10 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  C-10  /  경로  /  Source Path / Workspace Path / Export Path 분리. 프로그램 폴더 내부 Export/ 폴더를 생성하여 Export Path로 사용.  /  | [PLAN-01-AC-COMMON-UI.md:16](PLAN-01-AC-COMMON-UI.md#L16) | AC-A-C-10 | NOT_RUN |
-| CFG-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-04 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-05 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-06 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-07 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-08 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| CFG-09 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-01 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d); [회수 원문](https://app.notion.com/p/42bc68f5db4c818fb930c7f3bee82241); [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-02 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee); [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-03 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8); [회수 원문](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-04 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-05 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-06 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-07 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-08 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| CFG-09 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d); [회수 원문](https://app.notion.com/p/42bc68f5db4c818fb930c7f3bee82241) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CG-R01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CG-R02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CG-R03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -129,18 +129,18 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | COM-AC10 | existing | REVIEW_PENDING | [API](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def) | API:  /  COM-AC10  /  MCP OFF/연결 실패  /  외부 호출 거부, UI 독립 작동  /  | unlinked | unresolved | NOT_RUN |
 | COM-AC11 | existing | REVIEW_PENDING | [API](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def) | API:  /  COM-AC11  /  지원 문서 형식 출력  /  PPTX/XLSX/DOCX/TXT 일관성, 원본 불변  /  | unlinked | unresolved | NOT_RUN |
 | COM-AC12 | existing | REVIEW_PENDING | [API](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def) | API:  /  COM-AC12  /  누락/파싱 실패/미지원  /  별도 상태, 가짜 값 없음  /  | unlinked | unresolved | NOT_RUN |
-| COM-X01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X03 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X04 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X05 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X06 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X07 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X08 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X09 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X10 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X11 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| COM-X12 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X01 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X02 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X03 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X04 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X05 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X06 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X07 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X08 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X09 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X10 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X11 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| COM-X12 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | COMMON-HERO-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CSET-001 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | CSET-002 | existing | V2_SCOPE | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -229,11 +229,11 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | EXP-CUR-009 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | EXP-CUR-010 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | EXPORT-001 | existing | REVIEW_PENDING | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | EDIT:  /  EXPORT-001  /  Workspace 변경 데이터  /  개별 데이터, Localization, 사용자 모드, Excel, PowerPoint Export  /  별도 결과 파일  /  | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:42](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L42) | COM-AC08 | NOT_RUN |
-| FAV-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FAV-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FAV-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FAV-004 | existing | NUMBER_GAP | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| FAV-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:262](PLAN-01-AC-COMMON-UI.md#L262) | unresolved | NOT_RUN |
+| FAV-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FAV-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FAV-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FAV-004 | existing | NUMBER_GAP | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| FAV-005 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1); [회수 원문](https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8) | see original inventory / AC evidence | [PLAN-01-AC-COMMON-UI.md:262](PLAN-01-AC-COMMON-UI.md#L262) | unresolved | NOT_RUN |
 | FAV004 | existing | NUMBER_GAP | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | FE-COM-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | FIN-01 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -843,13 +843,13 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | HV-US-013 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:59](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L59) | unresolved | NOT_RUN |
 | HV-US-014 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:60](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L60) | unresolved | NOT_RUN |
 | HV-US-015 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md:61](PLAN-01-RESIDUAL-HERO-COMMON-NFR.md#L61) | unresolved | NOT_RUN |
-| IMP-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| IMP-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| IMP-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| IMP-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| IMP-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| IMP-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:40](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L40) | COM-AC06 | NOT_RUN |
-| IMP-007 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:41](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L41) | COM-AC06 | NOT_RUN |
+| IMP-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| IMP-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| IMP-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| IMP-004 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| IMP-005 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| IMP-006 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:40](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L40) | COM-AC06 | NOT_RUN |
+| IMP-007 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | see original inventory / AC evidence | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:41](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L41) | COM-AC06 | NOT_RUN |
 | INT-02 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | INT-09 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | INT-12 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
@@ -1050,19 +1050,19 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | MOD-003 | existing | REVIEW_PENDING | [MOD](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | MOD:  /  MOD-003  /  Mod 활성화 관리  /  프로그램 내부 상태와 실제 게임 적용 분리  /  | [PLAN-01-RESIDUAL-TOOLS-AC.md:40](PLAN-01-RESIDUAL-TOOLS-AC.md#L40) | unresolved | NOT_RUN |
 | MOD-004 | existing | REVIEW_PENDING | [MOD](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | MOD:  /  MOD-004  /  Mod 적용 순서 관리  /  게임의 실제 Load/Override 규칙 조사 필요  /  | [PLAN-01-RESIDUAL-TOOLS-AC.md:41](PLAN-01-RESIDUAL-TOOLS-AC.md#L41) | unresolved | NOT_RUN |
 | MOD-005 | existing | REVIEW_PENDING | [MOD](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | MOD:  /  MOD-005  /  동일 Data ID/Resource 변경으로 충돌 후보 탐지  /  동일 ID ≠ 실제 충돌, 유형별 분석 규칙 필요  /  | [PLAN-01-RESIDUAL-TOOLS-AC.md:42](PLAN-01-RESIDUAL-TOOLS-AC.md#L42) | unresolved | NOT_RUN |
-| MODMETA-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| MODMETA-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| MODMETA-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| MODMETA-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | MON-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | MON-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | MON-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | MON-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | MON-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-001 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-002 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-003 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-004 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-005 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
-| NAV-006 | existing | REVIEW_PENDING | unresolved | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-001 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/418c68f5db4c81b09b91cbb019176dee) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-002 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-003 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-004 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-005 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
+| NAV-006 | existing | REVIEW_PENDING | [회수 원문](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a) | see original inventory / AC evidence | unlinked | unresolved | NOT_RUN |
 | P-01 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  P-01  /  최초 실행 시 자동 탐색  /  | [PLAN-01-AC-COMMON-UI.md:72](PLAN-01-AC-COMMON-UI.md#L72) | AC-A-P-01 | NOT_RUN |
 | P-02 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  P-02  /  Steam/GOG/수동 설치 지원 방향  /  | [PLAN-01-AC-COMMON-UI.md:73](PLAN-01-AC-COMMON-UI.md#L73) | AC-A-P-02 | NOT_RUN |
 | P-03 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  P-03  /  레지스트리, Steam 라이브러리, 기본 설치 경로 중심 탐색  /  | [PLAN-01-AC-COMMON-UI.md:74](PLAN-01-AC-COMMON-UI.md#L74) | AC-A-P-03 | NOT_RUN |
@@ -1395,3 +1395,6 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 | W-25 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  W-25  /  Workspace 오류는 해당 작업만 제한, 홈/설정/다른 정상 데이터 조회 유지  /  | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:31](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L31) | COM-AC02 | NOT_RUN |
 | W-26 | existing | REVIEW_PENDING | [UI](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | UI:  /  W-26  /  설정 적용/초기화는 사용자 작업본·백업·Export 결과 삭제를 유발하지 않음. 경로 기본값 변경은 P-23/26 준수  /  | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:32](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L32) | COM-AC05 | NOT_RUN |
 | WRITE-001 | existing | REVIEW_PENDING | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2) | EDIT:  /  WRITE-001  /  편집 대상  /  원본 복사 → Workspace 변경값 별도 저장  /  User Changes  /  | [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md:38](PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md#L38) | COM-AC05 | NOT_RUN |
+## 2026-12-04 재대조
+
+[808개 AC·TV 재연결](PLAN-01-808-AC-TV-RECONCILIATION.md), [원문·범위 재검사](PLAN-01-SOURCE-SCOPE-RECONCILIATION.md). 원문 URL 45개 추가 회수. 1,200개 연결/192개 미연결. 승인·의미 정합성 및 실제 실행 검증은 별도 상태다.
