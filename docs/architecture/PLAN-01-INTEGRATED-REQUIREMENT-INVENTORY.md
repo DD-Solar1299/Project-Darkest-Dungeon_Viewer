@@ -1398,3 +1398,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Historical Hero Settings prose review
 [84 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-SETTING.md): retained60, expanded3, relocated1, superseded5, partial5, unresolved1, history9. P025/042 shared UI scope conflict; P036 search/filter specifics; P040 Edit/Preview behavior; P041 editor vs game hierarchy. P017 source reuse/license open. Direct approval vs delegated decisions separately recorded. P034/050 retained after common/viewer/codex cross-check. 442/484 provisional row dispositions. No code/test.
+
+## Historical Hero Codex prose review
+[42 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-CODEX.md): retained28, expanded1, relocated2, superseded5, partial1, history5. P005 related hero direct navigation explicit trace gap; common navigation retained. P016 special skill/event distinction confirmed in SET-03. P039 direct historical approval plus delegated CL-A owner decision. 484/484 provisional semantic row dispositions recorded; not final omission resolution or complete historical requirements audit. Next consolidate gaps and approval evidence, then review historical tables and other approved sources. No code/test.
