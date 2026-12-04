@@ -1389,3 +1389,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Historical Hero common prose row review
 [132 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-HERO.md): 100 retained, 3 relocated, 3 superseded, 7 partial, 3 unresolved, 16 nonrequirements. Historical Draft has mixed approval evidence; individual approval links remain to refine. Partial wording gaps not confirmed global omissions. Together with viewer 161 provisional row dispositions, 293/484 recorded. No source modification or test.
+
+## Historical Localization prose review
+[24 row dispositions and approval basis](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-LOC.md): retained10, expanded1, relocated2, superseded4, partial1, unresolved2, nonrequirements4. No confirmed functional omission in reviewed clauses. P009 revision/change reason pending; P016 actual mapping/duplicate dialogue verification; P017 generation candidate precedence distinct from display fallback. Current LOC Draft unchanged. Total 317/484 provisional row dispositions. NOT_RUN.
