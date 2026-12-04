@@ -1383,3 +1383,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Remaining 266 clause review
 [Current and historical evidence](PLAN-01-INVENTORY-REMAINING-CLAUSE-REVIEW.md): 266 unique primary rows; 217 exact first-cell table IDs, 41 mentions, 7 grouped references, 1 number gap after secondary pass. Exact table may be mapping or test row, not necessarily standalone definition. Combined with skin/UI: 759 exact table IDs of 808, 48 mention/group, 1 gap. 19 selected cross-domain semantic groups, including MB19 superseded fallback and separate FX/game priorities. No final semantic denominator; no new tests. Remaining group mapping, prose, version and AC/TV checks.
+
+## Historical prose audit and review policy
+[Historical prose audit](PLAN-01-INVENTORY-HISTORICAL-PROSE-AUDIT.md): 6 old/current pairs, 503 non-table text lines, 19 exact substring matches, 484 semantic-review lines (includes metadata and nonrequirements). User approved relevant-domain semantic exhaustive review, separate duplicate/conflict registry, historical condition preservation, version management and inventory completion before implementation. No automatic all-pairs comparison, no technical execution claim. Historical semantic review remains open.
