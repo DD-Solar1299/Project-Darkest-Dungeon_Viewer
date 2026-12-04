@@ -1402,3 +1402,42 @@ Exact ID join, not semantic equivalence. All source rows retained (including con
 ## 출처 계보 정정
 
 이전 Notion URL 빈칸 192개는 [개별 계보표](PLAN-01-PROVENANCE-192-REVIEW.md)에 모두 연결했다. 파생 AC 54, 원문 절18, 문서 참조22, 직접 언급26, 그룹 참조71, 번호 공백1. 그룹 참조에는 개별 정의 불명확성이 남으며 출처 회수와 요구사항 의미 확정은 별도다.
+
+## 2026-12-04 구 Viewer 정의 추적 보완
+
+실제 제목에서 회수한32개 신규 문자열을 아래에 추가한다. 현재 문자열 합집합1424이며 이전1392 통계는 이력이다. 문서 식별자와 조항 식별자는 source+kind로 구별한다. [33개 조항별 원문 및 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md), [추적 집합 기준](PLAN-01-SEMANTIC-CONTRACT-BASELINE.md).
+
+| ID | 추가 유형 | 원문 | 대응 |
+|---|---|---|---|
+| REQ-HERO-001 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [원본 보호의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-002 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [실제 데이터 우선의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-003 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Frontend 직접 파싱 금지의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-010 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Hero 목록의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-011 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Hero 선택 기준 이미지의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-012 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Hero 이름 표시의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-030 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Skin 목록의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-031 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Skin 선택의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-032 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [기본 Skin의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-033 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Portrait의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-040 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Combat Skill 조회의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-041 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Action 조회의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-042 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Action 선택의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-043 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [관계 생성 금지의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-050 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Preview의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-051 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Spine 리소스의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-052 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Animation 이름의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-060 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [기본 제어의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-061 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [시간 기반의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-070 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Horizontal Flip의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-071 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Bone Overlay의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-072 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Vector Overlay 제외의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-073 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Background의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-080 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Pan의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-081 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Zoom의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-082 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [입력 방식의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-090 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [관련 파일 조회의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-091 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [읽기 전용의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-092 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [파일 열기의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-100 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [Drop 대상의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-101 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [서비스 분리의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
+| REQ-HERO-102 | HISTORICAL_DEFINED_CLAUSE | https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d | [충돌 처리의 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) |
