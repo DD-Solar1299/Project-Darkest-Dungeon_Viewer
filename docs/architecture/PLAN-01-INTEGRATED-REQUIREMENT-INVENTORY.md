@@ -1380,3 +1380,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Skin/UI clause review
 [Current clauses and semantic crosswalk](PLAN-01-INVENTORY-SKIN-UI-CLAUSE-REVIEW.md): 542/542 exact current table IDs (270 skin,272 UI), 17 explicit relation groups. Earlier 291 UI estimate not exact. Remaining 266 outside extraction; exhaustive semantic review still open. No deletion or final denominator. NOT_RUN.
+
+## Remaining 266 clause review
+[Current and historical evidence](PLAN-01-INVENTORY-REMAINING-CLAUSE-REVIEW.md): 266 unique primary rows; 217 exact first-cell table IDs, 41 mentions, 7 grouped references, 1 number gap after secondary pass. Exact table may be mapping or test row, not necessarily standalone definition. Combined with skin/UI: 759 exact table IDs of 808, 48 mention/group, 1 gap. 19 selected cross-domain semantic groups, including MB19 superseded fallback and separate FX/game priorities. No final semantic denominator; no new tests. Remaining group mapping, prose, version and AC/TV checks.
