@@ -1401,3 +1401,42 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Historical Hero Codex prose review
 [42 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-CODEX.md): retained28, expanded1, relocated2, superseded5, partial1, history5. P005 related hero direct navigation explicit trace gap; common navigation retained. P016 special skill/event distinction confirmed in SET-03. P039 direct historical approval plus delegated CL-A owner decision. 484/484 provisional semantic row dispositions recorded; not final omission resolution or complete historical requirements audit. Next consolidate gaps and approval evidence, then review historical tables and other approved sources. No code/test.
+
+## 2026-12-04 기존 Viewer 개별 ID 추적 누락 보완
+
+[Confirmed 원문 33개 조항](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md)을 실제 제목에서 확인했다. REQ-HERO-020을 제외한 32개 문자열이 기존 인덱스에 없었다. 문자열 합집합은 1392+32=1424이며 기능 수가 아니다. 808개 후보 및 이 33개 역사 조항은 서로 다른 추적 계층이므로 단순 합산하지 않는다. 문서 ID와 조항 ID는 출처+종류로 구별한다.
+
+| ID | 유형 | 원문 | 현행 대응 | 실행 |
+|---|---|---|---|---|
+| REQ-HERO-001 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 원본 보호 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-002 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 실제 데이터 우선 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-003 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Frontend 직접 파싱 금지 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-010 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Hero 목록 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-011 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Hero 선택 기준 이미지 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-012 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Hero 이름 표시 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-030 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Skin 목록 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-031 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Skin 선택 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-032 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 기본 Skin | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-033 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Portrait | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-040 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Combat Skill 조회 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-041 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Action 조회 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-042 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Action 선택 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-043 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 관계 생성 금지 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-050 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Preview | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-051 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Spine 리소스 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-052 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Animation 이름 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-060 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 기본 제어 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-061 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 시간 기반 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-070 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Horizontal Flip | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-071 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Bone Overlay | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-072 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Vector Overlay 제외 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-073 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Background | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-080 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Pan | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-081 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Zoom | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-082 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 입력 방식 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-090 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 관련 파일 조회 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-091 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 읽기 전용 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-092 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 파일 열기 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-100 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Drop 대상 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-101 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 서비스 분리 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+| REQ-HERO-102 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 충돌 처리 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
