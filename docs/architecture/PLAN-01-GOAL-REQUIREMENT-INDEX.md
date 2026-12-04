@@ -958,3 +958,7 @@
 ## 보존 및 범위
 
 [역사503행](PLAN-01-HISTORICAL-503-EFFECTIVE-CONDITIONS.md), [GAP 수락 개정](PLAN-01-PRESERVATION-AC-AMENDMENT.md), [1424개 인덱스 및 관계 기준](PLAN-01-SEMANTIC-CONTRACT-BASELINE.md), [42개 범위 처분](PLAN-01-SOURCE-SCOPE-RECONCILIATION.md)을 함께 유지한다. 후보 분류 또는 단계 귀속은 기존 원문의 승인·우선순위·수용 조건을 변경하지 않는다. 제외2개와 번호공백1개도 원래 ID로 보존한다.
+
+## 버전 간 진행·재사용 운영 전략
+
+[SDD 로드맵 v0.7 진행·재사용 전략](SDD-ROADMAP-VERSION-REUSE-AND-DELIVERY-STRATEGY.md)을 적용한다. 완료된 항목·계약 revision과 출처·증거를 다음 버전 기준선에 연결하고 추가·변경·직접 영향 경로를 갱신한다. 미실행 검증 상태와 필수 안전/출력 차단 조건을 함께 계승한다. 현재 버전의 목표 흐름과 필요한 공통 계약을 우선 진행하며 후속 설계의 깊이는 실제 결정 시점에 맞춘다.
