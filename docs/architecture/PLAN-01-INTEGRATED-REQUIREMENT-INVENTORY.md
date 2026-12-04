@@ -1368,3 +1368,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Classification and reverse-link correction
 [Classification](PLAN-01-INVENTORY-CLASSIFICATION.md): 1392 rows read back; 808 requirement candidates, 67 requirement/reference, 79 unclassified, 438 other classified IDs. 158 previously unresolved source links recovered from Registry scan snapshots (explicit URL tracking), leaving 237 without these source links. AC-B second-column reverse links for 29 IDs; prior first-column join counted AC IDs themselves, not their requirement coverage. Priority cells are historical candidates, not latest approved values. No semantic merges or final denominator. Baseline scope governs; current source prose review remains required.
+
+## Ambiguous classification refinement
+[146-row refinement](PLAN-01-INVENTORY-CLASSIFICATION-REFINEMENT.md) supersedes type candidates for 79 unclassified and 67 mixed IDs. 97 function, 10 contract/function, 11 parent groups, 17 plan/task, 10 verification, 1 number gap. Scope: {"V2_DETAIL":51,"SCOPE_REVIEW":42,"NONE":1,"V1_REVIEW":10,"V1_GROUP":11,"P2_FOLLOWUP":4,"NOT_FUNCTION":27}. RPT, EXP-CUR, QUIRK scope review retained, not silently excluded. No final denominator or semantic merge; 808 prior candidates still need leaf review. NOT_RUN.
