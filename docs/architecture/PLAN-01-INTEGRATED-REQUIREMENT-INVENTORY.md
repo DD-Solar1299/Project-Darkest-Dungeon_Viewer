@@ -1359,3 +1359,6 @@ Use PROSE-GROUP-INDEX and Common/SDD source snapshots; preserve as clauses, not 
 
 ## REM-07 responsibility overlay
 See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 groups, explicit aliases and historical mapping. No lexical rows deleted; 1340 remains lexical count. Per-ID semantic ownership and denominator pending. NOT_RUN.
+
+## REM-07–09 integrated review checkpoint
+[Review](PLAN-01-REM07-09-INTEGRATED-REVIEW.md), [historical body crosswalk](PLAN-01-REM08-BODY-CROSSWALK.md), [gate definitions/reverse](PLAN-01-REM09-GATE-DEFINITIONS.md). 1340 lexical rows; 10 spelling candidate clusters; no automatic merges. Final semantic denominator and approval pending.
