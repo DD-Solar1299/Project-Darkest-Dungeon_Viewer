@@ -1395,3 +1395,6 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 
 ## Historical Hero Build prose review
 [41 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-BUILD.md): retained23, expanded3, superseded6, partial2, unresolved2, history5. P010 description field contract and P015 Save record links/missing-value trace partial; P011 component contract and P017 source reuse/license unresolved. P040/041 exact text excluded. No confirmed functional omission in reviewed sources. 358/484 provisional row dispositions. No code/test.
+
+## Historical Hero Settings prose review
+[84 row dispositions](PLAN-01-HISTORICAL-PROSE-ROW-REVIEW-SETTING.md): retained60, expanded3, relocated1, superseded5, partial5, unresolved1, history9. P025/042 shared UI scope conflict; P036 search/filter specifics; P040 Edit/Preview behavior; P041 editor vs game hierarchy. P017 source reuse/license open. Direct approval vs delegated decisions separately recorded. P034/050 retained after common/viewer/codex cross-check. 442/484 provisional row dispositions. No code/test.
