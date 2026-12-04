@@ -1,0 +1,34 @@
+# PLAN-01-10 최종 요구사항 추적성 검토 — Draft
+2026-12-04. Final review checkpoint, not closure. Reopened 14 GitHub documents: AUDIT-RESOLUTION, USER-APPROVAL, AC-INVENTORY, TRACEABILITY-COMMON/HERO/TOOLS/WORKSPACE/MCP, AC-COMMON-UI/DATA, AC-HERO-SKIN-UNIFIED, AC-HERO-NONSKIN-REFINEMENT, AUDIT-AC-TV, CODEX-LOCAL-SCOPE-CORRECTION; Notion PLAN-001 42bc68f5db4c812490dfef16ad798921. Reviewed document excerpts and recorded audit counts, not exhaustive source comparison.
+## Exit review
+| ID | Criterion | Status |
+|---|---|---|
+| EXIT-01 | v1 scope | met |
+| EXIT-02 | major domain trace documents | met |
+| EXIT-03 | approval history preserved | met |
+| EXIT-04 | unique semantic requirement denominator | unmet |
+| EXIT-05 | historical omissions | partial |
+| EXIT-06 | individual AC | partial |
+| EXIT-07 | TV applicability and exact links | partial |
+| EXIT-08 | conflict and overlap disposition | partial |
+| EXIT-09 | downstream design destinations | met |
+| EXIT-10 | local Codex scope separated | met |
+| EXIT-11 | residual transfer approval | pending |
+| EXIT-12 | PLAN-01 closure approval | pending |
+839 lexical keys, 616 AC-related rows, 159 overlapping audit records are historical counts, not coverage denominator. Skin 270/270 candidate scenarios; 175 existing AC references and 95 new candidates. No new execution tests. 
+## Residual register / proposed conditional transition
+| ID | Owner role | Destination | Prerequisite and closure evidence |
+|---|---|---|---|
+| REM-01 | User + ChatGPT | PLAN-01 decision gate | RES01–05 explicit decisions and source reconciliation; do not assume approval |
+| REM-02 | ChatGPT | PLAN-01 source audit | HERO-VIS001–005/FAV004 original or documented unresolved status and explicit disposition |
+| REM-03 | ChatGPT | PLAN-07 | common, viewer, settings, D01–13, HB-U/HD-U, prose, existing AC/TV links; individual scenarios and reverse index before affected Tasks |
+| REM-04 | ChatGPT | PLAN-08 | tools individual AC including LOC/MOD/MODMETA/MB/DOC, fixtures and reverse links before affected Tasks |
+| REM-05 | ChatGPT | PLAN-06/09 | Workspace/Import/Export/MCP individual AC and negative fixtures before affected Tasks |
+| REM-06 | ChatGPT | PLAN-01 traceability | Registry source manifest, semantic unique inventory including unnumbered requirements, scope and denominator |
+| REM-07 | ChatGPT | PLAN-01/02 | semantic deduplication and shared responsibility decisions; retain distinct assertions and original IDs |
+| REM-08 | ChatGPT | PLAN-01 | full version matrix and historical source comparison |
+| REM-09 | ChatGPT | PLAN-01 and PLAN-03–10 | exact AC/TV applicability, HS-TV/HV-TECH definitions, reverse links, reproducible fixtures and thresholds before affected Tasks |
+| REM-10 | Codex + ChatGPT review | separate local handoff / relevant PLAN | local manifest, hashes, commands, expected/actual, evidence and blockers in PLAN-01-CODEX-AUDIT-RESULT.md; implementation-dependent tests after prerequisites |
+| REM-11 | User + ChatGPT | PLAN-01-10 | review this checkpoint and approve closure or explicit conditional transfer |
+## Decision
+Unconditional closure not supported. Recommend conditional transition to PLAN-02 only with explicit user approval of residual register; retain PLAN-01 open residuals and block affected implementation until their gates are satisfied. Alternative: finish document audit first. RES01–05 proposals not approved; RES06–07 source search not delegated to Codex. Existing approval applies only to previously recorded written portions. No new DTO/technology decisions, no approved source edits, no main merge, no Figma change. PLAN-001 Draft. No Tasks or implementation authorized.
