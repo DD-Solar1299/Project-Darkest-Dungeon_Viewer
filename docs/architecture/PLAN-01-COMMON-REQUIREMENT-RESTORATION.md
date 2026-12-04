@@ -13,3 +13,6 @@
 
 Master: https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1
 All AC NOT_RUN. FAV004 remains unresolved. No code/main/Figma changes.
+
+## 2026-12-04 — FAV-004 번호 누락 재확인
+사용자 지정 원문 구간 https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8#424c68f5db4c81e998bcf7d9479b5aae 재조회 결과 FAV-001~003 다음에 FAV-005가 직접 이어진다. 문서 작성 시 번호 누락 가능성이 있으나 원래 FAV-004 기능 존재 여부는 입증되지 않았다. 기존 등록/해제·상태 동기화·전용 화면·3개 탭·통합 목록은 유지한다. FAV-004는 원문 미확보/번호 공백으로 기록하고 임의 기능 배정 또는 재번호화하지 않는다. REM-02 최종 처분은 사용자 확인 후 결정.
