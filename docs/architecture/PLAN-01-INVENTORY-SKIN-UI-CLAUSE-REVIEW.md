@@ -545,3 +545,24 @@ Exact current Notion table extraction, multi-theme candidate tags, not semantic 
 | UI-SB-010 | DIRECT_TABLE | write | Workspace / 제작·수정·저장·Export 상태 표시 |
 | UI-SB-011 | DIRECT_TABLE | validation, navigation | Error / 오류 개수만 표시, 클릭 시 설정 > 로그 및 정보 > 오류 로그 이동 |
 | UI-SB-012 | DIRECT_TABLE | navigation | Back / 이전 방문 화면 및 화면 상태 복원 |
+## Explicit semantic crosswalk (reviewed clauses)
+| IDs | Relation | Preserve |
+|---|---|---|
+| HS-03-14 / HS-03-48 / HS-11-17 | shared selection/runtime pipeline | selection link, resource refresh, runtime handoff separately |
+| HS-12-14 / HS-13-05 / HS-16-04 | shared reference validator | general reference check, Attachment-Region specific check, shared Skeleton/Atlas/Texture validation |
+| HS-07-05 / HS-13-04 / HS-15-02 | shared identity comparison | candidate dedup, same path/content, FX same content; no automatic deletion |
+| HS-07-03 / HS-16-05 / HS-20-02 | related not duplicate | planned destination display, collision check, user confirmation |
+| HS-15-09 / HS-18-05 | overlapping persistence | single configuration persistence, preserve FX provider and priority |
+| HS-20-01 / HS-20-11 / HS-20-12 | common Export boundary | call, restore overwrite confirmation, concurrent output protection |
+| HS-12-27 / HS-12-32 | distinct | four compatibility categories and UNKNOWN insufficient evidence separate |
+| UI-HOME-010 / H-01 | parent/detail | user image, no hero, formats, fallback, failure log |
+| UI-SB-007 / B-01–04 | parent/detail | default all, persistence, empty selection, apply/cancel |
+| UI-SB-012 / B-08–09 | parent/detail | history limit 100, deleted target fallback |
+| S-09 / K-14 / K-04 | shared shortcut policy | conflict display/block and OS reserved restrictions |
+| S-10 / K-30 | parent/detail | confirmed reset and individual unassigned |
+| B-06 / LG-11 | overlapping rule | only confirmed cause resolution changes status |
+| B-07 / LG-12 / LG-15 | shared rule plus action | log deletion/expiry separate from unresolved error; deletion confirmation |
+| UI-SB-011 / LG-22 | parent/detail | error count and direct route, status sync |
+| T-09 / T-10 | distinct | Page vs Record favorite identity |
+| R-01–09 | scope/design review | not automatic v1 leaf functions; R08 common screen roles, R09 unresolved integration |
+No source ID deleted. 17 crosswalk groups, not exhaustive pairwise semantic review. 542 current table IDs matched (270 skin, 272 UI); earlier 291 UI estimate included other families, not verified denominator. Remaining 266 of 808 outside this extraction. NOT_RUN.
