@@ -14,3 +14,6 @@ Searches: HERO-VIS-001, FAV-004, REQ-HERO-001, 즐겨찾기. Reopened 13 distinc
 REM-02 remains open: six individual IDs not recovered; known functional evidence retained without assigning numbers. Search results not exhaustive archive or revision history. REM-08 partial: explicit v1.0→v1.1 link verified; full registry matrix pending. No approved source edits, no tests, no main merge. Next registry version matrix and remaining source search; independent AC work may proceed without inventing missing IDs.
 
 2026-12-04 사용자 결정: FAV-004는 원래 없는 번호 공백으로 처리. 복원 대상 제외, FAV-005 및 기존 기능 유지, 재번호화 금지. RES-07 종료(사용자 처분, 원문 복원 아님). RES-06 HERO-VIS 개별 원문 및 전체 기능 보존 검사는 계속.
+## 2026-12-04 HERO-VIS 개별 ID 최종 처분
+
+사용자 결정 ‘그건 없는 걸로 처리하자’에 따라 HERO-VIS-001~005를 개별 정의가 없는 역사적 참조로 처분한다. 복원·번호별 기능 배정 대상에서 제외하고 원문 이력은 보존한다. 확인된 Dropdown/Portrait/Skin/Pan/Zoom/Focus/Flip/Bone/Background/Playback/Action/Related Files/Import 및 Vector 제외 조건은 현행 Viewer 요구사항과 기존 AC에서 계속 추적한다. 실제 기술 검증 상태는 미검증이다. RES-06 원문 복원 항목은 사용자 처분으로 종료한다.
