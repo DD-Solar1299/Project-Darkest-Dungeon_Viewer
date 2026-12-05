@@ -1,4 +1,11 @@
 # PLAN-02 — Final review (incomplete; closure BLOCKED)
+
+## 2026-12-05 — PLAN-02-09 보완 R1/R2 (최신 진행 기록)
+
+- [추적성 매트릭스](PLAN-02-REQUIREMENT-TRACEABILITY.md) R1 `20c45d72543b43cf723693cc94f7952feca7e7fc`, R2 `936738f454cd4a23eed3ff2d6019683243bbc630` 반영 후 재조회: 808행, 고유 ID 808개, 활성 805개, 범위 처분 3개. 주담당 미확정 0개, 행 수준 BLOCKED 0개, PARTIAL 805개. 기존 116개 미확정 책임 및 54개 AC 근거 위치 공란 해소. 개별 AC 후보 38, 그룹 8, 개별 번호 없는 파티 조건 1, 공동 AC 7. IMP-001~005는 기존 공동 AC-GROUP-IMP-FLOW로 연결; 번호별 기능 추정 금지. 기존 108개 명시 AC 번호 미기재 행의 의미 적합성 검토는 남음.
+- P02-R02의 주담당 미확정 문제는 후보 연결 기준으로 해결. P02-R03은 AC 위치 보강 완료/개별 수락 적합성 PARTIAL. P02-R01은 기존 689개 자동 후보의 개별 의미 및 협력/AC/TV 검증 미완료로 OPEN. R1의 116개 연결도 최종 사용자 확인 및 잔여 계약 조건이 남음. 아래 최초 검수 수치는 과거 기록으로 보존.
+- 모듈 연결과 검증 근거 보완만 수행. 40개 논리 모듈 및 97개 직접 호출 허용표 변경 없음; 신규 의존성/기능/코드/시험 없음. PLAN-03 승인 설계 변경 없음. PLAN-02 전체 종료 판정은 BLOCKED 유지. 미실행 시험 PASS 처리 금지.
+
 2026-12-05 KST. Review ID P02-REVIEW-20261205. Notion authoritative. Existing draft PR #2 retained. Review is by ChatGPT, not an independent approval or a Codex/Windows runtime run.
 
 ## 1. Source baseline and coverage
