@@ -1,4 +1,27 @@
-# PLAN-02 Closure Record
+# PLAN-02 Closure Record (design COMPLETE; execution NOT_RUN)
+
+## 2026-12-05 KST — 최종 설계 종료 판정 (현행)
+
+**PLAN-02 COMPLETE (DESIGN), PLAN-02-01~10 설계 완료.** 사용자 명시적 종료 지시 적용. 아래 이전 BLOCKED/PARTIAL 기록은 당시 이력이며 현행 상태를 의미하지 않는다. 실제 구현/기능 시험/전체 코드 AST 및 동적 작업 경로 실증은 NOT_RUN. 7개 기술 위험 OPEN, 외부 코드 권리 게이트 OPEN. 병합 승인 아님.
+
+| 항목 | 설계 단계 판정 | 근거 및 후속 게이트 |
+|---|---|---|
+| 02-01 | COMPLETE | Library에서 32행 원본 조사 복구, 0/7/18/4/3 확인. 외부 복사 금지/권리 게이트 |
+| 02-02 | COMPLETE | 승인 5개 계층 유지 |
+| 02-03 | COMPLETE | 기존 40개 모듈 및 소유권, HERO-010 승인 반영 |
+| 02-04 | COMPLETE | 97개 직접 허용 간선, 순환 0; 조회/편집 및 명시 공통 작업 흐름 D01/D02/D04. 실제 import/dispatch 검증 후속 |
+| 02-05 | COMPLETE | 이관 계획 확정, path_resolver REPLACE; 실제 이관/권리 검사 후속 |
+| 02-06 | COMPLETE | Result/오류·복구·취소 의미 D07 확정; DTO/시험 후속 |
+| 02-07 | COMPLETE | thread/queue/lock/snapshot/취소 D02/D07 확정, 실제 동시성 시험 후속 |
+| 02-08 | COMPLETE | RO, 승인 쓰기 경계, 내부 RO/reveal, fail-closed 보호·journal D05~07; 실증 전 쓰기 기능 미승인 |
+| 02-09 | COMPLETE | 808 ID = 805 연결 완료 + 제외 2 + 공백 1; AC/TV 805개, 참조 33/55/503 및 26개 하위. 상세 수락조건/시험 담당 PLAN |
+| 02-10 | COMPLETE | 현행 설계 결정 D01~08, P02-R01~20 전수 처분, PLAN03 영향/검증 인계 |
+
+근거: [최종 설계 결정/이슈 처분](PLAN-02-10-FINAL-DESIGN-DECISIONS.md), [복구된 원본 조사](PLAN-02-01-REFERENCE-SOURCE-AUDIT.md), [요구사항 연결](PLAN-02-REQUIREMENT-TRACEABILITY.md), [AC/TV](PLAN-02-09-AC-TV-REVIEW.md), [추가 참조](PLAN-02-09-SUPPLEMENTAL-TRACEABILITY.md). 재조회 기준 5ac2c2def905b0c085e03a7454a07ab04ceed46f: 808 고유, 805 COMPLETE, AC/TV 805 NOT_RUN, owner/phase/gate 불일치 0, 추가·역사 참조 누락 0. 23개 검색 실행 경로 A05→A04-only 정합화. 기존 40/97 직접 업무 간선 유지, 공통 작업 경로는 별도 실증.
+
+설계 단계의 미해결 결정은 D01~08로 처분하되, 실제 기술 위험과 라이선스의 해소를 주장하지 않는다. 이미 승인된 PLAN03-01~08의 상세 본문/상태는 유지, PLAN03-09/10 및 이후 담당 단계에서 필요한 실증/상세 계약 반영. 조건별 수락 기준 상세 검수 및 실제 게임·파일·환경 검증은 해당 단계의 gate. 기존 기능 승인, V1 범위, 원본/Save 보호, Workspace/Export 분리, main/merge 금지 유지. 독립 의미 검증의 완전성이나 새로운 기술 결과를 보증하지 않음.
+
+## 이전 검수 및 종료 보류 이력 (당시 기록)
 
 ## 2026-12-05 — PLAN-02-09 R3~R7 (현행 진행 판정)
 
