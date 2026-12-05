@@ -1237,3 +1237,36 @@ Original source classification preserved. 503 rows; 230 direct active ID referen
 | CODEX-P041 | RETAINED | HD-U04 | A08 | EXISTING_DIRECT_REFERENCE | — | — | 원문·기존 승인 및 처분 유지 | [HISTORICAL-503-EFFECTIVE-CONDITIONS:508](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/44e3f9b6d13cea41f638f9c4bda24783c26ecb86/docs/architecture/PLAN-01-HISTORICAL-503-EFFECTIVE-CONDITIONS.md#L508) |
 | CODEX-P042 | RETAINED | HD-U01, HD-U02, HD-U03, HD-001, HD-002, HD-003, HD-004, HD-005, HD-006, HD-007 | A12, A08, A06 | EXPLICIT_SUPPLEMENTAL_MAPPING | — | — | 만화/관계 저장 상세 및 실제 이벤트·파티 기술 검증 | [HISTORICAL-503-EFFECTIVE-CONDITIONS:509](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/44e3f9b6d13cea41f638f9c4bda24783c26ecb86/docs/architecture/PLAN-01-HISTORICAL-503-EFFECTIVE-CONDITIONS.md#L509) |
 
+
+## R10 — MCP 하위 22개 조건 및 스킨 P2 확장 4개
+
+Current original [SDD-MCP-001](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d), [REQ-HERO-SKIN-001](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586). Source requirement and test identifiers retained, not new active feature counts. MCP-D dependency review IDs are not independent features. P2 approved direction is not implementation completion. All execution NOT_RUN.
+
+| Existing ID | Original condition | Primary | Existing active linkage | Target PLAN | Acceptance / TV | Boundary | Execution |
+|---|---|---|---|---|---|---|---|
+| MCP-C01 | 외부 AI 주도, 자체 AI Provider/Orchestrator/채팅 UI 제외 | I13 | MCP-001/003/015 | PLAN-09 | P1-TV-AUTH | 외부 AI 도구만 등록. 자체 Provider/채팅 없음. | NOT_RUN |
+| MCP-C02 | 로컬 stdio 우선 후보; 원격 HTTP는 v1 필수 아님. 실제 클라이언트 호환 검증 전 전송 방식 확정 금지 | I13 | MCP-002/003 | PLAN-09 | MCP-T01/P1-TV-AUTH | 전송·클라이언트 실제 검증 전 stdio는 후보. HTTP 필수 아님. | NOT_RUN |
+| MCP-C03 | 기본 OFF, 활성화 후 조회 도구만 기본 허용; 사용자 선택 Source/Workspace 범위 | I13 | MCP-001/003/012 | PLAN-04/09 | MCP-T03/P1-TV-AUTH | OFF 및 선택 scope, 조회 기본권한. | NOT_RUN |
+| MCP-C04 | 수정·삭제·덮어쓰기·Export는 사용자 명시 승인; 일괄 변경은 승인된 변경안 범위만 자동 실행 | I13 | MCP-008/009/011/012 | PLAN-06/09 | MCP-T05/T07/P1-TV-AUTH | 변경/삭제/덮어쓰기/Export 승인 범위 검사. | NOT_RUN |
+| MCP-C05 | 원본 게임·모드·세이브 수정/삭제 금지, 임의 파일 접근·셸 실행 금지 | I13 | MCP-012/009 | PLAN-06/09 | MCP-T04/P1-TV-AUTH/P1-TV-WRITE | 최종 저장 서비스에서도 거부. | NOT_RUN |
+| MCP-C06 | AI 분석과 실제 계산값 구분; 검증된 계산 서비스만 확정 수치 제공 | I13 | MCP-007 | PLAN-07/09 | MCP-T09/P1-TV-GAME | A06/D03 확인된 결과만 사용. | NOT_RUN |
+| MCP-C07 | Direct/Derived 근거 관계와 AI 제안 분리. 도감 영웅 관계 자동 생성 금지 | I13 | MCP-006 | PLAN-04/09 | MCP-T09/P1-TV-GAME | A08 관계 근거, 사용자 관계 자동생성 금지. | NOT_RUN |
+| MCP-C08 | 기존 ID 및 Source 보존; 적용 우선순위 미확정 정책을 AI가 임의 결정하지 않음 | I13 | MCP-004/005/006 | PLAN-03/09 | MCP-T02/P1-TV-SOURCE | RecordRef/출처, 미확정 우선순위 보존. | NOT_RUN |
+| MCP-C09 | 일반 UI와 MCP의 동시 변경은 revision 확인 및 충돌 거부; 재시도 중복 적용 금지 | I13 | MCP-009/014 | PLAN-06/09 | MCP-T06/P1-TV-WRITE | A13 revision 및 중복 방지, UI/MCP 동일 계약. | NOT_RUN |
+| MCP-C10 | 다중 게임, 범용 Adapter 구현, 자체 분석 엔진, 무인 예약 실행은 v2 또는 후속 검토 | I13 | MCP-015 | PLAN-09 | P1-TV-AUTH | v2/후속은 미노출, 기존 범위만. | NOT_RUN |
+| MCP-C11 | 외부 AI로 전송될 데이터 범위를 사용자가 확인; 세이브 및 민감한 경로 기본 제외, 로그에 비밀정보 저장 금지 | I13 | MCP-012/013 | PLAN-09 | MCP-T10/P1-TV-LOG | 권한·전송 자료 및 로그 비밀정보 제한. | NOT_RUN |
+| MCP-C12 | 기존 기능 구현 순서 유지; 미구현 서비스에 가짜 결과/도구 제공 금지 | I13 | MCP-003/015 | PLAN-09 | MCP-T01/P1-TV-AUTH | 구현/검증된 기능만 노출, 기존 순서 유지. | NOT_RUN |
+| MCP-T01 | 실제 서버/클라이언트 연결 / initialize, 기능 협상, tools/list | I13 | MCP-002/003 | PLAN-09 | P1-TV-AUTH | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T02 | 실제 읽기 도구 호출 / UI와 동일 Source/record\_id/값 | I13 | MCP-004/005/006 | PLAN-04/09 | P1-TV-SOURCE/P1-TV-SEARCH | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T03 | OFF/권한 없음/미등록 경로 / 접근 거부 | I13 | MCP-001/012 | PLAN-09 | P1-TV-AUTH/P1-TV-PATH | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T04 | 원본 쓰기/경로 이탈 요청 / 거부, 전후 파일 해시 동일 | I13 | MCP-009/012 | PLAN-06/09 | P1-TV-WRITE/P1-TV-PATH | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T05 | 변경안 생성/승인/적용 / 승인 전 불변, 승인 범위만 Workspace 수정 | I13 | MCP-008/009 | PLAN-06/09 | P1-TV-AUTH/P1-TV-WRITE | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T06 | 오래된 revision/중복 요청/동시 수정 / 충돌 거부, 중복 적용 없음 | I13 | MCP-009/014 | PLAN-06/09 | P1-TV-WRITE | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T07 | 오류 Workspace/Export 요청 / 오류 시 차단, 승인된 정상 출력만 생성 | I13 | MCP-010/011 | PLAN-06/09 | P1-TV-PACKAGE/P1-TV-WRITE | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T08 | 서버 종료/클라이언트 실패 / UI 정상, 오류 기록 | I13 | MCP-001/002/014 | PLAN-09 | P1-TV-AUTH/P1-TV-LOG | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T09 | 미검증 계산/추론 관계 / 미지원/제안 표시, 확정값 생성 금지 | I13 | MCP-006/007 | PLAN-07/09 | P1-TV-GAME | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| MCP-T10 | 대량 조회/로그/민감 데이터 / 페이지 처리, 범위 제한, 비밀정보 미기록 | I13 | MCP-004/012/013 | PLAN-09 | P1-TV-AUTH/P1-TV-LOG | 기존 시험 조건 그대로 적용 | NOT_RUN |
+| HS-13-C01 | Spine 구조 비교 뷰어 — P2 후속 확장 승인 | A14 | HS-12-09~14/HS-13-01~09 | PLAN-07 | HS-TV-37/38/39 | P02→A14; P02→A12; A14는 index/Workspace 근거로 구조 검사. 비교 화면 P02, 기존 호환 분류와 구분. | NOT_RUN |
+| HS-13-C02 | 공용 Spine 제공자 직접 선택 — P2 후속 확장 승인 | A16 | HS-13-01~03/HS-15-01~06 | PLAN-07 | HS-TV-35/37/38/50 | P02→A16; A16→A14; 공용 제공자 명시 선택, 필수 세트/참조 오류 차단. | NOT_RUN |
+| HS-13-C03 | 커스텀 Spine 전용 팩 제작 — P2 후속 확장 승인 | A16 | HS-07/HS-12/HS-13/HS-19/HS-20 | PLAN-07/09 | HS-TV-41/43/47/51/52/60 | P02→A16; A16→A13/A14; P02→A17; 독립 전용 팩은 P2, 필수 검사 및 Export 승인 유지. | NOT_RUN |
+| HS-13-C04 | 호환성 비교 보고서 내보내기 — P2 후속 확장 승인 | A18 | HS-12/HS-13/EXPORT-001 | PLAN-07/08 | HS-TV-36/37/38/46; P1-TV-UI | P02가 검사 결과 조회 후 A18 호출, A18→I10. 문서 출력과 Custom Mod 구분; 새 A18→A14 직접 의존성 없음. | NOT_RUN |
