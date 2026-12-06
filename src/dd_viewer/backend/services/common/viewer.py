@@ -199,6 +199,8 @@ class ViewerService:
                 art_raw=RawPreview(art_ref,parsed.status,parsed.parser_version,text,len(data),len(data)>131072)
             else:
                 status="UNVERIFIED_ART"
+        elif art is not None:
+            status="UNVERIFIED_ART"
         projected=self._index.hero_projection(info,art_ref)
         if projected.revision!=revision:
             return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)

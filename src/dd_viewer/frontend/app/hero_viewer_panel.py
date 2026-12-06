@@ -23,6 +23,8 @@ class HeroViewerPanel(QWidget):
         self.picker_stale=True
         self.loaded_language=None
         self.requested_language=None
+        self.requested_conditions=None
+        self.shown_conditions=None
         self.message=""
         self.image=None
         layout=QVBoxLayout(self)
@@ -73,7 +75,7 @@ class HeroViewerPanel(QWidget):
         self.next.clicked.connect(lambda:self.load_choices(self.page.next_cursor if self.page else None))
         self.search.returnPressed.connect(lambda:self.load_choices(None))
         self.search.textChanged.connect(self.invalidate_picker)
-        self.source.currentIndexChanged.connect(self.invalidate_picker)
+        self.source.currentIndexChanged.connect(self.source_changed)
         self.choices.currentIndexChanged.connect(self.update_buttons)
         self.select.clicked.connect(self.select_choice)
         self.skill.currentIndexChanged.connect(self.skill_changed)
@@ -112,6 +114,14 @@ class HeroViewerPanel(QWidget):
         if not self.active and self.task_id is not None:
             self.bridge.cancel(self.task_id)
         self.update_buttons()
+
+    def conditions(self):
+        return self.search.text(),self.source.currentData(),self.language()
+
+    def source_changed(self,*_):
+        self.stale=True
+        self.clear_snapshot()
+        self.invalidate_picker()
 
     def invalidate_picker(self,*_):
         self.picker_stale=True
@@ -156,6 +166,7 @@ class HeroViewerPanel(QWidget):
         s=self.source.currentData()
         types=SOURCE_TYPES if s is None else (next(x for x in SOURCE_TYPES if x.value==s),)
         self.picker_stale=True
+        self.requested_conditions=self.conditions()
         self.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.language(),text=self.search.text(),
             page_request=PageRequest(24,cursor)),source_types=types),"list")
 
@@ -193,7 +204,8 @@ class HeroViewerPanel(QWidget):
                     if item.record_ref is not None and not item.candidate.stale:
                         ref=item.record_ref
                         self.choices.addItem(f"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
-                self.picker_stale=False
+                self.shown_conditions=self.requested_conditions
+                self.picker_stale=self.shown_conditions!=self.conditions()
                 self.message=f"Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}"
             elif op=="detail" and isinstance(result.data,StaticHeroViewer) and result.revision is not None and (result.data.detail.record.ref,result.revision.index_revision)==self.expected:
                 self.snapshot=result.data
@@ -220,8 +232,8 @@ class HeroViewerPanel(QWidget):
         self.panes["Basic"].setPlainText(name+"\n"+ref.data_id+"\n"+v.art_status+"\n"+"\n".join(
             f"{label}: {' / '.join(values) or '—'} [{field}; {unit}; {status}]" for label,field,values,unit,status in stats))
         self.panes["Source"].setPlainText(f"{ref.source.value}\n{ref.source_id}\n{ref.record_id}\nRecord revision: {ref.record_revision}\nIndex revision: {self.expected[1]}")
-        raws=(*v.detail.raw_previews,*((v.art_raw,) if v.art_raw else ()))
-        self.panes["Raw"].setPlainText("\n\n".join(f"{raw.file_ref.path}\n{raw.text or 'UNAVAILABLE'}" for raw in raws))
+        raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
+        self.panes["Raw"].setPlainText("\n\n".join(f"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes"+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
         self.panes["Localization"].setPlainText(f"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\n"+"\n".join(e.text for e in loc.entries))
         self.panes["User Changes"].setPlainText(self.t("원본 조회 전용 · Workspace 변경값 연동 미지원","Original read only · Workspace overlay unavailable"))
         self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(

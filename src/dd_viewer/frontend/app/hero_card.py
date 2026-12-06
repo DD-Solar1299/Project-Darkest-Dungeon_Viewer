@@ -156,7 +156,7 @@ class HeroCardDialog(QDialog):
             # menu-only resolution or reinterpret common inspection as a domain route.
             reason=resolution.reason if resolution is not None and not resolution.supported else "record_destination_unavailable"
             button.setEnabled(False)
-            button.setToolTip(self.t("미지원: ","Unavailable: ")+reason)
+            button.setToolTip(self.t("정적 읽기 전용 뷰어","Static read-only viewer") if resolution is not None and resolution.supported else self.t("미지원: ","Unavailable: ")+reason)
             nav.addWidget(button,0,i)
             self.destinations[key]=button
             if key=='hero.viewer':
