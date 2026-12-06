@@ -12,6 +12,7 @@ def test_project_edit_validation_and_copy_list(tmp_path):
     (root/"heroes").mkdir()
     raw=b'{"name":"original","keep":"yes"}'
     (root/"a.json").write_bytes(raw)
+    (root/"b.json").write_bytes(b'{"name":"second"}')
     session=create_read_session()
     try:
         def run(cmd):
@@ -48,8 +49,18 @@ def test_project_edit_validation_and_copy_list(tmp_path):
         listing=copy(C.LIST).data
         assert listing.drafts[0].generation==redo.state.generation and listing.drafts[0].editing_opened
         assert not listing.registered and (root/"a.json").read_bytes()==raw
-        assert copy(C.PREVIEW,selections=(listing.sources[0].selection_id,),target_id=t.workspace_id,
-            target_generation=redo.state.generation).status is ResultStatus.ERROR
+        second=next(r for r in listing.sources if r.path=="b.json")
+        plan=copy(C.PREVIEW,selections=(second.selection_id,),target_id=t.workspace_id,
+            target_generation=redo.state.generation).data
+        appended=copy(C.APPLY,plan_id=plan.plan_id,confirmed=True).data
+        assert len(appended.drafts[0].files)==2 and appended.drafts[0].generation==redo.state.generation+1
+        after=edit(P.OPEN,appended.drafts[0].generation).data
+        assert after.state.can_undo and after.state.validation_stale
+        reverted=edit(P.UNDO,after.state.generation).data
+        assert any(x.raw=='"original"' for x in reverted.tokens)
+        redo=edit(P.REDO,reverted.state.generation).data
+        assert any(x.raw=='"changed"' for x in redo.tokens)
+        assert len(copy(C.LIST).data.drafts[0].files)==2
         (root/"a.json").write_bytes(b'{"name":"changed on disk"}')
         report=edit(P.VALIDATE,redo.state.generation).data.state.validation
         assert any(x.spec.rule_id.startswith("candidate.serialize.") and x.verification.value!="PASS" for x in report.results)

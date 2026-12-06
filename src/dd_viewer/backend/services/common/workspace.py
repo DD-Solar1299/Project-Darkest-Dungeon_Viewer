@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from threading import get_ident
 from uuid import uuid4
 from dd_viewer.backend.workspace.edit_session import DraftEditSession
+from dd_viewer.backend.workspace.acquisition import project_staged
 from dd_viewer.shared.models.changes import ChangeEntry, ChangeOperation, ChangeSet
 from dd_viewer.shared.models.serialization import TokenEdit
 from dd_viewer.shared.models.workspace import WorkspaceRef, WorkspaceSnapshot, _digest
@@ -113,20 +114,20 @@ class IsolatedWorkspaceService:
             finally:
                 self._clear_pending()
 
-    def undo(self, context, *, expected_generation):
+    def undo(self, context, *, expected_generation, max_growth=None):
         with self._guard():
             if not self._edits:
                 raise ValueError("no replayable edit")
-            self._session.undo(context, expected_generation=expected_generation)
+            self._session.undo(context, expected_generation=expected_generation, max_growth=max_growth)
             self._redo += (self._edits[-1],)
             self._edits = self._edits[:-1]
             self._clear_pending()
 
-    def redo(self, context, *, expected_generation):
+    def redo(self, context, *, expected_generation, max_growth=None):
         with self._guard():
             if not self._redo:
                 raise ValueError("no replayable redo")
-            self._session.redo(context, expected_generation=expected_generation)
+            self._session.redo(context, expected_generation=expected_generation, max_growth=max_growth)
             self._edits += (self._redo[-1],)
             self._redo = self._redo[:-1]
             self._clear_pending()
@@ -204,6 +205,21 @@ class IsolatedWorkspaceService:
                 len(self._store.recovery_drafts(d.workspace_id)), len(self._store.backup_refs(d.workspace_id)),
                 self._session.can_undo, self._session.can_redo)
 
+    def append_staged(self, stage):
+        """Trusted local worker supplies actual approved, observed I08 staging.
+        No caller DTO or physical publication; prior lexical history is retained.
+        """
+        with self._guard():
+            if self._pending is not None:
+                raise ValueError("cancel edit preview before acquisition")
+            draft=self._session.draft
+            candidate=project_staged(draft,stage)
+            if candidate==draft:
+                raise ValueError("nothing acquired")
+            self._session.append_acquired(candidate)
+            self._clear_pending()
+            return candidate
+
     def draft_snapshot(self):
         """Trusted worker-only immutable snapshot of this in-memory draft."""
         with self._guard():
@@ -227,6 +243,7 @@ class IsolatedWorkspaceService:
 
     def cancel_preview(self):
         with self._guard():
+            self._session.cancel_preview()
             self._clear_pending()
 
     def close(self):
