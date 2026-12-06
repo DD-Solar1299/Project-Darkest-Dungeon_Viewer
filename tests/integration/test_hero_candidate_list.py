@@ -56,7 +56,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     root=tmp_path/"mod"
     folder=root/"heroes"/"alpha"
     folder.mkdir(parents=True)
-    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321',encoding="utf-8")
+    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321\ncombat_skill: .id "heal" .level 0 .launch 34 .target @1234',encoding="utf-8")
     from struct import pack
     import zlib
     def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
@@ -201,12 +201,35 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert "Max HP: 33" in build.panes["Base stats"].toPlainText()
         assert not build.preview.isEnabled() and all(not w.isEnabled() for w in build.pending_buttons)
         build.mode.setCurrentIndex(build.mode.findData("USER_PREVIEW"))
-        build.skill.setCurrentIndex(1)
+        hit=next(i for i in range(build.skill.count()) if build.skill.itemData(i) is not None and build.skill.itemData(i).data_id=='hit')
+        build.skill.setCurrentIndex(hit)
         assert build.preview.isEnabled()
         previous=build.snapshot
         build.preview.click()
         drain()
         assert build.snapshot.mode=="USER_PREVIEW" and build.snapshot.selection.skill is not None
+        assert build.stat_table.rowCount()==16
+        assert build.skill.currentData()==build.snapshot.selection.skill and build.add_skill.isEnabled()
+        build.add_skill.click()
+        assert build.extra_skills.count()==1 and build.skill.currentData() is None
+        heal=next(i for i in range(build.skill.count()) if build.skill.itemData(i) is not None and build.skill.itemData(i).data_id=="heal")
+        build.skill.setCurrentIndex(heal)
+        build.direct.setChecked(True)
+        build.override_inputs["DMG"].setText("20 10")
+        old=build.snapshot
+        build.preview.click()
+        assert build.snapshot is old and not bridge.busy
+        build.override_inputs["DMG"].setText("10 20")
+        build.override_inputs["Stun"].setText("0")
+        build.preview.click()
+        drain()
+        assert len(build.snapshot.selection.skill_refs)==2 and build.snapshot.selection.direct_mode
+        assert next(x for x in build.snapshot.stats if x.name=="DMG").direct_values==("10","20")
+        assert "normal UNKNOWN | direct 10 / 20" in build.panes["Final / validation"].toPlainText()
+        build.clear_direct.click()
+        drain()
+        assert not build.snapshot.selection.direct_mode and len(build.snapshot.selection.skill_refs)==2
+        assert all(x.direct_values is None for x in build.snapshot.stats)
         assert previous.mode=="BASE" and previous.selection.skill is None
         assert not build.snapshot.execution_allowed and "UNKNOWN" in build.panes["Final / validation"].toPlainText()
         build.reset.click()
