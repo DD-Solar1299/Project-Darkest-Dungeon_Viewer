@@ -9,6 +9,8 @@ from dd_viewer.shared.contracts.result import ResultStatus,RecordSnapshot
 from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot,StatOverride,STAT_SLOTS
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
+from dd_viewer.shared.models.build_library import BuildReferenceCheck
+from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
 
 class HeroBuildPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -152,10 +154,12 @@ class HeroBuildPanel(QWidget):
         self.upgrade_detail.hide()
         upgrade_layout.addWidget(self.upgrade_detail,1)
         self.tabs.addTab(upgrades,"Upgrade / Buildings")
+        self.library=BuildLibraryPanel(self,shell.settings_service)
+        self.tabs.addTab(self.library,"Roles / Tags / Session Builds")
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
-        for name in ("Save / Share","Compare","Send to Viewer"):
+        for name in ("Share file — BLOCKED_A01","Compare","Send to Viewer"):
             w=QPushButton(name)
             w.setEnabled(False)
             w.setToolTip("Pending verified rules or app Build persistence contract")
@@ -226,6 +230,7 @@ class HeroBuildPanel(QWidget):
     def show_route(self,route):
         self.active=route=="hero.build"
         self.setVisible(self.active)
+        if self.active:self.library.refresh()
         if not self.active:
             self.close_description()
             if self.task_id is not None:self.bridge.cancel(self.task_id)
@@ -241,6 +246,7 @@ class HeroBuildPanel(QWidget):
     def invalidate(self,reason):
         self.stale=self.picker_stale=True
         self.snapshot=None
+        self.library.clear_context()
         self.message=reason
         for pane in self.panes.values():pane.clear()
         self.extra_skills.clear()
@@ -303,8 +309,9 @@ class HeroBuildPanel(QWidget):
                 (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData(),self.extra_refs(),self.direct.isChecked())!=(sel.weapon,sel.armour,sel.skill,sel.extra_skills,sel.direct_mode)
                 or self.mod_refs()!=sel.modifiers or self.virtual_level()!=sel.resolve_level
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
-        self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/저장/Save 차단",
-            "READ ONLY original · virtual selection preview · calculation/save blocked")+
+        self.library.update_buttons(valid=valid,pending=pending,ready=ready)
+        self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단",
+            "READ ONLY original · virtual preview · calculation/disk save blocked")+
             (" | unapplied selection" if pending else "")+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
@@ -472,6 +479,18 @@ class HeroBuildPanel(QWidget):
                 return
             self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision,selection)
 
+    def load_saved_build(self,record):
+        if not self.active or not self.bridge.accepting or self.task_id is not None:return
+        revision=self.snapshot.index_revision if self.snapshot is not None and not self.stale else (self.page.index_revision if self.page is not None and not self.picker_stale else None)
+        if revision is None:
+            self.library.message.setText("Load a current hero list or exact class first")
+            return
+        self.library.check_target=record
+        self.library.checked=None
+        draft=record.draft
+        self.submit(ReadCommand(R.HERO_BUILD,record_ref=draft.hero_ref,expected_index_revision=revision,
+            hero_language=self.language(),source_types=SOURCE_TYPES,build_selection=draft.selection,build_check=True),"restore_build")
+
     def reset_base(self):
         if self.reset.isEnabled():self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision)
 
@@ -520,6 +539,27 @@ class HeroBuildPanel(QWidget):
             target.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
                 "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
             if op=='upgrade_detail':self.upgrade_detail.show()
+        elif op=="restore_build" and isinstance(result.data,BuildReferenceCheck):
+            check=result.data
+            record=self.library.check_target
+            if (record is None or check.hero_ref!=record.draft.hero_ref or check.selection!=record.draft.selection
+                or result.revision is None or check.index_revision!=result.revision.index_revision):
+                self.invalidate("Mismatched saved build response")
+                return
+            self.library.present_check(record,check)
+            if check.snapshot is not None and not check.issues:
+                v=check.snapshot
+                if v.hero_ref!=check.hero_ref or v.selection!=check.selection or v.index_revision!=check.index_revision:
+                    self.invalidate("Mismatched restored build snapshot")
+                    return
+                self.snapshot=v
+                self.expected=(v.hero_ref,v.index_revision,v.selection)
+                self.stale=False
+                self.generation=max(self.generation,v.selection.generation)
+                self.message="Restored session build — rules remain unverified"
+                self.present()
+            else:
+                self.message="Saved build unresolved; original saved inputs retained"
         elif op=="build" and isinstance(result.data,BuildSnapshot):
             v=result.data
             ref,revision,selection=self.expected
@@ -537,6 +577,7 @@ class HeroBuildPanel(QWidget):
 
     def present(self):
         v=self.snapshot
+        self.library.present_context(v)
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(True)
         self.mode.setCurrentIndex(self.mode.findData(v.mode))
         self.resolve_level.setValue(-1 if v.selection.resolve_level is None else v.selection.resolve_level)
