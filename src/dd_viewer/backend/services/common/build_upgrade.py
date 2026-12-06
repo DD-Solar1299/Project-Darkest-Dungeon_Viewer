@@ -76,6 +76,17 @@ def inspect_upgrades(index,hero,selection,equipment,skills,language,revision,can
             if skill.kind!="combat_skill":
                 observations.append(UpgradeObservation(level.record_ref,level.info_ref,level.node.line,None,tid,None,"NON_COMBAT_TREE_UNVERIFIED"))
             else:observations.append(observe(level.record_ref,level.info_ref,level.node.line,None,tid,"SKILL"))
+    return tuple(observations),inspect_buildings(index,hero,language,revision,cancelled)
+
+def inspect_buildings(index,hero,language,revision,cancelled):
+    """Same read-only building reference roles for Build and Codex."""
+    def tree_rows(tree_id):
+        if cancelled():raise InterruptedError()
+        result=index.query(Query("upgrade_tree",language,source_filter=(hero.source_id,),
+            filters={"data_id":tree_id},page_request=PageRequest(100)))
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or result.revision!=revision:
+            raise ValueError("building tree snapshot changed")
+        return tuple(x for x in result.data.items if not x.metadata["stale"]),result.data.total is not None and result.data.next_cursor is None
     buildings=[]
     # These are reference roles and exact same-source *tree candidates*, not
     # claims that a building is unlocked or that a prerequisite was resolved.
@@ -87,4 +98,4 @@ def inspect_upgrades(index,hero,selection,equipment,skills,language,revision,can
                 refs.extend(x.ref for x in rows if x.related_files[0].path.startswith("upgrades/building/"))
         buildings.append(BuildingObservation(role,"RELATED_TREE_CANDIDATES" if refs else "REFERENCE_ROLE_ONLY",tuple(refs),ROLE_URLS[role]))
     buildings.append(BuildingObservation("Treatment / stress relief","REFERENCE_ROLE_ONLY",(),ROLE_URLS["Treatment / stress relief"]))
-    return tuple(observations),tuple(buildings)
+    return tuple(buildings)

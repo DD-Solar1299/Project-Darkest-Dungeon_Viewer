@@ -10,7 +10,7 @@ from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
 from dd_viewer.shared.models.identity import Fingerprint, require_revision
 from dd_viewer.shared.models.inventory import FileKind, ScanMode, HashStatus, ScanStatus, DeltaKind, FileEntry, FileDelta, ScanReport
 
-CLASSIFIER_VERSION = "2"
+CLASSIFIER_VERSION = "3"
 _SUFFIXES = (
     (".info.darkest", FileKind.HERO_INFO, FileType.INFO_DARKEST),
     (".art.darkest", FileKind.HERO_ART, FileType.ART_DARKEST),
@@ -21,6 +21,8 @@ _SUFFIXES = (
     (".entries.trinkets.json", FileKind.TRINKET, FileType.OTHER),
     (".sets.trinkets.json", FileKind.TRINKET_SET, FileType.OTHER),
     ("quirk_library.json", FileKind.QUIRK_LIBRARY, FileType.OTHER),
+    ("party_name_library.json", FileKind.PARTY_LIBRARY, FileType.OTHER),
+    (".town_events.events.json", FileKind.TOWN_EVENT, FileType.OTHER),
     (".json", FileKind.JSON, FileType.OTHER),
     (".string_table.xml", FileKind.LOCALIZATION, FileType.OTHER),
     (".loc2", FileKind.LOCALIZATION, FileType.OTHER),

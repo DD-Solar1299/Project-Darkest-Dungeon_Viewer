@@ -64,6 +64,9 @@ class HeroCodexPanel(QWidget):
         self.mechanic.setReadOnly(True)
         self.tabs.addTab(self.mechanic,"Shared mechanic evidence")
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),False)
+        self.content_pane=QPlainTextEdit()
+        self.content_pane.setReadOnly(True)
+        self.tabs.addTab(self.content_pane,"Party / Town / Buildings")
         self.coverage=QPlainTextEdit()
         self.coverage.setReadOnly(True)
         self.tabs.addTab(self.coverage,"Coverage / limitations")
@@ -115,6 +118,7 @@ class HeroCodexPanel(QWidget):
         self.message=reason
         self.overview.clear()
         self.coverage.clear()
+        self.content_pane.clear()
         self.mechanic.clear()
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),False)
         self.text_list.clear()
@@ -211,6 +215,26 @@ class HeroCodexPanel(QWidget):
             "Registered relationships: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")
+        content=[]
+        for heading,rows,state in (("Party definitions",v.parties,v.party_status),("Town recruitment declarations",v.town_events,v.town_event_status)):
+            if state=="NOT_OBSERVED_IN_SUPPORTED_FIELDS":continue
+            content.append(f"{heading} | {state}")
+            for row in rows:
+                content.append(f"{row.ref.data_id} | {row.ref.source_id} | {row.ref.record_id} | r{row.ref.record_revision}")
+                content.append(f"{row.file_ref.path}:{row.span} | SHA-256 {row.file_ref.fingerprint.digest}")
+                if row.members:content.append("Authored member order (rank mapping unverified): "+", ".join(row.members))
+                for member,kind,number,span in row.recruit_claims:
+                    content.append(f"{kind} | {member} | raw number {number!r} | {span}")
+                content.extend(f"  {key}: {value!r}" for key,value in row.definition)
+                for item in row.relations:
+                    edge=item.edge
+                    content.append(f"  {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.span} | {item.other_ref.record_id if item.other_ref else 'UNRESOLVED'}")
+        content.append("Related building reference roles (same Build observations; not eligibility)")
+        for building in v.buildings:
+            content.append(f"{building.role} | {building.status}")
+            content.extend(f"  {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in building.tree_refs)
+        content.append("Special events: "+v.special_event_status+" — no inferred nightmare or other runtime event")
+        self.content_pane.setPlainText("\n".join(content))
         self.filter_text()
 
     def filter_text(self,*_):

@@ -24,6 +24,9 @@ def normalize(result):
     if result.kind in (FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY):
         from dd_viewer.backend.normalization.build_modifiers import normalize_modifiers
         return normalize_modifiers(result)
+    if result.kind in (FileKind.PARTY_LIBRARY,FileKind.TOWN_EVENT):
+        from dd_viewer.backend.normalization.codex_content import normalize_content
+        return normalize_content(result)
     if result.kind is FileKind.BUFF:
         return _buffs(result)
     if result.kind is FileKind.UPGRADE:

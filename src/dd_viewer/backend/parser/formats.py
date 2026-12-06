@@ -123,7 +123,7 @@ def parse_bytes(ref, kind, raw, *, expected=None):
     if wanted is not None and wanted != actual:
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.STALE, raw, diagnostics=("fingerprint changed",))
     if kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST,
-                    FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML):
+                    FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.UNSUPPORTED, raw, diagnostics=("dedicated adapter or unsupported",))
     try:
         text = raw.decode("utf-8-sig")
@@ -131,7 +131,7 @@ def parse_bytes(ref, kind, raw, *, expected=None):
             nodes, errors = parse_darkest(text)
             status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
             return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
-        data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.JSON) else parse_xml(text)
+        data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON) else parse_xml(text)
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.OK, raw, structured=data)
     except (UnicodeError, ValueError, ET.ParseError, RecursionError):
         return ParseResult(ref, kind, actual, PARSER_VERSION, ParseStatus.ERROR, raw, diagnostics=("encoding, syntax or structure limit",))
