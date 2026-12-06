@@ -90,15 +90,17 @@ class LocalizationService:
         # Resolve each candidate with the existing language fallback and coverage policy.
         rows=[]
         budget=262144
+        remaining_entries=500
         for key in sorted(keys)[:200]:
             if cancelled():raise InterruptedError()
             value=resolve_localization(snapshot.reports,source_id=record.ref.source_id,key=key,selected=selected,
                 reference=reference,coverage_complete=snapshot.coverage_complete)
             size=sum(len(e.text.encode("utf-8")) for e in value.entries)
-            if size>budget:
+            if size>budget or len(value.entries)>remaining_entries:
                 truncated=True
                 break
             budget-=size
+            remaining_entries-=len(value.entries)
             rows.append(CodexTextCandidate(key,value))
         status="ANALYSIS_PARTIAL" if not snapshot.coverage_complete or truncated else "CANDIDATES_OBSERVED" if rows else "NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         return tuple(rows),status,truncated,snapshot.index_revision

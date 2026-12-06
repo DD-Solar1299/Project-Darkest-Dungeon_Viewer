@@ -148,7 +148,9 @@ class HeroCodexPanel(QWidget):
 
     def open_exact(self,ref,revision):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
+        picker_current=not self.picker_stale and self.page is not None and self.page.index_revision==revision
         self.invalidate("Loading exact hero")
+        self.picker_stale=not picker_current
         self.expected=(ref,revision)
         self.submit(ReadCommand(R.HERO_CODEX,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=(ref.source,)),"detail")
