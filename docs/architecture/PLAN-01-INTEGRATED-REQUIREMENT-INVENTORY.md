@@ -1534,3 +1534,10 @@ BL-R04: reference registration completed by this appendix; individual definition
 ### Review workflow
 
 FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06–12: source recovery/reconstruction, semantic relationship decision, AC/TV adequacy and blocking scope, revision assignment, change-only validation. FIX-13 actual technical verification remains Plan/Verify. Existing V1 development continues without waiting for V3. No automatic promotion of REVIEW to Confirmed.
+
+### Phase A registration readback (2026-12-06)
+
+- [Notion SDD-V3-BASELINE-001 — v1.0-RC2 / Review](https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0): created in existing SDD database and read back with Review status. Notion page links immutable GitHub snapshots and issue register.
+- Both RC2 JSON GitHub blob SHAs match local file Git blob SHA1 (Manifest `8bc11a8c962221c96881e27867a8532cb6075cf7`, ChangeSet `a86f40666f08d60f691fd712f56e9b6c8424cb15`).
+- BL-R07 registration/readback complete for RC2 review snapshots only; full approved revision synchronization remains pending. BL-R04 reference linkage complete only; detailed definition/revision work remains.
+- FIX-04/05 COM common definitions and priorities next. No product verification performed.
