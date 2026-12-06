@@ -119,6 +119,21 @@ class IndexService:
             return Result(ResultStatus.PARTIAL, observation, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, observation, verification=Verification.UNVERIFIED, revision=revision)
 
+    def hero_candidate_page(self,query):
+        revision=RevisionContext(index_revision=self._store.revision)
+        try:
+            page,complete=self._store.hero_candidate_page(query)
+        except StaleCursor:
+            error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,"hero.candidate_cursor_stale")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        except (ValueError,TypeError):
+            error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,"hero.candidate_query_invalid")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        if not complete:
+            warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,"hero.candidate_coverage_unknown")
+            return Result(ResultStatus.PARTIAL,page,warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
+        return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
+
     def hero_projection(self, info_ref, art_ref=None):
         """Explicit selected file pair, not a hero DataID or inferred art mapping."""
         revision = RevisionContext(index_revision=self._store.revision)

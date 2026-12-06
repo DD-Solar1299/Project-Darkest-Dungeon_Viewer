@@ -2,10 +2,11 @@
 No record-to-localization key binding is established yet, so do not guess one.
 """
 from dataclasses import replace
-from dd_viewer.shared.contracts.query import Query,PageRequest
+from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview
+from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.errors import ErrorCode,ErrorCategory,Severity,ErrorInfo
@@ -26,7 +27,30 @@ class ViewerService:
         allowed=tuple(allowed_sources)
         if query.source_filter is not None and not set(query.source_filter)<=set(allowed):
             return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied")
-        return self._index.query(replace(query,source_filter=allowed if query.source_filter is None else query.source_filter))
+        scoped=replace(query,source_filter=allowed if query.source_filter is None else query.source_filter)
+        if scoped.scope=="hero_candidates":
+            return self.get_hero_candidates(scoped)
+        return self._index.query(scoped)
+
+    def get_hero_candidates(self,query):
+        """A06 consumes A04's exact inventory and existing parsed projection.
+        Missing class identity and localization binding are not silently inferred.
+        """
+        result=self._index.hero_candidate_page(query)
+        if result.status is ResultStatus.ERROR:
+            return result
+        rows=[]
+        for candidate in result.data.items:
+            projection=self._index.hero_projection(candidate.info_ref)
+            if projection.revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
+            rows.append(HeroCandidateItem(candidate,
+                projection.data.resistances if projection.data is not None else (),
+                "STALE" if candidate.stale else "RAW_OBSERVED" if projection.data is not None else "UNAVAILABLE"))
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.class_identity_unverified")
+        page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
+        return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
+            revision=result.revision,verification=Verification.UNVERIFIED)
 
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
         result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
