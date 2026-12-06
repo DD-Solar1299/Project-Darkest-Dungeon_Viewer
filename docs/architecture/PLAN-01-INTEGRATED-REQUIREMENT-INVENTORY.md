@@ -3642,3 +3642,7 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 | V4-UCT-TV05 | UCT-TV-C05 | S04 | NOT_RUN |
 | V4-NAV-TV01 | NAV-TV-C01 | S14 | NOT_RUN |
 | V4-NAV-TV02 | NAV-TV-C02 | S14 | NOT_RUN |
+
+### V4 v1.0 final management synchronization — 2026-12-06
+
+[Final readback evidence INV-V4-FINAL-SYNC](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/63c6949c68c3174f94680ade3e0775537d77fda4/docs/architecture/INV-V4-FINAL_Sync_Check.json) — blob `2cf7a0ac62efecf98f762837f462a3b49f4298e3`. Notion 14/14 Confirmed v1.0 (9 domain/support + 4 audit/clarify/trace/TV + baseline), R001/approval markers and immutable manifest references verified. Source REQ/AC/TV, CL/issue rows and inventory IDs missing 0; Notion TRACE/TV and frozen JSON AC–TV 277 role edges identical. Prior Master content prefix preserved byte-for-byte. CLOSED_FINAL_MANAGEMENT_SYNC; requirements baseline CONFIRMED / PRE_PLAN_COMPLETE. Actual game and product tests NOT_RUN; seven technical risks/rights OPEN, historical exceptions unchanged. V1 first; actual V4 Plan/implementation separate. No code/main merge.
