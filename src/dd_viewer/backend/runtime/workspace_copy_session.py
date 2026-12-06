@@ -19,6 +19,8 @@ from dd_viewer.shared.models.acquisition import (CopyMode, CopyStatus, CopyReque
 from dd_viewer.backend.workspace.draft import new_draft
 from dd_viewer.backend.workspace.acquisition import plan_copy, stage_copy, project_staged
 from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES
+from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation,ProjectTarget
+from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
 
 MAX_ROWS = 250
 MAX_DRAFTS = 16
@@ -26,14 +28,18 @@ MAX_DRAFT_BYTES = 64*1024*1024
 PLAN_TTL = 120
 
 class WorkspaceCopySession:
-    def __init__(self, index, store, read, *, clock=monotonic):
+    def __init__(self, index, store, read, *, editor_factory=None, serializer=None, clock=monotonic):
         self._index, self._store, self._read, self._clock = index, store, read, clock
         self._owner = get_ident()
         self._drafts = {}
+        self._editors = {}
+        self._editor_factory,self._serializer=editor_factory,serializer
+        self._targets=()
         self._rows = {}
         self._list_revision = None
         self._truncated = False
         self._pending = None
+        self._targets=()
         self._result = ()
         self._outcome = "NOT_RUN"
 
@@ -43,12 +49,12 @@ class WorkspaceCopySession:
 
     def _view(self):
         drafts = tuple(DraftProjectRow(d.workspace_id,d.generation,d.dirty,
-            tuple(DraftFileRow(f.path,f.origin.source_ref,f.origin.file_ref.path,f.fingerprint) for f in d.files))
+            tuple(DraftFileRow(f.path,f.origin.source_ref,f.origin.file_ref.path,f.fingerprint,f.file_id) for f in d.files),d.workspace_id in self._editors)
             for d in self._drafts.values())
         registered = tuple(r.pointer.ref for r in self._store.registry())
         return CopyProjectsView(self._index.revision,tuple(v[0] for v in self._rows.values()),drafts,
             registered,self._truncated,self._pending[0].request.operation_id if self._pending else None,
-            self._result,self._outcome)
+            self._result,self._outcome,targets=self._targets)
 
     def _list(self, scopes):
         self._pending = None
@@ -100,6 +106,8 @@ class WorkspaceCopySession:
                 raise ValueError("volatile draft count limit")
             draft = new_draft(uuid4())
         else:
+            if intent.target_id in self._editors:
+                raise ValueError('append after editor opens is not supported; preserve edit history')
             draft = self._drafts.get(intent.target_id)
             if draft is None or draft.generation!=intent.target_generation:
                 raise ValueError("stale target")
@@ -119,6 +127,7 @@ class WorkspaceCopySession:
             d.item.selected.size for d in plan.decisions if d.status is CopyStatus.READY)
         if projected_size>MAX_DRAFT_BYTES:
             raise ValueError("volatile copy storage budget")
+        self._targets=()
         self._pending=(plan,draft,selected,self._clock()+PLAN_TTL,intent.target_id)
         self._result=tuple(CopyResultRow(d.item.destination,d.item.selected.origin.source_ref.source_id,d.status.value,d.reason) for d in plan.decisions)
         self._outcome="PREVIEW"
@@ -157,10 +166,40 @@ class WorkspaceCopySession:
             self._outcome="CANCELLED_OR_STALE"
             return
         self._drafts[candidate.workspace_id]=candidate
+        targets=[]
+        for f in stage.files:
+            try:
+                rows,_=self._serializer.editable_tokens(candidate.workspace_id,f) if self._serializer is not None else ((),False)
+                supported=bool(rows)
+            except (ValueError,TypeError,UnicodeError,RecursionError):
+                supported=False
+            targets.append(ProjectTarget(candidate.workspace_id,candidate.generation,f.file_id,f.path,supported,
+                "workspace_lexical_editor" if supported else "no_supported_lexical_token"))
+        self._targets=tuple(targets)
         self._outcome="STAGED" if all(d.status is CopyStatus.STAGED for d in stage.report.items) else "PARTIAL"
 
     def execute(self,intent,*,scopes,revalidate,cancelled):
         self._guard()
+        if isinstance(intent,ProjectIntent):
+            if self._pending is not None:
+                raise ValueError("cancel copy preview before opening editor")
+            draft=self._drafts.get(intent.workspace_id)
+            if draft is None or draft.generation!=intent.generation or self._editor_factory is None:
+                raise ValueError("unknown or stale project")
+            if not any(f.file_id==intent.file_id for f in draft.files):
+                raise ValueError("unknown project file")
+            editor=self._editors.get(draft.workspace_id)
+            if editor is None:
+                if intent.operation is not ProjectOperation.OPEN:
+                    raise ValueError("open exact project first")
+                editor=ProjectEditor(draft,self._editor_factory,self._read)
+                self._editors[draft.workspace_id]=editor
+            try:
+                headroom=MAX_DRAFT_BYTES-sum(len(f.content) for d in self._drafts.values() for f in d.files)
+                return editor.execute(intent,scopes=scopes,revalidate=revalidate,available_growth=headroom)
+            finally:
+                self._drafts[draft.workspace_id]=editor.service.draft_snapshot()
+                self._targets=()
         if not isinstance(intent,CopyIntent):
             raise TypeError("typed local copy intent required")
         op=intent.operation
@@ -185,5 +224,8 @@ class WorkspaceCopySession:
     def close(self):
         self._guard()
         self._pending=None
+        for editor in self._editors.values():
+            editor.close()
+        self._editors.clear()
         self._drafts.clear()
         self._rows.clear()

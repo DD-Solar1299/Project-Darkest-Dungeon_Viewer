@@ -4,6 +4,7 @@ from enum import Enum
 from uuid import UUID
 from dd_viewer.shared.models.identity import SourceRef, Fingerprint, require_uuid, require_revision
 from dd_viewer.shared.models.workspace import WorkspaceRef
+from dd_viewer.shared.contracts.workspace_project import ProjectTarget
 
 class CopyOperation(str, Enum):
     LIST = "LIST"
@@ -61,6 +62,7 @@ class DraftFileRow:
     source: SourceRef
     source_path: str
     fingerprint: Fingerprint
+    file_id: UUID
 
 @dataclass(frozen=True, slots=True)
 class DraftProjectRow:
@@ -68,6 +70,7 @@ class DraftProjectRow:
     generation: int
     dirty: bool
     files: tuple[DraftFileRow,...]
+    editing_opened: bool = False
 
 @dataclass(frozen=True, slots=True)
 class CopyResultRow:
@@ -86,4 +89,5 @@ class CopyProjectsView:
     plan_id: UUID | None = None
     results: tuple[CopyResultRow,...] = ()
     outcome: str = "NOT_RUN"
+    targets: tuple[ProjectTarget,...] = ()
     import_blocker: str = "A01_UNVERIFIED: archive creation / RO registration / external import disabled"

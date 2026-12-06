@@ -1,5 +1,5 @@
 """Live project list and registered-copy intent UI; no direct storage access."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,
     QListWidget,QListWidgetItem,QAbstractItemView,QComboBox,QPlainTextEdit)
 from dd_viewer.frontend.components.dialogs import confirm
@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation a
 from dd_viewer.shared.contracts.result import ResultStatus
 
 class WorkspaceCopyPanel(QWidget):
+    projects_changed=Signal(object,bool)
     def __init__(self,shell,bridge):
         super().__init__()
         self.shell,self.bridge=shell,bridge
@@ -82,7 +83,10 @@ class WorkspaceCopyPanel(QWidget):
                       "External import: A01 unverified — archive creation / RO registration blocked")]
         if v is not None:
             for d in v.drafts:
-                self.projects.addItem(f"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",(d.workspace_id,d.generation))
+                if not d.editing_opened:
+                    self.projects.addItem(f"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",(d.workspace_id,d.generation))
+                else:
+                    lines.append(f"{d.workspace_id} | editor opened — append blocked to preserve history")
                 lines.append(f"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}")
                 lines.extend(f"  {f.path} ← {f.source.source_type.value}/{f.source.source_id}/{f.source_path} [{f.fingerprint.digest}]" for f in d.files)
             for ref in v.registered:
@@ -157,6 +161,7 @@ class WorkspaceCopyPanel(QWidget):
             self.view=result.data
             self.stale=False
             self.possibly_dirty=any(d.dirty for d in self.view.drafts)
+            self.projects_changed.emit(self.view,self.view.outcome in ('STAGED','PARTIAL'))
         else:
             self.stale=True
         self.render()

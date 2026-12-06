@@ -3,6 +3,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton
 from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
 from dd_viewer.frontend.app.workspace_copy_panel import WorkspaceCopyPanel
+from dd_viewer.frontend.app.workspace_project_panel import WorkspaceProjectPanel
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent, WorkspaceOperation as Op, WorkspaceView
@@ -48,6 +49,9 @@ class WorkspacePage(QWidget):
         layout.addWidget(self.panel)
         self.copy_panel=WorkspaceCopyPanel(shell,bridge)
         layout.insertWidget(0,self.copy_panel)
+        self.project_panel=WorkspaceProjectPanel(shell,bridge)
+        layout.insertWidget(1,self.project_panel)
+        self.copy_panel.projects_changed.connect(lambda v,auto:self.project_panel.offer(v,auto=auto))
         self.input.textChanged.connect(self.update_buttons)
         bridge.event.connect(self.task_event)
         bridge.completed.connect(self.completed)
@@ -69,12 +73,14 @@ class WorkspacePage(QWidget):
         for op,b in self.buttons.items():
             b.setText(self.t(*labels[op]))
         self.copy_panel.translate()
+        self.project_panel.translate()
         self.render()
 
     def show_route(self, route):
         self.active = route == "data.workspace"
         self.setVisible(self.active)
         self.copy_panel.show_route(self.active)
+        self.project_panel.show_route(self.active)
         self.update_buttons()
 
     def render(self):
