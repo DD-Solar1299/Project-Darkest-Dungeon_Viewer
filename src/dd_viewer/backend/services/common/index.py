@@ -170,6 +170,21 @@ class IndexService:
             return Result(ResultStatus.PARTIAL,page,warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
         return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
 
+    def hero_equipment_projection(self,projection,hero_ref):
+        from dd_viewer.shared.models.hero_build import EquipmentOption
+        if projection is None:return ()
+        options=[]
+        for c in projection.components:
+            if c.kind not in ("weapon","armour") or len(c.info_nodes)!=1:continue
+            node=c.info_nodes[0]
+            raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in node.fields)
+            ref=self._store.hero_component_record(projection.info_ref,c.kind,c.data_id,projection.info_ref.path,raw)
+            if ref is not None:
+                base=(c.data_id==hero_ref.data_id+"_"+c.kind+"_0"
+                      and not any(f.name=="upgradeRequirementCode" for f in node.fields))
+                options.append(EquipmentOption(ref,projection.info_ref,node.line,c.info_values,base))
+        return tuple(options)
+
     def hero_skill_projection(self,projection):
         from dataclasses import replace
         skills=[]
@@ -181,10 +196,10 @@ class IndexService:
                     token=next(f.values[0] for f in level.node.fields if f.name=="level")
                     context=level.info_ref.path+"#level:"+token.value
                     raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in level.node.fields)
-                    ref=self._store.hero_skill_record(level.info_ref,skill.kind,skill.data_id,context,raw)
+                    ref=self._store.hero_component_record(level.info_ref,skill.kind,skill.data_id,context,raw)
                 elif skill.kind=="combat_move_skill" and len(skill.levels)==1 and level.level_status=="MISSING":
                     raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in level.node.fields)
-                    ref=self._store.hero_skill_record(level.info_ref,skill.kind,skill.data_id,level.info_ref.path+"#no_level",raw)
+                    ref=self._store.hero_component_record(level.info_ref,skill.kind,skill.data_id,level.info_ref.path+"#no_level",raw)
                 levels.append(replace(level,record_ref=ref,binding_status="EXACT" if ref else "UNBOUND"))
             skills.append(replace(skill,levels=tuple(levels)))
         return tuple(skills)

@@ -81,7 +81,7 @@ class RouteRegistry:
         if capability in ("hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"):
             if ref.entity_type!="hero_class" or ref.record_revision is None:
                 return RouteResolution(capability,False,"exact_hero_record_required",ref)
-            if capability=='hero.viewer' and self.resolve_menu(capability).supported:
+            if capability in ('hero.viewer','hero.build') and self.resolve_menu(capability).supported:
                 return RouteResolution(capability,True,target_ref=ref)
             # Menu readiness is not a record destination contract. Explicitly
             # preserve the intended destination and exact target until implemented.

@@ -563,9 +563,9 @@ class IndexStore:
 
 
 
-    def hero_skill_record(self,file_ref,kind,data_id,context,raw_fields):
+    def hero_component_record(self,file_ref,kind,data_id,context,raw_fields):
         file_ref.require_exact()
-        if kind not in ("combat_skill","combat_move_skill","riposte_skill"):
+        if kind not in ("combat_skill","combat_move_skill","riposte_skill","weapon","armour"):
             return None
         rows=self._db.execute("SELECT r.* FROM records r JOIN identity_map m ON r.record_id=m.record_id "
             "WHERE r.source_id=? AND r.data_type=? AND r.data_id=? AND m.definition_context=?",

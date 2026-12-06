@@ -161,8 +161,10 @@ class HeroCardDialog(QDialog):
             self.destinations[key]=button
             if key=='hero.viewer':
                 button.clicked.connect(self.open_hero_viewer)
+            elif key=='hero.build':
+                button.clicked.connect(self.open_hero_build)
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("영웅 뷰어 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer, common detail and isolated Workspace copy. Other destinations pending.")))
+        layout.addWidget(plain(self.t("영웅 뷰어·구성 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer / Build, common detail and isolated Workspace copy. Other destinations pending.")))
         actions=QHBoxLayout()
         self.pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
@@ -216,6 +218,8 @@ class HeroCardDialog(QDialog):
         self.inspect.setEnabled(ready)
         resolution=self.shell.state.service.resolve_record(self.item.record_ref,'hero.viewer') if self.item.record_ref else None
         self.destinations['hero.viewer'].setEnabled(bool(ready and resolution and resolution.supported and self.shell.hero_viewer_panel is not None))
+        build=self.shell.state.service.resolve_record(self.item.record_ref,'hero.build') if self.item.record_ref else None
+        self.destinations['hero.build'].setEnabled(bool(ready and build and build.supported and self.shell.hero_build_panel is not None))
         self.copy.setEnabled(ready and self.shell.workspace_page is not None)
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
@@ -279,6 +283,13 @@ class HeroCardDialog(QDialog):
         rev=self.context.index_revision
         self.accept()
         self.shell.open_hero_record(ref,rev)
+
+    def open_hero_build(self):
+        if not self.destinations["hero.build"].isEnabled() or self.copy_panel.blocks_close():return
+        ref=self.item.record_ref
+        rev=self.context.index_revision
+        self.accept()
+        self.shell.open_hero_build(ref,rev)
 
     def open_copy(self):
         if self.copy.isEnabled():
