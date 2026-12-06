@@ -175,3 +175,6 @@ class BuildSnapshot:
     set_observations: tuple[SetObservation,...]=()
     upgrade_observations: tuple[UpgradeObservation,...]=()
     buildings: tuple[BuildingObservation,...]=()
+    initial_recommendation: tuple[str,str,str]|None=None
+    original_tags_status: str="UNKNOWN_UNVERIFIED_MAPPING"
+    analysis_tags_status: str="NOT_ANALYZED"

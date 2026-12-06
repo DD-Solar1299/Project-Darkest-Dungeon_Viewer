@@ -278,6 +278,38 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert not build.snapshot.selection.modifiers and not build.snapshot.modifier_observations
         assert previous.mode=="BASE" and previous.selection.skill is None
         assert not build.snapshot.execution_allowed and "UNKNOWN" in build.panes["Final / validation"].toPlainText()
+        library=build.library
+        library.roles["딜러"].setCurrentIndex(1)
+        library.roles["힐러"].setCurrentIndex(2)
+        library.ranks[0].setChecked(True)
+        library.tags.setPlainText("test-tag\nsecond")
+        assert library.save_meta.isEnabled()
+        library.save_meta.click()
+        stored=library.library.metadata[0]
+        assert stored.primary==("딜러",) and stored.secondary==("힐러",)
+        assert stored.recommended_ranks==(1,) and stored.tags==("test-tag","second")
+        assert "#test-tag" in library.hashtags.text()
+        library.name.setText("First build")
+        assert library.save_new.isEnabled()
+        original=build.snapshot.selection
+        library.save_new.click()
+        assert len(library.library.records)==1
+        library.records.setCurrentIndex(1)
+        library.name.setText("Independent copy")
+        library.copy_saved.click()
+        assert len(library.library.records)==2
+        assert library.library.records[0].build_id!=library.library.records[1].build_id
+        assert library.library.records[0].draft.selection==library.library.records[1].draft.selection==original
+        build.reset.click()
+        drain()
+        assert build.snapshot.selection.skill is None
+        library.records.setCurrentIndex(2)
+        library.load_saved.click()
+        drain()
+        assert build.snapshot.selection==original and library.checked.snapshot is not None
+        assert not library.checked.issues and not build.snapshot.execution_allowed
+        assert library.roles["딜러"].currentData()=="PRIMARY"
+        assert library.tags.toPlainText()=="test-tag\nsecond"
         build.reset.click()
         drain()
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.skill is None

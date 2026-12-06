@@ -121,5 +121,28 @@ def test_build_exact_components_preview_reset_and_stale(tmp_path):
         file.write_text(raw.replace(".dmg 8 14",".dmg 9 15"),encoding="utf-8")
         assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK
         assert build(base.hero_ref,selected).status is ResultStatus.ERROR
+        def check(rev,ref=base.hero_ref,sel=selected):
+            return run(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=rev,hero_language="english",
+                source_types=(SourceType.LOCAL_MOD,),build_selection=sel,build_check=True))
+        assert check(page.index_revision).status is ResultStatus.ERROR
+        new_page=run(ReadCommand(R.VIEW_LIST,query=Query("hero_list","english",page_request=PageRequest(24)),source_types=(SourceType.LOCAL_MOD,))).data
+        checked=check(new_page.index_revision)
+        assert checked.status is ResultStatus.PARTIAL
+        assert checked.data.issues and checked.data.snapshot is None and not checked.data.execution_allowed
+        assert checked.data.selection==selected and checked.data.hero_ref==base.hero_ref
+        assert any(i.ref==upgrade.ref for i in checked.data.issues)
+        from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
+        from dd_viewer.backend.services.common.settings import SettingsService
+        from dd_viewer.shared.models.preferences import SettingsSnapshot
+        from dd_viewer.shared.models.build_library import BuildDraft
+        library=SettingsService(SessionPreferencesStorage(SettingsSnapshot()))
+        draft=BuildDraft("Stale build",base.hero_ref,selected,new_page.index_revision,checked.data.issues)
+        saved=library.save_build(draft,expected_revision=0,confirmed=True).data.records[0]
+        assert saved.draft==draft and saved.draft.dependency_status=="UNRESOLVED"
+        assert saved.storage_status=="SESSION_PARTIAL" and not saved.execution_allowed
+        assert saved.draft.selection==selected
+        same=check(new_page.index_revision,other.hero_ref,other.selection)
+        assert same.status is ResultStatus.PARTIAL and same.data.snapshot is not None and not same.data.issues
+        assert same.data.snapshot.selection==other.selection and not same.data.execution_allowed
     finally:
         session.close()

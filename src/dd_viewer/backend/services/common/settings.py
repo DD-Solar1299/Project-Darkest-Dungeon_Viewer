@@ -9,7 +9,9 @@ def error(code,key):
     return Result(ResultStatus.ERROR,errors=(ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,key),))
 
 
-class SettingsService:
+from dd_viewer.backend.services.common.build_library import BuildLibraryService
+
+class SettingsService(BuildLibraryService):
     def __init__(self,storage):
         self._storage=storage
 
