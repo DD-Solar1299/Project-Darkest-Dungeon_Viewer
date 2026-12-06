@@ -1,5 +1,6 @@
 """Live project list and registered-copy intent UI; no direct storage access."""
 from PySide6.QtCore import Qt,Signal
+from dataclasses import replace
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,
     QListWidget,QListWidgetItem,QAbstractItemView,QComboBox,QPlainTextEdit)
 from dd_viewer.frontend.components.dialogs import confirm
@@ -148,6 +149,16 @@ class WorkspaceCopyPanel(QWidget):
             self.stale=True
             self.render()
         self.update_buttons()
+
+    def adopt_hero_copy(self,result):
+        # Card and Workspace share the same worker. Never reset dirty state
+        # from an uncertain failed apply; refresh generic inventory explicitly.
+        if result.status is ResultStatus.OK and isinstance(result.data,CopyProjectsView):
+            self.view=replace(result.data,sources=(),plan_id=None)
+            self.possibly_dirty=any(d.dirty for d in self.view.drafts)
+            self.projects_changed.emit(self.view,False)
+        self.stale=True
+        self.render()
 
     def completed(self,event,result):
         if event.task.operation_id!=self.task_id:
