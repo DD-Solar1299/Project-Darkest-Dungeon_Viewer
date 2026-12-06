@@ -1,5 +1,6 @@
 """A07 read adapter only; translation editing and compiler are not enabled."""
 from dd_viewer.backend.localization.xml_entries import read_entry, resolve_localization, resolve_entry
+from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
 
 
 class LocalizationService:
@@ -23,6 +24,17 @@ class LocalizationService:
         value = resolve_localization(snapshot.reports, source_id=source_id, key=key, selected=selected,
             reference=reference, data_id=data_id, coverage_complete=snapshot.coverage_complete)
         return value, snapshot.index_revision
+
+    def resolve_hero_name(self,record,*,selected,reference=None):
+        if record.ref.entity_type!="hero_class" or record.parsed_data.get("class_identity")!="DOCUMENTED_PATH_WITH_INDEX":
+            raise ValueError("exact hero class binding required")
+        value,revision=self.resolve_indexed(record.ref.source_id,key=record.parsed_data["localization_key_candidate"],
+            selected=selected,reference=reference,data_id=record.ref.data_id)
+        if len(value.entries)>1:
+            value=LocalizedValue(LocalizationStatus.AMBIGUOUS,value.entries,value.language,value.fallback_step,record.ref.data_id)
+        elif value.status is LocalizationStatus.OK and (len(value.entries)!=1 or not value.entries[0].text.strip()):
+            value=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=record.ref.data_id)
+        return value,revision
 
     def search_indexed(self, source_id, *, language, text="", limit=100):
         if self._index is None:
