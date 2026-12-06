@@ -3646,3 +3646,30 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 ### V4 v1.0 final management synchronization — 2026-12-06
 
 [Final readback evidence INV-V4-FINAL-SYNC](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/63c6949c68c3174f94680ade3e0775537d77fda4/docs/architecture/INV-V4-FINAL_Sync_Check.json) — blob `2cf7a0ac62efecf98f762837f462a3b49f4298e3`. Notion 14/14 Confirmed v1.0 (9 domain/support + 4 audit/clarify/trace/TV + baseline), R001/approval markers and immutable manifest references verified. Source REQ/AC/TV, CL/issue rows and inventory IDs missing 0; Notion TRACE/TV and frozen JSON AC–TV 277 role edges identical. Prior Master content prefix preserved byte-for-byte. CLOSED_FINAL_MANAGEMENT_SYNC; requirements baseline CONFIRMED / PRE_PLAN_COMPLETE. Actual game and product tests NOT_RUN; seven technical risks/rights OPEN, historical exceptions unchanged. V1 first; actual V4 Plan/implementation separate. No code/main merge.
+
+
+### CR-V4-THM-001 R002 — approved bounded V4 overhaul amendments (2026-12-06 KST)
+
+[Immutable R002 Change Set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/5a0b2a7bd1738f742d06624e5b0e5aacbba83f0b/docs/architecture/INV-V4-CR-THM-001_R002_Change_Set.json) — blob `ddefe8413a51c04d23fe8a7409605408eb9c1641`; decision V4-CR-THM-APPROVE-20261206. Source [Notion CR](https://app.notion.com/p/42ec68f5db4c819c86cdd03a9328f04c). Effective baseline = frozen V4 v1.0 R001 + this overlay. Original definitions/AC, prior inventory, and all unmodified IDs preserved. Five THM scope/connection amendments and one DUN research-only amendment; same IDs/ACs, original formal priorities and dispositions retained. CL-V4-01 R002 only expands theme selection to six content domains while retaining nine original content types and existing ownership/support gates. Disease/quest theme selection permitted within that scope. No new engine or separate DB/multi-mod export. C06 does not approve actual new difficulty implementation. 96 REQ / 96 AC / 40 TV remain; original 407 reference edges and 277 AC–TV role edges unchanged; additional reference/scenario mapping is a separate overlay, 103 reference occurrences checked against frozen V3/V4 IDs, no missing IDs. Nine E2E and ten TV scenarios NOT_RUN, not new formal AC/TV IDs. Eleven public-description benchmark families; actual authorized versioned packages unacquired. Technical/rights risks OPEN; original sources and Save RO. V1–V3 unchanged, V1 first; V4 actual Plan/implementation separately authorized. No main/code change. Final synchronization evidence follows.
+
+| Change | Existing REQ | Revision | Existing AC | Priority | Scope |
+| --- | --- | --- | --- | --- | --- |
+| C01 | V4-THM-003 | R002 | V4-THM-AC03 R002 | P0 | APPROVED_BOUNDED_SPECIFICATION |
+| C02 | V4-THM-004 | R002 | V4-THM-AC04 R002 | P0 | APPROVED_BOUNDED_SPECIFICATION |
+| C03 | V4-THM-008 | R002 | V4-THM-AC08 R002 | P1 | APPROVED_BOUNDED_SPECIFICATION |
+| C04 | V4-THM-011 | R002 | V4-THM-AC11 R002 | P0 | APPROVED_BOUNDED_SPECIFICATION |
+| C05 | V4-THM-009 | R002 | V4-THM-AC09 R002 | P0 | APPROVED_BOUNDED_SPECIFICATION |
+| C06 | V4-DUN-008 | R002 | V4-DUN-AC08 R002 | P1 | APPROVED_RESEARCH_AND_SUPPORT_CLASSIFICATION_ONLY |
+
+| Scenario | Existing TV references (conditional reuse/reference only) | Execution |
+| --- | --- | --- |
+| T01 | V4-THM-TV01 | NOT_RUN |
+| T02 | V4-THM-TV01, V4-THM-TV02, V4-THM-TV04 | NOT_RUN |
+| T03 | V4-THM-TV03, V4-AIC-TV01, V4-AIC-TV03, V4-STY-TV04 | NOT_RUN |
+| T04 | V4-SYS-TV01, V4-SYS-TV02, V4-SYS-TV03, V4-SYS-TV04, V4-SYS-TV05, V4-STY-TV01, V4-STY-TV02, V4-STY-TV03, V4-STY-TV04, V4-DUN-TV01, V4-DUN-TV03, V4-DUN-TV04 | NOT_RUN |
+| T05 | V4-THM-TV02, V4-THM-TV05, V4-SYS-TV02, V4-DUN-TV06 | NOT_RUN |
+| T06 | V4-DUN-TV01, V4-DUN-TV03, V4-DUN-TV05, V4-SYS-TV05 | NOT_RUN |
+| T07 | V4-DUN-TV01, V4-DUN-TV04, V4-DUN-TV06, V4-SYS-TV01, V4-STY-TV02 | NOT_RUN |
+| T08 | V4-THM-TV04, V4-AIC-TV04, V4-UCT-TV04, V4-UCT-TV05 | NOT_RUN |
+| T09 | V4-THM-TV01, V4-THM-TV02, V4-THM-TV04, V4-THM-TV05, V4-SYS-TV06, V4-DUN-TV06 | NOT_RUN |
+| T10 | V4-THM-TV04 | NOT_RUN |
