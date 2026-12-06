@@ -170,6 +170,9 @@ class IndexService:
             return Result(ResultStatus.PARTIAL,page,warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
         return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
 
+    def tree_requirement_page(self,tree,code=None):
+        return (*self._store.tree_requirement_page(tree,code),self._store.revision)
+
     def hero_equipment_projection(self,projection,hero_ref):
         from dd_viewer.shared.models.hero_build import EquipmentOption
         if projection is None:return ()
@@ -182,7 +185,10 @@ class IndexService:
             if ref is not None:
                 base=(c.data_id==hero_ref.data_id+"_"+c.kind+"_0"
                       and not any(f.name=="upgradeRequirementCode" for f in node.fields))
-                options.append(EquipmentOption(ref,projection.info_ref,node.line,c.info_values,base))
+                import re
+                match=re.fullmatch(re.escape(hero_ref.data_id+"_"+c.kind+"_")+r"([0-9]{1,6})",c.data_id)
+                suffix=int(match.group(1)) if match else None
+                options.append(EquipmentOption(ref,projection.info_ref,node.line,c.info_values,base,suffix))
         return tuple(options)
 
     def hero_skill_projection(self,projection):

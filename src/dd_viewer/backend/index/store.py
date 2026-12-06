@@ -773,6 +773,22 @@ class IndexStore:
         return observation, self.revision, bool(state["stale"])
 
 
+    def tree_requirement_page(self, tree, code=None):
+        """Exact tree path/context, optional authored code; no engine binding."""
+        if not isinstance(tree,RecordRef) or tree.entity_type!="upgrade_tree" or tree.record_revision is None:
+            raise ValueError("exact tree required")
+        state,snapshot=self.exact_record_state(tree)
+        if state!="EXACT" or snapshot.metadata["stale"]:return (),False
+        context=snapshot.related_files[0].path+"#tree:"+tree.data_id
+        sql=("SELECT r.* FROM records r JOIN identity_map i ON r.record_id=i.record_id "
+             "WHERE r.source_id=? AND r.data_type='upgrade_requirement' AND i.definition_context=?")
+        args=[str(tree.source_id),context]
+        if code is not None:
+            sql+=" AND r.data_id=?"
+            args.append(code)
+        rows=self._db.execute(sql+" ORDER BY r.data_id,r.record_id LIMIT 101",args).fetchall()
+        return tuple(self.get(self._ref(row)) for row in rows[:100]),len(rows)<=100
+
     def upgrade_requirement_candidates(self, origin, tree):
         """Exact selected tree context only. A selected candidate is not an approved game edge."""
         origin_row, tree_row = self._row(origin), self._row(tree)
