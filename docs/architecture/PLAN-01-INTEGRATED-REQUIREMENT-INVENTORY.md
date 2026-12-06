@@ -3897,3 +3897,24 @@ CR-V2-MEDIA-001 R002 management sync — CLOSED_MANAGEMENT_SYNC. [Immutable read
 
 ### CR-V3-EXT-001 R001 — V3 확장 기능 관리 (2026-12-07 KST)
 사용자 승인에 따라 현행 V3 기준선에 적용. EL-01~15 외부 링크 기본 ON/유효 URL만 표시; 외부 애드온·내부 애드온·사용자 등록 가이드 각각 기본 OFF, 활성화 및 유효 데이터 등록 시만 홈 표시, 숨김 공간 미점유. 설정에서 등록/수정/삭제/분류/정렬/개별 표시 관리, OFF 데이터 보존. 외부 도구 명시 실행, 내부 모듈 호환성/권한 검증 및 원본 보호. CG-R01/02 기본 도움말 및 CR-V2-RES R005 제작자 가이드 유지. V3-NAV-015 연결, 사이드바 10/55 유지, V1/V2 불변. CR-local E01~06/T01~05 상세 계약: [Change Set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f502e3b25c960d902c02cdee087d5754f22b7a03/docs/architecture/INV-V3-CR-EXT-001_R001_Change_Set.md). 기존 정식 259 REQ/359 AC/136 TV 유지; 신규 정식 ID 배정 미수행. 제품 NOT_RUN, 기술/권리 OPEN. API/패키지/격리 및 상세 검증은 Plan/Verify.
+
+
+## CR-V3-EXT-001 R002 — 정식 기준선 재동결 / PRE-PLAN COMPLETE
+기존 R001 변경 계약을 정식 ID로 승격. 기존 v1.0 FIX-30 및 R001 이력 보존; 현행 기준선은 FIX-30 + 승인 변경 계약 + R002 delta. V3 265 REQ / 365 AC / 141 TV (활성 140, 보류 1), NAV 22/32/15, 메뉴 10/55. P1 6개 추가(상위 NAV-015 계승). 기존 259/359/136은 역사 수량. 신규 17개 ID 충돌 없음, REQ-AC 6 및 AC-TV 9 관계 양방향. [정식 delta](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/aa47646840a7a76cf5aca6cbe1a9c87bbec1339b/docs/architecture/INV-V3-CR-EXT-001_R002_Formal_Baseline_Delta.json).
+
+| REQ | 정의 | AC | 수락 조건 | TV |
+|---|---|---|---|---|
+| V3-NAV-017 | 설정 내부에서 외부 링크·외부 애드온·내부 애드온·사용자 가이드 관리 | V3-NAV-AC27 | 등록/수정/삭제/분류/정렬/개별 표시 및 활성화 저장 | V3-NAV-TV11, V3-NAV-TV14 |
+| V3-NAV-018 | 외부 링크 기본 ON, 나머지 세 종류 각각 기본 OFF | V3-NAV-AC28 | 초기 상태 확인; 유효 등록 및 활성화 모두 충족 시 선택 섹션 표시; 숨김 시 공간 미점유 | V3-NAV-TV11, V3-NAV-TV15 |
+| V3-NAV-019 | 외부 애드온은 별도 실행 도구 등록 | V3-NAV-AC29 | 유효 경로 및 사용자 명시 실행; 실패 안내; 자동 실행 없음 | V3-NAV-TV12 |
+| V3-NAV-020 | 내부 애드온은 프로그램 확장 모듈 등록 | V3-NAV-AC30 | 호환성/권한 확인 실패 시 실행 차단; 원본 직접 변경 금지 | V3-NAV-TV13 |
+| V3-NAV-021 | 사용자 가이드는 웹/로컬 문서 등록 및 조회 | V3-NAV-AC31 | 유효한 대상만 표시; 기존 기본 도움말/제작자 가이드 영향 없음 | V3-NAV-TV11, V3-NAV-TV15 |
+| V3-NAV-022 | 비활성화 시 데이터 유지 | V3-NAV-AC32 | 재활성화 및 재시작 후 등록값/순서/숨김 복원 | V3-NAV-TV14 |
+
+- V3-NAV-TV11: 초기값·빈/유효/무효 데이터·개별 숨김; V3-NAV-AC27, V3-NAV-AC28, V3-NAV-AC31; NOT_RUN
+- V3-NAV-TV12: 외부 실행 실패 및 명시 실행; V3-NAV-AC29; NOT_RUN
+- V3-NAV-TV13: 내부 호환성·권한·원본 보호; V3-NAV-AC30; NOT_RUN
+- V3-NAV-TV14: 저장/재시작/재활성화; V3-NAV-AC27, V3-NAV-AC32; NOT_RUN
+- V3-NAV-TV15: 기존 EL/CG/제작자 가이드 및 10/55 회귀; V3-NAV-AC28, V3-NAV-AC31; NOT_RUN
+
+V1/V2 불변, 기존 기본 도움말/제작자 가이드 유지. 제품 NOT_RUN, 기술 위험 7종 및 권리 OPEN. 상세 API/패키지/격리/fixture Plan/Verify, 실제 Plan 착수 별도. 코드/main 변경 없음.
