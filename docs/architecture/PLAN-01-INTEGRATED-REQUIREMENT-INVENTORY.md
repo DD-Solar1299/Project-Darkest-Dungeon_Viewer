@@ -2744,3 +2744,34 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | HL-006 | V1 | R001 | P1 family policy |
 | HL-007 | V1 | R001 | P1 family policy |
 | HL-008 | V1 | R001 | P1 family policy |
+
+### Phase E-03-1 — V1 Hero Setting approved clause revision subset (2026-12-06)
+
+[Immutable Hero Setting revision pins](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a26f9e405f96b33c404144efccda78a437d4aa5f/docs/architecture/INV-FIX-20_V1_E03-1_Hero_Setting_Approved_Clause_Pins.json) — blob `1e2befdd684cb4f97ad2f070dc291009a62e4973`. Confirmed v1.0; direct SET-01/02 approval and delegated SET-03~10 decisions. 41/41 source rows rechecked; 24 detailed clauses (HSET-001~014, SET-02-01~10) pinned formal R001, 9 HSET-CORE tracking contracts and 8 group decisions preserved separately. No duplicate requirement count for NEW checklist or existing HB/HD references. Latest A11/I11 application-only storage boundary, RES-01/02/03, preservation AC and supported shared editor policy retained. No V2 Codex dependency imposed. Cumulative 410 formal clause pins (V1 382/V2 24/approved follow-up 4), not unique functions. BL-R04 PARTIAL; no code or actual product tests. Next Hero Viewer/common.
+
+| ID | Product scope | Formal revision | Priority |
+| --- | --- | --- | --- |
+| HSET-001 | V1 | R001 | P0 |
+| HSET-002 | V1 | R001 | P0 |
+| HSET-003 | V1 | R001 | P0 |
+| HSET-004 | V1 | R001 | P0 |
+| HSET-005 | V1 | R001 | P0 |
+| HSET-006 | V1 | R001 | P0 |
+| HSET-007 | V1 | R001 | P1 |
+| HSET-008 | V1 | R001 | P1 |
+| HSET-009 | V1 | R001 | P1 |
+| HSET-010 | V1 | R001 | P1 |
+| HSET-011 | V1 | R001 | P0 |
+| HSET-012 | V1 | R001 | P0 |
+| HSET-013 | V1 | R001 | P0 |
+| HSET-014 | V1 | R001 | P1 |
+| SET-02-01 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-02 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-03 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-04 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-05 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-06 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-07 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-08 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-09 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
+| SET-02-10 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED |
