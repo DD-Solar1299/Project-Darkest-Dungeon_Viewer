@@ -6,6 +6,7 @@ from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SO
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
+from dd_viewer.shared.models.identity import SourceType
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -17,9 +18,11 @@ class HeroListPanel(QWidget):
         self.stale=True
         self._columns=0
         self._items=()
+        self.error_key=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
+        self.search.setMaxLength(256)
         self.source=QComboBox()
         self.order=QComboBox()
         self.mode=QComboBox()
@@ -75,6 +78,7 @@ class HeroListPanel(QWidget):
 
     def invalidate(self,*_):
         self.stale=True
+        self.error_key=None
         self.render()
 
     def update_buttons(self,*_):
@@ -92,11 +96,16 @@ class HeroListPanel(QWidget):
         if not self.active or self.task_id is not None or not self.bridge.accepting:
             return
         source=self.source.currentData()
-        types=SOURCE_TYPES if source is None else (source,)
+        types=SOURCE_TYPES if source is None else (SourceType(source),)
         lang=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
         cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_candidates",lang,text=self.search.text(),
             sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
-        self.task_id=self.bridge.submit(cmd).operation_id
+        try:
+            self.task_id=self.bridge.submit(cmd).operation_id
+        except (ValueError,TypeError):
+            self.error_key='hero.request_rejected'
+        else:
+            self.error_key=None
         self.stale=True
         self.render()
 
@@ -111,8 +120,10 @@ class HeroListPanel(QWidget):
             self.page=result.data
             self._items=self.page.items
             self.stale=False
+            self.error_key=None
         else:
             self.stale=True
+            self.error_key=result.errors[0].message_key if result.errors else result.status.value
         self.render()
 
     def render(self):
@@ -123,6 +134,10 @@ class HeroListPanel(QWidget):
         elif self.page is not None:
             msg+=f" | {len(self.page.items)} / "+(str(self.page.total) if self.page.total is not None else "?")
             msg+=f" | rev {self.page.index_revision}"
+        if self.error_key:
+            msg+=' | '+self.error_key
+        if self.page is not None and not self.stale and self.page.total==0:
+            msg+=' | '+self.t('해당 파일 후보 없음','No matching file candidates')
         self.note.setText(msg)
         self.render_items()
 

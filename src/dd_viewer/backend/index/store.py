@@ -584,7 +584,7 @@ class IndexStore:
         cursor=query.page_request.cursor if query.page_request else None
         if cursor is not None and not cursor.matches(rev,fp):
             raise StaleCursor("stale hero candidate cursor")
-        where="json_extract(entry_payload,'$.kind')='HERO_INFO' AND instr(dd_casefold(path),?)>0"
+        where="json_extract(entry_payload,'$.kind')='HERO_INFO' AND instr('/'||dd_casefold(path),'/heroes/')>0 AND instr(dd_casefold(path),?)>0"
         params=[(query.text or "").casefold()]
         where+=" AND source_id IN ("+",".join("?" for _ in selected)+")" if selected else " AND 1=0"
         params.extend(selected)
