@@ -208,6 +208,7 @@ class AppShell(QMainWindow):
         self.hero_list_panel=None
         self.hero_viewer_panel=None
         self.hero_build_panel=None
+        self.hero_codex_panel=None
         if self.favorites is not None and self.settings_service is not None:
             self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
             self.page_layout.addWidget(self.preference_panel)
@@ -229,6 +230,10 @@ class AppShell(QMainWindow):
             from dd_viewer.frontend.app.hero_build_panel import HeroBuildPanel
             self.hero_build_panel=HeroBuildPanel(self,bridge)
             self.page_layout.addWidget(self.hero_build_panel)
+        if bridge is not None and navigation.resolve_menu('hero.codex').supported:
+            from dd_viewer.frontend.app.hero_codex_panel import HeroCodexPanel
+            self.hero_codex_panel=HeroCodexPanel(self,bridge)
+            self.page_layout.addWidget(self.hero_codex_panel)
         if self.bridge is not None and self.bridge.diagnostics is not None and self.preference_panel is not None:
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
@@ -414,6 +419,9 @@ class AppShell(QMainWindow):
         if self.hero_build_panel is not None:
             self.hero_build_panel.translate()
             self.hero_build_panel.show_route(self.state.active_route)
+        if self.hero_codex_panel is not None:
+            self.hero_codex_panel.translate()
+            self.hero_codex_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()
@@ -517,6 +525,15 @@ class AppShell(QMainWindow):
         if not resolution.supported:return resolution
         result=self.open_route("hero.viewer")
         if result.supported:self.hero_viewer_panel.open_exact(snapshot.hero_ref,snapshot.index_revision,build=snapshot)
+        return result
+
+    def open_hero_codex(self,ref,index_revision):
+        resolution=self.state.service.resolve_record(ref,"hero.codex")
+        if not resolution.supported:return resolution
+        if self.hero_codex_panel is None or not self.bridge.accepting or self.hero_codex_panel.task_id is not None:
+            return RouteResolution("hero.codex",False,"codex_unavailable")
+        result=self.open_route("hero.codex")
+        if result.supported:self.hero_codex_panel.open_exact(ref,index_revision)
         return result
 
     def open_hero_build(self,ref,index_revision):

@@ -77,7 +77,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         return s
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
-    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","favorites"))
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","favorites"))
     favorites,settings=create_preferences(nav)
     shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
     panel=shell.hero_list_panel
@@ -126,8 +126,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert card.destinations["hero.viewer"].isEnabled()
         for key,button in card.destinations.items():
             resolution=nav.resolve_record(ref,key)
-            assert resolution.supported==(key in ("hero.viewer","hero.build")) and resolution.target_ref==ref and resolution.route_id==key
-            assert button.isEnabled()==(key in ("hero.viewer","hero.build"))
+            assert resolution.supported==(key in ("hero.viewer","hero.build","hero.codex")) and resolution.target_ref==ref and resolution.route_id==key
+            assert button.isEnabled()==(key in ("hero.viewer","hero.build","hero.codex"))
         card.background_toggle.setChecked(False)
         assert card.background.isHidden() and card.name.font().bold()
         card.name_toggle.setChecked(False)
@@ -362,6 +362,21 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.skill is None
         assert build.snapshot.selection.resolve_level is None and build.resolve_level.value()==-1
         assert build.snapshot.selection.mechanic_mode is None and build.mechanic_mode.currentData() is None
+        shell.go_back()
+        drain()
+        assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale
+        action("hero_card_open").click()
+        drain()
+        fresh=panel._card_dialog
+        fresh.destinations["hero.codex"].click()
+        drain()
+        codex=shell.hero_codex_panel
+        assert shell.state.active_route=="hero.codex" and codex.snapshot.hero_ref==ref
+        assert codex.snapshot.index_revision==page.index_revision
+        assert codex.snapshot.mechanics.discovery_status=="OBSERVED"
+        assert codex.overview.isReadOnly() and codex.text_detail.isReadOnly()
+        assert "UNVERIFIED_MAPPING" in codex.coverage.toPlainText()
+        assert codex.snapshot.registered_names==()
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale

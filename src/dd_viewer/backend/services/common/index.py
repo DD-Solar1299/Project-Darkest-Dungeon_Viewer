@@ -191,6 +191,11 @@ class IndexService:
                 options.append(EquipmentOption(ref,projection.info_ref,node.line,c.info_values,base,suffix))
         return tuple(options)
 
+    def registered_hero_names(self,ref):
+        from dd_viewer.backend.index.hero_list import REGISTERED_BASE_NAMES
+        from dd_viewer.shared.models.identity import SourceType
+        return REGISTERED_BASE_NAMES.get(ref.data_id,()) if ref.source is SourceType.BASE_GAME else ()
+
     def hero_mode_ref(self,file_ref,node,mode_id):
         raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in node.fields)
         return self._store.hero_component_record(file_ref,"hero_mode",mode_id,file_ref.path,raw)

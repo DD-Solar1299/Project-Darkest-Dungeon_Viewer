@@ -29,6 +29,7 @@ class ReadOperation(str,Enum):
     DETAIL="DETAIL"
     HERO_DETAIL="HERO_DETAIL"
     HERO_BUILD="HERO_BUILD"
+    HERO_CODEX="HERO_CODEX"
     HERO_FILE="HERO_FILE"
     WORKSPACE="WORKSPACE"
 
@@ -108,7 +109,7 @@ class ReadCommand:
             raise ValueError('build check requires explicit saved selection')
         if self.build_selection is not None and (self.operation is not ReadOperation.HERO_BUILD or not isinstance(self.build_selection,BuildSelection)):
             raise ValueError('unexpected build selection')
-        if self.operation in (ReadOperation.HERO_DETAIL,ReadOperation.HERO_BUILD):
+        if self.operation in (ReadOperation.HERO_DETAIL,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
             if (not isinstance(self.hero_language,str) or not self.hero_language.strip() or len(self.hero_language)>64
                 or (self.hero_reference_language is not None and (not isinstance(self.hero_reference_language,str) or not self.hero_reference_language.strip() or len(self.hero_reference_language)>64))
                 or not isinstance(self.record_ref,RecordRef) or self.record_ref.entity_type!="hero_class"
@@ -134,7 +135,7 @@ class ReadCommand:
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:
                 raise ValueError("explicit confirmation required")
-        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD):
+        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
             if not isinstance(self.record_ref,RecordRef) or self.record_ref.record_revision is None:
                 raise ValueError("exact versioned record required")
             if self.expected_index_revision is not None:
@@ -145,7 +146,7 @@ class ReadCommand:
         elif self.operation is ReadOperation.SEARCH:
             if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
                 raise ValueError("local global query with derived scope required")
-        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD):
+        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
             if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
                 raise ValueError("invalid source filter")
 
