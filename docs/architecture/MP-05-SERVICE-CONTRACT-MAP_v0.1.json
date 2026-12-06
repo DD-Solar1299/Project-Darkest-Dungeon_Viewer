@@ -34,7 +34,8 @@
     "task": "42cc68f5db4c811286f6c37d74365ece",
     "error": "42cc68f5db4c81779e6bc5b9481cbc72",
     "dep": "42cc68f5db4c81caa96ae875a181ecb7",
-    "v2_resp": "42dc68f5db4c8128af90d744cd2f5d91"
+    "v2_resp": "42dc68f5db4c8128af90d744cd2f5d91",
+    "resource_manager_cr": "42ec68f5db4c81fd8f4ad90fe4165673"
   },
   "services": [
     {
@@ -4164,5 +4165,40 @@
     "9 flow examples checked as listed pair membership, not actual import/DI/dispatch or full runtime execution",
     "Report/Save and V3–V6 physical service placement open; no new server/SDK/provider/call permissions",
     "P04-I01 document closed only; P04-I02–08 open; 56 PLAN04 AC NOT_RUN; all other gates retained"
-  ]
+  ],
+  "approved_change_overlay": {
+    "id": "CR-V2-RES-001",
+    "status": "MENU_APPROVED_FEATURE_CANDIDATES_SEPARATE",
+    "version": "V2+ inherited",
+    "menu": {
+      "v1": "9/51 unchanged",
+      "v2": "9/50",
+      "v3": "10/58",
+      "v4_v6": "inherit; exact totals open"
+    },
+    "resource_types_candidate_count": 27,
+    "internal_category_candidates": [
+      "Graphics",
+      "Skin",
+      "Animation",
+      "Audio",
+      "Video",
+      "Typography",
+      "Game UI",
+      "Environment",
+      "Localization"
+    ],
+    "existing_service_reference_candidates": [
+      "A12",
+      "P03",
+      "A08",
+      "A14",
+      "A09",
+      "A07",
+      "A13",
+      "A17"
+    ],
+    "boundary": "P02 independently invokes existing public contracts. ResourceManager is a UI entry point, not new service/DB/engine. Domain-specific skin/settings/layout/Localization and V4 creation keep ownership; only verified existing formats and approved Workspace changes; no new binary editor/encoder/FM0D bank builder/font creation; menu approval does not approve all edit candidates.",
+    "trace": "separate change overlay, no new formal REQ/AC/TV IDs; 507 frozen registered refs unchanged; MP06 route and applicability matrix follow-up"
+  }
 }
