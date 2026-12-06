@@ -41,6 +41,7 @@ class BuildSelection:
     direct_mode: bool=False
     overrides: tuple[StatOverride,...]=()
     modifiers: tuple[RecordRef,...]=()
+    resolve_level: int|None=None
 
     def __post_init__(self):
         require_revision(self.generation,"selection generation")
@@ -63,6 +64,8 @@ class BuildSelection:
             any(not isinstance(r,RecordRef) or r.record_revision is None or r.entity_type not in ("trinket","quirk","disease","effect","buff") for r in self.modifiers)
             or len({r.record_id for r in self.modifiers})!=len(self.modifiers)):
             raise ValueError("bounded unique exact modifier refs required")
+        if self.resolve_level is not None and (type(self.resolve_level) is not int or not 0<=self.resolve_level<=999999):
+            raise ValueError("bounded nonnegative virtual resolve level required")
 
     @property
     def skill_refs(self):
@@ -75,6 +78,7 @@ class EquipmentOption:
     line: int
     values: tuple[HeroFieldObservation,...]
     base_candidate: bool=False
+    name_suffix: int|None=None
 
 @dataclass(frozen=True,slots=True)
 class EquipmentStatEvidence:
@@ -120,6 +124,36 @@ class SetObservation:
     relations: tuple[RelatedItem,...]=()
 
 @dataclass(frozen=True,slots=True)
+class UpgradeRequirementObservation:
+    ref: RecordRef
+    file_ref: FileRef
+    span: str
+    definition: tuple
+    gold: int|None
+    minimum_resolve: int|None
+    level_status: str
+    raw_status: str="AUTHORED_NOT_EFFECTIVE"
+
+@dataclass(frozen=True,slots=True)
+class UpgradeObservation:
+    component: RecordRef
+    info_ref: FileRef
+    line: int
+    code: str|None
+    tree_id: str
+    tree: RecordRef|None
+    status: str
+    requirements: tuple[UpgradeRequirementObservation,...]=()
+    complete: bool=False
+
+@dataclass(frozen=True,slots=True)
+class BuildingObservation:
+    role: str
+    status: str
+    tree_refs: tuple[RecordRef,...]=()
+    evidence_url: str=""
+
+@dataclass(frozen=True,slots=True)
 class BuildSnapshot:
     hero_ref: RecordRef
     index_revision: int
@@ -139,3 +173,5 @@ class BuildSnapshot:
     active_effects_status: str="UNKNOWN_NOT_SIMULATED"
     modifier_observations: tuple[ModifierObservation,...]=()
     set_observations: tuple[SetObservation,...]=()
+    upgrade_observations: tuple[UpgradeObservation,...]=()
+    buildings: tuple[BuildingObservation,...]=()

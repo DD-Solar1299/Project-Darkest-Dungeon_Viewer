@@ -1,6 +1,8 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView
+from PySide6.QtGui import QShortcut,QKeySequence
+import html
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView,QSpinBox
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus,RecordSnapshot
@@ -48,12 +50,18 @@ class HeroBuildPanel(QWidget):
         self.mode.addItem("User preview","USER_PREVIEW")
         self.mode.addItem("Save — BLOCKED_A06","SAVE")
         self.mode.model().item(2).setEnabled(False)
+        self.resolve_level=QSpinBox()
+        self.resolve_level.setRange(-1,999999)
+        self.resolve_level.setSpecialValueText("Resolve unknown")
+        self.resolve_level.setPrefix("Resolve: ")
+        self.resolve_level.setValue(-1)
+        self.resolve_level.setToolTip("Virtual input only; no XP or automatic rank assignment")
         self.weapon=QComboBox()
         self.armour=QComboBox()
         self.skill=QComboBox()
         self.preview=QPushButton()
         self.reset=QPushButton()
-        for w in (self.mode,self.weapon,self.armour,self.skill,self.preview,self.reset):row.addWidget(w)
+        for w in (self.mode,self.resolve_level,self.weapon,self.armour,self.skill,self.preview,self.reset):row.addWidget(w)
         layout.addLayout(row)
         extra=QHBoxLayout()
         self.add_skill=QPushButton("Add selected skill")
@@ -125,6 +133,25 @@ class HeroBuildPanel(QWidget):
         self.mod_detail.setReadOnly(True)
         mod_layout.addWidget(self.mod_detail,1)
         self.tabs.addTab(modifiers,"Trinkets / Sets / Quirks / Effects")
+        upgrades=QWidget()
+        upgrade_layout=QVBoxLayout(upgrades)
+        self.upgrade_info=QPlainTextEdit()
+        self.upgrade_info.setReadOnly(True)
+        upgrade_layout.addWidget(self.upgrade_info,1)
+        row=QHBoxLayout()
+        self.upgrade_links=QComboBox()
+        self.upgrade_open=QPushButton("Read exact tree / requirement")
+        self.description_hover=QCheckBox("Hover description")
+        self.description_hover.setChecked(True)
+        self.description_click=QPushButton("Detailed description")
+        self.description_pin=QCheckBox("Pin description")
+        for w in (self.upgrade_links,self.upgrade_open,self.description_hover,self.description_click,self.description_pin):row.addWidget(w)
+        upgrade_layout.addLayout(row)
+        self.upgrade_detail=QPlainTextEdit()
+        self.upgrade_detail.setReadOnly(True)
+        self.upgrade_detail.hide()
+        upgrade_layout.addWidget(self.upgrade_detail,1)
+        self.tabs.addTab(upgrades,"Upgrade / Buildings")
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
@@ -160,6 +187,14 @@ class HeroBuildPanel(QWidget):
         self.mod_add.clicked.connect(self.add_modifier)
         self.mod_remove.clicked.connect(self.remove_modifier)
         self.mod_open.clicked.connect(self.inspect_modifier)
+        self.resolve_level.valueChanged.connect(self.update_buttons)
+        self.upgrade_links.currentIndexChanged.connect(self.upgrade_choice_changed)
+        self.upgrade_open.clicked.connect(self.inspect_upgrade)
+        self.description_hover.toggled.connect(self.refresh_description_hover)
+        self.description_click.clicked.connect(self.toggle_description)
+        self.description_pin.toggled.connect(self.pin_description)
+        self.description_escape=QShortcut(QKeySequence("Esc"),self)
+        self.description_escape.activated.connect(self.close_description)
         self.preview.clicked.connect(self.preview_selection)
         self.reset.clicked.connect(self.reset_base)
         bridge.event.connect(self.update_buttons)
@@ -191,7 +226,9 @@ class HeroBuildPanel(QWidget):
     def show_route(self,route):
         self.active=route=="hero.build"
         self.setVisible(self.active)
-        if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
+        if not self.active:
+            self.close_description()
+            if self.task_id is not None:self.bridge.cancel(self.task_id)
         self.update_buttons()
 
     def invalidate_picker(self,*_):
@@ -209,6 +246,12 @@ class HeroBuildPanel(QWidget):
         self.extra_skills.clear()
         self.mod_selected.clear()
         self.mod_links.clear()
+        self.resolve_level.setValue(-1)
+        self.upgrade_links.clear()
+        self.upgrade_info.clear()
+        self.upgrade_detail.clear()
+        self.close_description()
+        self.refresh_description_hover()
         self.mod_info.clear()
         self.mod_detail.clear()
         self.invalidate_mod_picker()
@@ -233,6 +276,12 @@ class HeroBuildPanel(QWidget):
         user=valid and self.mode.currentData()=="USER_PREVIEW"
         for w in (self.weapon,self.armour,self.skill,self.preview):w.setEnabled(user)
         self.reset.setEnabled(valid)
+        self.resolve_level.setEnabled(user)
+        self.upgrade_links.setEnabled(valid)
+        self.upgrade_open.setEnabled(valid and self.upgrade_links.currentData() is not None)
+        self.description_click.setEnabled(valid)
+        self.description_pin.setEnabled(valid)
+        self.description_hover.setEnabled(valid)
         self.extra_skills.setEnabled(user)
         self.add_skill.setEnabled(user and self.skill.currentData() is not None and self.extra_skills.count()<127)
         self.remove_skill.setEnabled(user and self.extra_skills.currentRow()>=0)
@@ -252,7 +301,7 @@ class HeroBuildPanel(QWidget):
             sel=self.snapshot.selection
             pending=(self.mode.currentData()!=self.snapshot.mode or
                 (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData(),self.extra_refs(),self.direct.isChecked())!=(sel.weapon,sel.armour,sel.skill,sel.extra_skills,sel.direct_mode)
-                or self.mod_refs()!=sel.modifiers
+                or self.mod_refs()!=sel.modifiers or self.virtual_level()!=sel.resolve_level
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/저장/Save 차단",
             "READ ONLY original · virtual selection preview · calculation/save blocked")+
@@ -286,6 +335,7 @@ class HeroBuildPanel(QWidget):
         self.expected=(ref,revision,selection)
         self.message='Loading exact Build snapshot'
         self.stale=True
+        self.refresh_description_hover()
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=SOURCE_TYPES,build_selection=selection),"build")
 
@@ -293,6 +343,49 @@ class HeroBuildPanel(QWidget):
     def ref_index(combo,ref):
         # QVariant equality for arbitrary Python DTOs is not reliable.
         return next((i for i in range(combo.count()) if combo.itemData(i)==ref),0)
+
+    def virtual_level(self):
+        return None if self.resolve_level.value()<0 else self.resolve_level.value()
+
+    def refresh_description_hover(self,*_):
+        if self.snapshot is None or self.stale or not self.description_hover.isChecked():
+            tip=""
+        else:
+            lines=self.upgrade_info.toPlainText().splitlines()
+            tip="<pre>"+html.escape("\n".join(lines[:12])[:1500])+"</pre>"
+        self.upgrade_links.setToolTip(tip)
+        self.weapon.setToolTip(tip)
+        self.armour.setToolTip(tip)
+        self.skill.setToolTip(tip)
+
+    def upgrade_choice_changed(self,*_):
+        if not self.description_pin.isChecked():self.close_description()
+        self.update_buttons()
+
+    def close_description(self):
+        self.description_pin.blockSignals(True)
+        self.description_pin.setChecked(False)
+        self.description_pin.blockSignals(False)
+        self.upgrade_detail.hide()
+
+    def pin_description(self,checked):
+        if checked:
+            self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
+            self.upgrade_detail.show()
+        else:self.upgrade_detail.hide()
+
+    def toggle_description(self):
+        if not self.description_click.isEnabled():return
+        if not self.upgrade_detail.isHidden():self.close_description()
+        else:
+            self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
+            self.upgrade_detail.show()
+
+    def inspect_upgrade(self):
+        if not self.upgrade_open.isEnabled():return
+        self.mod_detail_ref=self.upgrade_links.currentData()
+        self.submit(ReadCommand(R.DETAIL,record_ref=self.mod_detail_ref,expected_index_revision=self.snapshot.index_revision,
+            source_types=(self.mod_detail_ref.source,)),"upgrade_detail")
 
     def mod_query(self):
         return self.mod_kind.currentData(),self.mod_search.text(),self.language()
@@ -372,7 +465,7 @@ class HeroBuildPanel(QWidget):
                 overrides=tuple(StatOverride(name,tuple(self.override_inputs[name].text().split()))
                     for name,_ in STAT_SLOTS if self.direct.isChecked() and self.override_inputs[name].text().strip())
                 selection=BuildSelection(self.generation,self.weapon.currentData(),self.armour.currentData(),
-                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides,self.mod_refs())
+                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides,self.mod_refs(),self.virtual_level())
             except ValueError as exc:
                 self.message=str(exc)
                 self.update_buttons()
@@ -418,13 +511,15 @@ class HeroBuildPanel(QWidget):
                     ref=row.ref
                     self.mod_choices.addItem(f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}",ref)
             self.message=f"Modifier page: {len(self.mod_page.items)} / {self.mod_page.total if self.mod_page.total is not None else '?'}"
-        elif op=="modifier_detail" and isinstance(result.data,ViewerDetail):
+        elif op in ("modifier_detail","upgrade_detail") and isinstance(result.data,ViewerDetail):
             if (self.snapshot is None or result.data.record.ref!=self.mod_detail_ref or result.revision is None
                 or result.revision.index_revision!=self.snapshot.index_revision or result.data.record.metadata["stale"]):
                 self.invalidate("Modifier detail no longer current")
                 return
-            self.mod_detail.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
+            target=self.upgrade_detail if op=="upgrade_detail" else self.mod_detail
+            target.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
                 "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
+            if op=='upgrade_detail':self.upgrade_detail.show()
         elif op=="build" and isinstance(result.data,BuildSnapshot):
             v=result.data
             ref,revision,selection=self.expected
@@ -444,12 +539,13 @@ class HeroBuildPanel(QWidget):
         v=self.snapshot
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(True)
         self.mode.setCurrentIndex(self.mode.findData(v.mode))
+        self.resolve_level.setValue(-1 if v.selection.resolve_level is None else v.selection.resolve_level)
         for w in (self.weapon,self.armour,self.skill):
             w.clear()
             w.addItem("Unknown / not selected",None)
         for opt in v.equipment:
             w=self.weapon if opt.ref.entity_type=="weapon" else self.armour
-            w.addItem(opt.ref.data_id,opt.ref)
+            w.addItem(f"{opt.ref.data_id} | name suffix {opt.name_suffix if opt.name_suffix is not None else '?'}",opt.ref)
         for skill in v.skills:
             for level in skill.levels:
                 if level.record_ref is not None:
@@ -486,6 +582,34 @@ class HeroBuildPanel(QWidget):
             link(observed.ref)
             describe_edges(observed.relations)
         self.mod_info.setPlainText("\n".join(lines))
+        pinned=self.description_pin.isChecked()
+        self.upgrade_links.blockSignals(True)
+        self.upgrade_links.clear()
+        self.upgrade_links.addItem("Select exact record",None)
+        def upgrade_link(ref):
+            if ref is not None and not any(self.upgrade_links.itemData(i)==ref for i in range(self.upgrade_links.count())):
+                self.upgrade_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
+        lines=[f"Virtual Resolve level: {v.selection.resolve_level if v.selection.resolve_level is not None else 'UNKNOWN'}",
+            "Authored conditions only — not unlock eligibility, effective cost or purchased rank"]
+        for obs in v.upgrade_observations:
+            lines.append(f"{obs.component.data_id} | {obs.component.record_id} | {obs.info_ref.path}:{obs.line} | code {obs.code!r}")
+            lines.append(f"{obs.tree_id} | {obs.status}")
+            upgrade_link(obs.tree)
+            for req in obs.requirements:
+                lines.append(f"  {req.ref.data_id} | authored gold {req.gold if req.gold is not None else 'UNKNOWN'} | prerequisite Resolve {req.minimum_resolve if req.minimum_resolve is not None else 'UNKNOWN'} | {req.level_status}")
+                lines.append(f"  {req.file_ref.path}:{req.span} | {req.ref.record_id}")
+                lines.extend(f"  {key}: {value!r}" for key,value in req.definition)
+                upgrade_link(req.ref)
+        for building in v.buildings:
+            lines.append(f"{building.role} | {building.status} | cost/recovery/unlock UNKNOWN | {building.evidence_url}")
+            for ref in building.tree_refs:upgrade_link(ref)
+        self.upgrade_links.blockSignals(False)
+        self.upgrade_info.setPlainText("\n".join(lines))
+        self.refresh_description_hover()
+        if pinned:
+            self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
+            self.upgrade_detail.show()
+        else:self.close_description()
         self.direct.setChecked(v.selection.direct_mode)
         for row,stat in enumerate(v.stats):
             source='\n'.join(f"{label}: {' / '.join(vals) if vals else '—'} [{status}]" for label,field,vals,unit,status in stat.base_fields)

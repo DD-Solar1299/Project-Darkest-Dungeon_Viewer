@@ -64,6 +64,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         skin=folder/("alpha_"+letter)
         skin.mkdir()
         (skin/"alpha_portrait_roster.png").write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b""))
+    (root/"upgrades"/"heroes").mkdir(parents=True)
+    (root/"upgrades"/"heroes"/"alpha.upgrades.json").write_text('{"trees":[{"id":"alpha.hit","requirements":[{"code":"0","gold":1000,"prerequisite_resolve_level":0},{"code":"1","gold":250,"prerequisite_resolve_level":1}]}]}',encoding="utf-8")
     (root/"trinkets").mkdir()
     (root/"trinkets"/"alpha.entries.trinkets.json").write_text('{"entries":[{"id":"token","hero_class_requirements":["alpha"],"buffs":[]}]}',encoding="utf-8")
     def factory():
@@ -211,6 +213,26 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert build.snapshot.mode=="USER_PREVIEW" and build.snapshot.selection.skill is not None
         assert build.stat_table.rowCount()==16
+        assert build.resolve_level.value()==-1
+        assert "SKILL_TREE_OPTIONS_CODE_UNBOUND" in build.upgrade_info.toPlainText()
+        assert "authored gold 1000" in build.upgrade_info.toPlainText()
+        build.resolve_level.setValue(3)
+        build.preview.click()
+        drain()
+        assert build.snapshot.selection.resolve_level==3 and build.snapshot.selection.skill is not None
+        assert build.resolve_level.value()==3
+        build.description_hover.setChecked(False)
+        assert build.upgrade_links.toolTip()==""
+        build.description_click.click()
+        assert not build.upgrade_detail.isHidden()
+        build.description_pin.setChecked(True)
+        build.upgrade_links.setCurrentIndex(1)
+        assert not build.upgrade_detail.isHidden()
+        build.close_description()
+        assert build.upgrade_detail.isHidden() and not build.description_pin.isChecked()
+        build.upgrade_open.click()
+        drain()
+        assert "alpha.upgrades.json" in build.upgrade_detail.toPlainText()
         assert build.skill.currentData()==build.snapshot.selection.skill and build.add_skill.isEnabled()
         build.add_skill.click()
         assert build.extra_skills.count()==1 and build.skill.currentData() is None
@@ -231,6 +253,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         build.clear_direct.click()
         drain()
         assert not build.snapshot.selection.direct_mode and len(build.snapshot.selection.skill_refs)==2
+        assert build.snapshot.selection.resolve_level==3
         assert all(x.direct_values is None for x in build.snapshot.stats)
         build.mod_load.click()
         drain()
@@ -258,6 +281,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         build.reset.click()
         drain()
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.skill is None
+        assert build.snapshot.selection.resolve_level is None and build.resolve_level.value()==-1
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale

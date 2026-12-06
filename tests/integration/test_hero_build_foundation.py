@@ -28,6 +28,12 @@ def test_build_exact_components_preview_reset_and_stale(tmp_path):
             effects=root/"effects"
             effects.mkdir()
             (effects/"alpha.effects.darkest").write_text('effect: .name "one" .chance 100%',encoding="utf-8")
+            upgrades=root/"upgrades"/"heroes"
+            upgrades.mkdir(parents=True)
+            (upgrades/"alpha.upgrades.json").write_text('{"trees":[{"id":"alpha.weapon","requirements":[{"code":"0","gold":750,"prerequisite_resolve_level":1},{"code":"1","gold":1750,"prerequisite_resolve_level":2}]},{"id":"alpha.hit","requirements":[{"code":"0","gold":1000,"prerequisite_resolve_level":0},{"code":"1","gold":250,"prerequisite_resolve_level":1}]}]}',encoding="utf-8")
+            buildings=root/"upgrades"/"building"
+            buildings.mkdir()
+            (buildings/"blacksmith.upgrades.json").write_text('{"trees":[{"id":"blacksmith.weapon","requirements":[{"code":"a","gold":0}]}]}',encoding="utf-8")
             p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD)).data
             source=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
             assert run(ReadCommand(R.REFRESH,source_id=source.source_id,source_revision=source.source_revision,confirmed=True)).status is ResultStatus.OK
@@ -59,6 +65,30 @@ def test_build_exact_components_preview_reset_and_stale(tmp_path):
         assert preview.mode=="USER_PREVIEW" and preview.selection==selected
         assert preview.base_stat_fields==base.base_stat_fields and not preview.execution_allowed
         assert len(preview.selection.skill_refs)==2
+        assert base.selection.resolve_level is None and upgrade.name_suffix==1
+        assert all(x.status=="BASE_NAME_CANDIDATE_NO_CODE" for x in base.upgrade_observations)
+        weapon_obs=next(x for x in preview.upgrade_observations if x.component==upgrade.ref)
+        assert weapon_obs.status=="GEAR_CODE_CANDIDATE" and weapon_obs.code=="0"
+        req=weapon_obs.requirements[0]
+        assert req.gold==750 and req.minimum_resolve==1 and req.level_status=="UNKNOWN"
+        assert req.ref.source_id==first.source_id and req.file_ref.path=="upgrades/heroes/alpha.upgrades.json"
+        skill_obs=next(x for x in preview.upgrade_observations if x.component==skill.record_ref)
+        assert skill_obs.status=="SKILL_TREE_OPTIONS_CODE_UNBOUND" and skill_obs.code is None
+        assert {x.ref.data_id for x in skill_obs.requirements}=={"0","1"}
+        assert all(x.level_status=="UNKNOWN" for x in skill_obs.requirements)
+        building=next(x for x in preview.buildings if x.role=="Blacksmith")
+        assert len(building.tree_refs)==1 and building.tree_refs[0].data_id=="blacksmith.weapon"
+        assert building.tree_refs[0].source_id==first.source_id
+        under=build(base.hero_ref,replace(selected,resolve_level=0)).data
+        above=build(base.hero_ref,replace(selected,resolve_level=1)).data
+        assert next(x for x in under.upgrade_observations if x.component==upgrade.ref).requirements[0].level_status=="DECLARED_MINIMUM_NOT_MET"
+        assert next(x for x in above.upgrade_observations if x.component==upgrade.ref).requirements[0].level_status=="DECLARED_MINIMUM_MET"
+        assert under.selection.weapon==above.selection.weapon==selected.weapon
+        assert under.stats==above.stats and not above.execution_allowed
+        assert all(x.normal_values is None for x in above.stats)
+        assert base.selection.resolve_level is None
+        for invalid in (-1,True,1000000):
+            with pytest.raises(ValueError):replace(selected,resolve_level=invalid)
         stat=next(x for x in preview.stats if x.name=="DMG")
         assert stat.base_fields[0][2]==("6","12")
         assert stat.selected_equipment[0].ref==upgrade.ref
