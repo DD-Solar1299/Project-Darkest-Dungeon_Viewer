@@ -1947,3 +1947,75 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 - [Pinned 18-relation evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0885a6ac30d98d32cefcdc8c89d49b8425ca8ff5/docs/architecture/INV-FIX-12_V3_Targeted_Relation_Remediation.json) — blob `7f1960728849d5ba30c76c6552317c44f1c4b553`. Two weak CV-01 mappings reclassified as contextual, GSE-001 existing CSET-001 retained, BA-012 CV-08/CUR-005 data-input candidates added in review evidence only. Six grouped reference-only and ten MINT title+group contract dispositions; 16 individual full-source/AC/revision gaps remain. No RC2 relationship deletion, equivalence or closure asserted.
 - [PERF R002](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/25a37319eb982be352d8d032c465017a08062874/docs/architecture/INV-FIX-06-12_V3_PERF_Review_Revision.json) — blob `5e2909feca25f127c7bacc6ac03699a5cf3fa928`. PERF-018 external safe measurement only; engine modification/injection/runtime hooking excluded to V5. RC2 scope guard preserved, AC condition strings unchanged, product tests NOT_RUN.
 - Next: D-03 source recovery/blocked status, D-04 BL-R01~07, D-05 full synchronization, D-06 Review closure/decision gate. 82 historical issue originals unavailable; 0 closed. No final confirmation without sufficient evidence.
+
+### Phase D-03 — historical supplement recovery exception (2026-12-06)
+
+- [D-03 source recovery evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c079e7e82f7cada36666ac27529743ddac31ea46/docs/architecture/INV-FIX-12_V3_D03_Source_Recovery_Check.json). Original not recovered; user direction in D-04: assume absent, stop further recovery searches and continue independent design. Historical 82: 0 individually verified, 0 closed, 82 unverified. Reopen only if original appears or user requests. Not a closure or final merge approval.
+
+### Phase D-04 — residual gate reassessment (2026-12-06)
+
+- [D-04 fixed evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-12_V3_D04_Residual_Gate_Reassessment.json). 259/359/136 unique Review IDs, all definition/verification contracts present, AC condition changes 0; canonical requirement revisions null 259; R001 193/R002 66. V2 54 IDs + 5 templates linked, formal definitions remain. 433 predecessor relations triaged, 16 individual sources insufficient, no confirmed equivalence/merge. NOT_RUN; risks and rights OPEN.
+
+### Phase D-05 — current V3 review management synchronization (2026-12-06)
+
+This section supersedes earlier **management status and current revision pointers only**. Earlier tables, RC2 manifests and historical reviews remain immutable evidence. Current source head at comparison: `69dfee63d9bceead195fad38389e5e52c0152207` on `docs/plan-01-traceability`. Notion baseline: [SDD-V3-BASELINE-001](https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0). Readback of all 13 Notion domain pages shows Review status and corresponding domain ID coverage counts. This is management/ID registration reconciliation, not full prose equivalence or V1/V2 clause-level freeze.
+
+| Domain | Notion Review | REQ | AC | TV | Current review | Pinned GitHub JSON |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| COM | [Page](https://app.notion.com/p/42ec68f5db4c81cf8116de5f2c2e88c0) | 13 | 10 | 0 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-04-05_V3_COM_Review_Revision.json) |
+| MA | [Page](https://app.notion.com/p/42ec68f5db4c813a917dea035fba49a6) | 13 | 13 | 0 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_MA_DRE_Review_Revision.json) |
+| DRE | [Page](https://app.notion.com/p/42ec68f5db4c8118b294d4214c8bde61) | 15 | 16 | 0 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_MA_DRE_Review_Revision.json) |
+| GSE | [Page](https://app.notion.com/p/42ec68f5db4c8123b99fe5fd208c0fe8) | 16 | 18 | 0 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json) |
+| MTL | [Page](https://app.notion.com/p/42ec68f5db4c8157b851f650f28d3dea) | 16 | 28 | 10 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json) |
+| CS | [Page](https://app.notion.com/p/42ec68f5db4c819882f8fa338fd9202c) | 22 | 28 | 14 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_CS_BA_Review_Revision.json) |
+| BA | [Page](https://app.notion.com/p/42ec68f5db4c81c6abfdf2f2a98b0580) | 22 | 30 | 14 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_CS_BA_Review_Revision.json) |
+| AMM | [Page](https://app.notion.com/p/42ec68f5db4c81c0b68ffb20c80eee5e) | 24 | 34 | 16 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_AMM_Review_Revision.json) |
+| BAA | [Page](https://app.notion.com/p/42ec68f5db4c8173b0e0d7ee82fd5910) | 26 | 40 | 18 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_BAA_Review_Revision.json) |
+| AL | [Page](https://app.notion.com/p/42ec68f5db4c8171b91be37a838de407) | 26 | 42 | 18 | R002-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_AL_Review_Revision.json) |
+| PH | [Page](https://app.notion.com/p/42ec68f5db4c814c88fed41b7f63c338) | 26 | 38 | 18 | R001-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_PH_Review_Revision.json) |
+| PERF | [Page](https://app.notion.com/p/42ec68f5db4c81b5a049d1cdc8275198) | 24 | 36 | 18 | R002-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_PERF_Review_Revision.json) |
+| NAV | [Page](https://app.notion.com/p/42ec68f5db4c8129ae7bdd2addd4d5ce) | 16 | 26 | 10 | R002-REVIEW | [JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/69dfee63d9bceead195fad38389e5e52c0152207/docs/architecture/INV-FIX-06-12_V3_NAV_Review_Revision.json) |
+| Total | 13 domains | 259 | 359 | 136 | Review only | 10 snapshots |
+
+- Inventory comparison: 259 latest requirement rows present; 24 PERF rows had stale R001 pointer, corrected below. Three detailed subpriority labels (MA-012, MTL-006, CS-017) are intentional and preserved. No missing requirement row or changed AC reference list detected. Earlier PERF R001 is history; R002 guard is external safe instrumentation only, no engine modification/injection/runtime hooking (V5). No new functional scope.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-PERF-001 | R002-REVIEW | P0 | V3-PERF-AC01, V3-PERF-AC02 | REVIEW |
+| V3-PERF-002 | R002-REVIEW | P0 | V3-PERF-AC03, V3-PERF-AC04 | REVIEW |
+| V3-PERF-003 | R002-REVIEW | P1 | V3-PERF-AC05 | REVIEW |
+| V3-PERF-004 | R002-REVIEW | P0 | V3-PERF-AC06 | REVIEW |
+| V3-PERF-005 | R002-REVIEW | P0 | V3-PERF-AC07, V3-PERF-AC08 | REVIEW |
+| V3-PERF-006 | R002-REVIEW | P0 | V3-PERF-AC09, V3-PERF-AC10 | REVIEW |
+| V3-PERF-007 | R002-REVIEW | P0 | V3-PERF-AC11, V3-PERF-AC12 | REVIEW |
+| V3-PERF-008 | R002-REVIEW | P0 | V3-PERF-AC13, V3-PERF-AC14, V3-PERF-AC15 | REVIEW |
+| V3-PERF-009 | R002-REVIEW | P0 | V3-PERF-AC16 | REVIEW |
+| V3-PERF-010 | R002-REVIEW | P1 | V3-PERF-AC17 | REVIEW |
+| V3-PERF-011 | R002-REVIEW | P1 | V3-PERF-AC18, V3-PERF-AC19 | REVIEW |
+| V3-PERF-012 | R002-REVIEW | P0 | V3-PERF-AC20, V3-PERF-AC21 | REVIEW |
+| V3-PERF-013 | R002-REVIEW | P1 | V3-PERF-AC21, V3-PERF-AC22 | REVIEW |
+| V3-PERF-014 | R002-REVIEW | P1 | V3-PERF-AC23 | REVIEW |
+| V3-PERF-015 | R002-REVIEW | P1 | V3-PERF-AC24 | REVIEW |
+| V3-PERF-016 | R002-REVIEW | P1 | V3-PERF-AC25, V3-PERF-AC26 | REVIEW |
+| V3-PERF-017 | R002-REVIEW | P1 | V3-PERF-AC27 | REVIEW |
+| V3-PERF-018 | R002-REVIEW | P2 | V3-PERF-AC28 | REVIEW |
+| V3-PERF-019 | R002-REVIEW | P1 | V3-PERF-AC29 | REVIEW |
+| V3-PERF-020 | R002-REVIEW | P1 | V3-PERF-AC30, V3-PERF-AC35 | REVIEW |
+| V3-PERF-021 | R002-REVIEW | P0 | V3-PERF-AC31, V3-PERF-AC32 | REVIEW |
+| V3-PERF-022 | R002-REVIEW | P0 | V3-PERF-AC32, V3-PERF-AC33, V3-PERF-AC35 | REVIEW |
+| V3-PERF-023 | R002-REVIEW | P1 | V3-PERF-AC34, V3-PERF-AC35 | REVIEW |
+| V3-PERF-024 | R002-REVIEW | P1 | V3-PERF-AC36 | REVIEW |
+
+#### Current residual gate status (supersedes historical RC2 status table for workflow tracking)
+
+| Gate | Current disposition | Remaining gate |
+| --- | --- | --- |
+| BL-R01 | REVIEW_DEFINITIONS_COMPLETE_CANONICAL_PIN_OPEN | 259 formal revisions null; explicit canonical rewrite/approval and revision pin needed. |
+| BL-R02 | WORKING_PRIORITY_ASSIGNED_HISTORICAL_SOURCE_UNVERIFIED | Do not claim recovery of historic COM priorities; preserve CL-V3-07 subpriorities. |
+| BL-R03 | REVIEW_CONTRACTS_COMPLETE_NOT_APPROVED_OR_TESTED | Formal detailed approval and source correspondence; execution separate. |
+| BL-R04 | PARTIAL_59_REFERENCES_LINKED | V1/V2 frozen clause-level revisions and detailed V2 definitions remain. |
+| BL-R05 | PARTIAL_HISTORICAL_SOURCE_EXCEPTION_CONTINUE | Historical 82 not verified; do not equate XREV or predecessor review to historical closure; independent design proceeds. |
+| BL-R06 | OPEN_SEPARATE_TECHNICAL_VERIFICATION | 7 technical risk categories and rights; actual Windows/DD1 tests NOT_RUN. |
+| BL-R07 | D05_INVENTORY_UPDATED_NOTION_READBACK_PENDING | Notion D-05 pointer/readback and final sync evidence; no full historical inventory sync claim. |
+
+D-06 may proceed after scoped D-05 readback. No formal detailed baseline approval, historical issue closure or actual tests are asserted. V1/V2, RC2 and program code unchanged.
