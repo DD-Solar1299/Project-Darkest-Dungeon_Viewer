@@ -3299,3 +3299,15 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | EXP-CUR-012 | FORMAL_R001 |
 | EXP-CUR-013 | FORMAL_R001 |
 | EXP-CUR-014 | FORMAL_R001 |
+
+### E-05 — V2 five approved template document contracts (2026-12-06)
+
+[Immutable evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e2aefd97785c03a2e81afc4f5c8dd755ee3a1a9d/docs/architecture/INV-FIX-27_V2_E05_Template_Contract_Pins.json) — blob `2b7b6ccec21c52f9a2595ee3e7fc13b41b984bfa`. 5/5 source bodies and approval scopes frozen DOC-R001; not independent features. Hero 3, Monster 2, Dungeon 3, Hamlet 3 plus expansion (Hamlet individual facility support), Codex variable. Existing Curio 14 policies remain separate. Current individual count 785 + historical 33 = 818 unchanged. Source Review/Confirmed statuses retained, implementation NOT_RUN.
+
+| Template ID | Document revision | Base layout |
+| --- | --- | --- |
+| EXP-HERO-001 | DOC-R001 | 3 pages + automatic expansion |
+| EXP-MON-001 | DOC-R001 | 2 pages + automatic expansion |
+| EXP-DUN-001 | DOC-R001 | 3 pages + automatic expansion |
+| EXP-HAM-001 | DOC-R001 | 3 pages whole Hamlet + automatic expansion; individual building/facility |
+| EXP-CDX-001 | DOC-R001 | variable type-specific layout |
