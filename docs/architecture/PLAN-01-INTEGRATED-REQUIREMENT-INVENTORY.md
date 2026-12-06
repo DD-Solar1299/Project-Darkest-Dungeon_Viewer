@@ -3838,3 +3838,16 @@ V6-APPROVE-20261206. CONFIRMED_REQUIREMENTS_BASELINE / PRE_PLAN_COMPLETE. [Notio
 Full definitions, original AC/TV, exact 133 roles/conditions, 28 logical candidates, approved CL policies and 18 dispositions: immutable JSON above. Management sync readback follows.
 
 V6 final management sync — CLOSED_FINAL_MANAGEMENT_SYNC. [Immutable sync evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/3d12553f3ade76e64b844633df38d78559dc8ab5/docs/architecture/INV-V6-FINAL_Sync_Check.json) — blob `e6be9507594f68a80d48e8de0b210520894ab456`. Notion 11/11 Confirmed v1.0, verification pending; roadmap readback confirmed. 24 REQ/AC original and detailed clauses (240/240 lines), 14 TV original rows, 133 role/condition relations and 28 logical candidates preserved; 7 CL A policies and 18 dispositions verified. Prior Master prefix preserved; 24/14/7 appended rows verified. D06/D18 and all technical/rights/historical gates remain OPEN, all actual product tests NOT_RUN; V1 first, actual V6 Plan/implementation/execution separate. No code/main changes.
+
+
+### CR-V2-MEDIA-001 R002 — common sound, voice and font resource amendment (2026-12-06 KST)
+
+[Immutable change set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/de779878dedd3bc019d12a3db78829d468c4dafd/docs/architecture/INV-V2-CR-MEDIA-001_R002_Change_Set.json) — blob `4eaeb08d737be12ca779765d423f08ab82042616`; decision V2-CR-MEDIA-APPROVE-20261206; [Notion approval](https://app.notion.com/p/42ec68f5db4c818d8b89e2869f5a64ff). V2 v1.5 frozen baseline + FIX-15/FIX-29 and this bounded overlay. CSET-012 R001 → R002, P1 unchanged, original direct row preserved, approved supplemental acceptance conditions without new formal AC ID. M01/03 approved group scope clarifications (CV-11 historical reuse/group evidence; individual original not recovered, no CV-11 revision). M04/05 reuse V3/V4 contracts, no new engine or revision. 1 existing REQ revised, 0 new formal REQ/AC/TV, 5 technical scenario candidates MT-A–E NOT_RUN, 10 user-selected cinematic Plan choices. V4 CM/THM R002 unchanged: completed video/embedded audio only, no video editing, encoding or separate audio synchronization. Completed user-provided compatible media/font resources only; no audio editor, bank builder, font maker or AI generation. V1 first, separate V2/V4 Plan and implementation approval; original four sources and Save RO, WorkspaceService only, separate Export, existing ownership and seven technical/rights gates OPEN. V1/V3–V6 unchanged. Actual Bank/Event formats, font ordinary mod loading, registration and game support unverified. No code/main changes. Management sync readback follows.
+
+| Review | Disposition |
+| --- | --- |
+| M01 | APPROVED_GROUP_SCOPE_NO_CV11_REVISION |
+| M02 | APPROVED_CSET012_R002 |
+| M03 | APPROVED_GROUP_SCOPE_AND_CSET012_R002_FONT_DETAIL |
+| M04 | APPROVED_REUSE_NO_REVISION |
+| M05 | APPROVED_REUSE_NO_REVISION |
