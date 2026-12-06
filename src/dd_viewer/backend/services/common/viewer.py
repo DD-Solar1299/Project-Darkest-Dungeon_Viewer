@@ -132,8 +132,7 @@ class ViewerService:
         """Only final requested page receives bounded static preview bytes."""
         if self._resources is None or result.data is None or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             return result
-        from dd_viewer.shared.models.hero_images import HeroImages,HeroImage
-        from dd_viewer.backend.resources.hero_images import MAX_PAGE_BYTES
+        from dd_viewer.shared.models.hero_images import HeroImages,HeroImage,MAX_PAGE_BYTES
         by_id={scope.ref.source_id:scope for scope in scopes}
         rows=[]
         budget=[MAX_PAGE_BYTES]

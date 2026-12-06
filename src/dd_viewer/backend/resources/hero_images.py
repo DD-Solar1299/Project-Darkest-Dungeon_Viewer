@@ -2,14 +2,9 @@
 import hashlib,re
 from dd_viewer.backend.io_readonly import read_scope
 from dd_viewer.backend.resources.metadata import png_size
-from dd_viewer.shared.models.hero_images import HeroImage,HeroImages
+from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.identity import RecordRef
-
-MAX_IMAGE_BYTES=4*1024*1024
-MAX_PAGE_BYTES=16*1024*1024
-MAX_DIMENSION=2048
-MAX_PIXELS=4*1024*1024
 
 def resolve(scope,record,inventory,*,complete,budget):
     """Inventory rows supplied by trusted A04. Standing naming is a candidate

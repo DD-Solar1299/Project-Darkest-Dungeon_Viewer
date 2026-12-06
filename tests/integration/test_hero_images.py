@@ -49,6 +49,13 @@ def test_exact_hero_roles_and_stale_read(tmp_path):
         (folder/"alpha_standing.png").write_bytes(png(b"\x00\x00\x00"))
         assert rows()[first.source_id].standing.status=="STALE"
         assert rows()[second.source_id].standing.status=="MISSING"
+        # A corrupt image cannot be promoted to a verified portrait; the
+        # standing role remains isolated and other hero data still queryable.
+        (folder/"alpha_standing.png").write_bytes(b"not a PNG")
+        assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK
+        bad=rows()[first.source_id]
+        assert bad.standing.status=="UNAVAILABLE" and bad.standing.png is None
+        assert bad.guild_header.status=="PNG_READY" and len(bad.roster)==1
     finally:
         s.close()
 

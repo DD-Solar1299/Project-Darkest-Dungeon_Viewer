@@ -8,7 +8,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
-from dd_viewer.frontend.app.hero_image_preview import set_standing,header_label
+from dd_viewer.frontend.app.hero_image_preview import set_standing,header_label,standing_label
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -260,7 +260,10 @@ class HeroListPanel(QWidget):
         dialog.resize(720,470)
         layout=QVBoxLayout(dialog)
         images=item.images
-        layout.addWidget(header_label(images.guild_header if images else None,self.t('기본 배경 · Guild Header 미지원/누락','Default background · Guild Header unavailable')))
+        image_row=QHBoxLayout()
+        image_row.addWidget(standing_label(images.standing if images else None,self.t('공통 대체 이미지 · Standing 없음 또는 렌더 차단','Placeholder · standing unavailable or rendering blocked')))
+        image_row.addWidget(header_label(images.guild_header if images else None,self.t('기본 배경 · Guild Header 미지원/누락','Default background · Guild Header unavailable')),1)
+        layout.addLayout(image_row)
         text=QPlainTextEdit()
         text.setReadOnly(True)
         lines=[item.display_name or c.candidate_name,item.identity_status,str(c.info_ref.source_id),c.info_ref.path,

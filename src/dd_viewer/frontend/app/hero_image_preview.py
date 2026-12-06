@@ -2,12 +2,13 @@
 from PySide6.QtCore import QByteArray,QBuffer,QIODevice,QSize,Qt
 from PySide6.QtGui import QImageReader,QPixmap,QIcon
 from PySide6.QtWidgets import QLabel,QStyle
+from dd_viewer.shared.models.hero_images import MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS
 
 def preview(asset,width,height):
     if asset is None or asset.status!="PNG_READY" or asset.png is None or asset.dimensions is None:
         return None
     w,h=asset.dimensions
-    if len(asset.png)>4*1024*1024 or min(w,h)<1 or max(w,h)>2048 or w*h>4*1024*1024:
+    if len(asset.png)>MAX_IMAGE_BYTES or min(w,h)<1 or max(w,h)>MAX_DIMENSION or w*h>MAX_PIXELS:
         return None
     data=QByteArray(asset.png)
     device=QBuffer(data)
@@ -30,6 +31,18 @@ def set_standing(button,asset,*,stale=False):
         button.setIcon(QIcon(pixmap))
         button.setIconSize(QSize(120,105))
     return pixmap is not None
+
+def standing_label(asset,default_text):
+    label=QLabel()
+    label.setTextFormat(Qt.TextFormat.PlainText)
+    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    pixmap=preview(asset,160,150)
+    if pixmap is None:
+        label.setPixmap(label.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(48,48))
+        label.setToolTip(default_text)
+    else:
+        label.setPixmap(pixmap)
+    return label
 
 def header_label(asset,default_text):
     label=QLabel()

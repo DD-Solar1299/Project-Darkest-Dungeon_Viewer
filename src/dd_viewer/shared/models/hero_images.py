@@ -2,6 +2,12 @@
 from dataclasses import dataclass,field
 from dd_viewer.shared.models.file_ref import FileRef
 
+# Provisional local preview bounds; not product performance acceptance.
+MAX_IMAGE_BYTES=4*1024*1024
+MAX_PAGE_BYTES=16*1024*1024
+MAX_DIMENSION=2048
+MAX_PIXELS=4*1024*1024
+
 @dataclass(frozen=True,slots=True)
 class HeroImage:
     role: str
