@@ -6,6 +6,7 @@ from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.models.hero_images import HeroImages
 from dd_viewer.shared.models.hero_skill import StaticSkill
 from dd_viewer.shared.models.hero_build import BuildSnapshot
+from dd_viewer.shared.models.hero_mechanics import MechanicReport
 
 @dataclass(frozen=True,slots=True)
 class StaticHeroViewer:
@@ -20,3 +21,4 @@ class StaticHeroViewer:
     range_status: str="RAW_ONLY_UNVERIFIED"
     skills: tuple[StaticSkill,...]=()
     build_snapshot: BuildSnapshot|None=None
+    mechanics: MechanicReport|None=None

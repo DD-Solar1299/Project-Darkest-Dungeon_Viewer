@@ -61,16 +61,16 @@ class BuildDraft:
         require_revision(self.observed_index_revision,"observed index revision")
         if not isinstance(self.selection,BuildSelection):raise ValueError("typed build selection required")
         for ref in self.references:exact(ref)
-        for ref in (self.selection.weapon,self.selection.armour,*self.selection.skill_refs):
+        for ref in (self.selection.weapon,self.selection.armour,*self.selection.skill_refs,self.selection.mechanic_mode):
             if ref is not None and ref.source_id!=self.hero_ref.source_id:raise ValueError("component source mismatch")
-        if type(self.issues) is not tuple or len(self.issues)>259 or any(not isinstance(i,ReferenceIssue) or i.ref not in self.references for i in self.issues):
+        if type(self.issues) is not tuple or len(self.issues)>260 or any(not isinstance(i,ReferenceIssue) or i.ref not in self.references for i in self.issues):
             raise ValueError("issues must preserve selected reference")
         if len({i.ref for i in self.issues})!=len(self.issues):raise ValueError("duplicate issue")
 
     @property
     def references(self):
         s=self.selection
-        return tuple(r for r in (self.hero_ref,s.weapon,s.armour,*s.skill_refs,*s.modifiers) if r is not None)
+        return tuple(r for r in (self.hero_ref,s.weapon,s.armour,*s.skill_refs,*s.modifiers,s.mechanic_mode) if r is not None)
 
     @property
     def dependency_status(self):

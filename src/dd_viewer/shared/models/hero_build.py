@@ -8,6 +8,7 @@ from dd_viewer.shared.models.hero_projection import HeroFieldObservation
 from dd_viewer.shared.models.hero_skill import StaticSkill
 from dd_viewer.shared.models.localization import LocalizedValue
 from dd_viewer.shared.models.related import RelatedItem
+from dd_viewer.shared.models.hero_mechanics import MechanicReport
 
 BASE_STAT_SLOTS=(("Max HP","integer"),("DMG","range"),("Protection","percent"),
     ("DODGE","percent"),("SPD","integer"),("ACC","percent"),("CRIT","percent"),("Virtue Chance","percent"))
@@ -42,6 +43,7 @@ class BuildSelection:
     overrides: tuple[StatOverride,...]=()
     modifiers: tuple[RecordRef,...]=()
     resolve_level: int|None=None
+    mechanic_mode: RecordRef|None=None
 
     def __post_init__(self):
         require_revision(self.generation,"selection generation")
@@ -66,6 +68,8 @@ class BuildSelection:
             raise ValueError("bounded unique exact modifier refs required")
         if self.resolve_level is not None and (type(self.resolve_level) is not int or not 0<=self.resolve_level<=999999):
             raise ValueError("bounded nonnegative virtual resolve level required")
+        if self.mechanic_mode is not None and (not isinstance(self.mechanic_mode,RecordRef) or self.mechanic_mode.entity_type!="hero_mode" or self.mechanic_mode.record_revision is None):
+            raise ValueError("exact declared hero mode required")
 
     @property
     def skill_refs(self):
@@ -178,3 +182,4 @@ class BuildSnapshot:
     initial_recommendation: tuple[str,str,str]|None=None
     original_tags_status: str="UNKNOWN_UNVERIFIED_MAPPING"
     analysis_tags_status: str="NOT_ANALYZED"
+    mechanics: MechanicReport|None=None

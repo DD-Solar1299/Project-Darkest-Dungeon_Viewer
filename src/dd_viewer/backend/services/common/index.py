@@ -191,6 +191,10 @@ class IndexService:
                 options.append(EquipmentOption(ref,projection.info_ref,node.line,c.info_values,base,suffix))
         return tuple(options)
 
+    def hero_mode_ref(self,file_ref,node,mode_id):
+        raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in node.fields)
+        return self._store.hero_component_record(file_ref,"hero_mode",mode_id,file_ref.path,raw)
+
     def hero_skill_projection(self,projection):
         from dataclasses import replace
         skills=[]

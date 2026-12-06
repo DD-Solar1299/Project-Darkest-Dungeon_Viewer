@@ -250,8 +250,11 @@ class ViewerService:
                     return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
                 skill=replace(skill,localized_name=localized,localization_key=key)
             skills.append(skill)
+        from dd_viewer.backend.services.common.hero_mechanics import inspect_mechanics
+        try:mechanics=inspect_mechanics(self._index,ref,index_rev,projection,tuple(skills),cancelled)
+        except InterruptedError:return Result(ResultStatus.CANCELLED)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.viewer_static_only")
-        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills)),
+        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills),mechanics=mechanics),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
     def compare_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,comparison,cancelled=lambda:False):
@@ -287,7 +290,7 @@ class ViewerService:
     def check_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection,cancelled=lambda:False):
         from dd_viewer.shared.models.build_library import BuildReferenceCheck,ReferenceIssue
         from dd_viewer.shared.models.identity import RevisionContext
-        refs=tuple(x for x in (ref,selection.weapon,selection.armour,*selection.skill_refs,*selection.modifiers) if x is not None)
+        refs=tuple(x for x in (ref,selection.weapon,selection.armour,*selection.skill_refs,*selection.modifiers,selection.mechanic_mode) if x is not None)
         issues=[]
         revision=RevisionContext(index_revision=expected_index_revision)
         for target in refs:
@@ -317,6 +320,7 @@ class ViewerService:
         from dd_viewer.backend.services.common.build_modifiers import inspect_modifiers
         from dd_viewer.backend.services.common.build_upgrade import inspect_upgrades
         from dd_viewer.backend.services.common.hero_recommendations import recommendation
+        from dd_viewer.backend.services.common.hero_mechanics import with_virtual_mode
         # No resource payload or second parser. Consume the same committed A06
         # class/skill/relationship projection; no A11/A13 or game computation.
         result=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
@@ -343,10 +347,11 @@ class ViewerService:
         try:
             modifiers,sets=inspect_modifiers(self._index,self._relations,ref,selection,allowed_sources,result.revision,cancelled)
             upgrades,buildings=inspect_upgrades(self._index,ref,selection,equipment,view.skills,language,result.revision,cancelled)
+            mechanics=with_virtual_mode(view.mechanics,selection.mechanic_mode)
         except InterruptedError:return Result(ResultStatus.CANCELLED)
         except ValueError:return failure(ErrorCode.ACCESS_DENIED,'build.modifier_unavailable',result.revision)
         snapshot=BuildSnapshot(ref,result.revision.index_revision,view.detail.localization,mode,selection,
-            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage,modifier_observations=modifiers,set_observations=sets,upgrade_observations=upgrades,buildings=buildings,initial_recommendation=recommendation(ref))
+            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage,modifier_observations=modifiers,set_observations=sets,upgrade_observations=upgrades,buildings=buildings,initial_recommendation=recommendation(ref),mechanics=mechanics)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"build.calculation_unverified")
         return Result(ResultStatus.PARTIAL,snapshot,warnings=(*result.warnings,warning),revision=result.revision,
             verification=Verification.UNVERIFIED)
