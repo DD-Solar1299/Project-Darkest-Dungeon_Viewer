@@ -372,7 +372,10 @@ def test_resource_static_metadata_and_mismatch(tmp_path):
     assert ready.spine_version == "2.1.27"
     assert inspect_set(sk, skel, at, atlas, []).status is ResourceStatus.INCOMPLETE
     wrong = png_header(8, 8)
-    assert inspect_set(sk, skel, at, atlas, [(ref(s, tx.path, wrong), wrong)]).status is ResourceStatus.INVALID
+    mismatch = inspect_set(sk, skel, at, atlas, [(ref(s, tx.path, wrong), wrong)])
+    assert mismatch.status is ResourceStatus.INCOMPLETE
+    assert mismatch.texture_observations[0].declared_size == (16, 8)
+    assert mismatch.texture_observations[0].actual_size == (8, 8)
     v25 = b"\x00\x07" + b"2.1.25"
     assert inspect_set(ref(s, sk.path, v25), v25, at, atlas, [(tx, png)]).status is ResourceStatus.UNSUPPORTED_VERSION
     other = scope(tmp_path / "other")

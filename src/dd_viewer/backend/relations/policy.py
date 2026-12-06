@@ -32,7 +32,10 @@ class RelationRef:
 def evaluate(origin: RecordRef, claim: ReferenceClaim, resolution: Resolution, index_revision: int):
     evidence = claim.evidence
     candidates = resolution.candidates
-    valid = (evidence.source_id == origin.source_id and evidence.evidence_type is EvidenceType.DIRECT_ID
+    valid = (evidence.source_id == origin.source_id and evidence.file_ref.source == origin.source
+        and evidence.evidence_type is EvidenceType.DIRECT_ID
+        and isinstance(evidence.raw_value, str)
+        and evidence.raw_value in (claim.target_data_id, '"' + claim.target_data_id + '"')
         and evidence.fingerprint is not None
         and evidence.file_ref.fingerprint == evidence.fingerprint
         and all(c.source_id == origin.source_id and c.entity_type == claim.target_type and c.data_id == claim.target_data_id for c in candidates))

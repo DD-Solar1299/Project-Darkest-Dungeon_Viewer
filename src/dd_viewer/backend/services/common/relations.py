@@ -21,5 +21,5 @@ class RelationService:
         snapshot = self._index.get(target)
         if snapshot is None or snapshot.metadata["stale"]:
             return ()
-        return tuple(edge for ref in self._index.list_refs(source_id=target.source_id)
+        return tuple(edge for ref in self._index.claim_origins(snapshot.ref)
             for edge in self.outgoing(ref) if edge.target_ref == snapshot.ref)

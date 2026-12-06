@@ -27,6 +27,24 @@ class AtlasPage:
 
 
 @dataclass(frozen=True, slots=True)
+class RegionBounds:
+    name: str
+    status: str
+    xy: tuple[int, int] | None = None
+    size: tuple[int, int] | None = None
+    rotated: bool | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class TextureObservation:
+    page: str
+    declared_size: tuple[int, int]
+    actual_size: tuple[int, int]
+    size_matches: bool
+    region_bounds: tuple[RegionBounds, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class ResourceSet:
     skel_ref: FileRef
     atlas_ref: FileRef
@@ -35,6 +53,7 @@ class ResourceSet:
     pages: tuple[AtlasPage, ...]
     status: ResourceStatus
     diagnostics: tuple[str, ...] = ()
+    texture_observations: tuple[TextureObservation, ...] = ()
     # Header/static metadata only; no playback_verified or inferred animation names.
 
 
@@ -46,6 +65,10 @@ def png_size(raw):
     width, height = struct.unpack(">II", raw[16:24])
     if not (0 < width <= 32768 and 0 < height <= 32768):
         raise ValueError("PNG dimensions outside inspection limit")
+    depth, color, compression, filtering, interlace = raw[24:29]
+    allowed_depth = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+    if depth not in allowed_depth.get(color, ()) or compression != 0 or filtering != 0 or interlace not in (0, 1):
+        raise ValueError("invalid PNG IHDR format")
     return width, height
 
 
@@ -115,6 +138,34 @@ def spine_header_version(raw):
     return string()
 
 
+def region_bounds(page, actual_size):
+    """Observed rectangle bounds for explicit xy/size/rotate only; no UV/mesh inference."""
+    out = []
+    for name, properties in page.regions:
+        def one(key):
+            values = [value for k, value in properties if k == key]
+            if len(values) != 1:
+                raise ValueError("unknown geometry")
+            return values[0]
+        try:
+            xy = tuple(int(x.strip()) for x in one("xy").split(","))
+            size = tuple(int(x.strip()) for x in one("size").split(","))
+            rotation = one("rotate").casefold()
+            if len(xy) != 2 or len(size) != 2 or rotation not in ("true", "false"):
+                raise ValueError("unknown geometry")
+        except ValueError:
+            out.append(RegionBounds(name, "UNKNOWN"))
+            continue
+        rotated = rotation == "true"
+        width, height = size[::-1] if rotated else size
+        valid = min(xy) >= 0 and min(size) > 0
+        fits_declared = xy[0] + width <= page.size[0] and xy[1] + height <= page.size[1]
+        fits_actual = xy[0] + width <= actual_size[0] and xy[1] + height <= actual_size[1]
+        out.append(RegionBounds(name, "IN_BOUNDS" if valid and fits_declared and fits_actual else "OUT_OF_BOUNDS",
+            xy, size, rotated))
+    return tuple(out)
+
+
 def _verified(ref, raw):
     ref.require_exact()
     return isinstance(raw, bytes) and ref.exists is True and ref.fingerprint is not None and hashlib.sha256(raw).hexdigest() == ref.fingerprint.digest
@@ -125,8 +176,9 @@ def inspect_set(skel_ref, skel, atlas_ref, atlas, textures):
     textures = tuple(textures)
     refs = tuple(ref for ref, _ in textures)
     version, pages = None, ()
+    observations = []
     def result(status, why=()):
-        return ResourceSet(skel_ref, atlas_ref, refs, version, pages, status, why)
+        return ResourceSet(skel_ref, atlas_ref, refs, version, pages, status, why, tuple(observations))
     try:
         if skel_ref.source_id != atlas_ref.source_id or skel_ref.source != atlas_ref.source:
             return result(ResourceStatus.INVALID, ("mixed sources",))
@@ -151,8 +203,16 @@ def inspect_set(skel_ref, skel, atlas_ref, atlas, textures):
             ref, raw = by_path[str(parent / page.name)]
             if not _verified(ref, raw):
                 return result(ResourceStatus.INCOMPLETE, ("missing or stale texture",))
-            if png_size(raw) != page.size:
-                return result(ResourceStatus.INVALID, ("atlas/PNG size mismatch",))
+            actual_size = png_size(raw)
+            observations.append(TextureObservation(page.name, page.size, actual_size,
+                page.size == actual_size, region_bounds(page, actual_size)))
+        notes = []
+        if any(not item.size_matches for item in observations):
+            notes.append("atlas/PNG size mismatch; engine compatibility unknown")
+        if any(b.status == "OUT_OF_BOUNDS" for item in observations for b in item.region_bounds):
+            notes.append("explicit rectangle outside declared or actual bounds")
+        if notes:
+            return result(ResourceStatus.INCOMPLETE, tuple(notes))
         return result(ResourceStatus.METADATA_READY, ("static headers only; playback not verified",))
     except (ValueError, UnicodeError, struct.error):
         return result(ResourceStatus.INVALID, ("invalid or unsupported header/atlas",))

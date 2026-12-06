@@ -8,7 +8,7 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
@@ -46,6 +46,9 @@ def parse_darkest(text):
                 valid = False
                 break
             raw = m.group()
+            if m.end() < len(line) and not line[m.end()].isspace():
+                valid = False
+                break
             count += 1
             if count > MAX_TOKENS:
                 raise ValueError("token limit")
@@ -140,3 +143,18 @@ def parse_entry(scope, entry):
     except (OSError, ValueError):
         return ParseResult(entry.ref, entry.kind, None, PARSER_VERSION, ParseStatus.ERROR, b"", diagnostics=("read failure",))
     return parse_bytes(entry.ref, entry.kind, data, expected=entry.ref.fingerprint)
+
+
+def scalar_candidate(token):
+    """Lexical type hint only; callers retain original spelling and schema context."""
+    if token.quoted:
+        return "STRING", token.value
+    if token.value.casefold() in ("true", "false"):
+        return "BOOLEAN", token.value.casefold() == "true"
+    if re.fullmatch(r"[+-]?\d+(?:\.\d+)?%", token.value):
+        return "PERCENT", token.value
+    if re.fullmatch(r"[+-]?\d+", token.value):
+        return "INTEGER", token.value
+    if re.fullmatch(r"[+-]?(?:\d+\.\d*|\.\d+)", token.value):
+        return "DECIMAL", token.value
+    return "SYMBOL", token.value

@@ -31,16 +31,26 @@ def compare_manifest(declarations, entries, *, coverage_complete: bool):
         if _relative_path(path):
             key = path.casefold()
             counts[key] = counts.get(key, 0) + 1
+    entries = tuple(entries)
     inventory = {entry.ref.path: entry.size_bytes for entry in entries}
+    folded = {}
+    for p in inventory:
+        folded.setdefault(p.casefold(), []).append(p)
+    if len(inventory) != len(entries):
+        coverage_complete = False
     out, listed = [], set()
     for path, size in rows:
-        observed = inventory.get(path)
+        valid_path = _relative_path(path)
+        observed = inventory.get(path) if valid_path else None
         if not _relative_path(path) or type(size) is not int or size < 0:
             status = ManifestStatus.INVALID_ENTRY
         elif counts[path.casefold()] > 1:
             status = ManifestStatus.DUPLICATE_ENTRY
+        elif len(folded.get(path.casefold(), ())) > 1:
+            status = ManifestStatus.UNVERIFIED
         elif observed is None:
-            status = ManifestStatus.MISSING_ON_DISK if coverage_complete else ManifestStatus.UNVERIFIED
+            # Case variants are candidates, not a verified exact-path match.
+            status = ManifestStatus.MISSING_ON_DISK if coverage_complete and path.casefold() not in folded else ManifestStatus.UNVERIFIED
         else:
             status = ManifestStatus.MATCH_SIZE if size == observed else ManifestStatus.SIZE_MISMATCH
         if _relative_path(path):
