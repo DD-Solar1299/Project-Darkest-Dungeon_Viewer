@@ -109,6 +109,7 @@ class BuildLibraryPanel(QWidget):
         self.records.setCurrentIndex(pos)
         self.records.blockSignals(False)
         self.record_changed()
+        self.panel.refresh_compare_choices()
 
     def selected(self):
         value=self.records.currentData()

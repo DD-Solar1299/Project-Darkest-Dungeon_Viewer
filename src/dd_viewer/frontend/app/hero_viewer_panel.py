@@ -34,6 +34,7 @@ class HeroViewerPanel(QWidget):
         self.copy_dialog=None
         self.expected_file=None
         self.expected_related=None
+        self.expected_build=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -83,6 +84,10 @@ class HeroViewerPanel(QWidget):
         self.file_preview.setReadOnly(True)
         related_layout.addWidget(self.file_preview)
         self.tabs.addTab(related_page,"Related")
+        self.build_pane=QPlainTextEdit()
+        self.build_pane.setReadOnly(True)
+        self.tabs.insertTab(1,self.build_pane,"Build preview")
+        self.tabs.setTabEnabled(1,False)
         self.open_file.clicked.connect(self.read_file)
         self.import_file.clicked.connect(self.copy_file)
         self.files.currentIndexChanged.connect(self.file_changed)
@@ -194,6 +199,9 @@ class HeroViewerPanel(QWidget):
 
     def clear_snapshot(self):
         self.snapshot=None
+        self.expected_build=None
+        self.build_pane.clear()
+        self.tabs.setTabEnabled(self.tabs.indexOf(self.build_pane),False)
         for pane in self.panes.values():pane.clear()
         for combo in (self.skill,self.level,self.action,self.skin,self.files,self.effects):
             combo.blockSignals(True)
@@ -253,13 +261,14 @@ class HeroViewerPanel(QWidget):
         if self.select.isEnabled() and self.page is not None:
             self.open_exact(self.choices.currentData(),self.page.index_revision)
 
-    def open_exact(self,ref,revision):
+    def open_exact(self,ref,revision,build=None):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         self.clear_snapshot()
         self.stale=True
         self.expected=(ref,revision)
+        self.expected_build=build
         self.submit(ReadCommand(R.HERO_DETAIL,record_ref=ref,expected_index_revision=revision,
-            hero_language=self.language(),source_types=(ref.source,)),"detail")
+            hero_language=self.language(),source_types=SOURCE_TYPES if build is not None else (ref.source,),build_handoff=build),"detail")
 
     def completed(self,event,result):
         if event.task.operation_id!=self.task_id:
@@ -316,7 +325,7 @@ class HeroViewerPanel(QWidget):
                 self.shown_conditions=self.requested_conditions
                 self.picker_stale=self.shown_conditions!=self.conditions()
                 self.message=f"Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}"
-            elif op=="detail" and isinstance(result.data,StaticHeroViewer) and result.revision is not None and (result.data.detail.record.ref,result.revision.index_revision)==self.expected:
+            elif op=="detail" and isinstance(result.data,StaticHeroViewer) and result.revision is not None and (result.data.detail.record.ref,result.revision.index_revision)==self.expected and result.data.build_snapshot==self.expected_build:
                 self.snapshot=result.data
                 self.stale=False
                 self.message="PARTIAL / exact source snapshot"
@@ -364,7 +373,11 @@ class HeroViewerPanel(QWidget):
         self.skin_changed(remember=False)
         self.skill.addItem("Select skill",None)
         self.action.addItem("Select art action field",None)
+        build=v.build_snapshot
+        selected=set(build.selection.skill_refs) if build is not None else None
+        if build is not None:self.present_build(build)
         for skill in v.skills:
+            if selected is not None and not any(level.record_ref in selected for level in skill.levels):continue
             loc=skill.localized_name
             label=loc.entries[0].text if loc is not None and loc.status.value=="OK" and len(loc.entries)==1 else skill.data_id
             self.skill.addItem(f"{label} | {skill.data_id} | {skill.kind} | {skill.status}",skill)
@@ -374,7 +387,28 @@ class HeroViewerPanel(QWidget):
             # Equipment nodes are available as raw observations, not computed ranks.
             eq=[self.fields(n) for n in v.projection.info_nodes if n.name in ("weapon","armour")]
             self.panes["Basic"].appendPlainText("\n\nEquipment raw fields:\n"+"\n".join(eq))
+        if build is not None and self.skill.count()>1:self.skill.setCurrentIndex(1)
         self.skill_changed()
+
+    def present_build(self,build):
+        lines=[f"Virtual Build | {build.hero_ref.data_id} | index {build.index_revision} | input generation {build.selection.generation}",
+            f"Mode {build.mode} | direct mode {build.selection.direct_mode} | Resolve {build.selection.resolve_level}",
+            "Final calculation UNKNOWN; execution BLOCKED; no writeback"]
+        for stat in build.stats:
+            lines.append(f"{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else 'NOT_ENTERED'}")
+        for skill in build.skills:
+            for level in skill.levels:
+                if level.record_ref is None or level.record_ref not in build.selection.skill_refs:continue
+                lines.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
+                for key,obs in (("Launch",level.launch),("Target",level.target)):
+                    lines.append(f"  {key}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}")
+        for ref in (build.selection.weapon,build.selection.armour,*build.selection.modifiers):
+            if ref is not None:lines.append(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}")
+        lines.append("Active effects: "+build.active_effects_status)
+        self.build_pane.setPlainText('\n'.join(lines))
+        index=self.tabs.indexOf(self.build_pane)
+        self.tabs.setTabEnabled(index,True)
+        self.tabs.setCurrentIndex(index)
 
     def file_changed(self,*_):
         self.file_preview.clear()
@@ -457,6 +491,7 @@ class HeroViewerPanel(QWidget):
         if skill is not None:
             self.level.addItem("Select level",None)
             for value in skill.levels:
+                if self.snapshot is not None and self.snapshot.build_snapshot is not None and value.record_ref not in self.snapshot.build_snapshot.selection.skill_refs:continue
                 self.level.addItem(f"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}",value)
             if self.level.count()>1:self.level.setCurrentIndex(1)
         self.level.blockSignals(False)

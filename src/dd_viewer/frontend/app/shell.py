@@ -506,6 +506,19 @@ class AppShell(QMainWindow):
             self.hero_viewer_panel.open_exact(ref,index_revision)
         return result
 
+    def open_build_viewer(self,snapshot):
+        from dd_viewer.shared.models.hero_build import BuildSnapshot
+        if (not isinstance(snapshot,BuildSnapshot) or self.hero_build_panel is None or
+            self.hero_build_panel.snapshot!=snapshot or self.hero_build_panel.stale or
+            not self.hero_build_panel.send_viewer.isEnabled() or self.hero_viewer_panel is None or
+            not self.bridge.accepting or self.hero_viewer_panel.task_id is not None):
+            return RouteResolution("hero.viewer",False,"build_handoff_unavailable")
+        resolution=self.state.service.resolve_record(snapshot.hero_ref,"hero.viewer")
+        if not resolution.supported:return resolution
+        result=self.open_route("hero.viewer")
+        if result.supported:self.hero_viewer_panel.open_exact(snapshot.hero_ref,snapshot.index_revision,build=snapshot)
+        return result
+
     def open_hero_build(self,ref,index_revision):
         resolution=self.state.service.resolve_record(ref,"hero.build")
         if not resolution.supported or self.hero_build_panel is None or not self.bridge.accepting:return resolution
