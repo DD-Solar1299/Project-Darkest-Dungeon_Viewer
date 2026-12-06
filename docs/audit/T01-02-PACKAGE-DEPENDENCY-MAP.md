@@ -1,7 +1,7 @@
 # T01-02 — package and dependency execution specification v0.1
 2026-12-06 KST. DESIGN_WORK_COMPLETE / ACTUAL_IMPORT_DISPATCH_TESTS NOT_RUN.
 Sources: [PLAN-02-03](https://app.notion.com/p/42cc68f5db4c8179ab63ccd03a317b53), [PLAN-02-04](https://app.notion.com/p/42cc68f5db4c81caa96ae875a181ecb7), [PLAN-02-10](https://app.notion.com/p/42dc68f5db4c8141b90af7b4fec43202), [T01-01](T01-01-CODE-INVENTORY.md), [ENV-06](../architecture/ENV-06-LAYOUT.md). Product main unchanged f690cfc6a140fcba535ce1736ae03bd869b7f49b. 
-Actual main files are identified in column 4; target path candidates are relative to src/dd_viewer/ and NOT new approved design/class counts. The proposed I11 physical path is a candidate under ENV06 app_config; use app_config/store.py if it satisfies adapter separation, do not create both. I12 worker/logging and D03 pure policy locations are candidates to be finalized during scoped implementation. No bulk empty directory creation. S01 external, X01 split for checks. Existing approved 40/97 logical architecture copied exactly; static check of reconstructed rows: {"nodes":40,"edges":97,"unique":97,"cycles":0,"unknown":0}.
+Actual main files are identified in column 4; target path candidates are relative to src/dd_viewer/ and NOT new approved design/class counts. I11 adapter and I12 worker/logging physical names are candidates inside backend; app_config/ holds configuration, not a second store. D03 pure policy candidate is backend/validation/ (IO-free) per PLAN-02-05; D02 rule candidate backend/relations/ (pure), with shared model definitions only in shared/models/. No bulk empty directory creation. S01 external, X01 split for checks. Existing approved 40/97 logical architecture copied exactly; static check of reconstructed rows: {"nodes":40,"edges":97,"unique":97,"cycles":0,"unknown":0}.
 
 | ID | Role | Target package candidate | Existing main | Direct allowlist (maximum) |
 |---|---|---|---|---|
@@ -28,8 +28,8 @@ Actual main files are identified in column 4; target path candidates are relativ
 | A18 | DocumentExportService | backend/export/document_service.py | none | A06 I10 |
 | A19 | DiagnosticsService | backend/services/common/diagnostics.py | none | I12 |
 | D01 | Entity / Identity | shared/models/ | backend/models/data_record.py, file_ref.py, hero.py partial | none |
-| D02 | Relation / Evidence | shared/models/relation.py | backend/models/relation.py partial | D01 |
-| D03 | Game Rules / Validation Policy | shared/policies/ | none | D01 D02 |
+| D02 | Relation / Evidence | shared/models/relation.py, backend/relations/ (pure rule) | backend/models/relation.py partial | D01 |
+| D03 | Game Rules / Validation Policy | backend/validation/policy.py (pure) | none | D01 D02 |
 | I01 | Discovery | backend/discovery/ | backend/discovery/source_discovery.py partial | S01 |
 | I02 | Scanner | backend/discovery/scanner.py | none | S01 |
 | I03 | Parser | backend/parser/ | backend/parser/loader.py partial; darkest_parser.py stub | S01 |
@@ -40,7 +40,7 @@ Actual main files are identified in column 4; target path candidates are relativ
 | I08 | Workspace Adapter | backend/workspace/adapter.py | none; ImportResult in service | D01 |
 | I09 | Mod Export Adapter | backend/export/mod_adapter.py | none | D01 |
 | I10 | Document Writer | backend/export/document_writer.py | none | none |
-| I11 | Settings / Favorite Store | backend/app_config/store.py (candidate; app_config/ config separated) | none | none |
+| I11 | Settings / Favorite Store | backend/settings/store.py (candidate; app_config/ config separated) | none | none |
 | I12 | Worker / Logging | backend/worker/, backend/diagnostics/ | none | none |
 | I13 | MCP Adapter | backend/mcp/ | none | A01 A02 A04 A05 A06 A07 A08 A12 A13 A14 A15 A16 A17 A18 A19 |
 | S01 | Data Sources | external read-only resource (not package) | outside repository | none |
