@@ -2389,3 +2389,37 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | CSET-022 | V2 | R001 | v1.0 |
 | CSET-023 | V2 | R001 | v1.0 |
 | CSET-024 | V2 | R001 | v1.0 |
+
+### Phase E-03-1 — V1 Hero Build approved clause revision subset (2026-12-06)
+
+[Immutable Hero Build revision pins](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ceaeec6e16df12139213d3dfb9b3904b48cd3e6f/docs/architecture/INV-FIX-16_V1_E03-1_Hero_Build_Approved_Clause_Pins.json) — blob `5ff10ac2eb7fa1a990cf76830293c6d9bddc9a0a`. Existing Confirmed v1.0 source directly reread: explicit 2026-12-02 feature/priority approval, V1 baseline source link and 27 prior source-row matches verified. Formal management R001: HB-001~010 (10), HB-U01~05 (5), SM-001~012 (12). Priority P0 7/P1 8/P2 12 unchanged; SM P2 is not promoted to mandatory V1 P0. Latest 2026-12-06 HB-U03 DEC-01~03 and 2026-12-05 HERO-010 overlays preserved. HERO common five crosswalk IDs not approved by this source, historical HB-011 not revived. Cumulative E03 formal pins 86 (V1 62/V2 24), not a final function denominator. BL-R04 PARTIAL; next approved source domain verification. No new policy or scope, no code change or product test.
+
+| ID | Product scope | Formal revision | Priority |
+| --- | --- | --- | --- |
+| HB-001 | V1 | R001 | P0 |
+| HB-002 | V1 | R001 | P0 |
+| HB-003 | V1 | R001 | P0 |
+| HB-004 | V1 | R001 | P0 |
+| HB-005 | V1 | R001 | P0 |
+| HB-006 | V1 | R001 | P0 |
+| HB-007 | V1 | R001 | P1 |
+| HB-008 | V1 | R001 | P1 |
+| HB-009 | V1 | R001 | P0 |
+| HB-010 | V1 | R001 | P1 |
+| HB-U01 | V1 | R001 | P1 |
+| HB-U02 | V1 | R001 | P1 |
+| HB-U03 | V1 | R001 | P1 |
+| HB-U04 | V1 | R001 | P1 |
+| HB-U05 | V1 | R001 | P1 |
+| SM-001 | V1 | R001 | P2 |
+| SM-002 | V1 | R001 | P2 |
+| SM-003 | V1 | R001 | P2 |
+| SM-004 | V1 | R001 | P2 |
+| SM-005 | V1 | R001 | P2 |
+| SM-006 | V1 | R001 | P2 |
+| SM-007 | V1 | R001 | P2 |
+| SM-008 | V1 | R001 | P2 |
+| SM-009 | V1 | R001 | P2 |
+| SM-010 | V1 | R001 | P2 |
+| SM-011 | V1 | R001 | P2 |
+| SM-012 | V1 | R001 | P2 |
