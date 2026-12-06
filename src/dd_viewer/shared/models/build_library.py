@@ -29,7 +29,7 @@ class UserHeroMetadata:
     def __post_init__(self):
         exact(self.hero_ref,"hero_class")
         for roles in (self.primary,self.secondary):
-            if type(roles) is not tuple or any(r not in ROLES for r in roles) or len(set(roles))!=len(roles):
+            if type(roles) is not tuple or any(not isinstance(r,str) or r not in ROLES for r in roles) or len(set(roles))!=len(roles):
                 raise ValueError("known distinct roles required")
         if set(self.primary)&set(self.secondary):raise ValueError("role cannot be primary and secondary")
         if type(self.recommended_ranks) is not tuple or any(type(n) is not int or not 1<=n<=4 for n in self.recommended_ranks) or len(set(self.recommended_ranks))!=len(self.recommended_ranks):

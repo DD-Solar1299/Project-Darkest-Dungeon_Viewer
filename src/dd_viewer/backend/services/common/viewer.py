@@ -263,6 +263,8 @@ class ViewerService:
         for target in refs:
             if cancelled():return Result(ResultStatus.CANCELLED)
             observed=self._index.get_record(target,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+            if observed.revision!=revision:
+                return failure(ErrorCode.STALE_REVISION,"build.restore_index_changed",observed.revision)
             if observed.status is not ResultStatus.OK:
                 reason=observed.errors[0].message_key if observed.errors else "STALE_OR_UNKNOWN"
                 if not any(x.ref==target for x in issues):issues.append(ReferenceIssue(target,reason))
@@ -271,6 +273,7 @@ class ViewerService:
             checked=self.get_hero_build(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
                 language=language,reference=reference,selection=selection,cancelled=cancelled)
             if checked.status is ResultStatus.CANCELLED:return checked
+            if checked.revision!=revision:return failure(ErrorCode.STALE_REVISION,"build.restore_index_changed",checked.revision)
             if checked.status in (ResultStatus.OK,ResultStatus.PARTIAL):
                 snapshot=checked.data
             else:issues.append(ReferenceIssue(ref,"BUILD_CONTEXT_UNVERIFIED"))
