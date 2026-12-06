@@ -78,5 +78,10 @@ class RouteRegistry:
     def resolve_record(self,ref,capability):
         if not isinstance(ref,RecordRef):
             raise TypeError("exact record required")
-        # No record destination is available in this slice. Never guess from data_id.
+        if capability in ("hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"):
+            if ref.entity_type!="hero_class" or ref.record_revision is None:
+                return RouteResolution(capability,False,"exact_hero_record_required",ref)
+            # Menu readiness is not a record destination contract. Explicitly
+            # preserve the intended destination and exact target until implemented.
+            return RouteResolution(capability,False,"record_route_not_implemented",ref)
         return RouteResolution(None,False,"record_route_not_implemented",ref)

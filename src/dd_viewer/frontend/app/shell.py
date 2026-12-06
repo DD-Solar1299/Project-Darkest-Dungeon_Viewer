@@ -486,7 +486,7 @@ class AppShell(QMainWindow):
             if not self.preference_panel.can_leave():
                 return RouteResolution(key,False,'settings_dirty')
         previous=self.state.active_route
-        context=self.read_panel.capture_return_context() if self.read_panel is not None else None
+        context=self.hero_list_panel.capture_return_context() if previous=='hero.list' and self.hero_list_panel is not None else (self.read_panel.capture_return_context() if self.read_panel is not None else None)
         result=self.state.navigate(key,context)
         if result.supported:
             if self.read_panel is not None and previous!=self.state.active_route:
@@ -510,6 +510,8 @@ class AppShell(QMainWindow):
             self.notice.clear()
             if self.read_panel is not None:
                 self.read_panel.restore_return_context(self.state.restored_context)
+            if self.hero_list_panel is not None and self.state.active_route=='hero.list':
+                self.hero_list_panel.restore_return_context(self.state.restored_context)
         self.back_button.setEnabled(bool(self.state.history))
 
 
