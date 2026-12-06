@@ -49,7 +49,7 @@ def normalize_content(result):
                     if not identity(member):raise ValueError("unsupported recruit class reference")
                     target=f"{span}.data[{j}].string_data"
                     claims.append(ReferenceClaim("hero_class",member,ev(member,target)))
-                    recruit.append((member,values["type"],values.get("number_data"),target))
+                    recruit.append((member,values["type"],project(values.get("number_data")),target))
             raw=project(row)
             out.append(RecordCandidate(RecordKey(result.ref.source_id,kind,key,result.ref.path),result.ref,raw,
                 {"definition":raw,"members":members,"recruit_claims":tuple(recruit),"span":span,"coverage":coverage},
