@@ -1440,3 +1440,97 @@ See [responsibility matrix](PLAN-01-RESIDUAL-RESPONSIBILITY-MATRIX.md): 24 group
 | REQ-HERO-100 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) Drop 대상 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
 | REQ-HERO-101 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 서비스 분리 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
 | REQ-HERO-102 | HISTORICAL_DEFINED_CLAUSE | [Confirmed Phase1](https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d) 충돌 처리 | [조항별 AC·TV](PLAN-01-LEGACY-VIEWER-33-CLAUSES.md) | NOT_RUN |
+
+## Hybrid inventory — V3 RC2 review registration (2026-12-06)
+
+User decision: common contracts first, then domain review; reconstruction delegated within approved scope, scope/policy changes require user approval; register REVIEW before confirmation. Single logical master with linked version manifests and change sets. Existing rows, IDs, approvals, V1/V2 scope, and NOT_RUN evidence remain unchanged. No independent V3 inventory. Snapshot pointers do not constitute approved requirement revisions.
+
+### Review snapshot links
+
+- [V3 Baseline Manifest RC2](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0d9dc1058e0f34123ef760032e936f2c09d7aec3/docs/architecture/INV-PLAN-09_V3_Baseline_Manifest_RC2.json) — 259 requirements, 359 AC, 136 TV; REVIEW_READY.
+- [V3 AC-TV Change Set RC2](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e1fe41eeb80e020c3e4523378c8a29c0fd7f3904/docs/architecture/INV-PLAN-08_V3_AC-TV_ChangeSet_RC2.json) — REVIEW; 537 active and 2 deferred AC-TV candidate edges; semantic approval pending.
+- Base inventory prior blob: `52cae1a84317606872804ecd887b9cbcf980ee4c`. Existing V1/V2 detailed revisions are not pinned by this registration.
+
+### V2 missing ID references — review registration
+
+The following references are linked into the master inventory. Source status is preserved verbatim; group evidence does not establish individual definitions. All rows are REVIEW, revision unassigned. Template references are document contracts, not independent features.
+
+| ID | Entity type | Source status | Source | Target | Registration | Revision |
+| --- | --- | --- | --- | --- | --- | --- |
+| CUR-008 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CUR-009 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DUN-001 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DUN-002 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DUN-003 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DUN-004 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| INT-001 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| INT-002 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| INT-003 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-001 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-002 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-003 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-004 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-005 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| HAM-006 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| BUILD-001 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| BUILD-002 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| BUILD-003 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_TEXT | [Source](https://app.notion.com/p/418c68f5db4c81d49b6fe6d3dce59b15) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-001 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-002 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-003 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-004 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-005 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-006 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-007 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-008 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-009 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-010 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| MINT-011 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_TITLE | [Source](https://app.notion.com/p/42cc68f5db4c817a829ce7e2fcdc9d80) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-01 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-02 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-03 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-04 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-05 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-06 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| CREATE-07 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81c18e6cd91993b40f3e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-01 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-02 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-03 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-04 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-05 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-06 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| LOCALIZE-07 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b182d4c948dd9ce613) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-001 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-002 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-003 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-004 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-005 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-006 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| DOC-007 | REQUIREMENT_OR_REFERENCE_PENDING | GROUP_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81f3860cf3be4f00084f) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-CUR-011 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_POLICY | [Source](https://app.notion.com/p/42dc68f5db4c813e8056d32c8c57e33e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-CUR-012 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_POLICY | [Source](https://app.notion.com/p/42dc68f5db4c813e8056d32c8c57e33e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-CUR-013 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_POLICY | [Source](https://app.notion.com/p/42dc68f5db4c813e8056d32c8c57e33e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-CUR-014 | REQUIREMENT_OR_REFERENCE_PENDING | INDIVIDUAL_POLICY | [Source](https://app.notion.com/p/42dc68f5db4c813e8056d32c8c57e33e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-HERO-001 | DOCUMENT_TEMPLATE_REFERENCE | BASELINE_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81b3a187ce361faff101) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-MON-001 | DOCUMENT_TEMPLATE_REFERENCE | BASELINE_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c816d8605e7e77286899e) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-DUN-001 | DOCUMENT_TEMPLATE_REFERENCE | BASELINE_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81a394f8f7ebbfcf9fde) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-HAM-001 | DOCUMENT_TEMPLATE_REFERENCE | BASELINE_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81afb6e6f5174b56d2bf) | V2 | REVIEW_LINKED | UNASSIGNED |
+| EXP-CDX-001 | DOCUMENT_TEMPLATE_REFERENCE | BASELINE_REFERENCE | [Source](https://app.notion.com/p/42dc68f5db4c81a0a97dca474ddbdab3) | V2 | REVIEW_LINKED | UNASSIGNED |
+
+### Outstanding issue register
+
+| Issue | Scope | Status | Blocking condition |
+| --- | --- | --- | --- |
+| BL-R01 | 259개 개별 요구사항의 정식 Revision 및 원문/재작성 정의 등록 | OPEN | FULL_DETAILED_BASELINE_CONFIRMATION |
+| BL-R02 | COM 13개 우선순위 원문 미확보; MA-012/MTL-006 내부 우선순위 CL-V3-07 우선 | OPEN | PRIORITY_ASSIGNMENT_NOT_SCOPE |
+| BL-R03 | 359개 재작성 AC 및 136개 TV 후보 세부 승인/원문 대응 | REVIEW | FULL_DETAILED_BASELINE_CONFIRMATION |
+| BL-R04 | V1/V2 기준선 개별 Revision 및 V2 미등록 54 ID/5 템플릿 실제 연결 | OPEN | FULL_MASTER_INVENTORY_SYNC_CLAIM |
+| BL-R05 | 82개 검토 후보 개별 해결 증거 및 의미상 중복 전수 검사 | PARTIAL | FINAL_MERGE_ASSERTION |
+| BL-R06 | 기술 검증 및 권리 OPEN; 실제 Windows·DD1 검증 미실행 | OPEN | AFFECTED_FEATURE_ACCEPTANCE_AND_APPLY_EXPORT |
+| BL-R07 | 기존 GitHub 추적 브랜치의 최신 관리 위치/commit 확정 및 Notion/GitHub 동기화 | NOT_DONE | SYNC_COMPLETION |
+
+BL-R04: reference registration completed by this appendix; individual definitions and approved revisions remain open. BL-R07: GitHub registration subject to readback, Notion cross-link pending at time of this commit. BL-R05: 82 issues' direction approved, individual resolution evidence not recovered; do not mark CLOSED. BL-R06: seven existing risks and external rights remain OPEN, affected feature acceptance/apply/export gated.
+
+### Review workflow
+
+FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06–12: source recovery/reconstruction, semantic relationship decision, AC/TV adequacy and blocking scope, revision assignment, change-only validation. FIX-13 actual technical verification remains Plan/Verify. Existing V1 development continues without waiting for V3. No automatic promotion of REVIEW to Confirmed.
