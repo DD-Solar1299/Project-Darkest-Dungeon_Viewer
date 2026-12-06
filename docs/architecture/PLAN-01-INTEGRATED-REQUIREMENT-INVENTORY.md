@@ -3851,3 +3851,5 @@ V6 final management sync — CLOSED_FINAL_MANAGEMENT_SYNC. [Immutable sync evide
 | M03 | APPROVED_GROUP_SCOPE_AND_CSET012_R002_FONT_DETAIL |
 | M04 | APPROVED_REUSE_NO_REVISION |
 | M05 | APPROVED_REUSE_NO_REVISION |
+
+CR-V2-MEDIA-001 R002 management sync — CLOSED_MANAGEMENT_SYNC. [Immutable readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/66461b2a17bc03606667086718d60031561a0a82/docs/architecture/INV-V2-CR-MEDIA-001_R002_Sync_Check.json) — blob `4ae09c1d0e015e5aadb7585cf083ed73e5e2df4b`. Notion 5/5 links and approval, M01–05 dispositions, CSET-012 R002 supplemental requirement/acceptance conditions, 10 cinematic Plan choices, 5 MT scenario source rows and appended inventory verified. CV-11 individual original remains unavailable; no fabricated revision or new formal IDs. All actual product/game tests NOT_RUN; technical and rights gates OPEN. V1 priority and existing baseline scopes preserved; no code/main changes.
