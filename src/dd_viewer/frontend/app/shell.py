@@ -499,6 +499,8 @@ class AppShell(QMainWindow):
         return result
 
     def open_route(self,key):
+        if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
+            return RouteResolution(key,False,'hero_copy_dialog_open')
         if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:
             if not self.preference_panel.can_leave():
                 return RouteResolution(key,False,'settings_dirty')
@@ -518,6 +520,8 @@ class AppShell(QMainWindow):
         return result
 
     def go_back(self):
+        if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
+            return
         if self.state.active_route=='settings' and self.state.history and self.preference_panel is not None and not self.preference_panel.can_leave():
             return
         if self.state.back():
@@ -533,6 +537,9 @@ class AppShell(QMainWindow):
 
 
     def closeEvent(self,event):
+        if self.hero_viewer_panel is not None and self.hero_viewer_panel.copy_dialog is not None:
+            event.ignore()
+            return
         if self.preference_panel is not None and not self.preference_panel.can_leave():
             event.ignore()
             return

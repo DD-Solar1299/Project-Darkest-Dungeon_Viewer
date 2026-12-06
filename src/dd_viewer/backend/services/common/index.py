@@ -182,6 +182,9 @@ class IndexService:
                     context=level.info_ref.path+"#level:"+token.value
                     raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in level.node.fields)
                     ref=self._store.hero_skill_record(level.info_ref,skill.kind,skill.data_id,context,raw)
+                elif skill.kind=="combat_move_skill" and len(skill.levels)==1 and level.level_status=="MISSING":
+                    raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in level.node.fields)
+                    ref=self._store.hero_skill_record(level.info_ref,skill.kind,skill.data_id,level.info_ref.path+"#no_level",raw)
                 levels.append(replace(level,record_ref=ref,binding_status="EXACT" if ref else "UNBOUND"))
             skills.append(replace(skill,levels=tuple(levels)))
         return tuple(skills)

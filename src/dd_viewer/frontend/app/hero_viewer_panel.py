@@ -270,7 +270,7 @@ class HeroViewerPanel(QWidget):
             return
         self.task_id=None
         op,self.operation=self.operation,None
-        if not self.active or self.requested_language!=self.language():
+        if op!='copy' and (not self.active or self.requested_language!=self.language()):
             self.update_buttons()
             return
         self.loaded_language=self.requested_language
@@ -287,7 +287,8 @@ class HeroViewerPanel(QWidget):
                 raw.setPlainText(f"{result.data.record.ref.data_id} | {result.data.record.ref.record_id}\n"+"\n".join(f"{x.file_ref.path}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
                 layout.addWidget(raw)
                 dialog.resize(700,480)
-                dialog.exec()
+                dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
+                dialog.open()
             elif op=="copy" and self.copy_dialog is not None:
                 operation=self.copy_dialog.copy_panel.operation
                 self.copy_dialog.copy_panel.completed(result)
@@ -296,6 +297,9 @@ class HeroViewerPanel(QWidget):
             else:
                 self.message=result.errors[0].message_key if result.errors else "selection unavailable"
                 if op=="file":self.file_preview.setPlainText(self.message)
+                if result.status is ResultStatus.ERROR:
+                    self.stale=True
+                    self.picker_stale=True
             self.update_buttons()
             return
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):

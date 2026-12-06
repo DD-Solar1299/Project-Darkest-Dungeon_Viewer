@@ -157,10 +157,38 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert viewer.level.currentData().level==1 and viewer.skin.currentData()=="alpha_B"
         viewer.close_description()
         assert viewer.skill_text.isHidden() and not viewer.pin_description.isChecked()
+        assert viewer.level.currentData().record_ref is not None
+        viewer.tabs.setCurrentIndex(viewer.tabs.count()-1)
+        file=next(f for f in viewer.snapshot.context_files if f.path.endswith(".info.darkest"))
+        viewer.files.setCurrentIndex(viewer.files.findData(file))
+        viewer.open_file.click()
+        drain()
+        assert "id_index" in viewer.file_preview.toPlainText()
+        viewer.import_file.click()
+        drain()
+        dialog=viewer.copy_dialog
+        cp=dialog.copy_panel
+        assert cp.view.hero_scope=="SELECTED_FILE" and len(cp.view.sources)==1
+        cp.buttons["preview"].click()
+        drain()
+        assert cp.pending()
+        assert not shell.open_route("home").supported
+        cp.buttons["cancel"].click()
+        drain()
+        assert not cp.pending()
+        cp.buttons["back"].click()
+        drain()
+        assert viewer.copy_dialog is None
+        # Read-only viewer navigation remains source/index-bound. Copy session
+        # commands have no read revision, so an old list may be marked stale.
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list"
-        assert panel._card_dialog is None and panel.page is page and panel._selected==ref and not panel.stale
+        assert panel._card_dialog is None and panel.page is page and panel._selected==ref
+        if panel.stale:
+            panel.refresh.click()
+            drain()
+            page=panel.page
         action("hero_card_open").click()
         drain()
         fresh=panel._card_dialog
