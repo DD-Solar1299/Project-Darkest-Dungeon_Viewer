@@ -22,18 +22,62 @@ class ViewerService:
         self._relations=relations
         self._localization=localization
 
-    def get_data_list(self,query,*,allowed_sources):
+    def get_data_list(self,query,*,allowed_sources,cancelled=lambda:False):
         if not isinstance(query,Query):
             return failure(ErrorCode.INVALID_INPUT,"viewer.list_query")
         allowed=tuple(allowed_sources)
         if query.source_filter is not None and not set(query.source_filter)<=set(allowed):
             return failure(ErrorCode.ACCESS_DENIED,"viewer.scope_denied")
         scoped=replace(query,source_filter=allowed if query.source_filter is None else query.source_filter)
+        if scoped.scope=="hero_list":
+            return self.get_hero_list(scoped,cancelled=cancelled)
         if scoped.scope=="hero_candidates":
             return self.get_hero_candidates(scoped)
         return self._index.query(scoped)
 
-    def get_hero_candidates(self,query):
+    def get_hero_list(self,query,*,cancelled=lambda:False):
+        """Complete bounded candidate set, then A04 final match/order/page.
+        A10 preference snapshot supplied by P02; no A06→A10/A05 calls.
+        """
+        try:
+            self._index.validate_hero_list_query(query)
+        except (TypeError,ValueError):
+            return failure(ErrorCode.INVALID_INPUT,"hero.list_query_invalid")
+        rows=[]
+        cache={}
+        cursor=None
+        revision=None
+        complete=True
+        while True:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            candidate_query=Query("hero_candidates",query.language,source_filter=query.source_filter,
+                filters={"reference_language":query.filters["reference_language"]} if query.filters.get("reference_language") else {},
+                page_request=PageRequest(100,cursor))
+            result=self.get_hero_candidates(candidate_query,snapshot_cache=cache,include_search_names=True,cancelled=cancelled)
+            if result.status in (ResultStatus.ERROR,ResultStatus.CANCELLED):
+                return result
+            if revision is not None and revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.list_revision_changed",revision)
+            revision=result.revision
+            complete=complete and result.data.total is not None
+            rows.extend(result.data.items)
+            cursor=result.data.next_cursor
+            if len(rows)>1000 or (len(rows)==1000 and cursor is not None):
+                return failure(ErrorCode.UNSUPPORTED,"hero.list_candidate_budget_exceeded",revision)
+            if cursor is None:
+                break
+        result=self._index.finalize_hero_list(query,tuple(rows),expected_index_revision=revision.index_revision,complete=complete)
+        if result.status is ResultStatus.ERROR:
+            return result
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.game_semantics_unverified")
+        warnings=(warning,)
+        if result.data.total is None:
+            warnings+=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"hero.list_coverage_unknown"),)
+        return Result(ResultStatus.PARTIAL,result.data,warnings=warnings,revision=result.revision,
+            verification=Verification.UNVERIFIED)
+
+    def get_hero_candidates(self,query,*,snapshot_cache=None,include_search_names=False,cancelled=lambda:False):
         """A06 consumes A04's exact inventory and existing parsed projection.
         Missing class identity and localization binding are not silently inferred.
         """
@@ -42,6 +86,8 @@ class ViewerService:
             return result
         rows=[]
         for candidate in result.data.items:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
             projection=self._index.hero_projection(candidate.info_ref)
             if projection.revision!=result.revision:
                 return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
@@ -56,11 +102,23 @@ class ViewerService:
                 localized=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=record.ref.data_id)
                 if self._localization is not None:
                     localized,loc_revision=self._localization.resolve_hero_name(record,selected=query.language,
-                        reference=query.filters.get("reference_language"))
+                        reference=query.filters.get("reference_language"),snapshot_cache=snapshot_cache)
                     if loc_revision!=result.data.index_revision:
                         return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
                 display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else record.ref.data_id
-                item=replace(item,identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
+                names=[]
+                search_complete=include_search_names and self._localization is not None
+                if include_search_names and self._localization is not None:
+                    for language in dict.fromkeys((query.language,"english")):
+                        name,loc_revision=self._localization.resolve_hero_name(record,selected=language,
+                            snapshot_cache=snapshot_cache)
+                        if loc_revision!=result.data.index_revision:
+                            return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
+                        if name.status not in (LocalizationStatus.OK,LocalizationStatus.FALLBACK_ID,LocalizationStatus.MISSING):
+                            search_complete=False
+                        if name.status is LocalizationStatus.OK and len(name.entries)==1 and name.language==language.casefold():
+                            names.append(name.entries[0].text)
+                item=replace(item,search_complete=search_complete,search_names=tuple(dict.fromkeys(names)),identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
                     id_index=record.parsed_data["id_index"],stat_fields=record.parsed_data["stat_fields"],
                     localized=localized,localization_status=localized.status.value,display_name=display,evidence=record.evidence)
             rows.append(item)

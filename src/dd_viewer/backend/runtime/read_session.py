@@ -154,7 +154,7 @@ class LocalReadSession:
                 if op is ReadOperation.DETAIL:
                     result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
                 else:
-                    result=self._viewer.get_data_list(command.query,allowed_sources=ids)
+                    result=self._viewer.get_data_list(command.query,allowed_sources=ids,cancelled=cancelled)
                     if len(ids)!=len(scopes) and result.data is not None:
                         warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
                         page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
