@@ -71,7 +71,10 @@ class ViewerService:
         if result.status is ResultStatus.ERROR:
             return result
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.game_semantics_unverified")
-        return Result(ResultStatus.PARTIAL,result.data,warnings=(warning,),revision=result.revision,
+        warnings=(warning,)
+        if result.data.total is None:
+            warnings+=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"hero.list_coverage_unknown"),)
+        return Result(ResultStatus.PARTIAL,result.data,warnings=warnings,revision=result.revision,
             verification=Verification.UNVERIFIED)
 
     def get_hero_candidates(self,query,*,snapshot_cache=None,include_search_names=False,cancelled=lambda:False):
@@ -104,15 +107,18 @@ class ViewerService:
                         return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
                 display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else record.ref.data_id
                 names=[]
+                search_complete=include_search_names and self._localization is not None
                 if include_search_names and self._localization is not None:
                     for language in dict.fromkeys((query.language,"english")):
                         name,loc_revision=self._localization.resolve_hero_name(record,selected=language,
                             snapshot_cache=snapshot_cache)
                         if loc_revision!=result.data.index_revision:
                             return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
+                        if name.status not in (LocalizationStatus.OK,LocalizationStatus.FALLBACK_ID,LocalizationStatus.MISSING):
+                            search_complete=False
                         if name.status is LocalizationStatus.OK and len(name.entries)==1 and name.language==language.casefold():
                             names.append(name.entries[0].text)
-                item=replace(item,search_names=tuple(dict.fromkeys(names)),identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
+                item=replace(item,search_complete=search_complete,search_names=tuple(dict.fromkeys(names)),identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
                     id_index=record.parsed_data["id_index"],stat_fields=record.parsed_data["stat_fields"],
                     localized=localized,localization_status=localized.status.value,display_name=display,evidence=record.evidence)
             rows.append(item)

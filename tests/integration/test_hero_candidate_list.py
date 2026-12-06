@@ -47,14 +47,16 @@ def test_hero_candidates_scope_paging_and_raw_evidence(tmp_path):
 def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     from time import monotonic,sleep
     monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
-    from PySide6.QtWidgets import QApplication
-    from dd_viewer.bootstrap import READ_ROUTES
+    from PySide6.QtWidgets import QApplication,QPushButton
+    from dd_viewer.bootstrap import READ_ROUTES,create_preferences
+    from dd_viewer.shared.models.preferences import FavoriteKind
     from dd_viewer.backend.services.common.navigation import RouteRegistry
     from dd_viewer.frontend.app.shell import AppShell
     from dd_viewer.frontend.app.task_bridge import TaskBridge
     root=tmp_path/"mod"
-    (root/"heroes").mkdir(parents=True)
-    (root/"heroes"/"alpha.info.darkest").write_text("resistances: .stun 0%",encoding="utf-8")
+    folder=root/"heroes"/"alpha"
+    folder.mkdir(parents=True)
+    (folder/"alpha.info.darkest").write_text("id_index: .index 0\nresistances: .stun 0%",encoding="utf-8")
     def factory():
         s=create_read_session()
         def run(c): return s.execute(c,lambda:False)
@@ -64,7 +66,9 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         return s
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
-    shell=AppShell(RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list")),"test",bridge)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","favorites"))
+    favorites,settings=create_preferences(nav)
+    shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
     panel=shell.hero_list_panel
     shell.show()
     def drain():
@@ -82,6 +86,19 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.page is not None and panel.page.total==1 and not panel.stale
         assert panel.grid.count()==1
+        def action(name):
+            return panel.grid.itemAt(0).widget().findChild(QPushButton,name)
+        assert action("hero_pin").isEnabled()
+        action("hero_pin").click()
+        drain()
+        assert panel.page.items[0].pinned and len(favorites.snapshot().data.pins)==1
+        action("hero_favorite").click()
+        drain()
+        assert action("hero_favorite").text()=="★" and panel.page.items[0].pinned
+        assert len(favorites.list(FavoriteKind.RECORD).data)==1
+        action("hero_pin").click()
+        drain()
+        assert not panel.page.items[0].pinned and action("hero_favorite").text()=="★"
         panel.mode.setCurrentIndex(panel.mode.findData("horizontal"))
         assert panel.grid.count()==1
         shell.open_route("home")

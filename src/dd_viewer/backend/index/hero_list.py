@@ -107,6 +107,9 @@ def finalize(query,rows,*,index_revision,complete,instance_id):
         if not needle or any(needle in v.casefold() for v in values):
             selected.append(replace(row,pinned=ref is not None and identity(ref) in pinned,
                 registered_names=names))
+        elif needle and ref is not None and not row.search_complete:
+            # A missing match is not definitive when name coverage is unknown.
+            complete=False
     key=sort.removeprefix("-")
     desc=sort.startswith("-")
     # Missing metrics always last INSIDE each pin group. Fixed ascending tie order.

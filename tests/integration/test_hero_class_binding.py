@@ -42,6 +42,17 @@ def test_class_identity_stats_and_language(tmp_path):
         assert next(x for x in listing().items if x.candidate.info_ref.source_id==first.source_id).display_name=="First"
         # Unsupported/missing class-name data stays a distinct ID fallback.
         assert c.localized.entries and c.display_name==c.record_ref.data_id
+        # Final set keeps same DataID from different sources distinct; ambiguous
+        # localization cannot prove absence for an otherwise unmatched query.
+        from dd_viewer.shared.models.preferences import Pin
+        def full(text="",pins=()):
+            return run(ReadCommand(R.VIEW_LIST,query=Query("hero_list","koreana",text=text,
+                filters={"pins":pins},page_request=PageRequest(24)),source_types=(SourceType.LOCAL_MOD,))).data
+        pinned=full(pins=(Pin("hero.list",b.record_ref),))
+        assert pinned.total==3 and pinned.items[0].record_ref==b.record_ref
+        assert sum(row.pinned for row in pinned.items)==1
+        unmatched=full("nonexistent")
+        assert unmatched.total is None and unmatched.items==()
         old=a.record_ref
         file.write_text(file.read_text(encoding="utf-8").replace(".hp 33",".hp 34"),encoding="utf-8")
         assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK
