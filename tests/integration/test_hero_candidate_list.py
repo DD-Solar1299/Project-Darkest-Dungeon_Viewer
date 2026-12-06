@@ -56,7 +56,14 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     root=tmp_path/"mod"
     folder=root/"heroes"/"alpha"
     folder.mkdir(parents=True)
-    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1',encoding="utf-8")
+    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321',encoding="utf-8")
+    from struct import pack
+    import zlib
+    def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
+    for letter in ("A","B"):
+        skin=folder/("alpha_"+letter)
+        skin.mkdir()
+        (skin/"alpha_portrait_roster.png").write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b""))
     def factory():
         s=create_read_session()
         def run(c): return s.execute(c,lambda:False)
@@ -136,6 +143,20 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert shell.state.active_route=="hero.viewer" and viewer.snapshot.detail.record.ref==ref
         assert not viewer.stale and "Max HP: 33" in viewer.panes["Basic"].toPlainText()
         assert not viewer.extended.isEnabled()
+        assert viewer.skin.currentData()=="alpha_A" and not viewer.roster.pixmap().isNull()
+        viewer.skill.setCurrentIndex(1)
+        assert viewer.level.currentData().level==0 and viewer.level.currentData().launch.ranks==(1,2)
+        viewer.level.setCurrentIndex(2)
+        assert viewer.level.currentData().level==1 and viewer.level.currentData().target.faction=="ALLY"
+        viewer.hover.setChecked(False)
+        assert viewer.skill.toolTip()==""
+        viewer.description.click()
+        assert not viewer.skill_text.isHidden() and "@4321" in viewer.skill_text.toPlainText()
+        viewer.pin_description.setChecked(True)
+        viewer.skin.setCurrentIndex(viewer.skin.findData("alpha_B"))
+        assert viewer.level.currentData().level==1 and viewer.skin.currentData()=="alpha_B"
+        viewer.close_description()
+        assert viewer.skill_text.isHidden() and not viewer.pin_description.isChecked()
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list"

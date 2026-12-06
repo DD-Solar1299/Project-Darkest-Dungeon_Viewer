@@ -113,7 +113,7 @@ class HeroViewerPanel(QWidget):
         self.level.currentIndexChanged.connect(self.level_changed)
         self.skin.currentIndexChanged.connect(self.skin_changed)
         self.hover.toggled.connect(self.render_skill)
-        self.description.clicked.connect(lambda:self.skill_text.setVisible(not self.skill_text.isVisible()))
+        self.description.clicked.connect(self.toggle_description)
         self.pin_description.toggled.connect(lambda checked:self.skill_text.setVisible(checked))
         self._escape=QShortcut(QKeySequence('Esc'),self)
         self._escape.activated.connect(self.close_description)
@@ -148,8 +148,10 @@ class HeroViewerPanel(QWidget):
     def show_route(self,route):
         self.active=route=="hero.viewer"
         self.setVisible(self.active)
-        if not self.active and self.task_id is not None:
-            self.bridge.cancel(self.task_id)
+        if not self.active:
+            self.close_description()
+            if self.task_id is not None:
+                self.bridge.cancel(self.task_id)
         self.update_buttons()
 
     def conditions(self):
@@ -174,6 +176,7 @@ class HeroViewerPanel(QWidget):
         self.skill_text.clear()
         self.close_description()
         self.roster.clear()
+        for widget in (self.skill,self.level,self.action):widget.setToolTip('')
         self.paint_ranges(None)
         if self.image is not None:
             self.preview_row.removeWidget(self.image)
@@ -292,7 +295,7 @@ class HeroViewerPanel(QWidget):
                 self.skin.addItem(self.roster_icon(image),f"{skin_id} | {image.status}",skin_id)
             preferred=self.skin_selection.get(ref,v.images.default_skin_id)
             chosen=self.skin.findData(preferred)
-            self.skin.setCurrentIndex(max(0,chosen))
+            self.skin.setCurrentIndex(chosen if chosen>=0 else max(0,self.skin.findData(v.images.default_skin_id)))
         self.skin.blockSignals(False)
         self.skin_changed(remember=False)
         self.skill.addItem("Select skill",None)
@@ -315,6 +318,8 @@ class HeroViewerPanel(QWidget):
         if self.snapshot is None:return
         ref=self.snapshot.detail.record.ref
         key=self.skin.currentData()
+        if remember and key is None:
+            self.skin_selection.pop(ref,None)
         if remember and key is not None:
             # Session-only explicit selection, bound to exact versioned class.
             if len(self.skin_selection)>=1000 and ref not in self.skin_selection:self.skin_selection.clear()
@@ -326,6 +331,12 @@ class HeroViewerPanel(QWidget):
         self.roster.setToolTip(f"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}")
         # Never change skill or action when the portrait changes.
 
+    def toggle_description(self):
+        if not self.skill_text.isHidden():
+            self.close_description()
+        else:
+            self.skill_text.show()
+
     def close_description(self):
         self.pin_description.blockSignals(True)
         self.pin_description.setChecked(False)
@@ -334,6 +345,7 @@ class HeroViewerPanel(QWidget):
 
     def skill_changed(self,*_):
         skill=self.skill.currentData()
+        if not self.pin_description.isChecked():self.skill_text.hide()
         self.level.blockSignals(True)
         self.level.clear()
         if skill is not None:
@@ -354,12 +366,12 @@ class HeroViewerPanel(QWidget):
     def paint_ranges(self,value):
         for key,obs in (("Launch",value.launch if value else None),("Target",value.target if value else None)):
             for i,label in enumerate(self.rank_labels[key],1):
-                known=obs is not None and obs.status=="DOCUMENTED_STATIC"
+                known=obs is not None and value.level_status=="RAW_OBSERVED" and obs.status=="DOCUMENTED_STATIC"
                 active=known and i in obs.ranks
                 label.setText(str(i) if known else "?")
                 label.setStyleSheet("font-weight:bold; border:2px solid palette(highlight);" if active else "border:1px solid palette(mid);")
                 label.setToolTip(obs.status if obs else "UNKNOWN")
-        self.range_note.setText(f"{value.target.faction} / {value.target.selection} · static only" if value else "UNKNOWN")
+        self.range_note.setText(f"{value.target.faction} / {value.target.selection} · static only" if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
 
     def render_skill(self,*_):
         skill=self.skill.currentData()

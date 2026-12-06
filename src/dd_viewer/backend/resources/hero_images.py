@@ -54,8 +54,8 @@ def resolve(scope,record,inventory,*,complete,budget,roster_mode='metadata'):
         budget[0]-=len(raw)
         return HeroImage(role,"PNG_READY",file,dims,raw,palette=palette)
 
-    standing=image("STANDING",parent+"/"+key+"_standing.png",load=True)
-    header=image("GUILD_HEADER",parent+"/"+key+"_guild_header.png",load=True)
+    standing=image("STANDING",parent+"/"+key+"_standing.png",load=roster_mode!="default")
+    header=image("GUILD_HEADER",parent+"/"+key+"_guild_header.png",load=roster_mode!="default")
     pattern=re.compile(re.escape(parent+"/"+key+"_")+r"([A-Z])/"+re.escape(key+"_portrait_roster.png"))
     if roster_mode not in ("metadata","default","all"):
         raise ValueError("invalid roster mode")
