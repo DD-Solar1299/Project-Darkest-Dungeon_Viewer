@@ -56,7 +56,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     root=tmp_path/"mod"
     folder=root/"heroes"/"alpha"
     folder.mkdir(parents=True)
-    (folder/"alpha.info.darkest").write_text("id_index: .index 0\nresistances: .stun 0%",encoding="utf-8")
+    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1',encoding="utf-8")
     def factory():
         s=create_read_session()
         def run(c): return s.execute(c,lambda:False)
@@ -101,10 +101,48 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.page.items[0].pinned and action("hero_favorite").text()=="★"
         panel.mode.setCurrentIndex(panel.mode.findData("horizontal"))
         assert panel.grid.count()==1
+        # Open exact card through real P02/worker; keep list page and controls.
+        page=panel.page
+        ref=page.items[0].record_ref
+        action("hero_card_open").click()
+        drain()
+        card=panel._card_dialog
+        assert card is not None and card.initial_result.data.record.ref==ref
+        assert len(card.stats)==len(card.resistances)==8
+        assert card.stats["Max HP"].text()=="33" and card.stats["DMG"].text()=="6–12"
+        assert card.resistances["Stun"].text()=="0%" and card.resistances["Blight"].text()=="60%"
+        assert card.stats["SPD"].text()==card.stats["ACC"].text()==card.stats["Virtue Chance"].text()
+        assert all(not button.isEnabled() for button in card.destinations.values())
+        for key in card.destinations:
+            resolution=nav.resolve_record(ref,key)
+            assert not resolution.supported and resolution.target_ref==ref and resolution.route_id==key
+        card.background_toggle.setChecked(False)
+        assert card.background.isHidden() and card.name.font().bold()
+        card.name_toggle.setChecked(False)
+        assert not card.name.font().bold() and card.background.isHidden()
+        card.name_toggle.setChecked(True)
+        assert card.name.font().bold() and card.background_toggle.isChecked() and not card.background.isHidden()
+        card.image_toggle.setChecked(False)
+        card.path_toggle.setChecked(False)
+        assert card.image.isHidden() and card.path.isHidden() and not card.background.isHidden()
+        card.inspect.click()
+        assert card.stack.currentWidget() is card.inspector and card.inspector.result.data.record.ref==ref
+        card.inspector.close_button.click()
+        assert card.stack.currentWidget() is card.card_page and card.image.isHidden()
+        card.close_card.click()
+        drain()
+        assert panel._card_dialog is None and panel.page is page and panel._selected==ref and not panel.stale
+        action("hero_card_open").click()
+        drain()
+        fresh=panel._card_dialog
+        assert fresh is not None and fresh.image_toggle.isChecked() and fresh.path_toggle.isChecked()
+        fresh.close_card.click()
+        drain()
         shell.open_route("home")
         assert panel.isHidden()
         shell.go_back()
-        assert not panel.isHidden() and panel.page.total==1
+        assert not panel.isHidden() and panel.page is page and panel._selected==ref
+        assert panel.mode.currentData()=="horizontal" and not panel.stale
         panel.search.setText("absent")
         assert panel.stale
         panel.refresh.click()

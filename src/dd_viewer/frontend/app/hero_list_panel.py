@@ -1,5 +1,5 @@
 """P02 read-only hero file candidate screen. No parser, filesystem or database."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QScrollArea,QLabel,
     QPushButton,QComboBox,QLineEdit,QDialog,QPlainTextEdit)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation,SOURCE_TYPES
@@ -8,7 +8,8 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
-from dd_viewer.frontend.app.hero_image_preview import set_standing,header_label,standing_label
+from dd_viewer.frontend.app.hero_image_preview import set_standing
+from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -25,7 +26,14 @@ class HeroListPanel(QWidget):
         self._shown_language=None
         self._requested_pref_revision=0
         self._shown_pref_revision=None
-        self._card_actions=None
+        self._card_dialog=None
+        self._detail_task_id=None
+        self._detail_owner=None
+        self._requested_cursor=None
+        self._shown_cursor=None
+        self._requested_conditions=None
+        self._shown_conditions=None
+        self._selected=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -96,6 +104,8 @@ class HeroListPanel(QWidget):
 
     def show_route(self,route):
         self.active=route=="hero.list"
+        if not self.active and self._card_dialog is not None:
+            self._card_dialog.reject()
         self.setVisible(self.active)
         self.update_buttons()
 
@@ -116,6 +126,9 @@ class HeroListPanel(QWidget):
             w=self.grid.itemAt(i).widget()
             if w is not None: w.setEnabled(ready and not self.stale)
 
+    def conditions(self):
+        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData())
+
     def request(self,cursor):
         if not self.active or self.task_id is not None or not self.bridge.accepting:
             return
@@ -123,6 +136,8 @@ class HeroListPanel(QWidget):
         types=SOURCE_TYPES if source is None else (SourceType(source),)
         lang=self.game_language()
         self._requested_language=lang
+        self._requested_cursor=cursor
+        self._requested_conditions=self.conditions()
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
         snapshot=self.preference_snapshot()
         self._requested_pref_revision=snapshot.revision if snapshot else 0
@@ -141,9 +156,21 @@ class HeroListPanel(QWidget):
         self.render()
 
     def completed(self,event,result):
+        if event.task.operation_id==self._detail_task_id:
+            owner=self._detail_owner
+            self._detail_task_id=None
+            self._detail_owner=None
+            if owner is not None and owner is self._card_dialog and self.active:
+                owner.completed_detail(result)
+            elif result.status is ResultStatus.ERROR:
+                self.mark_card_stale(result.errors[0].message_key)
+            self.update_buttons()
+            return
         if event.task.operation_id!=self.task_id:
             if self.page is not None:
                 self.stale=True
+            if self._card_dialog is not None:
+                self._card_dialog.invalidate_snapshot('hero.list_snapshot_changed')
             self.render()
             return
         self.task_id=None
@@ -151,9 +178,14 @@ class HeroListPanel(QWidget):
             self.page=result.data
             self._items=self.page.items
             self._shown_language=self._requested_language
+            self._shown_cursor=self._requested_cursor
+            self._shown_conditions=self._requested_conditions
+            if self._selected is not None and not any(row.record_ref==self._selected for row in self._items):
+                self._selected=None
             self._shown_pref_revision=self._requested_pref_revision
             current=self.preference_snapshot()
-            self.stale=self._shown_language!=self.game_language() or self._shown_pref_revision!=(current.revision if current else 0)
+            self.stale=(self._shown_language!=self.game_language() or self._shown_pref_revision!=(current.revision if current else 0)
+                or self._shown_conditions!=self.conditions())
             self.error_key=None
         else:
             self.stale=True
@@ -220,6 +252,8 @@ class HeroListPanel(QWidget):
         for i,item in enumerate(self._items):
             c=item.candidate
             button=QPushButton((item.display_name or c.candidate_name).replace('&','&&')+"\n"+c.info_ref.source.value+"\n"+str(c.info_ref.source_id)[:8])
+            button.setObjectName('hero_card_open')
+            button.setProperty('selected_record',item.record_ref is not None and item.record_ref==self._selected)
             button.setMinimumSize(145,110)
             asset=item.images.standing if item.images else None
             available=set_standing(button,asset,stale=self.stale)
@@ -251,61 +285,95 @@ class HeroListPanel(QWidget):
         if self.mode.currentData()=="grid" and max(1,min(6,self.scroll.viewport().width()//155))!=self._columns:
             self.render_items()
 
-    def open_card(self,item):
-        if self.stale or not self.active or not self.bridge.accepting or item not in self._items:
+    def capture_return_context(self):
+        snapshot=self.preference_snapshot()
+        return HeroListReturnContext(self.search.text(),self.source.currentData(),self.order.currentData(),
+            self.mode.currentData(),self.reference.currentData(),self.game_language(),
+            snapshot.revision if snapshot else 0,self.page.index_revision if self.page else None,
+            self._shown_cursor,self._selected,self.scroll.verticalScrollBar().value(),
+            self.scroll.horizontalScrollBar().value())
+
+    def restore_return_context(self,context):
+        if not isinstance(context,HeroListReturnContext) or not self.active:
             return
-        c=item.candidate
-        dialog=QDialog(self)
-        dialog.setWindowTitle(self.t("영웅 파일 후보 상세","Hero file candidate detail"))
-        dialog.resize(720,470)
-        layout=QVBoxLayout(dialog)
-        images=item.images
-        image_row=QHBoxLayout()
-        image_row.addWidget(standing_label(images.standing if images else None,self.t('공통 대체 이미지 · Standing 없음 또는 렌더 차단','Placeholder · standing unavailable or rendering blocked')))
-        image_row.addWidget(header_label(images.guild_header if images else None,self.t('기본 배경 · Guild Header 미지원/누락','Default background · Guild Header unavailable')),1)
-        layout.addLayout(image_row)
-        text=QPlainTextEdit()
-        text.setReadOnly(True)
-        lines=[item.display_name or c.candidate_name,item.identity_status,str(c.info_ref.source_id),c.info_ref.path,
-            c.info_ref.fingerprint.digest,f"source revision {c.source_revision}",item.observation_status,
-            f"Localization: {item.localization_status}",
-            self.t("원문 저항 필드 (정규화 전)","Raw resistance fields (not normalized)")]
-        if item.record_ref is not None:
-            lines.extend([f"DataID: {item.record_ref.data_id}",f"RecordID: {item.record_ref.record_id} / rev {item.record_ref.record_revision}",f"id_index: {item.id_index}"])
-            if item.localized is not None:
-                lines.append(f"Language: {item.localized.language} / fallback {item.localized.fallback_step}")
-            lines.append(self.t("0단계 장비 원문 — 게임 계산 전","Rank-zero equipment fields — before game computation"))
-            for label,field,values,unit,status in item.stat_fields:
-                lines.append(f"{label}: {' / '.join(values) if values else '—'} [{field}; {unit}; {status}]")
-        for field in item.resistance_fields:
-            values=" | ".join(" ".join(t.raw for t in x.values) for x in field.fields)
-            lines.append(f"{field.name}: {values or '—'} ({field.status})")
-        if images is not None:
-            lines.append(f'Standing: {images.standing.status} | render: {images.render_status}')
-            lines.append(f'Guild Header: {images.guild_header.status}')
-            lines.append(self.t('Roster Portrait (Dropdown 전용, 목록/카드 이미지로 사용 안 함)','Roster Portrait (Dropdown only, not used in list/card)'))
-            lines.extend(f'{portrait.palette}: {portrait.status} | {portrait.ref.path if portrait.ref else "—"}' for portrait in images.roster)
-        if item.registered_names:
-            lines.append(self.t("사용자 등록 검색명: ","Registered search names: ")+ " / ".join(item.registered_names))
-        lines.append(self.t("전용 Viewer/Copy: 후속 연동","Domain Viewer/Copy: pending integration"))
-        text.setPlainText("\n".join(lines))
-        layout.addWidget(text)
-        actions=QHBoxLayout()
-        pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
-        fav=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
-        enabled=item.record_ref is not None and self.shell.favorites is not None
-        pin.setEnabled(enabled)
-        fav.setEnabled(enabled)
-        def change(action):
-            # Close the old snapshot modal before refreshing the full list.
-            dialog.accept()
-            action(item)
-        pin.clicked.connect(lambda:change(self.toggle_pin))
-        fav.clicked.connect(lambda:change(self.toggle_record_favorite))
-        actions.addWidget(pin)
-        actions.addWidget(fav)
-        layout.addLayout(actions)
-        close=QPushButton(self.t("닫기","Close"))
-        close.clicked.connect(dialog.accept)
-        layout.addWidget(close)
-        dialog.exec()
+        for combo,value in ((self.source,context.source),(self.order,context.sort),(self.mode,context.mode),
+                            (self.reference,context.reference)):
+            combo.blockSignals(True)
+            combo.setCurrentIndex(max(0,combo.findData(value)))
+            combo.blockSignals(False)
+        self.search.blockSignals(True)
+        self.search.setText(context.text)
+        self.search.blockSignals(False)
+        snapshot=self.preference_snapshot()
+        current_revision=snapshot.revision if snapshot else 0
+        # A historical page may be displayed disabled; never rebind a different
+        # class or silently claim a page restored after an index/condition change.
+        same=(self.page is not None and self.page.index_revision==context.index_revision
+              and self._shown_cursor==context.page_cursor and self._shown_language==context.language==self.game_language()
+              and self._shown_pref_revision==context.preference_revision==current_revision
+              and self._shown_conditions==self.conditions())
+        self.stale=self.stale or not same
+        self._selected=context.selected if same and any(row.record_ref==context.selected for row in self._items) else None
+        if context.selected is not None and self._selected is None:
+            self.error_key='hero.return_record_unavailable'
+        self.render()
+        if same and not self.stale:
+            QTimer.singleShot(0,lambda:self._restore_scroll(context))
+
+    def _restore_scroll(self,context):
+        if (not self.active or self.stale or self.page is None or self.page.index_revision!=context.index_revision
+                or self._shown_cursor!=context.page_cursor or self._shown_conditions!=self.conditions()):
+            return
+        if self._selected is not None:
+            for i,item in enumerate(self._items):
+                if item.record_ref==self._selected and i<self.grid.count():
+                    card=self.grid.itemAt(i).widget()
+                    button=card.findChild(QPushButton,'hero_card_open') if card is not None else None
+                    if button is not None and button.isEnabled():
+                        button.setFocus(Qt.FocusReason.OtherFocusReason)
+                    break
+        self.scroll.verticalScrollBar().setValue(context.vertical)
+        self.scroll.horizontalScrollBar().setValue(context.horizontal)
+
+    def mark_card_stale(self,reason):
+        self.stale=True
+        self.error_key=reason
+        self.render()
+
+    def submit_card_detail(self,dialog,ref,index_revision):
+        if self._card_dialog is not dialog or self._detail_task_id is not None or not self.active or self.stale or not self.bridge.accepting:
+            return False
+        source=self.source.currentData()
+        types=SOURCE_TYPES if source is None else (SourceType(source),)
+        if ref.source not in types:
+            return False
+        try:
+            self._detail_task_id=self.bridge.submit(ReadCommand(ReadOperation.DETAIL,record_ref=ref,
+                expected_index_revision=index_revision,source_types=types)).operation_id
+        except (ValueError,TypeError):
+            return False
+        self._detail_owner=dialog
+        return True
+
+    def cancel_card_detail(self,dialog):
+        if self._detail_owner is dialog and self._detail_task_id is not None:
+            self.bridge.cancel(self._detail_task_id)
+
+    def _finish_card(self,dialog):
+        if self._card_dialog is not dialog:
+            return
+        self._card_dialog=None
+        if self._detail_owner is dialog:
+            self._detail_owner=None
+        self.restore_return_context(dialog.context)
+        dialog.deleteLater()
+
+    def open_card(self,item):
+        if self.stale or not self.active or not self.bridge.accepting or item not in self._items or self._card_dialog is not None:
+            return
+        self._selected=item.record_ref
+        dialog=HeroCardDialog(self,item,self.capture_return_context())
+        self._card_dialog=dialog
+        dialog.finished.connect(lambda *_:self._finish_card(dialog))
+        dialog.open()
+        dialog.start()
