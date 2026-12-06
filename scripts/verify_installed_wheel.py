@@ -33,7 +33,15 @@ def main():
             "assert m.HeroData(data_id='crusader').data_id == 'crusader'; "
             "assert c.Result(c.ResultStatus.OK, []).data == (); "
             "assert not any(n.split('.')[0] in {'backend','PySide6','PyQt6','sqlite3'} for n in sys.modules); "
-            "print('Installed wheel model/contract imports and pure DTO smoke PASS')"
+            "print('Installed wheel model/contract imports and pure DTO smoke PASS'); "
+            "from dd_viewer.backend.services.common.source import SourceService; "
+            "from dd_viewer.backend.services.common.scanner import ScannerService; "
+            "from dd_viewer.backend.services.common.parser import ParserService; "
+            "from dd_viewer.backend.services.common.index import IndexService; "
+            "from dd_viewer.backend.services.common.localization import LocalizationService; "
+            "from dd_viewer.backend.services.common.relations import RelationService; "
+            "from dd_viewer.backend.services.common.resources import ResourceService; "
+            "print('Installed wheel data pipeline adapter imports PASS')"
         )
         subprocess.run([str(python), "-I", "-c", script], check=True, cwd=target, env=env)
 
