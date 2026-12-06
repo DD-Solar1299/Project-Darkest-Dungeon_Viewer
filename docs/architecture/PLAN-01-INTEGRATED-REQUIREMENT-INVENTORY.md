@@ -3836,3 +3836,5 @@ V6-APPROVE-20261206. CONFIRMED_REQUIREMENTS_BASELINE / PRE_PLAN_COMPLETE. [Notio
 | CL-V6-07 | A | APPROVED_POLICY_RESEARCH_SCOPE |
 
 Full definitions, original AC/TV, exact 133 roles/conditions, 28 logical candidates, approved CL policies and 18 dispositions: immutable JSON above. Management sync readback follows.
+
+V6 final management sync — CLOSED_FINAL_MANAGEMENT_SYNC. [Immutable sync evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/3d12553f3ade76e64b844633df38d78559dc8ab5/docs/architecture/INV-V6-FINAL_Sync_Check.json) — blob `e6be9507594f68a80d48e8de0b210520894ab456`. Notion 11/11 Confirmed v1.0, verification pending; roadmap readback confirmed. 24 REQ/AC original and detailed clauses (240/240 lines), 14 TV original rows, 133 role/condition relations and 28 logical candidates preserved; 7 CL A policies and 18 dispositions verified. Prior Master prefix preserved; 24/14/7 appended rows verified. D06/D18 and all technical/rights/historical gates remain OPEN, all actual product tests NOT_RUN; V1 first, actual V6 Plan/implementation/execution separate. No code/main changes.
