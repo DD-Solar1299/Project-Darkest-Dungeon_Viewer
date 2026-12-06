@@ -3358,3 +3358,24 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 ### E-03~E-05 scoped final cross-audit — 2026-12-06
 
 [Immutable cross-audit](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f2a0655aef9449d60541ac93c49898c1c3745bf7/docs/architecture/INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json) — blob `7e96cefba205fbc6d6053cda7f51fcbf2292ec7d`. All 10 register checks PASS. 854 distinct V1/V2 R001 IDs (current V1 724, V2 93, approved follow-up 4, historical 33); V3 259 requirement, 359 AC, 136 TV contracts separately verified for ID coverage (135 active / 1 deferred). Candidate 808/808 and refinement 146/146 disposition coverage; 91/45 nonformal references respectively, not additive unique features. E04 54/54, E05 5/5. BL-R04 PARTIAL, historical 82 unverified and 16 insufficient preserved, risks/rights OPEN, product NOT_RUN. Conditional planning only; V1 first and no actual V2/V3 Plan/implementation approval. No code or main merge.
+
+### V3 final requirements baseline v1.0 — pre-Plan closure (2026-12-06)
+
+DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without conditional baseline status. [Canonical final baseline change set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/878498e61c8598ddeaf5533e02a68b434d3272f9/docs/architecture/INV-FIX-30_V3_Final_Requirements_Baseline_v1.0.json) — blob `535fcba5b3465257e40e6d1f83ebd8531e075d26`. Current reconstructed definitions adopted as authoritative V3 requirements, 259 existing R001, 359 AC R001 and 136 TV R001 (135 verification-scope, 1 deferred) confirmed as specification contracts, not product PASS. Existing IDs, source Review lineage, approved scope, 462 REQ–AC edges, 433 predecessor references, 539 AC–TV roles, 14 supplementary conditions, RC2 menu 10/57, P0/P1/P2 121/129/9 unchanged. Supersedes E01/E02 conditional adoption status only; no new IDs or scope. Historical 82 and 16 source gaps retained as exceptions, no equivalence/merge; BL-R04 V1/V2 remaining references separately tracked and not a V3 pre-Plan blocker. BL-R01/02/03 current baseline closed, BL-R06 technical risks/rights OPEN transferred to Plan/Verify, product NOT_RUN. V1 first; V2/V3 actual Plan/implementation not started. No code or main merge. Final Notion/GitHub sync readback recorded separately.
+
+| V3 area | Requirements | AC | TV | Baseline status |
+| --- | ---: | ---: | ---: | --- |
+| COM | 13 | 10 | 0 | CONFIRMED v1.0 |
+| MA | 13 | 13 | 0 | CONFIRMED v1.0 |
+| DRE | 15 | 16 | 0 | CONFIRMED v1.0 |
+| GSE | 16 | 18 | 0 | CONFIRMED v1.0 |
+| MTL | 16 | 28 | 10 | CONFIRMED v1.0 |
+| CS | 22 | 28 | 14 | CONFIRMED v1.0 |
+| BA | 22 | 30 | 14 | CONFIRMED v1.0 |
+| AMM | 24 | 34 | 16 | CONFIRMED v1.0 |
+| BAA | 26 | 40 | 18 | CONFIRMED v1.0 |
+| AL | 26 | 42 | 18 | CONFIRMED v1.0 |
+| PH | 26 | 38 | 18 | CONFIRMED v1.0 |
+| PERF | 24 | 36 | 18 | CONFIRMED v1.0 |
+| NAV | 16 | 26 | 10 | CONFIRMED v1.0 |
+| Total | 259 | 359 | 136 | PRE_PLAN_COMPLETE |
