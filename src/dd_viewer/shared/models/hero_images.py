@@ -25,3 +25,5 @@ class HeroImages:
     roster: tuple[HeroImage,...]=()
     roster_complete: bool=False
     render_status: str="BLOCKED_A03"
+    default_skin_id: str|None=None
+    default_reason: str="UNKNOWN"

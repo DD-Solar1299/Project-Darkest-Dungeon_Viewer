@@ -128,7 +128,7 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
             revision=result.revision,verification=Verification.UNVERIFIED)
 
-    def attach_hero_images(self,result,*,scopes,cancelled=lambda:False):
+    def attach_hero_images(self,result,*,scopes,cancelled=lambda:False,roster_mode='metadata'):
         """Only final requested page receives bounded static preview bytes."""
         if self._resources is None or result.data is None or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             return result
@@ -153,7 +153,7 @@ class ViewerService:
                     images=HeroImages(HeroImage("STANDING","UNKNOWN",reason="record unavailable"),
                         HeroImage("GUILD_HEADER","UNKNOWN",reason="record unavailable"))
                 else:
-                    images=self._resources.resolve_hero_images(scope,record.data,inventory,complete=complete,budget=budget)
+                    images=self._resources.resolve_hero_images(scope,record.data,inventory,complete=complete,budget=budget,roster_mode=roster_mode)
             rows.append(replace(row,images=images,image_status=images.standing.status))
         page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
         return replace(result,data=page)
@@ -223,11 +223,11 @@ class ViewerService:
             inventory,coverage,img_rev=self._index.hero_image_inventory(info)
             if img_rev!=index_rev:
                 return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
-            images=self._resources.resolve_hero_images(scope,record,inventory,complete=coverage,budget=[MAX_PAGE_BYTES])
+            images=self._resources.resolve_hero_images(scope,record,inventory,complete=coverage,budget=[MAX_PAGE_BYTES],roster_mode='all')
         if cancelled():
             return Result(ResultStatus.CANCELLED)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.viewer_static_only")
-        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images),
+        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=self._index.hero_skill_projection(projection)),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):

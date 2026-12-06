@@ -5,7 +5,7 @@ from dd_viewer.backend.normalization.normalize import normalize
 import hashlib
 from dd_viewer.backend.localization.xml_entries import read_entry as read_localization_entry
 from dd_viewer.backend.resources.metadata import observe_entry
-from dd_viewer.backend.normalization.hero_projection import project_hero_files
+from dd_viewer.backend.normalization.hero_projection import project_hero_files, project_skills
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.backend.index.store import SUPPORTED, PARSABLE, StaleCursor
 from dd_viewer.shared.contracts.result import Result, ResultStatus
@@ -169,6 +169,9 @@ class IndexService:
             warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,"hero.candidate_coverage_unknown")
             return Result(ResultStatus.PARTIAL,page,warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
         return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
+
+    def hero_skill_projection(self,projection):
+        return project_skills(projection)
 
     def hero_projection(self, info_ref, art_ref=None):
         """Explicit selected file pair, not a hero DataID or inferred art mapping."""

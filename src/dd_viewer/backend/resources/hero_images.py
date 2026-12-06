@@ -6,7 +6,7 @@ from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_B
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.identity import RecordRef
 
-def resolve(scope,record,inventory,*,complete,budget):
+def resolve(scope,record,inventory,*,complete,budget,roster_mode='metadata'):
     """Inventory rows supplied by trusted A04. Standing naming is a candidate
     convention (not an observed base asset); roster never serves as fallback.
     """
@@ -54,9 +54,17 @@ def resolve(scope,record,inventory,*,complete,budget):
         budget[0]-=len(raw)
         return HeroImage(role,"PNG_READY",file,dims,raw,palette=palette)
 
-    standing=image("STANDING",parent+"/"+key+"_standing.png",load=True)
-    header=image("GUILD_HEADER",parent+"/"+key+"_guild_header.png",load=True)
+    standing=image("STANDING",parent+"/"+key+"_standing.png",load=roster_mode!="default")
+    header=image("GUILD_HEADER",parent+"/"+key+"_guild_header.png",load=roster_mode!="default")
     pattern=re.compile(re.escape(parent+"/"+key+"_")+r"([A-Z])/"+re.escape(key+"_portrait_roster.png"))
-    roster=tuple(image("ROSTER_PORTRAIT",path,palette=m.group(1)) for path in sorted(rows)
-        if (m:=pattern.fullmatch(path)))
-    return HeroImages(standing,header,roster,complete)
+    if roster_mode not in ("metadata","default","all"):
+        raise ValueError("invalid roster mode")
+    candidates=[(path,m.group(1)) for path in sorted(rows) if (m:=pattern.fullmatch(path))]
+    # No approved explicit metadata/Workspace override reader yet.
+    # Default is the first exact observed roster-folder candidate, not a game engine default.
+    default=key+"_"+candidates[0][1] if candidates and complete else None
+    roster=tuple(image("ROSTER_PORTRAIT",path,palette=palette,
+        load=roster_mode=="all" or (roster_mode=="default" and key+"_"+palette==default))
+        for path,palette in candidates)
+    return HeroImages(standing,header,roster,complete,default_skin_id=default,
+        default_reason="SORTED_OBSERVED_ROSTER" if default else "UNKNOWN")

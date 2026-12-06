@@ -1,13 +1,14 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,QSize
+from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
-    QLineEdit,QPlainTextEdit,QTabWidget)
+    QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QStyle)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
-from dd_viewer.frontend.app.hero_image_preview import standing_label
+from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -27,6 +28,7 @@ class HeroViewerPanel(QWidget):
         self.shown_conditions=None
         self.message=""
         self.image=None
+        self.skin_selection={}
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -34,6 +36,7 @@ class HeroViewerPanel(QWidget):
         self.source=QComboBox()
         self.choices=QComboBox()
         self.choices.setMinimumWidth(230)
+        self.choices.setIconSize(QSize(40,40))
         self.load=QPushButton()
         self.next=QPushButton()
         self.select=QPushButton()
@@ -47,6 +50,10 @@ class HeroViewerPanel(QWidget):
         self.preview_row=QHBoxLayout()
         self.preview_row.addWidget(QLabel("Static preview / BLOCKED_A03"))
         self.skin=QComboBox()
+        self.skin.setIconSize(QSize(40,40))
+        self.roster=QLabel()
+        self.roster.setToolTip('Roster portrait only')
+        self.preview_row.addWidget(self.roster)
         self.preview_row.addWidget(self.skin)
         self.extended=QPushButton()
         self.extended.setEnabled(False)
@@ -66,9 +73,33 @@ class HeroViewerPanel(QWidget):
         for widget in (self.skill,self.level,self.action):
             choices.addWidget(widget)
         layout.addLayout(choices)
+        ranks=QHBoxLayout()
+        self.rank_labels={}
+        for key in ("Launch","Target"):
+            ranks.addWidget(QLabel(key))
+            cells=[]
+            for n in (1,2,3,4):
+                label=QLabel(str(n))
+                label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                label.setMinimumWidth(24)
+                ranks.addWidget(label)
+                cells.append(label)
+            self.rank_labels[key]=cells
+        self.range_note=QLabel()
+        self.range_note.setTextFormat(Qt.TextFormat.PlainText)
+        ranks.addWidget(self.range_note,1)
+        layout.addLayout(ranks)
+        controls=QHBoxLayout()
+        self.hover=QCheckBox("Hover description")
+        self.hover.setChecked(True)
+        self.description=QPushButton("Description")
+        self.pin_description=QCheckBox("Pin description")
+        for widget in (self.hover,self.description,self.pin_description):controls.addWidget(widget)
+        layout.addLayout(controls)
         self.skill_text=QPlainTextEdit()
         self.skill_text.setReadOnly(True)
         self.skill_text.setMaximumHeight(220)
+        self.skill_text.hide()
         layout.addWidget(self.skill_text)
         layout.addWidget(self.tabs)
         self.load.clicked.connect(lambda:self.load_choices(None))
@@ -79,7 +110,13 @@ class HeroViewerPanel(QWidget):
         self.choices.currentIndexChanged.connect(self.update_buttons)
         self.select.clicked.connect(self.select_choice)
         self.skill.currentIndexChanged.connect(self.skill_changed)
-        self.level.currentIndexChanged.connect(self.render_skill)
+        self.level.currentIndexChanged.connect(self.level_changed)
+        self.skin.currentIndexChanged.connect(self.skin_changed)
+        self.hover.toggled.connect(self.render_skill)
+        self.description.clicked.connect(self.toggle_description)
+        self.pin_description.toggled.connect(lambda checked:self.skill_text.setVisible(checked))
+        self._escape=QShortcut(QKeySequence('Esc'),self)
+        self._escape.activated.connect(self.close_description)
         self.action.currentIndexChanged.connect(self.render_skill)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
@@ -111,8 +148,10 @@ class HeroViewerPanel(QWidget):
     def show_route(self,route):
         self.active=route=="hero.viewer"
         self.setVisible(self.active)
-        if not self.active and self.task_id is not None:
-            self.bridge.cancel(self.task_id)
+        if not self.active:
+            self.close_description()
+            if self.task_id is not None:
+                self.bridge.cancel(self.task_id)
         self.update_buttons()
 
     def conditions(self):
@@ -135,6 +174,10 @@ class HeroViewerPanel(QWidget):
             combo.clear()
             combo.blockSignals(False)
         self.skill_text.clear()
+        self.close_description()
+        self.roster.clear()
+        for widget in (self.skill,self.level,self.action):widget.setToolTip('')
+        self.paint_ranges(None)
         if self.image is not None:
             self.preview_row.removeWidget(self.image)
             self.image.deleteLater()
@@ -147,6 +190,8 @@ class HeroViewerPanel(QWidget):
         self.select.setEnabled(ready and not self.picker_stale and self.choices.currentData() is not None)
         for widget in (self.search,self.source,self.choices):widget.setEnabled(ready)
         for widget in (self.skin,self.skill,self.level,self.action):widget.setEnabled(ready and self.snapshot is not None and not self.stale)
+        self.description.setEnabled(ready and self.snapshot is not None and not self.stale)
+        self.pin_description.setEnabled(self.description.isEnabled())
         self.note.setText(self.t("읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원","READ ONLY · basic static viewer · Spine/combat calculation unavailable")
             +(" | "+self.message if self.message else ""))
 
@@ -168,7 +213,7 @@ class HeroViewerPanel(QWidget):
         self.picker_stale=True
         self.requested_conditions=self.conditions()
         self.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.language(),text=self.search.text(),
-            page_request=PageRequest(24,cursor)),source_types=types),"list")
+            page_request=PageRequest(24,cursor)),source_types=types,roster_preview=True),"list")
 
     def select_choice(self):
         if self.select.isEnabled() and self.page is not None:
@@ -203,7 +248,9 @@ class HeroViewerPanel(QWidget):
                 for item in self.page.items:
                     if item.record_ref is not None and not item.candidate.stale:
                         ref=item.record_ref
-                        self.choices.addItem(f"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
+                        default=item.images.default_skin_id if item.images else None
+                        asset=next((x for x in item.images.roster if ref.data_id+"_"+x.palette==default),None) if item.images else None
+                        self.choices.addItem(self.roster_icon(asset),f"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
                 self.shown_conditions=self.requested_conditions
                 self.picker_stale=self.shown_conditions!=self.conditions()
                 self.message=f"Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}"
@@ -240,47 +287,113 @@ class HeroViewerPanel(QWidget):
             f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
         self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")
         self.preview_row.insertWidget(0,self.image)
-        self.skin.addItem("Skin metadata / default unresolved",None)
+        self.skin.blockSignals(True)
+        self.skin.addItem("Skin / unknown",None)
         if v.images:
-            for image in v.images.roster:self.skin.addItem(f"{image.palette} | {image.status}",image.palette)
+            for image in v.images.roster:
+                skin_id=ref.data_id+"_"+image.palette
+                self.skin.addItem(self.roster_icon(image),f"{skin_id} | {image.status}",skin_id)
+            preferred=self.skin_selection.get(ref,v.images.default_skin_id)
+            chosen=self.skin.findData(preferred)
+            self.skin.setCurrentIndex(chosen if chosen>=0 else max(0,self.skin.findData(v.images.default_skin_id)))
+        self.skin.blockSignals(False)
+        self.skin_changed(remember=False)
         self.skill.addItem("Select skill",None)
         self.action.addItem("Select art action field",None)
+        for skill in v.skills:
+            self.skill.addItem(f"{skill.kind} | {skill.data_id} | {skill.status}",skill)
+            if skill.action is not None:
+                self.action.addItem(f"{skill.data_id} | {skill.action.animation}",skill.action)
         if v.projection is not None:
-            for component in v.projection.components:
-                if component.kind in ("combat_skill","combat_move_skill","riposte_skill") and component.info_nodes:
-                    self.skill.addItem(f"{component.kind} | {component.data_id} | {component.status}",component)
-                if component.art_nodes and component.status=="EXACT_COMPONENT":
-                    for node in component.art_nodes:
-                        for field in node.fields:
-                            if field.name=="anim" and len(field.values)==1:
-                                self.action.addItem(f"{component.data_id} | {field.values[0].raw}",(component.data_id,field.values[0].raw))
             # Equipment nodes are available as raw observations, not computed ranks.
             eq=[self.fields(n) for n in v.projection.info_nodes if n.name in ("weapon","armour")]
             self.panes["Basic"].appendPlainText("\n\nEquipment raw fields:\n"+"\n".join(eq))
         self.skill_changed()
 
+    def roster_icon(self,asset):
+        pix=preview(asset,40,40)
+        return QIcon(pix) if pix is not None else self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon)
+
+    def skin_changed(self,*_,remember=True):
+        if self.snapshot is None:return
+        ref=self.snapshot.detail.record.ref
+        key=self.skin.currentData()
+        if remember and key is None:
+            self.skin_selection.pop(ref,None)
+        if remember and key is not None:
+            # Session-only explicit selection, bound to exact versioned class.
+            if len(self.skin_selection)>=1000 and ref not in self.skin_selection:self.skin_selection.clear()
+            self.skin_selection[ref]=key
+        images=self.snapshot.images
+        asset=next((x for x in images.roster if ref.data_id+"_"+x.palette==key),None) if images else None
+        pix=preview(asset,85,85)
+        self.roster.setPixmap(pix if pix is not None else self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(48,48))
+        self.roster.setToolTip(f"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}")
+        # Never change skill or action when the portrait changes.
+
+    def toggle_description(self):
+        if not self.skill_text.isHidden():
+            self.close_description()
+        else:
+            self.skill_text.show()
+
+    def close_description(self):
+        self.pin_description.blockSignals(True)
+        self.pin_description.setChecked(False)
+        self.pin_description.blockSignals(False)
+        self.skill_text.hide()
+
     def skill_changed(self,*_):
-        component=self.skill.currentData()
+        skill=self.skill.currentData()
+        if not self.pin_description.isChecked():self.skill_text.hide()
         self.level.blockSignals(True)
         self.level.clear()
-        if component is not None:
-            self.level.addItem("Select raw level",None)
-            for n in component.info_nodes:
-                values=[f.values[0].raw for f in n.fields if f.name=="level" and len(f.values)==1]
-                self.level.addItem(" / ".join(values) or "No level token",n)
+        if skill is not None:
+            self.level.addItem("Select level",None)
+            for value in skill.levels:
+                self.level.addItem(f"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}",value)
+            if self.level.count()>1:self.level.setCurrentIndex(1)
         self.level.blockSignals(False)
+        self.level_changed()
+
+    def level_changed(self,*_):
+        skill=self.skill.currentData()
+        self.action.blockSignals(True)
+        self.action.setCurrentIndex(max(0,self.action.findData(skill.action)) if skill is not None and skill.action is not None else 0)
+        self.action.blockSignals(False)
         self.render_skill()
 
+    def paint_ranges(self,value):
+        for key,obs in (("Launch",value.launch if value else None),("Target",value.target if value else None)):
+            for i,label in enumerate(self.rank_labels[key],1):
+                known=obs is not None and value.level_status=="RAW_OBSERVED" and obs.status=="DOCUMENTED_STATIC"
+                active=known and i in obs.ranks
+                label.setText(str(i) if known else "?")
+                label.setStyleSheet("font-weight:bold; border:2px solid palette(highlight);" if active else "border:1px solid palette(mid);")
+                label.setToolTip(obs.status if obs else "UNKNOWN")
+        self.range_note.setText(f"{value.target.faction} / {value.target.selection} · static only" if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
+
     def render_skill(self,*_):
-        component=self.skill.currentData()
-        node=self.level.currentData()
+        skill=self.skill.currentData()
+        value=self.level.currentData()
         action=self.action.currentData()
-        lines=["RAW_ONLY_UNVERIFIED: launch/target tokens are not evaluated."]
-        if component is not None:
-            lines.append(f"{component.kind}: {component.data_id} | {component.status}")
-            if node is not None:lines.append(self.fields(node))
-            if component.status=="EXACT_COMPONENT":
-                lines.extend(self.fields(n) for n in component.art_nodes)
-            else:lines.append("Action/FX link unavailable or ambiguous")
-        if action is not None:lines.append(f"Independent art action: {action[0]} / {action[1]} (not verified animation)")
-        self.skill_text.setPlainText("\n\n".join(lines))
+        self.paint_ranges(value)
+        lines=["Static documented syntax only; no combat availability or calculated effect."]
+        if skill is not None:
+            lines.append(f"{skill.kind}: {skill.data_id} | {skill.status}")
+            if value is not None:
+                lines.append(f"{value.info_ref.path} | level {value.level} | {value.level_status}")
+                lines.append(self.fields(value.node))
+                for key,obs in (("Launch",value.launch),("Target",value.target)):
+                    lines.append(f"{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
+            if skill.action is None:lines.append("Action/FX link unavailable or ambiguous")
+        if action is not None:
+            lines.append(f"Selected art action: {action.animation} | {action.art_ref.path} | not verified playback")
+            lines.append(self.fields(action.node))
+        lines.append("Skill localization key / effect resolution / related route not verified.")
+        text="\n\n".join(lines)
+        self.skill_text.setPlainText(text)
+        # Escape markup from data before displaying Qt's potentially rich tooltip.
+        import html
+        tip="<pre>"+html.escape(text[:4000])+"</pre>" if self.hover.isChecked() else ""
+        for widget in (self.skill,self.level,self.action):widget.setToolTip(tip)
