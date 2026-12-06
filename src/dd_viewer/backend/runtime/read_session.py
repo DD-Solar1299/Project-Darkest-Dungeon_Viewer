@@ -8,6 +8,7 @@ from uuid import uuid4
 from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
+from dd_viewer.shared.contracts.workspace_project import ProjectIntent
 from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
@@ -64,7 +65,7 @@ class LocalReadSession:
         op=command.operation
         try:
             if op is ReadOperation.WORKSPACE:
-                if isinstance(command.workspace,CopyIntent):
+                if isinstance(command.workspace,(CopyIntent,ProjectIntent)):
                     if self._workspace_copy is None:
                         return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
                     scopes=tuple(s for s in self._source.list_scopes()

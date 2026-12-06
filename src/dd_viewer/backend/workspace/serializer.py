@@ -72,6 +72,30 @@ class LexicalSerializer:
             structure.append((node.name,tuple(fields)))
         return values,tuple(structure)
 
+    def editable_tokens(self,workspace_id,file):
+        """Exact lexical spans; bounded UI projection, not an edit authorization."""
+        parsed=self.parse(workspace_id,file)
+        if parsed.status is not ParseStatus.OK:
+            return (),False
+        if parsed.kind in DARKEST:
+            spans=((a,b,raw) for a,b,raw,_ in self._darkest_values(parsed)[0])
+        elif parsed.kind in JSON_KINDS:
+            spans=((m.start(),m.end(),m.group().decode("utf-8")) for m in _JSON_STRING.finditer(file.content)
+                if not file.content[m.end():].lstrip(b" \t\r\n").startswith(b":"))
+        else:
+            return (),False
+        rows=[]
+        truncated=False
+        for a,b,raw in spans:
+            if len(raw)>256:
+                truncated=True
+                continue
+            if len(rows)>=250:
+                truncated=True
+                break
+            rows.append((a,b,raw))
+        return tuple(rows),truncated
+
     def apply_token(self,workspace_id,file,edit):
         if not isinstance(file,WorkspaceFile) or not isinstance(edit,TokenEdit):
             raise TypeError("typed file/edit required")

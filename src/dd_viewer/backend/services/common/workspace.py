@@ -204,6 +204,19 @@ class IsolatedWorkspaceService:
                 len(self._store.recovery_drafts(d.workspace_id)), len(self._store.backup_refs(d.workspace_id)),
                 self._session.can_undo, self._session.can_redo)
 
+    def draft_snapshot(self):
+        """Trusted worker-only immutable snapshot of this in-memory draft."""
+        with self._guard():
+            return self._session.draft
+
+    def editable_tokens(self, file_id):
+        with self._guard():
+            d=self._session.draft
+            f=next((f for f in d.files if f.file_id==file_id),None)
+            if f is None:
+                raise LookupError("unknown draft copy")
+            return self._serializer.editable_tokens(d.workspace_id,f)
+
     def draft_file(self, file_id):
         """Exact immutable copy for a trusted local adapter; not a public DTO."""
         with self._guard():

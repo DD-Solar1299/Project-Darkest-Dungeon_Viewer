@@ -102,14 +102,20 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
     bridge=TaskBridge(factory)
     shell=AppShell(RouteRegistry(enabled_routes=READ_ROUTES),"test",bridge)
     panel=shell.workspace_page.copy_panel
+    project=shell.workspace_page.project_panel
+    from dd_viewer.shared.contracts.workspace_project import ProjectOperation as P
+    import dd_viewer.frontend.app.workspace_project_panel as pp
     shell.show()
     def drain():
         deadline=monotonic()+10
-        while (bridge.busy or panel.task_id is not None) and monotonic()<deadline:
+        while monotonic()<deadline:
             app.processEvents()
+            if not bridge.busy and panel.task_id is None and project.task_id is None and project._auto is None:
+                app.processEvents()
+                if not bridge.busy and project._auto is None:
+                    break
             sleep(.005)
-        app.processEvents()
-        assert not bridge.busy and panel.task_id is None
+        assert not bridge.busy and panel.task_id is None and project.task_id is None
     try:
         shell.open_route("data.workspace")
         panel.buttons[Op.LIST].click()
@@ -126,6 +132,21 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
         panel.buttons[Op.APPLY].click()
         drain()
         assert len(panel.view.drafts)==1 and not panel.view.registered
+        assert project.view is not None and project.view.target.supported
+        project.input.setText('"edited"')
+        project.buttons[P.PREVIEW].click()
+        drain()
+        assert project.view.proposed is not None
+        monkeypatch.setattr(pp,"confirm",lambda *_:False)
+        project.buttons[P.APPLY].click()
+        assert project.view.proposed is not None
+        monkeypatch.setattr(pp,"confirm",lambda *_:True)
+        project.buttons[P.APPLY].click()
+        drain()
+        assert any(t.raw=='"edited"' for t in project.view.tokens)
+        project.buttons[P.VALIDATE].click()
+        drain()
+        assert not project.view.state.validation.save_allowed
         shell.open_route("home")
         shell.go_back()
         assert panel.possibly_dirty
