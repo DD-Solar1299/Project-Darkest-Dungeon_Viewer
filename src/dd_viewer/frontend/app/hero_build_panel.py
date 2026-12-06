@@ -172,7 +172,10 @@ class HeroBuildPanel(QWidget):
 
     def open_exact(self,ref,revision,selection=None):
         if not self.active or not self.bridge.accepting or self.task_id is not None:return
+        if self.snapshot is not None and self.snapshot.hero_ref!=ref:
+            self.invalidate('Loading different exact class')
         self.expected=(ref,revision,selection)
+        self.message='Loading exact Build snapshot'
         self.stale=True
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=(ref.source,),build_selection=selection),"build")
@@ -200,6 +203,8 @@ class HeroBuildPanel(QWidget):
             self.invalidate(result.errors[0].message_key if result.errors else result.status.value)
             return
         if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
+            if self.snapshot is not None and self.snapshot.index_revision!=result.data.index_revision:
+                self.invalidate('Index changed; reload exact class')
             self.page=result.data
             self.heroes.clear()
             self.heroes.addItem("Select hero",None)
@@ -216,7 +221,9 @@ class HeroBuildPanel(QWidget):
                 return
             self.snapshot=v
             self.stale=False
-            self.message=f"{v.mode} | {ref.data_id} | {ref.source_id} | index {revision}"
+            loc=v.localization
+            name=loc.entries[0].text if loc.status.value=='OK' and len(loc.entries)==1 else ref.data_id
+            self.message=f"{v.mode} | {name} | {ref.data_id} | {ref.source_id} | index {revision}"
             self.present()
         else:self.invalidate("Unexpected response")
         self.update_buttons()
@@ -252,6 +259,8 @@ class HeroBuildPanel(QWidget):
             for level in skill.levels:
                 if level.record_ref is None or level.record_ref!=v.selection.skill:continue
                 rows.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
+                for key,obs in (('Launch',level.launch),('Target',level.target)):
+                    rows.append(f'{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection}')
                 rows.extend(f".{field.name} {' '.join(t.raw for t in field.values)}" for field in level.node.fields)
                 rows.extend(f"{e.edge.target_data_id}: {e.edge.resolution.value}" for e in level.effects)
         self.panes["Skill"].setPlainText("\n".join(rows))
