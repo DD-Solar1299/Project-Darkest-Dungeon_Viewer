@@ -2,12 +2,14 @@
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
-    QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QStyle)
+    QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QStyle,QDialog)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
+from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
+from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 
 class HeroViewerPanel(QWidget):
@@ -29,6 +31,9 @@ class HeroViewerPanel(QWidget):
         self.message=""
         self.image=None
         self.skin_selection={}
+        self.copy_dialog=None
+        self.expected_file=None
+        self.expected_related=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -66,6 +71,21 @@ class HeroViewerPanel(QWidget):
             text.setReadOnly(True)
             self.panes[key]=text
             self.tabs.addTab(text,key)
+        related_page=QWidget()
+        related_layout=QVBoxLayout(related_page)
+        self.tabs.removeTab(self.tabs.indexOf(self.panes["Related"]))
+        related_layout.addWidget(self.panes["Related"])
+        self.files=QComboBox()
+        self.open_file=QPushButton("Read committed file")
+        self.import_file=QPushButton("Import selected → Workspace")
+        for w in (self.files,self.open_file,self.import_file):related_layout.addWidget(w)
+        self.file_preview=QPlainTextEdit()
+        self.file_preview.setReadOnly(True)
+        related_layout.addWidget(self.file_preview)
+        self.tabs.addTab(related_page,"Related")
+        self.open_file.clicked.connect(self.read_file)
+        self.import_file.clicked.connect(self.copy_file)
+        self.files.currentIndexChanged.connect(self.file_changed)
         self.skill=QComboBox()
         self.level=QComboBox()
         self.action=QComboBox()
@@ -96,6 +116,12 @@ class HeroViewerPanel(QWidget):
         self.pin_description=QCheckBox("Pin description")
         for widget in (self.hover,self.description,self.pin_description):controls.addWidget(widget)
         layout.addLayout(controls)
+        self.effects=QComboBox()
+        self.effect_detail=QPushButton('Open resolved effect')
+        controls.addWidget(self.effects)
+        controls.addWidget(self.effect_detail)
+        self.effects.currentIndexChanged.connect(self.update_buttons)
+        self.effect_detail.clicked.connect(self.read_effect)
         self.skill_text=QPlainTextEdit()
         self.skill_text.setReadOnly(True)
         self.skill_text.setMaximumHeight(220)
@@ -169,11 +195,12 @@ class HeroViewerPanel(QWidget):
     def clear_snapshot(self):
         self.snapshot=None
         for pane in self.panes.values():pane.clear()
-        for combo in (self.skill,self.level,self.action,self.skin):
+        for combo in (self.skill,self.level,self.action,self.skin,self.files,self.effects):
             combo.blockSignals(True)
             combo.clear()
             combo.blockSignals(False)
         self.skill_text.clear()
+        self.file_preview.clear()
         self.close_description()
         self.roster.clear()
         for widget in (self.skill,self.level,self.action):widget.setToolTip('')
@@ -190,7 +217,14 @@ class HeroViewerPanel(QWidget):
         self.select.setEnabled(ready and not self.picker_stale and self.choices.currentData() is not None)
         for widget in (self.search,self.source,self.choices):widget.setEnabled(ready)
         for widget in (self.skin,self.skill,self.level,self.action):widget.setEnabled(ready and self.snapshot is not None and not self.stale)
-        self.description.setEnabled(ready and self.snapshot is not None and not self.stale)
+        current=ready and self.snapshot is not None and not self.stale
+        self.files.setEnabled(current)
+        self.open_file.setEnabled(current and self.files.currentData() is not None and self.files.currentData().fingerprint is not None)
+        self.import_file.setEnabled(self.open_file.isEnabled() and self.shell.workspace_page is not None and self.copy_dialog is None)
+        self.effects.setEnabled(current)
+        self.effect_detail.setEnabled(current and self.effects.currentData() is not None)
+        self.description.setEnabled(current)
+        if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
         self.note.setText(self.t("읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원","READ ONLY · basic static viewer · Spine/combat calculation unavailable")
             +(" | "+self.message if self.message else ""))
@@ -236,10 +270,38 @@ class HeroViewerPanel(QWidget):
             return
         self.task_id=None
         op,self.operation=self.operation,None
-        if not self.active or self.requested_language!=self.language():
+        if op!='copy' and (not self.active or self.requested_language!=self.language()):
             self.update_buttons()
             return
         self.loaded_language=self.requested_language
+        if op in ("file","effect","copy"):
+            if op=="file" and isinstance(result.data,RawPreview) and result.data.file_ref==self.expected_file and result.revision is not None and result.revision.index_revision==self.expected[1]:
+                raw=result.data
+                self.file_preview.setPlainText(f"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}"+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else "Text unavailable; metadata only"))
+            elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
+                dialog=QDialog(self)
+                dialog.setWindowTitle("Effect · read-only")
+                layout=QVBoxLayout(dialog)
+                raw=QPlainTextEdit()
+                raw.setReadOnly(True)
+                raw.setPlainText(f"{result.data.record.ref.data_id} | {result.data.record.ref.record_id}\n"+"\n".join(f"{x.file_ref.path}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
+                layout.addWidget(raw)
+                dialog.resize(700,480)
+                dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
+                dialog.open()
+            elif op=="copy" and self.copy_dialog is not None:
+                operation=self.copy_dialog.copy_panel.operation
+                self.copy_dialog.copy_panel.completed(result)
+                if operation in (CopyOperation.APPLY,CopyOperation.CANCEL) and self.shell.workspace_page is not None:
+                    self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
+            else:
+                self.message=result.errors[0].message_key if result.errors else "selection unavailable"
+                if op=="file":self.file_preview.setPlainText(self.message)
+                if result.status is ResultStatus.ERROR:
+                    self.stale=True
+                    self.picker_stale=True
+            self.update_buttons()
+            return
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
             if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
                 self.page=result.data
@@ -285,6 +347,8 @@ class HeroViewerPanel(QWidget):
         self.panes["User Changes"].setPlainText(self.t("원본 조회 전용 · Workspace 변경값 연동 미지원","Original read only · Workspace overlay unavailable"))
         self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
             f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
+        self.files.addItem("Select exact context file",None)
+        for file in v.context_files:self.files.addItem(file.path,file)
         self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")
         self.preview_row.insertWidget(0,self.image)
         self.skin.blockSignals(True)
@@ -301,7 +365,9 @@ class HeroViewerPanel(QWidget):
         self.skill.addItem("Select skill",None)
         self.action.addItem("Select art action field",None)
         for skill in v.skills:
-            self.skill.addItem(f"{skill.kind} | {skill.data_id} | {skill.status}",skill)
+            loc=skill.localized_name
+            label=loc.entries[0].text if loc is not None and loc.status.value=="OK" and len(loc.entries)==1 else skill.data_id
+            self.skill.addItem(f"{label} | {skill.data_id} | {skill.kind} | {skill.status}",skill)
             if skill.action is not None:
                 self.action.addItem(f"{skill.data_id} | {skill.action.animation}",skill.action)
         if v.projection is not None:
@@ -309,6 +375,46 @@ class HeroViewerPanel(QWidget):
             eq=[self.fields(n) for n in v.projection.info_nodes if n.name in ("weapon","armour")]
             self.panes["Basic"].appendPlainText("\n\nEquipment raw fields:\n"+"\n".join(eq))
         self.skill_changed()
+
+    def file_changed(self,*_):
+        self.file_preview.clear()
+        self.update_buttons()
+
+    def read_file(self):
+        if self.open_file.isEnabled():
+            self.expected_file=self.files.currentData()
+            self.submit(ReadCommand(R.HERO_FILE,record_ref=self.expected[0],expected_index_revision=self.expected[1],
+                hero_file=self.expected_file,source_types=(self.expected[0].source,)),"file")
+
+    def read_effect(self):
+        if self.effect_detail.isEnabled():
+            self.expected_related=self.effects.currentData()
+            self.submit(ReadCommand(R.DETAIL,record_ref=self.expected_related,expected_index_revision=self.expected[1],
+                source_types=(self.expected_related.source,)),"effect")
+
+    def copy_file(self):
+        if not self.import_file.isEnabled():return
+        from dd_viewer.frontend.app.hero_file_copy import HeroFileCopyDialog
+        dialog=HeroFileCopyDialog(self,self.files.currentData())
+        self.copy_dialog=dialog
+        dialog.finished.connect(lambda *_:self.finish_copy(dialog))
+        dialog.open()
+        dialog.copy_panel.load()
+        self.update_buttons()
+
+    def finish_copy(self,dialog):
+        if self.copy_dialog is dialog:
+            self.copy_dialog=None
+            self.update_buttons()
+        dialog.deleteLater()
+
+    def submit_hero_copy(self,dialog,intent):
+        if self.copy_dialog is not dialog or not self.bridge.accepting or self.task_id is not None:return False
+        if intent.operation is not CopyOperation.CANCEL and (self.stale or not self.active):return False
+        if intent.operation is CopyOperation.APPLY and self.shell.workspace_page is not None:
+            self.shell.workspace_page.copy_panel.possibly_dirty=True
+        self.submit(ReadCommand(R.WORKSPACE,workspace=intent),"copy")
+        return self.task_id is not None
 
     def roster_icon(self,asset):
         pix=preview(asset,40,40)
@@ -378,22 +484,43 @@ class HeroViewerPanel(QWidget):
         value=self.level.currentData()
         action=self.action.currentData()
         self.paint_ranges(value)
+        prior=self.effects.currentData()
+        self.effects.blockSignals(True)
+        self.effects.clear()
+        self.effects.addItem("Effect references",None)
+        if value is not None:
+            for related in value.effects:
+                edge=related.edge
+                self.effects.addItem(f"{edge.target_data_id} | {edge.resolution.value}",related.other_ref)
+        pos=self.effects.findData(prior)
+        self.effects.setCurrentIndex(max(0,pos))
+        self.effects.blockSignals(False)
         lines=["Static documented syntax only; no combat availability or calculated effect."]
         if skill is not None:
             lines.append(f"{skill.kind}: {skill.data_id} | {skill.status}")
+            loc=skill.localized_name
+            if loc is not None:
+                lines.append(f"Name XML candidate: {skill.localization_key} | {loc.status.value} | {loc.language} | fallback {loc.fallback_step}")
+                lines.extend(e.text for e in loc.entries)
             if value is not None:
                 lines.append(f"{value.info_ref.path} | level {value.level} | {value.level_status}")
                 lines.append(self.fields(value.node))
+                lines.append(f"Skill RecordRef: {value.record_ref.record_id if value.record_ref else 'UNBOUND'} | {value.binding_status}")
+                lines.append(f"Effects coverage: {'complete direct claims' if value.effects_complete else 'UNKNOWN/PARTIAL'}")
+                for related in value.effects:
+                    edge=related.edge
+                    lines.append(f"Effect {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
                 for key,obs in (("Launch",value.launch),("Target",value.target)):
                     lines.append(f"{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
             if skill.action is None:lines.append("Action/FX link unavailable or ambiguous")
         if action is not None:
             lines.append(f"Selected art action: {action.animation} | {action.art_ref.path} | not verified playback")
             lines.append(self.fields(action.node))
-        lines.append("Skill localization key / effect resolution / related route not verified.")
+        lines.append("Skill description translation / engine effect semantics / domain routes unverified.")
         text="\n\n".join(lines)
         self.skill_text.setPlainText(text)
         # Escape markup from data before displaying Qt's potentially rich tooltip.
         import html
         tip="<pre>"+html.escape(text[:4000])+"</pre>" if self.hover.isChecked() else ""
         for widget in (self.skill,self.level,self.action):widget.setToolTip(tip)
+        self.update_buttons()

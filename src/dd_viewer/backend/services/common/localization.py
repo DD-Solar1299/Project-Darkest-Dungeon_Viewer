@@ -45,6 +45,26 @@ class LocalizationService:
             value=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=record.ref.data_id)
         return value,revision
 
+    def resolve_hero_skill_name(self,hero,skill,*,selected,reference=None,snapshot_cache=None):
+        """Community-observed XML key convention; exact source entry required."""
+        if hero.ref.entity_type!="hero_class" or skill.kind!="combat_skill" or not any(
+                l.record_ref is not None and l.record_ref.source_id==hero.ref.source_id
+                and l.info_ref in hero.related_files for l in skill.levels):
+            return LocalizedValue(LocalizationStatus.UNKNOWN,display_id=skill.data_id),None,None
+        sid=hero.ref.source_id
+        snapshot=snapshot_cache.get(sid) if snapshot_cache is not None else None
+        if snapshot is None:
+            snapshot=self._index.localization_snapshot(sid)
+            if snapshot_cache is not None:snapshot_cache[sid]=snapshot
+        key="combat_skill_name_"+hero.ref.data_id+"_"+skill.data_id
+        value=resolve_localization(snapshot.reports,source_id=sid,key=key,selected=selected,reference=reference,
+            data_id=skill.data_id,coverage_complete=snapshot.coverage_complete)
+        if len(value.entries)>1:
+            value=LocalizedValue(LocalizationStatus.AMBIGUOUS,value.entries,value.language,value.fallback_step,skill.data_id)
+        elif value.status is LocalizationStatus.OK and (len(value.entries)!=1 or not value.entries[0].text.strip()):
+            value=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=skill.data_id)
+        return value,snapshot.index_revision,key
+
     def search_indexed(self, source_id, *, language, text="", limit=100):
         if self._index is None:
             raise ValueError("index not configured")

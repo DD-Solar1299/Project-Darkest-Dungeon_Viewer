@@ -2,6 +2,9 @@
 from dataclasses import dataclass
 from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.models.parsed import Node,Field
+from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.shared.models.related import RelatedItem
+from dd_viewer.shared.models.localization import LocalizedValue
 
 @dataclass(frozen=True,slots=True)
 class RankObservation:
@@ -20,6 +23,10 @@ class SkillLevel:
     level_status: str
     launch: RankObservation
     target: RankObservation
+    record_ref: RecordRef|None=None
+    binding_status: str="UNBOUND"
+    effects: tuple[RelatedItem,...]=()
+    effects_complete: bool=False
 
 @dataclass(frozen=True,slots=True)
 class SkillAction:
@@ -37,3 +44,5 @@ class StaticSkill:
     status: str
     levels: tuple[SkillLevel,...]
     action: SkillAction|None
+    localized_name: LocalizedValue|None=None
+    localization_key: str|None=None

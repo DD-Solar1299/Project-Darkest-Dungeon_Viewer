@@ -4,6 +4,7 @@ from enum import Enum
 from uuid import UUID
 from dd_viewer.shared.models.identity import SourceRef, SourceType, RecordRef, Fingerprint, require_uuid, require_revision
 from dd_viewer.shared.models.workspace import WorkspaceRef
+from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.contracts.workspace_project import ProjectTarget
 
 class CopyOperation(str, Enum):
@@ -24,6 +25,7 @@ class CopyIntent:
     hero_ref: RecordRef|None=None
     hero_scope: str|None=None
     expected_index_revision: int|None=None
+    hero_file: FileRef|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation, CopyOperation) or type(self.confirmed) is not bool:
@@ -31,12 +33,19 @@ class CopyIntent:
         if self.hero_ref is not None:
             if (self.operation is not CopyOperation.LIST or not isinstance(self.hero_ref,RecordRef)
                 or self.hero_ref.entity_type!="hero_class" or self.hero_ref.record_revision is None
-                or self.hero_scope not in ("RELATED","WHOLE_MOD")):
+                or self.hero_scope not in ("RELATED","WHOLE_MOD","SELECTED_FILE")):
                 raise ValueError("exact hero copy scope required")
             require_revision(self.expected_index_revision,"expected index revision")
             if self.hero_scope=="WHOLE_MOD" and self.hero_ref.source is SourceType.BASE_GAME:
                 raise ValueError("whole base game copy prohibited")
-        elif self.hero_scope is not None or self.expected_index_revision is not None:
+            if self.hero_scope=="SELECTED_FILE":
+                if (not isinstance(self.hero_file,FileRef) or self.hero_file.fingerprint is None or self.hero_file.absolute_path is not None
+                    or self.hero_file.source_id!=self.hero_ref.source_id or self.hero_file.source!=self.hero_ref.source):
+                    raise ValueError("exact selected related file required")
+                self.hero_file.require_exact()
+            elif self.hero_file is not None:
+                raise ValueError("unexpected selected file")
+        elif self.hero_scope is not None or self.expected_index_revision is not None or self.hero_file is not None:
             raise ValueError("unexpected hero copy scope")
         if type(self.selections) is not tuple or len(self.selections)>16:
             raise ValueError("at most 16 selected independent text files")

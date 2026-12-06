@@ -123,6 +123,13 @@ class WorkspaceCopySession:
             if scope.exclusions:
                 notes.append("source exclusions present; whole-mod completeness unverified")
                 self._scope_blocked=True
+        elif intent.hero_scope=="SELECTED_FILE":
+            _,allowed,_=self._index.hero_definition_inventory(info)
+            if intent.hero_file not in allowed:
+                raise ValueError("selected file outside hero context")
+            entries=tuple(e for e in inventory if e.ref==intent.hero_file)
+            if len(entries)!=1:raise ValueError("selected file snapshot unavailable")
+            notes.append("SELECTED_FILE: exact registered context file only; no dependencies inferred")
         else:
             art_path=info.path[:-len(".info.darkest")]+".art.darkest"
             entries=tuple(e for e in inventory if e.ref==info or (e.ref.path==art_path and e.kind is FileKind.HERO_ART))
@@ -130,7 +137,7 @@ class WorkspaceCopySession:
                 notes.append("MISSING/UNKNOWN: exact sibling art definition")
             notes.append("UNKNOWN dependency closure: effects, upgrades, localization, textures, atlas/skel and other shared files are NOT inferred or copied")
             notes.append("RELATED is the confirmed definition subset, not a playable complete hero package")
-        if not any(e.ref==info for e in entries):
+        if intent.hero_scope!='SELECTED_FILE' and not any(e.ref==info for e in entries):
             raise ValueError("class info snapshot unavailable")
         if len(entries)>16:
             notes.append(f"BLOCKED: {len(entries)} files exceed current 16-file staging limit")

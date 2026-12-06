@@ -7,6 +7,7 @@ from uuid import UUID
 from typing import Protocol, Callable
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, RecordRef, require_uuid, require_revision
 from dd_viewer.shared.contracts.query import Query
+from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.contracts.result import Result
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
@@ -25,6 +26,7 @@ class ReadOperation(str,Enum):
     VIEW_LIST="VIEW_LIST"
     DETAIL="DETAIL"
     HERO_DETAIL="HERO_DETAIL"
+    HERO_FILE="HERO_FILE"
     WORKSPACE="WORKSPACE"
 
 
@@ -70,12 +72,24 @@ class ReadCommand:
     hero_language: str|None=None
     hero_reference_language: str|None=None
     roster_preview: bool=False
+    hero_file: FileRef|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
         if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
             raise ValueError('roster preview requires hero list query')
+        if self.operation is ReadOperation.HERO_FILE:
+            if (not isinstance(self.hero_file,FileRef) or self.hero_file.fingerprint is None
+                or self.hero_file.absolute_path is not None or not isinstance(self.record_ref,RecordRef)
+                or self.record_ref.entity_type!="hero_class" or self.hero_file.source_id!=self.record_ref.source_id
+                or self.hero_file.source!=self.record_ref.source or self.confirmed
+                or any(v is not None for v in (self.path,self.query,self.source_type,self.token,self.source_id,self.source_revision))):
+                raise ValueError("exact related file request required")
+            self.hero_file.require_exact()
+            require_revision(self.expected_index_revision,"expected index revision")
+        elif self.hero_file is not None:
+            raise ValueError("unexpected file selection")
         if self.operation is ReadOperation.HERO_DETAIL:
             if (not isinstance(self.hero_language,str) or not self.hero_language.strip() or len(self.hero_language)>64
                 or (self.hero_reference_language is not None and (not isinstance(self.hero_reference_language,str) or not self.hero_reference_language.strip() or len(self.hero_reference_language)>64))
@@ -102,7 +116,7 @@ class ReadCommand:
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:
                 raise ValueError("explicit confirmation required")
-        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL):
+        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE):
             if not isinstance(self.record_ref,RecordRef) or self.record_ref.record_revision is None:
                 raise ValueError("exact versioned record required")
             if self.expected_index_revision is not None:
@@ -113,7 +127,7 @@ class ReadCommand:
         elif self.operation is ReadOperation.SEARCH:
             if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
                 raise ValueError("local global query with derived scope required")
-        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL):
+        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE):
             if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
                 raise ValueError("invalid source filter")
 
