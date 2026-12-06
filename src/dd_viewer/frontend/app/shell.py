@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabe
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport
+from dd_viewer.frontend.app.read_panel import ReadPanel, CommittedSearchInput
 
 
 def _icon(key):
@@ -105,11 +106,12 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version):
+    def __init__(self,navigation,version,bridge=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.language="koreana"
         self.version=version
+        self.bridge=bridge
         self.setWindowTitle("DD Viewer")
         self.setMinimumSize(800,600)
         central=QWidget()
@@ -125,8 +127,9 @@ class AppShell(QMainWindow):
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
         self.current=QLabel()
         self.current.setMaximumWidth(135)
-        self.search=QLineEdit()
-        self.search.setEnabled(False)
+        self.search=CommittedSearchInput()
+        self.search.setEnabled(bridge is not None)
+        self.search.setMaxLength(256)
         self.lang=QComboBox()
         self.lang.addItem("한국어","koreana")
         self.lang.addItem("English","english")
@@ -187,6 +190,9 @@ class AppShell(QMainWindow):
         self.notice.setObjectName("notice")
         for w in (self.page_title,self.camp,self.summary,self.notice):
             self.page_layout.addWidget(w)
+        self.read_panel=ReadPanel(self,bridge) if bridge is not None else None
+        if self.read_panel is not None:
+            self.page_layout.addWidget(self.read_panel)
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -197,8 +203,11 @@ class AppShell(QMainWindow):
         status=QHBoxLayout(self.bottom)
         status.setContentsMargins(8,0,8,0)
         self.labels=[QLabel() for _ in range(5)]
-        for label in self.labels:
+        for i,label in enumerate(self.labels):
             status.addWidget(label)
+            if i==1 and self.read_panel is not None:
+                self.scope_button=self._button('▾',self.read_panel.choose_scope)
+                status.addWidget(self.scope_button)
         status.addStretch()
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
@@ -236,19 +245,26 @@ class AppShell(QMainWindow):
         self.language=self.lang.currentData()
         self.retranslate()
         self.update_sidebar()
+        if self.read_panel is not None:
+            self.read_panel.search_changed()
 
     def retranslate(self):
         t=self.tr_pair
-        self.current.setText(t("홈","Home"))
+        route=self.state.service.route(self.state.active_route)
+        group=self.state.service.route(route.group_id) if route and route.group_id else None
+        label=route.label(self.language) if route else t("홈","Home")
+        self.current.setText(group.label(self.language)+" : "+label if group else label)
         self.current.setToolTip(self.current.text())
-        self.search.setPlaceholderText(t("통합검색 — 연결 대기","Global search — pending"))
+        self.search.setPlaceholderText(t("통합검색","Global search") if self.bridge is not None else t("통합검색 — 연결 대기","Global search — pending"))
         self.search.setAccessibleName(t("통합검색","Global search"))
         for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
                        (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
                        (self.back_button,"뒤로","Back")):
             b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
         self.lang.setAccessibleName(t("UI 언어","UI language"))
-        self.page_title.setText(t("홈","Home"))
+        self.page_title.setText(label)
+        self.camp.setVisible(self.state.active_route=="home")
+        self.summary.setVisible(self.state.active_route=="home")
         self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
         self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n출처 미조회 · 모드 집계 미조회",
             f"Application {self.version} · Game version unknown\nSources not queried · Mod counts unknown"))
@@ -258,6 +274,11 @@ class AppShell(QMainWindow):
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.back_button.setEnabled(bool(self.state.history))
+        if self.read_panel is not None:
+            self.scope_button.setToolTip(t("출처 선택","Select sources"))
+            self.scope_button.setAccessibleName(t("출처 선택","Select sources"))
+            self.read_panel.translate()
+            self.read_panel.show_route(self.state.active_route)
 
     def update_sidebar(self):
         self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
@@ -292,6 +313,9 @@ class AppShell(QMainWindow):
     def open_route(self,key):
         result=self.state.navigate(key)
         if result.supported:
+            if self.read_panel is not None:
+                self.read_panel.route_changed()
+            self.retranslate()
             self.notice.clear()
         else:
             route=self.state.service.route(key)
@@ -302,5 +326,16 @@ class AppShell(QMainWindow):
 
     def go_back(self):
         if self.state.back():
+            if self.read_panel is not None:
+                self.read_panel.route_changed()
+            self.retranslate()
             self.notice.clear()
         self.back_button.setEnabled(bool(self.state.history))
+
+
+    def closeEvent(self,event):
+        if self.bridge is not None and not self.bridge.shutdown():
+            self.notice.setText(self.tr_pair("작업 진행 중 — 완료 또는 취소 후 종료","Task running — finish or cancel before closing"))
+            event.ignore()
+            return
+        super().closeEvent(event)
