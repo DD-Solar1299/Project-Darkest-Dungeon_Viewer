@@ -146,12 +146,15 @@ class LocalReadSession:
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)
-            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD):
+            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
                 if self._viewer is None:
                     return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
                 ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
-                if op is ReadOperation.HERO_BUILD:
+                if op is ReadOperation.HERO_CODEX:
+                    result=self._viewer.get_hero_codex(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
+                        language=command.hero_language,reference=command.hero_reference_language,cancelled=cancelled)
+                elif op is ReadOperation.HERO_BUILD:
                     if command.build_compare is not None:
                         result=self._viewer.compare_hero_build(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
                             language=command.hero_language,reference=command.hero_reference_language,comparison=command.build_compare,cancelled=cancelled)

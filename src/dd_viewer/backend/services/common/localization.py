@@ -65,6 +65,44 @@ class LocalizationService:
             value=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=skill.data_id)
         return value,snapshot.index_revision,key
 
+    def hero_text_candidates(self,record,*,selected,reference=None,cancelled=lambda:False):
+        """Literal class-token candidate discovery, not verified dialogue grammar.
+        Preserve duplicates/occurrences and exact source; never guess category or ownership.
+        """
+        import re
+        from dd_viewer.shared.models.hero_codex import CodexTextCandidate
+        if record.ref.entity_type!="hero_class" or record.parsed_data.get("class_identity")!="DOCUMENTED_PATH_WITH_INDEX":
+            raise ValueError("exact hero binding required")
+        snapshot=self._index.localization_snapshot(record.ref.source_id)
+        if snapshot.stale:return (), "ANALYSIS_UNAVAILABLE",False,snapshot.index_revision
+        pattern=re.compile(r"(?:^|[_.-])"+re.escape(record.ref.data_id)+r"(?:$|[_.-])")
+        keys=set()
+        truncated=False
+        for report in snapshot.reports:
+            for entry in report.entries:
+                if cancelled():raise InterruptedError()
+                if pattern.search(entry.key) and entry.key!=record.parsed_data["localization_key_candidate"]:
+                    keys.add(entry.key)
+                    if len(keys)>200:
+                        truncated=True
+                        break
+            if truncated:break
+        # Resolve each candidate with the existing language fallback and coverage policy.
+        rows=[]
+        budget=262144
+        for key in sorted(keys)[:200]:
+            if cancelled():raise InterruptedError()
+            value=resolve_localization(snapshot.reports,source_id=record.ref.source_id,key=key,selected=selected,
+                reference=reference,coverage_complete=snapshot.coverage_complete)
+            size=sum(len(e.text.encode("utf-8")) for e in value.entries)
+            if size>budget:
+                truncated=True
+                break
+            budget-=size
+            rows.append(CodexTextCandidate(key,value))
+        status="ANALYSIS_PARTIAL" if not snapshot.coverage_complete or truncated else "CANDIDATES_OBSERVED" if rows else "NOT_OBSERVED_IN_SUPPORTED_FIELDS"
+        return tuple(rows),status,truncated,snapshot.index_revision
+
     def search_indexed(self, source_id, *, language, text="", limit=100):
         if self._index is None:
             raise ValueError("index not configured")

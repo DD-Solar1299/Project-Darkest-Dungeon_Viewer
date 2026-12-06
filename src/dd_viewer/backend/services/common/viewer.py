@@ -257,6 +257,22 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills),mechanics=mechanics),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def get_hero_codex(self,ref,*,allowed_sources,expected_index_revision,language,reference,cancelled=lambda:False):
+        from dd_viewer.shared.models.hero_codex import HeroCodex
+        base=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
+            language=language,reference=reference,scopes=(),cancelled=cancelled)
+        if base.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return base
+        view=base.data
+        rows,status,truncated=(),"ANALYSIS_UNAVAILABLE",False
+        if self._localization is not None:
+            try:rows,status,truncated,revision=self._localization.hero_text_candidates(view.detail.record,selected=language,reference=reference,cancelled=cancelled)
+            except InterruptedError:return Result(ResultStatus.CANCELLED)
+            if revision!=base.revision.index_revision:return failure(ErrorCode.STALE_REVISION,"hero.codex_stale",base.revision)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        report=HeroCodex(ref,base.revision.index_revision,view.detail,self._index.registered_hero_names(ref),rows,status,truncated,view.mechanics)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.codex_mapping_unverified")
+        return Result(ResultStatus.PARTIAL,report,warnings=(*base.warnings,warning),revision=base.revision,verification=Verification.UNVERIFIED)
+
     def compare_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,comparison,cancelled=lambda:False):
         from dd_viewer.backend.services.common.build_comparison import compare_builds
         from dd_viewer.shared.models.build_comparison import BuildComparisonRequest
