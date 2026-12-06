@@ -363,8 +363,7 @@ class AppShell(QMainWindow):
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
         self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
-        self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n출처 미조회 · 모드 집계 미조회",
-            f"Application {self.version} · Game version unknown\nSources not queried · Mod counts unknown"))
+        self.update_home_sources()
         self.notice.clear()
         values=(self.version,t("출처: 미조회","Sources: unknown"),t("레코드: —","Records: —"),
                 t("읽기 전용","READ ONLY"),t("진단: —","Diagnostics: —"))
@@ -386,6 +385,19 @@ class AppShell(QMainWindow):
             self.diagnostic_panel.translate()
             self.show_diagnostics_section()
             self.update_diagnostics()
+
+    def update_home_sources(self):
+        t=self.tr_pair
+        panel=self.read_panel
+        if panel is None or not panel.rows_observed:
+            source=t("출처 미조회","Sources not queried")
+        else:
+            ready=sum(row.scan_state=="READY" for row in panel.rows)
+            selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
+            source=t(f"세션 등록 출처 {len(panel.rows)} · 검증 갱신 완료 {ready} · 선택 범위 {selected}",
+                f"Session sources {len(panel.rows)} · verified refresh ready {ready} · selected {selected}")
+        self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n{source}\n모드/Workspace 완료 집계 미확인",
+            f"Application {self.version} · Game version unknown\n{source}\nMod/Workspace completion counts unknown"))
 
     def show_diagnostics_section(self):
         if self.diagnostic_panel is not None:
@@ -455,9 +467,11 @@ class AppShell(QMainWindow):
         if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:
             if not self.preference_panel.can_leave():
                 return RouteResolution(key,False,'settings_dirty')
-        result=self.state.navigate(key)
+        previous=self.state.active_route
+        context=self.read_panel.capture_return_context() if self.read_panel is not None else None
+        result=self.state.navigate(key,context)
         if result.supported:
-            if self.read_panel is not None:
+            if self.read_panel is not None and previous!=self.state.active_route:
                 self.read_panel.route_changed()
             self.retranslate()
             self.notice.clear()
@@ -476,6 +490,8 @@ class AppShell(QMainWindow):
                 self.read_panel.route_changed()
             self.retranslate()
             self.notice.clear()
+            if self.read_panel is not None:
+                self.read_panel.restore_return_context(self.state.restored_context)
         self.back_button.setEnabled(bool(self.state.history))
 
 

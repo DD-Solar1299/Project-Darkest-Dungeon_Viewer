@@ -7,6 +7,8 @@ class NavigationState:
         self.service=service
         self.active_route="home"
         self.history=[]
+        self.contexts=[]
+        self.restored_context=None
         self.manual_collapsed=False
         self.auto_collapsed=False
         self.pinned=set()
@@ -56,17 +58,22 @@ class NavigationState:
     def expanded(self,key):
         return not self.collapsed and (key in self.pinned or self.hover==key)
 
-    def navigate(self,route_id):
+    def navigate(self,route_id,context=None):
         resolution=self.service.resolve_menu(route_id)
         if resolution.supported and route_id!=self.active_route:
             self.history=(self.history+[self.active_route])[-100:]
+            self.contexts=(self.contexts+[context])[-100:]
             self.active_route=route_id
         return resolution
 
     def back(self):
-        if self.history:
-            route=self.service.resolve_menu(self.history[-1])
+        self.restored_context=None
+        while self.history:
+            key=self.history.pop()
+            context=self.contexts.pop() if self.contexts else None
+            route=self.service.resolve_menu(key)
             if route.supported:
-                self.active_route=self.history.pop()
+                self.active_route=key
+                self.restored_context=context
                 return route
         return None
