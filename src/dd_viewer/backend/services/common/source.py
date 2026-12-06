@@ -87,3 +87,38 @@ class SourceService:
             raise ValueError("unknown or stale registration")
         self._store.replace(previous, tuple(s for s in previous if s.ref.source_id != source_id))
         return matches[0].ref
+
+
+    def replace_selected(self, source_id, candidate: SourceCandidate, *, expected_revision, confirmed: bool, busy: bool):
+        """Replace a registered root with a *new* source identity.
+        Same-physical moves need a separately verified reconciliation; never guess.
+        Registration replacement is atomic through the injected store only.
+        """
+        if confirmed is not True or busy is not False:
+            raise ValueError("source replacement not permitted")
+        previous = self._store.list_scopes()
+        matches = [s for s in previous if s.ref.source_id == source_id]
+        if len(matches) != 1 or matches[0].ref.source_revision != expected_revision:
+            raise ValueError("unknown or stale registration")
+        old = matches[0]
+        if candidate.source_type != old.ref.source_type:
+            raise ValueError("source type changed")
+        latest = inspect_root(candidate.path, candidate.source_type, provider=candidate.provider, build_id=candidate.build_id)
+        if latest != candidate or latest.status not in (SourceStatus.CANDIDATE, SourceStatus.EMPTY):
+            raise ValueError("candidate stale or invalid")
+        new = candidate.path
+        if new == old.root or latest.root_identity == old.root_identity:
+            raise ValueError("same-root change requires explicit identity reconciliation")
+        if any(new == p or new.is_relative_to(p) or p.is_relative_to(new) for p in self._protected_roots):
+            raise ValueError("source overlaps protected root")
+        others = tuple(s for s in previous if s.ref.source_id != source_id)
+        for scope in others:
+            # Do not silently detach nested registrations or move their paths.
+            if scope.root.is_relative_to(old.root) or old.root.is_relative_to(scope.root):
+                raise ValueError("nested registration needs separate reconciliation")
+            if scope.root == new or scope.root.is_relative_to(new) or new.is_relative_to(scope.root) or scope.root_identity == latest.root_identity:
+                raise ValueError("new root overlaps a registered source")
+        ref = SourceRef(uuid4(), latest.source_type, uuid4(), 0, latest.status)
+        updated = SourceScope(ref, new, latest.exclusions, root_identity=latest.root_identity)
+        self._store.replace(previous, tuple(updated if s.ref.source_id == source_id else s for s in previous))
+        return old.ref, updated, RefreshSource(ref.source_id, ref.source_revision)

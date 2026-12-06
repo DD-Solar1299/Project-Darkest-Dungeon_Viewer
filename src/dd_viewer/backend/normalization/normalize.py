@@ -29,18 +29,25 @@ def normalize(result):
     if result.kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT):
         return NormalizationReport((), ("record schema not yet supported; parsed source retained",), False)
     for node in result.nodes:
-        if result.kind is FileKind.HERO_INFO and node.name in ("combat_skill", "combat_move_skill"):
+        if result.kind is FileKind.HERO_INFO and node.name in ("combat_skill", "combat_move_skill", "riposte_skill"):
             token, level = _single(node, "id"), _single(node, "level")
             level_fields = [f for f in node.fields if f.name == "level"]
-            if token is None or (level is None and (node.name == "combat_skill" or level_fields)):
+            if token is None or (level is None and (node.name in ("combat_skill", "riposte_skill") or level_fields)):
                 errors.append(f"line {node.line}: missing or ambiguous skill id/level")
                 continue
             entity = node.name
             context = result.ref.path + ("#level:" + level.value if level is not None else "#no_level")
-        elif result.kind is FileKind.HERO_ART and node.name in ("skill", "combat_skill", "combat_move_skill"):
+        elif result.kind is FileKind.HERO_ART and node.name in ("skill", "combat_skill", "combat_move_skill", "riposte_skill"):
             token = _single(node, "id")
-            entity = "move_skill_art" if node.name == "combat_move_skill" else "skill_art"
+            entity = {"combat_move_skill": "move_skill_art", "riposte_skill": "riposte_skill_art"}.get(node.name, "skill_art")
             context = result.ref.path
+        elif result.kind in (FileKind.HERO_INFO, FileKind.HERO_ART) and node.name in ("weapon", "armour"):
+            token = _single(node, "name")
+            entity = node.name if result.kind is FileKind.HERO_INFO else node.name + "_art"
+            context = result.ref.path
+        elif result.kind is FileKind.HERO_INFO and node.name == "mode":
+            token = _single(node, "id")
+            entity, context = "hero_mode", result.ref.path
         elif result.kind is FileKind.EFFECT and node.name == "effect":
             token = _single(node, "name")
             entity, context = "effect", result.ref.path
@@ -57,7 +64,7 @@ def normalize(result):
         seen.add(key)
         claims = []
         for f in node.fields:
-            target = "effect" if entity in ("combat_skill", "combat_move_skill") and f.name == "effect" else "buff" if entity == "effect" and f.name == "buff_ids" else None
+            target = "effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect" else "buff" if entity == "effect" and f.name == "buff_ids" else None
             if target:
                 claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values if v.value)
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.

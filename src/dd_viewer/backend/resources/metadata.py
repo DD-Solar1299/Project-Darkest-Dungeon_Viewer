@@ -228,3 +228,33 @@ def inspect_scope(scope, skel, atlas, textures):
         except (ValueError, OSError):
             return b""
     return inspect_set(skel, read(skel), atlas, read(atlas), tuple((r, read(r)) for r in textures))
+
+
+def observe_entry(scope, entry):
+    """I07 static observation from exact inventory, not an inferred body/FX set."""
+    from dd_viewer.backend.io_readonly import read_scope
+    from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
+    ref = entry.ref
+    if ref.fingerprint is None:
+        return ResourceFileObservation(ref, MetadataStatus.STALE, diagnostics=("fingerprint missing",))
+    try:
+        raw = read_scope(scope, ref, max_bytes=32 * 1024 * 1024)
+    except (ValueError, OSError):
+        return ResourceFileObservation(ref, MetadataStatus.UNKNOWN, diagnostics=("bounded read unavailable",))
+    if hashlib.sha256(raw).hexdigest() != ref.fingerprint.digest:
+        return ResourceFileObservation(ref, MetadataStatus.STALE, diagnostics=("fingerprint changed",))
+    try:
+        path = ref.path.casefold()
+        if path.endswith(".png"):
+            return ResourceFileObservation(ref, MetadataStatus.READY, {"dimensions": png_size(raw)})
+        if path.endswith(".atlas"):
+            pages = atlas_pages(raw)
+            return ResourceFileObservation(ref, MetadataStatus.READY, {"pages": tuple(
+                {"name": p.name, "size": p.size, "properties": p.properties, "regions": p.regions} for p in pages)})
+        if path.endswith(".skel"):
+            version = spine_header_version(raw)
+            return ResourceFileObservation(ref, MetadataStatus.READY if version == "2.1.27" else MetadataStatus.UNSUPPORTED,
+                {"header_version": version}, ("header only; playback unknown",))
+        return ResourceFileObservation(ref, MetadataStatus.UNSUPPORTED)
+    except (ValueError, UnicodeError, struct.error):
+        return ResourceFileObservation(ref, MetadataStatus.INVALID, diagnostics=("static header or format rejected",))
