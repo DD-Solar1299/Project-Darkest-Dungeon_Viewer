@@ -27,3 +27,6 @@ class HeroCandidateItem:
     localized: LocalizedValue|None=None
     display_name: str|None=None
     evidence: tuple[Evidence,...]=()
+    search_names: tuple[str,...]=()
+    registered_names: tuple[str,...]=()
+    pinned: bool=False

@@ -337,6 +337,8 @@ class AppShell(QMainWindow):
             self.preference_panel.render_favorites()
         if self.read_panel is not None:
             self.read_panel.update_record_favorite()
+        if self.hero_list_panel is not None:
+            self.hero_list_panel.preference_changed()
 
     def show_history(self):
         if self.settings_service is None or self.read_panel is None:

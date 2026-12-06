@@ -7,6 +7,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
+from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -21,6 +22,9 @@ class HeroListPanel(QWidget):
         self.error_key=None
         self._requested_language=None
         self._shown_language=None
+        self._requested_pref_revision=0
+        self._shown_pref_revision=None
+        self._card_actions=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -67,7 +71,15 @@ class HeroListPanel(QWidget):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
         for combo,options in ((self.source,[(self.t("전체","All"),None),*((s.value,s) for s in SOURCE_TYPES)]),
-                              (self.order,[(self.t("후보 이름 ↑","Candidate name ↑"),"candidate_name"),(self.t("후보 이름 ↓","Candidate name ↓"),"-candidate_name")]),
+                              (self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in (
+                                  ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
+                                  ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
+                                  ("dodge","원문 DODGE","Raw DODGE"),("crit","원문 CRIT","Raw CRIT"),
+                                  ("spd","SPD (미확인)","SPD (unknown)"),("acc","ACC (미확인)","ACC (unknown)"),
+                                  ("virtue","기상 확률 (미확인)","Virtue (unknown)"),("trinkets","장신구 (미확인)","Trinkets (unknown)"),
+                                  ("buffs","버프 (미확인)","Buffs (unknown)"),("debuffs","디버프 (미확인)","Debuffs (unknown)"),
+                                  ("dialogues","대사 (미확인)","Dialogues (unknown)"),("skins","스킨 (미확인)","Skins (unknown)"))
+                                  for arrow,prefix in ((" ↑",""),(" ↓","-"))]),
                               (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
                               (self.reference,[(self.t("참조 언어 없음","No reference language"),None),("English","english"),("한국어","koreana")])):
             old=combo.currentData()
@@ -76,7 +88,7 @@ class HeroListPanel(QWidget):
             for text,value in options: combo.addItem(text,value)
             combo.setCurrentIndex(max(0,combo.findData(old)))
             combo.blockSignals(False)
-        self.search.setPlaceholderText(self.t("파일 경로 후보 검색","Search candidate file paths"))
+        self.search.setPlaceholderText(self.t("영웅 이름 / ID 검색","Search hero name / ID"))
         self.refresh.setText(self.t("목록 조회","Load list"))
         self.next.setText(self.t("다음 페이지","Next page"))
         self.render()
@@ -111,7 +123,12 @@ class HeroListPanel(QWidget):
         lang=self.game_language()
         self._requested_language=lang
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
-        cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_candidates",lang,text=self.search.text(),filters=filters,
+        snapshot=self.preference_snapshot()
+        self._requested_pref_revision=snapshot.revision if snapshot else 0
+        if snapshot is not None:
+            filters.update(pins=tuple(p for p in snapshot.pins if p.view=="hero.list" and p.record_ref.entity_type=="hero_class"),
+                preference_revision=snapshot.revision)
+        cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_list",lang,text=self.search.text(),filters=filters,
             sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
         try:
             self.task_id=self.bridge.submit(cmd).operation_id
@@ -133,12 +150,48 @@ class HeroListPanel(QWidget):
             self.page=result.data
             self._items=self.page.items
             self._shown_language=self._requested_language
-            self.stale=self._shown_language!=self.game_language()
+            self._shown_pref_revision=self._requested_pref_revision
+            current=self.preference_snapshot()
+            self.stale=self._shown_language!=self.game_language() or self._shown_pref_revision!=(current.revision if current else 0)
             self.error_key=None
         else:
             self.stale=True
             self.error_key=result.errors[0].message_key if result.errors else result.status.value
         self.render()
+
+    def preference_snapshot(self):
+        return self.shell.favorites.snapshot().data if self.shell.favorites is not None else None
+
+    def target(self,item):
+        return FavoriteTarget(FavoriteKind.RECORD,record_ref=item.record_ref) if item.record_ref is not None else None
+
+    def preference_changed(self):
+        snapshot=self.preference_snapshot()
+        revision=snapshot.revision if snapshot else 0
+        if self.page is not None and self._shown_pref_revision!=revision:
+            self.stale=True
+            self.render()
+            if self.active and self.bridge.accepting and self.task_id is None:
+                self.request(None)
+
+    def toggle_pin(self,item):
+        if not self.active or self.stale or not self.bridge.accepting or item not in self._items or item.record_ref is None:
+            return
+        snapshot=self.preference_snapshot()
+        if snapshot is None:
+            return
+        pin=Pin("hero.list",item.record_ref)
+        enabled=not any(p.key==pin.key for p in snapshot.pins)
+        result=self.shell.favorites.set_pin(pin,enabled,expected_revision=snapshot.revision)
+        if result.status is not ResultStatus.OK:
+            self.error_key=result.errors[0].message_key
+            self.render()
+            return
+        self.shell.update_favorites()
+
+    def toggle_record_favorite(self,item):
+        if self.active and not self.stale and self.bridge.accepting and item in self._items:
+            self.shell.toggle_favorite(self.target(item))
 
     def render(self):
         msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/이미지 미검증",
@@ -169,7 +222,24 @@ class HeroListPanel(QWidget):
             button.setMinimumSize(145,110)
             button.setToolTip(c.info_ref.path)
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
-            self.grid.addWidget(button,i//columns,i%columns)
+            card=QWidget()
+            layout=QVBoxLayout(card)
+            layout.setContentsMargins(0,0,0,0)
+            layout.addWidget(button)
+            actions=QHBoxLayout()
+            pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
+            favorite=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
+            pin.setObjectName("hero_pin")
+            favorite.setObjectName("hero_favorite")
+            enabled=item.record_ref is not None and self.shell.favorites is not None
+            pin.setEnabled(enabled)
+            favorite.setEnabled(enabled)
+            pin.clicked.connect(lambda checked=False,row=item:self.toggle_pin(row))
+            favorite.clicked.connect(lambda checked=False,row=item:self.toggle_record_favorite(row))
+            actions.addWidget(pin)
+            actions.addWidget(favorite)
+            layout.addLayout(actions)
+            self.grid.addWidget(card,i//columns,i%columns)
         self.update_buttons()
 
     def resizeEvent(self,event):
@@ -201,9 +271,26 @@ class HeroListPanel(QWidget):
         for field in item.resistance_fields:
             values=" | ".join(" ".join(t.raw for t in x.values) for x in field.fields)
             lines.append(f"{field.name}: {values or '—'} ({field.status})")
-        lines.append(self.t("전용 Viewer/Pin/Favorite/Copy: 후속 연동","Domain Viewer/Pin/Favorite/Copy: pending integration"))
+        if item.registered_names:
+            lines.append(self.t("사용자 등록 검색명: ","Registered search names: ")+ " / ".join(item.registered_names))
+        lines.append(self.t("전용 Viewer/Copy: 후속 연동","Domain Viewer/Copy: pending integration"))
         text.setPlainText("\n".join(lines))
         layout.addWidget(text)
+        actions=QHBoxLayout()
+        pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
+        fav=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
+        enabled=item.record_ref is not None and self.shell.favorites is not None
+        pin.setEnabled(enabled)
+        fav.setEnabled(enabled)
+        def change(action):
+            # Close the old snapshot modal before refreshing the full list.
+            dialog.accept()
+            action(item)
+        pin.clicked.connect(lambda:change(self.toggle_pin))
+        fav.clicked.connect(lambda:change(self.toggle_record_favorite))
+        actions.addWidget(pin)
+        actions.addWidget(fav)
+        layout.addLayout(actions)
         close=QPushButton(self.t("닫기","Close"))
         close.clicked.connect(dialog.accept)
         layout.addWidget(close)

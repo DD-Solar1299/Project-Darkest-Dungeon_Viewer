@@ -21,6 +21,8 @@ class IndexService:
         self._scanner = scanner
         self._parser = parser
         self._store = store
+        from uuid import uuid4
+        self._hero_list_instance=uuid4()
 
     def refresh(self, scope, *, expected_revision, generation, cancelled=lambda: False):
         if expected_revision != scope.ref.source_revision:
@@ -118,6 +120,26 @@ class IndexService:
                 ErrorCategory.RESOURCE, Severity.WARNING, "index.resource_incomplete")
             return Result(ResultStatus.PARTIAL, observation, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, observation, verification=Verification.UNVERIFIED, revision=revision)
+
+    def validate_hero_list_query(self,query):
+        from dd_viewer.backend.index.hero_list import validate_query
+        return validate_query(query)
+
+    def finalize_hero_list(self,query,rows,*,expected_index_revision,complete):
+        from dd_viewer.backend.index.hero_list import finalize
+        revision=RevisionContext(index_revision=self._store.revision)
+        if expected_index_revision!=revision.index_revision:
+            error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,"hero.list_stale")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        try:
+            page=finalize(query,rows,index_revision=revision.index_revision,complete=complete,instance_id=self._hero_list_instance)
+        except StaleCursor:
+            error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,"hero.list_cursor_stale")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        except (TypeError,ValueError):
+            error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,"hero.list_query_invalid")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
 
     def hero_class_for_file(self,ref):
         revision=RevisionContext(index_revision=self._store.revision)
