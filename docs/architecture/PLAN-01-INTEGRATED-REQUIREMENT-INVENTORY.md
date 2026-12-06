@@ -1928,3 +1928,10 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-NAV-014 | R002-REVIEW | P0 | V3-NAV-AC24 | REVIEW |
 | V3-NAV-015 | R002-REVIEW | P1 | V3-NAV-AC25 | REVIEW |
 | V3-NAV-016 | R002-REVIEW | P0 | V3-NAV-AC26 | REVIEW |
+
+### Phase D-01 — cross-domain audit review (2026-12-06)
+
+- [Pinned audit evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d288d400e2247b6be04a908be04f25070de7d1f6/docs/architecture/INV-FIX-12_V3_Cross_Domain_Audit_Review.json) — blob `4ac5420978c13a1dc9f13e5794b77c8c0eea7730`. Audit evidence only, no separate requirement inventory. Ten Review snapshots checked: 259 REQ/359 AC/136 TV unique and complete; definition fields present; reciprocal references and original AC conditions unchanged; COM 13 working priorities assigned rather than recovered.
+- SUP-01~08: 25 referenced requirement links with Review definition evidence. 14 supplementary AC conditions retained; not independent test PASS. 22 new cross-domain thematic responsibility reviews (XREV-01~22) recorded, not historical issue IDs or proven equivalence. Explicit external-only safe game measurement / no engine injection or hooking should be carried into PERF-018 detail.
+- Historical 82 issue source `INV-PLAN-05-07_Supplement.json` not recovered in accessible sources. Counts DUP18/GAP20/CON18/DEP8/DEC18 retained; individually verified 0, closed 0, unverified 82. BL-R05 PARTIAL; no final merge assertion. Actual tests NOT_RUN, rights/risk OPEN.
+- Next: recover source file by exact SHA256, then issue-level evidence mapping; full semantic predecessor and service responsibility audit and BL-R01~07 re-evaluation remain.
