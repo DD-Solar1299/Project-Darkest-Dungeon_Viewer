@@ -131,7 +131,14 @@ def test_build_exact_components_preview_reset_and_stale(tmp_path):
         assert rows["Base raw","DMG"].status=="SAME"
         assert rows["Base raw","Virtue Chance"].status=="UNKNOWN"
         assert rows["Active effects","Actual application"].status=="UNKNOWN"
-        assert rows["Potential effects","Skill references"].status=="CHANGED"
+        # Missing effect target leaves aggregate coverage unknown, but the
+        # explicitly observed claim additions must still be visible.
+        assert changed.effect_coverage=="PARTIAL_OR_UNKNOWN"
+        assert rows["Potential effects","Skill references"].status=="UNKNOWN"
+        claims=[x for x in v.rows if x.category=="Observed skill effect claim"]
+        assert len(claims)==2 and all(x.status=="CHANGED" and x.left=="False" and x.right=="True" for x in claims)
+        assert any("missing" in x.label and "MISSING" in x.label for x in claims)
+        assert any("one" in x.label and "RESOLVED" in x.label for x in claims)
         assert len([x for x in v.rows if x.category=="Normal calculated"])==16
         users=compare(selected,direct).data
         assert users.left==preview and users.right==changed

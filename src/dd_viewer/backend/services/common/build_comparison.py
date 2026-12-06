@@ -42,6 +42,10 @@ def compare_builds(left,right,request):
         return "\n".join(f"{ref_text(ref)} → {kind}/{key} [{status}] {ref_text(other)}" for ref,kind,key,status,other in items) or "NO OBSERVED CLAIM"
     add("Potential effects","Skill references",effects(left),effects(right),
         left.effect_coverage in ("DIRECT_CLAIMS_ONLY","NOT_SELECTED") and right.effect_coverage in ("DIRECT_CLAIMS_ONLY","NOT_SELECTED"),text=potential_text)
+    # Distinguish a witnessed claim difference from unknown aggregate coverage.
+    for claim in dict.fromkeys((*effects(left),*effects(right))):
+        ref,kind,key,status,target=claim
+        add("Observed skill effect claim",potential_text((claim,)),claim in effects(left),claim in effects(right))
     for kind in ("trinket","quirk","disease","effect","buff"):
         def relations(v):
             return tuple((x.ref,y.edge.target_type,y.edge.target_data_id,y.edge.resolution.value,y.other_ref)
