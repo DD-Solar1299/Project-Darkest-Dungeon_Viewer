@@ -39,6 +39,15 @@ def create_read_session(*, protected_roots=()):
         viewer=ViewerService(index,RelationService(store)))
 
 
+def create_frozen_validator(workspace_store,index_store):
+    """Explicit isolated validation composition; not enabled by app startup."""
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.services.common.validation import FrozenValidationService
+    return FrozenValidationService(workspace_store,index_store,LexicalSerializer(classify=classify,parse=parse_bytes))
+
+
 def create_preferences(navigation,*,ui_language="english"):
     storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
     routes=["home","settings"]
