@@ -7,6 +7,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType,SourceStatus
 from dd_viewer.shared.models.navigation import RouteSupport
+from dd_viewer.shared.models.preferences import FavoriteTarget,FavoriteKind
 
 TYPES={
     SourceType.BASE_GAME:("기본 게임","Base Game"),
@@ -140,9 +141,12 @@ class ReadPanel(QWidget):
         self.detail=QLabel()
         self.detail.setWordWrap(True)
         self.detail.setTextFormat(Qt.TextFormat.PlainText)
+        self.record_favorite=QPushButton()
+        self.record_favorite.clicked.connect(self.toggle_record_favorite)
+        self.record_favorite.setVisible(shell.favorites is not None)
         self.next=QPushButton()
         self.next.clicked.connect(self.next_page)
-        for w in (self.search_status,self.menu_results,self.results,self.detail,self.next):
+        for w in (self.search_status,self.menu_results,self.results,self.detail,self.record_favorite,self.next):
             search_layout.addWidget(w)
         self.layout_root.addWidget(self.search_box)
         self.search_box.hide()
@@ -186,10 +190,12 @@ class ReadPanel(QWidget):
             widget.setAccessibleName(t(ko,en))
         self.render_sources()
         self.update_buttons()
+        self.update_record_favorite()
 
     def show_route(self,route):
         self.route=route
-        source_page=route=="settings" or route=="data" or route in ROUTES
+        section=self.shell.preference_panel.section_id if self.shell.preference_panel is not None else "CFG-02"
+        source_page=(route=="settings" and section=="CFG-02") or route=="data" or route in ROUTES
         self.source_box.setVisible(source_page)
         self.registration.setVisible(route=="settings")
         self.remove.setVisible(route=="settings")
@@ -301,6 +307,7 @@ class ReadPanel(QWidget):
         self.cancel.setEnabled(cancellable)
         self.search_cancel.setEnabled(cancellable and self.command.operation is ReadOperation.SEARCH)
         self.next.setEnabled(not busy and self.cursor is not None)
+        self.update_record_favorite()
 
     def submit(self,command):
         self.command=command
@@ -338,8 +345,10 @@ class ReadPanel(QWidget):
         if self.bridge.busy and self.command and self.command.operation is ReadOperation.SEARCH:
             self.bridge.cancel()
         if text and not self.shell.search.composing:
-            self.search_status.setText(self.t("검색 대기","Search pending"))
-            self.timer.start()
+            auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
+            self.search_status.setText(self.t("검색 대기","Search pending") if auto else self.t("Enter로 검색","Press Enter to search"))
+            if auto:
+                self.timer.start()
         self.update_buttons()
 
     def enter_search(self):
@@ -359,7 +368,8 @@ class ReadPanel(QWidget):
         self.submitted_epoch=self.query_epoch
         self.cursor=None
         self.search_status.setText(self.t("검색 중","Searching"))
-        self.submit(ReadCommand(ReadOperation.SEARCH,query=Query("GLOBAL",self.shell.language,text=text,
+        language=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
+        self.submit(ReadCommand(ReadOperation.SEARCH,query=Query("GLOBAL",language,text=text,
             filters={"field":self.field.currentData(),"match_mode":self.match.currentData()},
             page_request=PageRequest(50,cursor)),source_types=self.selected_types))
 
@@ -422,6 +432,10 @@ class ReadPanel(QWidget):
                     + (" · "+self.t("조회 가능한 출처 없음 또는 일치 결과 없음","No selected available sources or no matches") if not data.items and result.status is ResultStatus.OK else ""))
                 self.shell.labels[2].setText(self.t(f"레코드: {total}",f"Records: {total}"))
                 self.menu_matches()
+                if self.shell.settings_service is not None and command.query.page_request.cursor is None:
+                    history_result=self.shell.settings_service.remember_search(command.query.text)
+                    if history_result.status is not ResultStatus.OK:
+                        self.task_status.setText(history_result.errors[0].message_key)
             elif result.status is ResultStatus.ERROR:
                 self.cursor=None
                 self.current_page=None
@@ -437,6 +451,9 @@ class ReadPanel(QWidget):
             # A committed or failed refresh changes the coverage; discard old cursors/results.
             self.search_changed()
         self.update_buttons()
+        if self.shell.preference_panel is not None:
+            self.shell.preference_panel.render_favorites()
+            self.shell.preference_panel.render_history()
         if self.pending_search:
             self.pending_search=False
             self.run_search()
@@ -449,6 +466,24 @@ class ReadPanel(QWidget):
             self.detail.setText(f"{ref.data_id}\n{ref.record_id}\n{ref.source_id}\n{hit.file_ref.path}\n{matches}")
         else:
             self.detail.clear()
+        self.update_record_favorite()
+
+    def record_target(self):
+        row=self.results.currentRow()
+        if 0<=row<len(self.hit_items) and self.hit_items[row].record_ref is not None:
+            return FavoriteTarget(FavoriteKind.RECORD,record_ref=self.hit_items[row].record_ref)
+        return None
+
+    def update_record_favorite(self):
+        if not hasattr(self,"record_favorite"):
+            return
+        target=self.record_target()
+        self.record_favorite.setEnabled(self.shell.favorites is not None and target is not None and not self.bridge.busy)
+        self.record_favorite.setText(self.t("★ 데이터 즐겨찾기 해제","★ Remove record favorite") if self.shell.is_favorite(target) else self.t("☆ 데이터 즐겨찾기 등록","☆ Add record favorite"))
+
+    def toggle_record_favorite(self):
+        if not self.bridge.busy:
+            self.shell.toggle_favorite(self.record_target())
 
     def activate_hit(self,item):
         row=self.results.row(item)
