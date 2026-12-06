@@ -3673,3 +3673,7 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 | T08 | V4-THM-TV04, V4-AIC-TV04, V4-UCT-TV04, V4-UCT-TV05 | NOT_RUN |
 | T09 | V4-THM-TV01, V4-THM-TV02, V4-THM-TV04, V4-THM-TV05, V4-SYS-TV06, V4-DUN-TV06 | NOT_RUN |
 | T10 | V4-THM-TV04 | NOT_RUN |
+
+### CR-V4-THM-001 R002 management synchronization closed
+
+[Readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4cd750144e11d30780be3d61addc2354ec7a551a/docs/architecture/INV-V4-CR-THM-001_R002_Sync_Check.json) — blob `ebb2e9924f062812333c527de144f3ed47391353`. Notion 9/9 pages approval marker and immutable change link present, six REQ/AC supplements and ten TV scenario mappings match; prior Master content preserved. CLOSED_MANAGEMENT_SYNC; frozen V4 v1.0 + R002 overlay, 96/96/40 unchanged. Actual package acquisition and tests NOT_RUN; seven technical risks/rights OPEN. V1–V3 unchanged; V4 Plan/implementation separate. No code/main changes.
