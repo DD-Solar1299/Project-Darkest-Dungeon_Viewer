@@ -26,7 +26,7 @@ from dd_viewer.shared.models.preferences import SettingsSnapshot
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 
-READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom")
+READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom","data.workspace")
 
 
 def create_read_session(*, protected_roots=()):
@@ -35,8 +35,13 @@ def create_read_session(*, protected_roots=()):
     source=SourceService(registry,protected_roots=protected_roots)
     store=IndexStore()
     index=IndexService(ScannerService(),ParserService(),store)
+    from dd_viewer.backend.runtime.workspace_session import LocalWorkspaceSession
+    from dd_viewer.backend.workspace.transaction import MemoryTransactionStore
+    memory = MemoryTransactionStore()
+    workspace = LocalWorkspaceSession(lambda draft,**callbacks:create_isolated_workspace_service(
+        draft, workspace_store=memory, index_store=store, **callbacks))
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
-        viewer=ViewerService(index,RelationService(store)))
+        viewer=ViewerService(index,RelationService(store)),workspace=workspace)
 
 
 def create_frozen_validator(workspace_store,index_store):
@@ -51,7 +56,7 @@ def create_frozen_validator(workspace_store,index_store):
 def create_isolated_workspace_service(draft, *, workspace_store, index_store, session_id,
                                       authorize, confirm_edit, confirm_commit, authorize_autosave,
                                       observe_original=None):
-    """Explicit synthetic composition; deliberately absent from main()."""
+    """Explicit synthetic composition; only the local sample adapter uses it in the UI."""
     from dd_viewer.backend.discovery.scanner import classify
     from dd_viewer.backend.parser.formats import parse_bytes
     from dd_viewer.backend.workspace.serializer import LexicalSerializer

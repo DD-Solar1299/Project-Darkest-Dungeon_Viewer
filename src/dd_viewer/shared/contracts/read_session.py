@@ -8,6 +8,7 @@ from typing import Protocol, Callable
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, RecordRef, require_uuid, require_revision
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import Result
+from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent
 
 SOURCE_TYPES=(SourceType.BASE_GAME,SourceType.LOCAL_MOD,SourceType.STEAM_MOD,SourceType.USER_CUSTOM)
 
@@ -21,6 +22,7 @@ class ReadOperation(str,Enum):
     SEARCH="SEARCH"
     VIEW_LIST="VIEW_LIST"
     DETAIL="DETAIL"
+    WORKSPACE="WORKSPACE"
 
 
 @dataclass(frozen=True,slots=True)
@@ -61,10 +63,16 @@ class ReadCommand:
     confirmed: bool = False
     record_ref: RecordRef | None = None
     expected_index_revision: int | None = None
+    workspace: WorkspaceIntent | None = None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
+        if self.operation is ReadOperation.WORKSPACE:
+            if not isinstance(self.workspace, WorkspaceIntent) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
+                raise ValueError('workspace envelope must contain only typed intent')
+        elif self.workspace is not None:
+            raise ValueError('unexpected workspace intent')
         if self.operation is ReadOperation.PREVIEW:
             if not isinstance(self.path,str) or not self.path.strip() or not isinstance(self.source_type,SourceType) or self.source_type not in SOURCE_TYPES:
                 raise ValueError("explicit source path/type required")

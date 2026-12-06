@@ -9,6 +9,7 @@ from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
+from dd_viewer.frontend.app.workspace_page import WorkspacePage
 from dd_viewer.frontend.components.theme import stylesheet
 from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
@@ -203,12 +204,16 @@ class AppShell(QMainWindow):
         for w in (self.page_title,self.home_card,self.notice):
             self.page_layout.addWidget(w)
         self.read_panel=None
+        self.workspace_page=None
         if self.favorites is not None and self.settings_service is not None:
             self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
             self.page_layout.addWidget(self.preference_panel)
         self.read_panel=ReadPanel(self,bridge) if bridge is not None else None
         if self.read_panel is not None:
             self.page_layout.addWidget(self.read_panel)
+        if bridge is not None and navigation.resolve_menu('data.workspace').supported:
+            self.workspace_page=WorkspacePage(self,bridge)
+            self.page_layout.addWidget(self.workspace_page)
         if self.bridge is not None and self.bridge.diagnostics is not None and self.preference_panel is not None:
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
@@ -380,6 +385,9 @@ class AppShell(QMainWindow):
             self.scope_button.setAccessibleName(t("출처 선택","Select sources"))
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
+        if self.workspace_page is not None:
+            self.workspace_page.translate()
+            self.workspace_page.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()
@@ -497,6 +505,9 @@ class AppShell(QMainWindow):
 
     def closeEvent(self,event):
         if self.preference_panel is not None and not self.preference_panel.can_leave():
+            event.ignore()
+            return
+        if self.workspace_page is not None and not self.bridge.busy and not self.workspace_page.can_close():
             event.ignore()
             return
         if self.bridge is not None and not self.bridge.busy and self.read_panel is not None:

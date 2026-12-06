@@ -204,6 +204,18 @@ class IsolatedWorkspaceService:
                 len(self._store.recovery_drafts(d.workspace_id)), len(self._store.backup_refs(d.workspace_id)),
                 self._session.can_undo, self._session.can_redo)
 
+    def draft_file(self, file_id):
+        """Exact immutable copy for a trusted local adapter; not a public DTO."""
+        with self._guard():
+            f = next((f for f in self._session.draft.files if f.file_id == file_id), None)
+            if f is None:
+                raise LookupError("unknown draft copy")
+            return f
+
+    def cancel_preview(self):
+        with self._guard():
+            self._clear_pending()
+
     def close(self):
         with self._guard():
             self._session.close()
