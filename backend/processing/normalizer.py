@@ -7,7 +7,7 @@ Service (not Frontend) decides default_skin_id.
 from __future__ import annotations
 
 from backend.discovery.source_discovery import DiscoveredHero
-from backend.models.hero import HeroData
+from dd_viewer.shared.models.hero import HeroData
 from backend.parser.darkest_parser import DarkestParseResult
 
 

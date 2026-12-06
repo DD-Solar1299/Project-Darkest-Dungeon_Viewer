@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from backend.models.data_record import SourceType
-from backend.models.file_ref import FileRef, FileType
+from dd_viewer.shared.models.data_record import SourceType
+from dd_viewer.shared.models.file_ref import FileRef, FileType
 
 
 @dataclass

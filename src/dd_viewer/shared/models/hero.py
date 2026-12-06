@@ -10,8 +10,8 @@ from dataclasses import dataclass, field
 from typing import Any
 from uuid import UUID
 
-from .data_record import DataRecord, SourceType
-from .file_ref import FileRef
+from dd_viewer.shared.models.data_record import DataRecord, SourceType
+from dd_viewer.shared.models.file_ref import FileRef
 
 
 @dataclass

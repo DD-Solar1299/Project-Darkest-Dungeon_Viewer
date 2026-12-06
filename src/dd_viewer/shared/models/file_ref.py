@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 
-from .data_record import SourceType
+from dd_viewer.shared.models.data_record import SourceType
 
 
 class FileType(str, Enum):
