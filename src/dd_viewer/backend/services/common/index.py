@@ -109,3 +109,9 @@ class IndexService:
                 ErrorCategory.IDENTITY, Severity.WARNING, "hero.projection_incomplete")
             return Result(ResultStatus.PARTIAL, projection, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, projection, verification=Verification.UNVERIFIED, revision=revision)
+
+
+    def retire_source(self, scope, *, expected_index_revision, expected_generation):
+        """Internal explicit derived-cache retirement after registry change; no filesystem effect."""
+        return self._store.retire(scope, expected_index_revision=expected_index_revision,
+            expected_generation=expected_generation)

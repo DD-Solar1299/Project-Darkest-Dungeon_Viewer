@@ -106,9 +106,10 @@ class IndexStore:
         self._instance_id = uuid4()
         self._db = sqlite3.connect(":memory:")
         self._db.row_factory = sqlite3.Row
+        self._db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
         self._db.execute("PRAGMA foreign_keys=ON")
         self._db.executescript("""
-        CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL);
+        CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);
         CREATE TABLE identity_map(source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL,
             definition_context TEXT NOT NULL, record_id TEXT UNIQUE NOT NULL, tombstone INTEGER NOT NULL DEFAULT 0,
             record_revision INTEGER NOT NULL DEFAULT 0, last_payload_digest TEXT NOT NULL,
@@ -117,6 +118,7 @@ class IndexStore:
             source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL, source_type TEXT NOT NULL, source_mod_id TEXT,
             record_revision INTEGER NOT NULL, payload TEXT NOT NULL);
         CREATE INDEX records_lookup ON records(source_id,data_type,data_id);
+        CREATE INDEX records_page_order ON records(dd_casefold(data_id),data_id,data_type,source_id,record_id);
         CREATE TABLE files(source_id TEXT NOT NULL, path TEXT NOT NULL, source_type TEXT NOT NULL,
             source_revision INTEGER NOT NULL, fingerprint TEXT NOT NULL, entry_payload TEXT NOT NULL,
             parse_payload TEXT, raw BLOB, PRIMARY KEY(source_id,path));
@@ -166,14 +168,33 @@ class IndexStore:
             raise ValueError("invalid generation")
         sid = str(scope.ref.source_id)
         row = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
-        if row and (scope.ref.source_revision < row["source_revision"] or generation <= row["generation"]):
+        if row and (row["retired"] or scope.ref.source_revision < row["source_revision"] or generation <= row["generation"]):
             raise ValueError("stale refresh request")
         key = _scope_key(scope)
         if row and row["source_revision"] == scope.ref.source_revision and row["scope_key"] != key:
             raise ValueError("source scope changed without revision")
         with self._db:
-            self._db.execute("INSERT INTO source_state VALUES(?,?,?,1,1,?) ON CONFLICT(source_id) DO UPDATE SET source_revision=excluded.source_revision,generation=excluded.generation,stale=1,pending=1,scope_key=excluded.scope_key",
+            self._db.execute("INSERT INTO source_state(source_id,source_revision,generation,stale,pending,scope_key) VALUES(?,?,?,1,1,?) ON CONFLICT(source_id) DO UPDATE SET source_revision=excluded.source_revision,generation=excluded.generation,stale=1,pending=1,scope_key=excluded.scope_key",
                 (sid, scope.ref.source_revision, generation, key))
+
+    def retire(self, scope, *, expected_index_revision, expected_generation):
+        """Remove derived views of a deregistered scope, not original files or identity map.
+        Caller must independently coordinate registration and permissions; no automatic reactivation.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        require_revision(expected_generation, "expected_generation")
+        sid = str(scope.ref.source_id)
+        state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if (self.revision != expected_index_revision or not state or state["retired"] or state["pending"]
+            or state["generation"] != expected_generation or state["source_revision"] != scope.ref.source_revision
+            or state["scope_key"] != _scope_key(scope)):
+            raise ValueError("stale or busy source retirement")
+        with self._db:
+            self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
+            self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+            self._db.execute("UPDATE source_state SET retired=1,stale=1,pending=0 WHERE source_id=?", (sid,))
+            self._db.execute("UPDATE index_meta SET revision=revision+1")
+        return self.revision
 
     def abort(self, scope, generation):
         """Discard only the matching pending generation; last good rows remain stale."""
@@ -434,23 +455,40 @@ class IndexStore:
         cursor = query.page_request.cursor if query.page_request else None
         if cursor is not None and not cursor.matches(revision, fingerprint):
             raise StaleCursor("stale or mismatched cursor")
-        refs = self.list_refs(data_type=None if query.scope == "all" else query.scope)
+        # SQL literal substring and keyset page. Do not materialize all refs/payloads.
         needle = (query.text or "").casefold()
-        rows = [r for r in refs if (selected is None or str(r.source_id) in selected)
-            and needle in r.data_id.casefold()
-            and ("data_id" not in query.filters or query.filters["data_id"] == r.data_id)
-            and ("source_type" not in query.filters or query.filters["source_type"] == r.source.value)]
-        rows.sort(key=lambda r: (r.data_id.casefold(), r.data_id, r.entity_type, str(r.source_id), str(r.record_id)),
-            reverse=query.sort == ("-data_id",))
-        start = 0
+        conditions, params = ["instr(dd_casefold(data_id),?) > 0"], [needle]
+        if query.scope != "all":
+            conditions.append("data_type=?")
+            params.append(query.scope)
+        if selected is not None:
+            if selected:
+                if len(selected) > self._db.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER) - 16:
+                    raise ValueError("source filter exceeds SQLite binding limit")
+                conditions.append("source_id IN (" + ",".join("?" for _ in selected) + ")")
+                params.extend(sorted(selected))
+            else:
+                conditions.append("1=0")
+        for field in ("data_id", "source_type"):
+            if field in query.filters:
+                conditions.append(field + "=?")
+                params.append(query.filters[field])
+        where = " AND ".join(conditions)
+        total = self._db.execute("SELECT COUNT(*) FROM records WHERE " + where, params).fetchone()[0] if complete else None
+        columns = "dd_casefold(data_id),data_id,data_type,source_id,record_id"
+        descending = query.sort == ("-data_id",)
         if cursor is not None:
-            positions = [i for i, row in enumerate(rows) if str(row.record_id) == cursor.token]
-            if len(positions) != 1:
+            anchor = self._db.execute("SELECT * FROM records WHERE " + where + " AND record_id=?", (*params, cursor.token)).fetchone()
+            if anchor is None:
                 raise StaleCursor("unknown cursor position")
-            start = positions[0] + 1
-        current = rows[start:start + limit]
-        next_cursor = PageCursor(str(current[-1].record_id), revision, fingerprint) if current and start + len(current) < len(rows) else None
-        return Page(tuple(self.get(r) for r in current), revision, len(rows) if complete else None, next_cursor), complete
+            where += " AND (" + columns + ") " + ("<" if descending else ">") + " (?,?,?,?,?)"
+            params.extend((anchor["data_id"].casefold(), anchor["data_id"], anchor["data_type"], anchor["source_id"], anchor["record_id"]))
+        order = ",".join(c + (" DESC" if descending else " ASC") for c in columns.split(","))
+        rows = self._db.execute("SELECT * FROM records WHERE " + where + " ORDER BY " + order + " LIMIT ?", (*params, limit + 1)).fetchall()
+        current = rows[:limit]
+        next_cursor = PageCursor(current[-1]["record_id"], revision, fingerprint) if len(rows) > limit else None
+        return Page(tuple(self.get(self._ref(r)) for r in current), revision, total, next_cursor), complete
+
 
 
     def _file_entry(self, row):
@@ -542,3 +580,27 @@ class IndexStore:
         observation = ResourceFileObservation(entry.ref, MetadataStatus(row["resource_status"]),
             json.loads(row["resource_metadata"]), tuple(json.loads(row["resource_diagnostics"])))
         return observation, self.revision, bool(state["stale"])
+
+
+    def upgrade_requirement_candidates(self, origin, tree):
+        """Exact selected tree context only. A selected candidate is not an approved game edge."""
+        origin_row, tree_row = self._row(origin), self._row(tree)
+        if origin_row is None or tree_row is None:
+            return Resolution(ResolutionKind.UNKNOWN)
+        actual_origin, actual_tree = self._ref(origin_row), self._ref(tree_row)
+        if actual_origin.entity_type not in ("weapon", "armour") or actual_tree.entity_type != "upgrade_tree" or actual_origin.source_id != actual_tree.source_id:
+            raise ValueError("same-source equipment and exact tree required")
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (str(actual_origin.source_id),)).fetchone()
+        if state is None or state["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        claims = [c for c in self.claims(actual_origin) if c.target_type == "upgrade_requirement"]
+        if len(claims) != 1:
+            return Resolution(ResolutionKind.UNKNOWN)
+        tree_path = json.loads(tree_row["payload"])["path"]
+        context = tree_path + "#tree:" + actual_tree.data_id
+        rows = self._db.execute("SELECT r.* FROM records r JOIN identity_map i ON r.record_id=i.record_id "
+            "WHERE r.source_id=? AND r.data_type='upgrade_requirement' AND r.data_id=? AND i.definition_context=? ORDER BY r.record_id",
+            (str(actual_tree.source_id), claims[0].target_data_id, context)).fetchall()
+        candidates = tuple(self._ref(row) for row in rows)
+        # Even a unique code inside a user-selected tree does not prove the equipment uses that tree.
+        return Resolution(ResolutionKind.AMBIGUOUS if len(candidates) > 1 else ResolutionKind.UNKNOWN, candidates)

@@ -1,9 +1,32 @@
 """I04 explicit same-source/same-stem selected hero file-pair projection."""
-from dd_viewer.shared.models.hero_projection import HeroFileProjection, HeroComponent
+from dd_viewer.shared.models.hero_projection import HeroFileProjection, HeroComponent, HeroFieldObservation
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.parsed import ParseStatus
 
 KINDS = frozenset(("weapon", "armour", "combat_skill", "combat_move_skill", "riposte_skill"))
+
+
+RESISTANCES = ("stun", "poison", "bleed", "disease", "move", "debuff", "death_blow", "trap")
+EQUIPMENT_FIELDS = {"weapon": (("atk", 1), ("dmg", 2), ("crit", 1), ("spd", 1), ("upgradeRequirementCode", 1)),
+    "armour": (("def", 1), ("prot", 1), ("hp", 1), ("spd", 1), ("upgradeRequirementCode", 1))}
+
+
+def observe_fields(nodes, schema):
+    observations = []
+    for name, arity in schema:
+        matches = tuple(field for node in nodes for field in node.fields if field.name == name)
+        if len(nodes) > 1 or len(matches) > 1:
+            status = "AMBIGUOUS"
+        elif not matches:
+            status = "MISSING"
+        elif not matches[0].values:
+            status = "EMPTY"
+        elif len(matches[0].values) != arity:
+            status = "INVALID_ARITY"
+        else:
+            status = "PRESENT"
+        observations.append(HeroFieldObservation(name, matches, status))
+    return tuple(observations)
 
 
 def _group(nodes):
@@ -37,8 +60,10 @@ def project_hero_files(info, art=None):
             "AMBIGUOUS_ART" if len(a) > 1 else "MISSING_ART" if i else "MISSING_INFO")
         if status != "EXACT_COMPONENT":
             diagnostics.append(status + ":" + kind + ":" + data_id)
-        components.append(HeroComponent(kind, data_id, i, a, status))
+        components.append(HeroComponent(kind, data_id, i, a, status,
+            observe_fields(i, EQUIPMENT_FIELDS[kind]) if kind in EQUIPMENT_FIELDS else ()))
     if art is None:
         diagnostics.append("art not selected")
     return HeroFileProjection(info.ref, art.ref if art else None, tuple(components),
-        info.nodes, art.nodes if art else (), not diagnostics, tuple(diagnostics))
+        info.nodes, art.nodes if art else (), not diagnostics, tuple(diagnostics),
+        observe_fields(tuple(n for n in info.nodes if n.name == "resistances"), tuple((name, 1) for name in RESISTANCES)))

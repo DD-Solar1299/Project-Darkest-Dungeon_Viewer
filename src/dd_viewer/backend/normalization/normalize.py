@@ -64,7 +64,10 @@ def normalize(result):
         seen.add(key)
         claims = []
         for f in node.fields:
-            target = "effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect" else "buff" if entity == "effect" and f.name == "buff_ids" else None
+            target = ("effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect"
+                else "buff" if entity == "effect" and f.name == "buff_ids"
+                else "upgrade_requirement" if entity in ("weapon", "armour") and f.name == "upgradeRequirementCode"
+                else None)
             if target:
                 claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values if v.value)
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.
