@@ -6,9 +6,10 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType
 
 class HeroCopyPanel(QWidget):
-    def __init__(self,card):
+    def __init__(self,card,selected_file=None):
         super().__init__()
         self.card=card
+        self.selected_file=selected_file
         self.view=None
         self.busy=False
         self.error=None
@@ -20,9 +21,12 @@ class HeroCopyPanel(QWidget):
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
         self.scope=QComboBox()
-        self.scope.addItem(self.t("관련 정의 파일","Related definition files"),"RELATED")
-        if card.item.record_ref and card.item.record_ref.source is not SourceType.BASE_GAME:
-            self.scope.addItem(self.t("전체 등록 모드","Whole registered mod"),"WHOLE_MOD")
+        if selected_file is not None:
+            self.scope.addItem(self.t("선택한 관련 파일","Selected related file"),"SELECTED_FILE")
+        else:
+            self.scope.addItem(self.t("관련 정의 파일","Related definition files"),"RELATED")
+            if card.item.record_ref and card.item.record_ref.source is not SourceType.BASE_GAME:
+                self.scope.addItem(self.t("전체 등록 모드","Whole registered mod"),"WHOLE_MOD")
         layout.addWidget(self.scope)
         self.target=QComboBox()
         layout.addWidget(self.target)
@@ -73,7 +77,7 @@ class HeroCopyPanel(QWidget):
 
     def load(self):
         self.request(CopyIntent(Op.LIST,hero_ref=self.card.item.record_ref,hero_scope=self.scope.currentData(),
-            expected_index_revision=self.card.context.index_revision))
+            expected_index_revision=self.card.context.index_revision,hero_file=self.selected_file))
 
     def preview(self):
         if self.view is None or self.pending() or self.view.scope_blocked:
@@ -113,8 +117,11 @@ class HeroCopyPanel(QWidget):
 
     def back(self):
         if not self.blocks_close():
-            self.card.stack.setCurrentWidget(self.card.card_page)
-            self.card.update_actions()
+            if self.selected_file is not None:
+                self.card.accept()
+            else:
+                self.card.stack.setCurrentWidget(self.card.card_page)
+                self.card.update_actions()
 
     def open_workspace(self):
         if self.blocks_close() or self.view is None or self.view.outcome not in ("STAGED","PARTIAL"):

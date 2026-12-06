@@ -226,9 +226,59 @@ class ViewerService:
             images=self._resources.resolve_hero_images(scope,record,inventory,complete=coverage,budget=[MAX_PAGE_BYTES],roster_mode='all')
         if cancelled():
             return Result(ResultStatus.CANCELLED)
+        from dd_viewer.shared.models.related import RelationDirection
+        skills=[]
+        cache={}
+        for skill in self._index.hero_skill_projection(projection):
+            levels=[]
+            for level in skill.levels:
+                if cancelled():return Result(ResultStatus.CANCELLED)
+                if level.record_ref is not None:
+                    rel=self._relations.get_relations(level.record_ref,allowed_sources=allowed_sources,
+                        direction=RelationDirection.OUTGOING,target_type="effect",page_request=PageRequest(100),
+                        expected_index_revision=index_rev)
+                    if rel.revision!=revision:
+                        return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+                    if rel.status in (ResultStatus.OK,ResultStatus.PARTIAL):
+                        level=replace(level,effects=rel.data.items,effects_complete=rel.data.total is not None and rel.data.next_cursor is None)
+                levels.append(level)
+            skill=replace(skill,levels=tuple(levels))
+            if self._localization is not None:
+                localized,loc_rev,key=self._localization.resolve_hero_skill_name(record,skill,selected=language,
+                    reference=reference,snapshot_cache=cache)
+                if loc_rev is not None and loc_rev!=index_rev:
+                    return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+                skill=replace(skill,localized_name=localized,localization_key=key)
+            skills.append(skill)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.viewer_static_only")
-        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=self._index.hero_skill_projection(projection)),
+        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills)),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
+
+    def get_hero_file(self,hero_ref,file_ref,*,allowed_sources,expected_index_revision):
+        """Read committed parse only. Never open arbitrary paths or binary data."""
+        base=self._index.get_record(hero_ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if base.status is not ResultStatus.OK:return failure(ErrorCode.STALE_REVISION,"hero.file_record_unavailable",base.revision)
+        record=base.data
+        rev=base.revision
+        if hero_ref.entity_type!="hero_class" or len(record.related_files)!=1:
+            return failure(ErrorCode.INVALID_INPUT,"hero.file_record_invalid",rev)
+        _,files,_,current=self._index.hero_definition_inventory(record.related_files[0])
+        if current!=rev.index_revision or file_ref not in files or file_ref.fingerprint is None:
+            return failure(ErrorCode.ACCESS_DENIED,"hero.file_outside_context",rev)
+        snapshot=self._index.file_snapshot(file_ref)
+        if snapshot.revision!=rev or snapshot.status is not ResultStatus.OK or snapshot.data.entry.ref!=file_ref:
+            return failure(ErrorCode.STALE_REVISION,"hero.file_snapshot_unavailable",rev)
+        parsed=snapshot.data.parsed
+        if parsed is None:
+            raw=RawPreview(file_ref,None,None,None,snapshot.data.entry.size_bytes,False)
+        else:
+            import codecs
+            data=parsed.raw
+            try:text=codecs.getincrementaldecoder("utf-8-sig")("strict").decode(data[:131072],final=len(data)<=131072)
+            except UnicodeError:text=None
+            raw=RawPreview(file_ref,parsed.status,parsed.parser_version,text,len(data),len(data)>131072)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"hero.file_committed_preview_only")
+        return Result(ResultStatus.PARTIAL,raw,warnings=(warning,),revision=rev,verification=Verification.UNVERIFIED)
 
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
         result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)

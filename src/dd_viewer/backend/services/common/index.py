@@ -171,7 +171,20 @@ class IndexService:
         return Result(ResultStatus.OK,page,revision=revision,verification=Verification.UNVERIFIED)
 
     def hero_skill_projection(self,projection):
-        return project_skills(projection)
+        from dataclasses import replace
+        skills=[]
+        for skill in project_skills(projection):
+            levels=[]
+            for level in skill.levels:
+                ref=None
+                if level.level_status=="RAW_OBSERVED":
+                    token=next(f.values[0] for f in level.node.fields if f.name=="level")
+                    context=level.info_ref.path+"#level:"+token.value
+                    raw=tuple((f.name,tuple(t.raw for t in f.values)) for f in level.node.fields)
+                    ref=self._store.hero_skill_record(level.info_ref,skill.kind,skill.data_id,context,raw)
+                levels.append(replace(level,record_ref=ref,binding_status="EXACT" if ref else "UNBOUND"))
+            skills.append(replace(skill,levels=tuple(levels)))
+        return tuple(skills)
 
     def hero_projection(self, info_ref, art_ref=None):
         """Explicit selected file pair, not a hero DataID or inferred art mapping."""
