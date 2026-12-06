@@ -1,4 +1,5 @@
 """P01 source/settings and search presentation. No direct filesystem or DB access."""
+from dataclasses import dataclass
 from PySide6.QtCore import Qt,QTimer,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
     QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog)
@@ -9,7 +10,7 @@ from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,Data
 from dd_viewer.shared.contracts.read_session import (ReadCommand,ReadOperation,SOURCE_TYPES,SourceUpdate,CandidateView)
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.identity import SourceType,SourceStatus
+from dd_viewer.shared.models.identity import SourceType,SourceStatus,RecordRef
 from dd_viewer.shared.models.navigation import RouteSupport
 from dd_viewer.shared.models.preferences import FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
@@ -24,11 +25,24 @@ TYPES={
 ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYPES))
 
 
+@dataclass(frozen=True,slots=True)
+class SearchReturnContext:
+    text: str
+    field: str
+    match: str
+    source_types: tuple[SourceType,...]
+    language: str
+    selected: RecordRef | None
+    scroll: int
+
+
 class ReadPanel(QWidget):
     def __init__(self,shell,bridge):
         super().__init__()
         self.shell,self.bridge=shell,bridge
         self.rows=()
+        self.rows_observed=False
+        self._restore=None
         self.selected_types=SOURCE_TYPES
         self.candidate=None
         self.command=None
@@ -201,8 +215,27 @@ class ReadPanel(QWidget):
         self.render_sources()
         self.update_buttons()
 
+    def capture_return_context(self):
+        target=self.record_target()
+        language=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
+        return SearchReturnContext(self.shell.search.text(),self.field.currentData(),self.match.currentData(),
+            self.selected_types,language,target.record_ref if target is not None else None,self.results.verticalScrollBar().value())
+
+    def restore_return_context(self,context):
+        if not isinstance(context,SearchReturnContext) or not context.text.strip():
+            return
+        # Local search inputs may return; global preferences are not reverted.
+        language=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
+        self.field.setCurrentIndex(self.field.findData(context.field))
+        self.match.setCurrentIndex(self.match.findData(context.match))
+        self.shell.search.setText(context.text)
+        if context.source_types==self.selected_types and context.language==language:
+            self._restore=(self.query_epoch,context)
+        self.enter_search()
+
     def route_changed(self):
         self.invalidate_detail()
+        self._restore=None
         self.shell.search.clear()
         self.invalidate_candidate()
 
@@ -273,7 +306,10 @@ class ReadPanel(QWidget):
         self.source_list.replace_rows(rows,identity=lambda row:row.ref.source_id,select_first=True)
         if hasattr(self.shell,"labels"):
             selected=sum(row.ref.source_type in self.selected_types for row in self.rows)
-            self.shell.labels[1].setText(self.t(f"출처: {selected}/{len(self.rows)}",f"Sources: {selected}/{len(self.rows)}"))
+            registered=count_text(len(self.rows) if self.rows_observed else None)
+            selected_text=count_text(selected if self.rows_observed else None)
+            self.shell.labels[1].setText(self.t(f"출처: {selected_text}/{registered}",f"Sources: {selected_text}/{registered}"))
+            self.shell.update_home_sources()
 
     def update_buttons(self):
         busy=self.bridge.busy
@@ -327,6 +363,7 @@ class ReadPanel(QWidget):
     def search_changed(self,*_):
         self.invalidate_detail()
         self.query_epoch+=1
+        self._restore=None
         self.timer.stop()
         self.pending_search=False
         self.cursor=None
@@ -405,6 +442,7 @@ class ReadPanel(QWidget):
         data=result.data
         if isinstance(data,SourceUpdate):
             self.rows=data.rows
+            self.rows_observed=True
             self.render_sources()
             self.task_status.setText(data.message_key+" · "+event.task.state.value)
             if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
@@ -435,11 +473,25 @@ class ReadPanel(QWidget):
                     rows.append((f"{hit.display_name} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]}"
                         +(" | STALE" if hit.stale else ""),hit))
                 self.results.replace_rows(rows,identity=lambda hit:hit.record_ref)
+                restore=self._restore
+                self._restore=None
+                restore_missing=False
+                if restore is not None and restore[0]==self.query_epoch:
+                    context=restore[1]
+                    if context.selected is not None:
+                        row=next((i for i,hit in enumerate(self.hit_items) if hit.record_ref==context.selected and not hit.stale),None)
+                        if row is None:
+                            self.results.setCurrentRow(-1)
+                            restore_missing=True
+                        else:
+                            self.results.setCurrentRow(row)
+                            self.results.verticalScrollBar().setValue(context.scroll)
                 self.show_hit(self.results.currentRow())
                 total="—" if data.total is None else str(data.total)
                 self.search_status.present(from_result(result,known_total=data.total,stale=any(hit.stale for hit in data.items)),self.t,
                     detail=f"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
-                    + (" · "+self.t("조회 가능한 출처 없음 또는 일치 결과 없음","No selected available sources or no matches") if not data.items and result.status is ResultStatus.OK else ""))
+                    + (" · "+self.t("조회 가능한 출처 없음 또는 일치 결과 없음","No selected available sources or no matches") if not data.items and result.status is ResultStatus.OK else "")
+                    + (" · "+self.t("이전 정확 참조를 첫 페이지에서 확인하지 못함","Previous exact reference not found on first page") if restore_missing else ""))
                 self.shell.labels[2].setText(self.t(f"레코드: {total}/—",f"Records: {total}/—"))
                 self.shell.labels[2].setToolTip(self.t(f"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}",f"Matched: {total} · Scope total: unknown · Page: {len(data.items)}"))
                 self.menu_matches()
@@ -448,6 +500,7 @@ class ReadPanel(QWidget):
                     if history_result.status is not ResultStatus.OK:
                         self.task_status.setText(history_result.errors[0].message_key)
             elif result.status is ResultStatus.ERROR:
+                self._restore=None
                 self.cursor=None
                 self.current_page=None
                 self.results.clear()
@@ -455,7 +508,9 @@ class ReadPanel(QWidget):
                 self.detail.clear()
                 self.search_status.present(from_result(result),self.t,detail=result.errors[0].message_key)
             else:
-                self.search_status.present(from_result(result),self.t)
+                self._restore=None
+                self.search_status.present(from_result(result),self.t,
+                    detail=self.t("이전 페이지가 표시될 수 있음","Previous page may remain visible") if self.current_page is not None else "")
         elif result.status is ResultStatus.ERROR and result.errors:
             self.task_status.setText(result.errors[0].message_key)
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
