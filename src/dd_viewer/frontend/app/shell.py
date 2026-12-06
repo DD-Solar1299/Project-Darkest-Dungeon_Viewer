@@ -2,11 +2,14 @@
 from PySide6.QtCore import Qt,QTimer
 from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
 from PySide6.QtCore import QPointF,QRectF
-from PySide6.QtWidgets import (QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
+from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
 from dd_viewer.frontend.app.navigation_state import NavigationState
-from dd_viewer.shared.models.navigation import RouteSupport
+from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel, CommittedSearchInput
+from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
+from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
+from dd_viewer.shared.contracts.result import ResultStatus
 
 
 def _icon(key):
@@ -106,10 +109,14 @@ class GroupWidget(QFrame):
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None):
         super().__init__()
         self.state=NavigationState(navigation)
-        self.language="koreana"
+        self.favorites=favorites
+        self.settings_service=settings_service
+        self.preference_panel=None
+        self.applied_settings=settings_service.get().data if settings_service is not None else None
+        self.language=self.applied_settings.ui_language if self.applied_settings else "koreana"
         self.version=version
         self.bridge=bridge
         self.setWindowTitle("DD Viewer")
@@ -133,14 +140,18 @@ class AppShell(QMainWindow):
         self.lang=QComboBox()
         self.lang.addItem("한국어","koreana")
         self.lang.addItem("English","english")
+        self.lang.setCurrentIndex(self.lang.findData(self.language))
         self.lang.currentIndexChanged.connect(self.change_language)
-        self.favorite=self._button("★",lambda:None)
-        self.favorite.setEnabled(False)
+        self.favorite=self._button("☆",self.toggle_page_favorite)
+        self.favorite.setEnabled(favorites is not None)
         self.settings=self._button("⚙",lambda:self.open_route("settings"))
         self.exit=self._button("×",self.close)
         for widget in (self.logo,self.current):
             top.addWidget(widget)
         top.addWidget(self.search,1)
+        if self.settings_service is not None:
+            self.history_button=self._button('▾',self.show_history)
+            top.addWidget(self.history_button)
         for widget in (self.lang,self.favorite,self.settings,self.exit):
             top.addWidget(widget)
         root.addWidget(self.toolbar)
@@ -190,6 +201,10 @@ class AppShell(QMainWindow):
         self.notice.setObjectName("notice")
         for w in (self.page_title,self.camp,self.summary,self.notice):
             self.page_layout.addWidget(w)
+        self.read_panel=None
+        if self.favorites is not None and self.settings_service is not None:
+            self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
+            self.page_layout.addWidget(self.preference_panel)
         self.read_panel=ReadPanel(self,bridge) if bridge is not None else None
         if self.read_panel is not None:
             self.page_layout.addWidget(self.read_panel)
@@ -212,7 +227,7 @@ class AppShell(QMainWindow):
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
         root.addWidget(self.bottom)
-        self.setStyleSheet("""
+        self._dark_style="""
             QMainWindow,QWidget { background:#20242b; color:#e0e4eb; }
             QFrame#toolbar,QFrame#statusbar { background:#292e36; }
             QFrame#sidebar { background:#242932; }
@@ -224,7 +239,9 @@ class AppShell(QMainWindow):
             QLabel#camp { background:#292e36; border:1px solid #444b55; }
             QLabel#notice { color:#e0b978; }
             QLineEdit,QComboBox { border:1px solid #525a66; padding:4px; }
-        """)
+        """
+        self._system_dark=self.palette().window().color().lightness()<128
+        self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
         self.resize(1280,800)
         self.retranslate()
         self.update_sidebar()
@@ -242,11 +259,102 @@ class AppShell(QMainWindow):
         return self.tr_pair("V2 예정 — 현재 미지원","V2 — unsupported in V1") if support is RouteSupport.DEFERRED else self.tr_pair("기능 구현 대기","Implementation pending")
 
     def change_language(self,*_):
-        self.language=self.lang.currentData()
+        language=self.lang.currentData()
+        if self.settings_service is not None:
+            if self.preference_panel is not None and not self.preference_panel.can_leave():
+                self._sync_language()
+                return
+            result=self.settings_service.apply(SettingsPatch(self.applied_settings.revision,(("ui_language",language),)))
+            if result.status is not ResultStatus.OK:
+                self._sync_language()
+                self.notice.setText(result.errors[0].message_key)
+                return
+            self.install_settings(result.data)
+        else:
+            self.language=language
+            self.retranslate()
+            self.update_sidebar()
+            if self.read_panel is not None:
+                self.read_panel.search_changed()
+
+    def _sync_language(self):
+        self.lang.blockSignals(True)
+        self.lang.setCurrentIndex(self.lang.findData(self.language))
+        self.lang.blockSignals(False)
+
+    def preview_theme(self,theme):
+        if not hasattr(self,"_dark_style"):
+            return
+        light=theme=="light" or (theme=="system" and not self._system_dark)
+        style=self._dark_style
+        if light:
+            colors={"#20242b":"#f7f8fa","#e0e4eb":"#20242b","#292e36":"#e8edf3","#242932":"#eef1f5",
+                "#39424f":"#d7e1f0","#87a9df":"#3566a8","#a0a6b0":"#6d7581","#444b55":"#b8c1cc",
+                "#e0b978":"#79500e","#525a66":"#a7b1be"}
+            import re
+            style=re.sub(r"#[0-9a-fA-F]{6}",lambda m:colors.get(m.group(),m.group()),style)
+        self.setStyleSheet(style)
+
+    def install_settings(self,snapshot):
+        previous=self.applied_settings
+        self.applied_settings=snapshot
+        self.language=snapshot.ui_language
+        self._sync_language()
+        self.preview_theme(snapshot.theme)
+        if self.preference_panel is not None:
+            self.preference_panel.load_settings(snapshot)
         self.retranslate()
         self.update_sidebar()
-        if self.read_panel is not None:
+        if self.read_panel is not None and (previous is None or
+            (previous.ui_language,previous.game_language,previous.search_mode)!=(snapshot.ui_language,snapshot.game_language,snapshot.search_mode)):
             self.read_panel.search_changed()
+
+    def page_target(self):
+        key=self.state.active_route
+        if self.favorites is None or key=="favorites":
+            return None
+        return FavoriteTarget(FavoriteKind.MENU_ROUTE,route_id=key)
+
+    def is_favorite(self,target):
+        return target is not None and self.favorites is not None and any(e.target.key==target.key for e in self.favorites.snapshot().data.entries)
+
+    def toggle_favorite(self,target):
+        if target is None or self.favorites is None:
+            return
+        snapshot=self.favorites.snapshot().data
+        method=self.favorites.remove if any(e.target.key==target.key for e in snapshot.entries) else self.favorites.add
+        result=method(target,expected_revision=snapshot.revision)
+        self.update_favorites()
+        if result.status is not ResultStatus.OK:
+            self.notice.setText(result.errors[0].message_key)
+
+    def toggle_page_favorite(self):
+        self.toggle_favorite(self.page_target())
+
+    def update_favorites(self):
+        target=self.page_target()
+        self.favorite.setEnabled(target is not None)
+        self.favorite.setText("★" if self.is_favorite(target) else "☆")
+        if self.preference_panel is not None:
+            self.preference_panel.render_favorites()
+        if self.read_panel is not None:
+            self.read_panel.update_record_favorite()
+
+    def show_history(self):
+        if self.settings_service is None or self.read_panel is None:
+            return
+        menu=QMenu(self)
+        for text in self.settings_service.history().data:
+            action=menu.addAction(text)
+            action.triggered.connect(lambda checked=False,value=text:self.use_history(value))
+        if not menu.actions():
+            menu.addAction(self.tr_pair("최근 검색 없음","No recent searches")).setEnabled(False)
+        menu.exec(self.history_button.mapToGlobal(self.history_button.rect().bottomLeft()))
+
+    def use_history(self,text):
+        self.search.setText(text)
+        if self.read_panel is not None:
+            self.read_panel.enter_search()
 
     def retranslate(self):
         t=self.tr_pair
@@ -274,11 +382,17 @@ class AppShell(QMainWindow):
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.back_button.setEnabled(bool(self.state.history))
+        if self.preference_panel is not None:
+            self.preference_panel.translate()
+            self.preference_panel.show_route(self.state.active_route)
+            self.history_button.setToolTip(t("최근 검색 (세션)","Recent searches (session)"))
+            self.history_button.setAccessibleName(t("최근 검색","Recent searches"))
         if self.read_panel is not None:
             self.scope_button.setToolTip(t("출처 선택","Select sources"))
             self.scope_button.setAccessibleName(t("출처 선택","Select sources"))
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
+        self.update_favorites()
 
     def update_sidebar(self):
         self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
@@ -311,6 +425,9 @@ class AppShell(QMainWindow):
         self.update_sidebar()
 
     def open_route(self,key):
+        if self.state.active_route=='settings' and key!='settings' and self.preference_panel is not None and self.state.service.resolve_menu(key).supported:
+            if not self.preference_panel.can_leave():
+                return RouteResolution(key,False,'settings_dirty')
         result=self.state.navigate(key)
         if result.supported:
             if self.read_panel is not None:
@@ -325,6 +442,8 @@ class AppShell(QMainWindow):
         return result
 
     def go_back(self):
+        if self.state.active_route=='settings' and self.state.history and self.preference_panel is not None and not self.preference_panel.can_leave():
+            return
         if self.state.back():
             if self.read_panel is not None:
                 self.read_panel.route_changed()
@@ -334,6 +453,9 @@ class AppShell(QMainWindow):
 
 
     def closeEvent(self,event):
+        if self.preference_panel is not None and not self.preference_panel.can_leave():
+            event.ignore()
+            return
         if self.bridge is not None and not self.bridge.shutdown():
             self.notice.setText(self.tr_pair("작업 진행 중 — 완료 또는 취소 후 종료","Task running — finish or cancel before closing"))
             event.ignore()
