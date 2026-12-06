@@ -1642,3 +1642,57 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-MTL-014 | R001-REVIEW | P1 | V3-MTL-AC14, V3-MTL-AC24, V3-MTL-AC25, V3-MTL-AC27 | REVIEW |
 | V3-MTL-015 | R001-REVIEW | P1 | V3-MTL-AC15, V3-MTL-AC20, V3-MTL-AC26, V3-MTL-AC27 | REVIEW |
 | V3-MTL-016 | R001-REVIEW | P1 | V3-MTL-AC16, V3-MTL-AC28 | REVIEW |
+
+### Phase C — CS/BA review revisions (2026-12-06)
+
+- [CS Review](https://app.notion.com/p/42ec68f5db4c819882f8fa338fd9202c), [BA Review](https://app.notion.com/p/42ec68f5db4c81c6abfdf2f2a98b0580), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/73191ab79f2186924135e01b611b0f82a39887e9/docs/architecture/INV-FIX-06-12_V3_CS_BA_Review_Revision.json) — blob `457f647abe202e386c7b70b322a05db403177748`.
+- 44 requirements, 58 AC, 28 TV, 64 legacy, 128 COM, 70 cross-domain contract references; ID and reciprocal checks PASS. Existing IDs and working priorities retained. Reconstructed review revisions, no actual combat formula or game RNG confirmed. CS-017 single P0, turn/round P1, full/batch conditional P1. No new functional IDs or tests.
+- 86 active TV relations (4 conditional subset), 3 context-only relations, all 89 historical edges preserved. CS-AC01/TV12, CS-AC03/TV09, BA-AC22/TV12 context only; full combat/AI/reproducibility not blanket prerequisites for independent setup or saving. CS-TV02 adds separate recovery fixture within AC07 scope. DUN-001 remains group evidence only. Actual game tests NOT_RUN; 82 issue closures pending.
+- Cumulative Review registration: 117/259 requirements, 143/359 AC, 38/136 TV. Next: AMM.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-CS-001 | R001-REVIEW | P0 | V3-CS-AC01 | REVIEW |
+| V3-CS-002 | R001-REVIEW | P0 | V3-CS-AC02 | REVIEW |
+| V3-CS-003 | R001-REVIEW | P0 | V3-CS-AC03 | REVIEW |
+| V3-CS-004 | R001-REVIEW | P0 | V3-CS-AC04, V3-CS-AC23 | REVIEW |
+| V3-CS-005 | R001-REVIEW | P0 | V3-CS-AC05, V3-CS-AC24 | REVIEW |
+| V3-CS-006 | R001-REVIEW | P0 | V3-CS-AC06, V3-CS-AC23 | REVIEW |
+| V3-CS-007 | R001-REVIEW | P0 | V3-CS-AC07, V3-CS-AC24 | REVIEW |
+| V3-CS-008 | R001-REVIEW | P0 | V3-CS-AC08, V3-CS-AC25 | REVIEW |
+| V3-CS-009 | R001-REVIEW | P0 | V3-CS-AC09, V3-CS-AC25 | REVIEW |
+| V3-CS-010 | R001-REVIEW | P1 | V3-CS-AC10, V3-CS-AC25 | REVIEW |
+| V3-CS-011 | R001-REVIEW | P1 | V3-CS-AC11, V3-CS-AC26 | REVIEW |
+| V3-CS-012 | R001-REVIEW | P1 | V3-CS-AC12 | REVIEW |
+| V3-CS-013 | R001-REVIEW | P1 | V3-CS-AC13, V3-CS-AC26 | REVIEW |
+| V3-CS-014 | R001-REVIEW | P2 | V3-CS-AC14 | REVIEW |
+| V3-CS-015 | R001-REVIEW | P1 | V3-CS-AC15 | REVIEW |
+| V3-CS-016 | R001-REVIEW | P0 | V3-CS-AC16, V3-CS-AC27 | REVIEW |
+| V3-CS-017 | R001-REVIEW | P0 single/P1 turn/conditional P1 full | V3-CS-AC17 | REVIEW |
+| V3-CS-018 | R001-REVIEW | P1 | V3-CS-AC18, V3-CS-AC27 | REVIEW |
+| V3-CS-019 | R001-REVIEW | P0 | V3-CS-AC19, V3-CS-AC28 | REVIEW |
+| V3-CS-020 | R001-REVIEW | P1 | V3-CS-AC20 | REVIEW |
+| V3-CS-021 | R001-REVIEW | P0 | V3-CS-AC21, V3-CS-AC28 | REVIEW |
+| V3-CS-022 | R001-REVIEW | P1 | V3-CS-AC22 | REVIEW |
+| V3-BA-001 | R001-REVIEW | P0 | V3-BA-AC01 | REVIEW |
+| V3-BA-002 | R001-REVIEW | P0 | V3-BA-AC02, V3-BA-AC23 | REVIEW |
+| V3-BA-003 | R001-REVIEW | P0 | V3-BA-AC03 | REVIEW |
+| V3-BA-004 | R001-REVIEW | P0 | V3-BA-AC04, V3-BA-AC23 | REVIEW |
+| V3-BA-005 | R001-REVIEW | P0 | V3-BA-AC05, V3-BA-AC24 | REVIEW |
+| V3-BA-006 | R001-REVIEW | P1 | V3-BA-AC06, V3-BA-AC24 | REVIEW |
+| V3-BA-007 | R001-REVIEW | P0 | V3-BA-AC07, V3-BA-AC25 | REVIEW |
+| V3-BA-008 | R001-REVIEW | P1 | V3-BA-AC08, V3-BA-AC25 | REVIEW |
+| V3-BA-009 | R001-REVIEW | P1 | V3-BA-AC09, V3-BA-AC26 | REVIEW |
+| V3-BA-010 | R001-REVIEW | P1 | V3-BA-AC10, V3-BA-AC25 | REVIEW |
+| V3-BA-011 | R001-REVIEW | P1 | V3-BA-AC11, V3-BA-AC26 | REVIEW |
+| V3-BA-012 | R001-REVIEW | P1 | V3-BA-AC12, V3-BA-AC27 | REVIEW |
+| V3-BA-013 | R001-REVIEW | P1 | V3-BA-AC13, V3-BA-AC27 | REVIEW |
+| V3-BA-014 | R001-REVIEW | P0 | V3-BA-AC14 | REVIEW |
+| V3-BA-015 | R001-REVIEW | P0 | V3-BA-AC15 | REVIEW |
+| V3-BA-016 | R001-REVIEW | P1 | V3-BA-AC16, V3-BA-AC28 | REVIEW |
+| V3-BA-017 | R001-REVIEW | P1 | V3-BA-AC17, V3-BA-AC28 | REVIEW |
+| V3-BA-018 | R001-REVIEW | P1 | V3-BA-AC18, V3-BA-AC29 | REVIEW |
+| V3-BA-019 | R001-REVIEW | P2 | V3-BA-AC19, V3-BA-AC29 | REVIEW |
+| V3-BA-020 | R001-REVIEW | P0 | V3-BA-AC20, V3-BA-AC30 | REVIEW |
+| V3-BA-021 | R001-REVIEW | P0 | V3-BA-AC21, V3-BA-AC30 | REVIEW |
+| V3-BA-022 | R001-REVIEW | P1 | V3-BA-AC22 | REVIEW |
