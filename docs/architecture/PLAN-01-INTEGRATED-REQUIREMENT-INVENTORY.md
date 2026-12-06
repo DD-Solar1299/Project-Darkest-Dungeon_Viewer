@@ -3775,3 +3775,64 @@ V5-APPROVE-20261206. CONFIRMED_REQUIREMENTS_BASELINE / PRE_PLAN_COMPLETE. [Notio
 | CL-V5-06 | A | APPROVED_POLICY_RESEARCH_SCOPE |
 
 Full definitions, AC clauses, canonical TV rows, 115 exact relations, 17 external references, 37 logical candidate edges and G01–16 dispositions: immutable JSON above. Prior V1–V4 inventory and amendments unchanged.
+
+
+## V6 final requirements baseline — approved 2026-12-06 KST
+
+V6-APPROVE-20261206. CONFIRMED_REQUIREMENTS_BASELINE / PRE_PLAN_COMPLETE. [Notion final authority](https://app.notion.com/p/42ec68f5db4c818f8b91c0aefd37b154) · [Immutable full V6 baseline](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8c9d96841c8d473ee3717d68a3e1c4d885fa2571/docs/architecture/INV-V6-FINAL_Requirements_Baseline_v1.0.json) — blob `aee5b0a567be5eb572e466c08b346c5be5eb656f`. CL-V6-01–07 all A explicitly approved, D01–D18 dispositions and Phase D trace adopted. V6 external I/O integration research/support-classification and protection policy, not actual engine/API/device capability or implementation/operation authorization. 24 REQ / 24 AC / 14 TV / 7 approved CL; P0 12/P1 12; 133 AC–TV roles (24 direct,70 conditional,39 regression); 28 logical prerequisite candidates, 24 nodes and zero cycles. Sixteen D dispositions closed policy/scope/trace/concept only; D06 OPEN_PLAN_VERIFY and D18 OPEN_EVIDENCE_PLAN_VERIFY. No ID additions/deletions/merges/priority/direct/edge changes from D/E. All actual TV NOT_RUN; V5 G14, BL-R04 PARTIAL, historical 82/16, seven technical risks and RIGHTS OPEN. Existing V1–V5 authority and source blobs unchanged; V4 R001+THM/CM R002 preserved. Original four sources and actual Save RO, WorkspaceService, explicit Custom Mod Export, A16→A13 committed Registry, SAVE_BLOCK/EXPORT_BLOCK, independent A0–A5, MCP OFF, ownership limits. A02–A06 independent. V1 first; actual V6 Plan/implementation/execution/connection/transmission/cost/device output/retention/distribution separately approved. Prior Master content is historical; V6 overlay does not revise prior literal-union counts. V1/V2 historical whole-clause semantic audit limitations preserved. All original source draft wording is historical and the approved overlay governs current V6 scope.
+
+| REQ | Title | Priority | AC | Direct TV | Execution |
+| --- | --- | --- | --- | --- | --- |
+| V6-COM-001 | 범위 및 기능 분류 | P0 | V6-COM-AC001 | V6-TV-01 | NOT_RUN |
+| V6-COM-002 | 원본 및 권리 보호 | P0 | V6-COM-AC002 | V6-TV-02 | NOT_RUN |
+| V6-COM-003 | 활성화 및 승인 | P0 | V6-COM-AC003 | V6-TV-02 | NOT_RUN |
+| V6-COM-004 | 실패·중단·복구 | P0 | V6-COM-AC004 | V6-TV-03 | NOT_RUN |
+| V6-BRG-001 | 연동 대상 및 기능 식별 | P0 | V6-BRG-AC001 | V6-TV-04 | NOT_RUN |
+| V6-BRG-002 | 게임 상태 및 이벤트 관측 | P0 | V6-BRG-AC002 | V6-TV-05 | NOT_RUN |
+| V6-BRG-003 | 외부 이벤트 수신 | P0 | V6-BRG-AC003 | V6-TV-06 | NOT_RUN |
+| V6-BRG-004 | 외부 이벤트 송신 | P0 | V6-BRG-AC004 | V6-TV-06 | NOT_RUN |
+| V6-EVT-001 | 이벤트 매핑 | P1 | V6-EVT-AC001 | V6-TV-07 | NOT_RUN |
+| V6-EVT-002 | Trigger/Condition/Action | P1 | V6-EVT-AC002 | V6-TV-07 | NOT_RUN |
+| V6-EVT-003 | 이벤트 처리 상태 | P0 | V6-EVT-AC003 | V6-TV-08 | NOT_RUN |
+| V6-EVT-004 | 실행 경계 | P0 | V6-EVT-AC004 | V6-TV-03 | NOT_RUN |
+| V6-G2G-001 | 게임 간 데이터 교환 | P1 | V6-G2G-AC001 | V6-TV-09 | NOT_RUN |
+| V6-G2G-002 | 공유 상태 동기화 | P1 | V6-G2G-AC002 | V6-TV-09 | NOT_RUN |
+| V6-G2G-003 | 게임 간 경제 공유 | P1 | V6-G2G-AC003 | V6-TV-10 | NOT_RUN |
+| V6-STR-001 | 스트리머 후원 이벤트 | P1 | V6-STR-AC001 | V6-TV-11 | NOT_RUN |
+| V6-STR-002 | 후원 기반 게임 행동 | P1 | V6-STR-AC002 | V6-TV-11 | NOT_RUN |
+| V6-STR-003 | 방송 오버레이 | P1 | V6-STR-AC003 | V6-TV-12 | NOT_RUN |
+| V6-DEV-001 | 외부 기기 및 IoT 식별 | P1 | V6-DEV-AC001 | V6-TV-13 | NOT_RUN |
+| V6-DEV-002 | 반응형 기기 출력 | P1 | V6-DEV-AC002 | V6-TV-13 | NOT_RUN |
+| V6-DEV-003 | 외부 기기 입력 | P1 | V6-DEV-AC003 | V6-TV-06 | NOT_RUN |
+| V6-OPS-001 | 연동 설정 및 상태 | P1 | V6-OPS-AC001 | V6-TV-14 | NOT_RUN |
+| V6-OPS-002 | 연동 감사 및 비밀 보호 | P0 | V6-OPS-AC002 | V6-TV-14 | NOT_RUN |
+| V6-OPS-003 | 검증·격리 모드 | P0 | V6-OPS-AC003 | V6-TV-03 | NOT_RUN |
+
+| TV | Owner | Direct | Conditional | Regression | Execution |
+| --- | --- | --- | --- | --- | --- |
+| V6-TV-01 | COM | 1 | 0 | 0 | NOT_RUN |
+| V6-TV-02 | COM | 2 | 0 | 21 | NOT_RUN |
+| V6-TV-03 | COM | 3 | 0 | 18 | NOT_RUN |
+| V6-TV-04 | BRG | 1 | 7 | 0 | NOT_RUN |
+| V6-TV-05 | BRG | 1 | 6 | 0 | NOT_RUN |
+| V6-TV-06 | BRG | 3 | 11 | 0 | NOT_RUN |
+| V6-TV-07 | EVT | 2 | 8 | 0 | NOT_RUN |
+| V6-TV-08 | EVT | 1 | 13 | 0 | NOT_RUN |
+| V6-TV-09 | G2G | 2 | 3 | 0 | NOT_RUN |
+| V6-TV-10 | G2G | 1 | 2 | 0 | NOT_RUN |
+| V6-TV-11 | STR | 2 | 3 | 0 | NOT_RUN |
+| V6-TV-12 | STR | 1 | 1 | 0 | NOT_RUN |
+| V6-TV-13 | DEV | 2 | 7 | 0 | NOT_RUN |
+| V6-TV-14 | OPS | 2 | 9 | 0 | NOT_RUN |
+
+| CL | Selected | Decision |
+| --- | --- | --- |
+| CL-V6-01 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-02 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-03 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-04 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-05 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-06 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V6-07 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+
+Full definitions, original AC/TV, exact 133 roles/conditions, 28 logical candidates, approved CL policies and 18 dispositions: immutable JSON above. Management sync readback follows.
