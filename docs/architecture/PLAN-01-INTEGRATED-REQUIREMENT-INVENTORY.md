@@ -1563,3 +1563,40 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-COM-11 | R001-REVIEW | P1 | V3-COM-AC08 | REVIEW |
 | V3-COM-12 | R001-REVIEW | P1 | V3-COM-AC09 | REVIEW |
 | V3-COM-13 | R001-REVIEW | P0 | V3-COM-AC10 | REVIEW |
+
+### Phase C — MA/DRE review revisions (2026-12-06)
+
+- [MA Review](https://app.notion.com/p/42ec68f5db4c813a917dea035fba49a6), [DRE Review](https://app.notion.com/p/42ec68f5db4c8118b294d4214c8bde61), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e5d16f5ebc614f2a7e87c0a596e90b229e93074b/docs/architecture/INV-FIX-06-12_V3_MA_DRE_Review_Revision.json) — blob `e6a00a6ceaa8c6e880fc4406b8e261cc09ac305f`.
+- 28 requirements, 29 AC, 52 legacy contract references, 93 COM references; ID checks PASS; semantic equivalence not established. Priorities retained; MA-012 parent P2 historical label, CL-V3-07 subscopes P1/P1 conditional/P2 govern. Original definitions unavailable; reconstructed review revision. No new IDs or product tests; 82 original review issue resolutions not closed.
+- Cumulative Review registration: 41/259 requirements, 39/359 AC. Next: GSE/MTL.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-MA-001 | R001-REVIEW | P0 | V3-MA-AC01 | REVIEW |
+| V3-MA-002 | R001-REVIEW | P0 | V3-MA-AC02 | REVIEW |
+| V3-MA-003 | R001-REVIEW | P0 | V3-MA-AC03 | REVIEW |
+| V3-MA-004 | R001-REVIEW | P1 | V3-MA-AC04 | REVIEW |
+| V3-MA-005 | R001-REVIEW | P1 | V3-MA-AC05 | REVIEW |
+| V3-MA-006 | R001-REVIEW | P1 | V3-MA-AC06 | REVIEW |
+| V3-MA-007 | R001-REVIEW | P1 | V3-MA-AC07 | REVIEW |
+| V3-MA-008 | R001-REVIEW | P0 | V3-MA-AC08 | REVIEW |
+| V3-MA-009 | R001-REVIEW | P1 | V3-MA-AC09 | REVIEW |
+| V3-MA-010 | R001-REVIEW | P1 | V3-MA-AC10 | REVIEW |
+| V3-MA-011 | R001-REVIEW | P1 | V3-MA-AC11 | REVIEW |
+| V3-MA-012 | R001-REVIEW | P2 parent; P1/conditional P1/P2 subscopes | V3-MA-AC12 | REVIEW |
+| V3-MA-013 | R001-REVIEW | P1 | V3-MA-AC13 | REVIEW |
+| V3-DRE-001 | R001-REVIEW | P0 | V3-DRE-AC01 | REVIEW |
+| V3-DRE-002 | R001-REVIEW | P0 | V3-DRE-AC02 | REVIEW |
+| V3-DRE-003 | R001-REVIEW | P0 | V3-DRE-AC03 | REVIEW |
+| V3-DRE-004 | R001-REVIEW | P0 | V3-DRE-AC04, V3-DRE-AC16 | REVIEW |
+| V3-DRE-005 | R001-REVIEW | P1 | V3-DRE-AC05 | REVIEW |
+| V3-DRE-006 | R001-REVIEW | P0 | V3-DRE-AC06 | REVIEW |
+| V3-DRE-007 | R001-REVIEW | P1 | V3-DRE-AC07 | REVIEW |
+| V3-DRE-008 | R001-REVIEW | P0 | V3-DRE-AC08, V3-DRE-AC16 | REVIEW |
+| V3-DRE-009 | R001-REVIEW | P0 | V3-DRE-AC09, V3-DRE-AC16 | REVIEW |
+| V3-DRE-010 | R001-REVIEW | P1 | V3-DRE-AC10 | REVIEW |
+| V3-DRE-011 | R001-REVIEW | P0 | V3-DRE-AC11 | REVIEW |
+| V3-DRE-012 | R001-REVIEW | P1 | V3-DRE-AC12 | REVIEW |
+| V3-DRE-013 | R001-REVIEW | P1 | V3-DRE-AC13 | REVIEW |
+| V3-DRE-014 | R001-REVIEW | P2 | V3-DRE-AC14 | REVIEW |
+| V3-DRE-015 | R001-REVIEW | P1 | V3-DRE-AC15 | REVIEW |
