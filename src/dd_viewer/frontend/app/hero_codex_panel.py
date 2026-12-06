@@ -49,13 +49,17 @@ class HeroCodexPanel(QWidget):
         self.text_search=QLineEdit()
         self.text_search.setMaxLength(256)
         self.text_search.setPlaceholderText("Filter observed key or text")
+        self.category=QComboBox()
+        for label,value in (("All",""),("Combat candidate","COMBAT_KEY_CANDIDATE"),("Camping candidate","CAMPING_KEY_CANDIDATE"),("Mode bark ID","MODE_BARK_ID"),("Unclassified bark","BARK_UNCLASSIFIED"),("Journal candidate","JOURNAL_KEY_CANDIDATE"),("Unclassified","UNCLASSIFIED")):
+            self.category.addItem(label,value)
+        col.addWidget(self.category)
         col.addWidget(self.text_search)
         self.text_list=QListWidget()
         col.addWidget(self.text_list,1)
         self.text_detail=QPlainTextEdit()
         self.text_detail.setReadOnly(True)
         col.addWidget(self.text_detail,1)
-        self.tabs.addTab(text_page,"Unclassified text candidates")
+        self.tabs.addTab(text_page,"Dialogue / journal evidence")
         self.mechanic=QPlainTextEdit()
         self.mechanic.setReadOnly(True)
         self.tabs.addTab(self.mechanic,"Shared mechanic evidence")
@@ -72,6 +76,7 @@ class HeroCodexPanel(QWidget):
         self.source.currentIndexChanged.connect(self.invalidate_picker)
         self.choices.currentIndexChanged.connect(self.update_buttons)
         self.text_search.textChanged.connect(self.filter_text)
+        self.category.currentIndexChanged.connect(self.filter_text)
         self.text_list.currentItemChanged.connect(self.show_text)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
@@ -123,6 +128,7 @@ class HeroCodexPanel(QWidget):
         self.select.setEnabled(ready and not self.picker_stale and self.choices.currentData() is not None)
         for w in (self.search,self.source,self.choices):w.setEnabled(ready)
         self.text_search.setEnabled(ready and self.snapshot is not None and not self.stale)
+        self.category.setEnabled(self.text_search.isEnabled())
         self.note.setText("READ ONLY · candidates are not verified dialogue/story associations"+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
@@ -200,7 +206,7 @@ class HeroCodexPanel(QWidget):
         lines.extend(("Background: "+v.background_status,"Journal: "+v.journal_status,"No generated lore or default hero relationship."))
         self.overview.setPlainText("\n".join(lines))
         self.coverage.setPlainText("\n".join((f"Text: {v.text_status} | truncated {v.truncated}",
-            "Dialogue category and trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
+            "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
             "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Comic: "+v.comic_status,
             "Registered relationships: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics)))
@@ -212,7 +218,9 @@ class HeroCodexPanel(QWidget):
         self.text_detail.clear()
         if self.snapshot is None or self.stale:return
         needle=self.text_search.text().casefold()
+        category=self.category.currentData()
         for row in self.snapshot.text_candidates:
+            if category and row.category!=category:continue
             if needle not in row.key.casefold() and not any(needle in entry.text.casefold() for entry in row.value.entries):continue
             item=QListWidgetItem(f"{row.key} | {row.value.status.value} | {row.category}")
             item.setData(Qt.ItemDataRole.UserRole,row)
@@ -222,7 +230,9 @@ class HeroCodexPanel(QWidget):
         self.text_detail.clear()
         if item is None or self.snapshot is None or self.stale:return
         row=item.data(Qt.ItemDataRole.UserRole)
-        lines=[row.key,row.association,row.category,f"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}"]
+        lines=[row.key,row.association,row.category,row.trigger_status,f"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}"]
+        for claim in row.claims:
+            lines.append(f"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}")
         for entry in row.value.entries:
             lines.extend((f"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}",entry.text))
         self.text_detail.setPlainText("\n".join(lines))
