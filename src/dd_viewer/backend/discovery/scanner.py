@@ -4,7 +4,7 @@ import stat
 from pathlib import Path
 from uuid import uuid4
 
-from dd_viewer.backend.io_readonly import checked_path, under, digest_checked, UnsafePath
+from dd_viewer.backend.io_readonly import checked_path, under, digest_checked, UnsafePath, signature
 from dd_viewer.shared.models.source_scope import SourceScope
 from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
 from dd_viewer.shared.models.identity import Fingerprint, require_revision
@@ -53,6 +53,7 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
         raise ValueError("duplicate previous path")
     entries, diagnostics, deltas = [], [], []
     folded = {}
+    visited_dirs = {}
     exclusions = tuple(x.casefold() for x in scope.exclusions)
 
     def report(status, complete):
@@ -81,6 +82,7 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
             prefix = stack.pop()
             try:
                 folder = root if not prefix else under(root, prefix, directory=True)
+                visited_dirs[prefix] = signature(folder.lstat())
                 with os.scandir(folder) as children:
                     names = sorted((c.name for c in children), key=lambda n: (n.casefold(), n))
             except (OSError, ValueError):
@@ -135,6 +137,26 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
                     raise
                 except (OSError, ValueError):
                     diagnostics.append("entry unavailable:" + path)
+        # Recheck enumerated directory and file metadata before declaring coverage.
+        # This catches observed mutations, not an OS handle/race safety proof.
+        for relative, before in visited_dirs.items():
+            if cancelled():
+                raise InterruptedError
+            try:
+                folder = root if not relative else under(root, relative, directory=True)
+                if signature(folder.lstat()) != before:
+                    diagnostics.append("directory changed:" + relative)
+            except (OSError, ValueError):
+                diagnostics.append("directory changed or unavailable:" + relative)
+        for entry in entries:
+            if cancelled():
+                raise InterruptedError
+            try:
+                after = under(root, entry.ref.path).lstat()
+                if (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) != (*entry.file_identity, entry.size_bytes, entry.mtime_ns):
+                    diagnostics.append("file changed:" + entry.ref.path)
+            except (OSError, ValueError):
+                diagnostics.append("file changed or unavailable:" + entry.ref.path)
         root_after = checked_path(root, directory=True).lstat()
         if (root_after.st_dev, root_after.st_ino) != (root_stat.st_dev, root_stat.st_ino):
             diagnostics.append("source root changed")

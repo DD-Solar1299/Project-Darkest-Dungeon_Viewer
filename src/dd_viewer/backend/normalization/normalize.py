@@ -22,20 +22,25 @@ def normalize(result):
         return NormalizationReport((), ("parse not complete; previous records must be retained",), False)
     if result.kind is FileKind.BUFF:
         return _buffs(result)
+    if result.kind is FileKind.UPGRADE:
+        return _upgrades(result)
     candidates, errors = [], []
     seen = set()
     if result.kind not in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT):
         return NormalizationReport((), ("record schema not yet supported; parsed source retained",), False)
     for node in result.nodes:
-        if result.kind is FileKind.HERO_INFO and node.name == "combat_skill":
+        if result.kind is FileKind.HERO_INFO and node.name in ("combat_skill", "combat_move_skill"):
             token, level = _single(node, "id"), _single(node, "level")
-            if token is None or level is None:
+            level_fields = [f for f in node.fields if f.name == "level"]
+            if token is None or (level is None and (node.name == "combat_skill" or level_fields)):
                 errors.append(f"line {node.line}: missing or ambiguous skill id/level")
                 continue
-            entity, context = "combat_skill", result.ref.path + "#level:" + level.value
-        elif result.kind is FileKind.HERO_ART and node.name == "skill":
+            entity = node.name
+            context = result.ref.path + ("#level:" + level.value if level is not None else "#no_level")
+        elif result.kind is FileKind.HERO_ART and node.name in ("skill", "combat_skill", "combat_move_skill"):
             token = _single(node, "id")
-            entity, context = "skill_art", result.ref.path
+            entity = "move_skill_art" if node.name == "combat_move_skill" else "skill_art"
+            context = result.ref.path
         elif result.kind is FileKind.EFFECT and node.name == "effect":
             token = _single(node, "name")
             entity, context = "effect", result.ref.path
@@ -52,7 +57,7 @@ def normalize(result):
         seen.add(key)
         claims = []
         for f in node.fields:
-            target = "effect" if entity == "combat_skill" and f.name == "effect" else "buff" if entity == "effect" and f.name == "buff_ids" else None
+            target = "effect" if entity in ("combat_skill", "combat_move_skill") and f.name == "effect" else "buff" if entity == "effect" and f.name == "buff_ids" else None
             if target:
                 claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values if v.value)
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.
@@ -93,4 +98,35 @@ def _buffs(result):
             EvidenceType.DIRECT_ID, Verification.UNVERIFIED, result.parser_version, fingerprint=result.fingerprint)
         raw = _json_projection(buff)
         out.append(RecordCandidate(key, result.ref, raw, {"buff": raw}, (evidence,)))
+    return NormalizationReport(tuple(out), (), True)
+
+
+def _upgrades(result):
+    trees = _object_value(result.structured, "trees")
+    if not isinstance(trees, tuple):
+        return NormalizationReport((), ("missing or ambiguous trees array",), False)
+    out, seen = [], set()
+    def add(entity, data_id, context, value, span):
+        if not isinstance(data_id, str) or not data_id.strip():
+            raise ValueError("missing or ambiguous upgrade identity")
+        key = RecordKey(result.ref.source_id, entity, data_id, context)
+        if key in seen:
+            raise ValueError("duplicate upgrade identity")
+        seen.add(key)
+        evidence = Evidence(result.ref.source_id, result.ref, span, data_id, EvidenceType.DIRECT_ID,
+            Verification.UNVERIFIED, result.parser_version, fingerprint=result.fingerprint)
+        raw = _json_projection(value)
+        out.append(RecordCandidate(key, result.ref, raw, {"definition": raw}, (evidence,)))
+    try:
+        for i, tree in enumerate(trees):
+            tree_id = _object_value(tree, "id")
+            add("upgrade_tree", tree_id, result.ref.path, tree, f"trees[{i}].id")
+            requirements = _object_value(tree, "requirements")
+            if not isinstance(requirements, tuple):
+                raise ValueError("missing or ambiguous requirements array")
+            for j, item in enumerate(requirements):
+                add("upgrade_requirement", _object_value(item, "code"),
+                    result.ref.path + "#tree:" + tree_id, item, f"trees[{i}].requirements[{j}].code")
+    except ValueError as exc:
+        return NormalizationReport((), (str(exc),), False)
     return NormalizationReport(tuple(out), (), True)

@@ -92,6 +92,14 @@ class LocalizedValue:
 def resolve_localization(reports, *, source_id, key, selected, reference=None, data_id=None, coverage_complete=False):
     """Caller supplies exact source scope and coverage, no engine override or stored fallback."""
     reports = tuple(r for r in reports if r.file_ref.source_id == source_id)
+    by_path = {}
+    for report in reports:
+        # A repeated identical report is not a second dialogue occurrence.
+        previous = by_path.get(report.file_ref.path)
+        if previous is not None and previous != report:
+            return LocalizedValue(LocalizationStatus.UNKNOWN)
+        by_path[report.file_ref.path] = report
+    reports = tuple(by_path.values())
     languages = tuple(dict.fromkeys(x.casefold() for x in (selected, reference, "english") if x))
     incomplete = not coverage_complete or any(r.status is not LocalizationStatus.OK for r in reports)
     for step, language in enumerate(languages):
@@ -118,3 +126,23 @@ def read_entry(scope, entry):
     except (ValueError, OSError):
         return LocalizationReport(entry.ref, LocalizationStatus.ERROR, diagnostics=("read failure",))
     return read_localization(entry.ref, raw)
+
+
+def resolve_entry(report, *, language, key, occurrence, expected_fingerprint):
+    """Exact entry lookup in one pinned file; never applies display fallback."""
+    if type(occurrence) is not int or occurrence < 0:
+        raise ValueError("nonnegative occurrence required")
+    if not isinstance(expected_fingerprint, Fingerprint):
+        raise TypeError("expected fingerprint required")
+    if report.status is not LocalizationStatus.OK:
+        return LocalizedValue(report.status)
+    actual = Fingerprint(hashlib.sha256(report.raw).hexdigest())
+    if actual != expected_fingerprint:
+        return LocalizedValue(LocalizationStatus.STALE)
+    matches = tuple(e for e in report.entries if e.language == language.casefold()
+        and e.key == key and e.occurrence == occurrence and e.fingerprint == actual)
+    if len(matches) > 1:
+        return LocalizedValue(LocalizationStatus.AMBIGUOUS, matches, language.casefold())
+    if not matches:
+        return LocalizedValue(LocalizationStatus.MISSING)
+    return LocalizedValue(LocalizationStatus.OK, matches, matches[0].language, 0)

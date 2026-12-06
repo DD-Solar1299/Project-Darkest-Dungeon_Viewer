@@ -4,6 +4,8 @@ Does not persist settings, infer engine precedence or inspect saves.
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
+import hashlib
+import xml.etree.ElementTree as ET
 
 from dd_viewer.backend.io_readonly import checked_path, read_checked, UnsafePath
 from dd_viewer.shared.models.identity import SourceType, SourceStatus
@@ -22,6 +24,9 @@ class SourceCandidate:
     folder_name: str | None = None
     build_id: str | None = None
     root_identity: tuple[int, int] | None = None
+    project_title: str | None = None
+    published_file_id: str | None = None
+    metadata_fingerprint: str | None = None
 
 
 def inspect_root(path: Path, source_type: SourceType, *, provider="manual", build_id=None):
@@ -29,6 +34,8 @@ def inspect_root(path: Path, source_type: SourceType, *, provider="manual", buil
     if source_type not in (SourceType.BASE_GAME, SourceType.LOCAL_MOD, SourceType.STEAM_MOD, SourceType.USER_CUSTOM):
         raise ValueError("separate source scope not enabled")
     try:
+        if p == p.parent:
+            raise UnsafePath("drive/root-wide scope forbidden")
         root = checked_path(p, directory=True)
         info = root.lstat()
         identity = (info.st_dev, info.st_ino)
@@ -58,14 +65,24 @@ def inspect_root(path: Path, source_type: SourceType, *, provider="manual", buil
             return SourceCandidate(p, source_type, SourceStatus.CANDIDATE, provider,
                 ("structure:" + ",".join(markers), "binary_candidate:" + ",".join(binaries)),
                 ("mods",) if "mods" in names else (), p.name, build_id, identity)
+        title, published, fingerprint = None, None, None
+        metadata_notes = []
         if "project.xml" in names:
-            read_checked(root, "project.xml", max_bytes=1024 * 1024)
-            markers.append("project.xml")
+            raw = read_checked(root, "project.xml", max_bytes=1024 * 1024)
+            fingerprint = hashlib.sha256(raw).hexdigest()
+            try:
+                title, published, metadata_notes = project_metadata(raw)
+                markers.append("project.xml")
+                if source_type is SourceType.STEAM_MOD and published is not None and published != p.name:
+                    metadata_notes.append("PublishedFileId differs from folder")
+            except (ValueError, ET.ParseError, UnicodeError):
+                metadata_notes.append("project.xml invalid or unsupported")
         if "modfiles.txt" in names:
             read_checked(root, "modfiles.txt", max_bytes=8 * 1024 * 1024)
             markers.append("modfiles.txt")
         return SourceCandidate(p, source_type, SourceStatus.CANDIDATE if markers else SourceStatus.INVALID,
-            provider, tuple(markers) or ("unrecognized structure",), folder_name=p.name, build_id=build_id, root_identity=identity)
+            provider, tuple(markers + metadata_notes) or ("unrecognized structure",), folder_name=p.name, build_id=build_id, root_identity=identity,
+            project_title=title, published_file_id=published, metadata_fingerprint=fingerprint)
     except FileNotFoundError:
         status, reason = SourceStatus.MISSING, "missing"
     except PermissionError:
@@ -179,3 +196,27 @@ def local_mod_candidates(container):
     return tuple(inspect_root(child, SourceType.LOCAL_MOD)
         for child in sorted(root.iterdir(), key=lambda p: (p.name.casefold(), p.name))
         if child.is_dir())
+
+
+def project_metadata(raw):
+    """Read observed fields only, preserving absent/duplicate ID as unknown."""
+    text = raw.decode("utf-8-sig")
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.IGNORECASE):
+        raise ValueError("DTD/entities disabled")
+    root = ET.fromstring(text)
+    if root.tag.casefold() != "project":
+        raise ValueError("unrecognized project root")
+    notes = []
+    def one(tag):
+        values = [x.text for x in root if x.tag == tag and not len(x)]
+        if len(values) != 1 or not values[0] or not values[0].strip():
+            notes.append(tag + " missing or ambiguous")
+            return None
+        return values[0]
+    return one("Title"), one("PublishedFileId"), notes
+
+
+def read_steam_library_metadata(steam_root):
+    """Return metadata path strings for user selection; no automatic cross-root reads."""
+    raw = read_checked(Path(steam_root), "steamapps/libraryfolders.vdf", max_bytes=2_000_000)
+    return steam_library_paths(raw.decode("utf-8-sig"))
