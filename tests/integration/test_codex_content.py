@@ -17,8 +17,8 @@ def test_codex_party_recruit_refs_and_building_reuse(tmp_path):
                 f.parent.mkdir(parents=True,exist_ok=True)
                 f.write_text(value if isinstance(value,str) else json.dumps(value),encoding="utf-8")
                 return f
-            for key in ("alpha","beta","unrelated"):
-                write(f"heroes/{key}/{key}.info.darkest","id_index: .index 0")
+            for n,key in enumerate(("alpha","beta","unrelated")):
+                write(f"heroes/{key}/{key}.info.darkest",f"id_index: .index {n}")
             if include:
                 party=write("shared/party_name/party_name_library.json",{"party_names":[{"id":"team","required_hero_class":["alpha","beta","alpha","missing"]},{"id":"other","required_hero_class":["beta"]}]})
                 write("campaign/town_events/sample.town_events.events.json",{"events":[
@@ -41,7 +41,7 @@ def test_codex_party_recruit_refs_and_building_reuse(tmp_path):
         def hero(source,key):
             return next(x.record_ref for x in p.items if x.record_ref.source_id==source.source_id and x.record_ref.data_id==key)
         def read(ref,op=R.HERO_CODEX,rev=p.index_revision):
-            return run(ReadCommand(op,record_ref=ref,expected_index_revision=rev,hero_language="english",source_types=types))
+            return run(ReadCommand(op,record_ref=ref,expected_index_revision=rev,hero_language="english" if op is not R.DETAIL else None,source_types=types))
         h=hero(first,"alpha")
         result=read(h)
         assert result.status is ResultStatus.PARTIAL
@@ -67,6 +67,7 @@ def test_codex_party_recruit_refs_and_building_reuse(tmp_path):
         detail=read(recruit.ref,R.DETAIL)
         assert detail.status in (ResultStatus.OK,ResultStatus.PARTIAL)
         assert detail.data.record.ref==recruit.ref
+        assert detail.data.raw_files[0].file_ref==recruit.file_ref
         assert read(hero(first,"unrelated")).data.party_status=="NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         assert read(hero(third,"alpha")).data.town_event_status=="NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         assert read(hero(second,"alpha")).data.parties[0].ref.source_id==second.source_id

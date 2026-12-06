@@ -264,7 +264,7 @@ class HeroCodexPanel(QWidget):
             content.append(f"{heading} | {state}")
             for row in rows:
                 link(row.ref)
-                content.append(f"{row.ref.data_id} | {row.ref.source_id} | {row.ref.record_id} | r{row.ref.record_revision}")
+                content.append(f"{row.ref.data_id} | {row.ref.source_id} | {row.ref.record_id} | r{row.ref.record_revision} | localized name UNVERIFIED_MAPPING")
                 content.append(f"{row.file_ref.path}:{row.span} | SHA-256 {row.file_ref.fingerprint.digest}")
                 if row.members:content.append("Authored member order (rank mapping unverified): "+", ".join(row.members))
                 for member,kind,number,span in row.recruit_claims:

@@ -12,6 +12,9 @@ def read_content(index,relations,localization,hero,kind,allowed,revision,languag
     if incoming.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return (),"ANALYSIS_UNAVAILABLE"
     complete=incoming.data.total is not None and incoming.data.next_cursor is None
     rows=[]
+    # Budget projected raw data as well as edge count. Do not return a
+    # misleading empty complete result if large authored definitions are skipped.
+    budget=262144
     for ref in dict.fromkeys(item.other_ref for item in incoming.data.items if item.other_ref is not None):
         if cancelled():raise InterruptedError()
         result=index.get_record(ref,allowed_sources=allowed,expected_index_revision=revision.index_revision)
@@ -30,6 +33,11 @@ def read_content(index,relations,localization,hero,kind,allowed,revision,languag
         # No native localization key grammar assumed here. Keep the actual ID,
         # and let the generic exact inspector expose any supported localization.
         raw=record.parsed_data
+        size=len(repr(raw["definition"]).encode("utf-8"))
+        if size>budget:
+            complete=False
+            break
+        budget-=size
         rows.append(CodexContent(ref,record.related_files[0],raw["span"],pairs(raw["definition"]),
             tuple(raw["members"]),tuple(raw["recruit_claims"]),related.data.items,coverage))
     return tuple(rows),("DIRECT_DECLARATIONS_OBSERVED" if complete and rows else
