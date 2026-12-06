@@ -4,7 +4,7 @@
 ## 1. 권위와 범위
 - [MASTER-PLAN-001](https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709), [MP-02](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ade8e25dfc9a8e0a00fe1552f6ce7b6be95df24a/docs/architecture/MP-02-INTEGRATED-ARCHITECTURE_v0.1.md), [MP-03](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7facca2e20eda397582b041577c617007fda31e5/docs/architecture/MP-03-INTEGRATED-DATA-ARCHITECTURE_v0.1.md), [MP-04](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1a7887564db885a329eea28659b2e583709a3ee6/docs/architecture/MP-04-INTEGRATED-RELATION-ARCHITECTURE_v0.1.md).
 - [PLAN-04-10 최종 사용자 승인](https://app.notion.com/p/42dc68f5db4c8196aff7f4a655dc9f92), [API-COM-001](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def), [PLAN-02-04](https://app.notion.com/p/42cc68f5db4c81caa96ae875a181ecb7), [V2 RESP](https://app.notion.com/p/42dc68f5db4c8128af90d744cd2f5d91). 세부 PLAN04-02~09 원문 및 최신 HB-U03/HD-U01/U02/D08-A/B/PLAN08~09 보완 적용.
-- [고정 서비스 계약/추적 JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2f6cf52cde7dcfb0ab76fb6d6304eae1b7989dce/docs/architecture/MP-05-SERVICE-CONTRACT-MAP_v0.1.json) — blob cf4f6ce2eaa9012198919670f968493b704e31f1. 원문 Notion 포인터와 MP02~04 불변 핀 포함.
+- [고정 서비스 계약/추적 JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb78b92d491a95f6dfc147995c6a4b8412172e2c/docs/architecture/MP-05-SERVICE-CONTRACT-MAP_v0.1.json) — blob daad63c3a2dc3d2ee9df60e2911cd2ed49d3c915. 원문 Notion 포인터와 MP02~04 불변 핀 포함.
 - PLAN04 COMPLETE/APPROVED는 설계 종료. P04-I01 문서 정합화 CLOSED; P04-I02~08 OPEN. 56개 PLAN04 후보 AC NOT_RUN. 이전 기술 보고의 REVISION_REQUIRED는 당시 코드 기준이며 최신 코드 상태로 재판정하지 않음.
 - API는 데스크톱 내부 호출 계약. 서버/HTTP/REST/microservice/새 SDK/Provider/런타임 도입 승인 아님. 아래 명칭·시그니처·DTO/권한 그룹은 기존 계약 및 통합 논리 후보, 신규 정식 서비스·REQ/AC/TV 또는 실제 구현 승인 아님.
 
@@ -144,6 +144,9 @@ Bootstrap(X01 composition) = 설정 로드→adapter→순수 D01~D03 정책/공
 | V6 | DEV | A14, A19 | 안전 범위/사용자 한도/긴급 정지 검증; 위해 기기 제외, 실제 출력 OFF |
 | V6 | OPS | A11, A14, A19 | 비밀 최소화; 보존·권한·비용 별도, 실제 저장 위치 미확정 |
 43개 영역 및 507 등록 ID 참조는 MP02/03 domain-level allocation 보존; 새로운 물리 service/call edge 아님. V2 93개는 전체 V2 아님; 추가 scope group JSON 유지. V2 Report/Save 독립 논리 책임과 A18 출력 구분, 도감 공용 정의/전문 소유 참조 및 보상 예외, V1 도감 확대 금지. V3 COM/MA/DRE/GSE/MTL/CS/BA/AMM/BAA/AL/PH/PERF/NAV: 분석·연구·가상 결과/승인된 작업, A0~A5 분리, no unattended. V4 기존 형식/창작 후보, THM/CM R002 보존. V5/V6 isolated capability research; 실제 서비스/transport/persistence/Provider/engine 미승인, 앞 버전 필수 의존성으로 만들지 않음.
+
+### 현행 변경 입력 — CR-V2-RES-001 (메뉴 승인)
+최신 [Resource Manager 변경 기록](https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673) 및 Master Plan overlay 반영. 도구 > 리소스 관리자 V2 도입 및 V3~V6 계승. V1 9/51 유지, V2 9/50, V3 10/58; V4~V6 정확 수/route 미확정. 27 리소스 항목/내부 9분류는 검토 후보, 전체 편집 승인 아님. P02는 A12/P03/A08/A14/A09 및 전문 A07/A13/A17 계약을 독립 소비, A12→A13 등 신규 직접 간선 금지. 기존 전문 편집 소유권 유지, Resource Manager 독립 업무 서비스/DB/엔진 없음. MEDIA/CM R002 지원 한계 유지(미지원 바이너리/영상 인코딩/Bank 빌드/폰트 제작 미승인). MP06의 메뉴·route·지원 매트릭스에 인계. 신규 정식 REQ/AC/TV ID 부여 전 기존 507개 등록 참조 수에 합산하지 않음.
 
 ## 8. 구조 검사 / 인계
 | 검사 | 결과 |
