@@ -1,4 +1,5 @@
 """A09 pure route registry. No DB, filesystem, UI, or capability grant."""
+from dataclasses import replace
 from dd_viewer.shared.models.navigation import Route, RouteGroup, RouteResolution, RouteSupport
 from dd_viewer.shared.models.identity import RecordRef
 
@@ -43,7 +44,7 @@ _DEFERRED = frozenset(("monster","curio","dungeon","hamlet","codex"))
 
 
 class RouteRegistry:
-    def __init__(self):
+    def __init__(self, *, enabled_routes=()):
         self._routes = {"home":Route("home",None,"홈","Home",RouteSupport.READY),
             "settings":Route("settings",None,"설정","Settings",RouteSupport.PENDING)}
         for group in _GROUPS:
@@ -51,8 +52,15 @@ class RouteRegistry:
                 RouteSupport.DEFERRED if group.group_id in _DEFERRED else RouteSupport.PENDING)
             self._routes.update((r.route_id,r) for r in group.routes)
 
+        for key in enabled_routes:
+            route=self._routes.get(key)
+            if route is None or route.support is RouteSupport.DEFERRED:
+                raise ValueError("unsupported enabled route")
+            self._routes[key]=replace(route,support=RouteSupport.READY)
+        self._groups=tuple(replace(g,routes=tuple(self._routes[r.route_id] for r in g.routes)) for g in _GROUPS)
+
     def groups(self):
-        return _GROUPS
+        return self._groups
 
     def route(self,route_id):
         return self._routes.get(route_id)
