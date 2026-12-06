@@ -44,6 +44,10 @@ def main():
             "print('Installed wheel data pipeline adapter imports PASS')"
         )
         subprocess.run([str(python), "-I", "-c", script], check=True, cwd=target, env=env)
+        # Execute product feature smoke as text with -I outside the source checkout.
+        # The smoke module itself imports only installed dd_viewer, not pytest or Qt.
+        smoke = Path(__file__).with_name("installed_data_smoke.py").read_text(encoding="utf-8")
+        subprocess.run([str(python), "-I", "-c", smoke], check=True, cwd=target, env=env)
 
 
 if __name__ == "__main__":
