@@ -60,3 +60,14 @@ def is_current(incoming: TaskRef, expected: TaskRef) -> bool:
         and incoming.generation == expected.generation
         and incoming.revision_context == expected.revision_context
     )
+
+
+def accept_transition(previous:TaskState,next_state:TaskState)->bool:
+    """Task lifecycle, including cancel arriving before queued RUNNING delivery."""
+    if not isinstance(previous,TaskState) or not isinstance(next_state,TaskState) or previous.terminal:
+        return False
+    if previous is TaskState.QUEUED:
+        return next_state in (TaskState.RUNNING,TaskState.CANCEL_REQUESTED) or next_state.terminal
+    if previous is TaskState.RUNNING:
+        return next_state is TaskState.CANCEL_REQUESTED or next_state.terminal
+    return previous is TaskState.CANCEL_REQUESTED and next_state.terminal

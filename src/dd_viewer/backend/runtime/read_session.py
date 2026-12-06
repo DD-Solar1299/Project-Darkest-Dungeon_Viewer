@@ -104,15 +104,28 @@ class LocalReadSession:
                     return problem(ErrorCode.CONFLICT,"source.refresh_conflict")
                 generation=max(self._generation.get(sid,-1)+1,plan.next_generation or 0)
                 self._generation[sid]=generation
-                report,published=self._index.refresh(scope,expected_revision=scope.ref.source_revision,
-                    generation=generation,cancelled=cancelled)
+                observed_cancel=False
+                def check_cancel():
+                    nonlocal observed_cancel
+                    value=cancelled()
+                    observed_cancel=observed_cancel or value
+                    return value
+                try:
+                    report,published=self._index.refresh(scope,expected_revision=scope.ref.source_revision,
+                        generation=generation,cancelled=check_cancel)
+                except Exception:
+                    # A thrown exception may be after publication; don't claim rollback.
+                    self._states[sid]="UNKNOWN"
+                    self._counts.pop(sid,None)
+                    self._blocked.add(sid)
+                    return self._update("source.refresh_outcome_unknown",partial=True)
                 if published:
                     self._counts[sid]=len(report.entries)
                     self._states[sid]="READY"
                     self._blocked.discard(sid)
                     return self._update("source.refresh_committed")
                 self._states[sid]="STALE" if sid in self._counts else "NOT_READY"
-                if cancelled() or report.status.value=="CANCELLED":
+                if observed_cancel or report.status.value=="CANCELLED":
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)

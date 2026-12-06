@@ -8,6 +8,7 @@ from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel, CommittedSearchInput
 from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
+from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
 from dd_viewer.shared.contracts.result import ResultStatus
 
@@ -115,6 +116,7 @@ class AppShell(QMainWindow):
         self.favorites=favorites
         self.settings_service=settings_service
         self.preference_panel=None
+        self.diagnostic_panel=None
         self.applied_settings=settings_service.get().data if settings_service is not None else None
         self.language=self.applied_settings.ui_language if self.applied_settings else "koreana"
         self.version=version
@@ -208,6 +210,10 @@ class AppShell(QMainWindow):
         self.read_panel=ReadPanel(self,bridge) if bridge is not None else None
         if self.read_panel is not None:
             self.page_layout.addWidget(self.read_panel)
+        if self.bridge is not None and self.bridge.diagnostics is not None and self.preference_panel is not None:
+            self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
+            self.page_layout.addWidget(self.diagnostic_panel)
+            self.diagnostic_panel.hide()
         self.page_layout.addStretch()
         main_scroll.setWidget(page)
         body.addWidget(main_scroll,1)
@@ -218,11 +224,19 @@ class AppShell(QMainWindow):
         status=QHBoxLayout(self.bottom)
         status.setContentsMargins(8,0,8,0)
         self.labels=[QLabel() for _ in range(5)]
+        if self.diagnostic_panel is not None:
+            self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
+            self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
         for i,label in enumerate(self.labels):
             status.addWidget(label)
             if i==1 and self.read_panel is not None:
                 self.scope_button=self._button('▾',self.read_panel.choose_scope)
                 status.addWidget(self.scope_button)
+        if self.diagnostic_panel is not None:
+            self.task_button=self._button('',lambda:self.open_diagnostics(3))
+            status.addWidget(self.task_button)
+            self.bridge.diagnostics_changed.connect(self.update_diagnostics)
+            self.bridge.event.connect(self.update_diagnostics)
         status.addStretch()
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
@@ -393,6 +407,44 @@ class AppShell(QMainWindow):
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
         self.update_favorites()
+        if self.diagnostic_panel is not None:
+            self.diagnostic_panel.translate()
+            self.show_diagnostics_section()
+            self.update_diagnostics()
+
+    def show_diagnostics_section(self):
+        if self.diagnostic_panel is not None:
+            self.diagnostic_panel.setVisible(self.state.active_route=="settings" and self.preference_panel.section_id=="CFG-07")
+            self.diagnostic_panel.render()
+
+    def open_diagnostics(self,tab):
+        if self.diagnostic_panel is None:
+            return
+        if self.open_route("settings").supported:
+            index=self.preference_panel.sections.findData("CFG-07")
+            self.preference_panel.sections.setCurrentIndex(index)
+            self.diagnostic_panel.tabs.setCurrentIndex(tab)
+            self.show_diagnostics_section()
+
+    def update_diagnostics(self,*_):
+        if self.diagnostic_panel is None or not hasattr(self,"task_button"):
+            return
+        try:
+            snapshot=self.bridge.diagnostics.snapshot().data if self.bridge.diagnostics_available else None
+        except Exception:
+            snapshot=None
+        count="—" if snapshot is None or snapshot.issue_count is None else str(snapshot.issue_count)
+        label=self.tr_pair("미해결 오류: "+count,"Unresolved: "+count)
+        self.labels[4].setText(label)
+        self.labels[4].setAccessibleName(label)
+        self.labels[4].setToolTip(self.tr_pair("미해결 오류 목록","Unresolved issues"))
+        self.labels[0].setToolTip(self.tr_pair("프로그램 정보","Program information"))
+        self.labels[0].setAccessibleName(self.tr_pair("프로그램 정보","Program information"))
+        task=self.bridge.active
+        state=self.tr_pair(*STATE_LABELS[task.state.value]) if task is not None else self.tr_pair("대기","Idle")
+        self.task_button.setText(self.tr_pair("작업: ","Task: ")+state)
+        self.task_button.setAccessibleName(self.task_button.text())
+        self.task_button.setToolTip(self.tr_pair("작업 이력 및 취소","Task history and cancel"))
 
     def update_sidebar(self):
         self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
@@ -456,6 +508,9 @@ class AppShell(QMainWindow):
         if self.preference_panel is not None and not self.preference_panel.can_leave():
             event.ignore()
             return
+        if self.bridge is not None and not self.bridge.busy and self.read_panel is not None:
+            self.read_panel.timer.stop()
+            self.read_panel.pending_search=False
         if self.bridge is not None and not self.bridge.shutdown():
             self.notice.setText(self.tr_pair("작업 진행 중 — 완료 또는 취소 후 종료","Task running — finish or cancel before closing"))
             event.ignore()

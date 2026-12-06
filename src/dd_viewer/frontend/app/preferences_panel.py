@@ -163,6 +163,7 @@ class PreferencesPanel(QWidget):
         self.show_section()
         if self.shell.read_panel is not None:
             self.shell.read_panel.show_route(self.shell.state.active_route)
+        self.shell.show_diagnostics_section()
 
     def show_section(self):
         for key,form in self.forms.items():
@@ -170,6 +171,8 @@ class PreferencesPanel(QWidget):
         if self.section_id=="CFG-02":
             message=self.t("경로 등록은 아래 별도 확인 절차로 처리돼. 설정 초기화로 원본/등록 정보를 삭제하지 않아.",
                 "Paths use separate confirmation below. Settings reset never removes originals or registrations.")
+        elif self.section_id=="CFG-07" and self.shell.diagnostic_panel is not None:
+            message=self.t("세션 진단 · 영속 로그 및 파일 내보내기 미지원","Session diagnostics · persistent logs and file export unavailable")
         elif self.section_id=="CFG-09":
             message=self.t("MCP: OFF · 연결 기능 검증 대기","MCP: OFF · connection verification pending")
         elif self.section_id in self.forms:

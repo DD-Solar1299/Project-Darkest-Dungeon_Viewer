@@ -21,6 +21,8 @@ from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
 from dd_viewer.backend.services.common.favorites import FavoriteService
 from dd_viewer.backend.services.common.settings import SettingsService
 from dd_viewer.shared.models.preferences import SettingsSnapshot
+from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
+from dd_viewer.backend.services.common.diagnostics import DiagnosticService
 
 READ_ROUTES=("settings","data","data.base","data.local","data.steam","data.custom")
 
@@ -43,6 +45,10 @@ def create_preferences(navigation,*,ui_language="english"):
     return FavoriteService(storage,menu_routes=tuple(routes)),SettingsService(storage)
 
 
+def create_diagnostics():
+    return DiagnosticService(SessionDiagnosticStorage())
+
+
 def main(argv=None):
     args=list(sys.argv[1:] if argv is None else argv)
     app=QApplication([sys.argv[0]])
@@ -54,7 +60,8 @@ def main(argv=None):
     local=os.environ.get("LOCALAPPDATA")
     if local and Path(local).is_absolute():
         protected.append(Path(local)/"DDViewer")
-    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected)))
+    diagnostics=create_diagnostics()
+    bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected)),diagnostics=diagnostics)
     navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     favorites,settings=create_preferences(navigation,ui_language=ui_language)
