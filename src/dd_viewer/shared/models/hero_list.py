@@ -5,6 +5,7 @@ from dd_viewer.shared.models.hero_projection import HeroFieldObservation
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.shared.models.localization import LocalizedValue
 from dd_viewer.shared.models.evidence import Evidence
+from dd_viewer.shared.models.hero_images import HeroImages
 
 @dataclass(frozen=True,slots=True)
 class HeroFileCandidate:
@@ -31,3 +32,4 @@ class HeroCandidateItem:
     search_complete: bool=False
     registered_names: tuple[str,...]=()
     pinned: bool=False
+    images: HeroImages|None=None

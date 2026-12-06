@@ -17,10 +17,11 @@ def failure(code,key,revision=None):
 
 
 class ViewerService:
-    def __init__(self,index,relations,localization=None):
+    def __init__(self,index,relations,localization=None,resources=None):
         self._index=index
         self._relations=relations
         self._localization=localization
+        self._resources=resources
 
     def get_data_list(self,query,*,allowed_sources,cancelled=lambda:False):
         if not isinstance(query,Query):
@@ -126,6 +127,37 @@ class ViewerService:
         page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
         return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
             revision=result.revision,verification=Verification.UNVERIFIED)
+
+    def attach_hero_images(self,result,*,scopes,cancelled=lambda:False):
+        """Only final requested page receives bounded static preview bytes."""
+        if self._resources is None or result.data is None or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
+            return result
+        from dd_viewer.shared.models.hero_images import HeroImages,HeroImage
+        from dd_viewer.backend.resources.hero_images import MAX_PAGE_BYTES
+        by_id={scope.ref.source_id:scope for scope in scopes}
+        rows=[]
+        budget=[MAX_PAGE_BYTES]
+        for row in result.data.items:
+            if cancelled():
+                return Result(ResultStatus.CANCELLED)
+            scope=by_id.get(row.candidate.info_ref.source_id)
+            if row.record_ref is None or row.candidate.stale or scope is None or scope.ref.source_revision!=row.candidate.source_revision:
+                images=HeroImages(HeroImage("STANDING","UNKNOWN",reason="unbound or stale class"),
+                    HeroImage("GUILD_HEADER","UNKNOWN",reason="unbound or stale class"))
+            else:
+                record=self._index.get_record(row.record_ref,allowed_sources=tuple(by_id),
+                    expected_index_revision=result.data.index_revision)
+                inventory,complete,revision=self._index.hero_image_inventory(row.candidate.info_ref)
+                if revision!=result.data.index_revision:
+                    return failure(ErrorCode.STALE_REVISION,"hero.image_revision_changed",result.revision)
+                if record.status is not ResultStatus.OK or record.data.related_files!=(row.candidate.info_ref,):
+                    images=HeroImages(HeroImage("STANDING","UNKNOWN",reason="record unavailable"),
+                        HeroImage("GUILD_HEADER","UNKNOWN",reason="record unavailable"))
+                else:
+                    images=self._resources.resolve_hero_images(scope,record.data,inventory,complete=complete,budget=budget)
+            rows.append(replace(row,images=images,image_status=images.standing.status))
+        page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
+        return replace(result,data=page)
 
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
         result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
