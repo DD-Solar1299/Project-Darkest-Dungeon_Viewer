@@ -1541,3 +1541,25 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 - Both RC2 JSON GitHub blob SHAs match local file Git blob SHA1 (Manifest `8bc11a8c962221c96881e27867a8532cb6075cf7`, ChangeSet `a86f40666f08d60f691fd712f56e9b6c8424cb15`).
 - BL-R07 registration/readback complete for RC2 review snapshots only; full approved revision synchronization remains pending. BL-R04 reference linkage complete only; detailed definition/revision work remains.
 - FIX-04/05 COM common definitions and priorities next. No product verification performed.
+
+### Phase B — COM review revisions (2026-12-06)
+
+- [SDD-V3-COM-001 v0.1 Review](https://app.notion.com/p/42ec68f5db4c81cf8116de5f2c2e88c0) — 13 detailed definitions and 10 AC verification conditions, delegated scope-preserving review.
+- [Pinned COM review revision JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/82fc58bcc72f9d720c9f2faf1a0b9ba92a2af653/docs/architecture/INV-FIX-04-05_V3_COM_Review_Revision.json) — blob `713fb66ca769c06855520737449ed34760ed3380`; RC2 manifest and changeset unchanged. R001-REVIEW is a review revision, not an approved original definition.
+- BL-R02: 8 P0 / 5 P1 working priorities assigned; historical priorities remain unrecovered. BL-R01/03: COM definitions and AC review conditions linked; final detailed baseline and all product tests remain pending. Next: MA/DRE domain review; no implementation.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-COM-01 | R001-REVIEW | P0 | V3-COM-AC01 | REVIEW |
+| V3-COM-02 | R001-REVIEW | P0 | V3-COM-AC02 | REVIEW |
+| V3-COM-03 | R001-REVIEW | P0 | V3-COM-AC03 | REVIEW |
+| V3-COM-04 | R001-REVIEW | P0 | V3-COM-AC04 | REVIEW |
+| V3-COM-05 | R001-REVIEW | P0 | V3-COM-AC05 | REVIEW |
+| V3-COM-06 | R001-REVIEW | P0 | V3-COM-AC05 | REVIEW |
+| V3-COM-07 | R001-REVIEW | P0 | V3-COM-AC04 | REVIEW |
+| V3-COM-08 | R001-REVIEW | P1 | V3-COM-AC06 | REVIEW |
+| V3-COM-09 | R001-REVIEW | P1 | V3-COM-AC07 | REVIEW |
+| V3-COM-10 | R001-REVIEW | P1 | V3-COM-AC06 | REVIEW |
+| V3-COM-11 | R001-REVIEW | P1 | V3-COM-AC08 | REVIEW |
+| V3-COM-12 | R001-REVIEW | P1 | V3-COM-AC09 | REVIEW |
+| V3-COM-13 | R001-REVIEW | P0 | V3-COM-AC10 | REVIEW |
