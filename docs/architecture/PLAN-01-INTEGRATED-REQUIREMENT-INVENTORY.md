@@ -2722,3 +2722,25 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | HS-13-C02 | Approved follow-up (not V1 mandatory) | R001 | P2 |
 | HS-13-C03 | Approved follow-up (not V1 mandatory) | R001 | P2 |
 | HS-13-C04 | Approved follow-up (not V1 mandatory) | R001 | P2 |
+
+### Phase E-03-1 — V1 Hero List and Card approved clause revision subset (2026-12-06)
+
+[Immutable Hero List revision pins](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b6b7b8c8fcb097c02378fd431869cd854ae80c85/docs/architecture/INV-FIX-19_V1_E03-1_Hero_List_Approved_Clause_Pins.json) — blob `64211726e09a1da44498f78664549f1d593a0783`. Confirmed v1.1, delegated D-01~13 and 15 explicitly confirmed features; 15/15 individual rows and prior source rows matched. HL-001~008, HC-001~007 formal R001; P1 family policy, common original protection P0. X01 latest user approval supersedes D-07 display fallback (selected language → reference language → English → data_id); search unchanged. Draft AC/history not promoted. Cumulative 386 formal pins (V1 358/V2 24/follow-up 4); BL-R04 PARTIAL. No code or product test. Next remaining Hero Settings/Viewer/common.
+
+| ID | Product scope | Formal revision | Priority |
+| --- | --- | --- | --- |
+| HC-001 | V1 | R001 | P1 family policy |
+| HC-002 | V1 | R001 | P1 family policy |
+| HC-003 | V1 | R001 | P1 family policy |
+| HC-004 | V1 | R001 | P1 family policy |
+| HC-005 | V1 | R001 | P1 family policy |
+| HC-006 | V1 | R001 | P1 family policy |
+| HC-007 | V1 | R001 | P1 family policy |
+| HL-001 | V1 | R001 | P1 family policy |
+| HL-002 | V1 | R001 | P1 family policy |
+| HL-003 | V1 | R001 | P1 family policy |
+| HL-004 | V1 | R001 | P1 family policy |
+| HL-005 | V1 | R001 | P1 family policy |
+| HL-006 | V1 | R001 | P1 family policy |
+| HL-007 | V1 | R001 | P1 family policy |
+| HL-008 | V1 | R001 | P1 family policy |
