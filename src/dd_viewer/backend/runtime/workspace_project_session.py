@@ -61,6 +61,8 @@ class ProjectEditor:
         f=self.service.draft_file(intent.file_id)
         op=intent.operation
         if op is Op.OPEN:
+            if self._pending is not None and self._pending[2]!=f.file_id:
+                raise ValueError('cancel pending change in its original file first')
             return self._view(f.file_id)
         if op is Op.VALIDATE:
             self.service.validate()

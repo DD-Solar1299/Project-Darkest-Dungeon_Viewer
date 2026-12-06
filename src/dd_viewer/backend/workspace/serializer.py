@@ -81,7 +81,7 @@ class LexicalSerializer:
             spans=((a,b,raw) for a,b,raw,_ in self._darkest_values(parsed)[0])
         elif parsed.kind in JSON_KINDS:
             spans=((m.start(),m.end(),m.group().decode("utf-8")) for m in _JSON_STRING.finditer(file.content)
-                if not file.content[m.end():].lstrip(b" \\t\\r\\n").startswith(b":"))
+                if not file.content[m.end():].lstrip(b" \t\r\n").startswith(b":"))
         else:
             return (),False
         rows=[]

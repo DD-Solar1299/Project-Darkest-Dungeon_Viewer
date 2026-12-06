@@ -84,11 +84,13 @@ class WorkspaceProjectPanel(QWidget):
         if auto and self.active and len(supported)==1 and self.view is None:
             target=supported[0]
             self.targets.setCurrentIndex(next(i for i in range(1,self.targets.count()) if self.targets.itemData(i)==target))
+            self._auto=target
             QTimer.singleShot(0,self._auto_open)
         self.render()
 
     def _auto_open(self):
-        if self.active and self.view is None and self.bridge.accepting:
+        target,self._auto=self._auto,None
+        if self.active and self.view is None and self.bridge.accepting and self.targets.currentData()==target:
             self.request(Op.OPEN)
 
     def render(self):
