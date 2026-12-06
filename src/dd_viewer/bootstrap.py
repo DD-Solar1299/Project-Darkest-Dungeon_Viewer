@@ -48,6 +48,23 @@ def create_frozen_validator(workspace_store,index_store):
     return FrozenValidationService(workspace_store,index_store,LexicalSerializer(classify=classify,parse=parse_bytes))
 
 
+def create_isolated_workspace_service(draft, *, workspace_store, index_store, session_id,
+                                      authorize, confirm_edit, confirm_commit, authorize_autosave,
+                                      observe_original=None):
+    """Explicit synthetic composition; deliberately absent from main()."""
+    from dd_viewer.backend.discovery.scanner import classify
+    from dd_viewer.backend.parser.formats import parse_bytes
+    from dd_viewer.backend.workspace.serializer import LexicalSerializer
+    from dd_viewer.backend.services.common.validation import FrozenValidationService, RULESET_VERSION
+    from dd_viewer.backend.services.common.workspace import IsolatedWorkspaceService
+    serializer = LexicalSerializer(classify=classify, parse=parse_bytes)
+    validator = FrozenValidationService(workspace_store, index_store, serializer)
+    return IsolatedWorkspaceService(draft, store=workspace_store, serializer=serializer, validator=validator,
+        index_revision=lambda:index_store.revision, ruleset_version=RULESET_VERSION, session_id=session_id,
+        authorize=authorize, confirm_edit=confirm_edit, confirm_commit=confirm_commit,
+        authorize_autosave=authorize_autosave, observe_original=observe_original)
+
+
 def create_preferences(navigation,*,ui_language="english"):
     storage=SessionPreferencesStorage(SettingsSnapshot(ui_language=ui_language,game_language=ui_language))
     routes=["home","settings"]
