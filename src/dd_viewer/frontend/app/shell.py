@@ -205,6 +205,7 @@ class AppShell(QMainWindow):
             self.page_layout.addWidget(w)
         self.read_panel=None
         self.workspace_page=None
+        self.hero_list_panel=None
         if self.favorites is not None and self.settings_service is not None:
             self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
             self.page_layout.addWidget(self.preference_panel)
@@ -214,6 +215,10 @@ class AppShell(QMainWindow):
         if bridge is not None and navigation.resolve_menu('data.workspace').supported:
             self.workspace_page=WorkspacePage(self,bridge)
             self.page_layout.addWidget(self.workspace_page)
+        if bridge is not None and navigation.resolve_menu('hero.list').supported:
+            from dd_viewer.frontend.app.hero_list_panel import HeroListPanel
+            self.hero_list_panel=HeroListPanel(self,bridge)
+            self.page_layout.addWidget(self.hero_list_panel)
         if self.bridge is not None and self.bridge.diagnostics is not None and self.preference_panel is not None:
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
@@ -388,6 +393,9 @@ class AppShell(QMainWindow):
         if self.workspace_page is not None:
             self.workspace_page.translate()
             self.workspace_page.show_route(self.state.active_route)
+        if self.hero_list_panel is not None:
+            self.hero_list_panel.translate()
+            self.hero_list_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()

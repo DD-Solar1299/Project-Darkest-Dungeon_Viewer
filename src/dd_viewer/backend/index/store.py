@@ -15,6 +15,7 @@ from dd_viewer.shared.models.inventory import ScanStatus, FileKind, HashStatus, 
 from dd_viewer.shared.contracts.result import RecordSnapshot
 from dd_viewer.shared.contracts.query import Resolution, ResolutionKind, Query, Page, PageCursor
 from dd_viewer.shared.models.index_state import IdentityEntry, IdentityCheckpoint, FileSnapshot
+from dd_viewer.shared.models.hero_list import HeroFileCandidate
 from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject, Node, Field, Token
 from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
 from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
@@ -107,6 +108,7 @@ class IndexStore:
         self._db = sqlite3.connect(":memory:")
         self._db.row_factory = sqlite3.Row
         self._db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
+        self._db.create_function("dd_hero_candidate",1,lambda path:path.rsplit("/",1)[-1][:-len(".info.darkest")],deterministic=True)
         self._db.execute("PRAGMA foreign_keys=ON")
         self._db.executescript("""
         CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);
@@ -560,6 +562,56 @@ class IndexStore:
         return Page(tuple(self.get(self._ref(r)) for r in current), revision, total, next_cursor), complete
 
 
+
+    def hero_candidate_page(self,query):
+        """Bounded source-specific inventory candidates, no class identity fabrication.
+        Sort and filter globally before keyset paging. Scope state binds cursor.
+        """
+        if not isinstance(query,Query) or query.scope!="hero_candidates" or query.filters or query.source_filter is None or query.sort not in ((),("candidate_name",),("-candidate_name",)):
+            raise ValueError("unsupported hero candidate query")
+        limit=query.page_request.limit if query.page_request else 24
+        if limit>100:
+            raise ValueError("candidate page limit")
+        selected=tuple(sorted(str(s) for s in query.source_filter))
+        if len(selected)>self._db.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)-16:
+            raise ValueError("source limit")
+        states={r["source_id"]:(r["source_revision"],r["generation"],r["stale"],r["pending"],r["retired"])
+            for r in self._db.execute("SELECT * FROM source_state")}
+        complete=all(s in states and not any(states[s][2:]) for s in selected)
+        rev=self.revision
+        fp=_digest({"instance":str(self._instance_id),"scope":"hero_candidates","sources":[(s,states.get(s)) for s in selected],
+            "language":query.language,"text":query.text,"sort":query.sort,"limit":limit})
+        cursor=query.page_request.cursor if query.page_request else None
+        if cursor is not None and not cursor.matches(rev,fp):
+            raise StaleCursor("stale hero candidate cursor")
+        where="json_extract(entry_payload,'$.kind')='HERO_INFO' AND instr(dd_casefold(path),?)>0"
+        params=[(query.text or "").casefold()]
+        where+=" AND source_id IN ("+",".join("?" for _ in selected)+")" if selected else " AND 1=0"
+        params.extend(selected)
+        total=self._db.execute("SELECT COUNT(*) FROM files WHERE "+where,params).fetchone()[0] if complete else None
+        desc=query.sort==("-candidate_name",)
+        # Reverse primary only; exact source/path tie-break stays ascending.
+        key="dd_casefold(dd_hero_candidate(path))"
+        if cursor is not None:
+            try:
+                source,path=json.loads(cursor.token)
+                if not isinstance(source,str) or not isinstance(path,str):
+                    raise ValueError("invalid anchor")
+            except (ValueError,TypeError):
+                raise StaleCursor("invalid candidate cursor")
+            anchor=self._db.execute("SELECT path FROM files WHERE "+where+" AND source_id=? AND path=?",(*params,source,path)).fetchone()
+            if anchor is None:
+                raise StaleCursor("missing candidate anchor")
+            label=path.rsplit("/",1)[-1][:-len(".info.darkest")].casefold()
+            where+=" AND ("+key+(" < ?" if desc else " > ?")+" OR ("+key+" = ? AND (source_id,path)>(?,?)))"
+            params.extend((label,label,source,path))
+        rows=self._db.execute("SELECT source_id,path,source_type,source_revision,fingerprint,entry_payload FROM files WHERE "+where+
+            " ORDER BY "+key+(" DESC" if desc else " ASC")+",source_id ASC,path ASC LIMIT ?",(*params,limit+1)).fetchall()
+        current=rows[:limit]
+        items=tuple(HeroFileCandidate(self._file_entry(row).ref,row["source_revision"],
+            row["path"].rsplit("/",1)[-1][:-len(".info.darkest")],bool(states[row["source_id"]][2])) for row in current)
+        next_cursor=PageCursor(json.dumps([current[-1]["source_id"],current[-1]["path"]]),rev,fp) if len(rows)>limit else None
+        return Page(items,rev,total,next_cursor),complete
 
     def _file_entry(self, row):
         payload = json.loads(row["entry_payload"])
