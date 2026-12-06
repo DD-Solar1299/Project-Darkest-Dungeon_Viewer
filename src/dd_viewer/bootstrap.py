@@ -37,11 +37,14 @@ def create_read_session(*, protected_roots=()):
     index=IndexService(ScannerService(),ParserService(),store)
     from dd_viewer.backend.runtime.workspace_session import LocalWorkspaceSession
     from dd_viewer.backend.workspace.transaction import MemoryTransactionStore
+    from dd_viewer.backend.runtime.workspace_copy_session import WorkspaceCopySession
+    from dd_viewer.backend.io_readonly import read_scope
     memory = MemoryTransactionStore()
     workspace = LocalWorkspaceSession(lambda draft,**callbacks:create_isolated_workspace_service(
         draft, workspace_store=memory, index_store=store, **callbacks))
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
-        viewer=ViewerService(index,RelationService(store)),workspace=workspace)
+        viewer=ViewerService(index,RelationService(store)),workspace=workspace,
+        workspace_copy=WorkspaceCopySession(store,memory,read_scope))
 
 
 def create_frozen_validator(workspace_store,index_store):

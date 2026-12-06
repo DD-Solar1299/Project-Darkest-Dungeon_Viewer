@@ -2,6 +2,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton
 from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
+from dd_viewer.frontend.app.workspace_copy_panel import WorkspaceCopyPanel
 from dd_viewer.frontend.components.dialogs import confirm
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent, WorkspaceOperation as Op, WorkspaceView
@@ -45,6 +46,8 @@ class WorkspacePage(QWidget):
         layout.addWidget(self.message)
         self.panel = WorkspaceStatusPanel()
         layout.addWidget(self.panel)
+        self.copy_panel=WorkspaceCopyPanel(shell,bridge)
+        layout.insertWidget(0,self.copy_panel)
         self.input.textChanged.connect(self.update_buttons)
         bridge.event.connect(self.task_event)
         bridge.completed.connect(self.completed)
@@ -65,11 +68,13 @@ class WorkspacePage(QWidget):
                   Op.UNDO:("실행 취소","Undo"),Op.REDO:("다시 실행","Redo")}
         for op,b in self.buttons.items():
             b.setText(self.t(*labels[op]))
+        self.copy_panel.translate()
         self.render()
 
     def show_route(self, route):
         self.active = route == "data.workspace"
         self.setVisible(self.active)
+        self.copy_panel.show_route(self.active)
         self.update_buttons()
 
     def render(self):
@@ -161,8 +166,8 @@ class WorkspacePage(QWidget):
         self.render()
 
     def can_close(self):
-        if not self.possibly_dirty:
+        if not self.possibly_dirty and not self.copy_panel.possibly_dirty:
             return True
-        return confirm(self,self.t("미저장 임시 샘플","Unsaved temporary sample"),
+        return confirm(self,self.t("미저장 Workspace 초안","Unsaved Workspace drafts"),
             self.t("실제 저장은 차단되어 있어. 임시 변경을 버리고 종료할까?",
                    "Physical save is blocked. Discard temporary changes and exit?"))

@@ -7,6 +7,7 @@ from pathlib import Path
 from uuid import uuid4
 from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate
 from dd_viewer.shared.contracts.result import Result,ResultStatus
+from dd_viewer.shared.contracts.workspace_copy import CopyIntent
 from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
@@ -19,13 +20,14 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None):
         self._source=source
         self._registry=registry
         self._index=index
         self._search=search
         self._viewer=viewer
         self._workspace=workspace
+        self._workspace_copy=workspace_copy
         self._close_index=close_index
         self._protected_roots=tuple(Path(p) for p in protected_roots)
         self._candidate=None
@@ -62,6 +64,14 @@ class LocalReadSession:
         op=command.operation
         try:
             if op is ReadOperation.WORKSPACE:
+                if isinstance(command.workspace,CopyIntent):
+                    if self._workspace_copy is None:
+                        return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
+                    scopes=tuple(s for s in self._source.list_scopes()
+                        if self._states.get(s.ref.source_id)=="READY" and s.ref.source_id not in self._blocked)
+                    view=self._workspace_copy.execute(command.workspace,scopes=scopes,
+                        revalidate=self._source.revalidate,cancelled=cancelled)
+                    return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)
                 if self._workspace is None:
                     return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
                 return Result(ResultStatus.OK,self._workspace.execute(command.workspace),verification=Verification.UNVERIFIED)
@@ -176,4 +186,8 @@ class LocalReadSession:
             if self._workspace is not None:
                 self._workspace.close()
         finally:
-            self._close_index()
+            try:
+                if self._workspace_copy is not None:
+                    self._workspace_copy.close()
+            finally:
+                self._close_index()
