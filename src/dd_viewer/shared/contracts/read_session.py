@@ -76,6 +76,7 @@ class ReadCommand:
     roster_preview: bool=False
     hero_file: FileRef|None=None
     build_selection: BuildSelection|None=None
+    build_check: bool=False
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
@@ -93,6 +94,8 @@ class ReadCommand:
             require_revision(self.expected_index_revision,"expected index revision")
         elif self.hero_file is not None:
             raise ValueError("unexpected file selection")
+        if type(self.build_check) is not bool or (self.build_check and (self.operation is not ReadOperation.HERO_BUILD or not isinstance(self.build_selection,BuildSelection))):
+            raise ValueError('build check requires explicit saved selection')
         if self.build_selection is not None and (self.operation is not ReadOperation.HERO_BUILD or not isinstance(self.build_selection,BuildSelection)):
             raise ValueError('unexpected build selection')
         if self.operation in (ReadOperation.HERO_DETAIL,ReadOperation.HERO_BUILD):

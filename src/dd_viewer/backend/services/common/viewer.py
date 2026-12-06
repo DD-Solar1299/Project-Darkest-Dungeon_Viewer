@@ -254,11 +254,36 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills)),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def check_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection,cancelled=lambda:False):
+        from dd_viewer.shared.models.build_library import BuildReferenceCheck,ReferenceIssue
+        from dd_viewer.shared.models.identity import RevisionContext
+        refs=tuple(x for x in (ref,selection.weapon,selection.armour,*selection.skill_refs,*selection.modifiers) if x is not None)
+        issues=[]
+        revision=RevisionContext(index_revision=expected_index_revision)
+        for target in refs:
+            if cancelled():return Result(ResultStatus.CANCELLED)
+            observed=self._index.get_record(target,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+            if observed.status is not ResultStatus.OK:
+                reason=observed.errors[0].message_key if observed.errors else "STALE_OR_UNKNOWN"
+                if not any(x.ref==target for x in issues):issues.append(ReferenceIssue(target,reason))
+        snapshot=None
+        if not issues:
+            checked=self.get_hero_build(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
+                language=language,reference=reference,selection=selection,cancelled=cancelled)
+            if checked.status is ResultStatus.CANCELLED:return checked
+            if checked.status in (ResultStatus.OK,ResultStatus.PARTIAL):
+                snapshot=checked.data
+            else:issues.append(ReferenceIssue(ref,"BUILD_CONTEXT_UNVERIFIED"))
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"build.restore_requires_validation")
+        return Result(ResultStatus.PARTIAL,BuildReferenceCheck(ref,selection,expected_index_revision,tuple(issues),snapshot),
+            warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
+
     def get_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection=None,cancelled=lambda:False):
         from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot
         from dd_viewer.backend.services.common.hero_build_projection import stat_slots,effect_evidence
         from dd_viewer.backend.services.common.build_modifiers import inspect_modifiers
         from dd_viewer.backend.services.common.build_upgrade import inspect_upgrades
+        from dd_viewer.backend.services.common.hero_recommendations import recommendation
         # No resource payload or second parser. Consume the same committed A06
         # class/skill/relationship projection; no A11/A13 or game computation.
         result=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
@@ -288,7 +313,7 @@ class ViewerService:
         except InterruptedError:return Result(ResultStatus.CANCELLED)
         except ValueError:return failure(ErrorCode.ACCESS_DENIED,'build.modifier_unavailable',result.revision)
         snapshot=BuildSnapshot(ref,result.revision.index_revision,view.detail.localization,mode,selection,
-            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage,modifier_observations=modifiers,set_observations=sets,upgrade_observations=upgrades,buildings=buildings)
+            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage,modifier_observations=modifiers,set_observations=sets,upgrade_observations=upgrades,buildings=buildings,initial_recommendation=recommendation(ref))
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"build.calculation_unverified")
         return Result(ResultStatus.PARTIAL,snapshot,warnings=(*result.warnings,warning),revision=result.revision,
             verification=Verification.UNVERIFIED)
