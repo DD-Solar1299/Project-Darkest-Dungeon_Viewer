@@ -34,3 +34,7 @@ class Relation:
             raise ValueError("Phase 1 relations must have confidence == 1.0")
         if self.evidence_type not in ("direct_id", "file_path"):
             raise ValueError("Phase 1 only allows direct_id or file_path evidence")
+        if not self.evidence_source.strip() or not self.evidence_detail.strip():
+            raise ValueError("Phase 1 relation requires evidence source and detail")
+        if self.to_record_id is None and not (self.to_data_id or "").strip() and not (self.to_path or "").strip():
+            raise ValueError("Phase 1 relation requires a target")

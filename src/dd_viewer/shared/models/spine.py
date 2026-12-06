@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .file_ref import FileRef
+from dd_viewer.shared.models.file_ref import FileRef
 
 
 @dataclass

@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from backend.models.file_ref import FileRef, FileType
-from backend.models.data_record import SourceType
+from dd_viewer.shared.models.file_ref import FileRef, FileType
+from dd_viewer.shared.models.data_record import SourceType
 from .source_discovery import DiscoveredHero
 
 

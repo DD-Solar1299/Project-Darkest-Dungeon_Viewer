@@ -9,8 +9,8 @@ from __future__ import annotations
 from pathlib import Path
 from uuid import UUID
 
-from backend.models.hero import HeroData
-from backend.models.relation import Relation
+from dd_viewer.shared.models.hero import HeroData
+from dd_viewer.shared.models.relation import Relation
 
 
 class IndexStore:

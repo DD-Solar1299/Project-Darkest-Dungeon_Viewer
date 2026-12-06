@@ -2,11 +2,11 @@
 
 from uuid import uuid4
 
-from backend.models.data_record import SourceType
-from backend.models.file_ref import FileRef, FileType
-from backend.models.hero import HeroData, SkinInfo
-from backend.models.relation import Relation, RelationType
-from backend.models.spine import SpineResourceSet, BoneInfo
+from dd_viewer.shared.models.data_record import SourceType
+from dd_viewer.shared.models.file_ref import FileRef, FileType
+from dd_viewer.shared.models.hero import HeroData, SkinInfo
+from dd_viewer.shared.models.relation import Relation, RelationType
+from dd_viewer.shared.models.spine import SpineResourceSet, BoneInfo
 
 
 def test_hero_data_defaults():

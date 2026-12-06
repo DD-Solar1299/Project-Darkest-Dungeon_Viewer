@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from backend.models.data_record import SourceType
-from backend.models.file_ref import FileRef, FileType
+from dd_viewer.shared.models.data_record import SourceType
+from dd_viewer.shared.models.file_ref import FileRef, FileType
 
 
 @dataclass
@@ -31,6 +31,8 @@ class SourceDiscovery:
 
     def register_root(self, source: SourceType, path: Path) -> None:
         """Register a known root. Does not invent paths."""
+        if source is SourceType.SAVE:
+            raise ValueError("Save is a separate unimplemented read-only scope")
         p = Path(path)
         if not p.exists():
             # [RULE] do not register missing roots as if they exist

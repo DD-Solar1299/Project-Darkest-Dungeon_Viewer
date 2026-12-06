@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from backend.models.data_record import SourceType
-from backend.models.file_ref import FileRef
-from backend.models.hero import HeroData, CombatSkillEntry, ActionEntry, SkinInfo
-from backend.models.spine import SpineResourceSet
+from dd_viewer.shared.models.data_record import SourceType
+from dd_viewer.shared.models.file_ref import FileRef
+from dd_viewer.shared.models.hero import HeroData, CombatSkillEntry, ActionEntry, SkinInfo
+from dd_viewer.shared.models.spine import SpineResourceSet
 
 
 class HeroService:
