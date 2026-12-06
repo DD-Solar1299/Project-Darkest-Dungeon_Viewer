@@ -11,6 +11,8 @@ from dd_viewer.backend.services.common.scanner import ScannerService
 from dd_viewer.backend.services.common.parser import ParserService
 from dd_viewer.backend.services.common.index import IndexService
 from dd_viewer.backend.services.common.search import SearchService
+from dd_viewer.backend.services.common.viewer import ViewerService
+from dd_viewer.backend.services.common.relations import RelationService
 from dd_viewer.backend.settings.registration import RegistrationRepository
 from dd_viewer.backend.settings.session_storage import SessionRegistrationStorage
 from dd_viewer.backend.index.store import IndexStore
@@ -33,7 +35,8 @@ def create_read_session(*, protected_roots=()):
     source=SourceService(registry,protected_roots=protected_roots)
     store=IndexStore()
     index=IndexService(ScannerService(),ParserService(),store)
-    return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots)
+    return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
+        viewer=ViewerService(index,RelationService(store)))
 
 
 def create_preferences(navigation,*,ui_language="english"):

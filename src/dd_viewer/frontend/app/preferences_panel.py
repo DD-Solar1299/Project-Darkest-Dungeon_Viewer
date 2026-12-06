@@ -331,9 +331,13 @@ class PreferencesPanel(QWidget):
         if target.kind is FavoriteKind.MENU_ROUTE:
             self.shell.open_route(target.route_id)
             return
-        result=self.shell.state.service.resolve_record(target.record_ref,"read")
-        # Until A06 exact current resolution is available, do not route a stored ref.
-        self.favorite_note.setText(self.favorite_label(target)+"\n"+self.t("정확한 참조 유지 · 상세 화면 검증 대기","Exact reference retained · detail validation pending"))
+        panel=self.shell.read_panel
+        if panel is not None:
+            panel.viewer_preview.clear()
+            if panel.request_detail(target.record_ref):
+                self.favorite_note.setText(self.favorite_label(target)+"\n"+self.t("정확한 참조로 공통 상세 조회","Inspecting exact reference"))
+        else:
+            self.favorite_note.setText(self.favorite_label(target))
 
     def remove_favorite(self):
         target=self.selected_favorite()
