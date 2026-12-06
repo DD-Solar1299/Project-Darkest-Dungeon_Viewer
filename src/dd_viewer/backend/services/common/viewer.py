@@ -254,6 +254,35 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills)),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def get_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection=None,cancelled=lambda:False):
+        from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot
+        # No resource payload or second parser. Consume the same committed A06
+        # class/skill/relationship projection; no A11/A13 or game computation.
+        result=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
+            language=language,reference=reference,scopes=(),cancelled=cancelled)
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return result
+        view=result.data
+        equipment=self._index.hero_equipment_projection(view.projection,ref)
+        mode="BASE" if selection is None else "USER_PREVIEW"
+        if selection is None:
+            def base(kind):
+                refs=[o.ref for o in equipment if o.ref.entity_type==kind and o.base_candidate]
+                return refs[0] if len(refs)==1 else None
+            selection=BuildSelection(0,base("weapon"),base("armour"))
+        elif not isinstance(selection,BuildSelection):
+            return failure(ErrorCode.INVALID_INPUT,"build.invalid_selection",result.revision)
+        available={o.ref for o in equipment}
+        skills={l.record_ref for s in view.skills for l in s.levels if l.record_ref is not None}
+        if any(x is not None and x not in available for x in (selection.weapon,selection.armour)) or (
+                selection.skill is not None and selection.skill not in skills):
+            return failure(ErrorCode.ACCESS_DENIED,"build.component_outside_exact_class",result.revision)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        snapshot=BuildSnapshot(ref,result.revision.index_revision,view.detail.localization,mode,selection,
+            tuple(view.detail.record.parsed_data.get("stat_fields",())),equipment,view.skills)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"build.calculation_unverified")
+        return Result(ResultStatus.PARTIAL,snapshot,warnings=(*result.warnings,warning),revision=result.revision,
+            verification=Verification.UNVERIFIED)
+
     def get_hero_file(self,hero_ref,file_ref,*,allowed_sources,expected_index_revision):
         """Read committed parse only. Never open arbitrary paths or binary data."""
         base=self._index.get_record(hero_ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)

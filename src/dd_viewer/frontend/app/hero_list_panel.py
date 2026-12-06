@@ -180,8 +180,8 @@ class HeroListPanel(QWidget):
             self.update_buttons()
             return
         if event.task.operation_id!=self.task_id:
-            viewer=self.shell.hero_viewer_panel
-            if (viewer is not None and event.task.operation_id==viewer.task_id and self.page is not None
+            panels=(self.shell.hero_viewer_panel,self.shell.hero_build_panel)
+            if (any(panel is not None and event.task.operation_id==panel.task_id for panel in panels) and self.page is not None
                 and result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.revision is not None
                 and result.revision.index_revision==self.page.index_revision):
                 return
