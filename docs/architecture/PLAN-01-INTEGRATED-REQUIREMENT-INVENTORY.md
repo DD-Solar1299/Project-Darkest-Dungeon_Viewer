@@ -1805,3 +1805,40 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-AL-024 | R002-REVIEW | P1 | V3-AL-AC24, V3-AL-AC40 | REVIEW |
 | V3-AL-025 | R002-REVIEW | P2 | V3-AL-AC25, V3-AL-AC41 | REVIEW |
 | V3-AL-026 | R002-REVIEW | P0 | V3-AL-AC26, V3-AL-AC38, V3-AL-AC42 | REVIEW |
+
+### Phase C — PH review revisions (2026-12-06)
+
+- [PH Review](https://app.notion.com/p/42ec68f5db4c814c88fed41b7f63c338), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2104b90d2e3fffc27ad4a3663032f55210366ed0/docs/architecture/INV-FIX-06-12_V3_PH_Review_Revision.json) — blob `0440913800d1f312da7f8c8120f4e3cbe2504ec3`.
+- 26 requirements, 38 AC, 18 TV (17 candidate, 1 deferred); 44 legacy, 81 COM, 19 cross-domain references. ID and reciprocal checks PASS; RC2 conditions and priorities preserved. Reconstructed R001-REVIEW, not original recovery or semantic equivalence.
+- CL-V3-04/06/08 and V2 CL-04-01/02 preserved. Save read-only, manual Import and user-held Save comparison, independent analytical record retention. No automatic Save copying/snapshot, continuous collection, live monitoring or resident service. Observed/Derived/Estimated/User Recorded/Simulated/Unknown separate; no absent hero death inference or unsupported causality. Report analysis separate from document generation and Custom Mod Export.
+- 51 historical active candidate edges: 39 ordinary active, 7 conditional, 5 contextual; 2 deferred edges retained (AC25/36 to TV15). Product tests NOT_RUN, existing risks OPEN, 82 issue closures pending.
+- Cumulative Review registration: 219/259 requirements, 297/359 AC, 108/136 TV (including deferred definitions). Next: PERF.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-PH-001 | R001-REVIEW | P0 | V3-PH-AC01, V3-PH-AC27 | REVIEW |
+| V3-PH-002 | R001-REVIEW | P0 | V3-PH-AC02, V3-PH-AC27 | REVIEW |
+| V3-PH-003 | R001-REVIEW | P0 | V3-PH-AC03, V3-PH-AC28 | REVIEW |
+| V3-PH-004 | R001-REVIEW | P0 | V3-PH-AC04, V3-PH-AC28 | REVIEW |
+| V3-PH-005 | R001-REVIEW | P0 | V3-PH-AC05 | REVIEW |
+| V3-PH-006 | R001-REVIEW | P1 | V3-PH-AC06, V3-PH-AC29 | REVIEW |
+| V3-PH-007 | R001-REVIEW | P1 | V3-PH-AC07, V3-PH-AC29 | REVIEW |
+| V3-PH-008 | R001-REVIEW | P1 | V3-PH-AC08, V3-PH-AC29 | REVIEW |
+| V3-PH-009 | R001-REVIEW | P1 | V3-PH-AC09, V3-PH-AC30 | REVIEW |
+| V3-PH-010 | R001-REVIEW | P1 | V3-PH-AC10, V3-PH-AC30 | REVIEW |
+| V3-PH-011 | R001-REVIEW | P1 | V3-PH-AC11, V3-PH-AC30 | REVIEW |
+| V3-PH-012 | R001-REVIEW | P1 | V3-PH-AC12, V3-PH-AC30 | REVIEW |
+| V3-PH-013 | R001-REVIEW | P1 | V3-PH-AC13, V3-PH-AC31 | REVIEW |
+| V3-PH-014 | R001-REVIEW | P1 | V3-PH-AC14, V3-PH-AC31 | REVIEW |
+| V3-PH-015 | R001-REVIEW | P1 | V3-PH-AC15, V3-PH-AC31 | REVIEW |
+| V3-PH-016 | R001-REVIEW | P1 | V3-PH-AC16 | REVIEW |
+| V3-PH-017 | R001-REVIEW | P1 | V3-PH-AC17, V3-PH-AC32 | REVIEW |
+| V3-PH-018 | R001-REVIEW | P1 | V3-PH-AC18, V3-PH-AC33 | REVIEW |
+| V3-PH-019 | R001-REVIEW | P1 | V3-PH-AC19, V3-PH-AC34 | REVIEW |
+| V3-PH-020 | R001-REVIEW | P1 | V3-PH-AC20, V3-PH-AC34, V3-PH-AC35 | REVIEW |
+| V3-PH-021 | R001-REVIEW | P2 | V3-PH-AC21, V3-PH-AC35 | REVIEW |
+| V3-PH-022 | R001-REVIEW | P1 | V3-PH-AC22, V3-PH-AC35 | REVIEW |
+| V3-PH-023 | R001-REVIEW | P1 | V3-PH-AC23, V3-PH-AC38 | REVIEW |
+| V3-PH-024 | R001-REVIEW | P0 | V3-PH-AC24, V3-PH-AC38 | REVIEW |
+| V3-PH-025 | R001-REVIEW | P0 | V3-PH-AC25, V3-PH-AC36, V3-PH-AC37 | REVIEW |
+| V3-PH-026 | R001-REVIEW | P0 | V3-PH-AC26, V3-PH-AC37, V3-PH-AC38 | REVIEW |
