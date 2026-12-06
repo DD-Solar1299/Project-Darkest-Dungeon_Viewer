@@ -1904,3 +1904,27 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-NAV-014 | R001-REVIEW | P0 | V3-NAV-AC24 | REVIEW |
 | V3-NAV-015 | R001-REVIEW | P1 | V3-NAV-AC25 | REVIEW |
 | V3-NAV-016 | R001-REVIEW | P0 | V3-NAV-AC26 | REVIEW |
+
+### Phase C-09 — NAV R002 correction (2026-12-06)
+
+- [Pinned R002 JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b3ccd13fee827efe6b969209727423f699d5a91d/docs/architecture/INV-FIX-06-12_V3_NAV_Review_Revision.json) — blob `6c4dc8f97c174ee102b3121290877dd054b95137`. RC2 Manifest `menu.tree_review` and ChangeSet `menu` match exactly: 10/57. R001 menu reconstruction is superseded by the retained exact RC2 labels/order (including 성능 분석 및 최적화, 일괄 조정 및 자동화, and existing-menu placements). Historical approval original remains unavailable; Route IDs remain Plan.
+- Cross-snapshot ID readback: 259 unique REQ, 359 unique AC, 136 unique TV; no missing, extra or duplicate IDs; all 359 AC condition strings equal RC2. This is coverage evidence, not closure of semantic issues or actual tests.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-NAV-001 | R002-REVIEW | P0 | V3-NAV-AC01, V3-NAV-AC02 | REVIEW |
+| V3-NAV-002 | R002-REVIEW | P0 | V3-NAV-AC03, V3-NAV-AC04 | REVIEW |
+| V3-NAV-003 | R002-REVIEW | P0 | V3-NAV-AC03, V3-NAV-AC05 | REVIEW |
+| V3-NAV-004 | R002-REVIEW | P0 | V3-NAV-AC06, V3-NAV-AC07 | REVIEW |
+| V3-NAV-005 | R002-REVIEW | P0 | V3-NAV-AC08, V3-NAV-AC09 | REVIEW |
+| V3-NAV-006 | R002-REVIEW | P0 | V3-NAV-AC10 | REVIEW |
+| V3-NAV-007 | R002-REVIEW | P0 | V3-NAV-AC11 | REVIEW |
+| V3-NAV-008 | R002-REVIEW | P1 | V3-NAV-AC12, V3-NAV-AC13 | REVIEW |
+| V3-NAV-009 | R002-REVIEW | P0 | V3-NAV-AC14, V3-NAV-AC15, V3-NAV-AC16 | REVIEW |
+| V3-NAV-010 | R002-REVIEW | P0 | V3-NAV-AC17, V3-NAV-AC18 | REVIEW |
+| V3-NAV-011 | R002-REVIEW | P0 | V3-NAV-AC19, V3-NAV-AC20 | REVIEW |
+| V3-NAV-012 | R002-REVIEW | P1 | V3-NAV-AC21 | REVIEW |
+| V3-NAV-013 | R002-REVIEW | P0 | V3-NAV-AC02, V3-NAV-AC22, V3-NAV-AC23 | REVIEW |
+| V3-NAV-014 | R002-REVIEW | P0 | V3-NAV-AC24 | REVIEW |
+| V3-NAV-015 | R002-REVIEW | P1 | V3-NAV-AC25 | REVIEW |
+| V3-NAV-016 | R002-REVIEW | P0 | V3-NAV-AC26 | REVIEW |
