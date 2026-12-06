@@ -20,9 +20,9 @@ from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject,
 from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
 from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
 
-SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE))
+SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY))
 PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
-ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class"))
+ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class", "trinket", "trinket_set", "quirk", "disease"))
 
 
 class StaleCursor(ValueError):

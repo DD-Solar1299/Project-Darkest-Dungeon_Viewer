@@ -257,6 +257,7 @@ class ViewerService:
     def get_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection=None,cancelled=lambda:False):
         from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot
         from dd_viewer.backend.services.common.hero_build_projection import stat_slots,effect_evidence
+        from dd_viewer.backend.services.common.build_modifiers import inspect_modifiers
         # No resource payload or second parser. Consume the same committed A06
         # class/skill/relationship projection; no A11/A13 or game computation.
         result=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
@@ -280,8 +281,12 @@ class ViewerService:
         if cancelled():return Result(ResultStatus.CANCELLED)
         base_rows=tuple(view.detail.record.parsed_data.get("stat_fields",()))
         effects,coverage=effect_evidence(view.skills,selection)
+        try:
+            modifiers,sets=inspect_modifiers(self._index,self._relations,ref,selection,allowed_sources,result.revision,cancelled)
+        except InterruptedError:return Result(ResultStatus.CANCELLED)
+        except ValueError:return failure(ErrorCode.ACCESS_DENIED,'build.modifier_unavailable',result.revision)
         snapshot=BuildSnapshot(ref,result.revision.index_revision,view.detail.localization,mode,selection,
-            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage)
+            base_rows,equipment,view.skills,stats=stat_slots(base_rows,equipment,selection),potential_effects=effects,effect_coverage=coverage,modifier_observations=modifiers,set_observations=sets)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"build.calculation_unverified")
         return Result(ResultStatus.PARTIAL,snapshot,warnings=(*result.warnings,warning),revision=result.revision,
             verification=Verification.UNVERIFIED)

@@ -40,6 +40,7 @@ class BuildSelection:
     extra_skills: tuple[RecordRef,...]=()
     direct_mode: bool=False
     overrides: tuple[StatOverride,...]=()
+    modifiers: tuple[RecordRef,...]=()
 
     def __post_init__(self):
         require_revision(self.generation,"selection generation")
@@ -58,6 +59,10 @@ class BuildSelection:
             or any(not isinstance(v,StatOverride) for v in self.overrides)
             or len({v.name for v in self.overrides})!=len(self.overrides) or (self.overrides and not self.direct_mode)):
             raise ValueError("separate direct mode and unique stat inputs required")
+        if (type(self.modifiers) is not tuple or len(self.modifiers)>128 or
+            any(not isinstance(r,RecordRef) or r.record_revision is None or r.entity_type not in ("trinket","quirk","disease","effect","buff") for r in self.modifiers)
+            or len({r.record_id for r in self.modifiers})!=len(self.modifiers)):
+            raise ValueError("bounded unique exact modifier refs required")
 
     @property
     def skill_refs(self):
@@ -95,6 +100,26 @@ class BuildEffectEvidence:
     application_status: str="POTENTIAL_REFERENCE_ONLY"
 
 @dataclass(frozen=True,slots=True)
+class ModifierObservation:
+    ref: RecordRef
+    file_ref: FileRef
+    span: str
+    conditions: tuple[str,...]
+    relations: tuple[RelatedItem,...]
+    relation_coverage: str
+    definition: tuple
+    status: str="SELECTED_NOT_APPLIED"
+
+@dataclass(frozen=True,slots=True)
+class SetObservation:
+    ref: RecordRef|None
+    data_id: str
+    source_id: str
+    members: tuple[RecordRef,...]
+    status: str
+    relations: tuple[RelatedItem,...]=()
+
+@dataclass(frozen=True,slots=True)
 class BuildSnapshot:
     hero_ref: RecordRef
     index_revision: int
@@ -112,3 +137,5 @@ class BuildSnapshot:
     potential_effects: tuple[BuildEffectEvidence,...]=()
     effect_coverage: str="NOT_SELECTED"
     active_effects_status: str="UNKNOWN_NOT_SIMULATED"
+    modifier_observations: tuple[ModifierObservation,...]=()
+    set_observations: tuple[SetObservation,...]=()
