@@ -3,7 +3,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
-from dd_viewer.shared.contracts.result import ResultStatus
+from dd_viewer.shared.contracts.result import ResultStatus,RecordSnapshot
+from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot,StatOverride,STAT_SLOTS
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 
@@ -23,6 +24,9 @@ class HeroBuildPanel(QWidget):
         self.request_conditions=None
         self.loaded_language=None
         self.message=""
+        self.mod_page=None
+        self.mod_conditions=None
+        self.mod_detail_ref=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -89,10 +93,42 @@ class HeroBuildPanel(QWidget):
             self.stat_table.setCellWidget(row,4,field)
             self.override_inputs[name]=field
         self.tabs.insertTab(0,self.stat_table,"Stats / Resistances 8+8")
+        modifiers=QWidget()
+        mod_layout=QVBoxLayout(modifiers)
+        mod_row=QHBoxLayout()
+        self.mod_kind=QComboBox()
+        for kind in ("trinket","trinket_set","quirk","disease","effect","buff"):self.mod_kind.addItem(kind,kind)
+        self.mod_search=QLineEdit()
+        self.mod_search.setMaxLength(256)
+        self.mod_search.setPlaceholderText("DataID search — all registered source types")
+        self.mod_load=QPushButton("Load candidates")
+        self.mod_next=QPushButton("Next")
+        self.mod_choices=QComboBox()
+        self.mod_add=QPushButton("Select for preview")
+        for w in (self.mod_kind,self.mod_search,self.mod_load,self.mod_next,self.mod_choices,self.mod_add):mod_row.addWidget(w)
+        mod_layout.addLayout(mod_row)
+        self.mod_selected=QListWidget()
+        self.mod_selected.setMaximumHeight(100)
+        mod_layout.addWidget(self.mod_selected)
+        self.mod_remove=QPushButton("Remove selected")
+        mod_layout.addWidget(self.mod_remove)
+        self.mod_info=QPlainTextEdit()
+        self.mod_info.setReadOnly(True)
+        mod_layout.addWidget(self.mod_info,1)
+        detail_row=QHBoxLayout()
+        self.mod_links=QComboBox()
+        self.mod_open=QPushButton("Inspect exact candidate / relation")
+        detail_row.addWidget(self.mod_links,1)
+        detail_row.addWidget(self.mod_open)
+        mod_layout.addLayout(detail_row)
+        self.mod_detail=QPlainTextEdit()
+        self.mod_detail.setReadOnly(True)
+        mod_layout.addWidget(self.mod_detail,1)
+        self.tabs.addTab(modifiers,"Trinkets / Sets / Quirks / Effects")
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
-        for name in ("Trinkets / Sets","Quirks / Disease","Save / Share","Compare","Send to Viewer"):
+        for name in ("Save / Share","Compare","Send to Viewer"):
             w=QPushButton(name)
             w.setEnabled(False)
             w.setToolTip("Pending verified rules or app Build persistence contract")
@@ -114,6 +150,16 @@ class HeroBuildPanel(QWidget):
         self.direct.toggled.connect(self.update_buttons)
         self.clear_direct.clicked.connect(self.reset_direct)
         for field in self.override_inputs.values():field.textChanged.connect(self.update_buttons)
+        self.mod_kind.currentIndexChanged.connect(self.invalidate_mod_picker)
+        self.mod_search.textChanged.connect(self.invalidate_mod_picker)
+        self.mod_load.clicked.connect(lambda:self.load_modifiers(None))
+        self.mod_next.clicked.connect(lambda:self.load_modifiers(self.mod_page.next_cursor if self.mod_page else None))
+        self.mod_choices.currentIndexChanged.connect(self.update_buttons)
+        self.mod_selected.itemSelectionChanged.connect(self.update_buttons)
+        self.mod_links.currentIndexChanged.connect(self.update_buttons)
+        self.mod_add.clicked.connect(self.add_modifier)
+        self.mod_remove.clicked.connect(self.remove_modifier)
+        self.mod_open.clicked.connect(self.inspect_modifier)
         self.preview.clicked.connect(self.preview_selection)
         self.reset.clicked.connect(self.reset_base)
         bridge.event.connect(self.update_buttons)
@@ -161,6 +207,11 @@ class HeroBuildPanel(QWidget):
         self.message=reason
         for pane in self.panes.values():pane.clear()
         self.extra_skills.clear()
+        self.mod_selected.clear()
+        self.mod_links.clear()
+        self.mod_info.clear()
+        self.mod_detail.clear()
+        self.invalidate_mod_picker()
         self.direct.setChecked(False)
         for row,(name,_) in enumerate(STAT_SLOTS):
             for col in (1,2,3):self.stat_table.item(row,col).setText('UNKNOWN')
@@ -186,6 +237,14 @@ class HeroBuildPanel(QWidget):
         self.add_skill.setEnabled(user and self.skill.currentData() is not None and self.extra_skills.count()<127)
         self.remove_skill.setEnabled(user and self.extra_skills.currentRow()>=0)
         self.direct.setEnabled(user)
+        for w in (self.mod_kind,self.mod_search,self.mod_load,self.mod_choices,self.mod_selected,self.mod_links):w.setEnabled(valid)
+        current=self.mod_choices.currentData()
+        mod_current=valid and self.mod_page is not None and self.mod_conditions==self.mod_query() and self.mod_page.index_revision==self.snapshot.index_revision
+        self.mod_next.setEnabled(mod_current and self.mod_page.next_cursor is not None)
+        self.mod_add.setEnabled(user and mod_current and current is not None and current.entity_type!="trinket_set"
+            and current not in self.mod_refs() and self.mod_selected.count()<128)
+        self.mod_remove.setEnabled(user and self.mod_selected.currentRow()>=0)
+        self.mod_open.setEnabled(valid and (self.mod_links.currentData() is not None or (mod_current and current is not None)))
         self.clear_direct.setEnabled(user and (self.direct.isChecked() or self.snapshot.selection.direct_mode))
         for field in self.override_inputs.values():field.setEnabled(user and self.direct.isChecked())
         pending=False
@@ -193,6 +252,7 @@ class HeroBuildPanel(QWidget):
             sel=self.snapshot.selection
             pending=(self.mode.currentData()!=self.snapshot.mode or
                 (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData(),self.extra_refs(),self.direct.isChecked())!=(sel.weapon,sel.armour,sel.skill,sel.extra_skills,sel.direct_mode)
+                or self.mod_refs()!=sel.modifiers
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/저장/Save 차단",
             "READ ONLY original · virtual selection preview · calculation/save blocked")+
@@ -227,12 +287,56 @@ class HeroBuildPanel(QWidget):
         self.message='Loading exact Build snapshot'
         self.stale=True
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
-            hero_language=self.language(),source_types=(ref.source,),build_selection=selection),"build")
+            hero_language=self.language(),source_types=SOURCE_TYPES,build_selection=selection),"build")
 
     @staticmethod
     def ref_index(combo,ref):
         # QVariant equality for arbitrary Python DTOs is not reliable.
         return next((i for i in range(combo.count()) if combo.itemData(i)==ref),0)
+
+    def mod_query(self):
+        return self.mod_kind.currentData(),self.mod_search.text(),self.language()
+
+    def invalidate_mod_picker(self,*_):
+        self.mod_page=None
+        self.mod_conditions=None
+        self.mod_choices.blockSignals(True)
+        self.mod_choices.clear()
+        self.mod_choices.blockSignals(False)
+        self.update_buttons()
+
+    def load_modifiers(self,cursor):
+        if not self.mod_load.isEnabled():return
+        self.mod_conditions=self.mod_query()
+        kind,term,language=self.mod_conditions
+        self.mod_page=None
+        self.submit(ReadCommand(R.VIEW_LIST,query=Query(kind,language,text=term,page_request=PageRequest(50,cursor)),
+            source_types=SOURCE_TYPES),"modifiers")
+
+    def mod_refs(self):
+        return tuple(self.mod_selected.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.mod_selected.count()))
+
+    def append_modifier(self,ref):
+        item=QListWidgetItem(f"{ref.entity_type} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}")
+        item.setData(Qt.ItemDataRole.UserRole,ref)
+        self.mod_selected.addItem(item)
+
+    def add_modifier(self):
+        if not self.mod_add.isEnabled():return
+        self.append_modifier(self.mod_choices.currentData())
+        self.update_buttons()
+
+    def remove_modifier(self):
+        if self.mod_remove.isEnabled():self.mod_selected.takeItem(self.mod_selected.currentRow())
+        self.update_buttons()
+
+    def inspect_modifier(self):
+        if not self.mod_open.isEnabled():return
+        ref=self.mod_links.currentData() or self.mod_choices.currentData()
+        self.mod_detail_ref=ref
+        self.mod_detail.clear()
+        self.submit(ReadCommand(R.DETAIL,record_ref=ref,expected_index_revision=self.snapshot.index_revision,
+            source_types=(ref.source,)),"modifier_detail")
 
     def extra_refs(self):
         return tuple(self.extra_skills.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.extra_skills.count()))
@@ -268,7 +372,7 @@ class HeroBuildPanel(QWidget):
                 overrides=tuple(StatOverride(name,tuple(self.override_inputs[name].text().split()))
                     for name,_ in STAT_SLOTS if self.direct.isChecked() and self.override_inputs[name].text().strip())
                 selection=BuildSelection(self.generation,self.weapon.currentData(),self.armour.currentData(),
-                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides)
+                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides,self.mod_refs())
             except ValueError as exc:
                 self.message=str(exc)
                 self.update_buttons()
@@ -302,6 +406,25 @@ class HeroBuildPanel(QWidget):
                     self.heroes.addItem(f"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}",item.record_ref)
             self.picker_stale=self.request_conditions!=self.conditions()
             self.message="Candidates: "+str(len(self.page.items))
+        elif op=="modifiers" and isinstance(result.data,Page) and all(isinstance(x,RecordSnapshot) for x in result.data.items):
+            if self.snapshot is None or result.data.index_revision!=self.snapshot.index_revision or self.mod_conditions!=self.mod_query():
+                self.invalidate("Modifier page no longer current")
+                return
+            self.mod_page=result.data
+            self.mod_choices.clear()
+            self.mod_choices.addItem("Select exact definition",None)
+            for row in self.mod_page.items:
+                if not row.metadata["stale"]:
+                    ref=row.ref
+                    self.mod_choices.addItem(f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}",ref)
+            self.message=f"Modifier page: {len(self.mod_page.items)} / {self.mod_page.total if self.mod_page.total is not None else '?'}"
+        elif op=="modifier_detail" and isinstance(result.data,ViewerDetail):
+            if (self.snapshot is None or result.data.record.ref!=self.mod_detail_ref or result.revision is None
+                or result.revision.index_revision!=self.snapshot.index_revision or result.data.record.metadata["stale"]):
+                self.invalidate("Modifier detail no longer current")
+                return
+            self.mod_detail.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
+                "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
         elif op=="build" and isinstance(result.data,BuildSnapshot):
             v=result.data
             ref,revision,selection=self.expected
@@ -338,6 +461,31 @@ class HeroBuildPanel(QWidget):
             item=QListWidgetItem(self.skill.itemText(self.ref_index(self.skill,ref)))
             item.setData(Qt.ItemDataRole.UserRole,ref)
             self.extra_skills.addItem(item)
+        self.mod_selected.clear()
+        for ref in v.selection.modifiers:self.append_modifier(ref)
+        self.mod_links.clear()
+        self.mod_links.addItem("Candidate or select related record",None)
+        self.mod_detail.clear()
+        lines=["Virtual selections only — actual active effects UNKNOWN"]
+        def link(ref):
+            if ref is not None and not any(self.mod_links.itemData(i)==ref for i in range(self.mod_links.count())):
+                self.mod_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
+        def describe_edges(edges):
+            for rel in edges:
+                edge=rel.edge
+                lines.append(f"  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}")
+                link(rel.other_ref)
+        for obs in v.modifier_observations:
+            lines.append(f"{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}")
+            lines.append(f"{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}")
+            lines.extend(obs.conditions)
+            link(obs.ref)
+            describe_edges(obs.relations)
+        for observed in v.set_observations:
+            lines.append(f"Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs")
+            link(observed.ref)
+            describe_edges(observed.relations)
+        self.mod_info.setPlainText("\n".join(lines))
         self.direct.setChecked(v.selection.direct_mode)
         for row,stat in enumerate(v.stats):
             source='\n'.join(f"{label}: {' / '.join(vals) if vals else '—'} [{status}]" for label,field,vals,unit,status in stat.base_fields)
