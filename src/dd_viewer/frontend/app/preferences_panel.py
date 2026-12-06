@@ -2,6 +2,9 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QPushButton,
     QTabBar,QLineEdit,QListWidget,QListWidgetItem,QCheckBox,QMessageBox)
+from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,ChoiceField,SegmentBar,label as plain_label
+from dd_viewer.frontend.components.collection import ProjectionList
+from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,question
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
@@ -19,23 +22,23 @@ class PreferencesPanel(QWidget):
         self.fav_box=QWidget()
         fav=QVBoxLayout(self.fav_box)
         fav.setContentsMargins(0,0,0,0)
-        self.tabs=QTabBar()
+        self.tabs=SegmentBar()
         for value in ("All","Menu","Record"):
             self.tabs.addTab(value)
         self.tabs.currentChanged.connect(self.render_favorites)
-        self.filter=QLineEdit()
+        self.filter=TextField()
         self.filter.setClearButtonEnabled(True)
         self.filter.textChanged.connect(self.render_favorites)
-        self.favorite_list=QListWidget()
+        self.favorite_list=ProjectionList()
         self.favorite_list.setMinimumHeight(150)
         self.favorite_list.itemActivated.connect(lambda *_:self.open_favorite())
         self.favorite_list.currentItemChanged.connect(lambda *_:self.update_favorite_buttons())
-        self.favorite_note=QLabel()
+        self.favorite_note=plain_label()
         self.favorite_note.setWordWrap(True)
         self.favorite_note.setTextFormat(Qt.TextFormat.PlainText)
-        self.open_button=QPushButton()
+        self.open_button=ActionButton()
         self.open_button.clicked.connect(self.open_favorite)
-        self.remove_button=QPushButton()
+        self.remove_button=ActionButton()
         self.remove_button.clicked.connect(self.remove_favorite)
         for w in (self.tabs,self.filter,self.favorite_list,self.favorite_note):
             fav.addWidget(w)
@@ -47,9 +50,9 @@ class PreferencesPanel(QWidget):
         self.settings_box=QWidget()
         box=QVBoxLayout(self.settings_box)
         box.setContentsMargins(0,0,0,0)
-        self.volatile_note=QLabel()
+        self.volatile_note=plain_label()
         self.volatile_note.setWordWrap(True)
-        self.sections=QComboBox()
+        self.sections=SelectField()
         for key,ko,en in SETTINGS_SECTIONS:
             self.sections.addItem(ko,key)
         self.sections.setCurrentIndex(1)
@@ -64,14 +67,14 @@ class PreferencesPanel(QWidget):
             layout.setContentsMargins(0,0,0,0)
             self.forms[section]=form
             for field in fields:
-                label=QLabel()
+                label=plain_label()
                 self.field_labels[field]=label
                 layout.addWidget(label)
                 if field=="history_enabled":
-                    control=QCheckBox()
+                    control=ChoiceField()
                     control.toggled.connect(self.draft_changed)
                 else:
-                    control=QComboBox()
+                    control=SelectField()
                     options={
                         "theme":(("dark","어두움","Dark"),("light","밝음","Light"),("system","시스템","System")),
                         "ui_language":(("koreana","한국어","Korean"),("english","English","English")),
@@ -84,28 +87,28 @@ class PreferencesPanel(QWidget):
                     control.currentIndexChanged.connect(self.draft_changed)
                 self.controls[field]=control
                 layout.addWidget(control)
-        self.history_list=QListWidget()
+        self.history_list=ProjectionList()
         self.history_list.setMaximumHeight(120)
         self.history_list.itemActivated.connect(lambda item:self.shell.use_history(item.text()))
-        self.history_remove=QPushButton()
+        self.history_remove=ActionButton()
         self.history_remove.clicked.connect(self.remove_history)
-        self.history_clear=QPushButton()
+        self.history_clear=ActionButton()
         self.history_clear.clicked.connect(self.clear_history)
         history_layout=self.forms["CFG-04"].layout()
         for w in (self.history_list,self.history_remove,self.history_clear):
             history_layout.addWidget(w)
-        self.pending=QLabel()
+        self.pending=plain_label()
         self.pending.setWordWrap(True)
-        self.status=QLabel()
+        self.status=plain_label()
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
-        self.apply_button=QPushButton()
+        self.apply_button=ActionButton()
         self.apply_button.clicked.connect(self.apply_draft)
-        self.cancel_button=QPushButton()
+        self.cancel_button=ActionButton()
         self.cancel_button.clicked.connect(self.discard_draft)
-        self.reset_button=QPushButton()
+        self.reset_button=ActionButton()
         self.reset_button.clicked.connect(lambda:self.reset(self.section_id))
-        self.reset_all_button=QPushButton()
+        self.reset_all_button=ActionButton()
         self.reset_all_button.clicked.connect(lambda:self.reset("ALL"))
         box.addWidget(self.volatile_note)
         box.addWidget(self.sections)
@@ -130,6 +133,9 @@ class PreferencesPanel(QWidget):
         for i,pair in enumerate((("전체","All"),("메뉴·화면","Menus"),("개별 데이터","Records"))):
             self.tabs.setTabText(i,t(*pair))
         self.filter.setPlaceholderText(t("즐겨찾기 목록 필터","Filter favorites"))
+        self.filter.setAccessibleName(t("즐겨찾기 필터","Favorites filter"))
+        self.favorite_list.setAccessibleName(t("즐겨찾기 목록","Favorites list"))
+        self.sections.setAccessibleName(t("설정 분류","Settings section"))
         self.volatile_note.setText(t("세션 설정 · 종료 시 소실 · 지원 항목만 적용","Session preferences · cleared on exit · supported fields only"))
         for i,(key,ko,en) in enumerate(SETTINGS_SECTIONS):
             self.sections.setItemText(i,key+" "+t(ko,en))
@@ -138,6 +144,8 @@ class PreferencesPanel(QWidget):
             "search_mode":("검색 실행 방식","Search mode"),"history_enabled":("최근 검색 기록","Recent searches")}
         for field,pair in labels.items():
             self.field_labels[field].setText(t(*pair))
+            self.field_labels[field].setBuddy(self.controls[field])
+            self.controls[field].setAccessibleName(t(*pair))
         self.controls["history_enabled"].setText(t("기록 사용 (최대 20개)","Enable history (max 20)"))
         for field,options in self.field_options.items():
             for i,(_,ko,en) in enumerate(options):
@@ -229,10 +237,8 @@ class PreferencesPanel(QWidget):
     def can_leave(self):
         if not self.patch().changes:
             return True
-        choice=QMessageBox.question(self,self.t("미적용 설정","Unapplied settings"),
-            self.t("변경을 적용할까?","Apply pending changes?"),
-            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No|QMessageBox.StandardButton.Cancel,
-            QMessageBox.StandardButton.Cancel)
+        choice=question(self,self.t("미적용 설정","Unapplied settings"),
+            self.t("변경을 적용할까?","Apply pending changes?"),allow_discard=True)
         if choice==QMessageBox.StandardButton.Yes:
             return self.apply_draft()
         if choice==QMessageBox.StandardButton.No:
@@ -241,8 +247,7 @@ class PreferencesPanel(QWidget):
         return False
 
     def confirm(self,message):
-        return QMessageBox.question(self,self.t("확인","Confirm"),message,
-            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)==QMessageBox.StandardButton.Yes
+        return confirm_dialog(self,self.t("확인","Confirm"),message)
 
     def reset(self,section):
         if not self.confirm(self.t("지원 설정을 기본값으로 되돌릴까? 등록과 즐겨찾기는 유지돼.","Reset supported settings? Registrations and favorites are retained.")):
@@ -298,24 +303,15 @@ class PreferencesPanel(QWidget):
         return f"{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}"
 
     def render_favorites(self,*_):
-        prior=self.selected_favorite()
-        self.favorite_list.blockSignals(True)
-        self.favorite_list.clear()
+        rows=[]
         kind=(None,FavoriteKind.MENU_ROUTE,FavoriteKind.RECORD)[self.tabs.currentIndex()]
         needle=self.filter.text().strip().casefold()
         for entry in self.favorites.list(kind).data:
             target=entry.target
-            label=self.favorite_label(target)
-            if needle and needle not in label.casefold():
-                continue
-            item=QListWidgetItem(label)
-            item.setData(Qt.ItemDataRole.UserRole,target)
-            self.favorite_list.addItem(item)
-            if prior and prior.key==target.key:
-                self.favorite_list.setCurrentItem(item)
-        if self.favorite_list.count() and self.favorite_list.currentRow()<0:
-            self.favorite_list.setCurrentRow(0)
-        self.favorite_list.blockSignals(False)
+            text=self.favorite_label(target)
+            if not needle or needle in text.casefold():
+                rows.append((text,target))
+        self.favorite_list.replace_rows(rows,identity=lambda target:target.key,select_first=True)
         self.update_favorite_buttons()
 
     def update_favorite_buttons(self):

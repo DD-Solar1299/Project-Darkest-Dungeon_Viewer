@@ -2,6 +2,10 @@
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTabBar,QListWidget,QListWidgetItem,
     QComboBox,QLineEdit,QPushButton,QMessageBox,QProgressBar,QApplication)
+from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,SegmentBar,label as plain_label
+from dd_viewer.frontend.components.collection import ProjectionList
+from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog
+from dd_viewer.frontend.components.state import TaskProgress
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.contracts.read_session import ReadOperation
 from dd_viewer.shared.errors import Severity
@@ -32,39 +36,39 @@ class DiagnosticsPanel(QWidget):
         self.shell,self.bridge=shell,bridge
         layout=QVBoxLayout(self)
         layout.setContentsMargins(0,0,0,0)
-        self.tabs=QTabBar()
+        self.tabs=SegmentBar()
         for name in ("Information","Errors","Logs","Tasks"):
             self.tabs.addTab(name)
         self.tabs.currentChanged.connect(self.render)
-        self.info=QLabel()
+        self.info=plain_label()
         self.info.setWordWrap(True)
         self.info.setTextFormat(Qt.TextFormat.PlainText)
-        self.filter=QLineEdit()
+        self.filter=TextField()
         self.filter.textChanged.connect(self.render)
-        self.level=QComboBox()
+        self.level=SelectField()
         self.level.addItem("All","ALL")
         for severity in Severity:
             self.level.addItem(severity.value,severity.value)
         self.level.currentIndexChanged.connect(self.render)
-        self.items=QListWidget()
+        self.items=ProjectionList()
         self.items.setMinimumHeight(140)
         self.items.currentItemChanged.connect(self.select)
-        self.detail=QLabel()
+        self.detail=plain_label()
         self.detail.setWordWrap(True)
         self.detail.setTextFormat(Qt.TextFormat.PlainText)
-        self.progress=QProgressBar()
+        self.progress=TaskProgress()
         self.progress.setTextVisible(False)
         self.progress.setRange(0,1)
         self.progress.setValue(0)
-        self.copy=QPushButton()
+        self.copy=ActionButton()
         self.copy.clicked.connect(self.copy_selected)
-        self.delete=QPushButton()
+        self.delete=ActionButton()
         self.delete.clicked.connect(self.delete_selected)
-        self.clear=QPushButton()
+        self.clear=ActionButton()
         self.clear.clicked.connect(self.clear_logs)
-        self.recheck=QPushButton()
+        self.recheck=ActionButton()
         self.recheck.clicked.connect(self.recheck_source)
-        self.cancel=QPushButton()
+        self.cancel=ActionButton()
         self.cancel.clicked.connect(self.cancel_selected)
         for w in (self.tabs,self.info,self.filter,self.level,self.items,self.detail,self.progress):
             layout.addWidget(w)
@@ -91,6 +95,9 @@ class DiagnosticsPanel(QWidget):
         for i,pair in enumerate((("프로그램 정보","Information"),("미해결 오류","Unresolved"),("로그","Logs"),("작업","Tasks"))):
             self.tabs.setTabText(i,self.t(*pair))
         self.filter.setPlaceholderText(self.t("표시된 안전 진단 필터","Filter safe diagnostics"))
+        self.filter.setAccessibleName(self.t("진단 필터","Diagnostic filter"))
+        self.level.setAccessibleName(self.t("로그 수준","Log level"))
+        self.items.setAccessibleName(self.t("진단 항목","Diagnostic items"))
         self.level.setItemText(0,self.t("모든 수준","All levels"))
         for w,ko,en in ((self.copy,"복사","Copy"),(self.delete,"선택 로그 삭제","Delete selected"),
             (self.clear,"전체 로그 삭제","Clear logs"),(self.recheck,"출처 재검증","Recheck source"),(self.cancel,"작업 취소","Cancel task")):
@@ -110,11 +117,8 @@ class DiagnosticsPanel(QWidget):
         self.level.setVisible(tab==2)
         self.items.setVisible(tab!=0)
         self.detail.setVisible(tab!=0)
-        self.progress.setVisible(tab==3 and self.bridge.busy)
-        self.progress.setRange(0,0 if self.bridge.busy else 1)
-        prior=self.selected()
-        self.items.blockSignals(True)
-        self.items.clear()
+        self.progress.present(self.bridge.active if tab==3 else None)
+        projected=[]
         try:
             snapshot=self.bridge.diagnostics.snapshot().data if self.bridge.diagnostics is not None else None
         except Exception:
@@ -139,14 +143,14 @@ class DiagnosticsPanel(QWidget):
                     label=f"{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}"
                 if needle and needle not in label.casefold():
                     continue
-                item=QListWidgetItem(label)
-                item.setData(Qt.ItemDataRole.UserRole,obj)
-                self.items.addItem(item)
-                if prior is not None and obj==prior:
-                    self.items.setCurrentItem(item)
-        if self.items.count() and self.items.currentRow()<0:
-            self.items.setCurrentRow(0)
-        self.items.blockSignals(False)
+                projected.append((label,obj))
+        def identity(obj):
+            if hasattr(obj,"task"):
+                return ("task",obj.task.operation_id)
+            if hasattr(obj,"log_id"):
+                return ("log",obj.log_id)
+            return ("issue",obj.issue_id)
+        self.items.replace_rows(projected,identity=identity,select_first=True)
         self.select()
         if snapshot is not None and tab==2 and snapshot.log_truncated:
             self.detail.setText(self.detail.text()+"\n"+self.t("오래된 로그 일부는 메모리 한도에 따라 제거됨","Older logs removed by memory limit"))
@@ -183,8 +187,7 @@ class DiagnosticsPanel(QWidget):
             r.ref.source_revision==issue.source_revision),None)
 
     def confirm(self,message):
-        return QMessageBox.question(self,self.t("확인","Confirm"),message,
-            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)==QMessageBox.StandardButton.Yes
+        return confirm_dialog(self,self.t("확인","Confirm"),message)
 
     def copy_selected(self):
         if self.selected() is not None:

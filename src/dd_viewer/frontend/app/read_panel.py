@@ -2,6 +2,10 @@
 from PySide6.QtCore import Qt,QTimer,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
     QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog)
+from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,label as plain_label,CommittedSearchInput
+from dd_viewer.frontend.components.collection import ProjectionList
+from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,MultiSelectDialog
+from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay,from_result,count_text
 from dd_viewer.shared.contracts.read_session import (ReadCommand,ReadOperation,SOURCE_TYPES,SourceUpdate,CandidateView)
 from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -18,29 +22,6 @@ TYPES={
     SourceType.USER_CUSTOM:("사용자 커스텀 모드","User Custom Mods"),
 }
 ROUTES=dict(zip(("data.base","data.local","data.steam","data.custom"),SOURCE_TYPES))
-
-
-class CommittedSearchInput(QLineEdit):
-    compositionChanged=Signal(bool)
-
-    def __init__(self):
-        super().__init__()
-        self.composing=False
-        self.setClearButtonEnabled(True)
-
-    def inputMethodEvent(self,event):
-        self.composing=bool(event.preeditString()) or bool(event.commitString())
-        self.compositionChanged.emit(self.composing)
-        super().inputMethodEvent(event)
-        self.composing=bool(event.preeditString())
-        self.compositionChanged.emit(self.composing)
-
-    def keyPressEvent(self,event):
-        if event.key()==Qt.Key.Key_Escape and not self.composing:
-            self.clear()
-            event.accept()
-            return
-        super().keyPressEvent(event)
 
 
 class ReadPanel(QWidget):
@@ -66,27 +47,27 @@ class ReadPanel(QWidget):
         self.source_box=QWidget()
         source_layout=QVBoxLayout(self.source_box)
         source_layout.setContentsMargins(0,0,0,0)
-        self.session_note=QLabel()
+        self.session_note=plain_label()
         self.session_note.setWordWrap(True)
         source_layout.addWidget(self.session_note)
         self.registration=QWidget()
         reg=QVBoxLayout(self.registration)
         reg.setContentsMargins(0,0,0,0)
-        self.kind=QComboBox()
+        self.kind=SelectField()
         for kind in SOURCE_TYPES:
             self.kind.addItem(kind.value,kind.value)
-        self.path=QLineEdit()
+        self.path=TextField()
         self.path.setMaxLength(32768)
-        self.browse=QPushButton()
+        self.browse=ActionButton()
         self.browse.clicked.connect(self.browse_folder)
         path_row=QHBoxLayout()
         path_row.addWidget(self.path,1)
         path_row.addWidget(self.browse)
-        self.preview=QPushButton()
+        self.preview=ActionButton()
         self.preview.clicked.connect(self.preview_source)
-        self.register=QPushButton()
+        self.register=ActionButton()
         self.register.clicked.connect(self.register_source)
-        self.preview_note=QLabel()
+        self.preview_note=plain_label()
         self.preview_note.setWordWrap(True)
         self.preview_note.setTextFormat(Qt.TextFormat.PlainText)
         for w in (self.kind,):
@@ -97,18 +78,18 @@ class ReadPanel(QWidget):
         self.path.textChanged.connect(self.invalidate_candidate)
         self.kind.currentIndexChanged.connect(self.invalidate_candidate)
         source_layout.addWidget(self.registration)
-        self.source_list=QListWidget()
+        self.source_list=ProjectionList()
         self.source_list.setMinimumHeight(120)
         self.source_list.currentItemChanged.connect(lambda *_:self.update_buttons())
         source_layout.addWidget(self.source_list)
         controls=QHBoxLayout()
-        self.refresh=QPushButton()
+        self.refresh=ActionButton()
         self.refresh.clicked.connect(self.refresh_source)
-        self.remove=QPushButton()
+        self.remove=ActionButton()
         self.remove.clicked.connect(self.remove_source)
-        self.settings_link=QPushButton()
+        self.settings_link=ActionButton()
         self.settings_link.clicked.connect(lambda:self.shell.open_route("settings"))
-        self.cancel=QPushButton()
+        self.cancel=ActionButton()
         self.cancel.clicked.connect(self.cancel_task)
         for w in (self.refresh,self.remove,self.settings_link,self.cancel):
             controls.addWidget(w)
@@ -119,38 +100,38 @@ class ReadPanel(QWidget):
         search_layout=QVBoxLayout(self.search_box)
         search_layout.setContentsMargins(0,0,0,0)
         options=QHBoxLayout()
-        self.field=QComboBox()
+        self.field=SelectField()
         for value in ("all","data_id","raw"):
             self.field.addItem(value,value)
-        self.match=QComboBox()
+        self.match=SelectField()
         for value in ("contains","prefix","exact"):
             self.match.addItem(value,value)
         self.field.currentIndexChanged.connect(self.search_changed)
         self.match.currentIndexChanged.connect(self.search_changed)
-        self.search_cancel=QPushButton()
+        self.search_cancel=ActionButton()
         self.search_cancel.clicked.connect(self.cancel_task)
         for w in (self.field,self.match,self.search_cancel):
             options.addWidget(w)
         search_layout.addLayout(options)
-        self.search_status=QLabel()
+        self.search_status=ViewStateLabel()
         self.search_status.setWordWrap(True)
         self.search_status.setTextFormat(Qt.TextFormat.PlainText)
-        self.menu_results=QListWidget()
+        self.menu_results=ProjectionList()
         self.menu_results.setMaximumHeight(100)
         self.menu_results.itemActivated.connect(lambda item:self.shell.open_route(item.data(Qt.ItemDataRole.UserRole)))
-        self.results=QListWidget()
+        self.results=ProjectionList()
         self.results.setMinimumHeight(150)
         self.results.currentRowChanged.connect(self.show_hit)
         self.results.itemActivated.connect(self.activate_hit)
-        self.detail=QLabel()
+        self.detail=plain_label()
         self.detail.setWordWrap(True)
         self.detail.setTextFormat(Qt.TextFormat.PlainText)
-        self.record_favorite=QPushButton()
+        self.record_favorite=ActionButton()
         self.record_favorite.clicked.connect(self.toggle_record_favorite)
         self.record_favorite.setVisible(shell.favorites is not None)
-        self.open_record=QPushButton()
+        self.open_record=ActionButton()
         self.open_record.clicked.connect(self.open_selected_record)
-        self.next=QPushButton()
+        self.next=ActionButton()
         self.next.clicked.connect(self.next_page)
         for w in (self.search_status,self.menu_results,self.results,self.detail,self.record_favorite,self.open_record,self.next):
             search_layout.addWidget(w)
@@ -159,7 +140,7 @@ class ReadPanel(QWidget):
         self.viewer_preview=ViewerPreview(self)
         self.layout_root.addWidget(self.viewer_preview)
         self.viewer_preview.hide()
-        self.task_status=QLabel()
+        self.task_status=plain_label()
         self.task_status.setWordWrap(True)
         self.task_status.setTextFormat(Qt.TextFormat.PlainText)
         self.layout_root.addWidget(self.task_status)
@@ -185,6 +166,12 @@ class ReadPanel(QWidget):
         t=self.t
         self.session_note.setText(t("세션 전용 등록 · 종료 시 소실 · 원본 읽기 전용","Session-only registration · cleared on exit · read-only originals"))
         self.path.setPlaceholderText(t("선택한 출처의 절대 폴더 경로","Absolute path of selected source folder"))
+        self.path.setAccessibleName(t("출처 경로","Source path"))
+        self.kind.setAccessibleName(t("출처 유형","Source type"))
+        self.field.setAccessibleName(t("검색 필드","Search field"))
+        self.match.setAccessibleName(t("일치 방식","Match mode"))
+        self.results.setAccessibleName(t("검색 결과","Search results"))
+        self.source_list.setAccessibleName(t("등록 출처","Registered sources"))
         for i,kind in enumerate(SOURCE_TYPES):
             self.kind.setItemText(i,self.label_type(kind))
         for i,pair in enumerate((("ID + 원문 토큰","ID + raw tokens"),("ID","ID"),("원문 토큰","Raw tokens"))):
@@ -245,8 +232,7 @@ class ReadPanel(QWidget):
         self.submit(ReadCommand(ReadOperation.REGISTER,token=candidate.token,confirmed=True))
 
     def confirm(self,message):
-        return QMessageBox.question(self,self.t("확인","Confirm"),message,
-            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)==QMessageBox.StandardButton.Yes
+        return confirm_dialog(self,self.t("확인","Confirm"),message)
 
     def selected_row(self):
         item=self.source_list.currentItem()
@@ -266,41 +252,25 @@ class ReadPanel(QWidget):
             self.submit(ReadCommand(ReadOperation.REMOVE,source_id=row.ref.source_id,source_revision=row.ref.source_revision,confirmed=True))
 
     def choose_scope(self):
-        dialog=QDialog(self)
-        dialog.setWindowTitle(self.t("조회 출처 선택","Select search sources"))
-        layout=QVBoxLayout(dialog)
-        checks=[]
-        for kind in SOURCE_TYPES:
-            box=QCheckBox(self.label_type(kind))
-            box.setChecked(kind in self.selected_types)
-            layout.addWidget(box)
-            checks.append((kind,box))
-        buttons=QDialogButtonBox(QDialogButtonBox.StandardButton.Ok|QDialogButtonBox.StandardButton.Cancel)
-        buttons.accepted.connect(dialog.accept)
-        buttons.rejected.connect(dialog.reject)
-        layout.addWidget(buttons)
-        if dialog.exec()==QDialog.DialogCode.Accepted:
-            self.selected_types=tuple(kind for kind,box in checks if box.isChecked())
+        dialog=MultiSelectDialog(self,title=self.t("조회 출처 선택","Select search sources"),
+            options=tuple((kind,self.label_type(kind)) for kind in SOURCE_TYPES),selected=self.selected_types,
+            labels={"all":self.t("전체 선택","Select all"),"clear":self.t("전체 해제","Clear all"),
+                "apply":self.t("적용","Apply"),"cancel":self.t("취소","Cancel")})
+        selected=dialog.choose()
+        if selected is not None and selected!=self.selected_types:
+            self.selected_types=selected
             self.render_sources()
             self.search_changed()
 
     def render_sources(self):
-        prior=self.selected_row()
-        self.source_list.blockSignals(True)
-        self.source_list.clear()
+        rows=[]
         for row in self.rows:
             if self.route in ROUTES and row.ref.source_type!=ROUTES[self.route]:
                 continue
-            count="—" if row.committed_files is None else str(row.committed_files)
+            count=count_text(row.committed_files)
             included="" if row.ref.source_type in self.selected_types else " | "+self.t("공통 조회 제외","Excluded from common scope")
-            item=QListWidgetItem(f"{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\n{row.path}")
-            item.setData(Qt.ItemDataRole.UserRole,row)
-            self.source_list.addItem(item)
-            if prior is not None and row.ref.source_id==prior.ref.source_id:
-                self.source_list.setCurrentItem(item)
-        if self.source_list.count() and self.source_list.currentRow()<0:
-            self.source_list.setCurrentRow(0)
-        self.source_list.blockSignals(False)
+            rows.append((f"{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\n{row.path}",row))
+        self.source_list.replace_rows(rows,identity=lambda row:row.ref.source_id,select_first=True)
         if hasattr(self.shell,"labels"):
             selected=sum(row.ref.source_type in self.selected_types for row in self.rows)
             self.shell.labels[1].setText(self.t(f"출처: {selected}/{len(self.rows)}",f"Sources: {selected}/{len(self.rows)}"))
@@ -365,14 +335,17 @@ class ReadPanel(QWidget):
         self.menu_results.clear()
         self.hit_items=[]
         self.detail.clear()
-        self.shell.labels[2].setText(self.t("레코드: —","Records: —")) if hasattr(self.shell,"labels") else None
+        if hasattr(self.shell,"labels"):
+            self.shell.labels[2].setText(self.t("레코드: —","Records: —"))
+            self.shell.labels[2].setToolTip(self.t("조회 범위 미확인","Query scope unknown"))
         text=self.shell.search.text().strip()
         self.search_box.setVisible(bool(text))
         if self.bridge.busy and self.command and self.command.operation in (ReadOperation.SEARCH,ReadOperation.DETAIL):
             self.bridge.cancel()
         if text and not self.shell.search.composing:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
-            self.search_status.setText(self.t("검색 대기","Search pending") if auto else self.t("Enter로 검색","Press Enter to search"))
+            self.search_status.present(Presentation(DataState.INITIAL,permission=PermissionDisplay.READ_ONLY),self.t,
+                detail=self.t("검색 대기","Search pending") if auto else self.t("Enter로 검색","Press Enter to search"))
             if auto:
                 self.timer.start()
         self.update_buttons()
@@ -394,7 +367,7 @@ class ReadPanel(QWidget):
         self.pending_search=False
         self.submitted_epoch=self.query_epoch
         self.cursor=None
-        self.search_status.setText(self.t("검색 중","Searching"))
+        self.search_status.present(Presentation(DataState.LOADING,permission=PermissionDisplay.READ_ONLY),self.t)
         language=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
         self.submit(ReadCommand(ReadOperation.SEARCH,query=Query("GLOBAL",language,text=text,
             filters={"field":self.field.currentData(),"match_mode":self.match.currentData()},
@@ -442,9 +415,9 @@ class ReadPanel(QWidget):
                 if isinstance(data,ViewerDetail) and data.record.ref==command.record_ref and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
                     self.viewer_preview.present(result)
                 elif result.status is ResultStatus.ERROR:
-                    self.viewer_preview.fail(result.errors[0].message_key)
+                    self.viewer_preview.fail(result.errors[0].message_key,result=result)
                 elif result.status is ResultStatus.CANCELLED:
-                    self.viewer_preview.fail('viewer.cancelled')
+                    self.viewer_preview.fail('viewer.cancelled',result=result)
         elif isinstance(data,CandidateView):
             if self.route=="settings" and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
                 self.candidate=data
@@ -456,16 +429,19 @@ class ReadPanel(QWidget):
                 self.current_page=data
                 self.cursor=data.next_cursor
                 self.hit_items=list(data.items)
-                self.results.clear()
-                self.detail.clear()
+                rows=[]
                 for hit in self.hit_items:
                     ref=hit.record_ref
-                    self.results.addItem(f"{hit.display_name} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]}"
-                        +(" | STALE" if hit.stale else ""))
+                    rows.append((f"{hit.display_name} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]}"
+                        +(" | STALE" if hit.stale else ""),hit))
+                self.results.replace_rows(rows,identity=lambda hit:hit.record_ref)
+                self.show_hit(self.results.currentRow())
                 total="—" if data.total is None else str(data.total)
-                self.search_status.setText(f"{result.status.value} · {self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
+                self.search_status.present(from_result(result,known_total=data.total,stale=any(hit.stale for hit in data.items)),self.t,
+                    detail=f"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
                     + (" · "+self.t("조회 가능한 출처 없음 또는 일치 결과 없음","No selected available sources or no matches") if not data.items and result.status is ResultStatus.OK else ""))
-                self.shell.labels[2].setText(self.t(f"레코드: {total}",f"Records: {total}"))
+                self.shell.labels[2].setText(self.t(f"레코드: {total}/—",f"Records: {total}/—"))
+                self.shell.labels[2].setToolTip(self.t(f"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}",f"Matched: {total} · Scope total: unknown · Page: {len(data.items)}"))
                 self.menu_matches()
                 if self.shell.settings_service is not None and command.query.page_request.cursor is None:
                     history_result=self.shell.settings_service.remember_search(command.query.text)
@@ -477,9 +453,9 @@ class ReadPanel(QWidget):
                 self.results.clear()
                 self.hit_items=[]
                 self.detail.clear()
-                self.search_status.setText(result.errors[0].message_key)
+                self.search_status.present(from_result(result),self.t,detail=result.errors[0].message_key)
             else:
-                self.search_status.setText(self.t("검색 취소됨","Search cancelled"))
+                self.search_status.present(from_result(result),self.t)
         elif result.status is ResultStatus.ERROR and result.errors:
             self.task_status.setText(result.errors[0].message_key)
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):

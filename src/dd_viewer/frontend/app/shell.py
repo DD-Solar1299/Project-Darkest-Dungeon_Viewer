@@ -4,9 +4,12 @@ from PySide6.QtGui import QColor,QIcon,QPainter,QPen,QPixmap,QPolygonF
 from PySide6.QtCore import QPointF,QRectF
 from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,QLabel,QToolButton,
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
+from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
+from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
-from dd_viewer.frontend.app.read_panel import ReadPanel, CommittedSearchInput
+from dd_viewer.frontend.app.read_panel import ReadPanel
+from dd_viewer.frontend.components.theme import stylesheet
 from dd_viewer.frontend.app.preferences_panel import PreferencesPanel
 from dd_viewer.frontend.app.diagnostics_panel import DiagnosticsPanel,STATE_LABELS
 from dd_viewer.shared.models.preferences import FavoriteKind,FavoriteTarget,SettingsPatch
@@ -134,12 +137,12 @@ class AppShell(QMainWindow):
         top=QHBoxLayout(self.toolbar)
         top.setContentsMargins(8,4,8,4)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
-        self.current=QLabel()
+        self.current=plain_label(wrap=False)
         self.current.setMaximumWidth(135)
         self.search=CommittedSearchInput()
         self.search.setEnabled(bridge is not None)
         self.search.setMaxLength(256)
-        self.lang=QComboBox()
+        self.lang=SelectField()
         self.lang.addItem("한국어","koreana")
         self.lang.addItem("English","english")
         self.lang.setCurrentIndex(self.lang.findData(self.language))
@@ -165,10 +168,7 @@ class AppShell(QMainWindow):
         side.setContentsMargins(4,4,4,4)
         self.hamburger=self._button("☰",self.toggle_sidebar)
         side.addWidget(self.hamburger)
-        self.scroll=QScrollArea()
-        self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll=ScrollContainer(vertical_only=True)
         content=QWidget()
         rows=QVBoxLayout(content)
         rows.setContentsMargins(0,0,0,0)
@@ -182,26 +182,25 @@ class AppShell(QMainWindow):
         self.scroll.setWidget(content)
         side.addWidget(self.scroll,1)
         body.addWidget(self.sidebar)
-        main_scroll=QScrollArea()
-        main_scroll.setWidgetResizable(True)
-        main_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        main_scroll=ScrollContainer()
         page=QWidget()
         self.page_layout=QVBoxLayout(page)
         self.page_layout.setContentsMargins(24,24,24,24)
-        self.page_title=QLabel()
+        self.page_title=plain_label()
         self.page_title.setObjectName("pageTitle")
         self.page_title.setWordWrap(True)
-        self.camp=QLabel()
+        self.camp=plain_label()
         self.camp.setObjectName("camp")
         self.camp.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.camp.setWordWrap(True)
         self.camp.setMinimumHeight(160)
-        self.summary=QLabel()
+        self.summary=plain_label()
         self.summary.setWordWrap(True)
-        self.notice=QLabel()
+        self.notice=plain_label()
         self.notice.setWordWrap(True)
         self.notice.setObjectName("notice")
-        for w in (self.page_title,self.camp,self.summary,self.notice):
+        self.home_card=SummaryCard(self.camp,self.summary)
+        for w in (self.page_title,self.home_card,self.notice):
             self.page_layout.addWidget(w)
         self.read_panel=None
         if self.favorites is not None and self.settings_service is not None:
@@ -223,7 +222,7 @@ class AppShell(QMainWindow):
         self.bottom.setFixedHeight(36)
         status=QHBoxLayout(self.bottom)
         status.setContentsMargins(8,0,8,0)
-        self.labels=[QLabel() for _ in range(5)]
+        self.labels=[plain_label(wrap=False) for _ in range(5)]
         if self.diagnostic_panel is not None:
             self.labels[0]=self._button(self.version,lambda:self.open_diagnostics(0))
             self.labels[4]=self._button('',lambda:self.open_diagnostics(1))
@@ -241,19 +240,6 @@ class AppShell(QMainWindow):
         self.back_button=self._button("←",self.go_back)
         status.addWidget(self.back_button)
         root.addWidget(self.bottom)
-        self._dark_style="""
-            QMainWindow,QWidget { background:#20242b; color:#e0e4eb; }
-            QFrame#toolbar,QFrame#statusbar { background:#292e36; }
-            QFrame#sidebar { background:#242932; }
-            QToolButton { padding:4px; border:0; }
-            QToolButton:hover { background:#39424f; }
-            QToolButton:focus { border:1px solid #87a9df; }
-            QToolButton:disabled,QLineEdit:disabled { color:#a0a6b0; }
-            QLabel#pageTitle { font-size:20px; font-weight:bold; }
-            QLabel#camp { background:#292e36; border:1px solid #444b55; }
-            QLabel#notice { color:#e0b978; }
-            QLineEdit,QComboBox { border:1px solid #525a66; padding:4px; }
-        """
         self._system_dark=self.palette().window().color().lightness()<128
         self.preview_theme(self.applied_settings.theme if self.applied_settings else "dark")
         self.resize(1280,800)
@@ -261,10 +247,7 @@ class AppShell(QMainWindow):
         self.update_sidebar()
 
     def _button(self,text,slot):
-        b=QToolButton()
-        b.setText(text)
-        b.clicked.connect(slot)
-        return b
+        return IntentToolButton(text,slot)
 
     def tr_pair(self,ko,en):
         return ko if self.language=="koreana" else en
@@ -297,17 +280,8 @@ class AppShell(QMainWindow):
         self.lang.blockSignals(False)
 
     def preview_theme(self,theme):
-        if not hasattr(self,"_dark_style"):
-            return
-        light=theme=="light" or (theme=="system" and not self._system_dark)
-        style=self._dark_style
-        if light:
-            colors={"#20242b":"#f7f8fa","#e0e4eb":"#20242b","#292e36":"#e8edf3","#242932":"#eef1f5",
-                "#39424f":"#d7e1f0","#87a9df":"#3566a8","#a0a6b0":"#6d7581","#444b55":"#b8c1cc",
-                "#e0b978":"#79500e","#525a66":"#a7b1be"}
-            import re
-            style=re.sub(r"#[0-9a-fA-F]{6}",lambda m:colors.get(m.group(),m.group()),style)
-        self.setStyleSheet(style)
+        if hasattr(self,"_system_dark"):
+            self.setStyleSheet(stylesheet(theme,system_dark=self._system_dark))
 
     def install_settings(self,snapshot):
         previous=self.applied_settings
@@ -385,6 +359,7 @@ class AppShell(QMainWindow):
             b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
         self.lang.setAccessibleName(t("UI 언어","UI language"))
         self.page_title.setText(label)
+        self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
         self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
@@ -433,7 +408,7 @@ class AppShell(QMainWindow):
             snapshot=self.bridge.diagnostics.snapshot().data if self.bridge.diagnostics_available else None
         except Exception:
             snapshot=None
-        count="—" if snapshot is None or snapshot.issue_count is None else str(snapshot.issue_count)
+        count=count_text(None if snapshot is None else snapshot.issue_count)
         label=self.tr_pair("미해결 오류: "+count,"Unresolved: "+count)
         self.labels[4].setText(label)
         self.labels[4].setAccessibleName(label)
