@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QGridLayout,QWidg
     QPushButton,QCheckBox,QScrollArea,QStackedWidget,QStyle,QPlainTextEdit)
 from dd_viewer.frontend.app.hero_image_preview import standing_label,header_label
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
+from dd_viewer.frontend.app.hero_copy import HeroCopyPanel
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.identity import RecordRef
@@ -159,18 +160,22 @@ class HeroCardDialog(QDialog):
             nav.addWidget(button,0,i)
             self.destinations[key]=button
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("전용 화면 5개는 아직 미구현. 공통 상세만 조회 가능. 복사는 후속 작업.","Five domain destinations pending. Common detail only; Copy is pending.")))
+        layout.addWidget(plain(self.t("전용 화면 5개는 아직 미구현. 공통 상세 및 격리 Workspace 복사만 가능.","Five domain destinations pending. Common detail and isolated Workspace copy only.")))
         actions=QHBoxLayout()
         self.pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
         self.inspect=QPushButton(self.t("공통 상세 조회","Common detail"))
         self.inspect.setObjectName("hero_common_detail")
+        self.copy=QPushButton(self.t("Workspace 복사","Workspace copy"))
+        self.copy.setObjectName("hero_copy_open")
         self.close_card=QPushButton(self.t("목록으로","Return to list"))
-        for button in (self.pin,self.favorite,self.inspect,self.close_card):
+        for button in (self.pin,self.favorite,self.inspect,self.copy,self.close_card):
             actions.addWidget(button)
         layout.addLayout(actions)
         self.inspector=ViewerPreview(self)
         self.stack.addWidget(self.inspector)
+        self.copy_panel=HeroCopyPanel(self)
+        self.stack.addWidget(self.copy_panel)
         self.inspector.clear()
         self.stack.setCurrentWidget(self.card_page)
         self.name_toggle.toggled.connect(self.name_changed)
@@ -181,6 +186,7 @@ class HeroCardDialog(QDialog):
         self.pin.clicked.connect(lambda:self.change_preference(panel.toggle_pin))
         self.favorite.clicked.connect(lambda:self.change_preference(panel.toggle_record_favorite))
         self.inspect.clicked.connect(self.open_inspector)
+        self.copy.clicked.connect(self.open_copy)
         self.close_card.clicked.connect(self.reject)
         self.bridge.event.connect(self.update_actions)
         self.update_actions()
@@ -206,9 +212,12 @@ class HeroCardDialog(QDialog):
     def update_actions(self,*_):
         ready=self.initial_result is not None and not self.invalid and self.bridge.accepting
         self.inspect.setEnabled(ready)
+        self.copy.setEnabled(ready and self.shell.workspace_page is not None)
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
         self.inspector.update_buttons()
+        if self.stack.currentWidget() is self.copy_panel:
+            self.copy_panel.render()
         if self.invalid:
             self.inspector.related_button.setEnabled(False)
             self.inspector.back.setEnabled(False)
@@ -259,6 +268,13 @@ class HeroCardDialog(QDialog):
             self.inspector.present(result)
         self.update_actions()
 
+    def open_copy(self):
+        if self.copy.isEnabled():
+            self.stack.setCurrentWidget(self.copy_panel)
+            self.copy_panel.render()
+            if self.copy_panel.view is None:
+                self.copy_panel.load()
+
     def open_inspector(self):
         if not self.inspect.isEnabled() or self.initial_result is None:
             return
@@ -285,5 +301,7 @@ class HeroCardDialog(QDialog):
         action(self.item)
 
     def done(self,result):
+        if self.copy_panel.blocks_close():
+            return
         self.cancel_task()
         super().done(result)

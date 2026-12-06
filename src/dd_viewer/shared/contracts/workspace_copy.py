@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 from uuid import UUID
-from dd_viewer.shared.models.identity import SourceRef, Fingerprint, require_uuid, require_revision
+from dd_viewer.shared.models.identity import SourceRef, SourceType, RecordRef, Fingerprint, require_uuid, require_revision
 from dd_viewer.shared.models.workspace import WorkspaceRef
 from dd_viewer.shared.contracts.workspace_project import ProjectTarget
 
@@ -21,10 +21,23 @@ class CopyIntent:
     target_generation: int | None = None
     plan_id: UUID | None = None
     confirmed: bool = False
+    hero_ref: RecordRef|None=None
+    hero_scope: str|None=None
+    expected_index_revision: int|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation, CopyOperation) or type(self.confirmed) is not bool:
             raise ValueError("typed local copy intent required")
+        if self.hero_ref is not None:
+            if (self.operation is not CopyOperation.LIST or not isinstance(self.hero_ref,RecordRef)
+                or self.hero_ref.entity_type!="hero_class" or self.hero_ref.record_revision is None
+                or self.hero_scope not in ("RELATED","WHOLE_MOD")):
+                raise ValueError("exact hero copy scope required")
+            require_revision(self.expected_index_revision,"expected index revision")
+            if self.hero_scope=="WHOLE_MOD" and self.hero_ref.source is SourceType.BASE_GAME:
+                raise ValueError("whole base game copy prohibited")
+        elif self.hero_scope is not None or self.expected_index_revision is not None:
+            raise ValueError("unexpected hero copy scope")
         if type(self.selections) is not tuple or len(self.selections)>16:
             raise ValueError("at most 16 selected independent text files")
         for key in self.selections:
@@ -91,3 +104,9 @@ class CopyProjectsView:
     outcome: str = "NOT_RUN"
     targets: tuple[ProjectTarget,...] = ()
     import_blocker: str = "A01_UNVERIFIED: archive creation / RO registration / external import disabled"
+    hero_ref: RecordRef|None=None
+    hero_scope: str|None=None
+    scope_notes: tuple[str,...]=()
+    scope_blocked: bool=False
+    preview_target_id: UUID|None=None
+    preview_target_generation: int|None=None

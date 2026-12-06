@@ -10,6 +10,7 @@ from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import set_standing
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
+from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -29,6 +30,8 @@ class HeroListPanel(QWidget):
         self._card_dialog=None
         self._detail_task_id=None
         self._detail_owner=None
+        self._copy_task_id=None
+        self._copy_operation=None
         self._requested_cursor=None
         self._shown_cursor=None
         self._requested_conditions=None
@@ -156,6 +159,16 @@ class HeroListPanel(QWidget):
         self.render()
 
     def completed(self,event,result):
+        if event.task.operation_id==self._copy_task_id:
+            op=self._copy_operation
+            self._copy_task_id=None
+            self._copy_operation=None
+            if self._card_dialog is not None:
+                self._card_dialog.copy_panel.completed(result)
+            if op in (CopyOperation.APPLY,CopyOperation.CANCEL) and self.shell.workspace_page is not None:
+                self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
+            self.update_buttons()
+            return
         if event.task.operation_id==self._detail_task_id:
             owner=self._detail_owner
             self._detail_task_id=None
@@ -339,6 +352,21 @@ class HeroListPanel(QWidget):
         self.stale=True
         self.error_key=reason
         self.render()
+
+    def submit_hero_copy(self,dialog,intent):
+        if (self._card_dialog is not dialog or self._copy_task_id is not None or not self.bridge.accepting
+            or not isinstance(intent,CopyIntent)
+            or (intent.operation is not CopyOperation.CANCEL and (not self.active or self.stale or dialog.invalid))):
+            return False
+        try:
+            task=self.bridge.submit(ReadCommand(ReadOperation.WORKSPACE,workspace=intent))
+        except (ValueError,TypeError):
+            return False
+        self._copy_task_id=task.operation_id
+        self._copy_operation=intent.operation
+        if intent.operation is CopyOperation.APPLY and self.shell.workspace_page is not None:
+            self.shell.workspace_page.copy_panel.possibly_dirty=True
+        return True
 
     def submit_card_detail(self,dialog,ref,index_revision):
         if self._card_dialog is not dialog or self._detail_task_id is not None or not self.active or self.stale or not self.bridge.accepting:

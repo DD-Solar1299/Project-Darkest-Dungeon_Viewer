@@ -136,6 +136,26 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         fresh=panel._card_dialog
         assert fresh is not None and fresh.image_toggle.isChecked() and fresh.path_toggle.isChecked()
+        fresh.copy.click()
+        drain()
+        cp=fresh.copy_panel
+        assert cp.view.hero_ref==ref and cp.view.hero_scope=="RELATED" and not cp.view.scope_blocked
+        assert len(cp.view.sources)==1 and any("UNKNOWN dependency closure" in note for note in cp.view.scope_notes)
+        cp.buttons["preview"].click()
+        drain()
+        assert cp.pending() and cp.view.preview_target_id is not None and not cp.buttons["back"].isEnabled()
+        cp.buttons["cancel"].click()
+        drain()
+        assert not cp.pending() and cp.view.outcome=="CANCELLED"
+        cp.buttons["preview"].click()
+        drain()
+        assert cp.buttons["apply"].isEnabled()
+        cp.buttons["apply"].click()
+        drain()
+        assert cp.view.outcome=="STAGED" and len(cp.view.drafts)==1 and not cp.view.registered
+        assert shell.workspace_page.copy_panel.possibly_dirty
+        assert shell.workspace_page.copy_panel.view.drafts==cp.view.drafts
+        cp.buttons["back"].click()
         fresh.close_card.click()
         drain()
         shell.open_route("home")
@@ -150,5 +170,6 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.page.total==0 and not panel.stale
     finally:
         drain()
+        monkeypatch.setattr("dd_viewer.frontend.app.workspace_page.confirm",lambda *args:True)
         shell.close()
         assert bridge.shutdown()

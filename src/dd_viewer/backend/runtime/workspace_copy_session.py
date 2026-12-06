@@ -10,8 +10,8 @@ from uuid import uuid4
 from time import monotonic
 from dd_viewer.shared.contracts.workspace_copy import (CopyIntent, CopyOperation as Op, CopySourceRow,
     DraftFileRow, DraftProjectRow, CopyResultRow, CopyProjectsView)
-from dd_viewer.shared.models.identity import SourceStatus
-from dd_viewer.shared.models.inventory import HashStatus
+from dd_viewer.shared.models.identity import SourceStatus,SourceType
+from dd_viewer.shared.models.inventory import HashStatus,FileKind
 from dd_viewer.shared.models.parsed import ParseStatus
 from dd_viewer.shared.models.workspace import WorkspaceOrigin
 from dd_viewer.shared.models.acquisition import (CopyMode, CopyStatus, CopyRequest, CopyGroup, CopyItem,
@@ -43,6 +43,12 @@ class WorkspaceCopySession:
         self._targets=()
         self._result = ()
         self._outcome = "NOT_RUN"
+        self._hero_ref=None
+        self._hero_scope=None
+        self._hero_info=None
+        self._last_hero_plan_id=None
+        self._scope_notes=()
+        self._scope_blocked=False
 
     def _guard(self):
         if get_ident()!=self._owner:
@@ -55,9 +61,16 @@ class WorkspaceCopySession:
         registered = tuple(r.pointer.ref for r in self._store.registry())
         return CopyProjectsView(self._index.revision,tuple(v[0] for v in self._rows.values()),drafts,
             registered,self._truncated,self._pending[0].request.operation_id if self._pending else None,
-            self._result,self._outcome,targets=self._targets)
+            self._result,self._outcome,targets=self._targets,hero_ref=self._hero_ref,hero_scope=self._hero_scope,
+            scope_notes=self._scope_notes,scope_blocked=self._scope_blocked,
+            preview_target_id=self._pending[0].request.workspace_id if self._pending else None,
+            preview_target_generation=self._pending[0].request.generation if self._pending else None)
 
     def _list(self, scopes):
+        self._hero_ref=self._hero_scope=self._hero_info=None
+        self._last_hero_plan_id=None
+        self._scope_notes=()
+        self._scope_blocked=False
         self._pending = None
         self._targets=()
         self._result = ()
@@ -79,6 +92,71 @@ class WorkspaceCopySession:
                 row = CopySourceRow(key,scope.ref,entry.ref.path,entry.ref.fingerprint,entry.size_bytes)
                 self._rows[key] = (row,entry)
 
+    def _hero_list(self,intent,scopes,revalidate):
+        if self._pending is not None:
+            raise ValueError("cancel existing copy preview first")
+        ref=intent.hero_ref
+        if self._index.revision!=intent.expected_index_revision:
+            raise ValueError("stale hero index revision")
+        matches=[s for s in scopes if s.ref.source_id==ref.source_id and s.ref.source_type is ref.source and s.root_identity is not None]
+        state,record=self._index.exact_record_state(ref)
+        if len(matches)!=1 or state!="EXACT" or record is None or record.metadata["stale"] or len(record.related_files)!=1:
+            raise ValueError("exact hero source or record unavailable")
+        scope=matches[0]
+        info=record.related_files[0]
+        self._hero_ref,self._hero_scope,self._hero_info=ref,intent.hero_scope,info
+        self._last_hero_plan_id=None
+        self._list_revision=self._index.revision
+        self._rows={}
+        self._targets=()
+        self._result=()
+        self._outcome="SCOPE"
+        self._truncated=False
+        self._scope_blocked=False
+        notes=[]
+        inventory=self._index.list_inventory(ref.source_id)
+        if intent.hero_scope=="WHOLE_MOD":
+            if ref.source is SourceType.BASE_GAME:
+                raise PermissionError("whole base game copy prohibited")
+            entries=inventory
+            notes.append("WHOLE_MOD = registered source inventory only; not an external archive")
+            if scope.exclusions:
+                notes.append("source exclusions present; whole-mod completeness unverified")
+                self._scope_blocked=True
+        else:
+            art_path=info.path[:-len(".info.darkest")]+".art.darkest"
+            entries=tuple(e for e in inventory if e.ref==info or (e.ref.path==art_path and e.kind is FileKind.HERO_ART))
+            if not any(e.ref.path==art_path for e in entries):
+                notes.append("MISSING/UNKNOWN: exact sibling art definition")
+            notes.append("UNKNOWN dependency closure: effects, upgrades, localization, textures, atlas/skel and other shared files are NOT inferred or copied")
+            notes.append("RELATED is the confirmed definition subset, not a playable complete hero package")
+        if not any(e.ref==info for e in entries):
+            raise ValueError("class info snapshot unavailable")
+        if len(entries)>16:
+            notes.append(f"BLOCKED: {len(entries)} files exceed current 16-file staging limit")
+            self._scope_blocked=True
+        for entry in entries[:250]:
+            if (entry.kind not in TEXT or entry.hash_status is not HashStatus.VERIFIED or
+                entry.ref.fingerprint is None or entry.size_bytes>MAX_BYTES):
+                notes.append("UNSUPPORTED: "+entry.ref.path)
+                self._scope_blocked=True
+                continue
+            key=uuid4()
+            row=CopySourceRow(key,scope.ref,entry.ref.path,entry.ref.fingerprint,entry.size_bytes)
+            try:
+                self._source(row,entry,scopes,revalidate)
+            except (ValueError,OSError,PermissionError):
+                notes.append("UNVERIFIED: "+entry.ref.path)
+                self._scope_blocked=True
+                continue
+            self._rows[key]=(row,entry)
+        if len(entries)>250:
+            self._truncated=True
+            notes.append("additional inventory rows omitted from blocked scope display")
+        if not self._rows:
+            self._scope_blocked=True
+        self._scope_notes=tuple(notes)
+
     def _source(self, row, entry, scopes, revalidate):
         matches = [s for s in scopes if s.ref==row.source and s.root_identity is not None]
         if len(matches)!=1 or self._index.revision!=self._list_revision:
@@ -95,7 +173,7 @@ class WorkspaceCopySession:
             raise ValueError("registered source no longer available")
         # A01 keeps registration as CANDIDATE. VALID here is the exact observed
         # source binding for this copy, not a mutation or OS safety certificate.
-        origin = WorkspaceOrigin(replace(scope.ref,status=SourceStatus.VALID),entry.ref)
+        origin = WorkspaceOrigin(replace(scope.ref,status=SourceStatus.VALID),entry.ref,self._hero_ref if entry.ref==self._hero_info else None)
         return scope,origin
 
     def _preview(self, intent, scopes, revalidate):
@@ -114,6 +192,8 @@ class WorkspaceCopySession:
             draft = self._drafts.get(intent.target_id)
             if draft is None or draft.generation!=intent.target_generation:
                 raise ValueError("stale target")
+        if self._hero_ref is not None and (self._scope_blocked or set(intent.selections)!=set(self._rows)):
+            raise PermissionError('exact unblocked hero scope selection required')
         groups=[]
         selected={}
         for key in intent.selections:
@@ -124,6 +204,10 @@ class WorkspaceCopySession:
             item=SelectedInput(key,row.path,row.fingerprint,row.size,origin)
             groups.append(CopyGroup(uuid4(),(CopyItem(item,row.path,uuid4()),)))
             selected[key]=(row,entry)
+        if self._hero_ref is not None:
+            # Known definition pair / supported whole source is a single
+            # atomic group; never publish an incomplete approved group.
+            groups=[CopyGroup(uuid4(),tuple(item for group in groups for item in group.items))]
         request=CopyRequest(uuid4(),draft.workspace_id,draft.base_ref,draft.generation,draft.fingerprint,CopyMode.REGISTERED,tuple(groups))
         plan=plan_copy(draft,request)
         projected_size=sum(len(f.content) for d in self._drafts.values() for f in d.files)+sum(
@@ -132,6 +216,8 @@ class WorkspaceCopySession:
             raise ValueError("volatile copy storage budget")
         self._targets=()
         self._pending=(plan,draft,selected,self._clock()+PLAN_TTL,intent.target_id)
+        if self._hero_ref is not None:
+            self._last_hero_plan_id=plan.request.operation_id
         self._result=tuple(CopyResultRow(d.item.destination,d.item.selected.origin.source_ref.source_id,d.status.value,d.reason) for d in plan.decisions)
         self._outcome="PREVIEW"
 
@@ -140,6 +226,7 @@ class WorkspaceCopySession:
         if pending is None or pending[0].request.operation_id!=intent.plan_id:
             raise PermissionError("exact pending copy plan required")
         self._pending=None
+        self._outcome='APPLY_REJECTED'
         plan,draft,selected,expires,target=pending
         if not intent.confirmed or self._clock()>=expires or self._index.revision!=self._list_revision:
             raise PermissionError("stale or unapproved copy plan")
@@ -159,6 +246,7 @@ class WorkspaceCopySession:
         self._result=tuple(CopyResultRow(d.item.destination,d.item.selected.origin.source_ref.source_id,d.status.value,d.reason)
             for d in stage.report.items)
         if stage.report.cancelled:
+            self._result=tuple(replace(row,status="CANCELLED",reason="not published") if row.status=="STAGED" else row for row in self._result)
             self._outcome="CANCELLED"
             return
         if not stage.files:
@@ -166,6 +254,7 @@ class WorkspaceCopySession:
             return
         candidate=project_staged(draft,stage)
         if self._index.revision!=self._list_revision or cancelled():
+            self._result=tuple(replace(row,status="CANCELLED",reason="not published") if row.status=="STAGED" else row for row in self._result)
             self._outcome="CANCELLED_OR_STALE"
             return
         editor=self._editors.get(candidate.workspace_id)
@@ -233,13 +322,24 @@ class WorkspaceCopySession:
             raise TypeError("typed local copy intent required")
         op=intent.operation
         if op is Op.LIST:
-            self._list(scopes)
+            if intent.hero_ref is not None:
+                self._hero_list(intent,scopes,revalidate)
+            else:
+                self._list(scopes)
         elif op is Op.PREVIEW:
             self._preview(intent,scopes,revalidate)
         elif op is Op.APPLY:
             self._apply(intent,scopes,revalidate,cancelled)
         elif op is Op.CANCEL:
-            if self._pending is None or self._pending[0].request.operation_id!=intent.plan_id:
+            if self._pending is None:
+                if self._hero_ref is None or intent.plan_id!=self._last_hero_plan_id:
+                    raise PermissionError("exact pending plan required")
+                # Exact consumed hero plan: recovery is read-only and never
+                # repeats a copy or destroys a successfully published draft.
+                if self._outcome=="APPLY_REJECTED":
+                    self._result=tuple(replace(row,status="ERROR",reason="approval rejected or publication unverified") if row.status in ("READY","STAGED") else row for row in self._result)
+                return self._view()
+            if self._pending[0].request.operation_id!=intent.plan_id:
                 raise PermissionError("exact pending plan required")
             self._pending=None
             self._result=()
