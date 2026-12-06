@@ -146,12 +146,16 @@ class LocalReadSession:
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)
-            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST):
+            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL):
                 if self._viewer is None:
                     return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
                 ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
-                if op is ReadOperation.DETAIL:
+                if op is ReadOperation.HERO_DETAIL:
+                    result=self._viewer.get_static_hero(command.record_ref,allowed_sources=ids,
+                        expected_index_revision=command.expected_index_revision,language=command.hero_language,
+                        reference=command.hero_reference_language,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=="READY"),cancelled=cancelled)
+                elif op is ReadOperation.DETAIL:
                     result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
                 else:
                     result=self._viewer.get_data_list(command.query,allowed_sources=ids,cancelled=cancelled)

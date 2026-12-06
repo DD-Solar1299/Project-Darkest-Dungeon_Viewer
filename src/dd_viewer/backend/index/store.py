@@ -700,6 +700,20 @@ class IndexStore:
         return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
 
 
+    def hero_definition_inventory(self,info_ref):
+        """Exact sibling art and bounded same-context inventory, not dependency closure."""
+        info_ref.require_exact()
+        sid=str(info_ref.source_id)
+        state=self._db.execute("SELECT * FROM source_state WHERE source_id=?",(sid,)).fetchone()
+        row=self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?",(sid,info_ref.path)).fetchone()
+        if state is None or any(state[k] for k in ("stale","pending","retired")) or row is None or self._file_entry(row).ref!=info_ref:
+            return None,(),False
+        prefix=info_ref.path.rsplit("/",1)[0]+"/"
+        art_path=info_ref.path[:-len(".info.darkest")]+".art.darkest"
+        art=self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?",(sid,art_path)).fetchone()
+        refs=self._db.execute("SELECT * FROM files WHERE source_id=? AND substr(path,1,?)=? ORDER BY path LIMIT 513",(sid,len(prefix),prefix)).fetchall()
+        return self._file_entry(art) if art is not None else None,tuple(self._file_entry(row).ref for row in refs[:512]),len(refs)<=512
+
     def hero_image_inventory(self,info_ref):
         info_ref.require_exact()
         sid=str(info_ref.source_id)

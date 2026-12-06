@@ -180,6 +180,11 @@ class HeroListPanel(QWidget):
             self.update_buttons()
             return
         if event.task.operation_id!=self.task_id:
+            viewer=self.shell.hero_viewer_panel
+            if (viewer is not None and event.task.operation_id==viewer.task_id and self.page is not None
+                and result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.revision is not None
+                and result.revision.index_revision==self.page.index_revision):
+                return
             if self.page is not None:
                 self.stale=True
             if self._card_dialog is not None:
