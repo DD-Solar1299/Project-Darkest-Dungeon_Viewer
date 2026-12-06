@@ -165,7 +165,7 @@ class HeroListPanel(QWidget):
             self._copy_operation=None
             if self._card_dialog is not None:
                 self._card_dialog.copy_panel.completed(result)
-            if op is CopyOperation.APPLY and self.shell.workspace_page is not None:
+            if op in (CopyOperation.APPLY,CopyOperation.CANCEL) and self.shell.workspace_page is not None:
                 self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
             self.update_buttons()
             return
@@ -354,8 +354,9 @@ class HeroListPanel(QWidget):
         self.render()
 
     def submit_hero_copy(self,dialog,intent):
-        if (self._card_dialog is not dialog or self._copy_task_id is not None or not self.active or self.stale
-            or dialog.invalid or not self.bridge.accepting or not isinstance(intent,CopyIntent)):
+        if (self._card_dialog is not dialog or self._copy_task_id is not None or not self.bridge.accepting
+            or not isinstance(intent,CopyIntent)
+            or (intent.operation is not CopyOperation.CANCEL and (not self.active or self.stale or dialog.invalid))):
             return False
         try:
             task=self.bridge.submit(ReadCommand(ReadOperation.WORKSPACE,workspace=intent))

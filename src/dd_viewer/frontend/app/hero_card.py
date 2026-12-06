@@ -216,6 +216,8 @@ class HeroCardDialog(QDialog):
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
         self.inspector.update_buttons()
+        if self.stack.currentWidget() is self.copy_panel:
+            self.copy_panel.render()
         if self.invalid:
             self.inspector.related_button.setEnabled(False)
             self.inspector.back.setEnabled(False)

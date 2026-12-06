@@ -107,6 +107,8 @@ class HeroCopyPanel(QWidget):
             # Cancel explicitly before closing if the worker may still own it.
             if op in (Op.APPLY,Op.CANCEL):
                 self.uncertain=True
+            elif op is Op.LIST:
+                self.view=None
         self.render()
 
     def back(self):
@@ -146,12 +148,13 @@ class HeroCopyPanel(QWidget):
                 lines.extend(f"Workspace {t.workspace_id} | {t.path} | {t.reason}" for t in v.targets)
         self.details.setPlainText("\n".join(lines))
         ready=not self.busy and self.card.bridge.accepting
+        valid=ready and not self.card.invalid and not self.card.panel.stale
         pending=self.pending()
         self.scope.setEnabled(ready and not pending and not self.uncertain)
         self.target.setEnabled(ready and not pending and not self.uncertain)
-        self.buttons["scope"].setEnabled(ready and not pending and not self.uncertain)
-        self.buttons["preview"].setEnabled(ready and bool(v and v.sources and not v.scope_blocked and not pending and not self.uncertain and v.outcome not in ("STAGED","PARTIAL")))
-        self.buttons["apply"].setEnabled(ready and pending and not self.uncertain and any(r.status=="READY" for r in v.results))
+        self.buttons["scope"].setEnabled(valid and not pending and not self.uncertain)
+        self.buttons["preview"].setEnabled(valid and bool(v and v.sources and not v.scope_blocked and not pending and not self.uncertain and v.outcome not in ("STAGED","PARTIAL")))
+        self.buttons["apply"].setEnabled(valid and pending and not self.uncertain and any(r.status=="READY" for r in v.results))
         self.buttons["cancel"].setEnabled(ready and pending)
         self.buttons["back"].setEnabled(ready and not self.blocks_close())
         self.buttons["workspace"].setEnabled(ready and not self.blocks_close() and bool(v and v.outcome in ("STAGED","PARTIAL") and self.card.shell.workspace_page is not None))

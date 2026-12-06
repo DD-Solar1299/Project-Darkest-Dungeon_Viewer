@@ -46,6 +46,7 @@ class WorkspaceCopySession:
         self._hero_ref=None
         self._hero_scope=None
         self._hero_info=None
+        self._last_hero_plan_id=None
         self._scope_notes=()
         self._scope_blocked=False
 
@@ -67,6 +68,7 @@ class WorkspaceCopySession:
 
     def _list(self, scopes):
         self._hero_ref=self._hero_scope=self._hero_info=None
+        self._last_hero_plan_id=None
         self._scope_notes=()
         self._scope_blocked=False
         self._pending = None
@@ -103,6 +105,7 @@ class WorkspaceCopySession:
         scope=matches[0]
         info=record.related_files[0]
         self._hero_ref,self._hero_scope,self._hero_info=ref,intent.hero_scope,info
+        self._last_hero_plan_id=None
         self._list_revision=self._index.revision
         self._rows={}
         self._targets=()
@@ -136,8 +139,7 @@ class WorkspaceCopySession:
             if (entry.kind not in TEXT or entry.hash_status is not HashStatus.VERIFIED or
                 entry.ref.fingerprint is None or entry.size_bytes>MAX_BYTES):
                 notes.append("UNSUPPORTED: "+entry.ref.path)
-                if intent.hero_scope=="WHOLE_MOD" or entry.ref==info:
-                    self._scope_blocked=True
+                self._scope_blocked=True
                 continue
             key=uuid4()
             row=CopySourceRow(key,scope.ref,entry.ref.path,entry.ref.fingerprint,entry.size_bytes)
@@ -145,8 +147,7 @@ class WorkspaceCopySession:
                 self._source(row,entry,scopes,revalidate)
             except (ValueError,OSError,PermissionError):
                 notes.append("UNVERIFIED: "+entry.ref.path)
-                if intent.hero_scope=="WHOLE_MOD" or entry.ref==info:
-                    self._scope_blocked=True
+                self._scope_blocked=True
                 continue
             self._rows[key]=(row,entry)
         if len(entries)>250:
@@ -215,6 +216,8 @@ class WorkspaceCopySession:
             raise ValueError("volatile copy storage budget")
         self._targets=()
         self._pending=(plan,draft,selected,self._clock()+PLAN_TTL,intent.target_id)
+        if self._hero_ref is not None:
+            self._last_hero_plan_id=plan.request.operation_id
         self._result=tuple(CopyResultRow(d.item.destination,d.item.selected.origin.source_ref.source_id,d.status.value,d.reason) for d in plan.decisions)
         self._outcome="PREVIEW"
 
@@ -223,6 +226,7 @@ class WorkspaceCopySession:
         if pending is None or pending[0].request.operation_id!=intent.plan_id:
             raise PermissionError("exact pending copy plan required")
         self._pending=None
+        self._outcome='APPLY_REJECTED'
         plan,draft,selected,expires,target=pending
         if not intent.confirmed or self._clock()>=expires or self._index.revision!=self._list_revision:
             raise PermissionError("stale or unapproved copy plan")
@@ -327,7 +331,15 @@ class WorkspaceCopySession:
         elif op is Op.APPLY:
             self._apply(intent,scopes,revalidate,cancelled)
         elif op is Op.CANCEL:
-            if self._pending is None or self._pending[0].request.operation_id!=intent.plan_id:
+            if self._pending is None:
+                if self._hero_ref is None or intent.plan_id!=self._last_hero_plan_id:
+                    raise PermissionError("exact pending plan required")
+                # Exact consumed hero plan: recovery is read-only and never
+                # repeats a copy or destroys a successfully published draft.
+                if self._outcome=="APPLY_REJECTED":
+                    self._result=tuple(replace(row,status="ERROR",reason="approval rejected or publication unverified") if row.status in ("READY","STAGED") else row for row in self._result)
+                return self._view()
+            if self._pending[0].request.operation_id!=intent.plan_id:
                 raise PermissionError("exact pending plan required")
             self._pending=None
             self._result=()
