@@ -11,22 +11,19 @@ Principles (project memory):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
 from typing import Any
 from uuid import UUID, uuid4
 
 
-class SourceType(str, Enum):
-    BASE_GAME = "base_game"
-    LOCAL_MOD = "local_mod"
-    STEAM_MOD = "steam_mod"
-    USER_CUSTOM = "user_custom"
-    WORKSPACE = "workspace"
+from dd_viewer.shared.models.identity import SourceType
 
 
 @dataclass
 class DataRecord:
-    """Minimal shared record envelope."""
+    """Mutable normalization candidate. Not an immutable published snapshot.
+
+    Legacy default UUID is provisional; I05 must assign persistent identity.
+    """
 
     record_id: UUID = field(default_factory=uuid4)
     data_id: str = ""  # game ID, e.g. "crusader"
@@ -36,6 +33,19 @@ class DataRecord:
     related_refs: list[str] = field(default_factory=list)  # FileRef paths or record ids
     raw_data: dict[str, Any] = field(default_factory=dict)
     user_changes: dict[str, Any] = field(default_factory=dict)
+
+    # DATA-001 fields; draft identity must not be treated as a persisted RecordRef.
+    data_type: str = ""
+    source_id: UUID | None = None
+    source_mod_id: str | None = None
+    source_path: str | None = None
+    revision: int | None = None
+    parsed_data: dict[str, Any] = field(default_factory=dict)
+    related_files: list[Any] = field(default_factory=list)
+    relations: list[Any] = field(default_factory=list)
+    evidence: list[Any] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+    support_status: str = "UNKNOWN"
 
     def is_modified(self) -> bool:
         return bool(self.user_changes)

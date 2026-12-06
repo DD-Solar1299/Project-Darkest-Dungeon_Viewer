@@ -44,3 +44,5 @@ jobs:
         run: python -m dd_viewer --smoke
       - name: Build Python wheel
         run: python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Verify installed Python wheel
+        run: python scripts/verify_installed_wheel.py dist
