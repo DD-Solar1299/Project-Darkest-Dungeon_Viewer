@@ -549,6 +549,7 @@ class HeroBuildPanel(QWidget):
         if request is None:return
         self.comparison=None
         self.compare_table.setRowCount(0)
+        self.compare_note.setText('Checking current definitions for both selections')
         self.compare_request=request
         v=self.snapshot
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=v.hero_ref,expected_index_revision=v.index_revision,

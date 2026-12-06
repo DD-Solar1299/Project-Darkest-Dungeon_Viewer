@@ -50,5 +50,8 @@ def compare_builds(left,right,request):
             all(x.relation_coverage=="DIRECT_CLAIMS_ONLY" for x in (*left.modifier_observations,*right.modifier_observations) if x.ref.entity_type==kind),text=potential_text)
     add("Set candidates","Observed sets",tuple((x.source_id,x.data_id,x.status,x.members) for x in left.set_observations),
         tuple((x.source_id,x.data_id,x.status,x.members) for x in right.set_observations))
+    for name in ('trinket','quirk','disease','effect','buff'):
+        def conditions(v):return tuple((x.ref,x.conditions) for x in v.modifier_observations if x.ref.entity_type==name)
+        add('Static conditions',name,conditions(left),conditions(right))
     add("Active effects","Actual application",left.active_effects_status,right.active_effects_status,False)
     return BuildComparison(left.hero_ref,left.index_revision,request,left,right,tuple(rows))
