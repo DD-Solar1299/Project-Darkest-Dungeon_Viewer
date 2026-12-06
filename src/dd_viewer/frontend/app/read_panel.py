@@ -296,35 +296,47 @@ class ReadPanel(QWidget):
 
     def update_buttons(self):
         busy=self.bridge.busy
-        self.preview.setEnabled(not busy and bool(self.path.text().strip()))
+        available=self.bridge.accepting
+        self.preview.setEnabled(available and bool(self.path.text().strip()))
         self.path.setEnabled(not busy)
         self.kind.setEnabled(not busy)
         self.browse.setEnabled(not busy)
-        self.register.setEnabled(not busy and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY))
-        self.refresh.setEnabled(not busy and self.selected_row() is not None)
-        self.remove.setEnabled(not busy and self.selected_row() is not None)
-        cancellable=busy and self.command is not None and self.command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH)
+        self.register.setEnabled(available and self.candidate is not None and self.candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY))
+        self.refresh.setEnabled(available and self.selected_row() is not None)
+        self.remove.setEnabled(available and self.selected_row() is not None)
+        cancellable=self.bridge.cancellable and self.command is not None
         self.cancel.setEnabled(cancellable)
         self.search_cancel.setEnabled(cancellable and self.command.operation is ReadOperation.SEARCH)
-        self.next.setEnabled(not busy and self.cursor is not None)
+        self.next.setEnabled(available and self.cursor is not None)
         self.update_record_favorite()
 
     def submit(self,command):
+        if not self.bridge.accepting:
+            self.task_status.setText(self.t('작업 처리기 사용 불가 또는 진행 중','Worker unavailable or busy'))
+            return False
         self.command=command
-        self.bridge.submit(command)
+        try:
+            self.bridge.submit(command)
+        except ValueError:
+            self.command=None
+            self.task_status.setText(self.t('작업 요청 거부','Task request rejected'))
+            self.update_buttons()
+            return False
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
             self.search_changed()
         self.update_buttons()
+        return True
 
     def cancel_task(self):
-        if self.bridge.cancel():
+        if self.bridge.active is not None and self.bridge.cancel(self.bridge.active.operation_id):
             self.pending_search=False
             self.timer.stop()
             self.task_status.setText(self.t("취소 요청 — 안전한 경계까지 처리 중","Cancel requested — waiting for safe boundary"))
 
     def task_event(self,event):
         self.last_state=event.task.state.value
-        self.task_status.setText(self.last_state)
+        from dd_viewer.frontend.app.diagnostics_panel import STATE_LABELS
+        self.task_status.setText(self.t(*STATE_LABELS[self.last_state]))
 
     def composition_changed(self,active):
         self.search_changed()
@@ -454,6 +466,9 @@ class ReadPanel(QWidget):
         if self.shell.preference_panel is not None:
             self.shell.preference_panel.render_favorites()
             self.shell.preference_panel.render_history()
+        if self.shell.diagnostic_panel is not None:
+            self.shell.diagnostic_panel.render()
+            self.shell.update_diagnostics()
         if self.pending_search:
             self.pending_search=False
             self.run_search()
