@@ -1768,3 +1768,40 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-BAA-024 | R001-REVIEW | P1 | V3-BAA-AC24, V3-BAA-AC35 | REVIEW |
 | V3-BAA-025 | R001-REVIEW | P0 | V3-BAA-AC25, V3-BAA-AC37, V3-BAA-AC40 | REVIEW |
 | V3-BAA-026 | R001-REVIEW | P1 | V3-BAA-AC26, V3-BAA-AC40 | REVIEW |
+
+### Phase C — AL review revisions (2026-12-06)
+
+- [AL Review](https://app.notion.com/p/42ec68f5db4c8171b91be37a838de407), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/3de3b4a32f461f4e79eb380733a0333f1a791956/docs/architecture/INV-FIX-06-12_V3_AL_Review_Revision.json) — blob `79c7c6fb231f9555334f0dcbb0d57076c7026d01`.
+- 26 requirements, 42 AC, 18 TV; 45 legacy, 84 COM, 31 cross-domain references. ID and AC/TV reciprocal checks PASS. R002-REVIEW supersedes draft R001 without changing RC2 IDs/priority/conditions. Existing contract reuse or extension, not proven equivalence.
+- CL-V3-02/03/08, V2 CL-06-03, SUP-05/06/08 preserved. Context/rights/approved translation and fixed terms protected. External AI existing permissions only; no internal API/OCR/unattended changes. WorkspaceService sole game data writer; explicit approval and Export distinct. SAVE_BLOCK/EXPORT_BLOCK separate.
+- 75 historical TV edges: 54 ordinary active, 18 conditional, 3 context-only (AC24/TV15, AC26/TV15, AC33/TV11). Product tests NOT_RUN, rights OPEN, 82 issue closures pending.
+- Cumulative Review registration: 193/259 requirements, 259/359 AC, 90/136 TV. Next: PH.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-AL-001 | R002-REVIEW | P0 | V3-AL-AC01, V3-AL-AC27 | REVIEW |
+| V3-AL-002 | R002-REVIEW | P0 | V3-AL-AC02, V3-AL-AC27 | REVIEW |
+| V3-AL-003 | R002-REVIEW | P1 | V3-AL-AC03, V3-AL-AC28 | REVIEW |
+| V3-AL-004 | R002-REVIEW | P1 | V3-AL-AC04, V3-AL-AC28 | REVIEW |
+| V3-AL-005 | R002-REVIEW | P1 | V3-AL-AC05, V3-AL-AC27 | REVIEW |
+| V3-AL-006 | R002-REVIEW | P0 | V3-AL-AC06, V3-AL-AC29 | REVIEW |
+| V3-AL-007 | R002-REVIEW | P1 | V3-AL-AC07, V3-AL-AC29 | REVIEW |
+| V3-AL-008 | R002-REVIEW | P0 | V3-AL-AC08, V3-AL-AC30 | REVIEW |
+| V3-AL-009 | R002-REVIEW | P0 | V3-AL-AC09, V3-AL-AC29 | REVIEW |
+| V3-AL-010 | R002-REVIEW | P1 | V3-AL-AC10, V3-AL-AC31 | REVIEW |
+| V3-AL-011 | R002-REVIEW | P1 | V3-AL-AC11, V3-AL-AC31 | REVIEW |
+| V3-AL-012 | R002-REVIEW | P1 | V3-AL-AC12, V3-AL-AC32 | REVIEW |
+| V3-AL-013 | R002-REVIEW | P0 | V3-AL-AC13, V3-AL-AC32, V3-AL-AC33 | REVIEW |
+| V3-AL-014 | R002-REVIEW | P1 | V3-AL-AC14, V3-AL-AC30 | REVIEW |
+| V3-AL-015 | R002-REVIEW | P1 | V3-AL-AC15, V3-AL-AC34, V3-AL-AC41 | REVIEW |
+| V3-AL-016 | R002-REVIEW | P1 | V3-AL-AC16, V3-AL-AC34, V3-AL-AC35 | REVIEW |
+| V3-AL-017 | R002-REVIEW | P1 | V3-AL-AC17, V3-AL-AC35 | REVIEW |
+| V3-AL-018 | R002-REVIEW | P1 | V3-AL-AC18, V3-AL-AC36 | REVIEW |
+| V3-AL-019 | R002-REVIEW | P0 | V3-AL-AC19, V3-AL-AC36 | REVIEW |
+| V3-AL-020 | R002-REVIEW | P0 | V3-AL-AC20, V3-AL-AC37 | REVIEW |
+| V3-AL-021 | R002-REVIEW | P0 | V3-AL-AC21, V3-AL-AC33, V3-AL-AC38 | REVIEW |
+| V3-AL-022 | R002-REVIEW | P1 | V3-AL-AC22, V3-AL-AC39 | REVIEW |
+| V3-AL-023 | R002-REVIEW | P0 | V3-AL-AC23, V3-AL-AC40 | REVIEW |
+| V3-AL-024 | R002-REVIEW | P1 | V3-AL-AC24, V3-AL-AC40 | REVIEW |
+| V3-AL-025 | R002-REVIEW | P2 | V3-AL-AC25, V3-AL-AC41 | REVIEW |
+| V3-AL-026 | R002-REVIEW | P0 | V3-AL-AC26, V3-AL-AC38, V3-AL-AC42 | REVIEW |
