@@ -40,6 +40,7 @@ class ProjectIntent:
     replacement: str|None=field(default=None,repr=False)
     preview_id: UUID|None=None
     confirmed: bool=False
+    discard_from: tuple[UUID,int]|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ProjectOperation) or type(self.confirmed) is not bool:
@@ -57,7 +58,14 @@ class ProjectIntent:
             require_uuid(self.preview_id,"preview")
         elif self.preview_id is not None:
             raise ValueError("unexpected preview")
-        if self.confirmed != (self.operation is ProjectOperation.APPLY):
+        if self.discard_from is not None:
+            if self.operation is not ProjectOperation.OPEN or type(self.discard_from) is not tuple or len(self.discard_from)!=2:
+                raise ValueError("discard is only valid for exact project switch")
+            require_uuid(self.discard_from[0],"discard workspace")
+            require_revision(self.discard_from[1],"discard generation")
+            if self.discard_from[0]==self.workspace_id:
+                raise ValueError("cannot discard the target")
+        if self.confirmed != (self.operation is ProjectOperation.APPLY or self.discard_from is not None):
             raise ValueError("explicit approval required")
 
 @dataclass(frozen=True,slots=True)
@@ -68,3 +76,4 @@ class ProjectEditView:
     tokens: tuple[EditToken,...]
     truncated: bool
     proposed: tuple[str,str]|None=None
+    discarded_workspace: UUID|None=None

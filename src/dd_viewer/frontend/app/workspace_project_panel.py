@@ -81,7 +81,7 @@ class WorkspaceProjectPanel(QWidget):
         self.targets.setCurrentIndex(idx)
         self.targets.blockSignals(False)
         supported=[t for t in copy_view.targets if t.supported]
-        if auto and self.active and len(supported)==1 and self.view is None:
+        if auto and self.active and len(supported)==1 and (self.view is None or self.view.target.workspace_id==supported[0].workspace_id):
             target=supported[0]
             self.targets.setCurrentIndex(next(i for i in range(1,self.targets.count()) if self.targets.itemData(i)==target))
             self._auto=target
@@ -90,7 +90,7 @@ class WorkspaceProjectPanel(QWidget):
 
     def _auto_open(self):
         target,self._auto=self._auto,None
-        if self.active and self.view is None and self.bridge.accepting and self.targets.currentData()==target:
+        if self.active and self.bridge.accepting and self.targets.currentData()==target and (self.view is None or self.view.target.workspace_id==target.workspace_id):
             self.request(Op.OPEN)
 
     def render(self):
@@ -145,6 +145,19 @@ class WorkspaceProjectPanel(QWidget):
         v=self.view
         target=self.targets.currentData() if op is Op.OPEN else v.target
         kw={}
+        if op is Op.OPEN and v is not None and target.workspace_id!=v.target.workspace_id:
+            if v.state.preview is not None:
+                return
+            # Save is unavailable until A01. No implicit discard on selection.
+            message=self.t("실제 저장은 차단되어 있어. 현재 미등록 초안 전체와 편집 이력을 폐기하고 다른 프로젝트를 열까?",
+                           "Physical save is blocked. Discard the entire current unregistered draft and edit history, then switch projects?")
+            if not confirm(self,self.t("미저장 프로젝트 전환 (저장 불가)","Unsaved project switch (save unavailable)"),message):
+                self.targets.setCurrentIndex(next((i for i in range(1,self.targets.count()) if
+                    self.targets.itemData(i).workspace_id==v.target.workspace_id and self.targets.itemData(i).file_id==v.target.file_id),0))
+                return
+            if not self.bridge.accepting or self.view!=v or self.targets.currentData()!=target:
+                return
+            kw.update(discard_from=(v.target.workspace_id,v.state.generation),confirmed=True)
         if op is Op.PREVIEW:
             kw.update(token=self.tokens.currentData(),fingerprint=v.fingerprint,replacement=self.input.text())
         if op in (Op.APPLY,Op.CANCEL):
@@ -175,6 +188,10 @@ class WorkspaceProjectPanel(QWidget):
             self.stale=False
             # Update every target in this project's list to its current generation.
             from dataclasses import replace
+            if self.view.discarded_workspace is not None:
+                for i in range(self.targets.count()-1,0,-1):
+                    if self.targets.itemData(i).workspace_id==self.view.discarded_workspace:
+                        self.targets.removeItem(i)
             for i in range(1,self.targets.count()):
                 t=self.targets.itemData(i)
                 if t.workspace_id==self.view.target.workspace_id:

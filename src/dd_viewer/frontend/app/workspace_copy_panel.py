@@ -83,10 +83,9 @@ class WorkspaceCopyPanel(QWidget):
                       "External import: A01 unverified — archive creation / RO registration blocked")]
         if v is not None:
             for d in v.drafts:
-                if not d.editing_opened:
-                    self.projects.addItem(f"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",(d.workspace_id,d.generation))
-                else:
-                    lines.append(f"{d.workspace_id} | editor opened — append blocked to preserve history")
+                self.projects.addItem(f"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",(d.workspace_id,d.generation))
+                if d.editing_opened:
+                    lines.append(f"{d.workspace_id} | editor opened — cancel edit preview before append")
                 lines.append(f"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}")
                 lines.extend(f"  {f.path} ← {f.source.source_type.value}/{f.source.source_id}/{f.source_path} [{f.fingerprint.digest}]" for f in d.files)
             for ref in v.registered:

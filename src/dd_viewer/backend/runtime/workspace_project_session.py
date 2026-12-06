@@ -102,14 +102,12 @@ class ProjectEditor:
                     self._active=self._confirming=None
                     self.service.cancel_preview()
         elif op in (Op.UNDO,Op.REDO):
-            # Reversal may restore longer bytes. Reserve the full 8MiB per-file
-            # ceiling conservatively when less headroom remains.
-            if self._pending is not None or available_growth<8*1024*1024:
-                raise ValueError("cancel preview or free volatile memory first")
+            if self._pending is not None:
+                raise ValueError("cancel preview first")
             self._active=self._context()
             try:
                 method=self.service.undo if op is Op.UNDO else self.service.redo
-                method(self._active,expected_generation=d.generation)
+                method(self._active,expected_generation=d.generation,max_growth=available_growth)
             finally:
                 self._active=None
         else:

@@ -190,7 +190,30 @@ class DraftEditSession:
         self._draft=result
         return result
 
-    def _reverse(self,context,expected_generation,*,redo):
+    def append_acquired(self,candidate):
+        """Trusted I08 stage projection only; not an ordinary ADD or physical effect.
+        Existing reversible lexical groups remain applicable to disjoint files.
+        """
+        self._guard()
+        d=self._draft
+        if not isinstance(candidate,WorkspaceDraft) or (candidate.workspace_id,candidate.base_ref,candidate.base_fingerprint,candidate.generation)!=(d.workspace_id,d.base_ref,d.base_fingerprint,d.generation+1):
+            raise ValueError("stale acquisition projection")
+        old={f.file_id:f for f in d.files}
+        new={f.file_id:f for f in candidate.files}
+        if not set(old)<set(new) or any(new[k]!=f for k,f in old.items()):
+            raise ValueError("acquisition must only append")
+        additions=[f for k,f in new.items() if k not in old]
+        if any(f.file_id in self._known_ids or f.origin is None or f.fingerprint!=f.origin.file_ref.fingerprint for f in additions):
+            raise ValueError("unverified or reused acquisition identity")
+        self._invalidate()
+        self._known_ids.update(f.file_id for f in additions)
+        self._draft=candidate
+
+    def cancel_preview(self):
+        self._guard()
+        self._invalidate()
+
+    def _reverse(self,context,expected_generation,*,redo,max_growth=None):
         self._check_context(context)
         require_revision(expected_generation,"expected generation")
         if expected_generation!=self._draft.generation:
@@ -203,6 +226,8 @@ class DraftEditSession:
             raise ValueError("history base mismatch")
         self._observation()
         result=project_entries(self._draft,changes.entries,reverse=not redo)
+        if max_growth is not None and sum(len(f.content) for f in result.files)-sum(len(f.content) for f in self._draft.files)>max_growth:
+            raise ValueError("volatile draft budget")
         self._reserve(context)
         self._invalidate()
         src.pop()
@@ -210,11 +235,11 @@ class DraftEditSession:
         self._draft=result
         return result
 
-    def undo(self,context,*,expected_generation):
-        return self._reverse(context,expected_generation,redo=False)
+    def undo(self,context,*,expected_generation,max_growth=None):
+        return self._reverse(context,expected_generation,redo=False,max_growth=max_growth)
 
-    def redo(self,context,*,expected_generation):
-        return self._reverse(context,expected_generation,redo=True)
+    def redo(self,context,*,expected_generation,max_growth=None):
+        return self._reverse(context,expected_generation,redo=True,max_growth=max_growth)
 
     def close(self):
         self._guard()

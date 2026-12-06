@@ -33,6 +33,7 @@ class WorkspaceCopySession:
         self._owner = get_ident()
         self._drafts = {}
         self._editors = {}
+        self._active_project=None
         self._editor_factory,self._serializer=editor_factory,serializer
         self._targets=()
         self._rows = {}
@@ -58,6 +59,7 @@ class WorkspaceCopySession:
 
     def _list(self, scopes):
         self._pending = None
+        self._targets=()
         self._result = ()
         self._outcome = "NOT_RUN"
         self._rows = {}
@@ -106,8 +108,9 @@ class WorkspaceCopySession:
                 raise ValueError("volatile draft count limit")
             draft = new_draft(uuid4())
         else:
-            if intent.target_id in self._editors:
-                raise ValueError('append after editor opens is not supported; preserve edit history')
+            editor=self._editors.get(intent.target_id)
+            if editor is not None and editor.service.status().preview is not None:
+                raise ValueError('cancel edit preview before additional copy')
             draft = self._drafts.get(intent.target_id)
             if draft is None or draft.generation!=intent.target_generation:
                 raise ValueError("stale target")
@@ -165,6 +168,9 @@ class WorkspaceCopySession:
         if self._index.revision!=self._list_revision or cancelled():
             self._outcome="CANCELLED_OR_STALE"
             return
+        editor=self._editors.get(candidate.workspace_id)
+        if editor is not None:
+            candidate=editor.service.append_staged(stage)
         self._drafts[candidate.workspace_id]=candidate
         targets=[]
         for f in stage.files:
@@ -188,7 +194,18 @@ class WorkspaceCopySession:
                 raise ValueError("unknown or stale project")
             if not any(f.file_id==intent.file_id for f in draft.files):
                 raise ValueError("unknown project file")
+            previous=self._active_project
+            switching=previous is not None and previous!=draft.workspace_id
+            if switching:
+                prior=self._drafts[previous]
+                if (intent.operation is not ProjectOperation.OPEN or not intent.confirmed or
+                    intent.discard_from!=(previous,prior.generation) or prior.base_ref is not None or
+                    self._editors[previous].service.status().preview is not None):
+                    raise PermissionError("exact discard approval required; cancel pending preview first")
+            elif intent.discard_from is not None:
+                raise PermissionError("unexpected discard approval")
             editor=self._editors.get(draft.workspace_id)
+            created=editor is None
             if editor is None:
                 if intent.operation is not ProjectOperation.OPEN:
                     raise ValueError("open exact project first")
@@ -196,10 +213,22 @@ class WorkspaceCopySession:
                 self._editors[draft.workspace_id]=editor
             try:
                 headroom=MAX_DRAFT_BYTES-sum(len(f.content) for d in self._drafts.values() for f in d.files)
-                return editor.execute(intent,scopes=scopes,revalidate=revalidate,available_growth=headroom)
-            finally:
-                self._drafts[draft.workspace_id]=editor.service.draft_snapshot()
-                self._targets=()
+                view=editor.execute(intent,scopes=scopes,revalidate=revalidate,available_growth=headroom)
+            except Exception:
+                if created:
+                    editor.close()
+                    self._editors.pop(draft.workspace_id,None)
+                else:
+                    self._drafts[draft.workspace_id]=editor.service.draft_snapshot()
+                raise
+            self._drafts[draft.workspace_id]=editor.service.draft_snapshot()
+            if switching:
+                self._editors.pop(previous).close()
+                del self._drafts[previous]
+                view=replace(view,discarded_workspace=previous)
+            self._active_project=draft.workspace_id
+            self._targets=()
+            return view
         if not isinstance(intent,CopyIntent):
             raise TypeError("typed local copy intent required")
         op=intent.operation
@@ -227,5 +256,6 @@ class WorkspaceCopySession:
         for editor in self._editors.values():
             editor.close()
         self._editors.clear()
+        self._active_project=None
         self._drafts.clear()
         self._rows.clear()
