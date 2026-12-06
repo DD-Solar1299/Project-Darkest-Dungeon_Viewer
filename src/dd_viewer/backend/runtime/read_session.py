@@ -160,7 +160,7 @@ class LocalReadSession:
                 else:
                     result=self._viewer.get_data_list(command.query,allowed_sources=ids,cancelled=cancelled)
                     if command.query.scope=='hero_list' and result.data is not None:
-                        result=self._viewer.attach_hero_images(result,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=='READY'),cancelled=cancelled)
+                        result=self._viewer.attach_hero_images(result,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=='READY'),cancelled=cancelled,roster_mode='default' if command.roster_preview else 'metadata')
                     if len(ids)!=len(scopes) and result.data is not None:
                         warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
                         page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)

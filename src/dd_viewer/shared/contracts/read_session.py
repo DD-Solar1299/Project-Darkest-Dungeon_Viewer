@@ -69,10 +69,13 @@ class ReadCommand:
     workspace: WorkspaceIntent | CopyIntent | ProjectIntent | None = None
     hero_language: str|None=None
     hero_reference_language: str|None=None
+    roster_preview: bool=False
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
+        if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
+            raise ValueError('roster preview requires hero list query')
         if self.operation is ReadOperation.HERO_DETAIL:
             if (not isinstance(self.hero_language,str) or not self.hero_language.strip() or len(self.hero_language)>64
                 or (self.hero_reference_language is not None and (not isinstance(self.hero_reference_language,str) or not self.hero_reference_language.strip() or len(self.hero_reference_language)>64))

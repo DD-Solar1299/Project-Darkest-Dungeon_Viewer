@@ -2,6 +2,7 @@
 from dd_viewer.shared.models.hero_projection import HeroFileProjection, HeroComponent, HeroFieldObservation
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.parsed import ParseStatus
+from dd_viewer.backend.normalization.hero_skill import project_skills
 
 KINDS = frozenset(("weapon", "armour", "combat_skill", "combat_move_skill", "riposte_skill"))
 
