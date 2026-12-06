@@ -56,7 +56,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     root=tmp_path/"mod"
     folder=root/"heroes"/"alpha"
     folder.mkdir(parents=True)
-    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321\ncombat_skill: .id "heal" .level 0 .launch 34 .target @1234',encoding="utf-8")
+    (folder/"alpha.info.darkest").write_text('id_index: .index 0\nresistances: .stun 0% .poison 60%\narmour: .name "alpha_armour_0" .hp 33 .prot 0 .def 5% .spd 0\nweapon: .name "alpha_weapon_0" .dmg 6 12 .crit 3% .atk 0% .spd 1\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12 .valid_modes human\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321 .valid_modes human\ncombat_skill: .id "heal" .level 0 .launch 34 .target @1234 .valid_modes beast\nmode: .id human .is_raid_default true\nmode: .id beast .stress_damage_per_turn 6',encoding="utf-8")
     from struct import pack
     import zlib
     def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
@@ -204,7 +204,14 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.weapon.data_id=="alpha_weapon_0"
         assert "Max HP: 33" in build.panes["Base stats"].toPlainText()
         assert not build.preview.isEnabled() and all(not w.isEnabled() for w in build.pending_buttons)
+        assert build.tabs.isTabVisible(build.tabs.indexOf(build.mechanic_page))
+        assert not build.mechanic_mode.isEnabled() and build.mechanic_mode.count()==3
+        assert "Actual state: UNKNOWN_NOT_SIMULATED" in build.mechanic_text.toPlainText()
         build.mode.setCurrentIndex(build.mode.findData("USER_PREVIEW"))
+        assert build.mechanic_mode.isEnabled()
+        beast=next(i for i in range(build.mechanic_mode.count()) if build.mechanic_mode.itemData(i) is not None and build.mechanic_mode.itemData(i).data_id=="beast")
+        build.mechanic_mode.setCurrentIndex(beast)
+        assert not build.send_viewer.isEnabled()
         hit=next(i for i in range(build.skill.count()) if build.skill.itemData(i) is not None and build.skill.itemData(i).data_id=='hit')
         build.skill.setCurrentIndex(hit)
         assert build.preview.isEnabled()
@@ -212,6 +219,10 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         build.preview.click()
         drain()
         assert build.snapshot.mode=="USER_PREVIEW" and build.snapshot.selection.skill is not None
+        assert build.snapshot.selection.mechanic_mode.data_id=="beast"
+        assert "DECLARED_MODE_MISMATCH" in build.mechanic_text.toPlainText()
+        assert "DECLARED_MODE_MATCH" in build.mechanic_text.toPlainText()
+        assert build.mechanic_mode.currentData()==build.snapshot.selection.mechanic_mode
         assert build.stat_table.rowCount()==16
         assert build.resolve_level.value()==-1
         assert "SKILL_TREE_OPTIONS_CODE_UNBOUND" in build.upgrade_info.toPlainText()
@@ -335,6 +346,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert shell.state.active_route=="hero.viewer"
         viewer=shell.hero_viewer_panel
         assert viewer.snapshot.build_snapshot==before
+        assert viewer.tabs.isTabVisible(viewer.tabs.indexOf(viewer.mechanic_pane))
+        assert "Virtual mode: beast" in viewer.mechanic_pane.toPlainText()
         assert viewer.level.currentData().record_ref in original.skill_refs
         assert all(viewer.skill.itemData(i) is None or any(l.record_ref in original.skill_refs for l in viewer.skill.itemData(i).levels) for i in range(viewer.skill.count()))
         assert "Final calculation UNKNOWN" in viewer.build_pane.toPlainText()
@@ -348,6 +361,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.skill is None
         assert build.snapshot.selection.resolve_level is None and build.resolve_level.value()==-1
+        assert build.snapshot.selection.mechanic_mode is None and build.mechanic_mode.currentData() is None
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale

@@ -58,7 +58,8 @@ def inspect_mechanics(index,hero,revision,projection,skills,cancelled):
                 modes if valid else None,"UNKNOWN_NO_VIRTUAL_MODE" if valid else "ANALYSIS_UNAVAILABLE"))
     supported=bool(len(options)>=2 and len(options)==len(mode_nodes) and not failed)
     status="ANALYSIS_PARTIAL" if failed else "OBSERVED" if evidence or conditions else "NOT_OBSERVED_IN_SUPPORTED_FIELDS"
-    return MechanicReport(hero,revision,status,tuple(evidence),tuple(options),tuple(conditions),mode_selection_supported=supported)
+    return MechanicReport(hero,revision,status,tuple(evidence),tuple(options),tuple(conditions),mode_selection_supported=supported,
+        state_application_status="VIRTUAL_SELECTION_AVAILABLE" if supported else "UNSUPPORTED_UNVERIFIED")
 
 def with_virtual_mode(report,selected):
     if selected is None:return report
