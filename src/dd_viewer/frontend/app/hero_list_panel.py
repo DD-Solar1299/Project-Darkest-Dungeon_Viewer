@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
+from dd_viewer.frontend.app.hero_image_preview import set_standing,header_label,standing_label
 
 class HeroListPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -194,8 +195,8 @@ class HeroListPanel(QWidget):
             self.shell.toggle_favorite(self.target(item))
 
     def render(self):
-        msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/이미지 미검증",
-                   "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/images unverified")
+        msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/Spine 미검증",
+                   "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/Spine unverified")
         if self.task_id is not None: msg+=" | "+self.t("조회 중","Loading")
         elif self.stale: msg+=" | "+self.t("조회 필요 / 이전 결과","Refresh required / historical results")
         elif self.page is not None:
@@ -220,7 +221,10 @@ class HeroListPanel(QWidget):
             c=item.candidate
             button=QPushButton((item.display_name or c.candidate_name).replace('&','&&')+"\n"+c.info_ref.source.value+"\n"+str(c.info_ref.source_id)[:8])
             button.setMinimumSize(145,110)
-            button.setToolTip(c.info_ref.path)
+            asset=item.images.standing if item.images else None
+            available=set_standing(button,asset,stale=self.stale)
+            status=asset.status if asset else 'UNKNOWN'
+            button.setToolTip(c.info_ref.path+' | Standing: '+status+('' if available else ' | Placeholder / Spine blocked'))
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
             card=QWidget()
             layout=QVBoxLayout(card)
@@ -255,6 +259,11 @@ class HeroListPanel(QWidget):
         dialog.setWindowTitle(self.t("영웅 파일 후보 상세","Hero file candidate detail"))
         dialog.resize(720,470)
         layout=QVBoxLayout(dialog)
+        images=item.images
+        image_row=QHBoxLayout()
+        image_row.addWidget(standing_label(images.standing if images else None,self.t('공통 대체 이미지 · Standing 없음 또는 렌더 차단','Placeholder · standing unavailable or rendering blocked')))
+        image_row.addWidget(header_label(images.guild_header if images else None,self.t('기본 배경 · Guild Header 미지원/누락','Default background · Guild Header unavailable')),1)
+        layout.addLayout(image_row)
         text=QPlainTextEdit()
         text.setReadOnly(True)
         lines=[item.display_name or c.candidate_name,item.identity_status,str(c.info_ref.source_id),c.info_ref.path,
@@ -271,6 +280,11 @@ class HeroListPanel(QWidget):
         for field in item.resistance_fields:
             values=" | ".join(" ".join(t.raw for t in x.values) for x in field.fields)
             lines.append(f"{field.name}: {values or '—'} ({field.status})")
+        if images is not None:
+            lines.append(f'Standing: {images.standing.status} | render: {images.render_status}')
+            lines.append(f'Guild Header: {images.guild_header.status}')
+            lines.append(self.t('Roster Portrait (Dropdown 전용, 목록/카드 이미지로 사용 안 함)','Roster Portrait (Dropdown only, not used in list/card)'))
+            lines.extend(f'{portrait.palette}: {portrait.status} | {portrait.ref.path if portrait.ref else "—"}' for portrait in images.roster)
         if item.registered_names:
             lines.append(self.t("사용자 등록 검색명: ","Registered search names: ")+ " / ".join(item.registered_names))
         lines.append(self.t("전용 Viewer/Copy: 후속 연동","Domain Viewer/Copy: pending integration"))

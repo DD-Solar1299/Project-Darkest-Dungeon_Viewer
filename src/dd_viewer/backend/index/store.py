@@ -700,6 +700,30 @@ class IndexStore:
         return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
 
 
+    def hero_image_inventory(self,info_ref):
+        info_ref.require_exact()
+        sid=str(info_ref.source_id)
+        state=self._db.execute("SELECT * FROM source_state WHERE source_id=?",(sid,)).fetchone()
+        if state is None or any(state[k] for k in ("stale","pending","retired")):
+            return (),False
+        row=self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?",(sid,info_ref.path)).fetchone()
+        if row is None or self._file_entry(row).ref!=info_ref:
+            return (),False
+        parent=info_ref.path.rsplit("/",1)[0]
+        key=parent.rsplit("/",1)[-1]
+        paths=(parent+"/"+key+"_standing.png",parent+"/"+key+"_guild_header.png",
+            *(parent+"/"+key+"_"+letter+"/"+key+"_portrait_roster.png" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+        rows=self._db.execute("SELECT * FROM files WHERE source_id=? AND path IN ("+
+            ",".join("?" for _ in paths)+") ORDER BY path",(sid,*paths)).fetchall()
+        items=[]
+        for row in rows:
+            entry=self._file_entry(row)
+            if entry.kind is not FileKind.RESOURCE:
+                continue
+            observed=self.resource_observation(entry.ref)
+            items.append((entry,observed[0] if observed is not None and not observed[2] else None))
+        return tuple(items),True
+
     def resource_observation(self, ref):
         ref.require_exact()
         row = self._db.execute("SELECT f.*,r.status AS resource_status,r.metadata AS resource_metadata,r.diagnostics AS resource_diagnostics "
