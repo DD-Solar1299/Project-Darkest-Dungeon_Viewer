@@ -335,6 +335,7 @@ class HeroBuildPanel(QWidget):
         self.expected=(ref,revision,selection)
         self.message='Loading exact Build snapshot'
         self.stale=True
+        self.refresh_description_hover()
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=SOURCE_TYPES,build_selection=selection),"build")
 
@@ -347,7 +348,7 @@ class HeroBuildPanel(QWidget):
         return None if self.resolve_level.value()<0 else self.resolve_level.value()
 
     def refresh_description_hover(self,*_):
-        if self.snapshot is None or not self.description_hover.isChecked():
+        if self.snapshot is None or self.stale or not self.description_hover.isChecked():
             tip=""
         else:
             lines=self.upgrade_info.toPlainText().splitlines()
