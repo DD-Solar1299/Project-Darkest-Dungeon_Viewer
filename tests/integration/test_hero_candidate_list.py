@@ -201,13 +201,15 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert "Max HP: 33" in build.panes["Base stats"].toPlainText()
         assert not build.preview.isEnabled() and all(not w.isEnabled() for w in build.pending_buttons)
         build.mode.setCurrentIndex(build.mode.findData("USER_PREVIEW"))
-        build.skill.setCurrentIndex(1)
+        hit=next(i for i in range(build.skill.count()) if build.skill.itemData(i) is not None and build.skill.itemData(i).data_id=='hit')
+        build.skill.setCurrentIndex(hit)
         assert build.preview.isEnabled()
         previous=build.snapshot
         build.preview.click()
         drain()
         assert build.snapshot.mode=="USER_PREVIEW" and build.snapshot.selection.skill is not None
         assert build.stat_table.rowCount()==16
+        assert build.skill.currentData()==build.snapshot.selection.skill and build.add_skill.isEnabled()
         build.add_skill.click()
         assert build.extra_skills.count()==1 and build.skill.currentData() is None
         heal=next(i for i in range(build.skill.count()) if build.skill.itemData(i) is not None and build.skill.itemData(i).data_id=="heal")

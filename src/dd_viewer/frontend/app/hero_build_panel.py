@@ -229,6 +229,11 @@ class HeroBuildPanel(QWidget):
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=(ref.source,),build_selection=selection),"build")
 
+    @staticmethod
+    def ref_index(combo,ref):
+        # QVariant equality for arbitrary Python DTOs is not reliable.
+        return next((i for i in range(combo.count()) if combo.itemData(i)==ref),0)
+
     def extra_refs(self):
         return tuple(self.extra_skills.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.extra_skills.count()))
 
@@ -327,10 +332,10 @@ class HeroBuildPanel(QWidget):
                 if level.record_ref is not None:
                     self.skill.addItem(f"{skill.kind} | {skill.data_id} | level {level.level}",level.record_ref)
         for w,ref in ((self.weapon,v.selection.weapon),(self.armour,v.selection.armour),(self.skill,v.selection.skill)):
-            w.setCurrentIndex(max(0,w.findData(ref)))
+            w.setCurrentIndex(self.ref_index(w,ref))
         self.extra_skills.clear()
         for ref in v.selection.extra_skills:
-            item=QListWidgetItem(self.skill.itemText(self.skill.findData(ref)))
+            item=QListWidgetItem(self.skill.itemText(self.ref_index(self.skill,ref)))
             item.setData(Qt.ItemDataRole.UserRole,ref)
             self.extra_skills.addItem(item)
         self.direct.setChecked(v.selection.direct_mode)
