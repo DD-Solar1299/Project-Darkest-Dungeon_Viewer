@@ -2016,6 +2016,6 @@ This section supersedes earlier **management status and current revision pointer
 | BL-R04 | PARTIAL_59_REFERENCES_LINKED | V1/V2 frozen clause-level revisions and detailed V2 definitions remain. |
 | BL-R05 | PARTIAL_HISTORICAL_SOURCE_EXCEPTION_CONTINUE | Historical 82 not verified; do not equate XREV or predecessor review to historical closure; independent design proceeds. |
 | BL-R06 | OPEN_SEPARATE_TECHNICAL_VERIFICATION | 7 technical risk categories and rights; actual Windows/DD1 tests NOT_RUN. |
-| BL-R07 | D05_INVENTORY_UPDATED_NOTION_READBACK_PENDING | Notion D-05 pointer/readback and final sync evidence; no full historical inventory sync claim. |
+| BL-R07 | SCOPED_V3_REVIEW_MANAGEMENT_SYNC_VERIFIED | [D-05 readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/37cd593307180dc1a65c8ae21e0bbf263064a8d7/docs/architecture/INV-FIX-12_V3_D05_Management_Sync_Check.json); no full historical inventory sync claim. |
 
-D-06 may proceed after scoped D-05 readback. No formal detailed baseline approval, historical issue closure or actual tests are asserted. V1/V2, RC2 and program code unchanged.
+D-05 scoped management readback verified; D-06 may proceed. No formal detailed baseline approval, historical issue closure or actual tests are asserted. V1/V2, RC2 and program code unchanged.
