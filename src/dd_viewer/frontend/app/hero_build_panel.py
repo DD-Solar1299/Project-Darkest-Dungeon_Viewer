@@ -1,10 +1,10 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QCheckBox,QListWidget,QListWidgetItem,QTableWidget,QTableWidgetItem,QHeaderView
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
-from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot
+from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot,StatOverride,STAT_SLOTS
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 
 class HeroBuildPanel(QWidget):
@@ -51,17 +51,48 @@ class HeroBuildPanel(QWidget):
         self.reset=QPushButton()
         for w in (self.mode,self.weapon,self.armour,self.skill,self.preview,self.reset):row.addWidget(w)
         layout.addLayout(row)
+        extra=QHBoxLayout()
+        self.add_skill=QPushButton("Add selected skill")
+        self.remove_skill=QPushButton("Remove selected")
+        self.extra_skills=QListWidget()
+        self.extra_skills.setMaximumHeight(95)
+        extra.addWidget(QLabel("Additional skills"))
+        extra.addWidget(self.extra_skills,1)
+        extra.addWidget(self.add_skill)
+        extra.addWidget(self.remove_skill)
+        layout.addLayout(extra)
+        self.direct=QCheckBox("Direct input mode (not calculated)")
+        self.clear_direct=QPushButton("Clear direct inputs / normal mode")
+        direct_row=QHBoxLayout()
+        direct_row.addWidget(self.direct)
+        direct_row.addWidget(self.clear_direct)
+        layout.addLayout(direct_row)
         self.tabs=QTabWidget()
         self.panes={}
-        for name in ("Base stats","Selected equipment","Skill","Final / validation"):
+        for name in ("Base stats","Selected equipment","Skill","Effects","Final / validation"):
             w=QPlainTextEdit()
             w.setReadOnly(True)
             self.panes[name]=w
             self.tabs.addTab(w,name)
+        self.stat_table=QTableWidget(len(STAT_SLOTS),5)
+        self.stat_table.setHorizontalHeaderLabels(["Stat / unit","Base raw","Selected equipment raw","Normal calculated","Direct input"])
+        self.stat_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.override_inputs={}
+        for row,(name,unit) in enumerate(STAT_SLOTS):
+            for column,value in enumerate((name+" / "+unit,"UNKNOWN","—","UNKNOWN")):
+                item=QTableWidgetItem(value)
+                item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                self.stat_table.setItem(row,column,item)
+            field=QLineEdit()
+            field.setMaxLength(49 if unit=="range" else 24)
+            field.setPlaceholderText("min max" if unit=="range" else ("percentage points" if unit=="percent" else "integer"))
+            self.stat_table.setCellWidget(row,4,field)
+            self.override_inputs[name]=field
+        self.tabs.insertTab(0,self.stat_table,"Stats / Resistances 8+8")
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
-        for name in ("Trinkets / Sets","Quirks / Disease","Direct override","Save / Share","Compare","Send to Viewer"):
+        for name in ("Trinkets / Sets","Quirks / Disease","Save / Share","Compare","Send to Viewer"):
             w=QPushButton(name)
             w.setEnabled(False)
             w.setToolTip("Pending verified rules or app Build persistence contract")
@@ -77,6 +108,12 @@ class HeroBuildPanel(QWidget):
         self.open.clicked.connect(self.open_selected)
         self.mode.currentIndexChanged.connect(self.update_buttons)
         for w in (self.weapon,self.armour,self.skill):w.currentIndexChanged.connect(self.update_buttons)
+        self.add_skill.clicked.connect(self.add_extra)
+        self.remove_skill.clicked.connect(self.remove_extra)
+        self.extra_skills.itemSelectionChanged.connect(self.update_buttons)
+        self.direct.toggled.connect(self.update_buttons)
+        self.clear_direct.clicked.connect(self.reset_direct)
+        for field in self.override_inputs.values():field.textChanged.connect(self.update_buttons)
         self.preview.clicked.connect(self.preview_selection)
         self.reset.clicked.connect(self.reset_base)
         bridge.event.connect(self.update_buttons)
@@ -123,6 +160,11 @@ class HeroBuildPanel(QWidget):
         self.snapshot=None
         self.message=reason
         for pane in self.panes.values():pane.clear()
+        self.extra_skills.clear()
+        self.direct.setChecked(False)
+        for row,(name,_) in enumerate(STAT_SLOTS):
+            for col in (1,2,3):self.stat_table.item(row,col).setText('UNKNOWN')
+            self.override_inputs[name].clear()
         for w in (self.weapon,self.armour,self.skill):
             w.blockSignals(True)
             w.clear()
@@ -140,11 +182,18 @@ class HeroBuildPanel(QWidget):
         user=valid and self.mode.currentData()=="USER_PREVIEW"
         for w in (self.weapon,self.armour,self.skill,self.preview):w.setEnabled(user)
         self.reset.setEnabled(valid)
+        self.extra_skills.setEnabled(user)
+        self.add_skill.setEnabled(user and self.skill.currentData() is not None and self.extra_skills.count()<127)
+        self.remove_skill.setEnabled(user and self.extra_skills.currentRow()>=0)
+        self.direct.setEnabled(user)
+        self.clear_direct.setEnabled(user and (self.direct.isChecked() or self.snapshot.selection.direct_mode))
+        for field in self.override_inputs.values():field.setEnabled(user and self.direct.isChecked())
         pending=False
         if valid:
             sel=self.snapshot.selection
             pending=(self.mode.currentData()!=self.snapshot.mode or
-                (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData())!=(sel.weapon,sel.armour,sel.skill))
+                (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData(),self.extra_refs(),self.direct.isChecked())!=(sel.weapon,sel.armour,sel.skill,sel.extra_skills,sel.direct_mode)
+                or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/저장/Save 차단",
             "READ ONLY original · virtual selection preview · calculation/save blocked")+
             (" | unapplied selection" if pending else "")+(" | "+self.message if self.message else ""))
@@ -180,11 +229,46 @@ class HeroBuildPanel(QWidget):
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
             hero_language=self.language(),source_types=(ref.source,),build_selection=selection),"build")
 
+    def extra_refs(self):
+        return tuple(self.extra_skills.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.extra_skills.count()))
+
+    def add_extra(self):
+        ref=self.skill.currentData()
+        if not self.add_skill.isEnabled() or ref is None:return
+        if any((r.entity_type,r.data_id)==(ref.entity_type,ref.data_id) for r in self.extra_refs()):
+            self.message="One selected level per skill identity"
+            self.update_buttons()
+            return
+        item=QListWidgetItem(self.skill.currentText())
+        item.setData(Qt.ItemDataRole.UserRole,ref)
+        self.extra_skills.addItem(item)
+        self.skill.setCurrentIndex(0)
+        self.update_buttons()
+
+    def remove_extra(self):
+        row=self.extra_skills.currentRow()
+        if self.remove_skill.isEnabled() and row>=0:self.extra_skills.takeItem(row)
+        self.update_buttons()
+
+    def reset_direct(self):
+        if not self.clear_direct.isEnabled():return
+        self.direct.setChecked(False)
+        for field in self.override_inputs.values():field.clear()
+        self.preview_selection()
+
     def preview_selection(self):
         if self.preview.isEnabled():
             self.generation+=1
-            self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision,
-                BuildSelection(self.generation,self.weapon.currentData(),self.armour.currentData(),self.skill.currentData()))
+            try:
+                overrides=tuple(StatOverride(name,tuple(self.override_inputs[name].text().split()))
+                    for name,_ in STAT_SLOTS if self.direct.isChecked() and self.override_inputs[name].text().strip())
+                selection=BuildSelection(self.generation,self.weapon.currentData(),self.armour.currentData(),
+                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides)
+            except ValueError as exc:
+                self.message=str(exc)
+                self.update_buttons()
+                return
+            self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision,selection)
 
     def reset_base(self):
         if self.reset.isEnabled():self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision)
@@ -244,6 +328,21 @@ class HeroBuildPanel(QWidget):
                     self.skill.addItem(f"{skill.kind} | {skill.data_id} | level {level.level}",level.record_ref)
         for w,ref in ((self.weapon,v.selection.weapon),(self.armour,v.selection.armour),(self.skill,v.selection.skill)):
             w.setCurrentIndex(max(0,w.findData(ref)))
+        self.extra_skills.clear()
+        for ref in v.selection.extra_skills:
+            item=QListWidgetItem(self.skill.itemText(self.skill.findData(ref)))
+            item.setData(Qt.ItemDataRole.UserRole,ref)
+            self.extra_skills.addItem(item)
+        self.direct.setChecked(v.selection.direct_mode)
+        for row,stat in enumerate(v.stats):
+            source='\n'.join(f"{label}: {' / '.join(vals) if vals else '—'} [{status}]" for label,field,vals,unit,status in stat.base_fields)
+            selected='\n'.join(f"{x.ref.data_id} .{x.observation.name}: {' / '.join(t.raw for field in x.observation.fields for t in field.values) or '—'} [{x.observation.status}]" for x in stat.selected_equipment)
+            for col,val in ((1,source or 'UNKNOWN'),(2,selected or '—'),(3,'UNKNOWN / '+stat.normal_status)):
+                item=self.stat_table.item(row,col)
+                item.setText(val)
+                item.setToolTip(val)
+            self.override_inputs[stat.name].setText(' '.join(stat.direct_values or ()))
+        self.stat_table.resizeRowsToContents()
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(False)
         rows=["Rank-zero source observations (not final stats)"]
         rows.extend(f"{label}: {' / '.join(vals) or 'UNKNOWN'} | {field} | {unit} | {status}" for label,field,vals,unit,status in v.base_stat_fields)
@@ -254,14 +353,21 @@ class HeroBuildPanel(QWidget):
             rows.append(f"{opt.ref.data_id} | {opt.ref.record_id} | {opt.file_ref.path}:{opt.line}")
             rows.extend(f".{value.name}: {' / '.join(t.raw for field in value.fields for t in field.values) or '—'} | {value.status}" for value in opt.values)
         self.panes["Selected equipment"].setPlainText("\n".join(rows))
-        rows=["Single selected skill inspection, not a validated equipped loadout"]
+        rows=["Selected skill references, not a validated equipped loadout; conditions are raw evidence"]
         for skill in v.skills:
             for level in skill.levels:
-                if level.record_ref is None or level.record_ref!=v.selection.skill:continue
+                if level.record_ref is None or level.record_ref not in v.selection.skill_refs:continue
                 rows.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
                 for key,obs in (('Launch',level.launch),('Target',level.target)):
                     rows.append(f'{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection}')
-                rows.extend(f".{field.name} {' '.join(t.raw for t in field.values)}" for field in level.node.fields)
+                rows.extend(f".{field.name} {' '.join(t.raw for t in field.values)} | {level.info_ref.path}:{field.line}:{field.column}" for field in level.node.fields)
                 rows.extend(f"{e.edge.target_data_id}: {e.edge.resolution.value}" for e in level.effects)
         self.panes["Skill"].setPlainText("\n".join(rows))
-        self.panes["Final / validation"].setPlainText("Final stats: UNKNOWN\nExecution: BLOCKED\n"+"\n".join(v.blockers))
+        effects=["Active effects: "+v.active_effects_status,"Potential references: "+v.effect_coverage]
+        for item in v.potential_effects:
+            edge=item.relation.edge
+            effects.append(f"{item.skill_ref.data_id} | {item.skill_ref.record_id} → {edge.target_data_id} | {edge.resolution.value} | {item.application_status} | {edge.evidence.file_ref.path}:{edge.evidence.span}")
+        self.panes["Effects"].setPlainText("\n".join(effects))
+        final=["Final stats: UNKNOWN","Execution: BLOCKED","Calculation mode: "+("DIRECT_INPUT" if v.selection.direct_mode else "NORMAL")]
+        final.extend(f"{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else '—'}" for stat in v.stats)
+        self.panes["Final / validation"].setPlainText("\n".join((*final,*v.blockers)))
