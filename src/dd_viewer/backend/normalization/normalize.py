@@ -21,6 +21,9 @@ def _evidence(result, token):
 def normalize(result):
     if result.status is not ParseStatus.OK:
         return NormalizationReport((), ("parse not complete; previous records must be retained",), False)
+    if result.kind in (FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY):
+        from dd_viewer.backend.normalization.build_modifiers import normalize_modifiers
+        return normalize_modifiers(result)
     if result.kind is FileKind.BUFF:
         return _buffs(result)
     if result.kind is FileKind.UPGRADE:

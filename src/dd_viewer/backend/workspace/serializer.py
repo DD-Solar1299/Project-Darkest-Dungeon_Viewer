@@ -16,7 +16,7 @@ from dd_viewer.shared.models.serialization import TokenEdit,FileInspection
 from dd_viewer.shared.models.validation import RuleVerification
 
 DARKEST=frozenset((FileKind.HERO_INFO,FileKind.HERO_ART,FileKind.EFFECT,FileKind.DARKEST))
-JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.JSON))
+JSON_KINDS=frozenset((FileKind.BUFF,FileKind.UPGRADE,FileKind.TRINKET,FileKind.TRINKET_SET,FileKind.QUIRK_LIBRARY,FileKind.JSON))
 XML_KINDS=frozenset((FileKind.XML,FileKind.MOD_METADATA))
 TEXT=DARKEST|JSON_KINDS|XML_KINDS
 MAX_BYTES=8*1024*1024

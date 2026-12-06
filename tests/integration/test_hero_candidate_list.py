@@ -64,6 +64,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         skin=folder/("alpha_"+letter)
         skin.mkdir()
         (skin/"alpha_portrait_roster.png").write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b""))
+    (root/"trinkets").mkdir()
+    (root/"trinkets"/"alpha.entries.trinkets.json").write_text('{"entries":[{"id":"token","hero_class_requirements":["alpha"],"buffs":[]}]}',encoding="utf-8")
     def factory():
         s=create_read_session()
         def run(c): return s.execute(c,lambda:False)
@@ -230,6 +232,27 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert not build.snapshot.selection.direct_mode and len(build.snapshot.selection.skill_refs)==2
         assert all(x.direct_values is None for x in build.snapshot.stats)
+        build.mod_load.click()
+        drain()
+        assert build.mod_page is not None and len(build.mod_page.items)==1
+        build.mod_choices.setCurrentIndex(1)
+        assert build.mod_add.isEnabled()
+        build.mod_add.click()
+        build.preview.click()
+        drain()
+        obs=build.snapshot.modifier_observations[0]
+        assert obs.ref.data_id=="token" and "CLASS_ID_MATCH" in obs.conditions
+        assert obs.status=="SELECTED_NOT_APPLIED" and not build.snapshot.execution_allowed
+        assert build.mod_selected.count()==1
+        build.mod_links.setCurrentIndex(1)
+        build.mod_open.click()
+        drain()
+        assert "alpha.entries.trinkets.json" in build.mod_detail.toPlainText()
+        build.mod_selected.setCurrentRow(0)
+        build.mod_remove.click()
+        build.preview.click()
+        drain()
+        assert not build.snapshot.selection.modifiers and not build.snapshot.modifier_observations
         assert previous.mode=="BASE" and previous.selection.skill is None
         assert not build.snapshot.execution_allowed and "UNKNOWN" in build.panes["Final / validation"].toPlainText()
         build.reset.click()
