@@ -152,15 +152,21 @@ class LocalReadSession:
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
                 ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
                 if op is ReadOperation.HERO_BUILD:
-                    method=self._viewer.check_hero_build if command.build_check else self._viewer.get_hero_build
-                    result=method(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
-                        language=command.hero_language,reference=command.hero_reference_language,selection=command.build_selection,cancelled=cancelled)
+                    if command.build_compare is not None:
+                        result=self._viewer.compare_hero_build(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
+                            language=command.hero_language,reference=command.hero_reference_language,comparison=command.build_compare,cancelled=cancelled)
+                    else:
+                        method=self._viewer.check_hero_build if command.build_check else self._viewer.get_hero_build
+                        result=method(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision,
+                            language=command.hero_language,reference=command.hero_reference_language,selection=command.build_selection,cancelled=cancelled)
                 elif op is ReadOperation.HERO_FILE:
                     result=self._viewer.get_hero_file(command.record_ref,command.hero_file,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
                 elif op is ReadOperation.HERO_DETAIL:
                     result=self._viewer.get_static_hero(command.record_ref,allowed_sources=ids,
                         expected_index_revision=command.expected_index_revision,language=command.hero_language,
                         reference=command.hero_reference_language,scopes=tuple(s for s in scopes if s.ref.source_id in ids and self._states.get(s.ref.source_id)=="READY"),cancelled=cancelled)
+                    if command.build_handoff is not None and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
+                        result=self._viewer.attach_build_handoff(result,command.build_handoff,allowed_sources=ids,language=command.hero_language,reference=command.hero_reference_language,cancelled=cancelled)
                 elif op is ReadOperation.DETAIL:
                     result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
                 else:
