@@ -6,6 +6,8 @@ Trusted callbacks model A13 coordination and A14/A04 results only. No UI/MCP
 or bootstrap wiring. Never instantiate as a production storage adapter.
 """
 from dataclasses import replace
+from dd_viewer.backend.workspace.recovery import RecoveryMixin
+from dd_viewer.shared.models.recovery import BackupPolicy
 from threading import RLock,get_ident
 from uuid import uuid4
 from dd_viewer.shared.models.identity import require_uuid,require_revision,require_text
@@ -27,7 +29,7 @@ class RecoveryRequired(RuntimeError):
     pass
 
 
-class MemoryTransactionStore:
+class MemoryTransactionStore(RecoveryMixin):
     def __init__(self):
         self._lock=RLock()
         self._writers={}
@@ -38,6 +40,7 @@ class MemoryTransactionStore:
         self._journal={}
         self._operations={}
         self._recovery=set()
+        self._init_recovery()
 
     def _verified(self,pointer):
         snapshot=self._snapshots.get(pointer.ref)
@@ -155,7 +158,7 @@ class MemoryTransactionStore:
             validation_report_id=report_id if report_id is not None else prior.validation_report_id,reason=reason)
 
     def commit(self,draft,context,*,index_revision,ruleset_version,authorize,confirm,validate,observe_context,
-               refresh,cancelled=lambda:False,checkpoint=lambda *_:None):
+               refresh,cancelled=lambda:False,checkpoint=lambda *_:None,backup_policy=BackupPolicy()):
         """Execute one synthetic transaction. Callbacks trusted, not DTO flags.
         authorize(context), confirm(plan,context) -> True; validate(snapshot,ctx)
         -> trusted ValidationReport. observe_context() -> (index_revision,ruleset_version).
@@ -172,8 +175,12 @@ class MemoryTransactionStore:
         require_text(ruleset_version,"ruleset version")
         if not all(callable(f) for f in (authorize,confirm,validate,observe_context,refresh,cancelled,checkpoint)):
             raise TypeError("trusted composition required")
-        signature=(context,draft.fingerprint,index_revision,ruleset_version)
+        if not isinstance(backup_policy,BackupPolicy):
+            raise TypeError("typed backup policy required")
+        signature=(context,draft.fingerprint,index_revision,ruleset_version,backup_policy)
         with self._lock:
+            if context.operation_id in self._retry_operations:
+                raise ValueError("operation already used for index retry")
             prior=self._operations.get(context.operation_id)
             if prior is not None:
                 if prior[0]!=signature:
@@ -240,6 +247,8 @@ class MemoryTransactionStore:
             recheck()
             with self._lock:
                 self._change(plan,JournalState.PREPARED,report_id=report.report_id)
+                if old is not None and backup_policy.enabled:
+                    self._backup_refs.setdefault(uid,set()).add(old.ref)
             checkpoint(JournalState.PREPARED,plan)
             recheck()
             with self._lock:
@@ -261,6 +270,8 @@ class MemoryTransactionStore:
                 self._verified(pointer)
                 self._change(plan,JournalState.COMMITTED)
                 confirmed_commit=True
+                self._retain_backups(uid,backup_policy)
+                self._cleanup_frozen(draft)
             try:
                 checkpoint(JournalState.COMMITTED,plan)
                 ready=refresh(pointer) is True
