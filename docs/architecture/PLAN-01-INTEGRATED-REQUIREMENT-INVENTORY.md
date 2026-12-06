@@ -2293,3 +2293,27 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | V3-NAV-014 | R001 | R002-REVIEW | INV-FIX-06-12_V3_NAV_Review_Revision.json#/requirements/13 | CONDITIONAL_PLANNING_BASELINE_PINNED |
 | V3-NAV-015 | R001 | R002-REVIEW | INV-FIX-06-12_V3_NAV_Review_Revision.json#/requirements/14 | CONDITIONAL_PLANNING_BASELINE_PINNED |
 | V3-NAV-016 | R001 | R002-REVIEW | INV-FIX-06-12_V3_NAV_Review_Revision.json#/requirements/15 | CONDITIONAL_PLANNING_BASELINE_PINNED |
+
+### Phase E-02 — conditional AC/TV contract adoption (2026-12-06)
+
+- User direction: proceed with E-02 detailed reconciliation and adoption. [Immutable AC/TV adoption change set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7abf98490eb8c518b6eecf7ffb74ada367bbe313/docs/architecture/INV-FIX-14_V3_E02_AC_TV_Contract_Adoption.json) — blob `1f835506dae86813506695b32423a0974f460d4e`. Formal contract R001 for 359 AC and 135 active TV candidates, plus 1 deferred TV definition pinned without activation. Source review text and E-01 pointers retained. Contract adoption is for conditional planning, not original-source equivalence, implementation approval, or product acceptance.
+- 539 historical edges: 362 direct, 60 conditional, 91 historical parent references, 24 contextual, 2 deferred. Reciprocal domain roles checked; 16 inherited gate definitions inspected; 65 AC depend on inherited parent gates rather than active domain TV. Current parent review references 740 AC-side and 242 TV-side, distinct from historical 91 edges; no blanket blocking or test-result reuse. All 14 supplemental conditions retained.
+- COM 10 AC use inherited affected-capability blocking policy; 72 TV grouped expected texts require fixture decomposition in Plan/Tasks. 63 active AC-scoped expected arrays checked; PH-TV15 retains deferred empty expected array and zero active references. Rights and seven risk categories OPEN; all execution NOT_RUN. Historical reconstructed source correspondence remains unverified; 82 issue recovery exception and 16 insufficient individual relations unchanged.
+- BL-R03 conditional contract adoption complete; historical correspondence and Plan/Verify remain open. BL-G07 conditional planning contracts adopted, not product acceptance. Next independent work BL-R04 (V1/V2 clause revision pins; V2 54 IDs and 5 templates detailed definition reconciliation). V1 first; actual V2/V3 Plan start and implementation separately authorized. No change to RC2, Review source snapshots, or code.
+
+| Domain | AC R001 | TV R001 (includes deferred) | AC parent-only |
+| --- | ---: | ---: | ---: |
+| COM | 10 | 0 | 10 |
+| MA | 13 | 0 | 13 |
+| DRE | 16 | 0 | 16 |
+| GSE | 18 | 0 | 18 |
+| MTL | 28 | 10 | 2 |
+| CS | 28 | 14 | 0 |
+| BA | 30 | 14 | 1 |
+| AMM | 34 | 16 | 2 |
+| BAA | 40 | 18 | 2 |
+| AL | 42 | 18 | 1 |
+| PH | 38 | 18 | 0 |
+| PERF | 36 | 18 | 0 |
+| NAV | 26 | 10 | 0 |
+| Total | 359 | 136 | 65 |
