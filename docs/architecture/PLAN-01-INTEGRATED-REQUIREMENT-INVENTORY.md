@@ -1877,3 +1877,30 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-PERF-022 | R001-REVIEW | P0 | V3-PERF-AC32, V3-PERF-AC33, V3-PERF-AC35 | REVIEW |
 | V3-PERF-023 | R001-REVIEW | P1 | V3-PERF-AC34, V3-PERF-AC35 | REVIEW |
 | V3-PERF-024 | R001-REVIEW | P1 | V3-PERF-AC36 | REVIEW |
+
+### Phase C — NAV review revisions (2026-12-06)
+
+- [NAV Review](https://app.notion.com/p/42ec68f5db4c8129ae7bdd2addd4d5ce), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a3ba13e63d3b202b498327442f4fa514e0607533/docs/architecture/INV-FIX-06-12_V3_NAV_Review_Revision.json) — blob `c4155f58e69cd8eef674f4547cf5a0e765d40b93`.
+- 16 requirements, 26 AC, 10 TV; 31 legacy references, 48 COM, 23 cross-domain references. ID and reciprocal checks PASS; RC2 conditions and priorities preserved. R001-REVIEW reconstructed, not original recovery or semantic equivalence.
+- CL-V3-06/08, V2 CL-02/06, PLAN-05-04 retained. V1 9/51, V2 9/49, V3 10/57; seven research submenus plus batch adjustment; play history inside Report. Exact approved research labels/order not recovered; candidate reconstruction only. Route IDs and physical UI remain Plan. FAV-004 intentional gap; no duplicate editor or write permission by navigation.
+- 27 historical TV edges: 26 ordinary active, 1 contextual (AC13/TV01). Product tests NOT_RUN, existing risks OPEN, 82 issue closures pending.
+- Cumulative Review registration: 259/259 requirements, 359/359 AC, 136/136 TV (including deferred definitions). Next: cross-snapshot completeness and unresolved closure audit; no automatic Confirmed status or implementation approval.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-NAV-001 | R001-REVIEW | P0 | V3-NAV-AC01, V3-NAV-AC02 | REVIEW |
+| V3-NAV-002 | R001-REVIEW | P0 | V3-NAV-AC03, V3-NAV-AC04 | REVIEW |
+| V3-NAV-003 | R001-REVIEW | P0 | V3-NAV-AC03, V3-NAV-AC05 | REVIEW |
+| V3-NAV-004 | R001-REVIEW | P0 | V3-NAV-AC06, V3-NAV-AC07 | REVIEW |
+| V3-NAV-005 | R001-REVIEW | P0 | V3-NAV-AC08, V3-NAV-AC09 | REVIEW |
+| V3-NAV-006 | R001-REVIEW | P0 | V3-NAV-AC10 | REVIEW |
+| V3-NAV-007 | R001-REVIEW | P0 | V3-NAV-AC11 | REVIEW |
+| V3-NAV-008 | R001-REVIEW | P1 | V3-NAV-AC12, V3-NAV-AC13 | REVIEW |
+| V3-NAV-009 | R001-REVIEW | P0 | V3-NAV-AC14, V3-NAV-AC15, V3-NAV-AC16 | REVIEW |
+| V3-NAV-010 | R001-REVIEW | P0 | V3-NAV-AC17, V3-NAV-AC18 | REVIEW |
+| V3-NAV-011 | R001-REVIEW | P0 | V3-NAV-AC19, V3-NAV-AC20 | REVIEW |
+| V3-NAV-012 | R001-REVIEW | P1 | V3-NAV-AC21 | REVIEW |
+| V3-NAV-013 | R001-REVIEW | P0 | V3-NAV-AC02, V3-NAV-AC22, V3-NAV-AC23 | REVIEW |
+| V3-NAV-014 | R001-REVIEW | P0 | V3-NAV-AC24 | REVIEW |
+| V3-NAV-015 | R001-REVIEW | P1 | V3-NAV-AC25 | REVIEW |
+| V3-NAV-016 | R001-REVIEW | P0 | V3-NAV-AC26 | REVIEW |
