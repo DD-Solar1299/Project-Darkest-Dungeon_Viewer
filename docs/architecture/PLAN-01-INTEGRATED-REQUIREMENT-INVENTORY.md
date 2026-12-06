@@ -1731,3 +1731,40 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-AMM-022 | R001-REVIEW | P1 | V3-AMM-AC22, V3-AMM-AC33 | REVIEW |
 | V3-AMM-023 | R001-REVIEW | P0 | V3-AMM-AC23, V3-AMM-AC34 | REVIEW |
 | V3-AMM-024 | R001-REVIEW | P1 | V3-AMM-AC24, V3-AMM-AC34 | REVIEW |
+
+### Phase C — BAA review revisions (2026-12-06)
+
+- [BAA Review](https://app.notion.com/p/42ec68f5db4c8173b0e0d7ee82fd5910), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/40a1d00e8a3cc4de00b440f5ab267973ad5470e2/docs/architecture/INV-FIX-06-12_V3_BAA_Review_Revision.json) — blob `18c61b08b11e925624ea98a08b5eb91aaa7c6f45`.
+- 26 requirements, 40 AC, 18 TV; 47 legacy, 81 COM, 41 cross-domain contract references; ID and reciprocal checks PASS. Existing IDs and working priorities retained; reconstructed Review revisions, no new functional IDs.
+- CL-V3-02/03 and V2 CL-02/03/06 preserved; Dry Run, validation, explicit revision-bound approval, WorkspaceService application distinct. No silent exclusion; explicit exclusion requires updated plan and review. A0–A5 independent authorization, protected sources/Save RO, A4/A5 separate approval. SAVE_BLOCK/EXPORT_BLOCK distinct, safe incomplete draft permitted subject to safe storage; recovery failure blocks further writes. No scheduled/resident/unattended changes. Shared Loot editor/new table details deferred.
+- 54 historical TV edges preserved: 42 ordinary active, 9 conditional active, 3 contextual (AC17/TV12, AC26/TV16 and TV17). Preset and result storage/transfer independently verified; product tests NOT_RUN, rights OPEN. Original 82 issue closures pending.
+- Cumulative Review registration: 167/259 requirements, 217/359 AC, 72/136 TV. Next: AL.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-BAA-001 | R001-REVIEW | P0 | V3-BAA-AC01, V3-BAA-AC27 | REVIEW |
+| V3-BAA-002 | R001-REVIEW | P0 | V3-BAA-AC02, V3-BAA-AC27 | REVIEW |
+| V3-BAA-003 | R001-REVIEW | P0 | V3-BAA-AC03, V3-BAA-AC28 | REVIEW |
+| V3-BAA-004 | R001-REVIEW | P0 | V3-BAA-AC04, V3-BAA-AC28 | REVIEW |
+| V3-BAA-005 | R001-REVIEW | P1 | V3-BAA-AC05, V3-BAA-AC29 | REVIEW |
+| V3-BAA-006 | R001-REVIEW | P1 | V3-BAA-AC06 | REVIEW |
+| V3-BAA-007 | R001-REVIEW | P1 | V3-BAA-AC07, V3-BAA-AC29 | REVIEW |
+| V3-BAA-008 | R001-REVIEW | P1 | V3-BAA-AC08, V3-BAA-AC30 | REVIEW |
+| V3-BAA-009 | R001-REVIEW | P0 | V3-BAA-AC09, V3-BAA-AC30 | REVIEW |
+| V3-BAA-010 | R001-REVIEW | P1 | V3-BAA-AC10, V3-BAA-AC31 | REVIEW |
+| V3-BAA-011 | R001-REVIEW | P1 | V3-BAA-AC11, V3-BAA-AC31 | REVIEW |
+| V3-BAA-012 | R001-REVIEW | P1 | V3-BAA-AC12, V3-BAA-AC32 | REVIEW |
+| V3-BAA-013 | R001-REVIEW | P2 | V3-BAA-AC13, V3-BAA-AC33 | REVIEW |
+| V3-BAA-014 | R001-REVIEW | P1 | V3-BAA-AC14, V3-BAA-AC32 | REVIEW |
+| V3-BAA-015 | R001-REVIEW | P1 | V3-BAA-AC15, V3-BAA-AC34 | REVIEW |
+| V3-BAA-016 | R001-REVIEW | P1 | V3-BAA-AC16, V3-BAA-AC34 | REVIEW |
+| V3-BAA-017 | R001-REVIEW | P0 | V3-BAA-AC17, V3-BAA-AC35 | REVIEW |
+| V3-BAA-018 | R001-REVIEW | P0 | V3-BAA-AC18, V3-BAA-AC33, V3-BAA-AC36 | REVIEW |
+| V3-BAA-019 | R001-REVIEW | P0 | V3-BAA-AC19, V3-BAA-AC36 | REVIEW |
+| V3-BAA-020 | R001-REVIEW | P0 | V3-BAA-AC20, V3-BAA-AC37 | REVIEW |
+| V3-BAA-021 | R001-REVIEW | P0 | V3-BAA-AC21, V3-BAA-AC38 | REVIEW |
+| V3-BAA-022 | R001-REVIEW | P0 | V3-BAA-AC22, V3-BAA-AC38 | REVIEW |
+| V3-BAA-023 | R001-REVIEW | P0 | V3-BAA-AC23, V3-BAA-AC39 | REVIEW |
+| V3-BAA-024 | R001-REVIEW | P1 | V3-BAA-AC24, V3-BAA-AC35 | REVIEW |
+| V3-BAA-025 | R001-REVIEW | P0 | V3-BAA-AC25, V3-BAA-AC37, V3-BAA-AC40 | REVIEW |
+| V3-BAA-026 | R001-REVIEW | P1 | V3-BAA-AC26, V3-BAA-AC40 | REVIEW |
