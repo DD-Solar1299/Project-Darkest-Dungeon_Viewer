@@ -3677,3 +3677,23 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 ### CR-V4-THM-001 R002 management synchronization closed
 
 [Readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4cd750144e11d30780be3d61addc2354ec7a551a/docs/architecture/INV-V4-CR-THM-001_R002_Sync_Check.json) — blob `ebb2e9924f062812333c527de144f3ed47391353`. Notion 9/9 pages approval marker and immutable change link present, six REQ/AC supplements and ten TV scenario mappings match; prior Master content preserved. CLOSED_MANAGEMENT_SYNC; frozen V4 v1.0 + R002 overlay, 96/96/40 unchanged. Actual package acquisition and tests NOT_RUN; seven technical risks/rights OPEN. V1–V3 unchanged; V4 Plan/implementation separate. No code/main changes.
+
+
+### CR-V4-CM-001 R002 — approved cinematic and memoir amendments (2026-12-06 KST)
+
+[Immutable CM R002 Change Set](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f552be02ec220241600b85695e4d52f125885fd3/docs/architecture/INV-V4-CR-CM-001_R002_Change_Set.json) — blob `168f3882989b6d4d3e7158d3e8245e15457f3794`; decision V4-CR-CM-APPROVE-20261206. [Notion CR](https://app.notion.com/p/42ec68f5db4c81519ebbd2093daad672). Effective V4 = frozen v1.0 R001 + prior THM R002 + disjoint CM R002 overlay. STY-002 scene composition and STY-005 research/planning and support classification only. Both retain P0 and D/G dispositions respectively. Original definitions and AC preserved; total eight REQ/AC revised across both changes, 96 REQ / 96 AC / 40 TV unchanged, zero new formal IDs. No overlap with prior THM R002; existing 407 reference candidates and 277 AC–TV role edges remain unchanged. 89 additional reference occurrences / 48 unique IDs checked, no missing IDs. Six CM-E2E and seven CT scenarios are conditional/contextual refinements, not new AC/TV IDs. BM12 Lore Video is a separate special technique benchmark, public description only, actual package unacquired. Actual cinematic registration, engine triggering, unlock/replay/persistence not verified; no new video engine, editor/encoder, runtime or Save variables. Existing ownership, Workspace, Export and rights/technical gates remain. Product tests NOT_RUN, V1–V3 unchanged, V1 first, V4 Plan/implementation separate. No code/main changes. Final synchronization readback separate.
+
+| Change | Existing REQ | Revision | Existing AC | Priority | Scope |
+| --- | --- | --- | --- | --- | --- |
+| C01 | V4-STY-002 | R002 | V4-STY-AC02 R002 | P0 | APPROVED_BOUNDED_SCENE_COMPOSITION |
+| C02 | V4-STY-005 | R002 | V4-STY-AC05 R002 | P0 | APPROVED_RESEARCH_AND_SUPPORT_CLASSIFICATION_ONLY |
+
+| Scenario | Existing TV reference candidates | Execution |
+| --- | --- | --- |
+| CT01 | V4-THM-TV01, V4-THM-TV02, V4-STY-TV04 | NOT_RUN |
+| CT02 | V4-STY-TV01, V4-STY-TV04, V4-STY-TV05, V4-DUN-TV01, V4-DUN-TV03 | NOT_RUN |
+| CT03 | V4-THM-TV02, V4-THM-TV03, V4-THM-TV05, V4-STY-TV04 | NOT_RUN |
+| CT04 | V4-STY-TV01, V4-STY-TV02, V4-STY-TV04, V4-DUN-TV01, V4-THM-TV01 | NOT_RUN |
+| CT05 | V4-STY-TV02, V4-SYS-TV01, V4-DUN-TV04 | NOT_RUN |
+| CT06 | V4-THM-TV02, V4-THM-TV04, V4-DUN-TV06 | NOT_RUN |
+| CT07 | V4-THM-TV04, V4-THM-TV05, V4-SYS-TV06, V4-DUN-TV06 | NOT_RUN |
