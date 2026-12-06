@@ -65,23 +65,30 @@ class LocalizationService:
             value=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=skill.data_id)
         return value,snapshot.index_revision,key
 
-    def hero_text_candidates(self,record,*,selected,reference=None,cancelled=lambda:False):
+    def hero_text_candidates(self,record,*,selected,reference=None,claims=(),cancelled=lambda:False):
         """Literal class-token candidate discovery, not verified dialogue grammar.
         Preserve duplicates/occurrences and exact source; never guess category or ownership.
         """
         import re
-        from dd_viewer.shared.models.hero_codex import CodexTextCandidate
+        from dd_viewer.shared.models.hero_codex import CodexTextCandidate,CodexKeyClaim
         if record.ref.entity_type!="hero_class" or record.parsed_data.get("class_identity")!="DOCUMENTED_PATH_WITH_INDEX":
             raise ValueError("exact hero binding required")
         snapshot=self._index.localization_snapshot(record.ref.source_id)
         if snapshot.stale:return (), "ANALYSIS_UNAVAILABLE",False,snapshot.index_revision
         pattern=re.compile(r"(?:^|[_.-])"+re.escape(record.ref.data_id)+r"(?:$|[_.-])")
-        keys=set()
-        truncated=False
+        if any(not isinstance(c,CodexKeyClaim) or c.origin_ref.source_id!=record.ref.source_id
+               or c.file_ref not in record.related_files or c.field!="bark_override_id" for c in claims):
+            raise ValueError("exact hero-local key claim required")
+        by_key={}
+        for claim in claims:
+            by_key.setdefault(claim.key,[]).append(claim)
+        prefix=record.ref.data_id+"+"
+        keys=set(by_key)
+        truncated=len(keys)>200
         for report in snapshot.reports:
             for entry in report.entries:
                 if cancelled():raise InterruptedError()
-                if pattern.search(entry.key) and entry.key!=record.parsed_data["localization_key_candidate"]:
+                if (pattern.search(entry.key) or entry.key.startswith(prefix)) and entry.key!=record.parsed_data["localization_key_candidate"]:
                     keys.add(entry.key)
                     if len(keys)>200:
                         truncated=True
@@ -91,7 +98,8 @@ class LocalizationService:
         rows=[]
         budget=262144
         remaining_entries=500
-        for key in sorted(keys)[:200]:
+        ordered=sorted(keys,key=lambda key:(key not in by_key,key))
+        for key in ordered[:200]:
             if cancelled():raise InterruptedError()
             value=resolve_localization(snapshot.reports,source_id=record.ref.source_id,key=key,selected=selected,
                 reference=reference,coverage_complete=snapshot.coverage_complete)
@@ -101,7 +109,29 @@ class LocalizationService:
                 break
             budget-=size
             remaining_entries-=len(value.entries)
-            rows.append(CodexTextCandidate(key,value))
+            direct=tuple(by_key.get(key,()))
+            association="UNVERIFIED_KEY_TOKEN_CANDIDATE"
+            category="UNCLASSIFIED"
+            if direct:
+                association="DECLARED_BARK_ID_EXACT_KEY_LOOKUP"
+                category="MODE_BARK_ID"
+            elif key.startswith(prefix):
+                association="CLASS_PREFIX_KEY_CANDIDATE"
+                suffix=key[len(prefix):]
+                # Community-observed class+str_combat_knockback and
+                # class+str_bark_encourage. Family labels are candidates,
+                # not a verified trigger or an exhaustive native grammar.
+                if suffix.startswith("str_combat_"):
+                    category="COMBAT_KEY_CANDIDATE"
+                elif suffix=="str_bark_encourage":
+                    category="CAMPING_KEY_CANDIDATE"
+                elif suffix.startswith("str_bark_"):
+                    category="BARK_UNCLASSIFIED"
+            # Journal source path is corroborated by the public depot manifest.
+            # Exact text evidence is not proof of authorship or story ownership.
+            if not direct and value.entries and all(e.file_ref.path.rsplit("/",1)[-1]=="journal.string_table.xml" for e in value.entries):
+                category="JOURNAL_KEY_CANDIDATE"
+            rows.append(CodexTextCandidate(key,value,association,category,direct))
         status="ANALYSIS_PARTIAL" if not snapshot.coverage_complete or truncated else "CANDIDATES_OBSERVED" if rows else "NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         return tuple(rows),status,truncated,snapshot.index_revision
 

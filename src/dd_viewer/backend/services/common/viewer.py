@@ -258,18 +258,30 @@ class ViewerService:
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
     def get_hero_codex(self,ref,*,allowed_sources,expected_index_revision,language,reference,cancelled=lambda:False):
-        from dd_viewer.shared.models.hero_codex import HeroCodex
+        from dd_viewer.shared.models.hero_codex import HeroCodex,CodexKeyClaim
         base=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
             language=language,reference=reference,scopes=(),cancelled=cancelled)
         if base.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return base
         view=base.data
         rows,status,truncated=(),"ANALYSIS_UNAVAILABLE",False
+        claims=[]
+        if view.mechanics is not None:
+            for evidence in view.mechanics.evidence:
+                if cancelled():return Result(ResultStatus.CANCELLED)
+                if evidence.kind!="MODE_DECLARATION" or evidence.ref is None:continue
+                fields=tuple(f for f in evidence.node.fields if f.name=="bark_override_id")
+                if len(fields)!=1 or len(fields[0].values)!=1:continue
+                field=fields[0]
+                token=field.values[0]
+                if token.value:
+                    claims.append(CodexKeyClaim(token.value,evidence.ref,evidence.file_ref,field.line,field.name,token.raw))
         if self._localization is not None:
-            try:rows,status,truncated,revision=self._localization.hero_text_candidates(view.detail.record,selected=language,reference=reference,cancelled=cancelled)
+            try:rows,status,truncated,revision=self._localization.hero_text_candidates(view.detail.record,selected=language,reference=reference,claims=tuple(claims),cancelled=cancelled)
             except InterruptedError:return Result(ResultStatus.CANCELLED)
             if revision!=base.revision.index_revision:return failure(ErrorCode.STALE_REVISION,"hero.codex_stale",base.revision)
         if cancelled():return Result(ResultStatus.CANCELLED)
-        report=HeroCodex(ref,base.revision.index_revision,view.detail,self._index.registered_hero_names(ref),rows,status,truncated,view.mechanics)
+        journal_status="KEY_TOKEN_CANDIDATES_ONLY" if any(row.category=="JOURNAL_KEY_CANDIDATE" for row in rows) else "UNVERIFIED_MAPPING"
+        report=HeroCodex(ref,base.revision.index_revision,view.detail,self._index.registered_hero_names(ref),rows,status,truncated,view.mechanics,journal_status=journal_status)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.codex_mapping_unverified")
         return Result(ResultStatus.PARTIAL,report,warnings=(*base.warnings,warning),revision=base.revision,verification=Verification.UNVERIFIED)
 
