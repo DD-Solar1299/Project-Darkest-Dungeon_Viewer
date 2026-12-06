@@ -22,7 +22,7 @@ from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, M
 
 SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE))
 PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
-ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode"))
+ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode", "hero_class"))
 
 
 class StaleCursor(ValueError):
@@ -563,11 +563,23 @@ class IndexStore:
 
 
 
+    def hero_class_for_file(self,ref):
+        ref.require_exact()
+        rows=self._db.execute("SELECT r.* FROM records r JOIN identity_map m ON r.record_id=m.record_id "
+            "WHERE r.source_id=? AND r.data_type='hero_class' AND m.definition_context=?",
+            (str(ref.source_id),ref.path)).fetchall()
+        if len(rows)!=1:
+            return None
+        record=self.get(self._ref(rows[0]))
+        if record is None or record.related_files!=(ref,) or record.metadata["stale"]:
+            return None
+        return record
+
     def hero_candidate_page(self,query):
         """Bounded source-specific inventory candidates, no class identity fabrication.
         Sort and filter globally before keyset paging. Scope state binds cursor.
         """
-        if not isinstance(query,Query) or query.scope!="hero_candidates" or query.filters or query.source_filter is None or query.sort not in ((),("candidate_name",),("-candidate_name",)):
+        if not isinstance(query,Query) or query.scope!="hero_candidates" or set(query.filters)-{"reference_language"} or ("reference_language" in query.filters and (not isinstance(query.filters["reference_language"],str) or not query.filters["reference_language"].strip())) or query.source_filter is None or query.sort not in ((),("candidate_name",),("-candidate_name",)):
             raise ValueError("unsupported hero candidate query")
         limit=query.page_request.limit if query.page_request else 24
         if limit>100:
@@ -580,7 +592,7 @@ class IndexStore:
         complete=all(s in states and not any(states[s][2:]) for s in selected)
         rev=self.revision
         fp=_digest({"instance":str(self._instance_id),"scope":"hero_candidates","sources":[(s,states.get(s)) for s in selected],
-            "language":query.language,"text":query.text,"sort":query.sort,"limit":limit})
+            "language":query.language,"filters":dict(query.filters),"text":query.text,"sort":query.sort,"limit":limit})
         cursor=query.page_request.cursor if query.page_request else None
         if cursor is not None and not cursor.matches(rev,fp):
             raise StaleCursor("stale hero candidate cursor")

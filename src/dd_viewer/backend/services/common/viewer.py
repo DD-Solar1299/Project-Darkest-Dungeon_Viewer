@@ -17,9 +17,10 @@ def failure(code,key,revision=None):
 
 
 class ViewerService:
-    def __init__(self,index,relations):
+    def __init__(self,index,relations,localization=None):
         self._index=index
         self._relations=relations
+        self._localization=localization
 
     def get_data_list(self,query,*,allowed_sources):
         if not isinstance(query,Query):
@@ -44,10 +45,26 @@ class ViewerService:
             projection=self._index.hero_projection(candidate.info_ref)
             if projection.revision!=result.revision:
                 return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
-            rows.append(HeroCandidateItem(candidate,
+            item=HeroCandidateItem(candidate,
                 projection.data.resistances if projection.data is not None else (),
-                "STALE" if candidate.stale else "RAW_OBSERVED" if projection.data is not None else "UNAVAILABLE"))
-        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.class_identity_unverified")
+                "STALE" if candidate.stale else "RAW_OBSERVED" if projection.data is not None else "UNAVAILABLE")
+            bound=self._index.hero_class_for_file(candidate.info_ref)
+            if bound.revision!=result.revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.candidate_revision_changed",result.revision)
+            if bound.data is not None:
+                record=bound.data
+                localized=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=record.ref.data_id)
+                if self._localization is not None:
+                    localized,loc_revision=self._localization.resolve_hero_name(record,selected=query.language,
+                        reference=query.filters.get("reference_language"))
+                    if loc_revision!=result.data.index_revision:
+                        return failure(ErrorCode.STALE_REVISION,"hero.localization_revision_changed",result.revision)
+                display=localized.entries[0].text if localized.status is LocalizationStatus.OK and len(localized.entries)==1 else record.ref.data_id
+                item=replace(item,identity_status="DOCUMENTED_PATH_WITH_INDEX",record_ref=record.ref,
+                    id_index=record.parsed_data["id_index"],stat_fields=record.parsed_data["stat_fields"],
+                    localized=localized,localization_status=localized.status.value,display_name=display,evidence=record.evidence)
+            rows.append(item)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IDENTITY,Severity.WARNING,"hero.game_semantics_unverified")
         page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
         return Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
             revision=result.revision,verification=Verification.UNVERIFIED)

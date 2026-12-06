@@ -26,9 +26,10 @@ class HeroListPanel(QWidget):
         self.source=QComboBox()
         self.order=QComboBox()
         self.mode=QComboBox()
+        self.reference=QComboBox()
         self.refresh=QPushButton()
         self.next=QPushButton()
-        for w in (self.search,self.source,self.order,self.mode,self.refresh,self.next):
+        for w in (self.search,self.source,self.order,self.mode,self.reference,self.refresh,self.next):
             row.addWidget(w)
         layout.addLayout(row)
         self.note=QLabel()
@@ -48,6 +49,7 @@ class HeroListPanel(QWidget):
         self.search.textChanged.connect(self.invalidate)
         self.source.currentIndexChanged.connect(self.invalidate)
         self.order.currentIndexChanged.connect(self.invalidate)
+        self.reference.currentIndexChanged.connect(self.invalidate)
         self.mode.currentIndexChanged.connect(self.render_items)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
@@ -59,7 +61,8 @@ class HeroListPanel(QWidget):
     def translate(self):
         for combo,options in ((self.source,[(self.t("전체","All"),None),*((s.value,s) for s in SOURCE_TYPES)]),
                               (self.order,[(self.t("후보 이름 ↑","Candidate name ↑"),"candidate_name"),(self.t("후보 이름 ↓","Candidate name ↓"),"-candidate_name")]),
-                              (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")])):
+                              (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
+                              (self.reference,[(self.t("참조 언어 없음","No reference language"),None),("English","english"),("한국어","koreana")])):
             old=combo.currentData()
             combo.blockSignals(True)
             combo.clear()
@@ -88,6 +91,7 @@ class HeroListPanel(QWidget):
         self.search.setEnabled(ready)
         self.source.setEnabled(ready)
         self.order.setEnabled(ready)
+        self.reference.setEnabled(ready)
         for i in range(self.grid.count()):
             w=self.grid.itemAt(i).widget()
             if w is not None: w.setEnabled(ready and not self.stale)
@@ -98,7 +102,8 @@ class HeroListPanel(QWidget):
         source=self.source.currentData()
         types=SOURCE_TYPES if source is None else (SourceType(source),)
         lang=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
-        cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_candidates",lang,text=self.search.text(),
+        filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
+        cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_candidates",lang,text=self.search.text(),filters=filters,
             sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
         try:
             self.task_id=self.bridge.submit(cmd).operation_id
@@ -127,8 +132,8 @@ class HeroListPanel(QWidget):
         self.render()
 
     def render(self):
-        msg=self.t("읽기 전용 · 클래스 ID/Localization/이미지 미검증 · 파일 후보만 표시",
-                   "READ ONLY · class identity/localization/images unverified · file candidates only")
+        msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/이미지 미검증",
+                   "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/images unverified")
         if self.task_id is not None: msg+=" | "+self.t("조회 중","Loading")
         elif self.stale: msg+=" | "+self.t("조회 필요 / 이전 결과","Refresh required / historical results")
         elif self.page is not None:
@@ -151,7 +156,7 @@ class HeroListPanel(QWidget):
         self.body.setMinimumWidth(columns*150 if horizontal else 0)
         for i,item in enumerate(self._items):
             c=item.candidate
-            button=QPushButton(c.candidate_name+"\n"+c.info_ref.source.value+"\n"+str(c.info_ref.source_id)[:8])
+            button=QPushButton((item.display_name or c.candidate_name).replace('&','&&')+"\n"+c.info_ref.source.value+"\n"+str(c.info_ref.source_id)[:8])
             button.setMinimumSize(145,110)
             button.setToolTip(c.info_ref.path)
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
@@ -173,14 +178,21 @@ class HeroListPanel(QWidget):
         layout=QVBoxLayout(dialog)
         text=QPlainTextEdit()
         text.setReadOnly(True)
-        lines=[c.candidate_name,"UNVERIFIED_CLASS_ID",str(c.info_ref.source_id),c.info_ref.path,
+        lines=[item.display_name or c.candidate_name,item.identity_status,str(c.info_ref.source_id),c.info_ref.path,
             c.info_ref.fingerprint.digest,f"source revision {c.source_revision}",item.observation_status,
-            self.t("기본 능력치: 레벨 매핑 미확인","Base stats: rank binding unverified"),
+            f"Localization: {item.localization_status}",
             self.t("원문 저항 필드 (정규화 전)","Raw resistance fields (not normalized)")]
+        if item.record_ref is not None:
+            lines.extend([f"DataID: {item.record_ref.data_id}",f"RecordID: {item.record_ref.record_id} / rev {item.record_ref.record_revision}",f"id_index: {item.id_index}"])
+            if item.localized is not None:
+                lines.append(f"Language: {item.localized.language} / fallback {item.localized.fallback_step}")
+            lines.append(self.t("0단계 장비 원문 — 게임 계산 전","Rank-zero equipment fields — before game computation"))
+            for label,field,values,unit,status in item.stat_fields:
+                lines.append(f"{label}: {' / '.join(values) if values else '—'} [{field}; {unit}; {status}]")
         for field in item.resistance_fields:
             values=" | ".join(" ".join(t.raw for t in x.values) for x in field.fields)
             lines.append(f"{field.name}: {values or '—'} ({field.status})")
-        lines.append(self.t("전용 Viewer/Pin/Favorite/Copy: 확정 RecordRef 필요","Domain Viewer/Pin/Favorite/Copy: exact class RecordRef required"))
+        lines.append(self.t("전용 Viewer/Pin/Favorite/Copy: 후속 연동","Domain Viewer/Pin/Favorite/Copy: pending integration"))
         text.setPlainText("\n".join(lines))
         layout.addWidget(text)
         close=QPushButton(self.t("닫기","Close"))

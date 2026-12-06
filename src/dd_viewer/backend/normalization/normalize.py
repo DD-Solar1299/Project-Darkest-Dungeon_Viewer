@@ -1,5 +1,6 @@
 """I04: explicit schema subset only; no folder-name record IDs or winner inference."""
 from dd_viewer.shared.models.identity import RecordKey
+from dd_viewer.backend.normalization.hero_class import class_candidate
 from dd_viewer.shared.models.evidence import Evidence, EvidenceType
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.models.normalized import RecordCandidate, ReferenceClaim, NormalizationReport
@@ -76,6 +77,10 @@ def normalize(result):
         candidates.append(RecordCandidate(key, result.ref, raw, parsed, (_evidence(result, token),), tuple(claims)))
     if errors:
         return NormalizationReport((), tuple(errors), False)
+    if result.kind is FileKind.HERO_INFO:
+        hero=class_candidate(result)
+        if hero is not None:
+            candidates.append(hero)
     return NormalizationReport(tuple(candidates), (), True)
 
 def _object_value(obj, name):

@@ -119,6 +119,14 @@ class IndexService:
             return Result(ResultStatus.PARTIAL, observation, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, observation, verification=Verification.UNVERIFIED, revision=revision)
 
+    def hero_class_for_file(self,ref):
+        revision=RevisionContext(index_revision=self._store.revision)
+        record=self._store.hero_class_for_file(ref)
+        if record is None:
+            error=ErrorInfo(ErrorCode.NOT_FOUND,ErrorCategory.IDENTITY,Severity.ERROR,"hero.class_binding_unavailable")
+            return Result(ResultStatus.ERROR,errors=(error,),revision=revision)
+        return Result(ResultStatus.OK,record,revision=revision,verification=Verification.UNVERIFIED)
+
     def hero_candidate_page(self,query):
         revision=RevisionContext(index_revision=self._store.revision)
         try:
