@@ -2423,3 +2423,21 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | SM-010 | V1 | R001 | P2 |
 | SM-011 | V1 | R001 | P2 |
 | SM-012 | V1 | R001 | P2 |
+
+### Phase E-03-1 — V1 Hero Codex approved clause revision subset (2026-12-06)
+
+[Immutable Hero Codex revision pins](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/550ccc46a25a1aae951bc29d9d09d178d2757f39/docs/architecture/INV-FIX-17_V1_E03-1_Hero_Codex_Approved_Clause_Pins.json) — blob `2d0cb372bfd439a023038ec8487e73c7a13764e3`. Confirmed v1.0 and explicit 2026-12-02 REV-01~09/function priority approval, V1 baseline and 11 individual source rows rechecked. Formal R001 HD-001~007 and HD-U01~04, P0 3/P1 6/P2 2. Latest 2026-12-06 HD-U01/U02 A11/I11 limited responsibility approval, CL-A editor boundary, AC-REM-GAP-013 preserved. SM-010 already pinned in Hero Build; shared reference only. HD-008 excluded, common HERO crosswalk separate. Cumulative 97 formal pins (V1 73/V2 24), not unique function count. BL-R04 PARTIAL; no new scope, code or test. Next remaining approved Hero domains.
+
+| ID | Product scope | Formal revision | Priority |
+| --- | --- | --- | --- |
+| HD-001 | V1 | R001 | P0 |
+| HD-002 | V1 | R001 | P0 |
+| HD-003 | V1 | R001 | P1 |
+| HD-004 | V1 | R001 | P1 |
+| HD-005 | V1 | R001 | P1 |
+| HD-006 | V1 | R001 | P0 |
+| HD-007 | V1 | R001 | P1 |
+| HD-U01 | V1 | R001 | P1 |
+| HD-U02 | V1 | R001 | P1 |
+| HD-U03 | V1 | R001 | P2 |
+| HD-U04 | V1 | R001 | P2 |
