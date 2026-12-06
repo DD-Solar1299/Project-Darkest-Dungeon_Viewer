@@ -40,6 +40,8 @@ def test_class_identity_stats_and_language(tmp_path):
         assert stats["Protection"][2]==("0",) and stats["Stun"][2]==("0%",)
         assert stats["Virtue Chance"][-1]=="UNVERIFIED_RULE"
         assert next(x for x in listing().items if x.candidate.info_ref.source_id==first.source_id).display_name=="First"
+        # Unsupported/missing class-name data stays a distinct ID fallback.
+        assert c.localized.entries and c.display_name==c.record_ref.data_id
         old=a.record_ref
         file.write_text(file.read_text(encoding="utf-8").replace(".hp 33",".hp 34"),encoding="utf-8")
         assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK

@@ -19,6 +19,8 @@ class HeroListPanel(QWidget):
         self._columns=0
         self._items=()
         self.error_key=None
+        self._requested_language=None
+        self._shown_language=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -58,7 +60,12 @@ class HeroListPanel(QWidget):
 
     def t(self,ko,en): return self.shell.tr_pair(ko,en)
 
+    def game_language(self):
+        return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
+
     def translate(self):
+        if self._shown_language is not None and self._shown_language!=self.game_language():
+            self.stale=True
         for combo,options in ((self.source,[(self.t("전체","All"),None),*((s.value,s) for s in SOURCE_TYPES)]),
                               (self.order,[(self.t("후보 이름 ↑","Candidate name ↑"),"candidate_name"),(self.t("후보 이름 ↓","Candidate name ↓"),"-candidate_name")]),
                               (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
@@ -101,7 +108,8 @@ class HeroListPanel(QWidget):
             return
         source=self.source.currentData()
         types=SOURCE_TYPES if source is None else (SourceType(source),)
-        lang=self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
+        lang=self.game_language()
+        self._requested_language=lang
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
         cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_candidates",lang,text=self.search.text(),filters=filters,
             sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
@@ -124,7 +132,8 @@ class HeroListPanel(QWidget):
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
             self.page=result.data
             self._items=self.page.items
-            self.stale=False
+            self._shown_language=self._requested_language
+            self.stale=self._shown_language!=self.game_language()
             self.error_key=None
         else:
             self.stale=True
