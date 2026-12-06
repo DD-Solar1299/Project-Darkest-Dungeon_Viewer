@@ -15,6 +15,8 @@ def compare_builds(left,right,request):
     a,b=left.selection,right.selection
     add("Inputs","Virtual Resolve",a.resolve_level,b.resolve_level,a.resolve_level is not None and b.resolve_level is not None)
     add("Inputs","Direct mode",a.direct_mode,b.direct_mode)
+    add("Special mechanism","Virtual mode",a.mechanic_mode,b.mechanic_mode,text=ref_text)
+    add("Special mechanism","Actual state",left.mechanics.actual_state_status if left.mechanics else "UNKNOWN",right.mechanics.actual_state_status if right.mechanics else "UNKNOWN",False)
     for name in ("weapon","armour"):
         add("Equipment",name,getattr(a,name),getattr(b,name),text=ref_text)
     def ref_rows(category,aa,bb):
