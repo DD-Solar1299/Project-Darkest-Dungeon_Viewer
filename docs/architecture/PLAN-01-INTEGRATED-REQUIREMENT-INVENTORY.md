@@ -1842,3 +1842,38 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-PH-024 | R001-REVIEW | P0 | V3-PH-AC24, V3-PH-AC38 | REVIEW |
 | V3-PH-025 | R001-REVIEW | P0 | V3-PH-AC25, V3-PH-AC36, V3-PH-AC37 | REVIEW |
 | V3-PH-026 | R001-REVIEW | P0 | V3-PH-AC26, V3-PH-AC37, V3-PH-AC38 | REVIEW |
+
+### Phase C — PERF review revisions (2026-12-06)
+
+- [PERF Review](https://app.notion.com/p/42ec68f5db4c81b5a049d1cdc8275198), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b7b89133f9608ece2a43c78a71a3d20fd21ecf20/docs/architecture/INV-FIX-06-12_V3_PERF_Review_Revision.json) — blob `edd9fc590d30ff8d626e69ca063d22a40eda063b`.
+- 24 requirements, 36 AC, 18 TV; 33 legacy references, 83 COM, 16 cross-domain references. ID and reciprocal checks PASS; RC2 conditions and priorities preserved. Reconstructed R001-REVIEW, not original recovery or semantic equivalence. CFG-01 reference only; SM-001/AC-G07 contextual.
+- CL-V3-05/08, PLAN-02-07, PLAN-06-09, UI S-06~08 preserved. Internal measurement independent of conditional game process measurement. No invented performance targets; Plan/Verify defines thresholds and environment. Accuracy, safe cancellation, single writer, original/Save read-only and Workspace approval maintained. Cache separate from permanent data; unused candidates not automatic deletion.
+- 45 historical TV edges: 35 ordinary active, 7 conditional, 3 contextual (AC28/TV15, AC34/TV17, AC35/TV18). Product tests NOT_RUN, existing risks OPEN, 82 issue closures pending.
+- Cumulative Review registration: 243/259 requirements, 333/359 AC, 126/136 TV (including deferred definitions). Next: NAV.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-PERF-001 | R001-REVIEW | P0 | V3-PERF-AC01, V3-PERF-AC02 | REVIEW |
+| V3-PERF-002 | R001-REVIEW | P0 | V3-PERF-AC03, V3-PERF-AC04 | REVIEW |
+| V3-PERF-003 | R001-REVIEW | P1 | V3-PERF-AC05 | REVIEW |
+| V3-PERF-004 | R001-REVIEW | P0 | V3-PERF-AC06 | REVIEW |
+| V3-PERF-005 | R001-REVIEW | P0 | V3-PERF-AC07, V3-PERF-AC08 | REVIEW |
+| V3-PERF-006 | R001-REVIEW | P0 | V3-PERF-AC09, V3-PERF-AC10 | REVIEW |
+| V3-PERF-007 | R001-REVIEW | P0 | V3-PERF-AC11, V3-PERF-AC12 | REVIEW |
+| V3-PERF-008 | R001-REVIEW | P0 | V3-PERF-AC13, V3-PERF-AC14, V3-PERF-AC15 | REVIEW |
+| V3-PERF-009 | R001-REVIEW | P0 | V3-PERF-AC16 | REVIEW |
+| V3-PERF-010 | R001-REVIEW | P1 | V3-PERF-AC17 | REVIEW |
+| V3-PERF-011 | R001-REVIEW | P1 | V3-PERF-AC18, V3-PERF-AC19 | REVIEW |
+| V3-PERF-012 | R001-REVIEW | P0 | V3-PERF-AC20, V3-PERF-AC21 | REVIEW |
+| V3-PERF-013 | R001-REVIEW | P1 | V3-PERF-AC21, V3-PERF-AC22 | REVIEW |
+| V3-PERF-014 | R001-REVIEW | P1 | V3-PERF-AC23 | REVIEW |
+| V3-PERF-015 | R001-REVIEW | P1 | V3-PERF-AC24 | REVIEW |
+| V3-PERF-016 | R001-REVIEW | P1 | V3-PERF-AC25, V3-PERF-AC26 | REVIEW |
+| V3-PERF-017 | R001-REVIEW | P1 | V3-PERF-AC27 | REVIEW |
+| V3-PERF-018 | R001-REVIEW | P2 | V3-PERF-AC28 | REVIEW |
+| V3-PERF-019 | R001-REVIEW | P1 | V3-PERF-AC29 | REVIEW |
+| V3-PERF-020 | R001-REVIEW | P1 | V3-PERF-AC30, V3-PERF-AC35 | REVIEW |
+| V3-PERF-021 | R001-REVIEW | P0 | V3-PERF-AC31, V3-PERF-AC32 | REVIEW |
+| V3-PERF-022 | R001-REVIEW | P0 | V3-PERF-AC32, V3-PERF-AC33, V3-PERF-AC35 | REVIEW |
+| V3-PERF-023 | R001-REVIEW | P1 | V3-PERF-AC34, V3-PERF-AC35 | REVIEW |
+| V3-PERF-024 | R001-REVIEW | P1 | V3-PERF-AC36 | REVIEW |
