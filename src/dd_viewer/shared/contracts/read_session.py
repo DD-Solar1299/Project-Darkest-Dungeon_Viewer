@@ -8,7 +8,8 @@ from typing import Protocol, Callable
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, RecordRef, require_uuid, require_revision
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.models.file_ref import FileRef
-from dd_viewer.shared.models.hero_build import BuildSelection
+from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot
+from dd_viewer.shared.models.build_comparison import BuildComparisonRequest
 from dd_viewer.shared.contracts.result import Result
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
@@ -77,6 +78,8 @@ class ReadCommand:
     hero_file: FileRef|None=None
     build_selection: BuildSelection|None=None
     build_check: bool=False
+    build_compare: BuildComparisonRequest|None=None
+    build_handoff: BuildSnapshot|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
@@ -94,6 +97,13 @@ class ReadCommand:
             require_revision(self.expected_index_revision,"expected index revision")
         elif self.hero_file is not None:
             raise ValueError("unexpected file selection")
+        if self.build_compare is not None and (self.operation is not ReadOperation.HERO_BUILD or
+            not isinstance(self.build_compare,BuildComparisonRequest) or self.build_selection is not None or self.build_check):
+            raise ValueError("exclusive comparison request required")
+        if self.build_handoff is not None and (self.operation is not ReadOperation.HERO_DETAIL or
+            not isinstance(self.build_handoff,BuildSnapshot) or self.build_handoff.hero_ref!=self.record_ref or
+            self.build_handoff.index_revision!=self.expected_index_revision):
+            raise ValueError("exact build handoff required")
         if type(self.build_check) is not bool or (self.build_check and (self.operation is not ReadOperation.HERO_BUILD or not isinstance(self.build_selection,BuildSelection))):
             raise ValueError('build check requires explicit saved selection')
         if self.build_selection is not None and (self.operation is not ReadOperation.HERO_BUILD or not isinstance(self.build_selection,BuildSelection)):

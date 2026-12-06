@@ -7,6 +7,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.hero_build import BuildSelection,StatOverride,STAT_SLOTS
+from dd_viewer.shared.models.build_comparison import BuildComparisonRequest
 
 def test_build_exact_components_preview_reset_and_stale(tmp_path):
     session=create_read_session()
@@ -116,11 +117,55 @@ def test_build_exact_components_preview_reset_and_stale(tmp_path):
         assert build(base.hero_ref,replace(selected,weapon=other.selection.weapon)).status is ResultStatus.ERROR
         assert build(base.hero_ref,replace(selected,skill=other.skills[0].levels[0].record_ref)).status is ResultStatus.ERROR
         with pytest.raises(ValueError):BuildSelection(2,base.selection.armour)
+        def compare(left,right,rev=page.index_revision):
+            return run(ReadCommand(R.HERO_BUILD,record_ref=base.hero_ref,expected_index_revision=rev,
+                hero_language="english",source_types=(SourceType.LOCAL_MOD,),build_compare=BuildComparisonRequest(left,right)))
+        compared=compare(None,direct)
+        assert compared.status is ResultStatus.PARTIAL
+        v=compared.data
+        assert v.left==base and v.right==changed and not v.execution_allowed
+        rows={(x.category,x.label):x for x in v.rows}
+        assert rows["Equipment","weapon"].status=="CHANGED"
+        assert rows["Normal calculated","DMG"].status=="UNKNOWN"
+        assert rows["Direct input","DMG"].right=="10 / 20" and rows["Direct input","DMG"].status=="CHANGED"
+        assert rows["Base raw","DMG"].status=="SAME"
+        assert rows["Base raw","Virtue Chance"].status=="UNKNOWN"
+        assert rows["Active effects","Actual application"].status=="UNKNOWN"
+        # Missing effect target leaves aggregate coverage unknown, but the
+        # explicitly observed claim additions must still be visible.
+        assert changed.effect_coverage=="PARTIAL_OR_UNKNOWN"
+        assert rows["Potential effects","Skill references"].status=="UNKNOWN"
+        claims=[x for x in v.rows if x.category=="Observed skill effect claim"]
+        assert len(claims)==2 and all(x.status=="CHANGED" and x.left=="False" and x.right=="True" for x in claims)
+        assert any("missing" in x.label and "MISSING" in x.label for x in claims)
+        assert any("one" in x.label and "RESOLVED" in x.label for x in claims)
+        assert len([x for x in v.rows if x.category=="Normal calculated"])==16
+        users=compare(selected,direct).data
+        assert users.left==preview and users.right==changed
+        assert all(x.status=="SAME" for x in users.rows if x.category=="Skills")
+        assert compare(selected,replace(selected,weapon=other.selection.weapon)).status is ResultStatus.ERROR
+        def handoff(snapshot,rev=page.index_revision):
+            return run(ReadCommand(R.HERO_DETAIL,record_ref=base.hero_ref,expected_index_revision=rev,
+                hero_language="english",source_types=(SourceType.LOCAL_MOD,),build_handoff=snapshot))
+        delivered=handoff(changed)
+        assert delivered.status is ResultStatus.PARTIAL and delivered.data.build_snapshot==changed
+        assert delivered.data.detail.record.ref==base.hero_ref
+        assert delivered.data.detail.record.parsed_data["stat_fields"]==base.base_stat_fields
+        assert handoff(base).data.build_snapshot==base
+        assert handoff(replace(changed,execution_allowed=True)).status is ResultStatus.ERROR
+        assert handoff(replace(changed,stats=())).status is ResultStatus.ERROR
+        with pytest.raises(ValueError):handoff(other)
+        with pytest.raises(ValueError):BuildComparisonRequest(None,None)
+        with pytest.raises(ValueError):run(ReadCommand(R.HERO_BUILD,record_ref=base.hero_ref,
+            expected_index_revision=page.index_revision,hero_language="english",source_types=(SourceType.LOCAL_MOD,),
+            build_selection=selected,build_compare=BuildComparisonRequest(None,direct)))
         reset=build(base.hero_ref).data
         assert reset==base and file.read_text(encoding="utf-8")==raw
         file.write_text(raw.replace(".dmg 8 14",".dmg 9 15"),encoding="utf-8")
         assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK
         assert build(base.hero_ref,selected).status is ResultStatus.ERROR
+        assert compare(None,direct).status is ResultStatus.ERROR
+        assert handoff(changed).status is ResultStatus.ERROR
         def check(rev,ref=base.hero_ref,sel=selected):
             return run(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=rev,hero_language="english",
                 source_types=(SourceType.LOCAL_MOD,),build_selection=sel,build_check=True))

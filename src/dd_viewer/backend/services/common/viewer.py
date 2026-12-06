@@ -254,6 +254,36 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills)),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def compare_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,comparison,cancelled=lambda:False):
+        from dd_viewer.backend.services.common.build_comparison import compare_builds
+        from dd_viewer.shared.models.build_comparison import BuildComparisonRequest
+        if not isinstance(comparison,BuildComparisonRequest):return failure(ErrorCode.INVALID_INPUT,"build.compare_request")
+        results=[]
+        for selection in (comparison.left,comparison.right):
+            result=self.get_hero_build(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,
+                language=language,reference=reference,selection=selection,cancelled=cancelled)
+            if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return result
+            results.append(result)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        if results[0].revision!=results[1].revision:return failure(ErrorCode.STALE_REVISION,"build.compare_index_changed")
+        try:compared=compare_builds(results[0].data,results[1].data,comparison)
+        except ValueError:return failure(ErrorCode.INVALID_INPUT,"build.compare_context",results[0].revision)
+        return Result(ResultStatus.PARTIAL,compared,warnings=(*results[0].warnings,*results[1].warnings),
+            revision=results[0].revision,verification=Verification.UNVERIFIED)
+
+    def attach_build_handoff(self,result,expected,*,allowed_sources,language,reference,cancelled=lambda:False):
+        # Rebuild authoritative A06 projection. Never trust caller-supplied stats,
+        # execution flags, relations or final values, even if refs match.
+        if result.data.detail.record.ref!=expected.hero_ref or result.revision.index_revision!=expected.index_revision:
+            return failure(ErrorCode.STALE_REVISION,"build.handoff_context",result.revision)
+        selection=None if expected.mode=="BASE" else expected.selection
+        rebuilt=self.get_hero_build(expected.hero_ref,allowed_sources=allowed_sources,expected_index_revision=expected.index_revision,
+            language=language,reference=reference,selection=selection,cancelled=cancelled)
+        if rebuilt.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return rebuilt
+        if rebuilt.revision!=result.revision or rebuilt.data!=expected:
+            return failure(ErrorCode.STALE_REVISION,"build.handoff_changed",result.revision)
+        return replace(result,data=replace(result.data,build_snapshot=rebuilt.data),warnings=(*result.warnings,*rebuilt.warnings))
+
     def check_hero_build(self,ref,*,allowed_sources,expected_index_revision,language,reference,selection,cancelled=lambda:False):
         from dd_viewer.shared.models.build_library import BuildReferenceCheck,ReferenceIssue
         from dd_viewer.shared.models.identity import RevisionContext

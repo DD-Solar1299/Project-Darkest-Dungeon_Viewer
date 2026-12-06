@@ -9,7 +9,9 @@ from dd_viewer.shared.contracts.result import ResultStatus,RecordSnapshot
 from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.hero_build import BuildSelection,BuildSnapshot,StatOverride,STAT_SLOTS
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
-from dd_viewer.shared.models.build_library import BuildReferenceCheck
+from dd_viewer.shared.models.build_library import BuildReferenceCheck,BuildRecord
+from dd_viewer.shared.models.build_comparison import BuildComparisonRequest,BuildComparison
+from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
 
 class HeroBuildPanel(QWidget):
@@ -31,6 +33,8 @@ class HeroBuildPanel(QWidget):
         self.mod_page=None
         self.mod_conditions=None
         self.mod_detail_ref=None
+        self.comparison=None
+        self.compare_request=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -156,16 +160,38 @@ class HeroBuildPanel(QWidget):
         self.tabs.addTab(upgrades,"Upgrade / Buildings")
         self.library=BuildLibraryPanel(self,shell.settings_service)
         self.tabs.addTab(self.library,"Roles / Tags / Session Builds")
+        compare_page=QWidget()
+        compare_layout=QVBoxLayout(compare_page)
+        compare_row=QHBoxLayout()
+        self.compare_left=QComboBox()
+        self.compare_right=QComboBox()
+        self.compare=QPushButton("Compare current definitions")
+        for w in (self.compare_left,self.compare_right,self.compare):compare_row.addWidget(w,1)
+        compare_layout.addLayout(compare_row)
+        self.compare_note=QLabel("Exact same hero and current index only; unknown final values are not equal.")
+        self.compare_note.setWordWrap(True)
+        compare_layout.addWidget(self.compare_note)
+        self.compare_table=QTableWidget(0,5)
+        self.compare_table.setHorizontalHeaderLabels(["Category","Field / ref","Left","Right","Difference"])
+        self.compare_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        compare_layout.addWidget(self.compare_table,1)
+        self.tabs.addTab(compare_page,"Compare builds")
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
-        for name in ("Share file — BLOCKED_A01","Compare","Send to Viewer"):
+        for name in ("Share file — BLOCKED_A01",):
             w=QPushButton(name)
             w.setEnabled(False)
             w.setToolTip("Pending verified rules or app Build persistence contract")
             self.pending_buttons.append(w)
             row.addWidget(w)
+        self.send_viewer=QPushButton("Send applied snapshot to Viewer")
+        row.addWidget(self.send_viewer)
         layout.addLayout(row)
+        self.compare_left.currentIndexChanged.connect(self.clear_comparison)
+        self.compare_right.currentIndexChanged.connect(self.clear_comparison)
+        self.compare.clicked.connect(self.compare_selected)
+        self.send_viewer.clicked.connect(self.handoff)
         self.load.clicked.connect(lambda:self.load_heroes(None))
         self.next.clicked.connect(lambda:self.load_heroes(self.page.next_cursor if self.page else None))
         self.search.returnPressed.connect(lambda:self.load_heroes(None))
@@ -247,6 +273,7 @@ class HeroBuildPanel(QWidget):
         self.stale=self.picker_stale=True
         self.snapshot=None
         self.library.clear_context()
+        self.refresh_compare_choices()
         self.message=reason
         for pane in self.panes.values():pane.clear()
         self.extra_skills.clear()
@@ -310,6 +337,9 @@ class HeroBuildPanel(QWidget):
                 or self.mod_refs()!=sel.modifiers or self.virtual_level()!=sel.resolve_level
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.library.update_buttons(valid=valid,pending=pending,ready=ready)
+        self.send_viewer.setEnabled(bool(valid and not pending and self.shell.hero_viewer_panel is not None))
+        for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
+        self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
         self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단",
             "READ ONLY original · virtual preview · calculation/disk save blocked")+
             (" | unapplied selection" if pending else "")+(" | "+self.message if self.message else ""))
@@ -479,6 +509,69 @@ class HeroBuildPanel(QWidget):
                 return
             self.open_exact(self.snapshot.hero_ref,self.snapshot.index_revision,selection)
 
+    def refresh_compare_choices(self):
+        if not hasattr(self,"compare_left"):return
+        for combo,default in ((self.compare_left,"BASE"),(self.compare_right,"CURRENT")):
+            old=combo.currentData()
+            combo.blockSignals(True)
+            combo.clear()
+            combo.addItem("Base (current index)","BASE")
+            combo.addItem("Current applied configuration","CURRENT")
+            if self.snapshot is not None and self.library.library is not None:
+                for record in self.library.library.records:
+                    if record.draft.hero_ref==self.snapshot.hero_ref:
+                        combo.addItem(f"{record.draft.name} | {record.build_id} | r{record.revision}",record)
+            pos=next((i for i in range(combo.count()) if combo.itemData(i)==old),None)
+            combo.setCurrentIndex(pos if pos is not None else combo.findData(default))
+            combo.blockSignals(False)
+        self.clear_comparison()
+
+    def clear_comparison(self,*_):
+        self.comparison=None
+        self.compare_table.setRowCount(0)
+        self.compare_note.setText("Exact same hero and current index only; unknown final values are not equal.")
+        self.update_buttons()
+
+    def comparison_request(self):
+        if self.snapshot is None:return None
+        def selected(combo):
+            choice=combo.currentData()
+            if choice=="BASE":return None
+            if choice=="CURRENT":return None if self.snapshot.mode=="BASE" else self.snapshot.selection
+            if isinstance(choice,BuildRecord) and choice.draft.hero_ref==self.snapshot.hero_ref:return choice.draft.selection
+            raise ValueError("exact comparison choice required")
+        try:return BuildComparisonRequest(selected(self.compare_left),selected(self.compare_right))
+        except ValueError:return None
+
+    def compare_selected(self):
+        if not self.compare.isEnabled():return
+        request=self.comparison_request()
+        if request is None:return
+        self.comparison=None
+        self.compare_table.setRowCount(0)
+        self.compare_note.setText('Checking current definitions for both selections')
+        self.compare_request=request
+        v=self.snapshot
+        self.submit(ReadCommand(R.HERO_BUILD,record_ref=v.hero_ref,expected_index_revision=v.index_revision,
+            hero_language=self.language(),source_types=SOURCE_TYPES,build_compare=request),"compare")
+
+    def present_comparison(self,result):
+        self.comparison=result
+        self.compare_table.setRowCount(len(result.rows))
+        for i,row in enumerate(result.rows):
+            for j,value in enumerate((row.category,row.label,row.left,row.right,row.status)):
+                item=QTableWidgetItem(value)
+                item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                item.setToolTip(value)
+                self.compare_table.setItem(i,j,item)
+        self.compare_table.resizeRowsToContents()
+        changed=sum(row.status=="CHANGED" for row in result.rows)
+        unknown=sum(row.status=="UNKNOWN" for row in result.rows)
+        self.compare_note.setText(f"Index {result.index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED")
+
+    def handoff(self):
+        if self.send_viewer.isEnabled():self.shell.open_build_viewer(self.snapshot)
+
     def load_saved_build(self,record):
         if not self.active or not self.bridge.accepting or self.task_id is not None:return
         revision=self.snapshot.index_revision if self.snapshot is not None and not self.stale else (self.page.index_revision if self.page is not None and not self.picker_stale else None)
@@ -496,6 +589,11 @@ class HeroBuildPanel(QWidget):
 
     def completed(self,event,result):
         if event.task.operation_id!=self.task_id:
+            # Only the exact revalidated handoff response may preserve a hidden Build.
+            if (not self.active and isinstance(result.data,StaticHeroViewer) and self.snapshot is not None
+                and result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.data.build_snapshot==self.snapshot
+                and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision):
+                return
             if self.page is not None or self.snapshot is not None:self.invalidate("Other task completed; reload")
             return
         self.task_id=None
@@ -505,6 +603,10 @@ class HeroBuildPanel(QWidget):
             return
         self.loaded_language=self.language()
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
+            if op=="compare" and self.snapshot is not None and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision:
+                self.compare_note.setText(result.errors[0].message_key if result.errors else result.status.value)
+                self.update_buttons()
+                return
             self.invalidate(result.errors[0].message_key if result.errors else result.status.value)
             return
         if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
@@ -539,6 +641,13 @@ class HeroBuildPanel(QWidget):
             target.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
                 "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
             if op=='upgrade_detail':self.upgrade_detail.show()
+        elif op=="compare" and isinstance(result.data,BuildComparison):
+            v=result.data
+            if (self.snapshot is None or v.hero_ref!=self.snapshot.hero_ref or v.index_revision!=self.snapshot.index_revision
+                or v.request!=self.compare_request or v.request!=self.comparison_request()):
+                self.invalidate("Mismatched comparison")
+                return
+            self.present_comparison(v)
         elif op=="restore_build" and isinstance(result.data,BuildReferenceCheck):
             check=result.data
             record=self.library.check_target
@@ -578,6 +687,7 @@ class HeroBuildPanel(QWidget):
     def present(self):
         v=self.snapshot
         self.library.present_context(v)
+        self.refresh_compare_choices()
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(True)
         self.mode.setCurrentIndex(self.mode.findData(v.mode))
         self.resolve_level.setValue(-1 if v.selection.resolve_level is None else v.selection.resolve_level)

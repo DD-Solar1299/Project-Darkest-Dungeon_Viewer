@@ -310,6 +310,40 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert not library.checked.issues and not build.snapshot.execution_allowed
         assert library.roles["딜러"].currentData()=="PRIMARY"
         assert library.tags.toPlainText()=="test-tag\nsecond"
+        # Base vs current, and independent saved user vs saved user.
+        build.compare_left.setCurrentIndex(0)
+        build.compare_right.setCurrentIndex(1)
+        assert build.compare.isEnabled()
+        build.compare.click()
+        drain()
+        assert build.comparison.left.mode=="BASE" and build.comparison.right.selection==original
+        assert build.compare_table.rowCount()>64
+        assert any(row.status=="CHANGED" and row.category=="Skills" for row in build.comparison.rows)
+        assert all(row.status=="UNKNOWN" for row in build.comparison.rows if row.category=="Normal calculated")
+        build.compare_left.setCurrentIndex(2)
+        build.compare_right.setCurrentIndex(3)
+        build.compare.click()
+        drain()
+        assert build.comparison.left.selection==build.comparison.right.selection==original
+        assert not any(row.status=="CHANGED" for row in build.comparison.rows)
+        # Use the current immutable Build, not the comparison or stored record.
+        before=build.snapshot
+        saved=library.library
+        assert build.send_viewer.isEnabled()
+        build.send_viewer.click()
+        drain()
+        assert shell.state.active_route=="hero.viewer"
+        viewer=shell.hero_viewer_panel
+        assert viewer.snapshot.build_snapshot==before
+        assert viewer.level.currentData().record_ref in original.skill_refs
+        assert all(viewer.skill.itemData(i) is None or any(l.record_ref in original.skill_refs for l in viewer.skill.itemData(i).levels) for i in range(viewer.skill.count()))
+        assert "Final calculation UNKNOWN" in viewer.build_pane.toPlainText()
+        assert "Target:" in viewer.build_pane.toPlainText()
+        assert not viewer.extended.isEnabled()
+        shell.go_back()
+        drain()
+        assert shell.state.active_route=="hero.build" and build.snapshot==before and not build.stale
+        assert library.library==saved
         build.reset.click()
         drain()
         assert build.snapshot.mode=="BASE" and build.snapshot.selection.skill is None

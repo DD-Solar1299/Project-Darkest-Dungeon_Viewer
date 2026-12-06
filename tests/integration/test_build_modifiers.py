@@ -70,6 +70,12 @@ def test_exact_build_modifiers_and_static_conditions(tmp_path):
         assert v.set_observations[0].relations[0].other_ref==buff
         assert v.active_effects_status=="UNKNOWN_NOT_SIMULATED" and not v.execution_allowed
         assert all(x.normal_values is None for x in v.stats)
+        from dd_viewer.shared.models.build_comparison import BuildComparisonRequest
+        compared=run(ReadCommand(R.HERO_BUILD,record_ref=hero,expected_index_revision=hp.index_revision,
+            hero_language='english',source_types=types,build_compare=BuildComparisonRequest(None,chosen)))
+        assert compared.status is ResultStatus.PARTIAL
+        assert all(any(x.category==kind and x.status=='CHANGED' for x in compared.data.rows) for kind in ('trinket','quirk','disease','effect','buff'))
+        assert any(x.category=='Set candidates' and x.status=='CHANGED' for x in compared.data.rows)
         assert base.modifier_observations==() and base.selection.modifiers==()
         single=build(replace(chosen,modifiers=(one,))).data
         assert single.set_observations[0].status=="PAIR_NOT_OBSERVED"
