@@ -3701,3 +3701,77 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 ### CR-V4-CM-001 R002 management synchronization closed
 
 [Readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/aec8b3af43b8131437247f8afc45483e5dc5ac53/docs/architecture/INV-V4-CR-CM-001_R002_Sync_Check.json) — blob `c749c4e7ef75009552b11cf96c472235ddf11c57`. Notion 8/8 approval and immutable links, two STY REQ/AC supplements, seven CT mappings, six CM-E2E source rows and twelve distinct benchmark rows (11 overhaul + BM12 special technique) verified. Prior Master content preserved. CLOSED_MANAGEMENT_SYNC; frozen R001 + THM and CM R002 overlays; eight REQ/AC revised, 96/96/40 unchanged. Actual BM12 package not acquired, product tests NOT_RUN, seven technical risks and rights OPEN. V1–V3 unchanged; V1 first, V4 Plan/implementation separate. No code/main changes.
+
+
+## V5 final requirements baseline — approved 2026-12-06 KST
+
+V5-APPROVE-20261206. CONFIRMED_REQUIREMENTS_BASELINE / PRE_PLAN_COMPLETE. [Notion final authority](https://app.notion.com/p/42ec68f5db4c810987cee2117dcdb27b) · [Immutable full V5 baseline](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b/docs/architecture/INV-V5-FINAL_Requirements_Baseline_v1.0.json) — blob `4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4`. All six CL A decisions explicitly approved; Phase G/H adopted. V5 is a research/support-classification and protection-contract baseline, not actual engine/feature support or permission to start Plan, implementation, execution, transfer, paid requests or distribution. 35 REQ / 35 AC / 17 canonical TV / 6 approved CL; P0 11, P1 24; 115 AC-TV roles (35 direct, 56 conditional, 24 regression), 17 external R002 scenario references, 37 selected logical prerequisite candidates (35 nodes, zero cycles in this graph). No new/deleted/merged IDs or relation changes from Phase H. G11 policy and G13 scope closed approved; G14 OPEN_PLAN_VERIFY, sample DLL and BM01–12 BLOCKED_INPUT, all actual TV NOT_RUN. Seven technical risks and RIGHTS OPEN. GFX field-wise override, specificity and safe conflict behavior approved as policy only. CM independent new IDs deferred, existing THM/CM research references retained. V1–V3 frozen; V4 R001 + THM and CM R002 (8 amendments, 96/96/40) unchanged. Original sources and actual Save RO; WorkspaceService, explicit Export, A0–A5 independent, MCP OFF, committed A16→A13 registry, SAVE_BLOCK/EXPORT_BLOCK and ownership limits retained. Historical 82/16 and BL-R04/05 preserved. V1 first; V6 deferred. Existing Master content preserved as historical inventory; these V5 rows are the approved overlay, not a revised literal-union count. Actual verification not performed; management readback follows.
+
+| REQ | Title | Priority | AC | Direct TV | Execution |
+| --- | --- | --- | --- | --- | --- |
+| V5-COM-001 | 범위 판정 | P0 | V5-COM-AC001 | V5-TV-01 | NOT_RUN |
+| V5-COM-002 | 원본 보호 및 권리 | P0 | V5-COM-AC002 | V5-TV-02 | NOT_RUN |
+| V5-COM-003 | 기존 계약 재사용 | P0 | V5-COM-AC003 | V5-TV-01 | NOT_RUN |
+| V5-COM-004 | 실행 승인 분리 | P0 | V5-COM-AC004 | V5-TV-02 | NOT_RUN |
+| V5-COM-005 | 실패 및 회귀 관리 | P0 | V5-COM-AC005 | V5-TV-03 | NOT_RUN |
+| V5-ENG-001 | 엔진 접근 가능성 조사 | P0 | V5-ENG-AC001 | V5-TV-04 | NOT_RUN |
+| V5-ENG-002 | 확장 방식 비교 | P0 | V5-ENG-AC002 | V5-TV-04 | NOT_RUN |
+| V5-ENG-003 | 런타임 이벤트·상태 관측 | P0 | V5-ENG-AC003 | V5-TV-05 | NOT_RUN |
+| V5-ENG-004 | 확장 기능 격리 및 비활성화 | P0 | V5-ENG-AC004 | V5-TV-03 | NOT_RUN |
+| V5-ENG-005 | 확장 기능 호환성 | P1 | V5-ENG-AC005 | V5-TV-06 | NOT_RUN |
+| V5-AI-001 | 게임 중 대화 입력·출력 | P1 | V5-AI-AC001 | V5-TV-07 | NOT_RUN |
+| V5-AI-002 | 대화 문맥 및 캐릭터 설정 | P1 | V5-AI-AC002 | V5-TV-07 | NOT_RUN |
+| V5-AI-003 | AI 응답 경계 및 안전한 실패 | P0 | V5-AI-AC003 | V5-TV-08 | NOT_RUN |
+| V5-AI-004 | 연결 및 비용 정책 | P0 | V5-AI-AC004 | V5-TV-08 | NOT_RUN |
+| V5-SYS-001 | 신규 상태 모델 | P1 | V5-SYS-AC001 | V5-TV-09 | NOT_RUN |
+| V5-SYS-002 | 상태 지속성 연구 | P1 | V5-SYS-AC002 | V5-TV-10 | NOT_RUN |
+| V5-SYS-003 | 관계·질병·전투 기법 확장 | P1 | V5-SYS-AC003 | V5-TV-09 | NOT_RUN |
+| V5-SYS-004 | 스토리 진행 확장 | P1 | V5-SYS-AC004 | V5-TV-10 | NOT_RUN |
+| V5-ECO-001 | 경제 계산 및 신규 통화 연구 | P1 | V5-ECO-AC001 | V5-TV-11 | NOT_RUN |
+| V5-ECO-002 | 생산·투자·세금 주기 처리 | P1 | V5-ECO-AC002 | V5-TV-11 | NOT_RUN |
+| V5-ECO-003 | 거래·시설 경제 행동 | P1 | V5-ECO-AC003 | V5-TV-12 | NOT_RUN |
+| V5-DUN-001 | 동적 던전 구조 | P1 | V5-DUN-AC001 | V5-TV-13 | NOT_RUN |
+| V5-DUN-002 | 장기 캠페인 진행 | P1 | V5-DUN-AC002 | V5-TV-10 | NOT_RUN |
+| V5-DUN-003 | 런타임 생성 및 재구성 경계 | P1 | V5-DUN-AC003 | V5-TV-13 | NOT_RUN |
+| V5-DUN-004 | 신규 난이도 단계 정의·등록 및 해금 연구 | P1 | V5-DUN-AC004 | V5-TV-17 | NOT_RUN |
+| V5-GFX-001 | 캐릭터 상태창 스탠딩 확대·축소 | P1 | V5-GFX-AC001 | V5-TV-14 | NOT_RUN |
+| V5-GFX-002 | 던전 내 스탠딩 확대·축소 | P1 | V5-GFX-AC002 | V5-TV-14 | NOT_RUN |
+| V5-GFX-003 | 전투 캐릭터 크기 조절 | P1 | V5-GFX-AC003 | V5-TV-14 | NOT_RUN |
+| V5-GFX-004 | 캐릭터 표시 위치 및 기준점 조절 | P1 | V5-GFX-AC004 | V5-TV-14 | NOT_RUN |
+| V5-GFX-005 | 영웅별 개별 크기 설정 | P1 | V5-GFX-AC005 | V5-TV-15 | NOT_RUN |
+| V5-GFX-006 | 스킨별 개별 크기 설정 | P1 | V5-GFX-AC006 | V5-TV-15 | NOT_RUN |
+| V5-GFX-007 | 카메라 확대·축소 제어 | P1 | V5-GFX-AC007 | V5-TV-14 | NOT_RUN |
+| V5-GFX-008 | UI 크기 및 배치 조절 | P1 | V5-GFX-AC008 | V5-TV-14 | NOT_RUN |
+| V5-GFX-009 | 화면·상황별 그래픽 설정 | P1 | V5-GFX-AC009 | V5-TV-15 | NOT_RUN |
+| V5-GFX-010 | 그래픽 설정 프리셋 관리 | P1 | V5-GFX-AC010 | V5-TV-15 | NOT_RUN |
+
+| TV | Owner | Direct | Conditional | Regression | Execution |
+| --- | --- | --- | --- | --- | --- |
+| V5-TV-01 | COM | 2 | 1 | 0 | NOT_RUN |
+| V5-TV-02 | COM | 2 | 12 | 0 | NOT_RUN |
+| V5-TV-03 | COM | 2 | 0 | 14 | NOT_RUN |
+| V5-TV-04 | ENG | 2 | 1 | 0 | NOT_RUN |
+| V5-TV-05 | ENG | 1 | 5 | 0 | NOT_RUN |
+| V5-TV-06 | ENG | 1 | 4 | 0 | NOT_RUN |
+| V5-TV-07 | AI | 2 | 0 | 0 | NOT_RUN |
+| V5-TV-08 | AI | 2 | 2 | 0 | NOT_RUN |
+| V5-TV-09 | SYS | 2 | 9 | 0 | NOT_RUN |
+| V5-TV-10 | SYS | 3 | 8 | 0 | NOT_RUN |
+| V5-TV-11 | ECO | 2 | 1 | 0 | NOT_RUN |
+| V5-TV-12 | ECO | 1 | 3 | 0 | NOT_RUN |
+| V5-TV-13 | DUN | 2 | 3 | 0 | NOT_RUN |
+| V5-TV-14 | GFX | 6 | 5 | 0 | NOT_RUN |
+| V5-TV-15 | GFX | 4 | 1 | 0 | NOT_RUN |
+| V5-TV-16 | GFX | 0 | 0 | 10 | NOT_RUN |
+| V5-TV-17 | DUN | 1 | 1 | 0 | NOT_RUN |
+
+| CL | Selected | Decision |
+| --- | --- | --- |
+| CL-V5-01 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V5-02 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V5-03 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V5-04 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V5-05 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+| CL-V5-06 | A | APPROVED_POLICY_RESEARCH_SCOPE |
+
+Full definitions, AC clauses, canonical TV rows, 115 exact relations, 17 external references, 37 logical candidate edges and G01–16 dispositions: immutable JSON above. Prior V1–V4 inventory and amendments unchanged.
