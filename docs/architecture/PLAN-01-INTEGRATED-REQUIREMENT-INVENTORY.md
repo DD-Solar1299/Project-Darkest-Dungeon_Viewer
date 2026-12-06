@@ -1696,3 +1696,38 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-BA-020 | R001-REVIEW | P0 | V3-BA-AC20, V3-BA-AC30 | REVIEW |
 | V3-BA-021 | R001-REVIEW | P0 | V3-BA-AC21, V3-BA-AC30 | REVIEW |
 | V3-BA-022 | R001-REVIEW | P1 | V3-BA-AC22 | REVIEW |
+
+### Phase C — AMM review revisions (2026-12-06)
+
+- [AMM Review](https://app.notion.com/p/42ec68f5db4c81c0b68ffb20c80eee5e), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f3cbb94ae0cbd0561b8ad93de56842dd59b85e1a/docs/architecture/INV-FIX-06-12_V3_AMM_Review_Revision.json) — blob `d2d5dedcf5f4a73df7cb453d7c60ae01a27c4630`.
+- 24 requirements, 34 AC, 16 TV; 42 legacy, 81 COM, 47 cross-domain contract references; ID and reciprocal checks PASS. Existing IDs and working priorities retained; reconstructed Review revisions, no new functional IDs.
+- CL-V3-01 and V2 MM/MINT approved procedure preserved. Discovery/Configured/Game/Effective separate; internal planning/read-only, approved external write, actual game verification separate. Unsupported/overlapping protected paths, stale approval or backup failure block external write. No resident monitoring or unattended changes. MINT detailed revisions still pending.
+- 59 historical TV edges preserved: 40 ordinary active, 15 conditional active, 4 contextual (AC10/TV09, AC23/TV15, AC24/TV10 and TV12). Patch search and candidate generation not contingent on actual installation or external sync; rights TV16 OPEN, product tests NOT_RUN. Original 82 issue closures pending.
+- Cumulative Review registration: 141/259 requirements, 177/359 AC, 54/136 TV. Next: BAA.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-AMM-001 | R001-REVIEW | P1 | V3-AMM-AC01, V3-AMM-AC25 | REVIEW |
+| V3-AMM-002 | R001-REVIEW | P1 | V3-AMM-AC02, V3-AMM-AC25 | REVIEW |
+| V3-AMM-003 | R001-REVIEW | P0 | V3-AMM-AC03, V3-AMM-AC26 | REVIEW |
+| V3-AMM-004 | R001-REVIEW | P0 | V3-AMM-AC04, V3-AMM-AC27 | REVIEW |
+| V3-AMM-005 | R001-REVIEW | P1 | V3-AMM-AC05, V3-AMM-AC27 | REVIEW |
+| V3-AMM-006 | R001-REVIEW | P1 | V3-AMM-AC06, V3-AMM-AC27 | REVIEW |
+| V3-AMM-007 | R001-REVIEW | P0 | V3-AMM-AC07, V3-AMM-AC28 | REVIEW |
+| V3-AMM-008 | R001-REVIEW | P0 | V3-AMM-AC08, V3-AMM-AC26 | REVIEW |
+| V3-AMM-009 | R001-REVIEW | P1 | V3-AMM-AC09, V3-AMM-AC28 | REVIEW |
+| V3-AMM-010 | R001-REVIEW | P0 | V3-AMM-AC10, V3-AMM-AC26 | REVIEW |
+| V3-AMM-011 | R001-REVIEW | P1 | V3-AMM-AC11, V3-AMM-AC29 | REVIEW |
+| V3-AMM-012 | R001-REVIEW | P1 | V3-AMM-AC12, V3-AMM-AC29 | REVIEW |
+| V3-AMM-013 | R001-REVIEW | P2 | V3-AMM-AC13, V3-AMM-AC29 | REVIEW |
+| V3-AMM-014 | R001-REVIEW | P0 | V3-AMM-AC14, V3-AMM-AC30 | REVIEW |
+| V3-AMM-015 | R001-REVIEW | P1 | V3-AMM-AC15, V3-AMM-AC30 | REVIEW |
+| V3-AMM-016 | R001-REVIEW | P0 | V3-AMM-AC16, V3-AMM-AC33 | REVIEW |
+| V3-AMM-017 | R001-REVIEW | P1 | V3-AMM-AC17, V3-AMM-AC31, V3-AMM-AC32 | REVIEW |
+| V3-AMM-018 | R001-REVIEW | P0 | V3-AMM-AC18, V3-AMM-AC31, V3-AMM-AC32 | REVIEW |
+| V3-AMM-019 | R001-REVIEW | P1 | V3-AMM-AC19, V3-AMM-AC30 | REVIEW |
+| V3-AMM-020 | R001-REVIEW | P1 | V3-AMM-AC20 | REVIEW |
+| V3-AMM-021 | R001-REVIEW | P1 | V3-AMM-AC21 | REVIEW |
+| V3-AMM-022 | R001-REVIEW | P1 | V3-AMM-AC22, V3-AMM-AC33 | REVIEW |
+| V3-AMM-023 | R001-REVIEW | P0 | V3-AMM-AC23, V3-AMM-AC34 | REVIEW |
+| V3-AMM-024 | R001-REVIEW | P1 | V3-AMM-AC24, V3-AMM-AC34 | REVIEW |
