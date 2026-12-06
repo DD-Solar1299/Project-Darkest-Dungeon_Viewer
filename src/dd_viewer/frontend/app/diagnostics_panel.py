@@ -23,7 +23,7 @@ KEY_LABELS={"source.revalidate_failed":("출처 재검증 실패","Source revali
     "diagnostics.redacted":("민감 정보 제거","Details redacted"),
     "diagnostics.resolved":("재검증으로 해결 확인","Resolved by revalidation")}
 OP_LABELS={"LIST":("목록","List"),"PREVIEW":("경로 검사","Preview"),"REGISTER":("등록","Register"),
-    "REFRESH":("검증 갱신","Refresh"),"REMOVE":("등록 해제","Remove"),"SEARCH":("검색","Search")}
+    "REFRESH":("검증 갱신","Refresh"),"REMOVE":("등록 해제","Remove"),"SEARCH":("검색","Search"),"VIEW_LIST":("데이터 목록","Data list"),"DETAIL":("데이터 상세","Record detail")}
 
 
 class DiagnosticsPanel(QWidget):

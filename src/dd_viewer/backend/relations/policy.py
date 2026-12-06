@@ -9,24 +9,7 @@ from dd_viewer.shared.models.normalized import ReferenceClaim
 from dd_viewer.shared.contracts.query import Resolution, ResolutionKind
 
 
-class RelationStatus(str, Enum):
-    RESOLVED = "RESOLVED"
-    AMBIGUOUS = "AMBIGUOUS"
-    MISSING = "MISSING"
-    UNKNOWN = "UNKNOWN"
-    UNSUPPORTED = "UNSUPPORTED"
-
-
-@dataclass(frozen=True, slots=True)
-class RelationRef:
-    from_ref: RecordRef
-    target_type: str
-    target_data_id: str
-    target_ref: RecordRef | None
-    candidates: tuple[RecordRef, ...]
-    resolution: RelationStatus
-    evidence: Evidence
-    index_revision: int
+from dd_viewer.shared.models.related import RelationRef, RelationStatus
 
 
 def evaluate(origin: RecordRef, claim: ReferenceClaim, resolution: Resolution, index_revision: int):

@@ -19,11 +19,12 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=()):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None):
         self._source=source
         self._registry=registry
         self._index=index
         self._search=search
+        self._viewer=viewer
         self._close_index=close_index
         self._protected_roots=tuple(Path(p) for p in protected_roots)
         self._candidate=None
@@ -129,6 +130,21 @@ class LocalReadSession:
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)
+            if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST):
+                if self._viewer is None:
+                    return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
+                ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)
+                if op is ReadOperation.DETAIL:
+                    result=self._viewer.get_data(command.record_ref,allowed_sources=ids,expected_index_revision=command.expected_index_revision)
+                else:
+                    result=self._viewer.get_data_list(command.query,allowed_sources=ids)
+                    if len(ids)!=len(scopes) and result.data is not None:
+                        warning=ErrorInfo(ErrorCode.IO_ERROR,ErrorCategory.SOURCE,Severity.WARNING,"search.source_unavailable")
+                        page=Page(result.data.items,result.data.index_revision,None,result.data.next_cursor)
+                        result=Result(ResultStatus.PARTIAL,page,warnings=(*result.warnings,warning),
+                            errors=result.errors,verification=result.verification,revision=result.revision)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.SEARCH:
                 scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
                 ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked)

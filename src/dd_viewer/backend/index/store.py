@@ -443,6 +443,24 @@ class IndexStore:
             metadata={"index_revision": self.revision, "stale": stale}, related_files=(file,),
             evidence=tuple(evidence(e) for e in data["evidence"]))
 
+    def exact_record_state(self, ref):
+        """Distinguish exact old snapshot, changed revision and known absence.
+        No DataID fallback or source-identity substitution.
+        """
+        if not isinstance(ref,RecordRef) or ref.record_revision is None:
+            raise ValueError("record revision required")
+        row=self._db.execute("SELECT * FROM records WHERE record_id=?", (str(ref.record_id),)).fetchone()
+        if row is not None:
+            actual=self._ref(row)
+            if (actual.entity_type,actual.data_id,actual.source,actual.source_id,actual.source_mod_id)!=(
+                ref.entity_type,ref.data_id,ref.source,ref.source_id,ref.source_mod_id):
+                return "MISMATCH",None
+            if actual.record_revision!=ref.record_revision:
+                return "STALE_REVISION",None
+            return "EXACT",self.get(ref)
+        state=self._db.execute("SELECT stale,pending FROM source_state WHERE source_id=?",(str(ref.source_id),)).fetchone()
+        return ("MISSING" if state is not None and not state["stale"] and not state["pending"] else "UNKNOWN"),None
+
     def claims(self, ref):
         from dd_viewer.shared.models.normalized import ReferenceClaim
         row = self._row(ref)
@@ -487,7 +505,7 @@ class IndexStore:
             raise ValueError("filter must be text")
         if "source_type" in query.filters:
             SourceType(query.filters["source_type"])
-        if query.sort not in ((), ("data_id",), ("-data_id",)):
+        if query.sort not in ((), ("data_id",), ("-data_id",), ("source_type",), ("-source_type",)):
             raise ValueError("unsupported sort")
         limit = query.page_request.limit if query.page_request else 50
         if limit > 500:
@@ -524,13 +542,16 @@ class IndexStore:
                 params.append(query.filters[field])
         where = " AND ".join(conditions)
         total = self._db.execute("SELECT COUNT(*) FROM records WHERE " + where, params).fetchone()[0] if complete else None
-        columns = "dd_casefold(data_id),data_id,data_type,source_id,record_id"
-        descending = query.sort == ("-data_id",)
+        source_sort=query.sort in (("source_type",),("-source_type",))
+        columns = ("source_type," if source_sort else "")+"dd_casefold(data_id),data_id,data_type,source_id,record_id"
+        descending = query.sort in (("-data_id",),("-source_type",))
         if cursor is not None:
             anchor = self._db.execute("SELECT * FROM records WHERE " + where + " AND record_id=?", (*params, cursor.token)).fetchone()
             if anchor is None:
                 raise StaleCursor("unknown cursor position")
-            where += " AND (" + columns + ") " + ("<" if descending else ">") + " (?,?,?,?,?)"
+            where += " AND (" + columns + ") " + ("<" if descending else ">") + " ("+",".join("?" for _ in columns.split(","))+")"
+            if source_sort:
+                params.append(anchor["source_type"])
             params.extend((anchor["data_id"].casefold(), anchor["data_id"], anchor["data_type"], anchor["source_id"], anchor["record_id"]))
         order = ",".join(c + (" DESC" if descending else " ASC") for c in columns.split(","))
         rows = self._db.execute("SELECT * FROM records WHERE " + where + " ORDER BY " + order + " LIMIT ?", (*params, limit + 1)).fetchall()

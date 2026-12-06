@@ -8,6 +8,8 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.identity import SourceType,SourceStatus
 from dd_viewer.shared.models.navigation import RouteSupport
 from dd_viewer.shared.models.preferences import FavoriteTarget,FavoriteKind
+from dd_viewer.frontend.app.viewer_preview import ViewerPreview
+from dd_viewer.shared.models.viewer import ViewerDetail
 
 TYPES={
     SourceType.BASE_GAME:("기본 게임","Base Game"),
@@ -57,6 +59,8 @@ class ReadPanel(QWidget):
         self.hit_items=[]
         self.last_state=""
         self.route="home"
+        self.detail_epoch=0
+        self.detail_request_epoch=-1
         self.layout_root=QVBoxLayout(self)
         self.layout_root.setContentsMargins(0,0,0,0)
         self.source_box=QWidget()
@@ -144,12 +148,17 @@ class ReadPanel(QWidget):
         self.record_favorite=QPushButton()
         self.record_favorite.clicked.connect(self.toggle_record_favorite)
         self.record_favorite.setVisible(shell.favorites is not None)
+        self.open_record=QPushButton()
+        self.open_record.clicked.connect(self.open_selected_record)
         self.next=QPushButton()
         self.next.clicked.connect(self.next_page)
-        for w in (self.search_status,self.menu_results,self.results,self.detail,self.record_favorite,self.next):
+        for w in (self.search_status,self.menu_results,self.results,self.detail,self.record_favorite,self.open_record,self.next):
             search_layout.addWidget(w)
         self.layout_root.addWidget(self.search_box)
         self.search_box.hide()
+        self.viewer_preview=ViewerPreview(self)
+        self.layout_root.addWidget(self.viewer_preview)
+        self.viewer_preview.hide()
         self.task_status=QLabel()
         self.task_status.setWordWrap(True)
         self.task_status.setTextFormat(Qt.TextFormat.PlainText)
@@ -185,12 +194,13 @@ class ReadPanel(QWidget):
         for widget,ko,en in ((self.browse,"폴더 선택","Browse"),(self.preview,"경로 검사","Preview"),
             (self.register,"세션 등록 및 갱신","Register and refresh"),(self.refresh,"검증 갱신","Verify refresh"),
             (self.remove,"등록 해제","Remove registration"),(self.settings_link,"경로 설정","Path settings"),
-            (self.cancel,"취소 요청","Request cancel"),(self.search_cancel,"검색 취소","Cancel search"),(self.next,"다음 페이지","Next page")):
+            (self.cancel,"취소 요청","Request cancel"),(self.search_cancel,"검색 취소","Cancel search"),(self.next,"다음 페이지","Next page"),(self.open_record,"공통 상세 조회","Inspect record")):
             widget.setText(t(ko,en))
             widget.setAccessibleName(t(ko,en))
         self.render_sources()
         self.update_buttons()
         self.update_record_favorite()
+        self.viewer_preview.translate()
 
     def show_route(self,route):
         self.route=route
@@ -205,6 +215,7 @@ class ReadPanel(QWidget):
         self.update_buttons()
 
     def route_changed(self):
+        self.invalidate_detail()
         self.shell.search.clear()
         self.invalidate_candidate()
 
@@ -308,6 +319,8 @@ class ReadPanel(QWidget):
         self.cancel.setEnabled(cancellable)
         self.search_cancel.setEnabled(cancellable and self.command.operation is ReadOperation.SEARCH)
         self.next.setEnabled(available and self.cursor is not None)
+        self.open_record.setEnabled(available and self.record_target() is not None)
+        self.viewer_preview.update_buttons()
         self.update_record_favorite()
 
     def submit(self,command):
@@ -342,6 +355,7 @@ class ReadPanel(QWidget):
         self.search_changed()
 
     def search_changed(self,*_):
+        self.invalidate_detail()
         self.query_epoch+=1
         self.timer.stop()
         self.pending_search=False
@@ -354,7 +368,7 @@ class ReadPanel(QWidget):
         self.shell.labels[2].setText(self.t("레코드: —","Records: —")) if hasattr(self.shell,"labels") else None
         text=self.shell.search.text().strip()
         self.search_box.setVisible(bool(text))
-        if self.bridge.busy and self.command and self.command.operation is ReadOperation.SEARCH:
+        if self.bridge.busy and self.command and self.command.operation in (ReadOperation.SEARCH,ReadOperation.DETAIL):
             self.bridge.cancel()
         if text and not self.shell.search.composing:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
@@ -376,6 +390,7 @@ class ReadPanel(QWidget):
             if self.command is None or self.command.operation is not ReadOperation.SEARCH or self.submitted_epoch!=self.query_epoch:
                 self.pending_search=True
             return
+        self.invalidate_detail()
         self.pending_search=False
         self.submitted_epoch=self.query_epoch
         self.cursor=None
@@ -422,6 +437,14 @@ class ReadPanel(QWidget):
             if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
                 self.submit_refresh(data.refresh_ref)
                 return
+        elif command.operation is ReadOperation.DETAIL:
+            if self.detail_request_epoch==self.detail_epoch:
+                if isinstance(data,ViewerDetail) and data.record.ref==command.record_ref and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
+                    self.viewer_preview.present(result)
+                elif result.status is ResultStatus.ERROR:
+                    self.viewer_preview.fail(result.errors[0].message_key)
+                elif result.status is ResultStatus.CANCELLED:
+                    self.viewer_preview.fail('viewer.cancelled')
         elif isinstance(data,CandidateView):
             if self.route=="settings" and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
                 self.candidate=data
@@ -482,6 +505,8 @@ class ReadPanel(QWidget):
         else:
             self.detail.clear()
         self.update_record_favorite()
+        if hasattr(self,'open_record'):
+            self.open_record.setEnabled(self.bridge.accepting and self.record_target() is not None)
 
     def record_target(self):
         row=self.results.currentRow()
@@ -500,12 +525,32 @@ class ReadPanel(QWidget):
         if not self.bridge.busy:
             self.shell.toggle_favorite(self.record_target())
 
+    def invalidate_detail(self):
+        self.detail_epoch+=1
+        if hasattr(self,"viewer_preview"):
+            self.viewer_preview.clear()
+
+    def request_detail(self,ref,index_revision=None):
+        if not self.bridge.accepting:
+            self.task_status.setText(self.t("작업 진행 중","Task busy"))
+            return False
+        self.timer.stop()
+        self.pending_search=False
+        self.detail_epoch+=1
+        self.detail_request_epoch=self.detail_epoch
+        self.viewer_preview.loading(ref)
+        accepted=self.submit(ReadCommand(ReadOperation.DETAIL,record_ref=ref,
+            expected_index_revision=index_revision,source_types=self.selected_types))
+        if not accepted:
+            self.viewer_preview.fail("viewer.not_configured")
+        return accepted
+
+    def open_selected_record(self):
+        target=self.record_target()
+        if target is not None and self.current_page is not None:
+            self.viewer_preview.clear()
+            self.request_detail(target.record_ref,self.current_page.index_revision)
+
     def activate_hit(self,item):
-        row=self.results.row(item)
-        if 0<=row<len(self.hit_items):
-            hit=self.hit_items[row]
-            result=self.shell.state.service.resolve_record(hit.record_ref,"read")
-            if result.supported and result.route_id:
-                self.shell.open_route(result.route_id)
-            else:
-                self.task_status.setText(self.t("상세 화면 구현 대기 — 정확한 레코드 참조 유지","Detail route pending — exact record reference retained"))
+        self.results.setCurrentItem(item)
+        self.open_selected_record()

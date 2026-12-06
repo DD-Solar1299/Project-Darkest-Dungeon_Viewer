@@ -9,7 +9,7 @@ from dd_viewer.backend.normalization.hero_projection import project_hero_files
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.backend.index.store import SUPPORTED, PARSABLE, StaleCursor
 from dd_viewer.shared.contracts.result import Result, ResultStatus
-from dd_viewer.shared.models.identity import RevisionContext
+from dd_viewer.shared.models.identity import RevisionContext, RecordRef
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
 from dd_viewer.shared.models.inventory import ScanMode, ScanStatus, FileKind, HashStatus
@@ -168,3 +168,24 @@ class IndexService:
     def plan_refresh(self, scopes):
         """Explicit caller-supplied registration snapshot; I12 submission is separate."""
         return self._store.refresh_plan(scopes)
+
+
+    def get_record(self, ref, *, allowed_sources, expected_index_revision=None):
+        revision=RevisionContext(index_revision=self._store.revision)
+        if not isinstance(ref,RecordRef) or ref.record_revision is None:
+            error=ErrorInfo(ErrorCode.INVALID_INPUT,ErrorCategory.IDENTITY,Severity.ERROR,"viewer.exact_ref_required")
+        elif ref.source_id not in allowed_sources:
+            error=ErrorInfo(ErrorCode.ACCESS_DENIED,ErrorCategory.AUTH,Severity.ERROR,"viewer.scope_denied")
+        elif expected_index_revision is not None and expected_index_revision!=self._store.revision:
+            error=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.ERROR,"viewer.index_stale")
+        else:
+            state,snapshot=self._store.exact_record_state(ref)
+            if state=="EXACT":
+                if snapshot.metadata["stale"]:
+                    warning=ErrorInfo(ErrorCode.STALE_REVISION,ErrorCategory.IDENTITY,Severity.WARNING,"viewer.snapshot_stale",record_ref=ref)
+                    return Result(ResultStatus.PARTIAL,snapshot,warnings=(warning,),revision=revision,verification=Verification.UNVERIFIED)
+                return Result(ResultStatus.OK,snapshot,revision=revision,verification=Verification.UNVERIFIED)
+            code={"MISMATCH":ErrorCode.INVALID_INPUT,"STALE_REVISION":ErrorCode.STALE_REVISION,
+                "MISSING":ErrorCode.NOT_FOUND,"UNKNOWN":ErrorCode.IO_ERROR}[state]
+            error=ErrorInfo(code,ErrorCategory.IDENTITY,Severity.ERROR,"viewer.record_"+state.lower())
+        return Result(ResultStatus.ERROR,errors=(error,),revision=revision)

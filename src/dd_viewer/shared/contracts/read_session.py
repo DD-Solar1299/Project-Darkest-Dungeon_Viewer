@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from uuid import UUID
 from typing import Protocol, Callable
-from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, require_uuid, require_revision
+from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus, RecordRef, require_uuid, require_revision
 from dd_viewer.shared.contracts.query import Query
 from dd_viewer.shared.contracts.result import Result
 
@@ -19,6 +19,8 @@ class ReadOperation(str,Enum):
     REFRESH="REFRESH"
     REMOVE="REMOVE"
     SEARCH="SEARCH"
+    VIEW_LIST="VIEW_LIST"
+    DETAIL="DETAIL"
 
 
 @dataclass(frozen=True,slots=True)
@@ -57,6 +59,8 @@ class ReadCommand:
     query: Query | None = None
     source_types: tuple[SourceType,...] = ()
     confirmed: bool = False
+    record_ref: RecordRef | None = None
+    expected_index_revision: int | None = None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
@@ -73,9 +77,18 @@ class ReadCommand:
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:
                 raise ValueError("explicit confirmation required")
+        elif self.operation is ReadOperation.DETAIL:
+            if not isinstance(self.record_ref,RecordRef) or self.record_ref.record_revision is None:
+                raise ValueError("exact versioned record required")
+            if self.expected_index_revision is not None:
+                require_revision(self.expected_index_revision,"expected index revision")
+        elif self.operation is ReadOperation.VIEW_LIST:
+            if not isinstance(self.query,Query) or self.query.source_filter is not None:
+                raise ValueError("viewer query with derived source scope required")
         elif self.operation is ReadOperation.SEARCH:
             if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
                 raise ValueError("local global query with derived scope required")
+        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL):
             if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
                 raise ValueError("invalid source filter")
 
