@@ -2323,3 +2323,69 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 - [E-03 immutable clause pin index](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7f11f59cef893d455a18550b49aee6785ea726dd/docs/architecture/INV-FIX-15_V1_V2_E03_Clause_Revision_Pins.json) — blob `717d7a42436f2c1538f9a72a86dadb0a41f54efe`. V1 v1.0 and V2 v1.5 approved scope documents retained. No new functional IDs or semantic denominator. Candidate group 808 and classification refinement group 146 kept separate; legacy Viewer 33 overlaps refinement on REQ-HERO-020. Historical prose 503 and provenance 192 are prior evidence, not re-audited here.
 - 808 candidate entries: 759 live exact first-cell source matches pinned (272 UI +270 skin +217 remaining), 48 mention/group-only references preserved, 1 number gap. 146 refinement entries: 50 live row pins (CSET24, RPT26), 95 prior classification references pending direct individual source, 1 number-gap spelling. All 33 historical Hero Viewer heading definitions pinned separately. 19 source-page fetches across three batches (UI repeated; 18 distinct pages), all original matching rows retained, including multiple rows with different purposes. Source document versions and statuses retained; historical heading source has no explicit version. Direct rows may be definitions, crosswalks or acceptance evidence, not necessarily leaf functions.
 - No formal R001 assigned to mixed-approval candidate rows in this pass. Source-version evidence freeze does not establish current clause approval, exact V1/V2 semantic owner or acceptance/technical verification. CSET24 source Confirmed, RPT26 source Draft with approved V2 policy overlay; no retroactive V1 scope expansion. BL-R04 remains PARTIAL, follow-up formal clause adoption by approved scope and unresolved source groups required; E04 54 IDs/E05 five template references remain separate. E01/E02 V3 pins unchanged, product NOT_RUN.
+
+#### E-03 approved-clause subset — formal R001 (same date)
+
+[Fixed approved-clause revision subset](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/5a154af5513da31ee8a8fa7544e1e7634346b1be/docs/architecture/INV-FIX-15_V1_V2_E03_Approved_Clause_Revision_Subset.json) — blob `5863c7580b5ff9053b58909a0170be364d9f018d`. After live approval-basis and source-row reread, 59 existing approved clauses assigned their first formal management revision R001 (V1 MB20/MCP15, V2 CSET24). This supersedes the earlier zero-formal-revision count for these 59 IDs only. Source document v1.0, approved scope, latest V1 MB-19 RES-02 and separate V2 expansion, CL-02/03 policy overlays, all AC evidence rows and historical priorities retained. No new approval, no actual test. Remaining E03 source/approval reconciliation and E04/E05 open; BL-R04 PARTIAL.
+
+| ID | Product scope | Formal revision | Source document revision |
+| --- | --- | --- | --- |
+| MB-01 | V1 | R001 | v1.0 |
+| MB-02 | V1 | R001 | v1.0 |
+| MB-03 | V1 | R001 | v1.0 |
+| MB-04 | V1 | R001 | v1.0 |
+| MB-05 | V1 | R001 | v1.0 |
+| MB-06 | V1 | R001 | v1.0 |
+| MB-07 | V1 | R001 | v1.0 |
+| MB-08 | V1 | R001 | v1.0 |
+| MB-09 | V1 | R001 | v1.0 |
+| MB-10 | V1 | R001 | v1.0 |
+| MB-11 | V1 | R001 | v1.0 |
+| MB-12 | V1 | R001 | v1.0 |
+| MB-13 | V1 | R001 | v1.0 |
+| MB-14 | V1 | R001 | v1.0 |
+| MB-15 | V1 | R001 | v1.0 |
+| MB-16 | V1 | R001 | v1.0 |
+| MB-17 | V1 | R001 | v1.0 |
+| MB-18 | V1 | R001 | v1.0 |
+| MB-19 | V1 | R001 | v1.0 |
+| MB-20 | V1 | R001 | v1.0 |
+| MCP-001 | V1 | R001 | v1.0 |
+| MCP-002 | V1 | R001 | v1.0 |
+| MCP-003 | V1 | R001 | v1.0 |
+| MCP-004 | V1 | R001 | v1.0 |
+| MCP-005 | V1 | R001 | v1.0 |
+| MCP-006 | V1 | R001 | v1.0 |
+| MCP-007 | V1 | R001 | v1.0 |
+| MCP-008 | V1 | R001 | v1.0 |
+| MCP-009 | V1 | R001 | v1.0 |
+| MCP-010 | V1 | R001 | v1.0 |
+| MCP-011 | V1 | R001 | v1.0 |
+| MCP-012 | V1 | R001 | v1.0 |
+| MCP-013 | V1 | R001 | v1.0 |
+| MCP-014 | V1 | R001 | v1.0 |
+| MCP-015 | V1 | R001 | v1.0 |
+| CSET-001 | V2 | R001 | v1.0 |
+| CSET-002 | V2 | R001 | v1.0 |
+| CSET-003 | V2 | R001 | v1.0 |
+| CSET-004 | V2 | R001 | v1.0 |
+| CSET-005 | V2 | R001 | v1.0 |
+| CSET-006 | V2 | R001 | v1.0 |
+| CSET-007 | V2 | R001 | v1.0 |
+| CSET-008 | V2 | R001 | v1.0 |
+| CSET-009 | V2 | R001 | v1.0 |
+| CSET-010 | V2 | R001 | v1.0 |
+| CSET-011 | V2 | R001 | v1.0 |
+| CSET-012 | V2 | R001 | v1.0 |
+| CSET-013 | V2 | R001 | v1.0 |
+| CSET-014 | V2 | R001 | v1.0 |
+| CSET-015 | V2 | R001 | v1.0 |
+| CSET-016 | V2 | R001 | v1.0 |
+| CSET-017 | V2 | R001 | v1.0 |
+| CSET-018 | V2 | R001 | v1.0 |
+| CSET-019 | V2 | R001 | v1.0 |
+| CSET-020 | V2 | R001 | v1.0 |
+| CSET-021 | V2 | R001 | v1.0 |
+| CSET-022 | V2 | R001 | v1.0 |
+| CSET-023 | V2 | R001 | v1.0 |
+| CSET-024 | V2 | R001 | v1.0 |
