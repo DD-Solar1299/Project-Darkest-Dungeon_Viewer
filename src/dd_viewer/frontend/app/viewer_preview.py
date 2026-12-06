@@ -1,6 +1,9 @@
 """Reusable P02 read-only inspector, not an implemented domain Viewer route."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTabWidget,QPlainTextEdit,QListWidget,QListWidgetItem,QPushButton
+from dd_viewer.frontend.components.primitives import ActionButton,DetailTabs,ReadOnlyText,label as plain_label
+from dd_viewer.frontend.components.collection import ProjectionList
+from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay,from_result
 from dd_viewer.shared.models.related import RelationStatus
 
 
@@ -13,39 +16,39 @@ class ViewerPreview(QWidget):
         self.loading_ref=None
         root=QVBoxLayout(self)
         root.setContentsMargins(0,0,0,0)
-        self.heading=QLabel()
+        self.heading=ViewStateLabel()
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         self.heading.setWordWrap(True)
         root.addWidget(self.heading)
         controls=QHBoxLayout()
-        self.back=QPushButton()
+        self.back=ActionButton()
         self.back.clicked.connect(self.go_back)
-        self.close_button=QPushButton()
+        self.close_button=ActionButton()
         self.close_button.clicked.connect(panel.invalidate_detail)
-        self.cancel=QPushButton()
+        self.cancel=ActionButton()
         self.cancel.clicked.connect(panel.cancel_task)
         for w in (self.back,self.cancel,self.close_button):
             controls.addWidget(w)
         root.addLayout(controls)
-        self.tabs=QTabWidget()
+        self.tabs=DetailTabs()
         self.texts=[]
         for i in range(5):
-            field=QPlainTextEdit()
+            field=ReadOnlyText()
             field.setReadOnly(True)
             self.texts.append(field)
             self.tabs.addTab(field,"")
         relation_box=QWidget()
         relation_layout=QVBoxLayout(relation_box)
-        self.relation_note=QLabel()
+        self.relation_note=plain_label()
         self.relation_note.setWordWrap(True)
         self.relation_note.setTextFormat(Qt.TextFormat.PlainText)
-        self.relation_list=QListWidget()
+        self.relation_list=ProjectionList()
         self.relation_list.currentItemChanged.connect(self.show_relation)
         self.relation_list.itemActivated.connect(lambda *_:self.open_related())
-        self.evidence=QPlainTextEdit()
+        self.evidence=ReadOnlyText()
         self.evidence.setReadOnly(True)
         self.evidence.setMaximumHeight(150)
-        self.related_button=QPushButton()
+        self.related_button=ActionButton()
         self.related_button.clicked.connect(self.open_related)
         for w in (self.relation_note,self.relation_list,self.evidence,self.related_button):
             relation_layout.addWidget(w)
@@ -59,17 +62,21 @@ class ViewerPreview(QWidget):
     def translate(self):
         for i,pair in enumerate((("기본","Basic"),("출처","Source"),("원문","Raw"),("현지화","Localization"),("사용자 변경","User Changes"),("연관 데이터","Related Data"))):
             self.tabs.setTabText(i,self.t(*pair))
+            if i<len(self.texts):
+                self.texts[i].setAccessibleName(self.t(*pair))
         for widget,ko,en in ((self.back,"이전 상세","Previous detail"),(self.cancel,"조회 취소","Cancel inspection"),
             (self.close_button,"상세 닫기","Close detail"),(self.related_button,"관련 레코드 조회","Inspect related record")):
             widget.setText(self.t(ko,en))
             widget.setAccessibleName(widget.text())
+        self.relation_list.setAccessibleName(self.t("연관 데이터","Related data"))
+        self.evidence.setAccessibleName(self.t("관계 근거","Relation evidence"))
         self.update_buttons()
 
     def clear(self):
         self.result=None
         self.history=[]
         self.loading_ref=None
-        self.heading.clear()
+        self.heading.present(Presentation(DataState.INITIAL),self.t)
         for field in self.texts:
             field.clear()
         self.relation_list.clear()
@@ -81,16 +88,16 @@ class ViewerPreview(QWidget):
     def loading(self,ref):
         self.result=None
         self.loading_ref=ref
-        self.heading.setText(self.t("정확한 레코드 조회 중: ","Inspecting exact record: ")+ref.data_id)
+        self.heading.present(Presentation(DataState.LOADING,permission=PermissionDisplay.READ_ONLY),self.t,detail=ref.data_id)
         self.tabs.hide()
         self.show()
         self.update_buttons()
 
-    def fail(self,key):
+    def fail(self,key,*,result=None):
         self.result=None
         self.loading_ref=None
         self.tabs.hide()
-        self.heading.setText(self.t("조회 불가: ","Inspection unavailable: ")+key)
+        self.heading.present(from_result(result) if result is not None else Presentation(DataState.UNAVAILABLE),self.t,detail=key)
         self.show()
         self.update_buttons()
 
@@ -101,8 +108,8 @@ class ViewerPreview(QWidget):
         ref=d.record.ref
         rev=result.revision.index_revision
         stale=d.record.metadata["stale"]
-        self.heading.setText(f"{self.t('공통 읽기 전용 상세','Common read-only inspector')} · {ref.data_id} · {result.status.value} · "
-            f"{self.t('검증 상태','Verification')}: {result.verification.value}"+(" · STALE" if stale else ""))
+        self.heading.present(from_result(result,stale=stale),self.t,
+            detail=self.t("공통 읽기 전용 상세","Common read-only inspector")+" · "+ref.data_id)
         fields=d.record.parsed_data
         self.texts[0].setPlainText(f"DataID: {ref.data_id}\nType: {ref.entity_type}\nRecordID: {ref.record_id}\n"
             f"Record revision: {ref.record_revision}\nIndex revision: {rev}\n\n"+str(dict(fields)))
@@ -114,14 +121,14 @@ class ViewerPreview(QWidget):
         self.texts[3].setPlainText(f"{d.localization.status.value}\nDataID fallback: {ref.data_id}\n"+
             self.t("번역 키 연결 미검증. 실제 번역값으로 간주하지 않음.","Localization binding unverified; not an actual translation."))
         self.texts[4].setPlainText(self.t("원본 읽기 전용 · Workspace 사용자 변경 조회 미지원","Original read only · Workspace user changes unavailable"))
-        self.relation_list.clear()
+        rows=[]
         for item in d.related.items:
             edge=item.edge
             other=item.other_ref
             label=f"{item.direction.value} | {edge.resolution.value} | {other.entity_type if other else edge.target_type} | {other.data_id if other else edge.target_data_id}"
-            row=QListWidgetItem(label)
-            row.setData(Qt.ItemDataRole.UserRole,item)
-            self.relation_list.addItem(row)
+            rows.append((label,item))
+        self.relation_list.replace_rows(rows)
+        self.show_relation()
         total="—" if d.related.total is None else str(d.related.total)
         self.relation_note.setText(self.t("관계 근거 기반 · 독립 Viewer 이동 아님","Evidence-based relations · not a domain Viewer route")
             +f" | {len(d.related.items)} / {total}"+(" · "+self.t("첫 페이지 일부만 표시","First page only") if d.related.next_cursor else ""))
