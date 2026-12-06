@@ -438,6 +438,10 @@ class ReadPanel(QWidget):
         command=self.command
         self.command=None
         if command is None:
+            self.update_buttons()
+            if self.pending_search:
+                self.pending_search=False
+                QTimer.singleShot(0,self.run_search)
             return
         data=result.data
         if isinstance(data,SourceUpdate):

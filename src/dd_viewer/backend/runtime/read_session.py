@@ -19,12 +19,13 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None):
         self._source=source
         self._registry=registry
         self._index=index
         self._search=search
         self._viewer=viewer
+        self._workspace=workspace
         self._close_index=close_index
         self._protected_roots=tuple(Path(p) for p in protected_roots)
         self._candidate=None
@@ -60,6 +61,10 @@ class LocalReadSession:
             return Result(ResultStatus.CANCELLED)
         op=command.operation
         try:
+            if op is ReadOperation.WORKSPACE:
+                if self._workspace is None:
+                    return problem(ErrorCode.UNSUPPORTED,'session.unsupported')
+                return Result(ResultStatus.OK,self._workspace.execute(command.workspace),verification=Verification.UNVERIFIED)
             if op is ReadOperation.LIST:
                 return self._update("source.list")
             if op is ReadOperation.PREVIEW:
@@ -167,4 +172,8 @@ class LocalReadSession:
         return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
 
     def close(self):
-        self._close_index()
+        try:
+            if self._workspace is not None:
+                self._workspace.close()
+        finally:
+            self._close_index()
