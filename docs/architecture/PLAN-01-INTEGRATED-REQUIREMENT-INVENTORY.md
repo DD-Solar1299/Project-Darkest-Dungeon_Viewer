@@ -2821,3 +2821,27 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | HV-RANGE-003 | V1 | R001 | P1 | DIRECT_CURRENT_CLAUSE |
 | HV-RESULT-001 | V1 | R001 | P2 | DIRECT_CURRENT_CLAUSE |
 | HV-RESULT-002 | V1 | R001 | SOURCE_GROUP_POLICY_RETAINED | DIRECT_CURRENT_CLAUSE |
+
+### E-03-1 — V1 Hero Viewer grouped requirements and Hero common crosswalk (2026-12-06)
+
+[Immutable contract evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d16f947cf5af558d424e220ac520b3aeeae0f3bf/docs/architecture/INV-FIX-22_V1_E03-1_Hero_Viewer_Group_and_Common_Contracts.json) — blob `cc8f10641f367a1f047cacbc56bccfc1078f5adf`. FIN-04 approved 7 group clauses covering 48 ID mentions; group contract GROUP-R001 only, no invented individual definitions or per-ID formal revision. Follow-up 2 IDs remain Review. Hero common 10 historical crosswalks TRACE-R001, not independent features. HERO-010 owner RESOLVED by 2026-12-05 approval: A06 virtual query/calculation; A11/I11 app-only tags; A13 Workspace actual game data tags; P02 independent calls, no A06→A11. HERO-VIS five IDs excluded by user decision, no reconstruction. HERO-NAME source policy preserved. No change to cumulative individual formal 416 + historical 33 = 449. BL-R04 PARTIAL; NOT_RUN; next program common.
+
+| Group / historical ID | Tracking revision | Count treatment |
+| --- | --- | --- |
+| HV-MODE-001~003 | GROUP-R001 | No individual pins |
+| HV-MODE-004~005 | GROUP-R001 | No individual pins |
+| HV-DESC-001~008 | GROUP-R001 | No individual pins |
+| HV-BUILD-001~008 | GROUP-R001 | No individual pins |
+| HV-FORMATION-001~010 | GROUP-R001 | No individual pins |
+| HV-TARGET-001~008 | GROUP-R001 | No individual pins |
+| HV-RESULT-003~011 | GROUP-R001 | No individual pins |
+| HERO-001 | TRACE-R001 | Crosswalk only |
+| HERO-002 | TRACE-R001 | Crosswalk only |
+| HERO-003 | TRACE-R001 | Crosswalk only |
+| HERO-004 | TRACE-R001 | Crosswalk only |
+| HERO-005 | TRACE-R001 | Crosswalk only |
+| HERO-006 | TRACE-R001 | Crosswalk only |
+| HERO-007 | TRACE-R001 | Crosswalk only |
+| HERO-008 | TRACE-R001 | Crosswalk only |
+| HERO-009 | TRACE-R001 | Crosswalk only |
+| HERO-010 | TRACE-R001 | Crosswalk only; owner resolved |
