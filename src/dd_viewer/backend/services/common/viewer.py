@@ -158,6 +158,78 @@ class ViewerService:
         page=Page(tuple(rows),result.data.index_revision,result.data.total,result.data.next_cursor)
         return replace(result,data=page)
 
+    def get_static_hero(self,ref,*,allowed_sources,expected_index_revision,language,reference,scopes,cancelled=lambda:False):
+        from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
+        from dd_viewer.shared.models.inventory import FileKind
+        from dd_viewer.shared.models.parsed import ParseStatus
+        from dd_viewer.shared.models.hero_images import MAX_PAGE_BYTES
+        if cancelled():
+            return Result(ResultStatus.CANCELLED)
+        if ref.entity_type!="hero_class":
+            return failure(ErrorCode.INVALID_INPUT,"hero.viewer_exact_class_required")
+        base=self.get_data(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if base.status is ResultStatus.ERROR:
+            return base
+        detail=base.data
+        record=detail.record
+        revision=base.revision
+        if record.metadata["stale"] or len(record.related_files)!=1:
+            return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+        info=record.related_files[0]
+        art,files,complete,index_rev=self._index.hero_definition_inventory(info)
+        if index_rev!=revision.index_revision:
+            return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+        art_ref=None
+        art_raw=None
+        status="MISSING_OR_UNKNOWN"
+        if art is not None and art.kind is FileKind.HERO_ART:
+            snapshot=self._index.file_snapshot(art.ref)
+            if snapshot.revision!=revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+            if snapshot.status is ResultStatus.OK and snapshot.data.parsed is not None and snapshot.data.parsed.status is ParseStatus.OK:
+                parsed=snapshot.data.parsed
+                art_ref=art.ref
+                status="EXACT_SIBLING"
+                try:
+                    import codecs
+                    data=parsed.raw
+                    text=codecs.getincrementaldecoder("utf-8-sig")("strict").decode(data[:131072],final=len(data)<=131072)
+                except UnicodeError:
+                    text=None
+                art_raw=RawPreview(art_ref,parsed.status,parsed.parser_version,text,len(data),len(data)>131072)
+            else:
+                status="UNVERIFIED_ART"
+        elif art is not None:
+            status="UNVERIFIED_ART"
+        projected=self._index.hero_projection(info,art_ref)
+        if projected.revision!=revision:
+            return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+        projection=projected.data if projected.status in (ResultStatus.OK,ResultStatus.PARTIAL) else None
+        if projection is None and art_ref is not None:
+            # Isolate ambiguous art/component grouping from the info-only view.
+            fallback=self._index.hero_projection(info)
+            if fallback.revision!=revision:
+                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+            projection=fallback.data
+            status="UNVERIFIED_COMPONENT_PAIR"
+        if self._localization is not None:
+            localized,loc_rev=self._localization.resolve_hero_name(record,selected=language,reference=reference)
+            if loc_rev!=index_rev:
+                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+            detail=replace(detail,localization=localized)
+        images=None
+        scope=next((s for s in scopes if s.ref.source_id==ref.source_id),None)
+        if scope is not None and self._resources is not None:
+            inventory,coverage,img_rev=self._index.hero_image_inventory(info)
+            if img_rev!=index_rev:
+                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+            images=self._resources.resolve_hero_images(scope,record,inventory,complete=coverage,budget=[MAX_PAGE_BYTES])
+        if cancelled():
+            return Result(ResultStatus.CANCELLED)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.viewer_static_only")
+        return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images),
+            warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
+
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
         result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
         if result.status is ResultStatus.ERROR:

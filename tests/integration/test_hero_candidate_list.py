@@ -66,7 +66,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         return s
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
-    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","favorites"))
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","favorites"))
     favorites,settings=create_preferences(nav)
     shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
     panel=shell.hero_list_panel
@@ -112,10 +112,11 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert card.stats["Max HP"].text()=="33" and card.stats["DMG"].text()=="6–12"
         assert card.resistances["Stun"].text()=="0%" and card.resistances["Blight"].text()=="60%"
         assert card.stats["SPD"].text()==card.stats["ACC"].text()==card.stats["Virtue Chance"].text()
-        assert all(not button.isEnabled() for button in card.destinations.values())
-        for key in card.destinations:
+        assert card.destinations["hero.viewer"].isEnabled()
+        for key,button in card.destinations.items():
             resolution=nav.resolve_record(ref,key)
-            assert not resolution.supported and resolution.target_ref==ref and resolution.route_id==key
+            assert resolution.supported==(key=="hero.viewer") and resolution.target_ref==ref and resolution.route_id==key
+            assert button.isEnabled()==(key=="hero.viewer")
         card.background_toggle.setChecked(False)
         assert card.background.isHidden() and card.name.font().bold()
         card.name_toggle.setChecked(False)
@@ -129,8 +130,15 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert card.stack.currentWidget() is card.inspector and card.inspector.result.data.record.ref==ref
         card.inspector.close_button.click()
         assert card.stack.currentWidget() is card.card_page and card.image.isHidden()
-        card.close_card.click()
+        card.destinations["hero.viewer"].click()
         drain()
+        viewer=shell.hero_viewer_panel
+        assert shell.state.active_route=="hero.viewer" and viewer.snapshot.detail.record.ref==ref
+        assert not viewer.stale and "Max HP: 33" in viewer.panes["Basic"].toPlainText()
+        assert not viewer.extended.isEnabled()
+        shell.go_back()
+        drain()
+        assert shell.state.active_route=="hero.list"
         assert panel._card_dialog is None and panel.page is page and panel._selected==ref and not panel.stale
         action("hero_card_open").click()
         drain()

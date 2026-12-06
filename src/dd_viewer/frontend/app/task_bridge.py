@@ -89,7 +89,7 @@ class TaskBridge(QObject):
 
     @property
     def cancellable(self):
-        return (self.busy and self._command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH,ReadOperation.DETAIL,ReadOperation.VIEW_LIST)
+        return (self.busy and self._command.operation in (ReadOperation.REFRESH,ReadOperation.SEARCH,ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL)
             and self._active.state is not TaskState.CANCEL_REQUESTED)
 
     @property
@@ -112,8 +112,8 @@ class TaskBridge(QObject):
         if not isinstance(command,ReadCommand) or not self.accepting:
             raise ValueError("worker unavailable or busy")
         source_revision=command.source_revision if command.operation in (ReadOperation.REFRESH,ReadOperation.REMOVE) else None
-        task=TaskRef(uuid4(),TaskState.QUEUED,self._generation,RevisionContext(source_revision=source_revision,index_revision=command.expected_index_revision if command.operation is ReadOperation.DETAIL else None,
-            record_revision=command.record_ref.record_revision if command.operation is ReadOperation.DETAIL else None))
+        task=TaskRef(uuid4(),TaskState.QUEUED,self._generation,RevisionContext(source_revision=source_revision,index_revision=command.expected_index_revision if command.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL) else None,
+            record_revision=command.record_ref.record_revision if command.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL) else None))
         self._generation+=1
         self._active=task
         self._command=command

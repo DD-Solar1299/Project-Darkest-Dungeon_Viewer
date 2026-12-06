@@ -156,11 +156,13 @@ class HeroCardDialog(QDialog):
             # menu-only resolution or reinterpret common inspection as a domain route.
             reason=resolution.reason if resolution is not None and not resolution.supported else "record_destination_unavailable"
             button.setEnabled(False)
-            button.setToolTip(self.t("미지원: ","Unavailable: ")+reason)
+            button.setToolTip(self.t("정적 읽기 전용 뷰어","Static read-only viewer") if resolution is not None and resolution.supported else self.t("미지원: ","Unavailable: ")+reason)
             nav.addWidget(button,0,i)
             self.destinations[key]=button
+            if key=='hero.viewer':
+                button.clicked.connect(self.open_hero_viewer)
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("전용 화면 5개는 아직 미구현. 공통 상세 및 격리 Workspace 복사만 가능.","Five domain destinations pending. Common detail and isolated Workspace copy only.")))
+        layout.addWidget(plain(self.t("영웅 뷰어 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer, common detail and isolated Workspace copy. Other destinations pending.")))
         actions=QHBoxLayout()
         self.pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
@@ -212,6 +214,8 @@ class HeroCardDialog(QDialog):
     def update_actions(self,*_):
         ready=self.initial_result is not None and not self.invalid and self.bridge.accepting
         self.inspect.setEnabled(ready)
+        resolution=self.shell.state.service.resolve_record(self.item.record_ref,'hero.viewer') if self.item.record_ref else None
+        self.destinations['hero.viewer'].setEnabled(bool(ready and resolution and resolution.supported and self.shell.hero_viewer_panel is not None))
         self.copy.setEnabled(ready and self.shell.workspace_page is not None)
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
@@ -267,6 +271,14 @@ class HeroCardDialog(QDialog):
         else:
             self.inspector.present(result)
         self.update_actions()
+
+    def open_hero_viewer(self):
+        if not self.destinations["hero.viewer"].isEnabled() or self.copy_panel.blocks_close():
+            return
+        ref=self.item.record_ref
+        rev=self.context.index_revision
+        self.accept()
+        self.shell.open_hero_record(ref,rev)
 
     def open_copy(self):
         if self.copy.isEnabled():

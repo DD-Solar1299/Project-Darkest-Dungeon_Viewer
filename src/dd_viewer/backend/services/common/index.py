@@ -108,6 +108,9 @@ class IndexService:
         return Result(ResultStatus.OK, snapshot, verification=Verification.UNVERIFIED, revision=revision)
 
 
+    def hero_definition_inventory(self,info_ref):
+        return (*self._store.hero_definition_inventory(info_ref),self._store.revision)
+
     def hero_image_inventory(self,info_ref):
         return (*self._store.hero_image_inventory(info_ref),self._store.revision)
 

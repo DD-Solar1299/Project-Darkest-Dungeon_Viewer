@@ -24,6 +24,7 @@ class ReadOperation(str,Enum):
     SEARCH="SEARCH"
     VIEW_LIST="VIEW_LIST"
     DETAIL="DETAIL"
+    HERO_DETAIL="HERO_DETAIL"
     WORKSPACE="WORKSPACE"
 
 
@@ -66,10 +67,21 @@ class ReadCommand:
     record_ref: RecordRef | None = None
     expected_index_revision: int | None = None
     workspace: WorkspaceIntent | CopyIntent | ProjectIntent | None = None
+    hero_language: str|None=None
+    hero_reference_language: str|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
+        if self.operation is ReadOperation.HERO_DETAIL:
+            if (not isinstance(self.hero_language,str) or not self.hero_language.strip() or len(self.hero_language)>64
+                or (self.hero_reference_language is not None and (not isinstance(self.hero_reference_language,str) or not self.hero_reference_language.strip() or len(self.hero_reference_language)>64))
+                or not isinstance(self.record_ref,RecordRef) or self.record_ref.entity_type!="hero_class"
+                or self.query is not None or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision))):
+                raise ValueError("exact static hero request required")
+            require_revision(self.expected_index_revision,"expected index revision")
+        elif self.hero_language is not None or self.hero_reference_language is not None:
+            raise ValueError("unexpected hero language")
         if self.operation is ReadOperation.WORKSPACE:
             if not isinstance(self.workspace, (WorkspaceIntent, CopyIntent, ProjectIntent)) or self.confirmed or any(v is not None for v in (self.path,self.source_type,self.token,self.source_id,self.source_revision,self.query,self.record_ref,self.expected_index_revision)) or self.source_types:
                 raise ValueError('workspace envelope must contain only typed intent')
@@ -87,7 +99,7 @@ class ReadCommand:
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:
                 raise ValueError("explicit confirmation required")
-        elif self.operation is ReadOperation.DETAIL:
+        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL):
             if not isinstance(self.record_ref,RecordRef) or self.record_ref.record_revision is None:
                 raise ValueError("exact versioned record required")
             if self.expected_index_revision is not None:
@@ -98,7 +110,7 @@ class ReadCommand:
         elif self.operation is ReadOperation.SEARCH:
             if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
                 raise ValueError("local global query with derived scope required")
-        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL):
+        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL):
             if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
                 raise ValueError("invalid source filter")
 
