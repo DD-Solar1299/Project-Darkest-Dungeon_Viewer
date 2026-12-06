@@ -2,6 +2,7 @@
 No direct source discovery, no implicit refresh or write/export.
 """
 from dd_viewer.backend.normalization.normalize import normalize
+import hashlib
 from dd_viewer.backend.localization.xml_entries import read_entry as read_localization_entry
 from dd_viewer.backend.resources.metadata import observe_entry
 from dd_viewer.backend.normalization.hero_projection import project_hero_files
@@ -11,7 +12,8 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.models.identity import RevisionContext
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
-from dd_viewer.shared.models.inventory import ScanMode, ScanStatus, FileKind
+from dd_viewer.shared.models.inventory import ScanMode, ScanStatus, FileKind, HashStatus
+from dd_viewer.shared.models.parsed import ParseStatus
 
 
 class IndexService:
@@ -25,8 +27,10 @@ class IndexService:
             raise ValueError("stale source revision")
         self._store.prepare(scope, generation)
         try:
+            previous = self._store.list_inventory(scope.ref.source_id)
+            previous_by_path = {e.ref.path:e for e in previous}
             report = self._scanner.scan(scope, expected_revision=expected_revision, generation=generation,
-                previous=self._store.list_inventory(scope.ref.source_id),
+                previous=previous,
                 mode=ScanMode.VERIFY, cancelled=cancelled)
             if report.status is not ScanStatus.SUCCEEDED or cancelled():
                 return report, False
@@ -35,7 +39,9 @@ class IndexService:
                 if cancelled():
                     return report, False
                 if entry.kind in PARSABLE:
-                    parsed = self._parser.parse(scope, entry)
+                    parsed = self._reusable_parse(scope, entry, previous_by_path.get(entry.ref.path))
+                    if parsed is None:
+                        parsed = self._parser.parse(scope, entry)
                     parsed_files[entry.ref.path] = parsed
                     if entry.kind in SUPPORTED:
                         normalized[entry.ref.path] = normalize(parsed)
@@ -48,6 +54,28 @@ class IndexService:
             return report, published
         finally:
             self._store.abort(scope, generation)
+
+    def _reusable_parse(self, scope, entry, previous):
+        """Reuse exact successful parse bytes after full verified scan.
+        Never use metadata-only hash, old parser/classifier version or another source revision.
+        Normalization, localization, resource observation and atomic publication still run.
+        """
+        version = getattr(self._parser, "cache_version", None)
+        if not isinstance(version, str) or not version or previous is None:
+            return None
+        if (entry.hash_status is not HashStatus.VERIFIED or previous.hash_status is not HashStatus.VERIFIED
+            or entry.ref != previous.ref or entry.kind != previous.kind or entry.context != previous.context
+            or entry.classifier_version != previous.classifier_version):
+            return None
+        snapshot = self._store.file_snapshot(entry.ref)
+        if snapshot is None or snapshot.source_revision != scope.ref.source_revision:
+            return None
+        parsed = snapshot.parsed
+        if (parsed is None or parsed.status is not ParseStatus.OK or parsed.parser_version != version
+            or parsed.kind != entry.kind or parsed.ref != entry.ref or parsed.fingerprint != entry.ref.fingerprint
+            or parsed.fingerprint is None or hashlib.sha256(parsed.raw).hexdigest() != parsed.fingerprint.digest):
+            return None
+        return parsed
 
     def query(self, query):
         """Internal A04 query. Trusted capability adapter is a separate implementation gate."""
@@ -135,3 +163,8 @@ class IndexService:
             warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, "search.coverage_unknown")
             return Result(ResultStatus.PARTIAL, page, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, page, verification=Verification.UNVERIFIED, revision=revision)
+
+
+    def plan_refresh(self, scopes):
+        """Explicit caller-supplied registration snapshot; I12 submission is separate."""
+        return self._store.refresh_plan(scopes)

@@ -659,3 +659,35 @@ class IndexStore:
         """A04 query implementation; allowed_sources is a trusted caller's explicit snapshot."""
         from dd_viewer.backend.index.search import search_page
         return search_page(self, query, allowed_sources=allowed_sources)
+
+
+    def refresh_plan(self, scopes):
+        """Plan explicit refresh candidates after registration/restart.
+        Does not access registration settings, reserve generations, publish or dispatch.
+        Caller must revalidate plan/instance and active registration before submission.
+        """
+        from dd_viewer.shared.models.source_scope import SourceScope
+        from dd_viewer.shared.models.refresh_plan import RefreshPlan, RefreshPlanItem, RefreshNeed
+        scopes = tuple(scopes)
+        if any(not isinstance(s,SourceScope) for s in scopes) or len({s.ref.source_id for s in scopes}) != len(scopes):
+            raise ValueError("unique explicit source scopes required")
+        items=[]
+        for scope in scopes:
+            sid = str(scope.ref.source_id)
+            row = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+            generation = None
+            if self._db.execute("SELECT 1 FROM retired_sources WHERE source_id=?", (sid,)).fetchone():
+                need = RefreshNeed.RETIRED
+            elif row is None:
+                need,generation = RefreshNeed.NEEDS_REFRESH,0
+            elif row["pending"]:
+                need = RefreshNeed.BUSY
+            elif scope.ref.source_revision < row["source_revision"] or (
+                scope.ref.source_revision == row["source_revision"] and row["scope_key"] != _scope_key(scope)):
+                need = RefreshNeed.CONFLICT
+            elif row["stale"] or scope.ref.source_revision > row["source_revision"]:
+                need,generation = RefreshNeed.NEEDS_REFRESH,row["generation"]+1
+            else:
+                need = RefreshNeed.READY
+            items.append(RefreshPlanItem(scope.ref.source_id,scope.ref.source_revision,need,generation))
+        return RefreshPlan(self._instance_id,self.revision,tuple(items))
