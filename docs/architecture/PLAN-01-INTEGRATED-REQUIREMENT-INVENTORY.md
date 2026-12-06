@@ -3379,3 +3379,7 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 | PERF | 24 | 36 | 18 | CONFIRMED v1.0 |
 | NAV | 16 | 26 | 10 | CONFIRMED v1.0 |
 | Total | 259 | 359 | 136 | PRE_PLAN_COMPLETE |
+
+### V3 v1.0 final management synchronization — 2026-12-06
+
+[Final readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/50b7787564684eecae1fa0d378ebd903a69461e7/docs/architecture/INV-FIX-31_V3_Final_Baseline_Sync_Check.json) — blob `e6077b1e3a348856f40640f7e893c03b23b237e5`. Notion 14/14 (13 domains + baseline) Confirmed v1.0, all registered IDs present, final decision and immutable manifest link present; product verification remains required. GitHub final manifest and Master Inventory readback match. BL-R07 CLOSED_FINAL_MANAGEMENT_SYNC. V3 requirements baseline CONFIRMED / PRE_PLAN_COMPLETE, no conditional baseline status. Historical/source exceptions and technical/rights gates retained, V1 first; actual V3 Plan/implementation not started. No code or main merge.
