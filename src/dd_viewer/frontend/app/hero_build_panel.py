@@ -13,6 +13,7 @@ from dd_viewer.shared.models.build_library import BuildReferenceCheck,BuildRecor
 from dd_viewer.shared.models.build_comparison import BuildComparisonRequest,BuildComparison
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
+from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
 
 class HeroBuildPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -158,6 +159,16 @@ class HeroBuildPanel(QWidget):
         self.upgrade_detail.hide()
         upgrade_layout.addWidget(self.upgrade_detail,1)
         self.tabs.addTab(upgrades,"Upgrade / Buildings")
+        self.mechanic_page=QWidget()
+        mech_layout=QVBoxLayout(self.mechanic_page)
+        self.mechanic_mode=QComboBox()
+        self.mechanic_mode.addItem("No virtual mode selected",None)
+        mech_layout.addWidget(self.mechanic_mode)
+        self.mechanic_text=QPlainTextEdit()
+        self.mechanic_text.setReadOnly(True)
+        mech_layout.addWidget(self.mechanic_text,1)
+        self.tabs.addTab(self.mechanic_page,"Special mechanisms")
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),False)
         self.library=BuildLibraryPanel(self,shell.settings_service)
         self.tabs.addTab(self.library,"Roles / Tags / Session Builds")
         compare_page=QWidget()
@@ -218,6 +229,7 @@ class HeroBuildPanel(QWidget):
         self.mod_remove.clicked.connect(self.remove_modifier)
         self.mod_open.clicked.connect(self.inspect_modifier)
         self.resolve_level.valueChanged.connect(self.update_buttons)
+        self.mechanic_mode.currentIndexChanged.connect(self.update_buttons)
         self.upgrade_links.currentIndexChanged.connect(self.upgrade_choice_changed)
         self.upgrade_open.clicked.connect(self.inspect_upgrade)
         self.description_hover.toggled.connect(self.refresh_description_hover)
@@ -280,6 +292,9 @@ class HeroBuildPanel(QWidget):
         self.mod_selected.clear()
         self.mod_links.clear()
         self.resolve_level.setValue(-1)
+        self.mechanic_mode.clear()
+        self.mechanic_text.clear()
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),False)
         self.upgrade_links.clear()
         self.upgrade_info.clear()
         self.upgrade_detail.clear()
@@ -310,6 +325,8 @@ class HeroBuildPanel(QWidget):
         for w in (self.weapon,self.armour,self.skill,self.preview):w.setEnabled(user)
         self.reset.setEnabled(valid)
         self.resolve_level.setEnabled(user)
+        report=self.snapshot.mechanics if valid else None
+        self.mechanic_mode.setEnabled(bool(user and report is not None and report.mode_selection_supported))
         self.upgrade_links.setEnabled(valid)
         self.upgrade_open.setEnabled(valid and self.upgrade_links.currentData() is not None)
         self.description_click.setEnabled(valid)
@@ -334,7 +351,7 @@ class HeroBuildPanel(QWidget):
             sel=self.snapshot.selection
             pending=(self.mode.currentData()!=self.snapshot.mode or
                 (self.weapon.currentData(),self.armour.currentData(),self.skill.currentData(),self.extra_refs(),self.direct.isChecked())!=(sel.weapon,sel.armour,sel.skill,sel.extra_skills,sel.direct_mode)
-                or self.mod_refs()!=sel.modifiers or self.virtual_level()!=sel.resolve_level
+                or self.mod_refs()!=sel.modifiers or self.virtual_level()!=sel.resolve_level or self.mechanic_mode.currentData()!=sel.mechanic_mode
                 or (self.direct.isChecked() and any(self.override_inputs[name].text().strip()!=' '.join(next((o.values for o in sel.overrides if o.name==name),())) for name,_ in STAT_SLOTS)))
         self.library.update_buttons(valid=valid,pending=pending,ready=ready)
         self.send_viewer.setEnabled(bool(valid and not pending and self.shell.hero_viewer_panel is not None))
@@ -502,7 +519,7 @@ class HeroBuildPanel(QWidget):
                 overrides=tuple(StatOverride(name,tuple(self.override_inputs[name].text().split()))
                     for name,_ in STAT_SLOTS if self.direct.isChecked() and self.override_inputs[name].text().strip())
                 selection=BuildSelection(self.generation,self.weapon.currentData(),self.armour.currentData(),
-                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides,self.mod_refs(),self.virtual_level())
+                    self.skill.currentData(),self.extra_refs(),self.direct.isChecked(),overrides,self.mod_refs(),self.virtual_level(),self.mechanic_mode.currentData())
             except ValueError as exc:
                 self.message=str(exc)
                 self.update_buttons()
@@ -684,9 +701,23 @@ class HeroBuildPanel(QWidget):
         else:self.invalidate("Unexpected response")
         self.update_buttons()
 
+    def present_mechanics(self,report):
+        self.mechanic_mode.blockSignals(True)
+        self.mechanic_mode.clear()
+        self.mechanic_mode.addItem("No virtual mode selected",None)
+        if report is not None and report.mode_selection_supported:
+            for option in report.mode_options:
+                self.mechanic_mode.addItem(f"{option.ref.data_id} | {option.ref.record_id}",option.ref)
+            self.mechanic_mode.setCurrentIndex(self.ref_index(self.mechanic_mode,report.selected_mode))
+        self.mechanic_mode.blockSignals(False)
+        self.mechanic_text.setPlainText("\n".join(mechanic_lines(report)))
+        visible=report is None or report.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS"
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),visible)
+
     def present(self):
         v=self.snapshot
         self.library.present_context(v)
+        self.present_mechanics(v.mechanics)
         self.refresh_compare_choices()
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(True)
         self.mode.setCurrentIndex(self.mode.findData(v.mode))

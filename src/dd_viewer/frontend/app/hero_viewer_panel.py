@@ -11,6 +11,7 @@ from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
 from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
+from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -88,6 +89,10 @@ class HeroViewerPanel(QWidget):
         self.build_pane.setReadOnly(True)
         self.tabs.insertTab(1,self.build_pane,"Build preview")
         self.tabs.setTabEnabled(1,False)
+        self.mechanic_pane=QPlainTextEdit()
+        self.mechanic_pane.setReadOnly(True)
+        self.tabs.insertTab(2,self.mechanic_pane,'Special mechanisms')
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),False)
         self.open_file.clicked.connect(self.read_file)
         self.import_file.clicked.connect(self.copy_file)
         self.files.currentIndexChanged.connect(self.file_changed)
@@ -201,6 +206,8 @@ class HeroViewerPanel(QWidget):
         self.snapshot=None
         self.expected_build=None
         self.build_pane.clear()
+        self.mechanic_pane.clear()
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),False)
         self.tabs.setTabEnabled(self.tabs.indexOf(self.build_pane),False)
         for pane in self.panes.values():pane.clear()
         for combo in (self.skill,self.level,self.action,self.skin,self.files,self.effects):
@@ -375,6 +382,9 @@ class HeroViewerPanel(QWidget):
         self.action.addItem("Select art action field",None)
         build=v.build_snapshot
         selected=set(build.selection.skill_refs) if build is not None else None
+        mechanics=build.mechanics if build is not None else v.mechanics
+        self.mechanic_pane.setPlainText('\n'.join(mechanic_lines(mechanics)))
+        self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),mechanics is None or mechanics.discovery_status!='NOT_OBSERVED_IN_SUPPORTED_FIELDS')
         if build is not None:self.present_build(build)
         for skill in v.skills:
             if selected is not None and not any(level.record_ref in selected for level in skill.levels):continue
@@ -405,6 +415,7 @@ class HeroViewerPanel(QWidget):
         for ref in (build.selection.weapon,build.selection.armour,*build.selection.modifiers):
             if ref is not None:lines.append(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}")
         lines.append("Active effects: "+build.active_effects_status)
+        if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics)))
         self.build_pane.setPlainText('\n'.join(lines))
         index=self.tabs.indexOf(self.build_pane)
         self.tabs.setTabEnabled(index,True)
