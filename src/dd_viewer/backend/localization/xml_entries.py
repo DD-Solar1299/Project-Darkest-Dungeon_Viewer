@@ -1,44 +1,11 @@
 """Supported XML localization read subset. LOC/LOC2 are explicitly unsupported."""
-from dataclasses import dataclass, field
-from enum import Enum
 import hashlib
 
 from dd_viewer.backend.parser.formats import parse_xml, MAX_BYTES
 from dd_viewer.shared.models.identity import Fingerprint
-from dd_viewer.shared.models.file_ref import FileRef
 
 
-class LocalizationStatus(str, Enum):
-    OK = "OK"
-    ERROR = "ERROR"
-    UNSUPPORTED = "UNSUPPORTED"
-    STALE = "STALE"
-    MISSING = "MISSING"
-    AMBIGUOUS = "AMBIGUOUS"
-    UNKNOWN = "UNKNOWN"
-    FALLBACK_ID = "FALLBACK_ID"
-
-
-@dataclass(frozen=True, slots=True)
-class LocalizationEntry:
-    file_ref: FileRef
-    language_raw: str
-    language: str
-    key: str
-    occurrence: int
-    text: str
-    span: str
-    fingerprint: Fingerprint
-
-
-@dataclass(frozen=True, slots=True)
-class LocalizationReport:
-    file_ref: FileRef
-    status: LocalizationStatus
-    entries: tuple[LocalizationEntry, ...] = ()
-    raw: bytes = field(default=b"", repr=False)
-    diagnostics: tuple[str, ...] = ()
-
+from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizedValue
 
 def read_localization(ref, raw):
     ref.require_exact()
@@ -78,15 +45,6 @@ def read_localization(ref, raw):
         if not isinstance(exc, ET.ParseError):
             raise
         return LocalizationReport(ref, LocalizationStatus.ERROR, raw=raw, diagnostics=("invalid XML",))
-
-
-@dataclass(frozen=True, slots=True)
-class LocalizedValue:
-    status: LocalizationStatus
-    entries: tuple[LocalizationEntry, ...] = ()
-    language: str | None = None
-    fallback_step: int | None = None
-    display_id: str | None = None
 
 
 def resolve_localization(reports, *, source_id, key, selected, reference=None, data_id=None, coverage_complete=False):

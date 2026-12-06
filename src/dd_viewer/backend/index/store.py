@@ -16,10 +16,12 @@ from dd_viewer.shared.contracts.result import RecordSnapshot
 from dd_viewer.shared.contracts.query import Resolution, ResolutionKind, Query, Page, PageCursor
 from dd_viewer.shared.models.index_state import IdentityEntry, IdentityCheckpoint, FileSnapshot
 from dd_viewer.shared.models.parsed import ParseResult, ParseStatus, JsonObject, Node, Field, Token
+from dd_viewer.shared.models.localization import LocalizationStatus, LocalizationEntry, LocalizationReport, LocalizationSnapshot, LocalizationSearch
+from dd_viewer.shared.models.resource_metadata import ResourceFileObservation, MetadataStatus
 
 SUPPORTED = frozenset((FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.BUFF, FileKind.UPGRADE))
 PARSABLE = SUPPORTED | frozenset((FileKind.DARKEST, FileKind.JSON, FileKind.MOD_METADATA, FileKind.XML))
-ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement"))
+ENTITY_TYPES = frozenset(("combat_skill", "combat_move_skill", "skill_art", "move_skill_art", "effect", "buff", "upgrade_tree", "upgrade_requirement", "weapon", "armour", "weapon_art", "armour_art", "riposte_skill", "riposte_skill_art", "hero_mode"))
 
 
 class StaleCursor(ValueError):
@@ -118,6 +120,16 @@ class IndexStore:
         CREATE TABLE files(source_id TEXT NOT NULL, path TEXT NOT NULL, source_type TEXT NOT NULL,
             source_revision INTEGER NOT NULL, fingerprint TEXT NOT NULL, entry_payload TEXT NOT NULL,
             parse_payload TEXT, raw BLOB, PRIMARY KEY(source_id,path));
+        CREATE TABLE resource_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,metadata TEXT NOT NULL,diagnostics TEXT NOT NULL,
+            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);
+        CREATE TABLE localization_files(source_id TEXT NOT NULL,path TEXT NOT NULL,status TEXT NOT NULL,
+            raw BLOB NOT NULL, diagnostics TEXT NOT NULL,
+            PRIMARY KEY(source_id,path), FOREIGN KEY(source_id,path) REFERENCES files(source_id,path) ON DELETE CASCADE);
+        CREATE TABLE localization_entries(source_id TEXT NOT NULL,path TEXT NOT NULL,language_raw TEXT NOT NULL,
+            language TEXT NOT NULL, entry_key TEXT NOT NULL, occurrence INTEGER NOT NULL, text TEXT NOT NULL,span TEXT NOT NULL,
+            PRIMARY KEY(source_id,path,language,entry_key,occurrence),
+            FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE);
+        CREATE INDEX localization_lookup ON localization_entries(source_id,language,entry_key);
         CREATE TABLE claim_targets(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,
             target_type TEXT NOT NULL, target_data_id TEXT NOT NULL,
             PRIMARY KEY(record_id,target_type,target_data_id));
@@ -169,7 +181,7 @@ class IndexStore:
             self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
                 (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
 
-    def publish(self, scope, scan_report, normalized_by_path, *, parsed_by_path=None, cancelled=lambda: False):
+    def publish(self, scope, scan_report, normalized_by_path, *, parsed_by_path=None, localization_by_path=None, resources_by_path=None, cancelled=lambda: False):
         """Publish only a complete supported-scope snapshot; failure retains last good."""
         sid = str(scope.ref.source_id)
         state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
@@ -215,6 +227,36 @@ class IndexStore:
             elif parsed.status is not ParseStatus.ERROR or parsed.raw or entry.kind in SUPPORTED:
                 self.abort(scope, scan_report.generation)
                 return False
+        loc_expected = {entry.ref.path: entry for entry in entries if entry.kind is FileKind.LOCALIZATION}
+        localization_by_path = {} if localization_by_path is None else localization_by_path
+        if set(loc_expected) != set(localization_by_path):
+            self.abort(scope, scan_report.generation)
+            return False
+        for path, report in localization_by_path.items():
+            entry = loc_expected[path]
+            if not isinstance(report, LocalizationReport) or report.file_ref != entry.ref:
+                raise ValueError("localization provenance mismatch")
+            if report.status not in (LocalizationStatus.OK, LocalizationStatus.UNSUPPORTED):
+                self.abort(scope, scan_report.generation)
+                return False
+            if hashlib.sha256(report.raw).hexdigest() != entry.ref.fingerprint.digest:
+                self.abort(scope, scan_report.generation)
+                return False
+            if report.status is LocalizationStatus.UNSUPPORTED and report.entries:
+                raise ValueError("unsupported localization cannot supply entries")
+            if any(e.file_ref != entry.ref or e.fingerprint != entry.ref.fingerprint for e in report.entries):
+                raise ValueError("localization entry provenance mismatch")
+        resource_expected = {entry.ref.path: entry for entry in entries if entry.kind is FileKind.RESOURCE}
+        resources_by_path = {} if resources_by_path is None else resources_by_path
+        if set(resource_expected) != set(resources_by_path):
+            self.abort(scope, scan_report.generation)
+            return False
+        for path, observed in resources_by_path.items():
+            if not isinstance(observed, ResourceFileObservation) or observed.ref != resource_expected[path].ref:
+                raise ValueError("resource provenance mismatch")
+            if observed.status in (MetadataStatus.STALE, MetadataStatus.UNKNOWN):
+                self.abort(scope, scan_report.generation)
+                return False
         candidates = []
         for path, report in normalized_by_path.items():
             for c in report.candidates:
@@ -235,6 +277,19 @@ class IndexStore:
                         (sid, entry.ref.path, scope.ref.source_type.value, scope.ref.source_revision,
                          entry.ref.fingerprint.digest, _entry_json(entry),
                          _parse_json(parsed) if parsed is not None else None, parsed.raw if parsed is not None else None))
+                for path, observed in resources_by_path.items():
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    self._db.execute("INSERT INTO resource_files VALUES(?,?,?,?,?)",
+                        (sid, path, observed.status.value, json.dumps(_json(observed.metadata), ensure_ascii=False, allow_nan=False),
+                         json.dumps(observed.diagnostics)))
+                for path, report in localization_by_path.items():
+                    if cancelled():
+                        raise InterruptedError("cancelled")
+                    self._db.execute("INSERT INTO localization_files VALUES(?,?,?,?,?)",
+                        (sid, path, report.status.value, report.raw, json.dumps(report.diagnostics)))
+                    self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)",
+                        ((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span) for e in report.entries))
                 for c in candidates:
                     if cancelled():
                         raise InterruptedError("cancelled")
@@ -430,3 +485,60 @@ class IndexStore:
                 _unpack(payload["structured"]), tuple(payload["diagnostics"]))
         state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (row["source_id"],)).fetchone()
         return FileSnapshot(entry, parsed, row["source_revision"], self.revision, bool(state["stale"]))
+
+
+    def localization_snapshot(self, source_id):
+        """Read exact committed localization revision, not a fresh filesystem lookup."""
+        sid = str(source_id)
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if state is None:
+            return LocalizationSnapshot(source_id, self.revision, (), False, True)
+        reports = []
+        rows = self._db.execute("SELECT f.*, l.status AS loc_status, l.raw AS loc_raw, l.diagnostics AS loc_diagnostics "
+            "FROM files f JOIN localization_files l ON f.source_id=l.source_id AND f.path=l.path "
+            "WHERE f.source_id=? ORDER BY f.path", (sid,)).fetchall()
+        for row in rows:
+            ref = self._file_entry(row).ref
+            entries = tuple(LocalizationEntry(ref, e["language_raw"], e["language"], e["entry_key"],
+                e["occurrence"], e["text"], e["span"], ref.fingerprint)
+                for e in self._db.execute("SELECT * FROM localization_entries WHERE source_id=? AND path=? ORDER BY rowid", (sid, row["path"])))
+            reports.append(LocalizationReport(ref, LocalizationStatus(row["loc_status"]), entries, row["loc_raw"], tuple(json.loads(row["loc_diagnostics"]))))
+        expected = sum(e.kind is FileKind.LOCALIZATION for e in self.list_inventory(source_id))
+        stale = bool(state["stale"])
+        complete = not stale and expected == len(reports) and all(r.status is LocalizationStatus.OK for r in reports)
+        return LocalizationSnapshot(source_id, self.revision, tuple(reports), complete, stale)
+
+    def search_localization(self, source_id, *, language, text="", limit=100):
+        """Literal Unicode casefold lookup within one committed source/language.
+        No inferred record association, FTS ranking, or complete result claim on truncation.
+        """
+        if not isinstance(language, str) or not language.strip() or not isinstance(text, str):
+            raise ValueError("invalid localization search")
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ValueError("invalid search limit")
+        snapshot = self.localization_snapshot(source_id)
+        needle = text.casefold()
+        found = []
+        for report in snapshot.reports:
+            for entry in report.entries:
+                if entry.language == language.casefold() and (needle in entry.key.casefold() or needle in entry.text.casefold()):
+                    found.append(entry)
+                    if len(found) > limit:
+                        return LocalizationSearch(tuple(found[:limit]), snapshot.index_revision, snapshot.coverage_complete, True)
+        return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
+
+
+    def resource_observation(self, ref):
+        ref.require_exact()
+        row = self._db.execute("SELECT f.*,r.status AS resource_status,r.metadata AS resource_metadata,r.diagnostics AS resource_diagnostics "
+            "FROM files f JOIN resource_files r ON f.source_id=r.source_id AND f.path=r.path WHERE f.source_id=? AND f.path=?",
+            (str(ref.source_id), ref.path)).fetchone()
+        if row is None:
+            return None
+        entry = self._file_entry(row)
+        if ref.source != entry.ref.source or ref.fingerprint != entry.ref.fingerprint:
+            return None
+        state = self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (row["source_id"],)).fetchone()
+        observation = ResourceFileObservation(entry.ref, MetadataStatus(row["resource_status"]),
+            json.loads(row["resource_metadata"]), tuple(json.loads(row["resource_diagnostics"])))
+        return observation, self.revision, bool(state["stale"])

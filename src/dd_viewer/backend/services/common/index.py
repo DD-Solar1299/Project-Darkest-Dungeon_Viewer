@@ -2,12 +2,16 @@
 No direct source discovery, no implicit refresh or write/export.
 """
 from dd_viewer.backend.normalization.normalize import normalize
+from dd_viewer.backend.localization.xml_entries import read_entry as read_localization_entry
+from dd_viewer.backend.resources.metadata import observe_entry
+from dd_viewer.backend.normalization.hero_projection import project_hero_files
+from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.backend.index.store import SUPPORTED, PARSABLE, StaleCursor
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.models.identity import RevisionContext
 from dd_viewer.shared.models.snapshot import Verification
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
-from dd_viewer.shared.models.inventory import ScanMode, ScanStatus
+from dd_viewer.shared.models.inventory import ScanMode, ScanStatus, FileKind
 
 
 class IndexService:
@@ -26,7 +30,7 @@ class IndexService:
                 mode=ScanMode.VERIFY, cancelled=cancelled)
             if report.status is not ScanStatus.SUCCEEDED or cancelled():
                 return report, False
-            normalized, parsed_files = {}, {}
+            normalized, parsed_files, localization_files, resource_files = {}, {}, {}, {}
             for entry in report.entries:
                 if cancelled():
                     return report, False
@@ -35,7 +39,12 @@ class IndexService:
                     parsed_files[entry.ref.path] = parsed
                     if entry.kind in SUPPORTED:
                         normalized[entry.ref.path] = normalize(parsed)
-            published = self._store.publish(scope, report, normalized, parsed_by_path=parsed_files, cancelled=cancelled)
+                elif entry.kind is FileKind.LOCALIZATION:
+                    localization_files[entry.ref.path] = read_localization_entry(scope, entry)
+                elif entry.kind is FileKind.RESOURCE:
+                    resource_files[entry.ref.path] = observe_entry(scope, entry)
+            published = self._store.publish(scope, report, normalized, parsed_by_path=parsed_files,
+                localization_by_path=localization_files, resources_by_path=resource_files, cancelled=cancelled)
             return report, published
         finally:
             self._store.abort(scope, generation)
@@ -67,3 +76,36 @@ class IndexService:
             warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, "index.file_stale")
             return Result(ResultStatus.PARTIAL, snapshot, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
         return Result(ResultStatus.OK, snapshot, verification=Verification.UNVERIFIED, revision=revision)
+
+
+    def resource_observation(self, ref):
+        result = self._store.resource_observation(ref)
+        revision = RevisionContext(index_revision=self._store.revision)
+        if result is None:
+            error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.RESOURCE, Severity.ERROR, "index.resource_not_found")
+            return Result(ResultStatus.ERROR, errors=(error,), revision=revision)
+        observation, _, stale = result
+        if stale or observation.status is not MetadataStatus.READY:
+            warning = ErrorInfo(ErrorCode.STALE_REVISION if stale else ErrorCode.UNSUPPORTED,
+                ErrorCategory.RESOURCE, Severity.WARNING, "index.resource_incomplete")
+            return Result(ResultStatus.PARTIAL, observation, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
+        return Result(ResultStatus.OK, observation, verification=Verification.UNVERIFIED, revision=revision)
+
+    def hero_projection(self, info_ref, art_ref=None):
+        """Explicit selected file pair, not a hero DataID or inferred art mapping."""
+        revision = RevisionContext(index_revision=self._store.revision)
+        info = self._store.file_snapshot(info_ref)
+        art = self._store.file_snapshot(art_ref) if art_ref is not None else None
+        if info is None or info.parsed is None or (art_ref is not None and (art is None or art.parsed is None)):
+            error = ErrorInfo(ErrorCode.NOT_FOUND, ErrorCategory.IDENTITY, Severity.ERROR, "hero.file_not_found")
+            return Result(ResultStatus.ERROR, errors=(error,), revision=revision)
+        try:
+            projection = project_hero_files(info.parsed, art.parsed if art else None)
+        except ValueError:
+            error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, "hero.file_pair_invalid")
+            return Result(ResultStatus.ERROR, errors=(error,), revision=revision)
+        if info.stale or (art is not None and art.stale) or not projection.complete:
+            warning = ErrorInfo(ErrorCode.STALE_REVISION if info.stale or (art is not None and art.stale) else ErrorCode.NOT_FOUND,
+                ErrorCategory.IDENTITY, Severity.WARNING, "hero.projection_incomplete")
+            return Result(ResultStatus.PARTIAL, projection, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
+        return Result(ResultStatus.OK, projection, verification=Verification.UNVERIFIED, revision=revision)
