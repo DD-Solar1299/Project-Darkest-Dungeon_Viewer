@@ -8,7 +8,7 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "2"
+PARSER_VERSION = "3"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
@@ -77,8 +77,12 @@ def parse_darkest(text):
 def _depth(value, level=0):
     if level > MAX_DEPTH:
         raise ValueError("structure depth limit")
-    if isinstance(value, JsonObject):
-        for _, child in value.pairs:
+    if isinstance(value, str):
+        # Escaped lone UTF-16 surrogates cannot be represented in UTF-8 storage.
+        value.encode("utf-8", errors="strict")
+    elif isinstance(value, JsonObject):
+        for key, child in value.pairs:
+            key.encode("utf-8", errors="strict")
             _depth(child, level + 1)
     elif isinstance(value, (list, tuple)):
         for item in value:
