@@ -3354,3 +3354,7 @@ D-05 scoped management readback verified; D-06 may proceed. No formal detailed b
 | HERO-NAME-005 | V1 | R001 | EXISTING_SHARED_CONTRACT |
 | SEARCH-ARCH-001 | V1 | R001 | EXISTING_SHARED_CONTRACT |
 | SEARCH-ARCH-002 | V1 | R001 | EXISTING_SHARED_CONTRACT |
+
+### E-03~E-05 scoped final cross-audit — 2026-12-06
+
+[Immutable cross-audit](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f2a0655aef9449d60541ac93c49898c1c3745bf7/docs/architecture/INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json) — blob `7e96cefba205fbc6d6053cda7f51fcbf2292ec7d`. All 10 register checks PASS. 854 distinct V1/V2 R001 IDs (current V1 724, V2 93, approved follow-up 4, historical 33); V3 259 requirement, 359 AC, 136 TV contracts separately verified for ID coverage (135 active / 1 deferred). Candidate 808/808 and refinement 146/146 disposition coverage; 91/45 nonformal references respectively, not additive unique features. E04 54/54, E05 5/5. BL-R04 PARTIAL, historical 82 unverified and 16 insufficient preserved, risks/rights OPEN, product NOT_RUN. Conditional planning only; V1 first and no actual V2/V3 Plan/implementation approval. No code or main merge.
