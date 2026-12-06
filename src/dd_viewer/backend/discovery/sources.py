@@ -220,3 +220,37 @@ def read_steam_library_metadata(steam_root):
     """Return metadata path strings for user selection; no automatic cross-root reads."""
     raw = read_checked(Path(steam_root), "steamapps/libraryfolders.vdf", max_bytes=2_000_000)
     return steam_library_paths(raw.decode("utf-8-sig"))
+
+
+def discover_selected(*, manual=(), steam_libraries=(), local_containers=()):
+    """Collect explicit input candidates; report conflicting paths without guessing identity."""
+    candidates, diagnostics = [], []
+    manual, steam_libraries, local_containers = tuple(manual),tuple(steam_libraries),tuple(local_containers)
+    if sum(map(len,(manual,steam_libraries,local_containers))) > 4096:
+        raise ValueError("discovery input limit")
+    for path, kind in manual:
+        candidates.append(inspect_root(path,kind))
+    steam, issues = steam_candidates(steam_libraries)
+    candidates.extend(steam)
+    diagnostics.extend(issues)
+    for container in local_containers:
+        try:
+            candidates.extend(local_mod_candidates(container))
+        except (OSError,ValueError):
+            diagnostics.append("local mod container unavailable")
+    unique, physical = {}, {}
+    for candidate in candidates:
+        key = (candidate.path,candidate.source_type)
+        if key in unique:
+            if unique[key] != candidate:
+                diagnostics.append("multiple observations for one candidate path")
+            # Preserve distinct observations, suppress only exactly identical ones.
+            if unique[key] == candidate:
+                continue
+        unique[key] = candidate
+        if candidate.root_identity is not None:
+            other = physical.get(candidate.root_identity)
+            if other is not None and other != key:
+                diagnostics.append("physical root candidate conflict")
+            physical[candidate.root_identity] = key
+    return tuple(dict.fromkeys(candidates)),tuple(diagnostics)
