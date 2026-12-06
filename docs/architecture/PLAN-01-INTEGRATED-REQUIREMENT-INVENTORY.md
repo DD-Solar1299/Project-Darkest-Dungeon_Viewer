@@ -1600,3 +1600,45 @@ FIX-04/05 COM 13 definitions and priority proposals; then domain batches FIX-06�
 | V3-DRE-013 | R001-REVIEW | P1 | V3-DRE-AC13 | REVIEW |
 | V3-DRE-014 | R001-REVIEW | P2 | V3-DRE-AC14 | REVIEW |
 | V3-DRE-015 | R001-REVIEW | P1 | V3-DRE-AC15 | REVIEW |
+
+### Phase C — GSE/MTL review revisions (2026-12-06)
+
+- [GSE Review](https://app.notion.com/p/42ec68f5db4c8123b99fe5fd208c0fe8), [MTL Review](https://app.notion.com/p/42ec68f5db4c8157b851f650f28d3dea), [pinned JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/da9c5a71ba05dc3703919ba10e98c1a2d83fb82a/docs/architecture/INV-FIX-06-12_V3_GSE_MTL_Review_Revision.json) — blob `13be67f042ffd168746e9f0bc6267b2483cf5dae`.
+- 32 requirements, 46 AC, 10 TV, 49 legacy, 94 COM, 45 MA/DRE contract references; ID checks PASS. Existing RC2 IDs and priorities retained; MTL-006 CL-V3-07 subscopes P0/P1/conditional P1/P2 govern. Original definitions unavailable; reconstructed review revisions. No new functional IDs or product tests.
+- MTL-AC02/TV01 and MTL-AC13/TV09 retained as context-only relations, not acceptance gates; 44 active and 2 contextual edges. Parent CONFIG/SEARCH/SOURCE contracts added for independent verification. TV07 rights OPEN. Individual and combined runtime tests remain NOT_RUN. 82 original issue closure evidence pending.
+- Cumulative Review registration: 73/259 requirements, 85/359 AC, 10/136 TV. Next: CS/BA.
+
+| Requirement | Review revision | Working priority | AC | Status |
+| --- | --- | --- | --- | --- |
+| V3-GSE-001 | R001-REVIEW | P0 | V3-GSE-AC01 | REVIEW |
+| V3-GSE-002 | R001-REVIEW | P0 | V3-GSE-AC02 | REVIEW |
+| V3-GSE-003 | R001-REVIEW | P0 | V3-GSE-AC03 | REVIEW |
+| V3-GSE-004 | R001-REVIEW | P1 | V3-GSE-AC04, V3-GSE-AC17 | REVIEW |
+| V3-GSE-005 | R001-REVIEW | P1 | V3-GSE-AC05 | REVIEW |
+| V3-GSE-006 | R001-REVIEW | P0 | V3-GSE-AC06 | REVIEW |
+| V3-GSE-007 | R001-REVIEW | P1 | V3-GSE-AC07, V3-GSE-AC17 | REVIEW |
+| V3-GSE-008 | R001-REVIEW | P1 | V3-GSE-AC08, V3-GSE-AC17 | REVIEW |
+| V3-GSE-009 | R001-REVIEW | P0 | V3-GSE-AC09 | REVIEW |
+| V3-GSE-010 | R001-REVIEW | P1 | V3-GSE-AC10, V3-GSE-AC18 | REVIEW |
+| V3-GSE-011 | R001-REVIEW | P1 | V3-GSE-AC11, V3-GSE-AC17 | REVIEW |
+| V3-GSE-012 | R001-REVIEW | P1 | V3-GSE-AC12 | REVIEW |
+| V3-GSE-013 | R001-REVIEW | P1 | V3-GSE-AC13 | REVIEW |
+| V3-GSE-014 | R001-REVIEW | P1 | V3-GSE-AC14, V3-GSE-AC18 | REVIEW |
+| V3-GSE-015 | R001-REVIEW | P0 | V3-GSE-AC15, V3-GSE-AC18 | REVIEW |
+| V3-GSE-016 | R001-REVIEW | P1 | V3-GSE-AC16 | REVIEW |
+| V3-MTL-001 | R001-REVIEW | P0 | V3-MTL-AC01, V3-MTL-AC21 | REVIEW |
+| V3-MTL-002 | R001-REVIEW | P0 | V3-MTL-AC02, V3-MTL-AC18 | REVIEW |
+| V3-MTL-003 | R001-REVIEW | P0 | V3-MTL-AC03 | REVIEW |
+| V3-MTL-004 | R001-REVIEW | P0 | V3-MTL-AC04, V3-MTL-AC17, V3-MTL-AC24, V3-MTL-AC25 | REVIEW |
+| V3-MTL-005 | R001-REVIEW | P1 | V3-MTL-AC05, V3-MTL-AC21 | REVIEW |
+| V3-MTL-006 | R001-REVIEW | P1 parent; P0/P1/conditional P1/P2 subscopes | V3-MTL-AC06, V3-MTL-AC19, V3-MTL-AC22 | REVIEW |
+| V3-MTL-007 | R001-REVIEW | P0 | V3-MTL-AC07, V3-MTL-AC17, V3-MTL-AC18, V3-MTL-AC19, V3-MTL-AC22, V3-MTL-AC23, V3-MTL-AC25 | REVIEW |
+| V3-MTL-008 | R001-REVIEW | P1 | V3-MTL-AC08 | REVIEW |
+| V3-MTL-009 | R001-REVIEW | P0 | V3-MTL-AC09, V3-MTL-AC18, V3-MTL-AC20, V3-MTL-AC26, V3-MTL-AC28 | REVIEW |
+| V3-MTL-010 | R001-REVIEW | P1 | V3-MTL-AC10 | REVIEW |
+| V3-MTL-011 | R001-REVIEW | P1 | V3-MTL-AC11, V3-MTL-AC23 | REVIEW |
+| V3-MTL-012 | R001-REVIEW | P1 | V3-MTL-AC12 | REVIEW |
+| V3-MTL-013 | R001-REVIEW | P0 | V3-MTL-AC13 | REVIEW |
+| V3-MTL-014 | R001-REVIEW | P1 | V3-MTL-AC14, V3-MTL-AC24, V3-MTL-AC25, V3-MTL-AC27 | REVIEW |
+| V3-MTL-015 | R001-REVIEW | P1 | V3-MTL-AC15, V3-MTL-AC20, V3-MTL-AC26, V3-MTL-AC27 | REVIEW |
+| V3-MTL-016 | R001-REVIEW | P1 | V3-MTL-AC16, V3-MTL-AC28 | REVIEW |
