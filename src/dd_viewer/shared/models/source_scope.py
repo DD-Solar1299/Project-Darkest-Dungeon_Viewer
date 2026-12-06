@@ -14,7 +14,7 @@ class SourceScope:
     root_identity: tuple[int, int] | None = None
 
     def __post_init__(self):
-        if not isinstance(self.ref, SourceRef) or not isinstance(self.root, Path) or not self.root.is_absolute():
+        if not isinstance(self.ref, SourceRef) or not isinstance(self.root, Path) or not self.root.is_absolute() or ".." in self.root.parts:
             raise ValueError("exact source and explicit absolute root required")
         if self.ref.source_type not in (SourceType.BASE_GAME, SourceType.LOCAL_MOD, SourceType.STEAM_MOD, SourceType.USER_CUSTOM):
             raise ValueError("only four read-only content source types")
@@ -28,4 +28,7 @@ class SourceScope:
         if any(not _relative_path(x) for x in values):
             raise ValueError("unsafe exclusion")
         object.__setattr__(self, "exclusions", values)
-        object.__setattr__(self, "context", tuple(self.context))
+        context = tuple(self.context)
+        if any(type(value) is not str for value in context):
+            raise ValueError("text source context required")
+        object.__setattr__(self, "context", context)

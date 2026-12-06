@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 from uuid import UUID, uuid4
-from dd_viewer.backend.discovery.sources import inspect_root, SourceCandidate
+from dd_viewer.backend.discovery.sources import inspect_root, SourceCandidate, discover_selected, read_steam_library_metadata
 from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
 from dd_viewer.shared.models.source_scope import SourceScope
 
@@ -21,6 +21,17 @@ class RefreshSource:
     source_revision: int
 
 
+@dataclass(frozen=True, slots=True)
+class RelocationPreview:
+    original: SourceRef
+    previous_status: SourceStatus
+    candidate: SourceCandidate
+    stat_identity_matches: bool
+    reconciliation_candidate: bool
+    # A matching stat tuple is not verified physical identity across machines/volumes.
+    same_identity_rebind_enabled: bool = False
+
+
 class SourceService:
     def __init__(self, store: RegistrationStore, *, protected_roots=()):
         self._store = store
@@ -33,6 +44,27 @@ class SourceService:
 
     def list_scopes(self):
         return self._store.list_scopes()
+
+    def discover(self, *, manual=(), steam_libraries=(), local_containers=()):
+        """Only caller-selected roots; candidates do not change registration."""
+        return discover_selected(manual=manual,steam_libraries=steam_libraries,local_containers=local_containers)
+
+    def steam_library_preview(self, steam_root):
+        """Read library path candidates; caller explicitly selects which to inspect."""
+        return read_steam_library_metadata(steam_root)
+
+    def relocation_preview(self, source_id, path, *, expected_revision):
+        """Observe potential same-identity movement without granting a rebind."""
+        matches = [s for s in self._store.list_scopes() if s.ref.source_id == source_id]
+        if len(matches) != 1 or matches[0].ref.source_revision != expected_revision:
+            raise ValueError("unknown or stale registration")
+        scope = matches[0]
+        previous = inspect_root(scope.root,scope.ref.source_type)
+        candidate = inspect_root(path,scope.ref.source_type)
+        identity_match = (scope.root_identity is not None and candidate.root_identity == scope.root_identity)
+        eligible = previous.status is SourceStatus.MISSING and candidate.status in (SourceStatus.CANDIDATE,SourceStatus.EMPTY)
+        return RelocationPreview(scope.ref,previous.status,candidate,identity_match,eligible and identity_match)
+
 
     def apply_selected(self, candidate: SourceCandidate, *, confirmed: bool):
         """Explicit selection by trusted caller, NOT a permission/approval issuer."""

@@ -110,6 +110,7 @@ class IndexStore:
         self._db.execute("PRAGMA foreign_keys=ON")
         self._db.executescript("""
         CREATE TABLE source_state(source_id TEXT PRIMARY KEY, source_revision INTEGER NOT NULL, generation INTEGER NOT NULL, stale INTEGER NOT NULL, pending INTEGER NOT NULL, scope_key TEXT NOT NULL, retired INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE retired_sources(source_id TEXT PRIMARY KEY);
         CREATE TABLE identity_map(source_id TEXT NOT NULL, data_type TEXT NOT NULL, data_id TEXT NOT NULL,
             definition_context TEXT NOT NULL, record_id TEXT UNIQUE NOT NULL, tombstone INTEGER NOT NULL DEFAULT 0,
             record_revision INTEGER NOT NULL DEFAULT 0, last_payload_digest TEXT NOT NULL,
@@ -132,6 +133,10 @@ class IndexStore:
             PRIMARY KEY(source_id,path,language,entry_key,occurrence),
             FOREIGN KEY(source_id,path) REFERENCES localization_files(source_id,path) ON DELETE CASCADE);
         CREATE INDEX localization_lookup ON localization_entries(source_id,language,entry_key);
+        CREATE TABLE search_values(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,
+            ordinal INTEGER NOT NULL,field_name TEXT NOT NULL,value TEXT NOT NULL,raw TEXT NOT NULL,span TEXT NOT NULL,
+            PRIMARY KEY(record_id,ordinal));
+        CREATE INDEX search_values_record ON search_values(record_id,field_name);
         CREATE TABLE claim_targets(record_id TEXT NOT NULL REFERENCES records(record_id) ON DELETE CASCADE,
             target_type TEXT NOT NULL, target_data_id TEXT NOT NULL,
             PRIMARY KEY(record_id,target_type,target_data_id));
@@ -145,6 +150,7 @@ class IndexStore:
                     (str(row.key.source_id), row.key.data_type, row.key.data_id, row.key.definition_context,
                      str(row.record_id), int(row.tombstone), row.record_revision, row.payload_fingerprint.digest)
                     for row in checkpoint.entries))
+                self._db.executemany("INSERT INTO retired_sources VALUES(?)", ((str(sid),) for sid in checkpoint.retired_source_ids))
                 self._db.execute("UPDATE index_meta SET revision=?", (checkpoint.index_revision + 1,))
 
     def identity_checkpoint(self):
@@ -153,7 +159,9 @@ class IndexStore:
         return IdentityCheckpoint(tuple(IdentityEntry(
             RecordKey(UUID(row["source_id"]), row["data_type"], row["data_id"], row["definition_context"]),
             UUID(row["record_id"]), row["record_revision"], Fingerprint(row["last_payload_digest"]),
-            bool(row["tombstone"])) for row in rows), self.revision)
+            bool(row["tombstone"])) for row in rows), self.revision,
+            2 if self._db.execute("SELECT 1 FROM retired_sources LIMIT 1").fetchone() else 1,
+            tuple(UUID(row[0]) for row in self._db.execute("SELECT source_id FROM retired_sources ORDER BY source_id")))
 
     @property
     def revision(self):
@@ -167,6 +175,8 @@ class IndexStore:
         if type(generation) is not int or generation < 0:
             raise ValueError("invalid generation")
         sid = str(scope.ref.source_id)
+        if self._db.execute("SELECT 1 FROM retired_sources WHERE source_id=?", (sid,)).fetchone():
+            raise ValueError("retired source identity")
         row = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
         if row and (row["retired"] or scope.ref.source_revision < row["source_revision"] or generation <= row["generation"]):
             raise ValueError("stale refresh request")
@@ -192,7 +202,35 @@ class IndexStore:
         with self._db:
             self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
             self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+            self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
             self._db.execute("UPDATE source_state SET retired=1,stale=1,pending=0 WHERE source_id=?", (sid,))
+            self._db.execute("UPDATE index_meta SET revision=revision+1")
+        return self.revision
+
+    def reconcile_retired(self, retired_source_ids, *, expected_index_revision):
+        """Apply only explicit registry tombstones from a trusted caller; no A01/I11 call.
+        Works even when registry changed before the first scan or after restart.
+        """
+        from dd_viewer.shared.models.identity import require_uuid
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise ValueError("stale index revision")
+        ids = tuple(retired_source_ids)
+        for sid in ids:
+            require_uuid(sid, "retired_source_id")
+        new = sorted({str(sid) for sid in ids} - {r[0] for r in self._db.execute("SELECT source_id FROM retired_sources")})
+        for sid in new:
+            state = self._db.execute("SELECT pending FROM source_state WHERE source_id=?", (sid,)).fetchone()
+            if state and state["pending"]:
+                raise ValueError("source refresh pending")
+        if not new:
+            return self.revision
+        with self._db:
+            for sid in new:
+                self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
+                self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+                self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
+                self._db.execute("UPDATE source_state SET retired=1,stale=1,pending=0 WHERE source_id=?", (sid,))
             self._db.execute("UPDATE index_meta SET revision=revision+1")
         return self.revision
 
@@ -311,6 +349,7 @@ class IndexStore:
                         (sid, path, report.status.value, report.raw, json.dumps(report.diagnostics)))
                     self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)",
                         ((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span) for e in report.entries))
+                nodes_by_path = {path: {node.line: node for node in parsed.nodes} for path, parsed in parsed_by_path.items()}
                 for c in candidates:
                     if cancelled():
                         raise InterruptedError("cancelled")
@@ -327,6 +366,16 @@ class IndexStore:
                         (*key, rid, rev, payload_digest))
                     self._db.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?,?)",
                         (rid, sid, k.data_type, k.data_id, scope.ref.source_type.value, scope.ref.mod_id, rev, payload))
+                    values = [(rid,0,"data_id",k.data_id,c.evidence[0].raw_value if isinstance(c.evidence[0].raw_value,str) else k.data_id,c.evidence[0].span)]
+                    span = c.evidence[0].span.split(":")
+                    if len(span) == 4 and span[0] == "line" and span[1].isdecimal():
+                        node = nodes_by_path.get(c.file_ref.path, {}).get(int(span[1]))
+                        if node is not None:
+                            for field in node.fields:
+                                for token in field.values:
+                                    values.append((rid,len(values),"raw:" + field.name,token.value,token.raw,
+                                        f"line:{token.line}:col:{token.column}"))
+                    self._db.executemany("INSERT INTO search_values VALUES(?,?,?,?,?,?)",values)
                     self._db.executemany("INSERT OR IGNORE INTO claim_targets VALUES(?,?,?)",
                         ((rid, claim.target_type, claim.target_data_id) for claim in c.claims))
                 if cancelled():
@@ -604,3 +653,9 @@ class IndexStore:
         candidates = tuple(self._ref(row) for row in rows)
         # Even a unique code inside a user-selected tree does not prove the equipment uses that tree.
         return Resolution(ResolutionKind.AMBIGUOUS if len(candidates) > 1 else ResolutionKind.UNKNOWN, candidates)
+
+
+    def search_page(self, query, *, allowed_sources):
+        """A04 query implementation; allowed_sources is a trusted caller's explicit snapshot."""
+        from dd_viewer.backend.index.search import search_page
+        return search_page(self, query, allowed_sources=allowed_sources)

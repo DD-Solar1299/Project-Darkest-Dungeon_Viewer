@@ -115,3 +115,23 @@ class IndexService:
         """Internal explicit derived-cache retirement after registry change; no filesystem effect."""
         return self._store.retire(scope, expected_index_revision=expected_index_revision,
             expected_generation=expected_generation)
+
+
+    def reconcile_retired_sources(self, retired_source_ids, *, expected_index_revision):
+        return self._store.reconcile_retired(retired_source_ids, expected_index_revision=expected_index_revision)
+
+    def search(self, query, *, allowed_sources):
+        """A05 uses only this A04 contract. No direct settings/localization service dependency."""
+        revision = RevisionContext(index_revision=self._store.revision)
+        try:
+            page, complete = self._store.search_page(query, allowed_sources=allowed_sources)
+        except StaleCursor:
+            error = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.ERROR, "search.cursor_stale")
+            return Result(ResultStatus.ERROR, errors=(error,), revision=revision)
+        except (ValueError, TypeError):
+            error = ErrorInfo(ErrorCode.INVALID_INPUT, ErrorCategory.IDENTITY, Severity.ERROR, "search.query_unsupported")
+            return Result(ResultStatus.ERROR, errors=(error,), revision=revision)
+        if not complete:
+            warning = ErrorInfo(ErrorCode.STALE_REVISION, ErrorCategory.IDENTITY, Severity.WARNING, "search.coverage_unknown")
+            return Result(ResultStatus.PARTIAL, page, warnings=(warning,), verification=Verification.UNVERIFIED, revision=revision)
+        return Result(ResultStatus.OK, page, verification=Verification.UNVERIFIED, revision=revision)

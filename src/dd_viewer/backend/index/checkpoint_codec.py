@@ -38,6 +38,10 @@ def encode_checkpoint(checkpoint: IdentityCheckpoint):
             "record_id": str(row.record_id), "record_revision": row.record_revision,
             "payload_sha256": row.payload_fingerprint.digest, "tombstone": row.tombstone}
             for row in sorted(checkpoint.entries, key=lambda r: (str(r.key.source_id), r.key.data_type, r.key.data_id, r.key.definition_context))]}
+    if checkpoint.schema_version == 2:
+        if len(checkpoint.retired_source_ids) > MAX_ROWS:
+            raise ValueError("retired source limit")
+        payload["retired_source_ids"] = [str(sid) for sid in checkpoint.retired_source_ids]
     raw = _canonical(payload)
     if len(raw) > MAX_BYTES:
         raise ValueError("checkpoint byte limit")
@@ -52,7 +56,13 @@ def decode_checkpoint(raw: bytes, *, expected_fingerprint: Fingerprint):
         raise ValueError("checkpoint digest mismatch")
     try:
         payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_object)
-        _exact(payload, ("schema_version", "index_revision", "entries"))
+        if type(payload) is not dict or type(payload.get("schema_version")) is not int:
+            raise ValueError("checkpoint schema missing")
+        version = payload["schema_version"]
+        _exact(payload, ("schema_version", "index_revision", "entries", "retired_source_ids") if version == 2 else ("schema_version", "index_revision", "entries"))
+        retired = payload.get("retired_source_ids", [])
+        if type(retired) is not list or len(retired) > MAX_ROWS or any(type(sid) is not str for sid in retired):
+            raise ValueError("invalid retired sources")
         if type(payload["entries"]) is not list or len(payload["entries"]) > MAX_ROWS:
             raise ValueError("checkpoint row limit or type")
         rows = []
@@ -65,7 +75,7 @@ def decode_checkpoint(raw: bytes, *, expected_fingerprint: Fingerprint):
                 raise ValueError("noncanonical UUID")
             rows.append(IdentityEntry(RecordKey(source_id, obj["data_type"], obj["data_id"], obj["definition_context"]),
                 record_id, obj["record_revision"], Fingerprint(obj["payload_sha256"]), obj["tombstone"]))
-        checkpoint = IdentityCheckpoint(tuple(rows), payload["index_revision"], payload["schema_version"])
+        checkpoint = IdentityCheckpoint(tuple(rows), payload["index_revision"], version, tuple(UUID(sid) for sid in retired))
         if encode_checkpoint(checkpoint)[0] != raw:
             raise ValueError("noncanonical checkpoint")
         return checkpoint
