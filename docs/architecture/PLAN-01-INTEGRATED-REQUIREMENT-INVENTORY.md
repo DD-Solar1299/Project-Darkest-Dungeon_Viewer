@@ -3383,3 +3383,262 @@ DEC-V3-FINAL-BASELINE-20261206: user requested completion of V3 pre-Plan without
 ### V3 v1.0 final management synchronization — 2026-12-06
 
 [Final readback evidence](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/50b7787564684eecae1fa0d378ebd903a69461e7/docs/architecture/INV-FIX-31_V3_Final_Baseline_Sync_Check.json) — blob `e6077b1e3a348856f40640f7e893c03b23b237e5`. Notion 14/14 (13 domains + baseline) Confirmed v1.0, all registered IDs present, final decision and immutable manifest link present; product verification remains required. GitHub final manifest and Master Inventory readback match. BL-R07 CLOSED_FINAL_MANAGEMENT_SYNC. V3 requirements baseline CONFIRMED / PRE_PLAN_COMPLETE, no conditional baseline status. Historical/source exceptions and technical/rights gates retained, V1 first; actual V3 Plan/implementation not started. No code or main merge.
+
+
+### V4 final requirements baseline v1.0 — pre-Plan closure (2026-12-06 KST)
+
+[Immutable V4 Change Set INV-V4-FINAL](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) — blob `d17c0ff665539015ca71050b4f289cb85ea30928`. User direction Phase H adopts CL-V4-01~06 recommended decisions, 28 reconciliation dispositions, 96 REQ / 96 AC / 40 TV contracts (14 shared fixture groups). R001 preserves all v0.1 source rows and Phase G COM supplements; formal requirements approval is not actual product or game support PASS. 407 normalized related-ID reference edges (158 unique; REFERENCE_CANDIDATE, not equivalence/mandatory dependency), 96 REQ–AC, 277 AC–TV role edges (109 direct partial, 121 conditional, 47 context), 13 independent static/design AC. P0/P1/P2 56/40/0. Disposition C8/D47/L17/G24; L is existing contract linkage only, G is bounded planning/research and support classification until relevant gates. No ID deletion/merge. CL-V4-06 A preferred: 도구 > 모드 생성 internal creation; actual menu counts/Route/layout Plan, B retained as unadopted alternative. Prior V1/V2/V3 9/51, 9/49, 10/57 unchanged. V1 first; V2/V3 unchanged; V4 actual Plan/implementation separate; no main merge/code change. Seven inherited technical risks and rights OPEN, all product tests NOT_RUN; historical source/reference exceptions BL-R04/05 and 82/16 remain. Approval does not establish all historical semantic equivalence. No arbitrary code/SDK/engine or external runtime expansion approval. Notion final management readback recorded separately.
+
+| V4 domain | REQ | AC | TV | Source | Baseline |
+| --- | ---: | ---: | ---: | --- | --- |
+| COM | 8 | 8 | 0 | [Notion](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) | CONFIRMED v1.0 |
+| THM | 12 | 12 | 5 | [Notion](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) | CONFIRMED v1.0 |
+| AIC | 12 | 12 | 5 | [Notion](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) | CONFIRMED v1.0 |
+| STY | 12 | 12 | 5 | [Notion](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) | CONFIRMED v1.0 |
+| SYS | 12 | 12 | 6 | [Notion](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) | CONFIRMED v1.0 |
+| ECO | 12 | 12 | 6 | [Notion](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) | CONFIRMED v1.0 |
+| DUN | 12 | 12 | 6 | [Notion](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) | CONFIRMED v1.0 |
+| UCT | 12 | 12 | 5 | [Notion](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) | CONFIRMED v1.0 |
+| NAV | 4 | 4 | 2 | [Notion](https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862) | CONFIRMED v1.0 |
+| Total | 96 | 96 | 40 | 14 shared groups | PRE_PLAN_COMPLETE |
+
+| V4 ID | Revision | Priority | Disposition | AC | Source definition | Execution |
+| --- | --- | --- | --- | --- | --- | --- |
+| V4-COM-001 | R001 | P0 | C | V4-COM-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-002 | R001 | P0 | C | V4-COM-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-003 | R001 | P0 | C | V4-COM-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-004 | R001 | P0 | C | V4-COM-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-005 | R001 | P0 | C | V4-COM-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-006 | R001 | P0 | C | V4-COM-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-007 | R001 | P0 | C | V4-COM-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-COM-008 | R001 | P0 | C | V4-COM-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c815e926be9ba24b75df9) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-001 | R001 | P0 | D | V4-THM-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-002 | R001 | P0 | D | V4-THM-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-003 | R001 | P0 | D | V4-THM-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-004 | R001 | P0 | L | V4-THM-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-005 | R001 | P1 | D | V4-THM-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-006 | R001 | P1 | D | V4-THM-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-007 | R001 | P1 | D | V4-THM-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-008 | R001 | P1 | D | V4-THM-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-009 | R001 | P0 | D | V4-THM-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-010 | R001 | P1 | L | V4-THM-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-011 | R001 | P0 | D | V4-THM-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-THM-012 | R001 | P0 | L | V4-THM-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c814e879ecf762cb9de48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-001 | R001 | P0 | D | V4-AIC-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-002 | R001 | P0 | D | V4-AIC-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-003 | R001 | P0 | L | V4-AIC-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-004 | R001 | P1 | D | V4-AIC-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-005 | R001 | P1 | D | V4-AIC-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-006 | R001 | P1 | D | V4-AIC-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-007 | R001 | P0 | D | V4-AIC-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-008 | R001 | P0 | D | V4-AIC-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-009 | R001 | P0 | L | V4-AIC-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-010 | R001 | P1 | D | V4-AIC-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-011 | R001 | P0 | L | V4-AIC-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-AIC-012 | R001 | P1 | D | V4-AIC-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c81429272ecd4e453775d) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-001 | R001 | P0 | D | V4-STY-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-002 | R001 | P0 | D | V4-STY-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-003 | R001 | P1 | G | V4-STY-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-004 | R001 | P1 | G | V4-STY-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-005 | R001 | P0 | G | V4-STY-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-006 | R001 | P1 | G | V4-STY-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-007 | R001 | P1 | G | V4-STY-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-008 | R001 | P1 | D | V4-STY-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-009 | R001 | P1 | D | V4-STY-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-010 | R001 | P0 | D | V4-STY-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-011 | R001 | P0 | D | V4-STY-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-STY-012 | R001 | P0 | L | V4-STY-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c815ca834ce513d4ee6cb) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-001 | R001 | P0 | D | V4-SYS-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-002 | R001 | P0 | D | V4-SYS-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-003 | R001 | P0 | G | V4-SYS-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-004 | R001 | P0 | D | V4-SYS-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-005 | R001 | P1 | G | V4-SYS-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-006 | R001 | P1 | G | V4-SYS-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-007 | R001 | P1 | G | V4-SYS-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-008 | R001 | P1 | G | V4-SYS-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-009 | R001 | P1 | G | V4-SYS-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-010 | R001 | P0 | D | V4-SYS-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-011 | R001 | P0 | L | V4-SYS-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-SYS-012 | R001 | P0 | L | V4-SYS-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c81e4aacbeb4f8b63086f) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-001 | R001 | P0 | D | V4-ECO-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-002 | R001 | P0 | D | V4-ECO-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-003 | R001 | P1 | G | V4-ECO-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-004 | R001 | P1 | G | V4-ECO-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-005 | R001 | P1 | G | V4-ECO-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-006 | R001 | P1 | G | V4-ECO-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-007 | R001 | P1 | G | V4-ECO-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-008 | R001 | P1 | D | V4-ECO-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-009 | R001 | P1 | G | V4-ECO-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-010 | R001 | P0 | D | V4-ECO-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-011 | R001 | P0 | L | V4-ECO-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-ECO-012 | R001 | P0 | L | V4-ECO-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c81b2b07ef888b4e1c5ab) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-001 | R001 | P0 | D | V4-DUN-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-002 | R001 | P1 | G | V4-DUN-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-003 | R001 | P1 | G | V4-DUN-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-004 | R001 | P1 | G | V4-DUN-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-005 | R001 | P1 | G | V4-DUN-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-006 | R001 | P0 | G | V4-DUN-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-007 | R001 | P1 | G | V4-DUN-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-008 | R001 | P1 | D | V4-DUN-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-009 | R001 | P1 | D | V4-DUN-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-010 | R001 | P0 | D | V4-DUN-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-011 | R001 | P0 | L | V4-DUN-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-DUN-012 | R001 | P0 | L | V4-DUN-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c816fa44df92cfdb6bd48) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-001 | R001 | P0 | D | V4-UCT-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-002 | R001 | P0 | D | V4-UCT-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-003 | R001 | P0 | D | V4-UCT-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-004 | R001 | P1 | D | V4-UCT-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-005 | R001 | P1 | D | V4-UCT-AC05 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-006 | R001 | P0 | L | V4-UCT-AC06 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-007 | R001 | P0 | L | V4-UCT-AC07 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-008 | R001 | P0 | D | V4-UCT-AC08 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-009 | R001 | P1 | D | V4-UCT-AC09 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-010 | R001 | P1 | D | V4-UCT-AC10 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-011 | R001 | P1 | D | V4-UCT-AC11 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-UCT-012 | R001 | P0 | L | V4-UCT-AC12 | [Source](https://app.notion.com/p/42ec68f5db4c816d82a3ee1d2fae47d3) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-NAV-001 | R001 | P0 | G | V4-NAV-AC01 | [Source](https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-NAV-002 | R001 | P0 | D | V4-NAV-AC02 | [Source](https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-NAV-003 | R001 | P0 | D | V4-NAV-AC03 | [Source](https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+| V4-NAV-004 | R001 | P0 | L | V4-NAV-AC04 | [Source](https://app.notion.com/p/42ec68f5db4c81d19dc1ea1d6baad862) / [fixed contract](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e30d3aa3274569713a2521044056cb7f5d86404f/docs/architecture/INV-V4-FINAL_Requirements_Baseline_v1.0.json) | NOT_RUN |
+
+| V4 AC ID | Requirement | Direct partial TV | Conditional TV | Context TV | Execution |
+| --- | --- | --- | --- | --- | --- |
+| V4-COM-AC01 | V4-COM-001 | — | — | — | NOT_RUN |
+| V4-COM-AC02 | V4-COM-002 | V4-THM-TV05, V4-SYS-TV06, V4-UCT-TV01, V4-UCT-TV04 | — | — | NOT_RUN |
+| V4-COM-AC03 | V4-COM-003 | V4-THM-TV02, V4-STY-TV05, V4-SYS-TV06, V4-ECO-TV06, V4-DUN-TV06, V4-UCT-TV02 | — | — | NOT_RUN |
+| V4-COM-AC04 | V4-COM-004 | V4-THM-TV01, V4-UCT-TV01, V4-NAV-TV02 | V4-AIC-TV02 | — | NOT_RUN |
+| V4-COM-AC05 | V4-COM-005 | V4-THM-TV01, V4-THM-TV03, V4-AIC-TV03, V4-STY-TV04, V4-UCT-TV02 | — | — | NOT_RUN |
+| V4-COM-AC06 | V4-COM-006 | V4-AIC-TV01, V4-AIC-TV04, V4-UCT-TV03 | — | — | NOT_RUN |
+| V4-COM-AC07 | V4-COM-007 | V4-THM-TV04, V4-THM-TV05, V4-AIC-TV04, V4-STY-TV05, V4-SYS-TV06, V4-ECO-TV06, V4-DUN-TV06, V4-UCT-TV03, V4-UCT-TV04, V4-UCT-TV05, V4-NAV-TV02 | V4-THM-TV01 | — | NOT_RUN |
+| V4-COM-AC08 | V4-COM-008 | V4-SYS-TV06, V4-ECO-TV06, V4-DUN-TV06 | V4-THM-TV01, V4-THM-TV02, V4-AIC-TV05, V4-STY-TV01, V4-STY-TV02, V4-STY-TV03, V4-SYS-TV01, V4-SYS-TV02, V4-SYS-TV03, V4-SYS-TV04, V4-SYS-TV05, V4-ECO-TV01, V4-ECO-TV02, V4-ECO-TV03, V4-ECO-TV04, V4-DUN-TV01, V4-DUN-TV02, V4-DUN-TV03, V4-DUN-TV04 | — | NOT_RUN |
+| V4-THM-AC01 | V4-THM-001 | — | — | V4-THM-TV01, V4-THM-TV04 | NOT_RUN |
+| V4-THM-AC02 | V4-THM-002 | — | — | V4-THM-TV03, V4-THM-TV05 | NOT_RUN |
+| V4-THM-AC03 | V4-THM-003 | V4-THM-TV01 | — | V4-THM-TV02, V4-AIC-TV05 | NOT_RUN |
+| V4-THM-AC04 | V4-THM-004 | V4-THM-TV01 | — | — | NOT_RUN |
+| V4-THM-AC05 | V4-THM-005 | V4-THM-TV03 | V4-AIC-TV03 | V4-STY-TV04 | NOT_RUN |
+| V4-THM-AC06 | V4-THM-006 | V4-THM-TV01 | V4-THM-TV02 | — | NOT_RUN |
+| V4-THM-AC07 | V4-THM-007 | — | V4-THM-TV01, V4-THM-TV02 | — | NOT_RUN |
+| V4-THM-AC08 | V4-THM-008 | V4-THM-TV05 | V4-THM-TV02 | V4-SYS-TV02 | NOT_RUN |
+| V4-THM-AC09 | V4-THM-009 | V4-THM-TV02 | V4-THM-TV01 | V4-SYS-TV06 | NOT_RUN |
+| V4-THM-AC10 | V4-THM-010 | — | — | V4-ECO-TV05 | NOT_RUN |
+| V4-THM-AC11 | V4-THM-011 | V4-THM-TV04 | — | — | NOT_RUN |
+| V4-THM-AC12 | V4-THM-012 | V4-THM-TV04 | V4-THM-TV01, V4-THM-TV02, V4-THM-TV03, V4-THM-TV05 | — | NOT_RUN |
+| V4-AIC-AC01 | V4-AIC-001 | — | — | V4-AIC-TV01, V4-AIC-TV02 | NOT_RUN |
+| V4-AIC-AC02 | V4-AIC-002 | V4-AIC-TV01 | — | V4-AIC-TV02 | NOT_RUN |
+| V4-AIC-AC03 | V4-AIC-003 | V4-AIC-TV01 | — | V4-UCT-TV03 | NOT_RUN |
+| V4-AIC-AC04 | V4-AIC-004 | V4-AIC-TV03 | V4-THM-TV03 | — | NOT_RUN |
+| V4-AIC-AC05 | V4-AIC-005 | — | — | V4-AIC-TV03 | NOT_RUN |
+| V4-AIC-AC06 | V4-AIC-006 | — | V4-AIC-TV02, V4-AIC-TV03, V4-AIC-TV05 | — | NOT_RUN |
+| V4-AIC-AC07 | V4-AIC-007 | V4-AIC-TV02 | — | V4-AIC-TV04 | NOT_RUN |
+| V4-AIC-AC08 | V4-AIC-008 | V4-AIC-TV03 | V4-THM-TV03 | — | NOT_RUN |
+| V4-AIC-AC09 | V4-AIC-009 | V4-AIC-TV03 | V4-AIC-TV05 | — | NOT_RUN |
+| V4-AIC-AC10 | V4-AIC-010 | V4-AIC-TV04 | — | — | NOT_RUN |
+| V4-AIC-AC11 | V4-AIC-011 | V4-AIC-TV04 | V4-AIC-TV01, V4-AIC-TV05 | — | NOT_RUN |
+| V4-AIC-AC12 | V4-AIC-012 | V4-AIC-TV02, V4-AIC-TV04 | — | — | NOT_RUN |
+| V4-STY-AC01 | V4-STY-001 | — | — | — | NOT_RUN |
+| V4-STY-AC02 | V4-STY-002 | — | — | V4-STY-TV03 | NOT_RUN |
+| V4-STY-AC03 | V4-STY-003 | V4-STY-TV01 | V4-STY-TV01, V4-STY-TV05 | V4-DUN-TV01 | NOT_RUN |
+| V4-STY-AC04 | V4-STY-004 | V4-STY-TV01 | V4-STY-TV01, V4-STY-TV05 | V4-DUN-TV01 | NOT_RUN |
+| V4-STY-AC05 | V4-STY-005 | V4-STY-TV02 | V4-STY-TV01, V4-STY-TV02 | V4-SYS-TV01, V4-DUN-TV04 | NOT_RUN |
+| V4-STY-AC06 | V4-STY-006 | V4-STY-TV03 | V4-STY-TV03 | V4-SYS-TV04 | NOT_RUN |
+| V4-STY-AC07 | V4-STY-007 | V4-STY-TV03 | V4-STY-TV03 | V4-SYS-TV04 | NOT_RUN |
+| V4-STY-AC08 | V4-STY-008 | V4-STY-TV04 | V4-STY-TV04 | V4-ECO-TV04 | NOT_RUN |
+| V4-STY-AC09 | V4-STY-009 | V4-STY-TV04 | V4-THM-TV03, V4-STY-TV04 | — | NOT_RUN |
+| V4-STY-AC10 | V4-STY-010 | V4-STY-TV05 | — | V4-STY-TV01, V4-DUN-TV05 | NOT_RUN |
+| V4-STY-AC11 | V4-STY-011 | V4-STY-TV05 | — | — | NOT_RUN |
+| V4-STY-AC12 | V4-STY-012 | — | V4-STY-TV01, V4-STY-TV02, V4-STY-TV04, V4-STY-TV05 | — | NOT_RUN |
+| V4-SYS-AC01 | V4-SYS-001 | V4-SYS-TV06 | — | — | NOT_RUN |
+| V4-SYS-AC02 | V4-SYS-002 | — | — | — | NOT_RUN |
+| V4-SYS-AC03 | V4-SYS-003 | V4-SYS-TV01 | V4-SYS-TV01 | V4-STY-TV02, V4-SYS-TV03, V4-ECO-TV02, V4-DUN-TV04 | NOT_RUN |
+| V4-SYS-AC04 | V4-SYS-004 | V4-SYS-TV06 | — | V4-UCT-TV02 | NOT_RUN |
+| V4-SYS-AC05 | V4-SYS-005 | V4-SYS-TV02 | V4-SYS-TV02, V4-SYS-TV06 | — | NOT_RUN |
+| V4-SYS-AC06 | V4-SYS-006 | V4-SYS-TV03 | V4-SYS-TV01, V4-SYS-TV03, V4-SYS-TV06 | — | NOT_RUN |
+| V4-SYS-AC07 | V4-SYS-007 | V4-SYS-TV04 | V4-STY-TV03, V4-SYS-TV01, V4-SYS-TV04, V4-SYS-TV06 | — | NOT_RUN |
+| V4-SYS-AC08 | V4-SYS-008 | V4-SYS-TV05 | V4-SYS-TV05, V4-SYS-TV06 | V4-DUN-TV03 | NOT_RUN |
+| V4-SYS-AC09 | V4-SYS-009 | V4-SYS-TV05 | V4-SYS-TV05, V4-SYS-TV06 | — | NOT_RUN |
+| V4-SYS-AC10 | V4-SYS-010 | V4-SYS-TV06 | — | — | NOT_RUN |
+| V4-SYS-AC11 | V4-SYS-011 | V4-SYS-TV06 | — | — | NOT_RUN |
+| V4-SYS-AC12 | V4-SYS-012 | V4-SYS-TV06 | V4-SYS-TV01, V4-SYS-TV02, V4-SYS-TV03, V4-SYS-TV04, V4-SYS-TV05 | — | NOT_RUN |
+| V4-ECO-AC01 | V4-ECO-001 | — | — | — | NOT_RUN |
+| V4-ECO-AC02 | V4-ECO-002 | — | V4-ECO-TV05 | V4-ECO-TV01, V4-ECO-TV03 | NOT_RUN |
+| V4-ECO-AC03 | V4-ECO-003 | V4-ECO-TV01 | V4-ECO-TV01, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC04 | V4-ECO-004 | V4-ECO-TV02 | V4-ECO-TV02, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC05 | V4-ECO-005 | V4-ECO-TV03 | V4-ECO-TV03, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC06 | V4-ECO-006 | V4-ECO-TV04 | V4-ECO-TV04, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC07 | V4-ECO-007 | V4-ECO-TV02 | V4-ECO-TV02, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC08 | V4-ECO-008 | V4-ECO-TV04 | V4-ECO-TV04, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC09 | V4-ECO-009 | V4-ECO-TV04 | V4-ECO-TV04, V4-ECO-TV05, V4-ECO-TV06 | — | NOT_RUN |
+| V4-ECO-AC10 | V4-ECO-010 | V4-ECO-TV05 | — | V4-DUN-TV05 | NOT_RUN |
+| V4-ECO-AC11 | V4-ECO-011 | V4-ECO-TV06 | — | — | NOT_RUN |
+| V4-ECO-AC12 | V4-ECO-012 | V4-ECO-TV06 | V4-ECO-TV01, V4-ECO-TV02, V4-ECO-TV03, V4-ECO-TV04 | — | NOT_RUN |
+| V4-DUN-AC01 | V4-DUN-001 | — | — | V4-DUN-TV02 | NOT_RUN |
+| V4-DUN-AC02 | V4-DUN-002 | V4-DUN-TV01 | V4-DUN-TV01, V4-DUN-TV05, V4-DUN-TV06 | — | NOT_RUN |
+| V4-DUN-AC03 | V4-DUN-003 | V4-DUN-TV02 | V4-DUN-TV02, V4-DUN-TV06 | — | NOT_RUN |
+| V4-DUN-AC04 | V4-DUN-004 | V4-DUN-TV03 | V4-DUN-TV03, V4-DUN-TV05, V4-DUN-TV06 | — | NOT_RUN |
+| V4-DUN-AC05 | V4-DUN-005 | V4-DUN-TV01 | V4-DUN-TV01, V4-DUN-TV05, V4-DUN-TV06 | — | NOT_RUN |
+| V4-DUN-AC06 | V4-DUN-006 | V4-DUN-TV04 | V4-DUN-TV01, V4-DUN-TV04, V4-DUN-TV06 | V4-SYS-TV01 | NOT_RUN |
+| V4-DUN-AC07 | V4-DUN-007 | V4-DUN-TV03 | V4-DUN-TV03, V4-DUN-TV05, V4-DUN-TV06 | V4-SYS-TV05 | NOT_RUN |
+| V4-DUN-AC08 | V4-DUN-008 | V4-DUN-TV05 | V4-DUN-TV05 | — | NOT_RUN |
+| V4-DUN-AC09 | V4-DUN-009 | V4-DUN-TV05 | — | V4-ECO-TV06 | NOT_RUN |
+| V4-DUN-AC10 | V4-DUN-010 | V4-DUN-TV05 | — | V4-STY-TV05 | NOT_RUN |
+| V4-DUN-AC11 | V4-DUN-011 | V4-DUN-TV06 | — | — | NOT_RUN |
+| V4-DUN-AC12 | V4-DUN-012 | V4-DUN-TV06 | V4-DUN-TV01, V4-DUN-TV02, V4-DUN-TV03, V4-DUN-TV04, V4-DUN-TV05 | — | NOT_RUN |
+| V4-UCT-AC01 | V4-UCT-001 | — | — | V4-UCT-TV01 | NOT_RUN |
+| V4-UCT-AC02 | V4-UCT-002 | V4-UCT-TV01 | — | — | NOT_RUN |
+| V4-UCT-AC03 | V4-UCT-003 | V4-UCT-TV01 | — | V4-UCT-TV04 | NOT_RUN |
+| V4-UCT-AC04 | V4-UCT-004 | V4-UCT-TV01 | — | — | NOT_RUN |
+| V4-UCT-AC05 | V4-UCT-005 | V4-UCT-TV02 | — | — | NOT_RUN |
+| V4-UCT-AC06 | V4-UCT-006 | V4-UCT-TV03 | — | — | NOT_RUN |
+| V4-UCT-AC07 | V4-UCT-007 | V4-UCT-TV02 | — | V4-UCT-TV05 | NOT_RUN |
+| V4-UCT-AC08 | V4-UCT-008 | V4-UCT-TV03 | — | — | NOT_RUN |
+| V4-UCT-AC09 | V4-UCT-009 | V4-UCT-TV04 | — | — | NOT_RUN |
+| V4-UCT-AC10 | V4-UCT-010 | V4-UCT-TV03, V4-UCT-TV04 | — | — | NOT_RUN |
+| V4-UCT-AC11 | V4-UCT-011 | — | — | V4-NAV-TV01, V4-NAV-TV02 | NOT_RUN |
+| V4-UCT-AC12 | V4-UCT-012 | V4-UCT-TV05 | — | — | NOT_RUN |
+| V4-NAV-AC01 | V4-NAV-001 | V4-NAV-TV01 | — | — | NOT_RUN |
+| V4-NAV-AC02 | V4-NAV-002 | V4-NAV-TV02 | — | — | NOT_RUN |
+| V4-NAV-AC03 | V4-NAV-003 | V4-NAV-TV02 | — | — | NOT_RUN |
+| V4-NAV-AC04 | V4-NAV-004 | V4-NAV-TV02 | — | V4-DUN-TV06, V4-UCT-TV05 | NOT_RUN |
+
+| V4 TV ID | Legacy question | Shared group | Execution |
+| --- | --- | --- | --- |
+| V4-THM-TV01 | THM-TV-C01 | S01 | NOT_RUN |
+| V4-THM-TV02 | THM-TV-C02 | S02 | NOT_RUN |
+| V4-THM-TV03 | THM-TV-C03 | S03 | NOT_RUN |
+| V4-THM-TV04 | THM-TV-C04 | S04 | NOT_RUN |
+| V4-THM-TV05 | THM-TV-C05 | S05 | NOT_RUN |
+| V4-AIC-TV01 | AIC-TV-C01 | S05 | NOT_RUN |
+| V4-AIC-TV02 | AIC-TV-C02 | S06 | NOT_RUN |
+| V4-AIC-TV03 | AIC-TV-C03 | S03 | NOT_RUN |
+| V4-AIC-TV04 | AIC-TV-C04 | S04 | NOT_RUN |
+| V4-AIC-TV05 | AIC-TV-C05 | S01 | NOT_RUN |
+| V4-STY-TV01 | STY-TV-C01 | S08 | NOT_RUN |
+| V4-STY-TV02 | STY-TV-C02 | S07 | NOT_RUN |
+| V4-STY-TV03 | STY-TV-C03 | S07 | NOT_RUN |
+| V4-STY-TV04 | STY-TV-C04 | S08 | NOT_RUN |
+| V4-STY-TV05 | STY-TV-C05 | S08 | NOT_RUN |
+| V4-SYS-TV01 | SYS-TV-C01 | S07 | NOT_RUN |
+| V4-SYS-TV02 | SYS-TV-C02 | S09 | NOT_RUN |
+| V4-SYS-TV03 | SYS-TV-C03 | S07 | NOT_RUN |
+| V4-SYS-TV04 | SYS-TV-C04 | S07 | NOT_RUN |
+| V4-SYS-TV05 | SYS-TV-C05 | S09 | NOT_RUN |
+| V4-SYS-TV06 | SYS-TV-C06 | S02 | NOT_RUN |
+| V4-ECO-TV01 | ECO-TV-C01 | S10 | NOT_RUN |
+| V4-ECO-TV02 | ECO-TV-C02 | S10 | NOT_RUN |
+| V4-ECO-TV03 | ECO-TV-C03 | S10 | NOT_RUN |
+| V4-ECO-TV04 | ECO-TV-C04 | S10 | NOT_RUN |
+| V4-ECO-TV05 | ECO-TV-C05 | S12 | NOT_RUN |
+| V4-ECO-TV06 | ECO-TV-C06 | S02 | NOT_RUN |
+| V4-DUN-TV01 | DUN-TV-C01 | S08 | NOT_RUN |
+| V4-DUN-TV02 | DUN-TV-C02 | S11 | NOT_RUN |
+| V4-DUN-TV03 | DUN-TV-C03 | S11 | NOT_RUN |
+| V4-DUN-TV04 | DUN-TV-C04 | S07 | NOT_RUN |
+| V4-DUN-TV05 | DUN-TV-C05 | S12 | NOT_RUN |
+| V4-DUN-TV06 | DUN-TV-C06 | S02 | NOT_RUN |
+| V4-UCT-TV01 | UCT-TV-C01 | S13 | NOT_RUN |
+| V4-UCT-TV02 | UCT-TV-C02 | S13 | NOT_RUN |
+| V4-UCT-TV03 | UCT-TV-C03 | S05 | NOT_RUN |
+| V4-UCT-TV04 | UCT-TV-C04 | S04 | NOT_RUN |
+| V4-UCT-TV05 | UCT-TV-C05 | S04 | NOT_RUN |
+| V4-NAV-TV01 | NAV-TV-C01 | S14 | NOT_RUN |
+| V4-NAV-TV02 | NAV-TV-C02 | S14 | NOT_RUN |
