@@ -31,6 +31,8 @@ class HeroListPanel(QWidget):
         self._detail_owner=None
         self._requested_cursor=None
         self._shown_cursor=None
+        self._requested_conditions=None
+        self._shown_conditions=None
         self._selected=None
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
@@ -124,6 +126,9 @@ class HeroListPanel(QWidget):
             w=self.grid.itemAt(i).widget()
             if w is not None: w.setEnabled(ready and not self.stale)
 
+    def conditions(self):
+        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData())
+
     def request(self,cursor):
         if not self.active or self.task_id is not None or not self.bridge.accepting:
             return
@@ -132,6 +137,7 @@ class HeroListPanel(QWidget):
         lang=self.game_language()
         self._requested_language=lang
         self._requested_cursor=cursor
+        self._requested_conditions=self.conditions()
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
         snapshot=self.preference_snapshot()
         self._requested_pref_revision=snapshot.revision if snapshot else 0
@@ -173,11 +179,13 @@ class HeroListPanel(QWidget):
             self._items=self.page.items
             self._shown_language=self._requested_language
             self._shown_cursor=self._requested_cursor
+            self._shown_conditions=self._requested_conditions
             if self._selected is not None and not any(row.record_ref==self._selected for row in self._items):
                 self._selected=None
             self._shown_pref_revision=self._requested_pref_revision
             current=self.preference_snapshot()
-            self.stale=self._shown_language!=self.game_language() or self._shown_pref_revision!=(current.revision if current else 0)
+            self.stale=(self._shown_language!=self.game_language() or self._shown_pref_revision!=(current.revision if current else 0)
+                or self._shown_conditions!=self.conditions())
             self.error_key=None
         else:
             self.stale=True
@@ -302,20 +310,20 @@ class HeroListPanel(QWidget):
         # class or silently claim a page restored after an index/condition change.
         same=(self.page is not None and self.page.index_revision==context.index_revision
               and self._shown_cursor==context.page_cursor and self._shown_language==context.language==self.game_language()
-              and self._shown_pref_revision==context.preference_revision==current_revision)
+              and self._shown_pref_revision==context.preference_revision==current_revision
+              and self._shown_conditions==self.conditions())
         self.stale=self.stale or not same
         self._selected=context.selected if same and any(row.record_ref==context.selected for row in self._items) else None
         if context.selected is not None and self._selected is None:
             self.error_key='hero.return_record_unavailable'
         self.render()
-        if same:
+        if same and not self.stale:
             QTimer.singleShot(0,lambda:self._restore_scroll(context))
 
     def _restore_scroll(self,context):
-        if not self.active or self.page is None or self.page.index_revision!=context.index_revision or self._shown_cursor!=context.page_cursor:
+        if (not self.active or self.stale or self.page is None or self.page.index_revision!=context.index_revision
+                or self._shown_cursor!=context.page_cursor or self._shown_conditions!=self.conditions()):
             return
-        self.scroll.verticalScrollBar().setValue(context.vertical)
-        self.scroll.horizontalScrollBar().setValue(context.horizontal)
         if self._selected is not None:
             for i,item in enumerate(self._items):
                 if item.record_ref==self._selected and i<self.grid.count():
@@ -324,6 +332,8 @@ class HeroListPanel(QWidget):
                     if button is not None and button.isEnabled():
                         button.setFocus(Qt.FocusReason.OtherFocusReason)
                     break
+        self.scroll.verticalScrollBar().setValue(context.vertical)
+        self.scroll.horizontalScrollBar().setValue(context.horizontal)
 
     def mark_card_stale(self,reason):
         self.stale=True

@@ -1,6 +1,6 @@
 """P02 card and exact read-only inspector. No domain route or game calculation."""
 from dataclasses import dataclass
-from PySide6.QtCore import Qt,QTimer
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QGridLayout,QWidget,QLabel,
     QPushButton,QCheckBox,QScrollArea,QStackedWidget,QStyle,QPlainTextEdit)
 from dd_viewer.frontend.app.hero_image_preview import standing_label,header_label
@@ -209,12 +209,16 @@ class HeroCardDialog(QDialog):
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
         self.inspector.update_buttons()
+        if self.invalid:
+            self.inspector.related_button.setEnabled(False)
+            self.inspector.back.setEnabled(False)
 
     def invalidate_snapshot(self,reason):
         self.invalid=True
         self.initial_result=None
         self.status.setText(self.t("이전 카드 · 다시 조회 필요: ","Historical card · refresh required: ")+reason)
-        self.inspector.fail(reason)
+        if self.stack.currentWidget() is self.inspector:
+            self.inspector.fail(reason)
         self.update_actions()
 
     def request_detail(self,ref,index_revision=None,*,initial=False):
