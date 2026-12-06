@@ -66,8 +66,8 @@ class LocalizationService:
         return value,snapshot.index_revision,key
 
     def hero_text_candidates(self,record,*,selected,reference=None,claims=(),cancelled=lambda:False):
-        """Literal class-token candidate discovery, not verified dialogue grammar.
-        Preserve duplicates/occurrences and exact source; never guess category or ownership.
+        """Bounded class token/prefix candidates and exact declared mode bark IDs.
+        Preserve duplicates and source; category hints are not runtime bindings.
         """
         import re
         from dd_viewer.shared.models.hero_codex import CodexTextCandidate,CodexKeyClaim

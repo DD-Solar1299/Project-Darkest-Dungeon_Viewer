@@ -66,6 +66,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         (skin/"alpha_portrait_roster.png").write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b""))
     (root/"upgrades"/"heroes").mkdir(parents=True)
     (root/"upgrades"/"heroes"/"alpha.upgrades.json").write_text('{"trees":[{"id":"alpha.hit","requirements":[{"code":"0","gold":1000,"prerequisite_resolve_level":0},{"code":"1","gold":250,"prerequisite_resolve_level":1}]}]}',encoding="utf-8")
+    (root/"localization").mkdir()
+    (root/"localization"/"alpha.string_table.xml").write_text('<root><language id="english"><entry id="alpha+str_combat_knockback">Combat candidate</entry><entry id="alpha+str_bark_encourage">Camp candidate</entry></language></root>',encoding="utf-8")
     (root/"trinkets").mkdir()
     (root/"trinkets"/"alpha.entries.trinkets.json").write_text('{"entries":[{"id":"token","hero_class_requirements":["alpha"],"buffs":[]}]}',encoding="utf-8")
     def factory():
@@ -377,6 +379,18 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert codex.overview.isReadOnly() and codex.text_detail.isReadOnly()
         assert "UNVERIFIED_MAPPING" in codex.coverage.toPlainText()
         assert codex.snapshot.registered_names==()
+        codex.category.setCurrentIndex(codex.category.findData("COMBAT_KEY_CANDIDATE"))
+        assert codex.text_list.count()==1
+        codex.text_list.setCurrentRow(0)
+        assert "alpha+str_combat_knockback" in codex.text_detail.toPlainText()
+        assert "Combat candidate" in codex.text_detail.toPlainText()
+        assert "UNVERIFIED_RUNTIME" in codex.text_detail.toPlainText()
+        codex.text_search.setText("Camp candidate")
+        assert codex.text_list.count()==0
+        codex.category.setCurrentIndex(codex.category.findData("CAMPING_KEY_CANDIDATE"))
+        assert codex.text_list.count()==1
+        codex.text_search.clear()
+        codex.category.setCurrentIndex(0)
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale
