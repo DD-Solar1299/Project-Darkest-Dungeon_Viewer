@@ -1,12 +1,15 @@
 """P02 FX provider session selection from the existing A06 scan."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton,QSpinBox,QHBoxLayout
 from dd_viewer.shared.models.skin_fx import discover_fx,FxSelection,set_fx_enabled
+from dd_viewer.shared.models.skin_fx_priority import FxPriority,set_priority,resolve_fx_priority,MAX_PRIORITY
 
 class SkinFxPanel(QWidget):
     def __init__(self):
         super().__init__()
         self.selection=None
+        self.priority=None
+        self.priority_result=None
         self.current=False
         self.notice=""
         layout=QVBoxLayout(self)
@@ -16,6 +19,15 @@ class SkinFxPanel(QWidget):
         layout.addWidget(self.status)
         self.providers=QListWidget()
         layout.addWidget(self.providers,1)
+        priority_row=QHBoxLayout()
+        priority_row.addWidget(QLabel("Pack priority (lower wins; equal content may share)"))
+        self.priority_input=QSpinBox()
+        self.priority_input.setRange(0,MAX_PRIORITY)
+        priority_row.addWidget(self.priority_input)
+        layout.addLayout(priority_row)
+        self.priority_info=QPlainTextEdit()
+        self.priority_info.setReadOnly(True)
+        layout.addWidget(self.priority_info,1)
         self.details=QPlainTextEdit()
         self.details.setReadOnly(True)
         layout.addWidget(self.details,1)
@@ -24,11 +36,15 @@ class SkinFxPanel(QWidget):
         layout.addWidget(self.runtime)
         self.providers.currentItemChanged.connect(self.show_details)
         self.providers.itemChanged.connect(self.changed)
+        self.priority_input.valueChanged.connect(self.change_priority)
         self.present(None)
 
     def present(self,report):
         previous=bool(self.selection and self.selection.enabled_ids)
         self.selection=None
+        self.priority=None
+        self.priority_result=None
+        self.priority_info.clear()
         self.providers.blockSignals(True)
         self.providers.clear()
         self.details.clear()
@@ -37,6 +53,7 @@ class SkinFxPanel(QWidget):
             try:self.selection=FxSelection(discover_fx(report))
             except (ValueError,TypeError):self.notice="FX inventory mismatch; reload"
         if self.selection:
+            self.priority=FxPriority(self.selection.catalog)
             for p in self.selection.catalog.providers:
                 item=QListWidgetItem(f"{p.source.source_type.value} | {p.source.mod_id or p.source.source_id} | {p.hero_folder} | {len(p.files)} FX")
                 item.setData(Qt.ItemDataRole.UserRole,p)
@@ -53,9 +70,11 @@ class SkinFxPanel(QWidget):
     def set_current(self,value):
         self.current=value
         self.providers.setEnabled(value and self.selection is not None)
+        self.priority_input.setEnabled(value and self.selection is not None and self.providers.currentItem() is not None)
         self.runtime.setEnabled(False)
 
     def update_status(self):
+        self.refresh_priority()
         if self.selection is None:
             self.status.setText(self.notice or "No current FX context")
             return
@@ -75,7 +94,43 @@ class SkinFxPanel(QWidget):
         else:self.notice="Session FX intent only; skin selection unchanged"
         self.update_status()
 
+    def change_priority(self,value):
+        item=self.providers.currentItem()
+        if not self.current or self.selection is None or item is None:return
+        p=item.data(Qt.ItemDataRole.UserRole)
+        try:self.priority=set_priority(self.selection,self.priority,p,value)
+        except (ValueError,TypeError):self.notice="Priority request rejected"
+        self.update_status()
+
+    def refresh_priority(self):
+        self.priority_result=None
+        self.priority_info.clear()
+        if self.selection is None:return
+        try:r=resolve_fx_priority(self.selection,self.priority)
+        except (ValueError,TypeError):
+            self.priority_info.setPlainText("Priority unavailable; Export BLOCKED")
+            return
+        self.priority_result=r
+        lines=["Observed original paths ONLY — not final destinations or game load order",
+            "Pack policy: lower number wins; default 0 for every provider",
+            "Equal top content: equivalent claims, not unique winner; different top content: resolve priority",
+            " / ".join(r.blockers),"Merge / Export BLOCKED"]
+        for row in r.paths[:200]:
+            lines.append(f"{row.status} | {row.path}")
+            for label,claims in (("Tentative top",row.winners),("Same-content lower",row.duplicates),("Lower excluded",row.excluded),("Unresolved",row.claims if not row.winners else ())):
+                for claim in claims[:4]:
+                    ref=claim.observation.resource.ref
+                    lines.append(f"  {label} | {claim.provider.source.source_id} | priority {claim.priority} | {ref.path} | SHA-256 {ref.fingerprint.digest}")
+                if len(claims)>4:lines.append("  Additional claims retained")
+        if len(r.paths)>200:lines.append(f"Showing first 200 of {len(r.paths)} paths")
+        self.priority_info.setPlainText("\n".join(lines))
+
     def show_details(self,item,*_):
+        self.priority_input.blockSignals(True)
+        p=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        self.priority_input.setValue(dict(self.priority.values).get(p.provider_id,0) if p is not None and self.priority is not None else 0)
+        self.priority_input.blockSignals(False)
+        self.priority_input.setEnabled(self.current and self.selection is not None and p is not None)
         self.details.clear()
         if self.selection is None:return
         lines=["Source coverage (absence of observation is not required-file absence)"]

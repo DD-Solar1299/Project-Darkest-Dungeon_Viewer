@@ -27,7 +27,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (folder/"anim").mkdir()
         (folder/"anim"/"body.skel").write_bytes(b"\x00\x072.1.27"+name.encode())
         (folder/"fx").mkdir()
-        (folder/"fx"/"hit.png").write_bytes(image)
+        (folder/"fx"/"hit.png").write_bytes(image+name.encode())
         (skin/"fx").mkdir()
         (skin/"fx"/"hit.png").write_bytes(image)
     def factory():
@@ -73,6 +73,16 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         fx.providers.item(0).setCheckState(Qt.CheckState.Checked)
         assert len(fx.selection.enabled)==1 and not panel.selection.selected_ids
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
+        fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
+        assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
+        assert not fx.priority_result.export_allowed and fx.priority_info.isReadOnly()
+        fx.providers.setCurrentRow(0)
+        fx.priority_input.setValue(1)
+        hit=next(r for r in fx.priority_result.paths if r.path=="heroes/alpha/fx/hit.png")
+        assert hit.status=="PRIORITY_RESOLVED" and hit.winners[0].provider==fx.providers.item(1).data(256)
+        assert not panel.selection.selected_ids
+        fx.providers.item(1).setCheckState(Qt.CheckState.Unchecked)
+        assert len(fx.selection.enabled_ids)==1
         assert "SOURCE_NOT_CURRENT" in panel.source_status.toPlainText()
         assert "PARTIAL_INVENTORY" in panel.status.text()
         panel.candidates.setCurrentRow(1)
@@ -213,6 +223,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.scan_scope.setCurrentIndex(idx)
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
+        assert fx.priority is None and fx.priority_result is None and not fx.priority_info.toPlainText()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
