@@ -149,7 +149,7 @@
       "key": "action.import_selected_workspace",
       "english": "Import selected → Workspace",
       "ko": "선택 항목 → 작업 공간으로 가져오기",
-      "ko2": "선택 항목 → Workspace으로 가져오기",
+      "ko2": "선택 항목 → Workspace로 가져오기",
       "reason": "Preserve Workspace designation C-04/C-09",
       "evidence": "https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1"
     },
