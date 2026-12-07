@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.hero_skins import SkinScanResult,SkinPreview
 from dd_viewer.frontend.app.hero_image_preview import preview
+from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -130,6 +131,9 @@ class HeroSkinPanel(QWidget):
         self.preview_info.setReadOnly(True)
         preview_layout.addWidget(self.preview_info,1)
         self.preview_tabs.addTab(preview_page,"Original preview")
+        self.palette=SkinPalettePanel()
+        self.preview_tabs.addTab(self.palette,"Palette")
+        self.palette.portrait_requested.connect(self.open_palette_portrait)
         split.addWidget(self.preview_tabs)
         split.setSizes([360,480])
         layout.addWidget(split,1)
@@ -215,6 +219,7 @@ class HeroSkinPanel(QWidget):
         self.report=None
         self.selection.suspend()
         self.visible_candidates=()
+        self.palette.present(None,(),())
         self.reset_preview(None)
         self.candidates.clear()
         self.details.clear()
@@ -400,6 +405,7 @@ class HeroSkinPanel(QWidget):
             self.candidates.blockSignals(False)
             self.rendering=False
         self.show_candidate(self.candidates.currentItem())
+        self.palette.present(self.report,self.selection.selected_candidates,self.visible_candidates)
         self.update_counts()
         self.update_buttons()
 
@@ -467,6 +473,17 @@ class HeroSkinPanel(QWidget):
         for resource in row.shared_resources:
             lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
         self.details.setPlainText("\n".join(lines))
+
+    def open_palette_portrait(self,candidate):
+        if not self.selection_ready() or candidate not in self.visible_candidates or candidate.portrait_ref is None:return
+        for i in range(self.candidates.count()):
+            item=self.candidates.item(i)
+            if item.data(Qt.ItemDataRole.UserRole)==candidate:
+                self.candidates.setCurrentItem(item)
+                self.reset_preview(candidate)
+                self.preview_tabs.setCurrentIndex(1)
+                self.load_preview()
+                return
 
     def clear_preview_result(self,message):
         self.preview_result=None
@@ -555,6 +572,7 @@ class HeroSkinPanel(QWidget):
         self.cancel.setEnabled(self.active and self.task_id is not None and self.bridge.cancellable)
         current=ready and self.report is not None
         self.candidates.setEnabled(current)
+        self.palette.set_current(current)
         for widget in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue,self.reset_filters):
             widget.setEnabled(current)
         self.select_visible.setEnabled(current and bool(self.visible_candidates))

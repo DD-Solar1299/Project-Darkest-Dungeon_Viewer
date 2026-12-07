@@ -64,6 +64,19 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert "SHA-256" in panel.details.toPlainText() and panel.details.isReadOnly()
         assert "Merge: BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
         assert panel.scan_scope.count()==8
+        palette=panel.palette
+        assert palette.table.rowCount()==2 and palette.draft.capacity is None
+        assert palette.draft.selected_count==0 and not palette.draft.export_allowed
+        assert all(palette.table.item(i,0).text()=="A" and palette.table.item(i,1).text()=="—" for i in range(2))
+        assert not palette.assign.isEnabled() and not palette.swap.isEnabled()
+        panel.preview_tabs.setCurrentWidget(palette)
+        palette.table.selectRow(1)
+        assert palette.portrait.isEnabled()
+        palette.portrait.click()
+        drain()
+        assert panel.preview_result.status=="PNG_READY" and panel.preview_result.candidate_id==palette.draft.rows[1].candidate.candidate_id
+        assert not panel.selection.selected_ids
+        panel.candidates.setCurrentRow(1)
         from PySide6.QtCore import Qt
         ids={c.candidate_id for c in report.candidates}
         assert not panel.selection.selected_ids
@@ -96,8 +109,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         first_id=first_item.data(256).candidate_id
         first_item.setCheckState(Qt.CheckState.Checked)
         assert panel.selection.selected_ids=={first_id}
+        assert palette.draft.selected_count==1 and palette.draft.unassigned_count==1
         panel.candidate_search.setText("absent")
         assert panel.candidates.count()==0 and panel.selection.selected_ids=={first_id}
+        assert palette.table.rowCount()==2 and palette.draft.selected_count==1 and not palette.portrait.isEnabled()
         panel.candidate_search.setText("ALPHA")
         assert panel.candidates.count()==2
         panel.sort.setCurrentIndex(panel.sort.findData("slot"))
@@ -134,6 +149,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.report.candidates==(other,)
         assert panel.selection.selected_ids==ids
+        assert palette.draft.selected_count==2 and palette.draft.unassigned_count==2
+        assert sum(not row.current_scope for row in palette.draft.rows)==1
         panel.scan_scope.setCurrentIndex(0)
         panel.scan.click()
         drain()
@@ -153,6 +170,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None
+        assert palette.draft is None and palette.table.rowCount()==0
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
         drain()
