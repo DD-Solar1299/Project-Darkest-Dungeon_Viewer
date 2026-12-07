@@ -3918,3 +3918,11 @@ CR-V2-MEDIA-001 R002 management sync — CLOSED_MANAGEMENT_SYNC. [Immutable read
 - V3-NAV-TV15: 기존 EL/CG/제작자 가이드 및 10/55 회귀; V3-NAV-AC28, V3-NAV-AC31; NOT_RUN
 
 V1/V2 불변, 기존 기본 도움말/제작자 가이드 유지. 제품 NOT_RUN, 기술 위험 7종 및 권리 OPEN. 상세 API/패키지/격리/fixture Plan/Verify, 실제 Plan 착수 별도. 코드/main 변경 없음.
+
+
+### BM01 LLE — 정적 분석 근거 연결 (2026-12-07 KST)
+
+- [Notion BM01 통합 근거](https://app.notion.com/p/42fc68f5db4c818f80c5c8e023857d46) / [고정 JSON 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4da365b3bbe2cae078845015ab92668e201136c3/docs/architecture/BM01-LLE-20261207-Evidence_Integration.json) (blob `97952b03cd2269c5136810218fc3e8a83837face`).
+- 17개 근거 영역과 21개 모딩 기법 연구 사례를 기존 요구사항/기술 검증에 연결. 새 공식 REQ/AC/TV ID, 우선순위, 기준선 Revision 또는 제품 승인 변경 없음. 후보 근거만 추가; 실제 게임/제품 NOT_RUN, 기존 7개 위험 및 권리 OPEN 유지.
+- V1 T02-04 DSL 경계 후보 884건/177파일(초기 324건은 이력) 관련 [회귀 이슈 #47](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/issues/47). 독립 합성 regex 재현이며 엔진 문법 확정/제품 코드 수정 아님.
+- A03~A05 정적 외부 근거, V2 공용 미디어, V3 MA/DRE/GSE/MTL, V4 THM/SYS 연계. 실제 원본/실행/권리와 기존 AC/TV 판정 분리. BM02 이후 차이 중심 표본 분석. SFM Video는 LLE와 독립 비교 표본.
