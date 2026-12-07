@@ -1655,7 +1655,7 @@
       ],
       "integration_delta": "V2 Home 8 유형별 미해결 집계+목록/이동+자동 갱신 및 상태바 동기화. Existing LG covers dedup/resolution/log retention; old AC alone does not assert Home integration.",
       "fixture_candidate": {
-        "input": "stale revision, 실패 저장, SAFE_BLOCK, 복구 초안",
+        "input": "stale revision, 실패 저장, SAVE_BLOCK, 복구 초안",
         "expected": "dirty와 마지막 정상본 보호, 저장 차단과 Export 차단 구분, 실제 정상 재검사만 해결; 동일 원인+정확 대상 재발 1건 집계, 다른 대상은 독립; Home/상태바 동일 갱신, WARNING 별도; 로그 삭제/보존 만료/숨김은 해결 아님; 민감 로그 보호",
         "execution": "NOT_RUN"
       },
