@@ -27,7 +27,7 @@
 | Filter | HL007,D03/04,V05 | 전역 Source 적용 범위와 화면 출처 필터 교집합, Save 별도 RO 슬롯/현재 보유 클래스, 출처 불명/실패 구분 |
 | Pin / Favorite | HL008,D05/06,V06 | 출처별 exact ref, Pin 상단 내부 현재 정렬·검색/필터 대상·재실행 유지, Favorite 독립·카드/목록/공통 동기화 |
 
-레이아웃 후보(100% 논리 px): 카드 최소 폭 160, 내부 8, gap12, 이미지 높이 최소176, 최대 6열, 횡스크롤 카드160. UX-05 Sidebar240/56, Main 내부16 적용. 예시 1920/1280은 6열, 800은 4열(가용폭 산술 기준), 실제 Windows DPI·최소 글꼴·스크롤바·장문 이름 측정 필요. Pin 그룹은 샘플에서 동일 grid의 상단 우선 배치(별도 구분 제목은 후보). 원본 목록은 실제 6열을 기준으로 하며 6개 레코드만 조회하는 의미 아님. 대량 가상/페이지는 기존 Q29. 카드 위치 고정 및 이름 강조는 별도.
+레이아웃 후보(100% 논리 px): 카드 최소 폭 156, 내부 8, gap12, 이미지 높이 최소176, 최대 6열, 횡스크롤 카드160. UX-05 Sidebar240/56, Main 내부16 적용. 예시 1920/1280은 6열, 800은 4열(가용폭 산술 기준), 실제 Windows DPI·최소 글꼴·스크롤바·장문 이름 측정 필요. Pin 그룹은 샘플에서 동일 grid의 상단 우선 배치(별도 구분 제목은 후보). 원본 목록은 실제 6열을 기준으로 하며 6개 레코드만 조회하는 의미 아님. 대량 가상/페이지는 기존 Q29. 카드 위치 고정 및 이름 강조는 별도.
 
 ## HL-WF-02 — 검색 / 정렬 / Save
 
@@ -74,7 +74,7 @@ Modal 크기 후보: viewport 폭 88%, 최대 1040px, 높이 최대90vh/스크�
 5. copied/skipped/failed/conflict 등 항목별 결과. 실패만 최신 preview 재검증 후 재시도. Skip 기존 보존 및 통지, overwrite 별도 승인.
 6. 성공한 지원 Workspace 영웅 설정으로 전달. 미구현 결과 유지/복수 대상 선택. 최초 명시 commit 전 registry 등록 금지, Export 별도.
 
-HTML은 합성 파일/경로 및 결과만 표시. 필수 의존성 누락 차단, Skip/성공/독립 실패 결과 시연, 실패 재시도 및 성공 Settings 전달은 intent만. 실제 충돌 동일성·의존 집합·쓰기·승인·경로 보호·등록 검증 없음. 명시 저장, 모드 생성 registry, Export를 자동 호출하지 않음. 외부 Drop 및 가상 Build 공유와 다른 흐름.
+HTML은 합성 파일/경로 및 결과만 표시. 필수 의존성 누락 차단, Skip/성공/독립 실패 결과 시연, 실패 재시도 및 성공 Settings 전달은 intent만. Skip 필수 파일의 적합성은 합성 가정에 한함. 실제 충돌 동일성·의존 집합·쓰기·승인·경로 보호·등록 검증 없음. 명시 저장, 모드 생성 registry, Export를 자동 호출하지 않음. 외부 Drop 및 가상 Build 공유와 다른 흐름.
 
 ## HL-WF-03 — 공통 서비스와 상태
 
@@ -82,8 +82,8 @@ HTML은 합성 파일/경로 및 결과만 표시. 필수 의존성 누락 차�
 
 ## 검증 및 인계
 
-- [인터랙티브 HTML](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/fb76ab3068b8e99eb7ebc979c8cd961eb2ea6747/docs/uiux-lab/hero-list-card.html) · 12 합성 레코드, 동일 ID 3건(같은 SourceType의 다른 모드 포함), Grid/Horizontal/폭/테마, 16 정렬 키, 검색/출처/Save 모의, Pin/Favorite, 카드 4 토글·8+8, 5 route intent, copy preview/Skip/실패/차단. 기존 15 요구사항 및 D01~13을 설계 매핑했으나 실제 구현/제품 수락은 아님.
-- 순수 모델 42/42 통과: 12 fixtures / exact distinct identity; six columns maximum / responsive reduction; standing-render-placeholder fallback; guild header / default background fixture; selected/ref/en/id fallback; same ID three distinct refs including same source type; local same ID separate mods; registered alias search; user display search independent of display fallback; unique related ref count and unknown; DMG average separate from min/max; missing last HP false; missing last HP true; zero not unknown; pin priority favorite independent; filtered pin retained; current owned only and duplicate character dedup; ambiguous save ref not auto selected; failed save retains general list; name on enables background; background can hide independently; name off leaves background untouched; new card local default; eight stats and eight resistances; exact route 영웅 뷰어; restore list 영웅 뷰어; exact route 영웅 구성; restore list 영웅 구성; exact route 영웅 도감; restore list 영웅 도감; exact route 영웅 스킨; restore list 영웅 스킨; exact route 영웅 설정; restore list 영웅 설정; unsupported route retains context; base whole copy forbidden; mod whole and related allowed; whole preview includes scope and files; missing required blocks mock report; default skip + copied + failed separated; matching detail response; late detail rejected. JS 구문 통과. 실제 browser/Notion embed/Windows Qt·DPI/IME/접근성/게임 데이터/Spine/Save/FS/서비스/UAT 미실행. V01~10 및 T01~09 판정 NOT_RUN 유지. 모델 재시작은 session memory 예시. 실제 UAT 또는 지속성 PASS 아님.
+- [인터랙티브 HTML](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b02dd3f493d66cde5abdacf0c56df7d089bb85e0/docs/uiux-lab/hero-list-card.html) · 12 합성 레코드, 동일 ID 3건(같은 SourceType의 다른 모드 포함), Grid/Horizontal/폭/테마, 16 정렬 키, 검색/출처/Save 모의, Pin/Favorite, 카드 4 토글·8+8, 5 route intent, copy preview/Skip/실패/차단. 기존 15 요구사항 및 D01~13을 설계 매핑했으나 실제 구현/제품 수락은 아님.
+- 순수 모델 44/44 통과: 12 fixtures / exact distinct identity; six columns maximum / responsive reduction; standing-render-placeholder fallback; guild header / default background fixture; selected/ref/en/id fallback; same ID three distinct refs including same source type; local same ID separate mods; registered alias search; user display search independent of display fallback; unique related ref count and unknown; DMG average separate from min/max; missing last HP false; missing last HP true; zero not unknown; pin priority favorite independent; filtered pin retained; current owned only and duplicate character dedup; ambiguous save ref not auto selected; failed save retains general list; name on enables background; background can hide independently; name off leaves background untouched; new card local default; eight stats and eight resistances; exact route 영웅 뷰어; restore list 영웅 뷰어; exact route 영웅 구성; restore list 영웅 구성; exact route 영웅 도감; restore list 영웅 도감; exact route 영웅 스킨; restore list 영웅 스킨; exact route 영웅 설정; restore list 영웅 설정; unsupported route retains context; base whole copy forbidden; mod whole and related allowed; whole preview includes scope and files; missing required blocks mock report; default skip + copied + failed separated; matching detail response; late detail rejected; 1280/1920 six columns and 800 four columns; horizontal scroll restored by snapshot. JS 구문 통과. 실제 browser/Notion embed/Windows Qt·DPI/IME/접근성/게임 데이터/Spine/Save/FS/서비스/UAT 미실행. V01~10 및 T01~09 판정 NOT_RUN 유지. 모델 재시작은 session memory 예시. 실제 UAT 또는 지속성 PASS 아님.
 - 새 시각 후보(160px 카드, 176px 이미지, Modal 88vw/1040, 초기 토글/아이콘, 정렬 키 표현) 사용자 검토 대기. 실제 게임 자산 사용 없음. 사용자 표에 있는 영웅 이름을 실제 게임 원문으로 단정하지 않고 합성 이름 사용.
 - 다음 UX-07-02 영웅 뷰어 기본/확장. 기존 PLAN-07·SDD 동결·제품 작업·main 변경 없음. Draft PR #53 유지.
 
