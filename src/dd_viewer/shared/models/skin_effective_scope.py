@@ -6,6 +6,7 @@ Production supplies no verified evidence. A14 must independently validate.
 """
 from dataclasses import dataclass
 from dd_viewer.shared.models.file_ref import FileRef,ReadStatus
+from dd_viewer.shared.models.identity import SourceRef,SourceType
 from dd_viewer.shared.models.hero_skins import SkinResourceCandidate
 from dd_viewer.shared.models.skin_spine_comparison import SpineComparison,compare_spine_inventory
 
@@ -15,17 +16,17 @@ CLASSIFICATION_PRIORITY=("CUSTOM_SPINE","WARNING","SAFE_CUSTOM_FX","SAFE")
 
 @dataclass(frozen=True,slots=True)
 class ManifestObservation:
-    source: object
+    source: SourceRef
     file: FileRef|None
     declared_paths: tuple[str,...]=()
-    status: str="UNKNOWN" # UNKNOWN / OBSERVED / VERIFIED_RULE_INPUT
+    status: str="UNKNOWN" # VERIFIED_ABSENT requires external rule/absence evidence
     def __post_init__(self):
-        from dd_viewer.shared.models.identity import SourceRef
-        if not isinstance(self.source,SourceRef) or self.status not in ("UNKNOWN","OBSERVED","VERIFIED_RULE_INPUT"):
+        if not isinstance(self.source,SourceRef) or self.status not in ("UNKNOWN","OBSERVED","VERIFIED_RULE_INPUT","VERIFIED_ABSENT"):
             raise ValueError("exact manifest observation required")
         if self.file is None:
-            if self.status!="UNKNOWN" or self.declared_paths:raise ValueError("manifest reference required")
+            if self.status not in ("UNKNOWN","VERIFIED_ABSENT") or self.declared_paths:raise ValueError("manifest reference required")
         else:
+            if self.status=="VERIFIED_ABSENT":raise ValueError("absence cannot carry a manifest")
             self.file.require_exact()
             if (self.file.source_id!=self.source.source_id or self.file.source!=self.source.source_type
                 or self.file.path!="modfiles.txt" or self.file.absolute_path is not None):
@@ -116,6 +117,10 @@ def assess_compatibility(report,candidate,*,scope=None,structure=None):
         if structure is not None:raise ValueError("unverified effective scope")
         return blocked("MANIFEST_OR_RULE_SCOPE_UNVERIFIED",scope.status)
     if not _notes(scope.rule_evidence):raise ValueError("explicit effective rule evidence required")
+    manifest_states={m.source.source_id:m.status for m in scope.manifests}
+    if (any(m.status not in ("VERIFIED_RULE_INPUT","VERIFIED_ABSENT") for m in scope.manifests)
+        or any(source.source_type is not SourceType.BASE_GAME and manifest_states.get(sid) not in ("VERIFIED_RULE_INPUT","VERIFIED_ABSENT") for sid,source in expected_sources.items())):
+        return blocked("MANIFEST_RULE_OR_ABSENCE_UNVERIFIED")
     if (comparison.baseline_status!="OBSERVED_PATH_COMPARISON" or comparison.baseline_source is None
         or not all(sources[sid].complete and sources[sid].inventory_status=="COMMITTED_INVENTORY" for sid in expected_sources)
         or any(r.status in ("AMBIGUOUS_PATH_OR_ROLE","UNREADABLE_OR_UNHASHED","BASELINE_COVERAGE_UNKNOWN","CANDIDATE_COVERAGE_UNKNOWN") for r in comparison.rows)):

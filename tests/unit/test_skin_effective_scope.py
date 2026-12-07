@@ -34,7 +34,7 @@ def inputs():
     base=tuple(r for row in comparison.rows for r in row.baseline)
     resolved=tuple(r for row in comparison.rows for r in row.observed)
     manifest=ManifestObservation(y.source,FileRef("modfiles.txt",source=y.source.source_type,
-        source_id=y.source.source_id,exists=True,fingerprint=Fingerprint("d"*64)),("unparsed declaration",),"OBSERVED")
+        source_id=y.source.source_id,exists=True,fingerprint=Fingerprint("d"*64)),("synthetic declaration",),"VERIFIED_RULE_INPUT")
     scope=EffectiveScopeEvidence(comparison,base,resolved,tuple(r for r in base if r.ref.path.endswith("portrait.png")),
         (manifest,),("synthetic resolver rule evidence",),"VERIFIED")
     def structural(s,checks=None):return StructureEvidence(s,tuple((k,"PASS") for k in CHECKS) if checks is None else checks,("synthetic structure evidence",))
@@ -45,6 +45,11 @@ def test_effective_scope_requires_explicit_evidence_and_rejects_stale():
     assert assess_compatibility(report,y).classification=="UNKNOWN"
     observed=replace(s,status="OBSERVED")
     assert assess_compatibility(report,y,scope=observed).scope_status=="OBSERVED"
+    assert assess_compatibility(report,y,scope=replace(s,manifests=())).classification=="UNKNOWN"
+    observed_manifest=replace(s,manifests=(replace(s.manifests[0],status="OBSERVED"),))
+    assert "MANIFEST_RULE_OR_ABSENCE_UNVERIFIED" in assess_compatibility(report,y,scope=observed_manifest).reasons
+    absent=replace(s,manifests=(ManifestObservation(y.source,None,status="VERIFIED_ABSENT"),))
+    assert assess_compatibility(report,y,scope=absent,structure=structural(absent)).classification=="CUSTOM_SPINE"
     assert assess_compatibility(report,y,scope=s).structure_status=="UNVERIFIED"
     incomplete=structural(s,(("PARSER_VERSION","PASS"),))
     assert assess_compatibility(report,y,scope=s,structure=incomplete).classification=="UNKNOWN"
