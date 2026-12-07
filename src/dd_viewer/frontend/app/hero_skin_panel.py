@@ -12,6 +12,7 @@ from dd_viewer.shared.models.skin_resource_inspection import inspect_skin_resour
 from dd_viewer.shared.models.skin_merge_review import (review_merge,reconcile_intents,request_exclusion,request_force,slot_request_files)
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
+from dd_viewer.frontend.app.skin_fx_panel import SkinFxPanel
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -159,6 +160,8 @@ class HeroSkinPanel(QWidget):
         self.force_ack=QCheckBox("I acknowledge slot-only request; no shared overwrite or safety bypass")
         review_layout.addWidget(self.force_ack)
         self.preview_tabs.addTab(review_page,"Merge review")
+        self.fx=SkinFxPanel()
+        self.preview_tabs.addTab(self.fx,"FX providers")
         self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
         self.restore_candidate.clicked.connect(lambda:self.edit_merge_intent("RESTORE"))
         self.force_candidate.clicked.connect(lambda:self.edit_merge_intent("FORCE_REQUEST"))
@@ -259,6 +262,7 @@ class HeroSkinPanel(QWidget):
         self.selection.suspend()
         self.visible_candidates=()
         self.palette.present(None,(),())
+        self.fx.present(None)
         self.reset_preview(None)
         self.candidates.clear()
         self.details.clear()
@@ -386,6 +390,7 @@ class HeroSkinPanel(QWidget):
             return
         if dropped:self.selection_notice=f"{dropped} changed or missing selection(s) removed; review required"
         self.report=report
+        self.fx.present(report)
         if types==SOURCE_TYPES and sid is None:
             self.reset_catalog()
             self.scan_scope.blockSignals(True)
@@ -721,6 +726,7 @@ class HeroSkinPanel(QWidget):
         current=ready and self.report is not None
         self.candidates.setEnabled(current)
         self.palette.set_current(current)
+        self.fx.set_current(current)
         for widget in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue,self.reset_filters):
             widget.setEnabled(current)
         self.select_visible.setEnabled(current and bool(self.visible_candidates))

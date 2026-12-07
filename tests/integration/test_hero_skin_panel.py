@@ -26,6 +26,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (skin/"raw.skel").write_bytes(b"\x00\x072.1.27")
         (folder/"anim").mkdir()
         (folder/"anim"/"body.skel").write_bytes(b"\x00\x072.1.27"+name.encode())
+        (folder/"fx").mkdir()
+        (folder/"fx"/"hit.png").write_bytes(image)
+        (skin/"fx").mkdir()
+        (skin/"fx"/"hit.png").write_bytes(image)
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -60,6 +64,15 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         report=panel.report
         assert report is not None and panel.candidates.count()==2
+        from PySide6.QtCore import Qt
+        fx=panel.fx
+        assert fx.providers.count()==2 and fx.details.isReadOnly()
+        assert not fx.runtime.isEnabled() and not fx.selection.export_allowed
+        assert len(fx.selection.catalog.providers)==2 and not fx.selection.enabled_ids
+        assert all(len(p.files)==2 for p in fx.selection.catalog.providers)
+        fx.providers.item(0).setCheckState(Qt.CheckState.Checked)
+        assert len(fx.selection.enabled)==1 and not panel.selection.selected_ids
+        assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
         assert "SOURCE_NOT_CURRENT" in panel.source_status.toPlainText()
         assert "PARTIAL_INVENTORY" in panel.status.text()
         panel.candidates.setCurrentRow(1)
@@ -136,6 +149,11 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         first_id=first_item.data(256).candidate_id
         first_item.setCheckState(Qt.CheckState.Checked)
         assert panel.selection.selected_ids=={first_id}
+        assert len(fx.selection.enabled_ids)==1
+        fx.providers.item(0).setCheckState(Qt.CheckState.Unchecked)
+        assert not fx.selection.enabled_ids and panel.selection.selected_ids=={first_id}
+        fx.providers.item(0).setCheckState(Qt.CheckState.Checked)
+        assert len(fx.selection.enabled_ids)==1
         assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
         panel.candidates.setCurrentRow(0)
         panel.exclude_candidate.click()
@@ -194,9 +212,11 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         idx=next(i for i in range(panel.scan_scope.count()) if str(other.source.source_id) in panel.scan_scope.itemText(i))
         panel.scan_scope.setCurrentIndex(idx)
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
+        assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
+        assert fx.providers.count()==1 and not fx.selection.enabled_ids
         panel.candidates.setCurrentRow(0)
         assert panel.comparison.baseline_status=="BASELINE_NOT_IN_SCOPE" and not panel.comparison.rows
         assert panel.selection.selected_ids==ids
@@ -225,6 +245,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
         assert panel.resource_inspection is None and not panel.resource_info.toPlainText()
         assert panel.merge_review is None and not panel.merge_intents and not panel.merge_review_info.toPlainText()
+        assert fx.selection is None and fx.providers.count()==0 and not fx.details.toPlainText()
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
