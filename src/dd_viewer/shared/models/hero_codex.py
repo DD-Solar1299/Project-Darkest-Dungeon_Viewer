@@ -5,6 +5,8 @@ from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.shared.models.localization import LocalizedValue
 from dd_viewer.shared.models.hero_mechanics import MechanicReport
 from dd_viewer.shared.models.viewer import ViewerDetail
+from dd_viewer.shared.models.related import RelatedItem
+from dd_viewer.shared.models.hero_build import BuildingObservation
 
 @dataclass(frozen=True,slots=True)
 class CodexKeyClaim:
@@ -25,6 +27,19 @@ class CodexTextCandidate:
     trigger_status: str="UNVERIFIED_RUNTIME"
 
 @dataclass(frozen=True,slots=True)
+class CodexContent:
+    ref: RecordRef
+    file_ref: FileRef
+    span: str
+    definition: tuple
+    members: tuple[str,...]
+    recruit_claims: tuple
+    relations: tuple[RelatedItem,...]
+    relation_status: str
+    name: LocalizedValue|None=None
+    name_key_candidate: str|None=None
+
+@dataclass(frozen=True,slots=True)
 class HeroCodex:
     hero_ref: RecordRef
     index_revision: int
@@ -42,3 +57,6 @@ class HeroCodex:
     comic_status: str="UNSUPPORTED_INTERNAL_ASSET_STORE"
     relationship_status: str="UNSUPPORTED_APP_RELATION_STORE"
     related_content_status: str="UNVERIFIED_RELATION_MAPPING"
+    parties: tuple[CodexContent,...]=()
+    town_events: tuple[CodexContent,...]=()
+    buildings: tuple[BuildingObservation,...]=()
