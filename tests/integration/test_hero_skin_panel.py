@@ -73,6 +73,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.comparison.merge_allowed and not panel.selection.selected_ids
         assert panel.resource_inspection.selected==() and not panel.resource_inspection.export_allowed
         assert panel.resource_info.isReadOnly()
+        assert panel.merge_review_info.isReadOnly() and panel.merge_review.selected==()
+        assert not panel.force_candidate.isEnabled()
         assessment=panel.compatibility_assessment
         assert assessment.scope_status=="UNKNOWN" and assessment.classification=="UNKNOWN"
         assert not assessment.differences and not assessment.export_allowed
@@ -134,6 +136,21 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         first_id=first_item.data(256).candidate_id
         first_item.setCheckState(Qt.CheckState.Checked)
         assert panel.selection.selected_ids=={first_id}
+        assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
+        panel.candidates.setCurrentRow(0)
+        panel.exclude_candidate.click()
+        assert panel.merge_review.rows[0].review_status=="MANUAL_EXCLUDED"
+        assert panel.merge_review.considered==() and panel.selection.selected_ids=={first_id}
+        panel.restore_candidate.click()
+        assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
+        assert not panel.force_candidate.isEnabled()
+        panel.force_ack.setChecked(True)
+        assert panel.force_candidate.isEnabled()
+        panel.force_candidate.click()
+        assert panel.merge_review.rows[0].review_status=="FORCE_REQUEST_PENDING_VALIDATION"
+        assert panel.merge_review.rows[0].requested_files and not panel.merge_review.export_allowed
+        assert not panel.force_ack.isChecked() and not panel.merge.isEnabled()
+        assert panel.selection.selected_ids=={first_id}
         assert palette.draft.selected_count==1 and palette.draft.unassigned_count==1
         assert palette.inspection.usage.unassigned_selected==1 and palette.inspection.usage.unresolved_selected==1
         assert any(palette.table.item(i,8).text()=="UNASSIGNED" for i in range(palette.table.rowCount()))
@@ -152,6 +169,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.candidates.count()==1
         panel.select_visible.click()
         assert panel.selection.selected_ids==ids and panel.candidates.count()==0
+        assert not panel.merge_intents and all(r.intent=="AUTO" for r in panel.merge_review.rows)
         assert len(panel.resource_inspection.selected)==2
         assert any(r.path.endswith("/anim/body.skel") and r.status=="DIFFERENT_CONTENT_OBSERVED" for r in panel.resource_inspection.collisions)
         assert "POTENTIAL_PATH_CONFLICT" in panel.resource_info.toPlainText()
@@ -206,6 +224,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
         assert panel.resource_inspection is None and not panel.resource_info.toPlainText()
+        assert panel.merge_review is None and not panel.merge_intents and not panel.merge_review_info.toPlainText()
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
