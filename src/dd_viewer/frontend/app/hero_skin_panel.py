@@ -1,12 +1,15 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
-    QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget)
+    QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget,QCheckBox)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.hero_skins import SkinScanResult,SkinPreview
+from dd_viewer.shared.models.skin_effective_scope import assess_compatibility
+from dd_viewer.shared.models.skin_resource_inspection import inspect_skin_resources
+from dd_viewer.shared.models.skin_merge_review import (review_merge,reconcile_intents,request_exclusion,request_force,slot_request_files)
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
 from dd_viewer.shared.models.identity import RecordRef
@@ -26,6 +29,12 @@ class HeroSkinPanel(QWidget):
         self.hero_ref=None
         self.index_revision=None
         self.report=None
+        self.comparison=None
+        self.compatibility_assessment=None
+        self.resource_inspection=None
+        self.merge_review=None
+        self.merge_intents=()
+        self.merge_notice=""
         self.source_catalog={}
         self.preferred=None
         self.hero_names=()
@@ -133,6 +142,27 @@ class HeroSkinPanel(QWidget):
         self.preview_tabs.addTab(preview_page,"Original preview")
         self.palette=SkinPalettePanel()
         self.preview_tabs.addTab(self.palette,"Palette")
+        self.resource_info=QPlainTextEdit()
+        self.resource_info.setReadOnly(True)
+        self.preview_tabs.addTab(self.resource_info,"Resource conflicts")
+        review_page=QWidget()
+        review_layout=QVBoxLayout(review_page)
+        self.merge_review_info=QPlainTextEdit()
+        self.merge_review_info.setReadOnly(True)
+        review_layout.addWidget(self.merge_review_info,1)
+        actions=QHBoxLayout()
+        self.exclude_candidate=QPushButton("Exclude selected detail")
+        self.restore_candidate=QPushButton("Restore automatic review")
+        self.force_candidate=QPushButton("Request observed slot files")
+        for w in (self.exclude_candidate,self.restore_candidate,self.force_candidate):actions.addWidget(w)
+        review_layout.addLayout(actions)
+        self.force_ack=QCheckBox("I acknowledge slot-only request; no shared overwrite or safety bypass")
+        review_layout.addWidget(self.force_ack)
+        self.preview_tabs.addTab(review_page,"Merge review")
+        self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
+        self.restore_candidate.clicked.connect(lambda:self.edit_merge_intent("RESTORE"))
+        self.force_candidate.clicked.connect(lambda:self.edit_merge_intent("FORCE_REQUEST"))
+        self.force_ack.toggled.connect(self.update_buttons)
         self.palette.portrait_requested.connect(self.open_palette_portrait)
         split.addWidget(self.preview_tabs)
         split.setSizes([360,480])
@@ -217,6 +247,15 @@ class HeroSkinPanel(QWidget):
 
     def clear_report(self,message):
         self.report=None
+        self.comparison=None
+        self.compatibility_assessment=None
+        self.resource_inspection=None
+        self.resource_info.clear()
+        self.merge_review=None
+        self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
+        self.merge_intents=()
+        self.merge_review_info.clear()
+        self.force_ack.setChecked(False)
         self.selection.suspend()
         self.visible_candidates=()
         self.palette.present(None,(),())
@@ -406,6 +445,7 @@ class HeroSkinPanel(QWidget):
             self.rendering=False
         self.show_candidate(self.candidates.currentItem())
         self.palette.present(self.report,self.selection.selected_candidates,self.visible_candidates)
+        self.update_resource_inspection()
         self.update_counts()
         self.update_buttons()
 
@@ -453,6 +493,8 @@ class HeroSkinPanel(QWidget):
 
     def show_candidate(self,item,*_):
         self.details.clear()
+        self.comparison=None
+        self.compatibility_assessment=None
         candidate=item.data(Qt.ItemDataRole.UserRole) if item is not None and self.report is not None else None
         if candidate is None or candidate not in self.report.candidates:
             self.reset_preview(None)
@@ -472,6 +514,32 @@ class HeroSkinPanel(QWidget):
         lines.append("Shared source observations (not assigned to this candidate)")
         for resource in row.shared_resources:
             lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
+        lines.append("Spine inventory comparison — observed paths only; not live bytes or effective manifest")
+        try:
+            assessment=assess_compatibility(self.report,candidate)
+            comparison=assessment.comparison
+        except (ValueError,TypeError):
+            lines.append("Comparison unavailable: exact inventory mismatch")
+        else:
+            self.comparison=comparison
+            self.compatibility_assessment=assessment
+            baseline=comparison.baseline_source
+            lines.extend((f"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}",
+                f"Baseline folder: {comparison.baseline_folder or 'UNKNOWN'}",
+                f"Observed pattern: {comparison.observed_pattern}",
+                f"Classification: {comparison.classification} | Runtime: {comparison.runtime_status} | Merge: BLOCKED",
+                " / ".join(comparison.reasons),
+                f"Effective scope: {assessment.scope_status} | Structure: {assessment.structure_status} | Visual: {assessment.visual_correctness}",
+                " / ".join(assessment.reasons)))
+            # Bound UI text; the full comparison remains in the current DTO.
+            for change in comparison.rows[:200]:
+                lines.append(f"{change.scope} | {change.path} | {change.status}")
+                for label,resources in (("Baseline",change.baseline),("Observed",change.observed)):
+                    for resource in resources[:4]:
+                        ref=resource.ref
+                        lines.append(f"  {label}: {ref.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'}")
+                    if len(resources)>4:lines.append(f"  {label}: additional ambiguous refs not displayed")
+            if len(comparison.rows)>200:lines.append(f"Showing first 200 of {len(comparison.rows)} comparison paths")
         self.details.setPlainText("\n".join(lines))
 
     def open_palette_portrait(self,candidate):
@@ -485,11 +553,90 @@ class HeroSkinPanel(QWidget):
                 self.load_preview()
                 return
 
+    def update_resource_inspection(self):
+        self.resource_inspection=None
+        self.resource_info.clear()
+        self.merge_review=None
+        self.merge_review_info.clear()
+        if self.report is None:return
+        try:
+            report=inspect_skin_resources(self.report,self.selection.selected_candidates,preview=self.preview_result)
+        except (ValueError,TypeError):
+            self.resource_info.setPlainText("Inspection unavailable: exact evidence mismatch; merge BLOCKED")
+            self.merge_review_info.setPlainText("Review unavailable; Merge / Export BLOCKED")
+            return
+        self.resource_inspection=report
+        lines=[f"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}",
+            "Potential conflicts only; no output path, effective membership or precedence inferred.",
+            "Merge / Export: BLOCKED", " / ".join(report.blockers)]
+        for row in report.collisions[:200]:
+            lines.append(f"{row.status} | {row.path}")
+            for claim in row.claims[:4]:
+                ref=claim.resource.ref
+                lines.append(f"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)")
+            if len(row.claims)>4:lines.append("  Additional claims retained in current report")
+        if len(report.collisions)>200:lines.append(f"Showing first 200 of {len(report.collisions)} paths")
+        lines.append(f"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}")
+        for d in report.dependencies:
+            lines.append(f"{d.kind} | {d.origin.path} -> {d.target.path if d.target else 'UNKNOWN'} | {d.declaration} | {d.status} | {d.details}")
+        lines.append("Unverified: "+" / ".join(report.unverified_checks))
+        self.resource_info.setPlainText("\n".join(lines))
+        self.update_merge_review()
+
+    def current_review_candidate(self):
+        item=self.candidates.currentItem()
+        c=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        return c if c is not None and self.report is not None and c in self.report.candidates and c.candidate_id in self.selection.selected_ids else None
+
+    def edit_merge_intent(self,mode):
+        c=self.current_review_candidate()
+        if c is None or not self.active or self.task_id is not None or not self.bridge.accepting:return
+        previous=tuple(i for i in self.merge_intents if i.candidate!=c)
+        try:
+            if mode=="EXCLUDE":intent=request_exclusion(self.report,self.selection.selected_candidates,c)
+            elif mode=="FORCE_REQUEST":intent=request_force(self.report,self.selection.selected_candidates,c,
+                slot_request_files(c),confirmed=self.force_ack.isChecked())
+            elif mode=="RESTORE":intent=None
+            else:raise ValueError("unsupported request")
+        except (ValueError,TypeError):
+            self.merge_notice="Request rejected; exact slot files and explicit risk confirmation required"
+        else:
+            self.merge_intents=previous+((intent,) if intent is not None else ())
+            self.merge_notice="Session review intent recorded; no files or selection changed"
+        self.update_merge_review()
+        self.update_buttons()
+
+    def update_merge_review(self):
+        self.merge_review=None
+        self.merge_review_info.clear()
+        self.force_ack.blockSignals(True)
+        self.force_ack.setChecked(False)
+        self.force_ack.blockSignals(False)
+        if self.report is None:return
+        try:
+            self.merge_intents,dropped=reconcile_intents(self.report,self.selection.selected_candidates,self.merge_intents)
+            if dropped:self.merge_notice=f"{len(dropped)} stale review request(s) cleared; reconfirm"
+            result=review_merge(self.report,self.selection.selected_candidates,self.merge_intents,preview=self.preview_result)
+        except (ValueError,TypeError):
+            self.merge_review_info.setPlainText("Review unavailable: exact evidence mismatch; Merge / Export BLOCKED")
+            return
+        self.merge_review=result
+        lines=[f"Selected {len(result.selected)} | considered {len(result.considered)} | manually excluded {len(result.selected)-len(result.considered)}",
+            "Session requests only; all Merge / Export BLOCKED until independent validation.",self.merge_notice]
+        for r in result.rows[:200]:
+            lines.append(f"{r.candidate.relative_folder} | {r.candidate.source.source_id} | {r.candidate.candidate_id} | {r.intent} | {r.classification} | {r.review_status} | {r.merge_status}")
+            lines.append("  "+" / ".join(r.reasons))
+            for f in r.requested_files[:200]:lines.append(f"  Requested: {f.path} | SHA-256 {f.fingerprint.digest}")
+            if len(r.requested_files)>200:lines.append("  Additional requested files retained in report")
+        if len(result.rows)>200:lines.append(f"Showing first 200 of {len(result.rows)} review rows")
+        self.merge_review_info.setPlainText("\n".join(lines))
+
     def clear_preview_result(self,message):
         self.preview_result=None
         self.preview_label.clear()
         self.preview_label.setText(message)
         self.preview_info.clear()
+        self.update_resource_inspection()
 
     def reset_preview(self,candidate):
         self.preview_candidate=candidate
@@ -560,6 +707,7 @@ class HeroSkinPanel(QWidget):
                 lines.append(f"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}")
             lines.extend(inspection.diagnostics)
         self.preview_info.setPlainText("\n".join(lines))
+        self.update_resource_inspection()
         self.status.setText("Original asset preview | "+p.status)
 
     def update_buttons(self,*_):
@@ -583,4 +731,11 @@ class HeroSkinPanel(QWidget):
             valid=current and self.preview_candidate is not None and self.preview_candidate in self.visible_candidates
             self.preview_files.setEnabled(valid)
             self.preview_load.setEnabled(valid and file is not None and any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL") for r in self.preview_candidate.files))
+        if hasattr(self,"force_ack"):
+            target=self.current_review_candidate()
+            valid_review=current and target is not None and self.merge_review is not None
+            self.exclude_candidate.setEnabled(valid_review)
+            self.restore_candidate.setEnabled(valid_review and any(i.candidate==target for i in self.merge_intents))
+            self.force_ack.setEnabled(valid_review)
+            self.force_candidate.setEnabled(valid_review and self.force_ack.isChecked())
         self.merge.setEnabled(False)
