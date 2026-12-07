@@ -1,15 +1,20 @@
 """I11 volatile preference collections; no filesystem/SQLite operations."""
 from dd_viewer.shared.models.preferences import FavoriteSnapshot,SettingsSnapshot
 from dd_viewer.shared.models.build_library import BuildLibrary
+from dd_viewer.shared.models.comic_library import ComicLibrary
 
 
-class SessionPreferencesStorage:
+from dd_viewer.backend.settings.registered_hero_relations import SessionRegisteredRelationStorage
+
+class SessionPreferencesStorage(SessionRegisteredRelationStorage):
     def __init__(self,defaults:SettingsSnapshot):
+        super().__init__()
         self.defaults=defaults
         self._favorites=FavoriteSnapshot()
         self._settings=defaults
         self._history=()
         self._build_library=BuildLibrary()
+        self._comic_library=ComicLibrary()
 
     def favorites(self):
         return self._favorites
@@ -41,3 +46,10 @@ class SessionPreferencesStorage:
     def replace_build_library(self,expected,updated):
         if self._build_library!=expected:raise ValueError("stale build library")
         self._build_library=updated
+
+    def comic_library(self):
+        return self._comic_library
+
+    def replace_comic_library(self,expected,updated):
+        if self._comic_library!=expected:raise ValueError("stale comic library")
+        self._comic_library=updated

@@ -209,6 +209,7 @@ class AppShell(QMainWindow):
         self.hero_viewer_panel=None
         self.hero_build_panel=None
         self.hero_codex_panel=None
+        self.hero_comic_settings_panel=None
         if self.favorites is not None and self.settings_service is not None:
             self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
             self.page_layout.addWidget(self.preference_panel)
@@ -234,6 +235,10 @@ class AppShell(QMainWindow):
             from dd_viewer.frontend.app.hero_codex_panel import HeroCodexPanel
             self.hero_codex_panel=HeroCodexPanel(self,bridge)
             self.page_layout.addWidget(self.hero_codex_panel)
+        if bridge is not None and settings_service is not None and navigation.resolve_menu('hero.settings').supported:
+            from dd_viewer.frontend.app.hero_comic_settings_panel import HeroComicSettingsPanel
+            self.hero_comic_settings_panel=HeroComicSettingsPanel(self,bridge,settings_service)
+            self.page_layout.addWidget(self.hero_comic_settings_panel)
         if self.bridge is not None and self.bridge.diagnostics is not None and self.preference_panel is not None:
             self.diagnostic_panel=DiagnosticsPanel(self,self.bridge)
             self.page_layout.addWidget(self.diagnostic_panel)
@@ -422,6 +427,9 @@ class AppShell(QMainWindow):
         if self.hero_codex_panel is not None:
             self.hero_codex_panel.translate()
             self.hero_codex_panel.show_route(self.state.active_route)
+        if self.hero_comic_settings_panel is not None:
+            self.hero_comic_settings_panel.translate()
+            self.hero_comic_settings_panel.show_route(self.state.active_route)
         self.update_favorites()
         if self.diagnostic_panel is not None:
             self.diagnostic_panel.translate()
@@ -534,6 +542,18 @@ class AppShell(QMainWindow):
             return RouteResolution("hero.codex",False,"codex_unavailable")
         result=self.open_route("hero.codex")
         if result.supported:self.hero_codex_panel.open_exact(ref,index_revision)
+        return result
+
+    def open_comic_settings(self,relations=False):
+        codex=self.hero_codex_panel
+        if (self.state.active_route!="hero.codex" or codex is None or codex.snapshot is None or codex.stale
+            or not (codex.registered_manage if relations else codex.comic_manage).isEnabled() or self.hero_comic_settings_panel is None or not self.bridge.accepting):
+            return RouteResolution("hero.settings",False,"comic_context_unavailable")
+        ref,revision=codex.snapshot.hero_ref,codex.snapshot.index_revision
+        result=self.open_route("hero.settings")
+        if result.supported:
+            self.hero_comic_settings_panel.accept_context(ref,revision)
+            self.hero_comic_settings_panel.sections.setCurrentIndex(1 if relations else 0)
         return result
 
     def open_hero_build(self,ref,index_revision):

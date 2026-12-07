@@ -11,9 +11,14 @@ def error(code,key):
 
 from dd_viewer.backend.services.common.build_library import BuildLibraryService
 
-class SettingsService(BuildLibraryService):
+from dd_viewer.backend.services.common.comic_library import ComicLibraryService
+
+from dd_viewer.backend.services.common.registered_hero_relations import RegisteredHeroRelationService
+
+class SettingsService(BuildLibraryService,ComicLibraryService,RegisteredHeroRelationService):
     def __init__(self,storage):
         self._storage=storage
+        RegisteredHeroRelationService.__init__(self,storage)
 
     def get(self,section=None):
         if section is not None and section not in {s[0] for s in SETTINGS_SECTIONS}:
