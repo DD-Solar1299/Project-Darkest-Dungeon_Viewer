@@ -22,6 +22,7 @@ class HeroCodexPanel(QWidget):
         self.requested=None
         self.loaded_language=None
         self.content_ref=None
+        self.related_ref=None
         self.picker_stale=True
         self.stale=True
         self.message=""
@@ -81,6 +82,40 @@ class HeroCodexPanel(QWidget):
         self.content_detail.setReadOnly(True)
         content_layout.addWidget(self.content_detail,1)
         self.tabs.addTab(content_page,"Party / Town / Buildings")
+        self.related_page=QWidget()
+        related_layout=QVBoxLayout(self.related_page)
+        filters=QHBoxLayout()
+        self.related_category=QComboBox()
+        self.related_category.addItem("All types",None)
+        self.related_class=QComboBox()
+        for label,value in (("All declarations",None),("Exclusive declaration","EXCLUSIVE_DECLARATION"),
+                ("Related declaration","RELATED_DECLARATION"),("Unresolved reference","UNRESOLVED_REFERENCE")):
+            self.related_class.addItem(label,value)
+        self.related_search=QLineEdit()
+        self.related_search.setMaxLength(256)
+        self.related_search.setPlaceholderText("Filter ID / summary")
+        for widget in (self.related_category,self.related_class,self.related_search):filters.addWidget(widget)
+        related_layout.addLayout(filters)
+        self.related_note=QLabel()
+        self.related_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.related_note.setWordWrap(True)
+        related_layout.addWidget(self.related_note)
+        self.related_list=QListWidget()
+        related_layout.addWidget(self.related_list,1)
+        self.related_evidence=QPlainTextEdit()
+        self.related_evidence.setReadOnly(True)
+        related_layout.addWidget(self.related_evidence,1)
+        actions=QHBoxLayout()
+        self.related_open=QPushButton("Inspect exact record")
+        self.related_close=QPushButton("Close detail")
+        actions.addWidget(self.related_open)
+        actions.addWidget(self.related_close)
+        related_layout.addLayout(actions)
+        self.related_detail=QPlainTextEdit()
+        self.related_detail.setReadOnly(True)
+        self.related_detail.hide()
+        related_layout.addWidget(self.related_detail,1)
+        self.tabs.addTab(self.related_page,"Related content / More")
         self.coverage=QPlainTextEdit()
         self.coverage.setReadOnly(True)
         self.tabs.addTab(self.coverage,"Coverage / limitations")
@@ -97,6 +132,12 @@ class HeroCodexPanel(QWidget):
         self.content_choices.currentIndexChanged.connect(self.content_choice_changed)
         self.content_open.clicked.connect(self.inspect_content)
         self.text_list.currentItemChanged.connect(self.show_text)
+        self.related_category.currentIndexChanged.connect(self.filter_related)
+        self.related_class.currentIndexChanged.connect(self.filter_related)
+        self.related_search.textChanged.connect(self.filter_related)
+        self.related_list.currentItemChanged.connect(self.show_related)
+        self.related_open.clicked.connect(self.inspect_related)
+        self.related_close.clicked.connect(self.close_related)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
         self.translate()
@@ -138,6 +179,11 @@ class HeroCodexPanel(QWidget):
         self.content_detail.clear()
         self.content_choices.clear()
         self.content_ref=None
+        self.related_ref=None
+        self.related_list.clear()
+        self.related_evidence.clear()
+        self.related_note.clear()
+        self.close_related()
         self.mechanic.clear()
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),False)
         self.text_list.clear()
@@ -154,6 +200,12 @@ class HeroCodexPanel(QWidget):
         self.category.setEnabled(self.text_search.isEnabled())
         self.content_choices.setEnabled(self.text_search.isEnabled())
         self.content_open.setEnabled(self.text_search.isEnabled() and self.content_choices.currentData() is not None)
+        related_ready=self.text_search.isEnabled() and self.snapshot.related_content is not None
+        for widget in (self.related_category,self.related_class,self.related_search,self.related_list):widget.setEnabled(related_ready)
+        selected=self.related_list.currentItem()
+        entry=selected.data(Qt.ItemDataRole.UserRole) if selected is not None else None
+        self.related_open.setEnabled(related_ready and entry is not None and entry.ref is not None)
+        self.related_close.setEnabled(self.task_id is None and not self.related_detail.isHidden())
         self.note.setText("READ ONLY · candidates are not verified dialogue/story associations"+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
@@ -197,6 +249,55 @@ class HeroCodexPanel(QWidget):
         self.submit(ReadCommand(R.DETAIL,record_ref=self.content_ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(self.content_ref.source,)),"content")
 
+    def close_related(self):
+        self.related_detail.clear()
+        self.related_detail.hide()
+        self.related_ref=None
+        self.update_buttons()
+
+    def filter_related(self,*_):
+        self.close_related()
+        self.related_list.clear()
+        self.related_evidence.clear()
+        if self.snapshot is None or self.stale or self.snapshot.related_content is None:return
+        report=self.snapshot.related_content
+        kind=self.related_category.currentData()
+        classification=self.related_class.currentData()
+        needle=self.related_search.text().casefold()
+        for entry in report.entries:
+            if kind is not None and entry.category!=kind:continue
+            if classification is not None and entry.classification!=classification:continue
+            if needle not in (entry.data_id+" "+entry.summary).casefold():continue
+            item=QListWidgetItem(f"{entry.category} | {entry.data_id} | {entry.classification}")
+            item.setData(Qt.ItemDataRole.UserRole,entry)
+            self.related_list.addItem(item)
+        self.related_note.setText(f"{report.coverage} | {self.related_list.count()} shown / {len(report.entries)} evidence entries | Name: Data ID fallback")
+        self.update_buttons()
+
+    def show_related(self,item,*_):
+        self.close_related()
+        self.related_evidence.clear()
+        if item is None or self.snapshot is None or self.stale:return
+        entry=item.data(Qt.ItemDataRole.UserRole)
+        lines=[f"{entry.category} | {entry.data_id}",entry.classification,entry.summary,entry.resolution,
+            "Native localized name / description: UNVERIFIED_MAPPING"]
+        lines.extend(f"Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in entry.path)
+        for evidence in entry.evidence:
+            lines.append(f"{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}")
+        if entry.ref is None:lines.append("Exact destination unavailable")
+        self.related_evidence.setPlainText("\n".join(lines))
+        self.update_buttons()
+
+    def inspect_related(self):
+        if not self.related_open.isEnabled():return
+        entry=self.related_list.currentItem().data(Qt.ItemDataRole.UserRole)
+        self.related_ref=entry.ref
+        self.related_detail.setPlainText("Loading exact record")
+        self.related_detail.show()
+        self.submit(ReadCommand(R.DETAIL,record_ref=entry.ref,expected_index_revision=self.snapshot.index_revision,
+            source_types=(entry.ref.source,)),"related")
+        self.update_buttons()
+
     def completed(self,event,result):
         if event.task.operation_id!=self.task_id:
             if self.page is not None or self.snapshot is not None:self.invalidate("Other task completed; reload")
@@ -204,6 +305,23 @@ class HeroCodexPanel(QWidget):
         op=self.operation
         self.task_id=None
         self.operation=None
+        if op=="related" and self.active and self.requested==self.conditions() and self.snapshot is not None and not self.stale:
+            valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
+                and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
+                and result.data.record.ref==self.related_ref and not result.data.record.metadata["stale"])
+            if valid:
+                self.related_detail.setPlainText(f"{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\n"+
+                    "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
+                self.message="Exact committed content (read-only)"
+            else:
+                self.related_detail.setPlainText(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.message="Related detail unavailable; selection retained"
+                if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
+                    self.stale=True
+                    self.picker_stale=True
+                    self.message+=" | reload required"
+            self.update_buttons()
+            return
         if (not self.active or self.requested!=self.conditions() or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL)):
             self.invalidate(result.errors[0].message_key if result.errors else "Cancelled / stale")
             return
@@ -282,6 +400,19 @@ class HeroCodexPanel(QWidget):
         content.append("Special events: "+v.special_event_status+" — no inferred nightmare or other runtime event")
         self.content_choices.blockSignals(False)
         self.content_pane.setPlainText("\n".join(content))
+        report=v.related_content
+        self.related_category.blockSignals(True)
+        self.related_category.clear()
+        self.related_category.addItem("All types",None)
+        if report is not None:
+            for kind in sorted(set(report.unsupported_categories)|{entry.category for entry in report.entries}):
+                self.related_category.addItem(kind,kind)
+            self.coverage.appendPlainText("Related native mappings unverified: "+", ".join(report.unsupported_categories))
+            self.coverage.appendPlainText("Related limits: "+", ".join(report.limitations))
+        self.related_category.blockSignals(False)
+        self.related_class.setCurrentIndex(0)
+        self.related_search.clear()
+        self.filter_related()
         self.filter_text()
 
     def filter_text(self,*_):

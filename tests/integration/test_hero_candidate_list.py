@@ -395,6 +395,24 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert "alpha.town_events.events.json" in codex.content_detail.toPlainText()
         assert "recruit_alpha" in codex.content_detail.toPlainText()
         assert codex.content_detail.isReadOnly()
+        codex.tabs.setCurrentWidget(codex.related_page)
+        assert codex.snapshot.related_content is not None
+        assert codex.related_evidence.isReadOnly() and codex.related_detail.isReadOnly()
+        codex.related_category.setCurrentIndex(codex.related_category.findData("trinket"))
+        codex.related_class.setCurrentIndex(codex.related_class.findData("EXCLUSIVE_DECLARATION"))
+        assert codex.related_list.count()==1
+        codex.related_list.setCurrentRow(0)
+        selected=codex.related_list.currentItem()
+        snapshot=codex.snapshot
+        assert "token" in codex.related_evidence.toPlainText() and codex.related_open.isEnabled()
+        codex.related_open.click()
+        drain()
+        assert "alpha.entries.trinkets.json" in codex.related_detail.toPlainText()
+        assert codex.snapshot is snapshot and codex.related_list.currentItem() is selected
+        codex.related_close.click()
+        assert codex.related_detail.isHidden() and codex.related_list.currentItem() is selected
+        codex.related_class.setCurrentIndex(codex.related_class.findData("UNRESOLVED_REFERENCE"))
+        assert codex.related_list.count()==0 and not codex.related_open.isEnabled()
         codex.category.setCurrentIndex(codex.category.findData("COMBAT_KEY_CANDIDATE"))
         assert codex.text_list.count()==1
         codex.text_list.setCurrentRow(0)

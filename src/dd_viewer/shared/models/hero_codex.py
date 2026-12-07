@@ -7,6 +7,7 @@ from dd_viewer.shared.models.hero_mechanics import MechanicReport
 from dd_viewer.shared.models.viewer import ViewerDetail
 from dd_viewer.shared.models.related import RelatedItem
 from dd_viewer.shared.models.hero_build import BuildingObservation
+from dd_viewer.shared.models.hero_codex_related import CodexRelatedReport
 
 @dataclass(frozen=True,slots=True)
 class CodexKeyClaim:
@@ -60,3 +61,4 @@ class HeroCodex:
     parties: tuple[CodexContent,...]=()
     town_events: tuple[CodexContent,...]=()
     buildings: tuple[BuildingObservation,...]=()
+    related_content: CodexRelatedReport|None=None
