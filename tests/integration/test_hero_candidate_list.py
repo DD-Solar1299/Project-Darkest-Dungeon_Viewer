@@ -83,7 +83,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         return s
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
-    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","favorites"))
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","hero.settings","favorites"))
     favorites,settings=create_preferences(nav)
     shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
     panel=shell.hero_list_panel
@@ -383,6 +383,37 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert codex.overview.isReadOnly() and codex.text_detail.isReadOnly()
         assert "UNVERIFIED_MAPPING" in codex.coverage.toPlainText()
         assert codex.snapshot.registered_names==()
+        # Existing app session store, not a trusted/native comic import.
+        from dd_viewer.shared.models.comic_library import ComicDraft,ComicOrigin,ComicPage
+        from dd_viewer.frontend.app import hero_comic_settings_panel as comic_ui
+        assert "NOT_REGISTERED" in codex.comic_note.text()
+        draft=ComicDraft(ref,ComicOrigin.PUBLISHER_OFFICIAL,(ComicPage(b"synthetic-1"),ComicPage(b"synthetic-2")),
+            publisher_url="https://example.invalid/publisher")
+        staged=settings.stage_comic(draft,expected_revision=0,confirmed=True).data
+        codex.refresh_comic()
+        assert "STAGED_UNVERIFIED" in codex.comic_note.text()
+        assert "images unavailable" in codex.comic_note.text()
+        assert codex.comic_manage.isEnabled()
+        codex.comic_manage.click()
+        drain()
+        comics=shell.hero_comic_settings_panel
+        assert shell.state.active_route=="hero.settings" and comics.hero_ref==ref
+        assert not comics.add.isEnabled() and not comics.replace.isEnabled()
+        comics.records.setCurrentIndex(1)
+        assert comics.pages.count()==2 and comics.details.isReadOnly()
+        assert "unverified" in comics.details.toPlainText()
+        comics.pages.setCurrentRow(0)
+        assert comics.down.isEnabled()
+        monkeypatch.setattr(comic_ui,"confirm",lambda *args:True)
+        comics.down.click()
+        assert comics.pages.item(0).text().endswith(staged.candidates[0].page_digests[1])
+        assert comics.delete.isEnabled()
+        comics.delete.click()
+        assert comics.lookup.status=="NOT_REGISTERED"
+        shell.go_back()
+        drain()
+        assert shell.state.active_route=="hero.codex" and codex.snapshot.hero_ref==ref
+        assert "NOT_REGISTERED" in codex.comic_note.text()
         assert codex.snapshot.parties[0].members==("alpha","alpha","beta","gamma")
         assert codex.snapshot.town_events[0].ref.data_id=="recruit_alpha"
         assert "Authored member order" in codex.content_pane.toPlainText()

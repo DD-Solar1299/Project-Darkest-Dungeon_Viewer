@@ -46,7 +46,17 @@ class HeroCodexPanel(QWidget):
         self.tabs=QTabWidget()
         self.overview=QPlainTextEdit()
         self.overview.setReadOnly(True)
-        self.tabs.addTab(self.overview,"Hero / Background")
+        self.background_page=QWidget()
+        background_layout=QVBoxLayout(self.background_page)
+        background_layout.addWidget(self.overview,1)
+        self.comic_note=QLabel()
+        self.comic_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.comic_note.setWordWrap(True)
+        background_layout.addWidget(self.comic_note)
+        self.comic_manage=QPushButton("Open Hero Settings — comic management")
+        self.comic_manage.clicked.connect(lambda:self.shell.open_comic_settings())
+        background_layout.addWidget(self.comic_manage)
+        self.tabs.addTab(self.background_page,"Hero / Background")
         text_page=QWidget()
         col=QVBoxLayout(text_page)
         self.text_search=QLineEdit()
@@ -159,6 +169,7 @@ class HeroCodexPanel(QWidget):
         self.active=route=="hero.codex"
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
+        if self.active:self.refresh_comic()
         self.update_buttons()
 
     def conditions(self):
@@ -174,6 +185,7 @@ class HeroCodexPanel(QWidget):
         self.snapshot=None
         self.message=reason
         self.overview.clear()
+        self.comic_note.clear()
         self.coverage.clear()
         self.content_pane.clear()
         self.content_detail.clear()
@@ -198,6 +210,7 @@ class HeroCodexPanel(QWidget):
         for w in (self.search,self.source,self.choices):w.setEnabled(ready)
         self.text_search.setEnabled(ready and self.snapshot is not None and not self.stale)
         self.category.setEnabled(self.text_search.isEnabled())
+        self.comic_manage.setEnabled(self.text_search.isEnabled() and getattr(self.shell,'hero_comic_settings_panel',None) is not None)
         self.content_choices.setEnabled(self.text_search.isEnabled())
         self.content_open.setEnabled(self.text_search.isEnabled() and self.content_choices.currentData() is not None)
         related_ready=self.text_search.isEnabled() and self.snapshot.related_content is not None
@@ -350,6 +363,22 @@ class HeroCodexPanel(QWidget):
         else:self.invalidate("Unexpected response")
         self.update_buttons()
 
+    def refresh_comic(self):
+        self.comic_note.clear()
+        if self.snapshot is None or self.stale:return
+        service=self.shell.settings_service
+        if service is None or not hasattr(service,"comic_lookup"):
+            self.comic_note.setText("App comic lookup unavailable")
+            return
+        from dd_viewer.shared.models.comic_library import ComicLookup
+        result=service.comic_lookup(self.snapshot.hero_ref)
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,ComicLookup) or result.data.hero_ref!=self.snapshot.hero_ref:
+            self.comic_note.setText("App comic lookup unavailable")
+            return
+        lookup=result.data
+        # No candidate is presented as an official or viewable comic.
+        self.comic_note.setText(f"Background comic — {lookup.status} | staged candidates {len(lookup.candidates)} | images unavailable until provenance and format verification")
+
     def present(self):
         v=self.snapshot
         ref=v.hero_ref
@@ -363,9 +392,10 @@ class HeroCodexPanel(QWidget):
         else:lines.append("User-registered default name: UNBOUND")
         lines.extend(("Background: "+v.background_status,"Journal: "+v.journal_status,"No generated lore or default hero relationship."))
         self.overview.setPlainText("\n".join(lines))
+        self.refresh_comic()
         self.coverage.setPlainText("\n".join((f"Text: {v.text_status} | truncated {v.truncated}",
             "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
-            "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Comic: "+v.comic_status,
+            "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Native comic mapping: "+v.comic_status,
             "Registered relationships: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")

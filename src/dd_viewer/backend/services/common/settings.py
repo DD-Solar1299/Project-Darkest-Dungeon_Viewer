@@ -11,7 +11,9 @@ def error(code,key):
 
 from dd_viewer.backend.services.common.build_library import BuildLibraryService
 
-class SettingsService(BuildLibraryService):
+from dd_viewer.backend.services.common.comic_library import ComicLibraryService
+
+class SettingsService(BuildLibraryService,ComicLibraryService):
     def __init__(self,storage):
         self._storage=storage
 
