@@ -3,6 +3,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton,QSpinBox,QHBoxLayout
 from dd_viewer.shared.models.skin_fx import discover_fx,FxSelection,set_fx_enabled
 from dd_viewer.shared.models.skin_fx_priority import FxPriority,set_priority,resolve_fx_priority,MAX_PRIORITY
+from dd_viewer.shared.models.skin_fx_sets import inspect_fx_sets
 
 class SkinFxPanel(QWidget):
     def __init__(self):
@@ -10,6 +11,7 @@ class SkinFxPanel(QWidget):
         self.selection=None
         self.priority=None
         self.priority_result=None
+        self.set_inspection=None
         self.current=False
         self.notice=""
         layout=QVBoxLayout(self)
@@ -44,6 +46,7 @@ class SkinFxPanel(QWidget):
         self.selection=None
         self.priority=None
         self.priority_result=None
+        self.set_inspection=None
         self.priority_info.clear()
         self.providers.blockSignals(True)
         self.providers.clear()
@@ -104,17 +107,26 @@ class SkinFxPanel(QWidget):
 
     def refresh_priority(self):
         self.priority_result=None
+        self.set_inspection=None
         self.priority_info.clear()
         if self.selection is None:return
-        try:r=resolve_fx_priority(self.selection,self.priority)
+        try:
+            r=resolve_fx_priority(self.selection,self.priority)
+            inspection=inspect_fx_sets(r)
         except (ValueError,TypeError):
             self.priority_info.setPlainText("Priority unavailable; Export BLOCKED")
             return
         self.priority_result=r
+        self.set_inspection=inspection
         lines=["Observed original paths ONLY — not final destinations or game load order",
             "Pack policy: lower number wins; default 0 for every provider",
             "Equal top content: equivalent claims, not unique winner; different top content: resolve priority",
-            " / ".join(r.blockers),"Merge / Export BLOCKED"]
+            f"FX set inspection: {inspection.status} | checked sets {inspection.inspected_sets} | unchecked paths {len(inspection.unchecked_paths)}",
+            "No verified reference evidence provider; no structural or runtime acceptance.",
+            " / ".join(inspection.blockers),"Merge / Export BLOCKED"]
+        for issue in inspection.issues[:200]:
+            lines.append(f"Set issue: {issue.code} | {issue.path} | {issue.provider.source.source_id} | {issue.detail}")
+        if len(inspection.issues)>200:lines.append("Additional set issues retained in report")
         for row in r.paths[:200]:
             lines.append(f"{row.status} | {row.path}")
             for label,claims in (("Tentative top",row.winners),("Same-content lower",row.duplicates),("Lower excluded",row.excluded),("Unresolved",row.claims if not row.winners else ())):

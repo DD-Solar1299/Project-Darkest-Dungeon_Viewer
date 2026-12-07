@@ -75,11 +75,14 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
+        assert fx.set_inspection.status=="CONFLICT" and not fx.set_inspection.export_allowed
         assert not fx.priority_result.export_allowed and fx.priority_info.isReadOnly()
         fx.providers.setCurrentRow(0)
         fx.priority_input.setValue(1)
         hit=next(r for r in fx.priority_result.paths if r.path=="heroes/alpha/fx/hit.png")
         assert hit.status=="PRIORITY_RESOLVED" and hit.winners[0].provider==fx.providers.item(1).data(256)
+        assert fx.set_inspection.status=="UNVERIFIED" and fx.set_inspection.inspected_sets==0
+        assert fx.set_inspection.unchecked_paths and "FX set inspection: UNVERIFIED" in fx.priority_info.toPlainText()
         assert not panel.selection.selected_ids
         fx.providers.item(1).setCheckState(Qt.CheckState.Unchecked)
         assert len(fx.selection.enabled_ids)==1
@@ -223,7 +226,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.scan_scope.setCurrentIndex(idx)
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
-        assert fx.priority is None and fx.priority_result is None and not fx.priority_info.toPlainText()
+        assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
