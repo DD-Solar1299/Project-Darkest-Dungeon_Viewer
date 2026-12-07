@@ -73,6 +73,8 @@ UI Master 12-02 R-01~09의 51개가 이전 45개를 대체. PLAN-05-04의 대분
 
 실제 NavigationContext revision, 삭제 레코드 fallback, stale, sort 및 서비스 재조회는 PLAN-05-04/B-09 제품 검증 대상. 샘플 history는 route/query/scroll/record/filter/tab만 모의, 동일 영웅 레코드 문맥 전달. 실제 설정 영구 저장 없이 세션 재시작 버튼으로 출처/테마/언어/즐겨찾기 상태 유지 예시, 시작 화면은 홈으로 고정한 모의. 접근 이름 및 focus 표시는 후보이며 실제 Qt 키보드/스크린리더 검증 없음.
 
+추가 정적 보완: 접힌 영웅 아이콘은 영웅 목록으로 연결, 데이터 파일/도구 대분류는 소분류 진입 링크 표시. 고정 그룹으로 포인터가 이동할 때 이전 임시 그룹 닫힘 예약을 보존하도록 보완. DOM 이벤트 실행 검증은 미실행.
+
 ## AS-05 Main Content / Home
 
 홈 배치 후보: 상단 게임 버전 정보 + 야영지 Contain 이미지 자리(최대 높이 200px 후보, 실제 자산 없음) → 로드/제작 중/완료 모드 3카드 → 등록 경로 목록 → 유효 외부 링크(미등록 숨김). H-01~09/UI-HOME-001~011. 카드 클릭은 모드 관리 및 Workspace 필터 intent, 전역 source 범위에 따라 합성 집계 변경. 최초 성공 Export 완료 이력, 실제 모드 식별, 저장/결과물 상태 분리는 원문 유지; 실제 집계 서비스/게임 버전 검출 미연동. 독립 모드 관리 필터는 기존 계약 유지. 경로는 합성 [sample] 값, 실제 OS 탐색기 미실행. 사용자 야영지 이미지와 기본 URL은 미제공으로 미등록. 화면 상세는 UX-06~08.
@@ -95,7 +97,7 @@ UI Master 12-02 R-01~09의 51개가 이전 45개를 대체. PLAN-05-04의 대분
 
 기존 PLAN-05-03/04/05/09와 공통 Navigation·Settings·Source·Search 계약을 재사용. UI는 공개 Application Service 호출만, 직접 SQLite/Parser/FS 쓰기 금지. 신규 서비스·업무 간선·요구사항 ID 발행 없음. 실제 최소화는 S-06~08 규칙(렌더·소리 일시정지, 데이터 작업 계속, 복원) 유지하며 HTML에서 실제 OS 최소화 미구현. 실제 Windows/Qt DPI 및 각 크기 테스트, 999/1000/1001 경계, 고정/hover timer race, 긴 한영 문자열, scroll/keyboard/Focus, 저장 실패/dirty/종료, 실제 Search/Source/Back 및 UAT는 NOT_RUN.
 
-- 독립 HTML: [고정 커밋](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8cb80d9d272fd2971e86eb51654a03c965440bc3/docs/uiux-lab/appshell-wireframe.html). 3개 크기 프리셋·폭 슬라이더·테마·배율·바 높이 비교, mock 상태 조작. 외부 의존성/실제 게임 리소스 없음. 브라우저보다 프레임 넓으면 가로 스크롤.
+- 독립 HTML: [고정 커밋](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c9a4151bbef36c1eb6f427a6da853bb05b2a5b99/docs/uiux-lab/appshell-wireframe.html). 3개 크기 프리셋·폭 슬라이더·테마·배율·바 높이 비교, mock 상태 조작. 외부 의존성/실제 게임 리소스 없음. 브라우저보다 프레임 넓으면 가로 스크롤.
 - 순수 JavaScript 상태 모델 21/21 검사 통과(제품/DOM 테스트 아님): 9 groups / 51 submenus; two pinned + one hover; only one temporary; auto preserves pins; manual persists after auto restore; pins restored; unpin leaves other pinned; route changes preserve pins/dirty; hero context; back restores query/scroll; future route blocked; staged not applied; cancel retains scope; all off allowed and dirty retained; favorite independent of group pin; favorite toggle removal; history bounded 100; error precedence; running precedence; dirty precedes done; restart clears pins and hover, retains applied scope.
 - HTML JS 구문 검사 통과. 실제 브라우저 이벤트, Notion embed, PySide6 렌더·실제 해상도/DPI·접근성·제품 AC/UAT NOT_RUN. Figma 호출 없음.
 - UX-04의 정확한 색상 토큰 재사용, 새 바 높이/배치/아이콘/200px banner는 사용자 검토 후보. 이전 LIB-WF-001 및 PLAN-05 원문 보존. 다음 UX-06 Common List/Selection/Navigation/Data/Viewer(기존 역할 분리 유지). 제품 Main 병합 없음.
