@@ -43,7 +43,7 @@ class HeroComicSettingsPanel(QWidget):
         self.search.setMaxLength(256)
         self.source=QComboBox()
         self.source.addItem("All sources",None)
-        for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind)
+        for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind.value)
         self.load=QPushButton("Load heroes")
         self.next=QPushButton("Next")
         self.heroes=QComboBox()
@@ -153,7 +153,7 @@ class HeroComicSettingsPanel(QWidget):
 
     def load_choices(self,cursor):
         if not self.load.isEnabled():return
-        types=SOURCE_TYPES if self.source.currentData() is None else (self.source.currentData(),)
+        types=SOURCE_TYPES if self.source.currentData() is None else tuple(s for s in SOURCE_TYPES if s.value==self.source.currentData())
         self.page_current=False
         self.clear_context()
         self.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.language(),text=self.search.text(),page_request=PageRequest(24,cursor)),source_types=types),"list")

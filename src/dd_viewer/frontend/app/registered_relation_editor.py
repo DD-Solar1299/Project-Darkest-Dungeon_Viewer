@@ -40,7 +40,7 @@ class RegisteredRelationEditor(QWidget):
         self.target_search.setPlaceholderText("Other hero name / ID")
         self.target_source=QComboBox()
         self.target_source.addItem("All sources",None)
-        for source in SOURCE_TYPES:self.target_source.addItem(source.value,source)
+        for source in SOURCE_TYPES:self.target_source.addItem(source.value,source.value)
         self.target_load=QPushButton("Find other hero")
         self.target_next=QPushButton("Next")
         for w in (self.target_search,self.target_source,self.target_load,self.target_next):row.addWidget(w)
@@ -57,7 +57,7 @@ class RegisteredRelationEditor(QWidget):
         layout.addWidget(self.target_note)
         self.kind=QComboBox()
         self.kind.addItem("Select classification",None)
-        for kind in RegisteredRelationKind:self.kind.addItem(kind.value+" (user claim)",kind)
+        for kind in RegisteredRelationKind:self.kind.addItem(kind.value+" (user claim)",kind.value)
         self.name=QLineEdit()
         self.name.setMaxLength(120)
         self.name.setPlaceholderText("Relation name")
@@ -136,7 +136,7 @@ class RegisteredRelationEditor(QWidget):
         self.editing=item
         self.invalidate_targets()
         d=item.record.draft
-        self.kind.setCurrentIndex(self.kind.findData(d.kind))
+        self.kind.setCurrentIndex(self.kind.findData(d.kind.value))
         self.name.setText(d.name)
         self.description.setPlainText(d.description)
         self.evidence.setPlainText(d.evidence)
@@ -162,7 +162,7 @@ class RegisteredRelationEditor(QWidget):
         self.requested=self.conditions()
         source=self.target_source.currentData()
         self.panel.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.panel.language(),text=self.target_search.text(),
-            page_request=PageRequest(24,cursor)),source_types=SOURCE_TYPES if source is None else (source,)),"relation_targets")
+            page_request=PageRequest(24,cursor)),source_types=SOURCE_TYPES if source is None else tuple(s for s in SOURCE_TYPES if s.value==source)),"relation_targets")
 
     def check_target(self):
         if not self.target_check.isEnabled():return
@@ -208,7 +208,7 @@ class RegisteredRelationEditor(QWidget):
         if not self.save.isEnabled():return
         try:
             first,second=(self.panel.hero_ref,self.target_ref) if self.editing is None else self.editing.record.draft.endpoints
-            draft=RegisteredRelationDraft(first,second,self.kind.currentData(),self.name.text().strip(),self.description.toPlainText().strip(),self.evidence.toPlainText().strip())
+            draft=RegisteredRelationDraft(first,second,RegisteredRelationKind(self.kind.currentData()),self.name.text().strip(),self.description.toPlainText().strip(),self.evidence.toPlainText().strip())
         except (ValueError,TypeError):
             self.status.setText("Valid classification, name, description and evidence required")
             return

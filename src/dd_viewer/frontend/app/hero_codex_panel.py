@@ -1,6 +1,6 @@
 """P02 static read-only Codex; no filesystem, parser, generated lore or edit actions."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem,QStackedWidget
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -128,8 +128,17 @@ class HeroCodexPanel(QWidget):
         self.tabs.addTab(self.related_page,"Related content / More")
         self.registered_page=QWidget()
         registered_layout=QVBoxLayout(self.registered_page)
+        self.registered_mode=QComboBox()
+        self.registered_mode.addItem("List","list")
+        self.registered_mode.addItem("Graph","graph")
+        registered_layout.addWidget(self.registered_mode)
         self.registered_list=QListWidget()
-        registered_layout.addWidget(self.registered_list,1)
+        from dd_viewer.frontend.app.registered_relation_graph import RegisteredRelationGraph
+        self.registered_graph=RegisteredRelationGraph()
+        self.registered_views=QStackedWidget()
+        self.registered_views.addWidget(self.registered_list)
+        self.registered_views.addWidget(self.registered_graph)
+        registered_layout.addWidget(self.registered_views,1)
         self.registered_evidence=QPlainTextEdit()
         self.registered_evidence.setReadOnly(True)
         registered_layout.addWidget(self.registered_evidence,1)
@@ -175,6 +184,8 @@ class HeroCodexPanel(QWidget):
         self.related_list.currentItemChanged.connect(self.show_related)
         self.related_open.clicked.connect(self.inspect_related)
         self.related_close.clicked.connect(self.close_related)
+        self.registered_mode.currentIndexChanged.connect(self.registered_views.setCurrentIndex)
+        self.registered_graph.relation_selected.connect(self.select_registered_id)
         self.registered_list.currentItemChanged.connect(self.show_registered)
         self.registered_open.clicked.connect(self.inspect_registered)
         self.registered_close.clicked.connect(self.close_registered)
@@ -220,6 +231,8 @@ class HeroCodexPanel(QWidget):
         self.comic_note.clear()
         self.registered_note.clear()
         self.registered_lookup=None
+        self.registered_graph.present(None)
+        self.registered_mode.setCurrentIndex(0)
         self.registered_list.clear()
         self.registered_evidence.clear()
         self.close_registered()
@@ -251,6 +264,8 @@ class HeroCodexPanel(QWidget):
         self.comic_manage.setEnabled(self.text_search.isEnabled() and getattr(self.shell,'hero_comic_settings_panel',None) is not None)
         self.registered_manage.setEnabled(self.comic_manage.isEnabled())
         self.registered_list.setEnabled(self.text_search.isEnabled())
+        self.registered_graph.setEnabled(self.text_search.isEnabled())
+        self.registered_mode.setEnabled(self.text_search.isEnabled())
         item=self.registered_list.currentItem()
         entry=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
         self.registered_open.setEnabled(self.text_search.isEnabled() and entry is not None and entry.selected_revision_status=="EXACT_SELECTED_REVISION")
@@ -361,7 +376,16 @@ class HeroCodexPanel(QWidget):
         self.registered_detail.hide()
         self.update_buttons()
 
+    def select_registered_id(self,rid):
+        if not self.registered_list.isEnabled():return
+        for i in range(self.registered_list.count()):
+            item=self.registered_list.item(i)
+            if item.data(Qt.ItemDataRole.UserRole).record.relation_id==rid:
+                self.registered_list.setCurrentItem(item)
+                return
+
     def show_registered(self,item,*_):
+        self.registered_graph.select_id(item.data(Qt.ItemDataRole.UserRole).record.relation_id if item is not None else None)
         self.close_registered()
         self.registered_evidence.clear()
         if item is not None:
@@ -373,6 +397,7 @@ class HeroCodexPanel(QWidget):
         from dd_viewer.shared.models.registered_hero_relations import RegisteredRelationLookup
         previous=self.registered_list.currentItem()
         old_id=previous.data(Qt.ItemDataRole.UserRole).record.relation_id if previous is not None else None
+        self.registered_graph.present(None)
         self.registered_lookup=None
         self.registered_list.clear()
         self.registered_evidence.clear()
@@ -389,12 +414,14 @@ class HeroCodexPanel(QWidget):
             self.registered_note.setText("Registered relation lookup failed")
             return
         self.registered_lookup=result.data
+        self.registered_graph.present(result.data)
         self.registered_note.setText(f"Registered relation status: {result.data.status} | session only")
         for entry in result.data.items:
             item=QListWidgetItem(f"{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}")
             item.setData(Qt.ItemDataRole.UserRole,entry)
             self.registered_list.addItem(item)
             if entry.record.relation_id==old_id:self.registered_list.setCurrentItem(item)
+        if not result.data.items:self.registered_mode.setCurrentIndex(0)
         self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),bool(result.data.items))
         self.update_buttons()
 

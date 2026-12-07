@@ -59,6 +59,7 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         rel=panel.relation_editor
         assert shell.state.active_route=="hero.settings" and panel.hero_ref==alpha
         assert panel.sections.currentWidget() is rel
+        rel.target_source.setCurrentIndex(rel.target_source.findData(SourceType.LOCAL_MOD.value))
         rel.target_search.setText("beta")
         rel.target_load.click()
         drain()
@@ -68,13 +69,13 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         drain()
         beta=rel.target_ref
         assert beta is not None and beta.data_id=="beta" and rel.save.isEnabled()
-        rel.kind.setCurrentIndex(rel.kind.findData(RegisteredRelationKind.USER))
+        rel.kind.setCurrentIndex(rel.kind.findData(RegisteredRelationKind.USER.value))
         rel.name.setText("Test relation")
         rel.description.setPlainText("User description")
         rel.evidence.setPlainText("Synthetic evidence")
         monkeypatch.setattr(editor,"confirm",lambda *args:True)
         rel.save.click()
-        assert len(rel.lookup.items)==1
+        assert len(rel.lookup.items)==1, rel.status.text()
         rid=rel.lookup.items[0].record.relation_id
         assert settings.relation_lookup(beta).data.items[0].record.relation_id==rid
         # Edit requires rechecking exact endpoint.
@@ -91,6 +92,17 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         drain()
         assert shell.state.active_route=="hero.codex" and codex.snapshot.hero_ref==alpha
         assert codex.tabs.isTabVisible(tab) and codex.registered_list.count()==1
+        assert codex.registered_mode.currentData()=="list"
+        assert codex.registered_graph.relation_ids==(rid,)
+        assert codex.registered_graph.target_refs==(beta,)
+        codex.registered_mode.setCurrentIndex(codex.registered_mode.findData("graph"))
+        assert codex.registered_views.currentWidget() is codex.registered_graph
+        # Select a real graphics item, not a synthesized relation.
+        edge=codex.registered_graph._labels[rid]
+        edge.setSelected(True)
+        assert codex.registered_list.currentRow()==0
+        codex.registered_mode.setCurrentIndex(codex.registered_mode.findData("list"))
+        assert codex.registered_list.currentRow()==0
         codex.tabs.setCurrentIndex(tab)
         codex.registered_list.setCurrentRow(0)
         assert "USER_REGISTERED_UNVERIFIED" in codex.registered_evidence.toPlainText()
@@ -110,7 +122,44 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         drain()
         assert codex.snapshot.hero_ref==alpha and not codex.tabs.isTabVisible(tab)
         assert settings.relation_lookup(beta).data.status=="NOT_REGISTERED"
+        assert not codex.registered_graph.relation_ids
     finally:
         drain()
         shell.close()
         assert bridge.shutdown()
+
+def test_registered_graph_parallel_and_exact_targets(monkeypatch):
+    monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
+    from PySide6.QtWidgets import QApplication
+    from uuid import uuid4
+    from dataclasses import replace
+    from dd_viewer.shared.models.identity import RecordRef
+    from dd_viewer.shared.models.registered_hero_relations import RegisteredRelationDraft
+    from dd_viewer.frontend.app.registered_relation_graph import RegisteredRelationGraph
+    from dd_viewer.backend.services.common.registered_hero_relations import RegisteredHeroRelationService
+    from dd_viewer.backend.settings.registered_hero_relations import SessionRegisteredRelationStorage
+    app=QApplication.instance() or QApplication([])
+    a=RecordRef("hero_class",uuid4(),"alpha",SourceType.BASE_GAME,uuid4(),record_revision=0)
+    b=RecordRef("hero_class",uuid4(),"beta",SourceType.LOCAL_MOD,uuid4(),record_revision=0)
+    other=RecordRef("hero_class",uuid4(),"beta",SourceType.LOCAL_MOD,uuid4(),record_revision=0)
+    service=RegisteredHeroRelationService(SessionRegisteredRelationStorage())
+    for rev,(target,name) in enumerate(((b,"First"),(b,"Second"),(other,"Third"))):
+        draft=RegisteredRelationDraft(a,target,RegisteredRelationKind.USER,name,"Description","Evidence")
+        assert service.save_relation(a,draft,expected_revision=rev,confirmed=True).status is ResultStatus.PARTIAL
+    lookup=service.relation_lookup(a).data
+    graph=RegisteredRelationGraph()
+    graph.present(lookup)
+    assert set(graph.relation_ids)=={item.record.relation_id for item in lookup.items}
+    assert len(graph.relation_ids)==3 and graph.target_refs==(b,other)
+    seen=[]
+    graph.relation_selected.connect(seen.append)
+    last=lookup.items[-1].record.relation_id
+    graph._labels[last].setSelected(True)
+    assert seen==[last]
+    stale=service.relation_lookup(replace(a,record_revision=1)).data
+    graph.present(stale)
+    assert len(graph.relation_ids)==3
+    assert "HERO_REVISION_MISMATCH" in graph._labels[last].toolTip()
+    graph.present(None)
+    assert graph.relation_ids==() and graph.target_refs==()
+    graph.close()
