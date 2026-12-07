@@ -3,7 +3,8 @@ from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTableWidget,QTableWidgetItem,QPushButton,QAbstractItemView
 from dd_viewer.shared.models.skin_palette import project_palette
 from dd_viewer.shared.models.skin_slot_allocation import allocate_slots
-from dd_viewer.shared.models.skin_slot_edit import start_manual,slot_options
+from dd_viewer.shared.models.skin_slot_edit import start_manual
+from dd_viewer.shared.models.skin_slot_inspection import inspect_manual
 
 class SkinPalettePanel(QWidget):
     portrait_requested=Signal(object)
@@ -12,6 +13,7 @@ class SkinPalettePanel(QWidget):
         self.draft=None
         self.allocation=None
         self.manual=None
+        self.inspection=None
         self.current=False
         self.visible_ids=frozenset()
         layout=QVBoxLayout(self)
@@ -19,8 +21,8 @@ class SkinPalettePanel(QWidget):
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
-        self.table=QTableWidget(0,7)
-        self.table.setHorizontalHeaderLabels(("Original","Planned","Candidate / source","Selected","Default observation","Protection","State"))
+        self.table=QTableWidget(0,9)
+        self.table.setHorizontalHeaderLabels(("Original","Planned","Candidate / source","Selected","Default observation","Protection","State","Lock","Conflicts"))
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -48,6 +50,7 @@ class SkinPalettePanel(QWidget):
         self.draft=None
         self.allocation=None
         self.manual=None
+        self.inspection=None
         self.visible_ids=frozenset(c.candidate_id for c in visible)
         self.table.setRowCount(0)
         if report is None:
@@ -62,13 +65,17 @@ class SkinPalettePanel(QWidget):
         d=self.draft
         self.allocation=allocate_slots(d)
         self.manual=start_manual(d,self.allocation.intents)
-        self.status.setText(f"{d.hero_ref.data_id} | {d.hero_ref.source_id} | r{d.index_revision} | policy UNKNOWN | observed default: {d.observed_default or 'UNKNOWN'} ({d.default_reason}; not engine default) | selected {d.selected_count} | unassigned {d.unassigned_count} | capacity UNKNOWN | auto {self.allocation.status} | manual {self.manual.gate} | export BLOCKED")
+        self.inspection=inspect_manual(self.manual)
+        usage=self.inspection.usage
+        by_id={r.candidate.candidate_id:r for r in self.inspection.rows}
+        self.status.setText(f"{d.hero_ref.data_id} | {d.hero_ref.source_id} | r{d.index_revision} | policy UNKNOWN | observed default: {d.observed_default or 'UNKNOWN'} ({d.default_reason}; not engine default) | selected {usage.selected} | unassigned {usage.unassigned_selected} | unresolved {usage.unresolved_selected} | locked selected {usage.locked_selected}, unselected {usage.locked_unselected} | capacity / used / remaining UNKNOWN | check {self.inspection.status} | auto {self.allocation.status} | manual {self.manual.gate} | export BLOCKED")
         self.table.setRowCount(len(d.rows))
         for i,row in enumerate(d.rows):
             c=row.candidate
-            values=(c.original_slot,row.assigned_slot or "—",f"{c.relative_folder.rsplit('/',1)[-1]} | {c.source.source_type.value} | {c.source.mod_id or c.source.source_id}",
+            claim=by_id[c.candidate_id]
+            values=(c.original_slot,claim.requested_slot or "—",f"{c.relative_folder.rsplit('/',1)[-1]} | {c.source.source_type.value} | {c.source.mod_id or c.source.source_id}",
                 "YES" if row.selected else "NO","OBSERVED_DEFAULT" if c.observed_default else "UNKNOWN",
-                "UNKNOWN",row.assignment_status)
+                "UNKNOWN",row.assignment_status,"LOCKED" if claim.locked else "—", " / ".join(claim.issues) or "—")
             for j,value in enumerate(values):
                 item=QTableWidgetItem(value)
                 if j==0:item.setData(Qt.ItemDataRole.UserRole,c.candidate_id)
