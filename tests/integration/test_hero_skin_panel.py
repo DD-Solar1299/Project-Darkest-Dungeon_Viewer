@@ -61,6 +61,43 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert "SHA-256" in panel.details.toPlainText() and panel.details.isReadOnly()
         assert "Merge: BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
         assert panel.scan_scope.count()==8
+        from PySide6.QtCore import Qt
+        ids={c.candidate_id for c in report.candidates}
+        assert not panel.selection.selected_ids
+        first_item=panel.candidates.item(0)
+        first_id=first_item.data(256).candidate_id
+        first_item.setCheckState(Qt.CheckState.Checked)
+        assert panel.selection.selected_ids=={first_id}
+        panel.candidate_search.setText("absent")
+        assert panel.candidates.count()==0 and panel.selection.selected_ids=={first_id}
+        panel.candidate_search.setText("ALPHA")
+        assert panel.candidates.count()==2
+        panel.sort.setCurrentIndex(panel.sort.findData("slot"))
+        panel.direction.setCurrentIndex(1)
+        assert panel.selection.selected_ids=={first_id}
+        panel.filter_selected.setCurrentIndex(panel.filter_selected.findData("selected"))
+        assert panel.candidates.count()==1 and panel.candidates.item(0).checkState()==Qt.CheckState.Checked
+        panel.filter_selected.setCurrentIndex(panel.filter_selected.findData("unselected"))
+        assert panel.candidates.count()==1
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids and panel.candidates.count()==0
+        panel.reset_filters.click()
+        assert panel.candidates.count()==2 and panel.selection.selected_ids==ids
+        panel.filter_compatibility.setCurrentIndex(panel.filter_compatibility.findData("SAFE"))
+        assert panel.candidates.count()==0 and panel.selection.selected_ids==ids
+        panel.reset_filters.click()
+        panel.filter_issue.setCurrentIndex(panel.filter_issue.findData("UNKNOWN"))
+        assert panel.candidates.count()==2
+        panel.reset_filters.click()
+        panel.filter_source.setCurrentIndex(panel.filter_source.findData("source:"+str(report.candidates[0].source.source_id)))
+        assert panel.candidates.count()==1
+        panel.deselect_visible.click()
+        assert panel.selection.selected_ids==ids-{report.candidates[0].candidate_id}
+        panel.reset_filters.click()
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids
+        panel.candidates.setCurrentRow(0)
+        assert panel.selection.selected_ids==ids and not panel.merge.isEnabled()
         other=next(c for c in report.candidates if c.association=="HERO_ID_PATH_CANDIDATE")
         idx=next(i for i in range(panel.scan_scope.count()) if str(other.source.source_id) in panel.scan_scope.itemText(i))
         panel.scan_scope.setCurrentIndex(idx)
@@ -68,20 +105,26 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
+        assert panel.selection.selected_ids==ids
         panel.scan_scope.setCurrentIndex(0)
         panel.scan.click()
         drain()
         assert panel.report==report and panel.candidates.count()==2
+        assert panel.selection.selected_ids==ids
+        panel.clear_selection.click()
+        assert not panel.selection.selected_ids
         panel.candidates.setCurrentRow(0)
         chosen=panel.candidates.currentItem().data(256).candidate_id
         panel.scan.click()
         drain()
         assert panel.candidates.currentItem().data(256).candidate_id==chosen
+        panel.select_visible.click()
+        assert panel.selection.selected_ids==ids
         # Other work invalidates current context, no stale candidate details remain.
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
-        assert not panel.details.toPlainText()
+        assert not panel.details.toPlainText() and not panel.selection.selected_ids
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
         drain()

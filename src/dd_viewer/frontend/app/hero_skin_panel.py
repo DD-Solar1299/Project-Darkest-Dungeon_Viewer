@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.hero_skins import SkinScanResult
 from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
 class HeroSkinPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -25,6 +26,12 @@ class HeroSkinPanel(QWidget):
         self.report=None
         self.source_catalog={}
         self.preferred=None
+        self.hero_names=()
+        self.hero_name_catalog={}
+        self.selection=SkinListSelection()
+        self.visible_candidates=()
+        self.selection_notice=""
+        self.rendering=False
         self.message=""
         self.observed_language=self.language()
         layout=QVBoxLayout(self)
@@ -64,6 +71,38 @@ class HeroSkinPanel(QWidget):
         self.source_status.setReadOnly(True)
         self.source_status.setMaximumHeight(120)
         layout.addWidget(self.source_status)
+        filters=QHBoxLayout()
+        self.candidate_search=QLineEdit()
+        self.candidate_search.setMaxLength(256)
+        self.sort=QComboBox()
+        for label,key in (("Name","name"),("Hero","hero"),("Source","source"),("Original slot","slot"),("Compatibility","compatibility")):
+            self.sort.addItem(label,key)
+        self.direction=QComboBox()
+        self.direction.addItem("Ascending",False)
+        self.direction.addItem("Descending",True)
+        self.filter_source=QComboBox()
+        self.filter_source.addItem("All scanned sources","")
+        self.filter_compatibility=QComboBox()
+        self.filter_compatibility.addItem("All classifications","")
+        for value in CLASSIFICATIONS:self.filter_compatibility.addItem(value,value)
+        for w in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility):filters.addWidget(w)
+        layout.addLayout(filters)
+        row=QHBoxLayout()
+        self.filter_selected=QComboBox()
+        for label,key in (("All selections",""),("Selected","selected"),("Unselected","unselected")):self.filter_selected.addItem(label,key)
+        self.filter_issue=QComboBox()
+        self.filter_issue.addItem("All issues","")
+        for value in ISSUES:self.filter_issue.addItem(value,value)
+        self.reset_filters=QPushButton()
+        self.select_visible=QPushButton()
+        self.deselect_visible=QPushButton()
+        self.clear_selection=QPushButton()
+        for w in (self.filter_selected,self.filter_issue,self.reset_filters,self.select_visible,self.deselect_visible,self.clear_selection):row.addWidget(w)
+        layout.addLayout(row)
+        self.counts=QLabel()
+        self.counts.setTextFormat(Qt.TextFormat.PlainText)
+        self.counts.setWordWrap(True)
+        layout.addWidget(self.counts)
         split=QSplitter(Qt.Orientation.Horizontal)
         self.candidates=QListWidget()
         split.addWidget(self.candidates)
@@ -86,6 +125,14 @@ class HeroSkinPanel(QWidget):
         self.scan.clicked.connect(self.scan_current)
         self.cancel.clicked.connect(lambda:self.bridge.cancel(self.task_id))
         self.candidates.currentItemChanged.connect(self.show_candidate)
+        self.candidates.itemChanged.connect(self.check_changed)
+        self.candidate_search.textChanged.connect(self.render_candidates)
+        for widget in (self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue):
+            widget.currentIndexChanged.connect(self.render_candidates)
+        self.reset_filters.clicked.connect(self.reset_list_filters)
+        self.select_visible.clicked.connect(lambda:self.bulk(True))
+        self.deselect_visible.clicked.connect(lambda:self.bulk(False))
+        self.clear_selection.clicked.connect(self.clear_selected)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
         self.translate()
@@ -117,6 +164,12 @@ class HeroSkinPanel(QWidget):
         self.scan.setText(self.t("후보 다시 조회","Reload candidates"))
         self.cancel.setText(self.t("취소","Cancel"))
         self.merge.setText(self.t("병합 — 검증 전 비활성","Merge — gated"))
+        self.candidate_search.setPlaceholderText(self.t("스킨·영웅·출처 ID 검색","Skin / hero / source ID"))
+        self.reset_filters.setText(self.t("조건 초기화","Reset filters"))
+        self.select_visible.setText(self.t("검색 결과 선택","Select results"))
+        self.deselect_visible.setText(self.t("검색 결과 해제","Deselect results"))
+        self.clear_selection.setText(self.t("전체 선택 해제","Clear all selections"))
+        self.update_counts()
         if self.observed_language!=self.language():
             self.observed_language=self.language()
             self.invalidate("Language changed; reload hero")
@@ -135,8 +188,11 @@ class HeroSkinPanel(QWidget):
 
     def clear_report(self,message):
         self.report=None
+        self.selection.suspend()
+        self.visible_candidates=()
         self.candidates.clear()
         self.details.clear()
+        self.update_counts()
         self.source_status.clear()
         self.status.setText(message)
 
@@ -150,6 +206,10 @@ class HeroSkinPanel(QWidget):
     def clear_context(self,message):
         self.hero_ref=None
         self.index_revision=None
+        self.hero_names=()
+        discarded=len(self.selection.selected_ids)
+        self.selection.clear()
+        self.selection_notice=f"{discarded} previous selection(s) cleared: hero or inventory context invalidated" if discarded else ""
         self.hero_label.clear()
         self.reset_catalog()
         self.clear_report(message)
@@ -184,13 +244,16 @@ class HeroSkinPanel(QWidget):
             source_types=types),"list",self.conditions())
 
     def select_hero(self):
-        if self.select.isEnabled():self.open_exact(self.heroes.currentData(),self.page.index_revision)
+        if self.select.isEnabled():
+            ref=self.heroes.currentData()
+            self.open_exact(ref,self.page.index_revision,self.hero_name_catalog.get(ref,()))
 
-    def open_exact(self,ref,revision):
+    def open_exact(self,ref,revision,names=()):
         if not self.active or self.task_id is not None or not self.bridge.accepting or not isinstance(ref,RecordRef) or ref.entity_type!="hero_class" or ref.record_revision is None:return
         self.clear_context("Checking exact hero")
         self.hero_ref,self.index_revision=ref,revision
-        self.hero_label.setText(f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}")
+        self.hero_names=tuple(v for v in names if isinstance(v,str) and v.strip())
+        self.hero_label.setText(f"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}")
         self.scan_current()
 
     def scan_current(self):
@@ -221,11 +284,13 @@ class HeroSkinPanel(QWidget):
         if operation=="list" and self.requested==self.conditions() and isinstance(result.data,Page) and all(isinstance(r,HeroCandidateItem) for r in result.data.items):
             self.page=result.data
             self.heroes.clear()
+            self.hero_name_catalog={}
             self.heroes.addItem("Select exact hero",None)
             for row in self.page.items:
                 if row.record_ref is not None and not row.candidate.stale:
                     ref=row.record_ref
                     self.heroes.addItem(f"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
+                    self.hero_name_catalog[ref]=tuple(v for v in (row.display_name,*row.search_names,*row.registered_names) if isinstance(v,str) and v)
             self.picker_current=True
             self.status.setText("Select exact hero | "+("partial hero coverage" if self.page.total is None else f"{self.page.total} hero candidates"))
         elif operation=="scan" and self.expected is not None and isinstance(result.data,SkinScanResult):
@@ -241,6 +306,11 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def present(self,report,types,sid):
+        try:dropped=self.selection.accept(report)
+        except (ValueError,TypeError):
+            self.invalidate("Ambiguous skin candidate identities")
+            return
+        if dropped:self.selection_notice=f"{dropped} changed or missing selection(s) removed; review required"
         self.report=report
         if types==SOURCE_TYPES and sid is None:
             self.reset_catalog()
@@ -255,15 +325,95 @@ class HeroSkinPanel(QWidget):
         self.source_status.setPlainText("\n".join(
             f"{row.source.source_type.value} | {row.source.mod_id or 'ID unavailable'} | {row.source.source_id} | r{row.source.source_revision} | {row.inventory_status} | {len(row.candidates)} candidates\n"
             +" / ".join(row.diagnostics) for row in report.sources))
-        self.candidates.clear()
-        chosen=None
-        for candidate in report.candidates:
-            item=QListWidgetItem(f"{candidate.relative_folder.rsplit('/',1)[-1]} | {candidate.original_slot} | {candidate.source.source_type.value} | {candidate.source.mod_id or candidate.source.source_id} | {candidate.classification}")
-            item.setData(Qt.ItemDataRole.UserRole,candidate)
-            self.candidates.addItem(item)
-            if candidate.candidate_id==self.preferred:chosen=item
-        if chosen is not None:self.candidates.setCurrentItem(chosen)
+        previous=self.filter_source.currentData()
+        self.filter_source.blockSignals(True)
+        self.filter_source.clear()
+        self.filter_source.addItem("All scanned sources","")
+        for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,"type:"+kind.value)
+        for row in report.sources:
+            source=row.source
+            self.filter_source.addItem(f"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}","source:"+str(source.source_id))
+        idx=self.filter_source.findData(previous)
+        self.filter_source.setCurrentIndex(max(0,idx))
+        self.filter_source.blockSignals(False)
+        self.render_candidates()
+
+    def list_filters(self):
+        source=self.filter_source.currentData() or ""
+        return SkinListFilter(self.candidate_search.text(),self.sort.currentData(),bool(self.direction.currentData()),
+            source_type=source[5:] if source.startswith("type:") else "",
+            source_id=source[7:] if source.startswith("source:") else "",
+            compatibility=self.filter_compatibility.currentData() or "",selection=self.filter_selected.currentData() or "",
+            issue=self.filter_issue.currentData() or "")
+
+    def render_candidates(self,*_):
+        if self.rendering:return
+        self.rendering=True
+        try:
+            current=self.candidates.currentItem()
+            preferred=current.data(Qt.ItemDataRole.UserRole).candidate_id if current is not None else self.preferred
+            self.visible_candidates=self.selection.visible(self.list_filters(),self.hero_names)
+            self.candidates.blockSignals(True)
+            self.candidates.clear()
+            chosen=None
+            ids=self.selection.selected_ids
+            sources={row.source.source_id:row for row in self.report.sources} if self.report else {}
+            for candidate in self.visible_candidates:
+                item=QListWidgetItem(f"{folder_name(candidate)} | {candidate.original_slot} | {candidate.source.source_type.value} | {candidate.source.mod_id or candidate.source.source_id} | {candidate.classification} | {issue_status(candidate,sources[candidate.source.source_id])}")
+                item.setData(Qt.ItemDataRole.UserRole,candidate)
+                item.setFlags(item.flags()|Qt.ItemFlag.ItemIsUserCheckable)
+                item.setCheckState(Qt.CheckState.Checked if candidate.candidate_id in ids else Qt.CheckState.Unchecked)
+                self.candidates.addItem(item)
+                if candidate.candidate_id==preferred:chosen=item
+            if chosen is not None:self.candidates.setCurrentItem(chosen)
+        finally:
+            self.candidates.blockSignals(False)
+            self.rendering=False
         self.show_candidate(self.candidates.currentItem())
+        self.update_counts()
+        self.update_buttons()
+
+    def update_counts(self):
+        total=len(self.report.candidates) if self.report else 0
+        ids=self.selection.selected_ids
+        visible=sum(c.candidate_id in ids for c in self.visible_candidates)
+        self.counts.setText(self.t(f"전체 {total} · 검색 결과 {len(self.visible_candidates)} · 선택 {len(ids)} (표시 중 {visible})",
+            f"Total {total} | Results {len(self.visible_candidates)} | Selected {len(ids)} (visible {visible})")
+            +(" | "+self.selection_notice if self.selection_notice else ""))
+
+    def selection_ready(self):
+        return self.active and self.task_id is None and self.bridge.accepting and self.report is not None and self.selection.report==self.report
+
+    def check_changed(self,item):
+        if self.rendering or not self.selection_ready():return
+        candidate=item.data(Qt.ItemDataRole.UserRole)
+        if candidate not in self.visible_candidates:return
+        self.selection.set_selected((candidate.candidate_id,),item.checkState()==Qt.CheckState.Checked)
+        self.selection_notice=""
+        self.render_candidates()
+
+    def bulk(self,checked):
+        if not self.selection_ready():return
+        # Snapshot current result once. Selection filter can change after action.
+        self.selection.set_selected(tuple(c.candidate_id for c in self.visible_candidates),checked)
+        self.selection_notice=""
+        self.render_candidates()
+
+    def clear_selected(self):
+        if not self.selection_ready():return
+        self.selection.clear_selected()
+        self.selection_notice=""
+        self.render_candidates()
+
+    def reset_list_filters(self):
+        widgets=(self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue)
+        for w in widgets:w.blockSignals(True)
+        try:
+            self.candidate_search.clear()
+            for w in widgets[1:]:w.setCurrentIndex(0)
+        finally:
+            for w in widgets:w.blockSignals(False)
+        self.render_candidates()
 
     def show_candidate(self,item,*_):
         self.details.clear()
@@ -277,7 +427,8 @@ class HeroSkinPanel(QWidget):
             f"Association: {candidate.association}",f"Portrait: {candidate.portrait_status} (preview not loaded)",
             f"Observed Viewer default: {candidate.observed_default}",f"Classification: {candidate.classification}",
             f"Effective files: {candidate.effective_files_status}",f"Runtime: {candidate.runtime_status}",
-            "Merge: BLOCKED — not selected for production","Candidate files (observations, not verified effective set)"]
+            f"Inventory issues: {issue_status(candidate,row)}",f"Selection intent: {'SELECTED' if candidate.candidate_id in self.selection.selected_ids else 'UNSELECTED'} (session only)",
+            "Merge: BLOCKED — validation required","Candidate files (observations, not verified effective set)"]
         for resource in candidate.files:
             lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
         lines.append("Shared source observations (not assigned to this candidate)")
@@ -293,5 +444,11 @@ class HeroSkinPanel(QWidget):
         self.scan_scope.setEnabled(ready and self.hero_ref is not None)
         self.scan.setEnabled(ready and self.hero_ref is not None)
         self.cancel.setEnabled(self.active and self.task_id is not None and self.bridge.cancellable)
-        self.candidates.setEnabled(ready and self.report is not None)
+        current=ready and self.report is not None
+        self.candidates.setEnabled(current)
+        for widget in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue,self.reset_filters):
+            widget.setEnabled(current)
+        self.select_visible.setEnabled(current and bool(self.visible_candidates))
+        self.deselect_visible.setEnabled(current and any(c.candidate_id in self.selection.selected_ids for c in self.visible_candidates))
+        self.clear_selection.setEnabled(current and bool(self.selection.selected_ids))
         self.merge.setEnabled(False)

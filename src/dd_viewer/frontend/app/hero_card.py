@@ -311,7 +311,7 @@ class HeroCardDialog(QDialog):
         ref=self.item.record_ref
         rev=self.context.index_revision
         self.accept()
-        self.shell.open_hero_skin(ref,rev)
+        self.shell.open_hero_skin(ref,rev,tuple(v for v in (self.item.display_name,*self.item.search_names,*self.item.registered_names) if isinstance(v,str) and v))
 
     def open_copy(self):
         if self.copy.isEnabled():

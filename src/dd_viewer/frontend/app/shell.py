@@ -543,13 +543,13 @@ class AppShell(QMainWindow):
         if result.supported:self.hero_viewer_panel.open_exact(snapshot.hero_ref,snapshot.index_revision,build=snapshot)
         return result
 
-    def open_hero_skin(self,ref,index_revision):
+    def open_hero_skin(self,ref,index_revision,names=()):
         resolution=self.state.service.resolve_record(ref,"hero.skin")
         if not resolution.supported:return resolution
         if self.hero_skin_panel is None or not self.bridge.accepting or self.hero_skin_panel.task_id is not None:
             return RouteResolution("hero.skin",False,"skin_unavailable")
         result=self.open_route("hero.skin")
-        if result.supported:self.hero_skin_panel.open_exact(ref,index_revision)
+        if result.supported:self.hero_skin_panel.open_exact(ref,index_revision,names)
         return result
 
     def open_hero_codex(self,ref,index_revision):
