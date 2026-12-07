@@ -1,5 +1,9 @@
 # UX-07-03 — 영웅 구성 Hero Build v0.1
 
+## 2026-12-07 — V3+ 책임 정정 (CR-V3-NAV-001 C05/C06, NM-009)
+
+V1/V2 기존 계약 및 이력 유지. V3+에서는 영웅 뷰어 독립 전투 확장 화면 폐지. 전투 위치/사용·대상 범위 UI, 유효 대상 판정, 파티 배치/이름 매칭, 피해·회복·잔여 HP 및 실행은 분석 및 연구 > 전투 시뮬레이션 전담. 영웅 구성의 가상 입력·능력치 계산·원본 스킬 정보와 도감의 파티 정의 조회는 유지. CS가 영웅/몬스터 구성 데이터 및 정확 참조/revision을 가져오며 가상 전투 상태를 역전파하지 않음. 기존 Viewer 전달/파티 매칭은 V1/V2 범위의 역사 참조. V3+ 별도 직접 버튼 신규 승인 아님. [현행 UX-07-02](https://app.notion.com/p/42fc68f5db4c8173be05e7d2d313acec) · [CR C05/C06](https://app.notion.com/p/42ec68f5db4c815ba4dbcaf59e2db9a7).
+
 2026-12-07 · Draft / 사용자 시각 검토 대기. SDD-HERO-BUILD-001, REQ-HERO-BUILD-001, COMMON-HERO-001, PLAN-07-05, PLAN-04-07, TEST-001 기준. HB-C04/05/07, HC-C03, HERO-010, HB-U03 DEC-01~03 및 기존 요구사항 27개·우선순위 유지. UX-04 정확 토큰, UX-05 간략 AppShell, UX-06 CS/CB/CD/CN/CU, UX-07-02 BuildSnapshot/Viewer 경계 재사용. Figma 보류, SDD V1~V3 동결, 제품 소스/AC/TV/40모듈·97간선/게이트 변경 없음.
 
 ## HB-WF-01 전체 배치
