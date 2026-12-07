@@ -71,6 +71,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not palette.assign.isEnabled() and not palette.swap.isEnabled()
         assert palette.allocation.status=="POLICY_UNKNOWN" and palette.allocation.free_slots is None
         assert palette.allocation.shortage_count is None and not palette.auto.isEnabled()
+        assert palette.manual.gate=="POLICY_UNKNOWN" and not palette.manual.export_allowed
+        assert not any(w.isEnabled() for w in (palette.lock,palette.unlock,palette.reset_one,palette.reset_all))
         panel.preview_tabs.setCurrentWidget(palette)
         palette.table.selectRow(1)
         assert palette.portrait.isEnabled()
@@ -173,7 +175,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None
-        assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None
+        assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
         drain()
