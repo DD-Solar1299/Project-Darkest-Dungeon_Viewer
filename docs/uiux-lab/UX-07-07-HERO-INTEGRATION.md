@@ -51,3 +51,7 @@ JS 구문 통과. 기존 6개 개별 HTML 구문 재확인 6/6. 개별 208건 �
 - [UX-07-05](https://app.notion.com/p/42fc68f5db4c81d0ab31d1bf411d35b1)
 - [UX-07-06](https://app.notion.com/p/42fc68f5db4c8125aa62f5686d4de098)
 - [검수 기준 GitHub 고정 커밋](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/tree/c2e7023d2e7315deefbb231764166363e48d90e2/docs/uiux-lab)
+
+## 2026-12-08 — UX-09 검증 보완 (현행 초안)
+
+Source 범위 적용 시 Index Revision 증가를 제거하고 요청 generation만 변경. 선택·dirty 보존 및 6개 신규 회귀 검사. 기존 59개 검사 기록/HTML 첨부는 역사. [최신 HTML](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/16975a36e3a3b8ddc01cac2642169f306f13ddb7/docs/uiux-lab/hero-integration.html) · [UX-09 검수 기록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/62bb20ae4323c9bfe8be2fe389b913989e166987/docs/uiux-lab/UX-09-PROTOTYPE-VERIFICATION.md). 제품 검증/시각 승인 아님. 기존 본문과 고정 링크는 해당 작성 시점 이력.
