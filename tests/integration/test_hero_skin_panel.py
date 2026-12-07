@@ -24,6 +24,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (skin/"raw.png").write_bytes(image)
         (skin/"raw.atlas").write_text("raw.png\nsize: 1,1\nformat: RGBA8888\n",encoding="utf-8")
         (skin/"raw.skel").write_bytes(b"\x00\x072.1.27")
+        (folder/"anim").mkdir()
+        (folder/"anim"/"body.skel").write_bytes(b"\x00\x072.1.27"+name.encode())
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -63,6 +65,12 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.candidates.setCurrentRow(1)
         assert "SHA-256" in panel.details.toPlainText() and panel.details.isReadOnly()
         assert "Merge: BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
+        other_row=next(i for i in range(panel.candidates.count()) if panel.candidates.item(i).data(256).source.source_id!=report.hero_ref.source_id)
+        panel.candidates.setCurrentRow(other_row)
+        assert panel.comparison.baseline_source.source_id==report.hero_ref.source_id
+        assert panel.comparison.observed_pattern=="OBSERVED_SHARED_SKELETON_DIFFERENCE"
+        assert "CHANGED_SHA256" in panel.details.toPlainText() and panel.comparison.classification=="UNKNOWN"
+        assert not panel.comparison.merge_allowed and not panel.selection.selected_ids
         assert panel.scan_scope.count()==8
         palette=panel.palette
         assert palette.table.rowCount()==2 and palette.draft.capacity is None
@@ -158,6 +166,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
+        panel.candidates.setCurrentRow(0)
+        assert panel.comparison.baseline_status=="BASELINE_NOT_IN_SCOPE" and not panel.comparison.rows
         assert panel.selection.selected_ids==ids
         assert palette.draft.selected_count==2 and palette.draft.unassigned_count==2
         assert sum(not row.current_scope for row in palette.draft.rows)==1
@@ -179,7 +189,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
-        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None
+        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
