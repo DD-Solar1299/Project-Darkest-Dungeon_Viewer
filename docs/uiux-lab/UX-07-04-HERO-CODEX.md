@@ -1,5 +1,9 @@
 # UX-07-04 — 영웅 도감 Hero Codex v0.1
 
+## UX-07-07 통합 검수 후 적용 주의 (2026-12-07)
+
+본 개별 HTML은 독립 합성 화면의 역사 자료이며 실제 제품 화면 연동이 아님. V1/V2 Viewer 전달·파티 매칭 표현은 기존 역사 계약 참조용. V3+에서는 CS가 구성 데이터를 가져오며(NM-010), 카드 이외 동일 목적 버튼 반복 금지(R004), 일반 route 이동의 미저장 draft 폐기 금지(PLAN-05-04). 작업 교체/종료의 저장·폐기·취소는 별도. 현행 통합 선택/복귀/상태 계약은 [UX-07-07](https://app.notion.com/p/42fc68f5db4c81b68dc4d95b423d0c7d) 및 [GitHub 통합 검수](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/acd48b2a7ef4cb8452cff517f45fa3a3cb2192b3/docs/uiux-lab/UX-07-07-HERO-INTEGRATION.md) 우선.
+
 ## 2026-12-07 — V3+ 책임 정정 (CR-V3-NAV-001 C05/C06, NM-009)
 
 V1/V2 기존 계약 및 이력 유지. V3+에서는 영웅 뷰어 독립 전투 확장 화면 폐지. 전투 위치/사용·대상 범위 UI, 유효 대상 판정, 파티 배치/이름 매칭, 피해·회복·잔여 HP 및 실행은 분석 및 연구 > 전투 시뮬레이션 전담. 영웅 구성의 가상 입력·능력치 계산·원본 스킬 정보와 도감의 파티 정의 조회는 유지. CS가 영웅/몬스터 구성 데이터 및 정확 참조/revision을 가져오며 가상 전투 상태를 역전파하지 않음. 기존 Viewer 전달/파티 매칭은 V1/V2 범위의 역사 참조. V3+ 별도 직접 버튼 신규 승인 아님. [현행 UX-07-02](https://app.notion.com/p/42fc68f5db4c8173be05e7d2d313acec) · [CR C05/C06](https://app.notion.com/p/42ec68f5db4c815ba4dbcaf59e2db9a7).
