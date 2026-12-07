@@ -71,6 +71,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.comparison.observed_pattern=="OBSERVED_SHARED_SKELETON_DIFFERENCE"
         assert "CHANGED_SHA256" in panel.details.toPlainText() and panel.comparison.classification=="UNKNOWN"
         assert not panel.comparison.merge_allowed and not panel.selection.selected_ids
+        assert panel.resource_inspection.selected==() and not panel.resource_inspection.export_allowed
+        assert panel.resource_info.isReadOnly()
         assessment=panel.compatibility_assessment
         assert assessment.scope_status=="UNKNOWN" and assessment.classification=="UNKNOWN"
         assert not assessment.differences and not assessment.export_allowed
@@ -121,8 +123,12 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.preview_result.spine.status=="METADATA_READY"
         assert "BLOCKED_A03" in panel.preview_info.toPlainText()
         assert not panel.preview_result.spine.playback_verified and not panel.merge.isEnabled()
+        assert panel.resource_inspection.preview_candidate_id==panel.preview_result.candidate_id
+        assert any(d.kind=="PAGE_TEXTURE" and d.status=="SIZE_MATCH" for d in panel.resource_inspection.dependencies)
+        assert "ATTACHMENT_REGION" in panel.resource_info.toPlainText()
         panel.candidates.setCurrentRow(0)
         assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
+        assert not panel.resource_inspection.dependencies
         assert not panel.selection.selected_ids
         first_item=panel.candidates.item(0)
         first_id=first_item.data(256).candidate_id
@@ -146,6 +152,9 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.candidates.count()==1
         panel.select_visible.click()
         assert panel.selection.selected_ids==ids and panel.candidates.count()==0
+        assert len(panel.resource_inspection.selected)==2
+        assert any(r.path.endswith("/anim/body.skel") and r.status=="DIFFERENT_CONTENT_OBSERVED" for r in panel.resource_inspection.collisions)
+        assert "POTENTIAL_PATH_CONFLICT" in panel.resource_info.toPlainText()
         panel.reset_filters.click()
         assert panel.candidates.count()==2 and panel.selection.selected_ids==ids
         panel.filter_compatibility.setCurrentIndex(panel.filter_compatibility.findData("SAFE"))
@@ -175,6 +184,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.selection.selected_ids==ids
         assert palette.draft.selected_count==2 and palette.draft.unassigned_count==2
         assert sum(not row.current_scope for row in palette.draft.rows)==1
+        assert len(panel.resource_inspection.out_of_scope)==1
+        assert "SELECTED_SOURCE_OUTSIDE_SCAN" in panel.resource_inspection.blockers
         panel.scan_scope.setCurrentIndex(0)
         panel.scan.click()
         drain()
@@ -194,6 +205,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
+        assert panel.resource_inspection is None and not panel.resource_info.toPlainText()
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:

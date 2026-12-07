@@ -8,6 +8,7 @@ from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.hero_skins import SkinScanResult,SkinPreview
 from dd_viewer.shared.models.skin_effective_scope import assess_compatibility
+from dd_viewer.shared.models.skin_resource_inspection import inspect_skin_resources
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
 from dd_viewer.shared.models.identity import RecordRef
@@ -29,6 +30,7 @@ class HeroSkinPanel(QWidget):
         self.report=None
         self.comparison=None
         self.compatibility_assessment=None
+        self.resource_inspection=None
         self.source_catalog={}
         self.preferred=None
         self.hero_names=()
@@ -136,6 +138,9 @@ class HeroSkinPanel(QWidget):
         self.preview_tabs.addTab(preview_page,"Original preview")
         self.palette=SkinPalettePanel()
         self.preview_tabs.addTab(self.palette,"Palette")
+        self.resource_info=QPlainTextEdit()
+        self.resource_info.setReadOnly(True)
+        self.preview_tabs.addTab(self.resource_info,"Resource conflicts")
         self.palette.portrait_requested.connect(self.open_palette_portrait)
         split.addWidget(self.preview_tabs)
         split.setSizes([360,480])
@@ -222,6 +227,8 @@ class HeroSkinPanel(QWidget):
         self.report=None
         self.comparison=None
         self.compatibility_assessment=None
+        self.resource_inspection=None
+        self.resource_info.clear()
         self.selection.suspend()
         self.visible_candidates=()
         self.palette.present(None,(),())
@@ -411,6 +418,7 @@ class HeroSkinPanel(QWidget):
             self.rendering=False
         self.show_candidate(self.candidates.currentItem())
         self.palette.present(self.report,self.selection.selected_candidates,self.visible_candidates)
+        self.update_resource_inspection()
         self.update_counts()
         self.update_buttons()
 
@@ -518,11 +526,38 @@ class HeroSkinPanel(QWidget):
                 self.load_preview()
                 return
 
+    def update_resource_inspection(self):
+        self.resource_inspection=None
+        self.resource_info.clear()
+        if self.report is None:return
+        try:
+            report=inspect_skin_resources(self.report,self.selection.selected_candidates,preview=self.preview_result)
+        except (ValueError,TypeError):
+            self.resource_info.setPlainText("Inspection unavailable: exact evidence mismatch; merge BLOCKED")
+            return
+        self.resource_inspection=report
+        lines=[f"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}",
+            "Potential conflicts only; no output path, effective membership or precedence inferred.",
+            "Merge / Export: BLOCKED", " / ".join(report.blockers)]
+        for row in report.collisions[:200]:
+            lines.append(f"{row.status} | {row.path}")
+            for claim in row.claims[:4]:
+                ref=claim.resource.ref
+                lines.append(f"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)")
+            if len(row.claims)>4:lines.append("  Additional claims retained in current report")
+        if len(report.collisions)>200:lines.append(f"Showing first 200 of {len(report.collisions)} paths")
+        lines.append(f"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}")
+        for d in report.dependencies:
+            lines.append(f"{d.kind} | {d.origin.path} -> {d.target.path if d.target else 'UNKNOWN'} | {d.declaration} | {d.status} | {d.details}")
+        lines.append("Unverified: "+" / ".join(report.unverified_checks))
+        self.resource_info.setPlainText("\n".join(lines))
+
     def clear_preview_result(self,message):
         self.preview_result=None
         self.preview_label.clear()
         self.preview_label.setText(message)
         self.preview_info.clear()
+        self.update_resource_inspection()
 
     def reset_preview(self,candidate):
         self.preview_candidate=candidate
@@ -593,6 +628,7 @@ class HeroSkinPanel(QWidget):
                 lines.append(f"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}")
             lines.extend(inspection.diagnostics)
         self.preview_info.setPlainText("\n".join(lines))
+        self.update_resource_inspection()
         self.status.setText("Original asset preview | "+p.status)
 
     def update_buttons(self,*_):
