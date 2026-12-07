@@ -2,12 +2,14 @@
 from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTableWidget,QTableWidgetItem,QPushButton,QAbstractItemView
 from dd_viewer.shared.models.skin_palette import project_palette
+from dd_viewer.shared.models.skin_slot_allocation import allocate_slots
 
 class SkinPalettePanel(QWidget):
     portrait_requested=Signal(object)
     def __init__(self):
         super().__init__()
         self.draft=None
+        self.allocation=None
         self.current=False
         self.visible_ids=frozenset()
         layout=QVBoxLayout(self)
@@ -26,7 +28,8 @@ class SkinPalettePanel(QWidget):
         self.portrait=QPushButton("Open original portrait")
         self.assign=QPushButton("Assign slot — policy required")
         self.swap=QPushButton("Exchange slots — policy required")
-        for w in (self.portrait,self.assign,self.swap):buttons.addWidget(w)
+        self.auto=QPushButton("Auto assign — policy required")
+        for w in (self.portrait,self.assign,self.swap,self.auto):buttons.addWidget(w)
         layout.addLayout(buttons)
         self.table.itemSelectionChanged.connect(self.update_buttons)
         self.portrait.clicked.connect(self.request_portrait)
@@ -34,6 +37,7 @@ class SkinPalettePanel(QWidget):
     def present(self,report,selected,visible):
         old=self.selected_id()
         self.draft=None
+        self.allocation=None
         self.visible_ids=frozenset(c.candidate_id for c in visible)
         self.table.setRowCount(0)
         if report is None:
@@ -46,7 +50,8 @@ class SkinPalettePanel(QWidget):
             self.update_buttons()
             return
         d=self.draft
-        self.status.setText(f"{d.hero_ref.data_id} | {d.hero_ref.source_id} | r{d.index_revision} | policy UNKNOWN | observed default: {d.observed_default or 'UNKNOWN'} ({d.default_reason}; not engine default) | selected {d.selected_count} | unassigned {d.unassigned_count} | capacity UNKNOWN | export BLOCKED")
+        self.allocation=allocate_slots(d)
+        self.status.setText(f"{d.hero_ref.data_id} | {d.hero_ref.source_id} | r{d.index_revision} | policy UNKNOWN | observed default: {d.observed_default or 'UNKNOWN'} ({d.default_reason}; not engine default) | selected {d.selected_count} | unassigned {d.unassigned_count} | capacity UNKNOWN | auto {self.allocation.status} | export BLOCKED")
         self.table.setRowCount(len(d.rows))
         for i,row in enumerate(d.rows):
             c=row.candidate
@@ -79,5 +84,6 @@ class SkinPalettePanel(QWidget):
         # based on observed slots or a self-declared UI policy.
         self.assign.setEnabled(False)
         self.swap.setEnabled(False)
+        self.auto.setEnabled(False)
     def request_portrait(self):
         if self.portrait.isEnabled():self.portrait_requested.emit(self.selected_candidate())
