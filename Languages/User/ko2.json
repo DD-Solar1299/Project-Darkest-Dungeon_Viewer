@@ -25,7 +25,7 @@
     "action.duplicate": "복제",
     "action.find_other_hero": "다른 영웅 찾기",
     "action.import_register": "가져오기 / 등록",
-    "action.import_selected_workspace": "선택 항목 → Workspace으로 가져오기",
+    "action.import_selected_workspace": "선택 항목 → Workspace로 가져오기",
     "action.independent_copy_stored": "독립 복사본 저장됨",
     "action.index_changed_reload_exact_class": "인덱스가 변경됨. 정확한 클래스 다시 조회",
     "action.index_revision_changed_reload_exact_hero": "인덱스 리비전이 변경됨. 정확한 영웅 다시 조회",
