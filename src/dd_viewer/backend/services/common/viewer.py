@@ -257,6 +257,23 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills),mechanics=mechanics),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def get_hero_skins(self,ref,*,allowed_sources,scan_sources,ready_sources,expected_index_revision,cancelled=lambda:False):
+        """Read-only HS-01 inventory foundation. No runtime, effective files or merge approval."""
+        from dd_viewer.backend.services.common.skin_discovery import inspect_skin_candidates
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        if ref.entity_type!="hero_class" or ref.source_id not in ready_sources:
+            return failure(ErrorCode.STALE_REVISION,"skin.hero_source_not_current")
+        base=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if base.status is ResultStatus.ERROR:return base
+        if base.status is not ResultStatus.OK or base.data.ref!=ref or base.data.metadata["stale"] or len(base.data.related_files)!=1:
+            return failure(ErrorCode.STALE_REVISION,"skin.hero_stale",base.revision)
+        try:
+            report=inspect_skin_candidates(self._index,base.data,scan_sources,ready_sources,base.revision.index_revision,cancelled)
+        except InterruptedError:return Result(ResultStatus.CANCELLED)
+        except ValueError:return failure(ErrorCode.STALE_REVISION,"skin.inventory_stale",base.revision)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.effective_scope_and_compatibility_unverified")
+        return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=base.revision,verification=Verification.UNVERIFIED)
+
     def get_hero_codex(self,ref,*,allowed_sources,expected_index_revision,language,reference,cancelled=lambda:False):
         from dd_viewer.shared.models.hero_codex import HeroCodex,CodexKeyClaim
         base=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,

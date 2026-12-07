@@ -733,6 +733,20 @@ class IndexStore:
         refs=self._db.execute("SELECT * FROM files WHERE source_id=? AND substr(path,1,?)=? ORDER BY path LIMIT 513",(sid,len(prefix),prefix)).fetchall()
         return self._file_entry(art) if art is not None else None,tuple(self._file_entry(row).ref for row in refs[:512]),len(refs)<=512
 
+    def hero_skin_inventory(self,source,hero_id,limit):
+        """Bounded committed source-relative inventory; path observations only."""
+        if type(limit) is not int or not 1<=limit<=4096 or not isinstance(hero_id,str) or not hero_id or "/" in hero_id or "\\" in hero_id:
+            raise ValueError("invalid skin inventory scope")
+        sid=str(source.source_id)
+        state=self._db.execute("SELECT * FROM source_state WHERE source_id=?",(sid,)).fetchone()
+        if state is None or any(state[k] for k in ("stale","pending","retired")) or state["source_revision"]!=source.source_revision:
+            return (),False,"SOURCE_NOT_CURRENT"
+        marker="/heroes/"+hero_id+"/"
+        rows=self._db.execute("SELECT * FROM files WHERE source_id=? AND instr('/'||path,?)>0 ORDER BY path LIMIT ?",
+            (sid,marker,limit+1)).fetchall()
+        complete=len(rows)<=limit
+        return tuple(self._file_entry(row).ref for row in rows[:limit]),complete,"COMMITTED_INVENTORY" if complete else "INVENTORY_LIMIT"
+
     def hero_image_inventory(self,info_ref):
         info_ref.require_exact()
         sid=str(info_ref.source_id)

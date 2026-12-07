@@ -30,6 +30,7 @@ class ReadOperation(str,Enum):
     HERO_DETAIL="HERO_DETAIL"
     HERO_BUILD="HERO_BUILD"
     HERO_CODEX="HERO_CODEX"
+    HERO_SKINS="HERO_SKINS"
     HERO_FILE="HERO_FILE"
     WORKSPACE="WORKSPACE"
 
@@ -81,12 +82,22 @@ class ReadCommand:
     build_check: bool=False
     build_compare: BuildComparisonRequest|None=None
     build_handoff: BuildSnapshot|None=None
+    skin_source_id: UUID|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
         if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
             raise ValueError('roster preview requires hero list query')
+        if self.operation is ReadOperation.HERO_SKINS:
+            if (not isinstance(self.record_ref,RecordRef) or self.record_ref.entity_type!="hero_class"
+                or not self.source_types or self.confirmed or any(v is not None for v in
+                    (self.path,self.query,self.source_type,self.token,self.source_id,self.source_revision))):
+                raise ValueError("exact hero and explicit skin source scope required")
+            require_revision(self.expected_index_revision,"expected index revision")
+            if self.skin_source_id is not None:require_uuid(self.skin_source_id,"skin source id")
+        elif self.skin_source_id is not None:
+            raise ValueError("unexpected skin source scope")
         if self.operation is ReadOperation.HERO_FILE:
             if (not isinstance(self.hero_file,FileRef) or self.hero_file.fingerprint is None
                 or self.hero_file.absolute_path is not None or not isinstance(self.record_ref,RecordRef)
@@ -135,7 +146,7 @@ class ReadCommand:
             require_revision(self.source_revision,"source_revision")
             if not self.confirmed:
                 raise ValueError("explicit confirmation required")
-        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
+        elif self.operation in (ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX,ReadOperation.HERO_SKINS):
             if not isinstance(self.record_ref,RecordRef) or self.record_ref.record_revision is None:
                 raise ValueError("exact versioned record required")
             if self.expected_index_revision is not None:
@@ -146,7 +157,7 @@ class ReadCommand:
         elif self.operation is ReadOperation.SEARCH:
             if not isinstance(self.query,Query) or self.query.scope!="GLOBAL" or self.query.source_filter is not None:
                 raise ValueError("local global query with derived scope required")
-        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
+        if self.operation in (ReadOperation.SEARCH,ReadOperation.VIEW_LIST,ReadOperation.DETAIL,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX,ReadOperation.HERO_SKINS):
             if not isinstance(self.source_types,tuple) or any(not isinstance(t,SourceType) or t not in SOURCE_TYPES for t in self.source_types) or len(set(self.source_types))!=len(self.source_types):
                 raise ValueError("invalid source filter")
 

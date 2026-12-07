@@ -2,7 +2,7 @@
 import hashlib,re
 from dd_viewer.backend.io_readonly import read_scope
 from dd_viewer.backend.resources.metadata import png_size
-from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS
+from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS,observed_roster_default
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.identity import RecordRef
 
@@ -62,7 +62,7 @@ def resolve(scope,record,inventory,*,complete,budget,roster_mode='metadata'):
     candidates=[(path,m.group(1)) for path in sorted(rows) if (m:=pattern.fullmatch(path))]
     # No approved explicit metadata/Workspace override reader yet.
     # Default is the first exact observed roster-folder candidate, not a game engine default.
-    default=key+"_"+candidates[0][1] if candidates and complete else None
+    default=observed_roster_default(key,(palette for _,palette in candidates),complete)
     roster=tuple(image("ROSTER_PORTRAIT",path,palette=palette,
         load=roster_mode=="all" or (roster_mode=="default" and key+"_"+palette==default))
         for path,palette in candidates)

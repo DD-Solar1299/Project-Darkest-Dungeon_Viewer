@@ -8,6 +8,12 @@ MAX_PAGE_BYTES=16*1024*1024
 MAX_DIMENSION=2048
 MAX_PIXELS=4*1024*1024
 
+
+def observed_roster_default(hero_id,palettes,complete):
+    """Shared provisional Viewer/Skin default; never engine default."""
+    values=sorted(set(palettes))
+    return hero_id+"_"+values[0] if complete and values else None
+
 @dataclass(frozen=True,slots=True)
 class HeroImage:
     role: str

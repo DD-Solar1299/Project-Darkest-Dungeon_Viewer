@@ -111,6 +111,9 @@ class IndexService:
     def hero_definition_inventory(self,info_ref):
         return (*self._store.hero_definition_inventory(info_ref),self._store.revision)
 
+    def hero_skin_inventory(self,source,hero_id,limit):
+        return (*self._store.hero_skin_inventory(source,hero_id,limit),self._store.revision)
+
     def hero_image_inventory(self,info_ref):
         return (*self._store.hero_image_inventory(info_ref),self._store.revision)
 
