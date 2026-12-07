@@ -7,7 +7,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.hero_skins import SkinScanResult,SkinPreview
-from dd_viewer.shared.models.skin_spine_comparison import compare_spine_inventory
+from dd_viewer.shared.models.skin_effective_scope import assess_compatibility
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
 from dd_viewer.shared.models.identity import RecordRef
@@ -28,6 +28,7 @@ class HeroSkinPanel(QWidget):
         self.index_revision=None
         self.report=None
         self.comparison=None
+        self.compatibility_assessment=None
         self.source_catalog={}
         self.preferred=None
         self.hero_names=()
@@ -220,6 +221,7 @@ class HeroSkinPanel(QWidget):
     def clear_report(self,message):
         self.report=None
         self.comparison=None
+        self.compatibility_assessment=None
         self.selection.suspend()
         self.visible_candidates=()
         self.palette.present(None,(),())
@@ -457,6 +459,7 @@ class HeroSkinPanel(QWidget):
     def show_candidate(self,item,*_):
         self.details.clear()
         self.comparison=None
+        self.compatibility_assessment=None
         candidate=item.data(Qt.ItemDataRole.UserRole) if item is not None and self.report is not None else None
         if candidate is None or candidate not in self.report.candidates:
             self.reset_preview(None)
@@ -478,17 +481,21 @@ class HeroSkinPanel(QWidget):
             lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
         lines.append("Spine inventory comparison — observed paths only; not live bytes or effective manifest")
         try:
-            comparison=compare_spine_inventory(self.report,candidate)
+            assessment=assess_compatibility(self.report,candidate)
+            comparison=assessment.comparison
         except (ValueError,TypeError):
             lines.append("Comparison unavailable: exact inventory mismatch")
         else:
             self.comparison=comparison
+            self.compatibility_assessment=assessment
             baseline=comparison.baseline_source
             lines.extend((f"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}",
                 f"Baseline folder: {comparison.baseline_folder or 'UNKNOWN'}",
                 f"Observed pattern: {comparison.observed_pattern}",
                 f"Classification: {comparison.classification} | Runtime: {comparison.runtime_status} | Merge: BLOCKED",
-                " / ".join(comparison.reasons)))
+                " / ".join(comparison.reasons),
+                f"Effective scope: {assessment.scope_status} | Structure: {assessment.structure_status} | Visual: {assessment.visual_correctness}",
+                " / ".join(assessment.reasons)))
             # Bound UI text; the full comparison remains in the current DTO.
             for change in comparison.rows[:200]:
                 lines.append(f"{change.scope} | {change.path} | {change.status}")

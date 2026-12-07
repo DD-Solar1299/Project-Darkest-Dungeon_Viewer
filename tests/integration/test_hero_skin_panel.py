@@ -71,6 +71,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.comparison.observed_pattern=="OBSERVED_SHARED_SKELETON_DIFFERENCE"
         assert "CHANGED_SHA256" in panel.details.toPlainText() and panel.comparison.classification=="UNKNOWN"
         assert not panel.comparison.merge_allowed and not panel.selection.selected_ids
+        assessment=panel.compatibility_assessment
+        assert assessment.scope_status=="UNKNOWN" and assessment.classification=="UNKNOWN"
+        assert not assessment.differences and not assessment.export_allowed
+        assert "EFFECTIVE_SCOPE_PROVIDER_UNAVAILABLE" in panel.details.toPlainText()
         assert panel.scan_scope.count()==8
         palette=panel.palette
         assert palette.table.rowCount()==2 and palette.draft.capacity is None
@@ -189,7 +193,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
-        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None
+        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
