@@ -52,6 +52,26 @@ class SkinScanResult:
 
 
 @dataclass(frozen=True,slots=True)
+class SkinTextureCheck:
+    page: str
+    file: FileRef|None
+    declared_size: tuple[int,int]
+    actual_size: tuple[int,int]|None=None
+    status: str="NOT_OBSERVED"
+    region_counts: tuple[int,int,int]=(0,0,0) # in bounds, out of bounds, unknown
+
+@dataclass(frozen=True,slots=True)
+class SkinSpineInspection:
+    skeleton: FileRef
+    version: str|None
+    atlas: FileRef|None
+    textures: tuple[SkinTextureCheck,...]
+    status: str
+    diagnostics: tuple[str,...]=()
+    runtime_status: str="BLOCKED_A03"
+    playback_verified: bool=False
+
+@dataclass(frozen=True,slots=True)
 class SkinPreview:
     hero_ref: RecordRef
     index_revision: int
@@ -64,3 +84,4 @@ class SkinPreview:
     reason: str=""
     preview_kind: str="ORIGINAL_CANDIDATE"
     runtime_status: str="BLOCKED_A03"
+    spine: SkinSpineInspection|None=None

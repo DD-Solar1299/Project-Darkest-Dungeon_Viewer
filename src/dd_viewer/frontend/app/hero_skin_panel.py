@@ -117,7 +117,7 @@ class HeroSkinPanel(QWidget):
         preview_page=QWidget()
         preview_layout=QVBoxLayout(preview_page)
         self.preview_files=QComboBox()
-        self.preview_load=QPushButton("Load exact image / atlas")
+        self.preview_load=QPushButton("Inspect exact PNG / Atlas / Skeleton")
         preview_layout.addWidget(self.preview_files)
         preview_layout.addWidget(self.preview_load)
         self.preview_label=QLabel()
@@ -188,7 +188,7 @@ class HeroSkinPanel(QWidget):
         self.scan.setText(self.t("후보 다시 조회","Reload candidates"))
         self.cancel.setText(self.t("취소","Cancel"))
         self.merge.setText(self.t("병합 — 검증 전 비활성","Merge — gated"))
-        self.preview_load.setText(self.t("정확한 이미지 / Atlas 조회","Load exact image / atlas"))
+        self.preview_load.setText(self.t("PNG / Atlas / Skeleton 조회","Inspect exact PNG / Atlas / Skeleton"))
         self.candidate_search.setPlaceholderText(self.t("스킨·영웅·출처 ID 검색","Skin / hero / source ID"))
         self.reset_filters.setText(self.t("조건 초기화","Reset filters"))
         self.select_visible.setText(self.t("검색 결과 선택","Select results"))
@@ -479,9 +479,9 @@ class HeroSkinPanel(QWidget):
         self.preview_expected=None
         self.preview_files.blockSignals(True)
         self.preview_files.clear()
-        self.preview_files.addItem("Select original PNG / Atlas",None)
+        self.preview_files.addItem("Select original PNG / Atlas / Skeleton",None)
         if candidate is not None:
-            files=tuple(r.ref for r in candidate.files if r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS"))
+            files=tuple(r.ref for r in candidate.files if r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL"))
             for file in files:self.preview_files.addItem(file.path,file)
             if candidate.portrait_ref is not None and candidate.portrait_ref in files:
                 self.preview_files.setCurrentIndex(files.index(candidate.portrait_ref)+1)
@@ -521,7 +521,8 @@ class HeroSkinPanel(QWidget):
         p=result.data
         if (result.revision is None or (p.hero_ref,p.index_revision,p.candidate_id,p.source,p.file)!=expected
             or self.preview_candidate.candidate_id!=p.candidate_id or self.preview_files.currentData()!=p.file
-            or p.preview_kind!="ORIGINAL_CANDIDATE" or (p.image is not None and p.image.ref!=p.file)):
+            or p.preview_kind!="ORIGINAL_CANDIDATE" or (p.image is not None and p.image.ref!=p.file)
+            or (p.spine is not None and p.spine.skeleton!=p.file)):
             self.clear_preview_result("Preview response mismatch")
             return
         self.preview_result=p
@@ -533,6 +534,14 @@ class HeroSkinPanel(QWidget):
             "SHA-256 "+p.file.fingerprint.digest,p.status,p.reason,"Raw asset, not assembled Spine image; merge remains blocked."]
         if p.image is not None and p.image.dimensions:lines.append(f"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}")
         for name,size,status in p.atlas_pages:lines.append(f"Declared page {name} | {size[0]} × {size[1]} | {status}")
+        if p.spine is not None:
+            inspection=p.spine
+            lines.extend((f"Spine header: {inspection.version or 'UNKNOWN'}",
+                f"Atlas: {inspection.atlas.path if inspection.atlas else 'NOT_OBSERVED'}",
+                "Playback: BLOCKED_A03 — no decoded animation or verified rendering"))
+            for check in inspection.textures:
+                lines.append(f"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}")
+            lines.extend(inspection.diagnostics)
         self.preview_info.setPlainText("\n".join(lines))
         self.status.setText("Original asset preview | "+p.status)
 
@@ -555,5 +564,5 @@ class HeroSkinPanel(QWidget):
             file=self.preview_files.currentData()
             valid=current and self.preview_candidate is not None and self.preview_candidate in self.visible_candidates
             self.preview_files.setEnabled(valid)
-            self.preview_load.setEnabled(valid and file is not None and any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS") for r in self.preview_candidate.files))
+            self.preview_load.setEnabled(valid and file is not None and any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL") for r in self.preview_candidate.files))
         self.merge.setEnabled(False)

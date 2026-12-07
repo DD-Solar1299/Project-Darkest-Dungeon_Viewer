@@ -23,6 +23,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (skin/"alpha_portrait_roster.png").write_bytes(image)
         (skin/"raw.png").write_bytes(image)
         (skin/"raw.atlas").write_text("raw.png\nsize: 1,1\nformat: RGBA8888\n",encoding="utf-8")
+        (skin/"raw.skel").write_bytes(b"\x00\x072.1.27")
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -80,6 +81,14 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         assert panel.preview_result.status=="ATLAS_METADATA_READY"
         assert "EXACT_SIBLING_PATH_OBSERVED" in panel.preview_info.toPlainText()
+        skel=next(i for i in range(panel.preview_files.count()) if panel.preview_files.itemText(i).endswith(".skel"))
+        panel.preview_files.setCurrentIndex(skel)
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.spine.version=="2.1.27"
+        assert panel.preview_result.spine.status=="METADATA_READY"
+        assert "BLOCKED_A03" in panel.preview_info.toPlainText()
+        assert not panel.preview_result.spine.playback_verified and not panel.merge.isEnabled()
         panel.candidates.setCurrentRow(0)
         assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
         assert not panel.selection.selected_ids

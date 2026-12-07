@@ -282,9 +282,17 @@ class ViewerService:
             ready_sources=ready_sources,expected_index_revision=expected_index_revision,cancelled=cancelled)
         if scan.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return scan
         candidate=next((c for c in scan.data.candidates if c.candidate_id==candidate_id),None)
-        if candidate is None or candidate.source!=scope.ref or not any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS") for r in candidate.files):
+        if candidate is None or candidate.source!=scope.ref or not any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL") for r in candidate.files):
             return failure(ErrorCode.ACCESS_DENIED,"skin.preview_file_not_in_candidate",scan.revision)
         if cancelled():return Result(ResultStatus.CANCELLED)
+        if file.path.casefold().endswith(".skel"):
+            try:spine=self._resources.inspect_skin_spine(scope,candidate,file,cancelled=cancelled)
+            except InterruptedError:return Result(ResultStatus.CANCELLED)
+            if cancelled():return Result(ResultStatus.CANCELLED)
+            report=SkinPreview(ref,scan.revision.index_revision,candidate_id,scope.ref,file,
+                spine.status,reason="Static skeleton/atlas/texture inspection; no playback",spine=spine)
+            warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.spine_runtime_blocked")
+            return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=scan.revision,verification=Verification.UNVERIFIED)
         observation=self._index.resource_observation(file)
         if observation.revision!=scan.revision:return failure(ErrorCode.STALE_REVISION,"skin.preview_revision_changed",scan.revision)
         observed=observation.data if observation.status is ResultStatus.OK else None

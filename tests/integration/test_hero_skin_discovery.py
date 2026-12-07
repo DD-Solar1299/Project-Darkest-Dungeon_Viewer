@@ -26,6 +26,14 @@ def test_skin_discovery_exact_source_candidates_and_refresh(tmp_path):
                 skin=folder/leaf
                 skin.mkdir()
                 (skin/"alpha_portrait_roster.png").write_bytes(png())
+                if leaf=="alpha_A":
+                    for label,version,atlas in (("valid","2.1.27","raw.png\nsize: 1,1\nformat: RGBA8888\n"),
+                        ("mismatch","2.1.27","raw.png\nsize: 2,1\nformat: RGBA8888\n"),
+                        ("missing","2.1.27","texture.png\nsize: 1,1\nformat: RGBA8888\n"),
+                        ("old","2.1.25",None)):
+                        (skin/(label+".skel")).write_bytes(b"\x00\x07"+version.encode())
+                        if atlas is not None:(skin/(label+".atlas")).write_text(atlas,encoding="utf-8")
+                    (skin/"raw.png").write_bytes(png())
             (folder/"anim").mkdir()
             (folder/"anim"/"texture.png").write_bytes(png())
             (root/"heroes"/"alphabet"/"alphabet_B").mkdir(parents=True)
@@ -69,6 +77,19 @@ def test_skin_discovery_exact_source_candidates_and_refresh(tmp_path):
         assert viewed.status is ResultStatus.PARTIAL and viewed.data.image.png==png()
         assert viewed.data.status=="PNG_READY" and viewed.data.preview_kind=="ORIGINAL_CANDIDATE"
         assert run(preview_command(other,other.portrait_ref)).data.image.png==png()
+        def spine(label):
+            file=next(r.ref for r in a.files if r.ref.path.endswith("/"+label+".skel"))
+            value=run(preview_command(a,file)).data
+            assert value.spine is not None and value.image is None and value.runtime_status=="BLOCKED_A03"
+            assert not value.spine.playback_verified
+            return value.spine
+        good=spine("valid")
+        assert good.version=="2.1.27" and good.status=="METADATA_READY" and good.textures[0].status=="SIZE_MATCH"
+        mismatch=spine("mismatch")
+        assert mismatch.status=="INCOMPLETE" and mismatch.textures[0].declared_size==(2,1)
+        assert mismatch.textures[0].actual_size==(1,1) and mismatch.textures[0].status=="SIZE_MISMATCH"
+        assert spine("missing").textures[0].status=="NOT_OBSERVED"
+        assert spine("old").status=="UNSUPPORTED_VERSION" and spine("old").version=="2.1.25"
         assert run(replace(request,skin_candidate_id=uuid4())).status is ResultStatus.ERROR
         assert run(replace(request,skin_image_file=by_source[first.source_id].shared_resources[0].ref)).status is ResultStatus.ERROR
         assert s.execute(request,lambda:True).status is ResultStatus.CANCELLED

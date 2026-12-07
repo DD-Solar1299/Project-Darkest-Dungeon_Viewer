@@ -1,7 +1,7 @@
 """I07 strict role selection and bounded exact PNG read. No renderer or writes."""
-import hashlib,re
+import hashlib,re,struct
 from dd_viewer.backend.io_readonly import read_scope
-from dd_viewer.backend.resources.metadata import png_size,atlas_pages
+from dd_viewer.backend.resources.metadata import png_size,atlas_pages,spine_header_version,inspect_set,ResourceStatus
 from dd_viewer.shared.models.hero_images import HeroImage,HeroImages,MAX_IMAGE_BYTES,MAX_DIMENSION,MAX_PIXELS,observed_roster_default
 from dd_viewer.shared.models.resource_metadata import MetadataStatus
 from dd_viewer.shared.models.identity import RecordRef
@@ -99,3 +99,62 @@ def preview_skin_asset(scope,candidate,file,obs):
         return None,rows,"ATLAS_METADATA_READY","declared page dimensions only; no resolved or assembled texture"
     except (ValueError,OSError,UnicodeError):
         return None,(),"UNAVAILABLE","bounded atlas read or format check failed"
+
+
+def inspect_skin_spine(scope,candidate,file,*,cancelled):
+    """A12 static explicit candidate-local set; reuse I07, not a Spine decoder.
+    Same-stem atlas and exact sibling pages only, no shared or cross-source binding.
+    """
+    from dd_viewer.shared.models.hero_skins import SkinSpineInspection,SkinTextureCheck
+    if candidate.source!=scope.ref or not any(r.ref==file and r.role in ("SKEL","FX_SKEL") for r in candidate.files):
+        raise ValueError("exact skeleton membership required")
+    refs={r.ref.path:r.ref for r in candidate.files if r.ref.source_id==scope.ref.source_id
+        and r.ref.source==scope.ref.source_type}
+    version=None
+    atlas_ref=None
+    checks=[]
+    budget=16*1024*1024
+    def out(status,*notes):
+        return SkinSpineInspection(file,version,atlas_ref,tuple(checks),status,tuple(notes))
+    def read(ref,limit):
+        nonlocal budget
+        if cancelled():raise InterruptedError()
+        if budget<=0:raise ValueError("set byte budget")
+        raw=read_scope(scope,ref,max_bytes=min(limit,budget))
+        if ref.fingerprint is None or hashlib.sha256(raw).hexdigest()!=ref.fingerprint.digest:
+            raise StaleAsset("fingerprint changed")
+        budget-=len(raw)
+        return raw
+    class StaleAsset(ValueError):pass
+    try:
+        skel=read(file,4*1024*1024)
+        version=spine_header_version(skel)
+        if version!="2.1.27":
+            return out("UNSUPPORTED_VERSION","Header observed only; full decode and playback unverified")
+        atlas_ref=refs.get(file.path[:-5]+".atlas") if file.path.endswith(".skel") else None
+        if atlas_ref is None:return out("INCOMPLETE","Same-stem atlas not observed inside candidate; shared binding unverified")
+        atlas=read(atlas_ref,2*1024*1024)
+        pages=atlas_pages(atlas)
+        if len(pages)>128:return out("LIMIT","Atlas page limit")
+        parent=atlas_ref.path.rsplit("/",1)[0]
+        pairs=[]
+        missing=False
+        for page in pages:
+            if cancelled():raise InterruptedError()
+            ref=refs.get(parent+"/"+page.name)
+            checks.append(SkinTextureCheck(page.name,ref,page.size,status="SIBLING_OBSERVED" if ref else "NOT_OBSERVED"))
+            if ref is None:missing=True
+        if missing:return out("INCOMPLETE","Explicit sibling texture not observed; no fallback")
+        for check in checks:pairs.append((check.file,read(check.file,4*1024*1024)))
+        result=inspect_set(file,skel,atlas_ref,atlas,pairs)
+        observations={o.page:o for o in result.texture_observations}
+        checks=[SkinTextureCheck(check.page,check.file,check.declared_size,
+            observations[check.page].actual_size,
+            "SIZE_MATCH" if observations[check.page].size_matches else "SIZE_MISMATCH",
+            tuple(sum(b.status==status for b in observations[check.page].region_bounds)
+                for status in ("IN_BOUNDS","OUT_OF_BOUNDS","UNKNOWN")))
+            if check.page in observations else check for check in checks]
+        return out(result.status.value,*result.diagnostics)
+    except InterruptedError:raise
+    except StaleAsset:return out("STALE","Fingerprint changed; refresh source")
+    except (ValueError,OSError,UnicodeError,struct.error):return out("UNAVAILABLE","Bounded resource read or metadata check rejected")

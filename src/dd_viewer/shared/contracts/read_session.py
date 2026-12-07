@@ -104,7 +104,7 @@ class ReadCommand:
                 or not isinstance(self.skin_image_file,FileRef) or self.skin_image_file.fingerprint is None
                 or self.skin_image_file.absolute_path is not None or self.skin_image_file.source_id!=self.skin_source_id
                 or self.source_types!=(self.skin_image_file.source,) or self.confirmed
-                or not self.skin_image_file.path.casefold().endswith((".png",".atlas"))
+                or not self.skin_image_file.path.casefold().endswith((".png",".atlas",".skel"))
                 or any(v is not None for v in (self.path,self.query,self.source_type,self.token,self.source_id,self.source_revision))):
                 raise ValueError("exact skin image request required")
             self.skin_image_file.require_exact()
