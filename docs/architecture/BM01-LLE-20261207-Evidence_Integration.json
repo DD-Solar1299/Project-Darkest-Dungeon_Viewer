@@ -205,7 +205,7 @@
       "evidence": "01/03/11/17; project.xml TargetBuild=0, PE metadata and bundled tool files only",
       "v1_v2": "A05; RISK-PACKAGE/LOADORDER; MB-12/15/16",
       "v3": "V3-AMM-003/007/016",
-      "v4": "V4-THM-009/012 R002; COM-007/008",
+      "v4": "V4-THM-009 R002; THM-012 R001; COM-007/008 R001",
       "decision": "No execution, install, engine dependency assertion or export proof"
     },
     {
@@ -402,7 +402,7 @@
       "source_file_sha256_reported": "f7ebed1946bdee36d069cfa7a8db0bbbc1c555301159b38ada7018f76b375df2",
       "data_id": "ll_transform_to_parasite_preggy",
       "location": "line:41",
-      "fields": "set_monster_class_id / reset_hp / reset_buffs / clear_initative / queue",
+      "fields": "set_monster_class_id / set_monster_class_reset_hp / set_monster_class_reset_buffs / set_monster_class_clear_initative / queue",
       "purpose_inferred": "다단계 보스·변신 후보",
       "constraints": "실제 필드명·HP·buff·차례·리소스, initative 철자 보존",
       "tags": [
@@ -734,7 +734,8 @@
       "src/dd_viewer/backend/services/common/hero_mechanics.py": "a3822c1365b3e0c5494f799686cbae7eab5b6f3b",
       "src/dd_viewer/backend/relations/policy.py": "821d10e87024d500c1449e7de2ae9f2499bd2b65"
     },
-    "finding": "Current unquoted whitespace token regex consumes 1234.is_user_selected_targets as single non-field token. Independent synthetic lexical probe with same regex reproduced; not a full product test. Normalizer only accepts OK; do not silently normalize ambiguous boundary, do not guess split or use analysis parser implementation. Propose separate T02-04 regression issue, synthetic quoted ID/path/decimal/duplicate/empty/adjacent field cases, raw preservation, old index last-good and parser cache version if changed. No source code modified."
+    "finding": "Current unquoted whitespace token regex consumes 1234.is_user_selected_targets as single non-field token. Independent synthetic lexical probe with same regex reproduced; not a full product test. Normalizer only accepts OK; do not silently normalize ambiguous boundary, do not guess split or use analysis parser implementation. Propose separate T02-04 regression issue, synthetic quoted ID/path/decimal/duplicate/empty/adjacent field cases, raw preservation, old index last-good and parser cache version if changed. No source code modified.",
+    "issue": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/issues/47"
   },
   "BM12_correction": "User explicitly says SFM Video is independent of LLE; previous directory nesting is not dependency/containment. Keep BM12 as special technique target Lore Video, SFM Video separate comparison specimen provenance unverified. BM01 LLE has no .ogv entries in reported inventory; no CM runtime proof.",
   "guard": "All actual product/game tests NOT_RUN; no source assets, Save, native/codec, third-party parser scripts executed or uploaded. No new SDD IDs, no code/main edits, V1 priority. Unknown permission remains OPEN."
