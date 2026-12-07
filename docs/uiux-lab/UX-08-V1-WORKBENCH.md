@@ -57,3 +57,7 @@ CFG01 일반/02 경로/03 언어/04 검색/05 단축키/06 Workspace/07 로그 �
 - [SDD-MOD-BUILDER-001](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)
 - [DOC-001](https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043)
 - [UX-07-07](https://app.notion.com/p/42fc68f5db4c81b68dc4d95b423d0c7d)
+
+## 2026-12-08 — UX-09 검증 보완 (현행 초안)
+
+외부 AI job 고유 식별자와 현재 scope/index/generation/Workspace/revision/자료 version 검증, 범위 변경 검수 무효화 및 정확 XML 대상 확인. 12개 신규 회귀 검사. 기존 57개 검사 기록/HTML 첨부는 역사. [최신 HTML](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/16975a36e3a3b8ddc01cac2642169f306f13ddb7/docs/uiux-lab/v1-workbench.html) · [UX-09 검수 기록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/62bb20ae4323c9bfe8be2fe389b913989e166987/docs/uiux-lab/UX-09-PROTOTYPE-VERIFICATION.md). 제품 검증/시각 승인 아님. 기존 본문과 고정 링크는 해당 작성 시점 이력.
