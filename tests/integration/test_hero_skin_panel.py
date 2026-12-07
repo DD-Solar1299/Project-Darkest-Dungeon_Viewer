@@ -72,16 +72,21 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert all(len(p.files)==2 for p in fx.selection.catalog.providers)
         fx.providers.item(0).setCheckState(Qt.CheckState.Checked)
         assert len(fx.selection.enabled)==1 and not panel.selection.selected_ids
+        assert panel.merge_plan is not None and panel.plan_info.isReadOnly()
+        assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
+        assert not panel.merge_plan.staging_allowed
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
         assert fx.set_inspection.status=="CONFLICT" and not fx.set_inspection.export_allowed
+        assert panel.merge_plan.fx.status=="CONFLICT"
         assert not fx.priority_result.export_allowed and fx.priority_info.isReadOnly()
         fx.providers.setCurrentRow(0)
         fx.priority_input.setValue(1)
         hit=next(r for r in fx.priority_result.paths if r.path=="heroes/alpha/fx/hit.png")
         assert hit.status=="PRIORITY_RESOLVED" and hit.winners[0].provider==fx.providers.item(1).data(256)
         assert fx.set_inspection.status=="UNVERIFIED" and fx.set_inspection.inspected_sets==0
+        assert panel.merge_plan.fx.status=="UNVERIFIED"
         assert fx.set_inspection.unchecked_paths and "FX set inspection: UNVERIFIED" in fx.priority_info.toPlainText()
         assert not panel.selection.selected_ids
         fx.providers.item(1).setCheckState(Qt.CheckState.Unchecked)
@@ -168,10 +173,14 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         fx.providers.item(0).setCheckState(Qt.CheckState.Checked)
         assert len(fx.selection.enabled_ids)==1
         assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
+        assert panel.merge_plan.candidates[0].checked_slot is None and panel.merge_plan.candidates[0].destination_folder is None
+        assert panel.merge_plan.observations and "destination UNKNOWN" in panel.plan_info.toPlainText()
         panel.candidates.setCurrentRow(0)
         panel.exclude_candidate.click()
         assert panel.merge_review.rows[0].review_status=="MANUAL_EXCLUDED"
         assert panel.merge_review.considered==() and panel.selection.selected_ids=={first_id}
+        assert panel.merge_plan.review.considered==() and not panel.merge_plan.observations
+        assert len(panel.merge_plan.fx.priority_result.selection.enabled)==1
         panel.restore_candidate.click()
         assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
         assert not panel.force_candidate.isEnabled()
@@ -227,6 +236,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
+        assert panel.merge_plan is None and not panel.plan_info.toPlainText()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)

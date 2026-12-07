@@ -1,11 +1,12 @@
 """P02 FX provider session selection from the existing A06 scan."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt,Signal
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton,QSpinBox,QHBoxLayout
 from dd_viewer.shared.models.skin_fx import discover_fx,FxSelection,set_fx_enabled
 from dd_viewer.shared.models.skin_fx_priority import FxPriority,set_priority,resolve_fx_priority,MAX_PRIORITY
 from dd_viewer.shared.models.skin_fx_sets import inspect_fx_sets
 
 class SkinFxPanel(QWidget):
+    projection_changed=Signal()
     def __init__(self):
         super().__init__()
         self.selection=None
@@ -80,10 +81,12 @@ class SkinFxPanel(QWidget):
         self.refresh_priority()
         if self.selection is None:
             self.status.setText(self.notice or "No current FX context")
+            self.projection_changed.emit()
             return
         s=self.selection
         self.status.setText(f"{s.catalog.hero_ref.data_id} | r{s.catalog.index_revision} | providers {len(s.catalog.providers)} | enabled requests {len(s.enabled_ids)} | {s.catalog.coverage} | effective / binding / required UNKNOWN | merge BLOCKED. {self.notice}")
         self.show_details(self.providers.currentItem())
+        self.projection_changed.emit()
 
     def changed(self,item):
         if not self.current or self.selection is None:return
