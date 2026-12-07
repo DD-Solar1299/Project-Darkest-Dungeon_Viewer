@@ -165,8 +165,10 @@ class HeroCardDialog(QDialog):
                 button.clicked.connect(self.open_hero_build)
             elif key=='hero.codex':
                 button.clicked.connect(self.open_hero_codex)
+            elif key=='hero.skin':
+                button.clicked.connect(self.open_hero_skin)
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("영웅 뷰어·구성 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer / Build, common detail and isolated Workspace copy. Other destinations pending.")))
+        layout.addWidget(plain(self.t("영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer / Build / Codex / Skins, common detail and isolated Workspace copy. Other destinations pending.")))
         actions=QHBoxLayout()
         self.pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")
@@ -224,6 +226,8 @@ class HeroCardDialog(QDialog):
         self.destinations['hero.build'].setEnabled(bool(ready and build and build.supported and self.shell.hero_build_panel is not None))
         codex=self.shell.state.service.resolve_record(self.item.record_ref,'hero.codex') if self.item.record_ref else None
         self.destinations['hero.codex'].setEnabled(bool(ready and codex and codex.supported and self.shell.hero_codex_panel is not None))
+        skin=self.shell.state.service.resolve_record(self.item.record_ref,'hero.skin') if self.item.record_ref else None
+        self.destinations['hero.skin'].setEnabled(bool(ready and skin and skin.supported and self.shell.hero_skin_panel is not None))
         self.copy.setEnabled(ready and self.shell.workspace_page is not None)
         self.pin.setEnabled(ready and self.shell.favorites is not None)
         self.favorite.setEnabled(ready and self.shell.favorites is not None)
@@ -301,6 +305,13 @@ class HeroCardDialog(QDialog):
         rev=self.context.index_revision
         self.accept()
         self.shell.open_hero_codex(ref,rev)
+
+    def open_hero_skin(self):
+        if not self.destinations["hero.skin"].isEnabled() or self.copy_panel.blocks_close():return
+        ref=self.item.record_ref
+        rev=self.context.index_revision
+        self.accept()
+        self.shell.open_hero_skin(ref,rev)
 
     def open_copy(self):
         if self.copy.isEnabled():

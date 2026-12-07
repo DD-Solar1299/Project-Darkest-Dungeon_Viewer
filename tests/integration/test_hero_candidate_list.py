@@ -83,7 +83,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         return s
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
-    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","hero.settings","favorites"))
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings","favorites"))
     favorites,settings=create_preferences(nav)
     shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
     panel=shell.hero_list_panel
@@ -132,8 +132,8 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert card.destinations["hero.viewer"].isEnabled()
         for key,button in card.destinations.items():
             resolution=nav.resolve_record(ref,key)
-            assert resolution.supported==(key in ("hero.viewer","hero.build","hero.codex")) and resolution.target_ref==ref and resolution.route_id==key
-            assert button.isEnabled()==(key in ("hero.viewer","hero.build","hero.codex"))
+            assert resolution.supported==(key in ("hero.viewer","hero.build","hero.codex","hero.skin")) and resolution.target_ref==ref and resolution.route_id==key
+            assert button.isEnabled()==(key in ("hero.viewer","hero.build","hero.codex","hero.skin"))
         card.background_toggle.setChecked(False)
         assert card.background.isHidden() and card.name.font().bold()
         card.name_toggle.setChecked(False)
@@ -470,6 +470,22 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert codex.text_list.count()==1
         codex.text_search.clear()
         codex.category.setCurrentIndex(0)
+        shell.go_back()
+        drain()
+        assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale
+        action("hero_card_open").click()
+        drain()
+        fresh=panel._card_dialog
+        assert fresh.destinations["hero.skin"].isEnabled()
+        fresh.destinations["hero.skin"].click()
+        drain()
+        skin=shell.hero_skin_panel
+        assert shell.state.active_route=="hero.skin" and skin.report.hero_ref==ref
+        assert skin.candidates.count()==2 and skin.details.isReadOnly()
+        assert skin.report.default_skin_id=="alpha_A"
+        skin.candidates.setCurrentRow(0)
+        assert "SHA-256" in skin.details.toPlainText()
+        assert not skin.merge.isEnabled()
         shell.go_back()
         drain()
         assert shell.state.active_route=="hero.list" and panel.page is page and not panel.stale
