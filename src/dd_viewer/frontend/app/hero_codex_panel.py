@@ -1,6 +1,6 @@
 """P02 static read-only Codex; no filesystem, parser, generated lore or edit actions."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem
+from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem,QStackedWidget
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -126,6 +126,42 @@ class HeroCodexPanel(QWidget):
         self.related_detail.hide()
         related_layout.addWidget(self.related_detail,1)
         self.tabs.addTab(self.related_page,"Related content / More")
+        self.registered_page=QWidget()
+        registered_layout=QVBoxLayout(self.registered_page)
+        self.registered_mode=QComboBox()
+        self.registered_mode.addItem("List","list")
+        self.registered_mode.addItem("Graph","graph")
+        registered_layout.addWidget(self.registered_mode)
+        self.registered_list=QListWidget()
+        from dd_viewer.frontend.app.registered_relation_graph import RegisteredRelationGraph
+        self.registered_graph=RegisteredRelationGraph()
+        self.registered_views=QStackedWidget()
+        self.registered_views.addWidget(self.registered_list)
+        self.registered_views.addWidget(self.registered_graph)
+        registered_layout.addWidget(self.registered_views,1)
+        self.registered_evidence=QPlainTextEdit()
+        self.registered_evidence.setReadOnly(True)
+        registered_layout.addWidget(self.registered_evidence,1)
+        self.registered_open=QPushButton("Inspect exact related hero")
+        self.registered_close=QPushButton("Close detail")
+        row=QHBoxLayout()
+        row.addWidget(self.registered_open)
+        row.addWidget(self.registered_close)
+        registered_layout.addLayout(row)
+        self.registered_detail=QPlainTextEdit()
+        self.registered_detail.setReadOnly(True)
+        self.registered_detail.hide()
+        registered_layout.addWidget(self.registered_detail,1)
+        self.tabs.addTab(self.registered_page,"Registered relations")
+        self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),False)
+        self.registered_ref=None
+        self.registered_lookup=None
+        self.registered_manage=QPushButton("Open Hero Settings — registered relations")
+        self.registered_manage.clicked.connect(lambda:self.shell.open_comic_settings(relations=True))
+        background_layout.addWidget(self.registered_manage)
+        self.registered_note=QLabel()
+        self.registered_note.setTextFormat(Qt.TextFormat.PlainText)
+        background_layout.addWidget(self.registered_note)
         self.coverage=QPlainTextEdit()
         self.coverage.setReadOnly(True)
         self.tabs.addTab(self.coverage,"Coverage / limitations")
@@ -148,6 +184,11 @@ class HeroCodexPanel(QWidget):
         self.related_list.currentItemChanged.connect(self.show_related)
         self.related_open.clicked.connect(self.inspect_related)
         self.related_close.clicked.connect(self.close_related)
+        self.registered_mode.currentIndexChanged.connect(self.registered_views.setCurrentIndex)
+        self.registered_graph.relation_selected.connect(self.select_registered_id)
+        self.registered_list.currentItemChanged.connect(self.show_registered)
+        self.registered_open.clicked.connect(self.inspect_registered)
+        self.registered_close.clicked.connect(self.close_registered)
         bridge.event.connect(self.update_buttons)
         bridge.completed.connect(self.completed)
         self.translate()
@@ -169,7 +210,9 @@ class HeroCodexPanel(QWidget):
         self.active=route=="hero.codex"
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
-        if self.active:self.refresh_comic()
+        if self.active:
+            self.refresh_comic()
+            self.refresh_registered()
         self.update_buttons()
 
     def conditions(self):
@@ -186,6 +229,14 @@ class HeroCodexPanel(QWidget):
         self.message=reason
         self.overview.clear()
         self.comic_note.clear()
+        self.registered_note.clear()
+        self.registered_lookup=None
+        self.registered_graph.present(None)
+        self.registered_mode.setCurrentIndex(0)
+        self.registered_list.clear()
+        self.registered_evidence.clear()
+        self.close_registered()
+        self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),False)
         self.coverage.clear()
         self.content_pane.clear()
         self.content_detail.clear()
@@ -211,6 +262,14 @@ class HeroCodexPanel(QWidget):
         self.text_search.setEnabled(ready and self.snapshot is not None and not self.stale)
         self.category.setEnabled(self.text_search.isEnabled())
         self.comic_manage.setEnabled(self.text_search.isEnabled() and getattr(self.shell,'hero_comic_settings_panel',None) is not None)
+        self.registered_manage.setEnabled(self.comic_manage.isEnabled())
+        self.registered_list.setEnabled(self.text_search.isEnabled())
+        self.registered_graph.setEnabled(self.text_search.isEnabled())
+        self.registered_mode.setEnabled(self.text_search.isEnabled())
+        item=self.registered_list.currentItem()
+        entry=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        self.registered_open.setEnabled(self.text_search.isEnabled() and entry is not None and entry.selected_revision_status=="EXACT_SELECTED_REVISION")
+        self.registered_close.setEnabled(self.task_id is None and not self.registered_detail.isHidden())
         self.content_choices.setEnabled(self.text_search.isEnabled())
         self.content_open.setEnabled(self.text_search.isEnabled() and self.content_choices.currentData() is not None)
         related_ready=self.text_search.isEnabled() and self.snapshot.related_content is not None
@@ -311,13 +370,105 @@ class HeroCodexPanel(QWidget):
             source_types=(entry.ref.source,)),"related")
         self.update_buttons()
 
+    def close_registered(self):
+        self.registered_ref=None
+        self.registered_detail.clear()
+        self.registered_detail.hide()
+        self.update_buttons()
+
+    def select_registered_id(self,rid):
+        if not self.registered_list.isEnabled():return
+        for i in range(self.registered_list.count()):
+            item=self.registered_list.item(i)
+            if item.data(Qt.ItemDataRole.UserRole).record.relation_id==rid:
+                self.registered_list.setCurrentItem(item)
+                return
+
+    def show_registered(self,item,*_):
+        self.registered_graph.select_id(item.data(Qt.ItemDataRole.UserRole).record.relation_id if item is not None else None)
+        self.close_registered()
+        self.registered_evidence.clear()
+        if item is not None:
+            from dd_viewer.frontend.app.registered_relation_editor import relation_text
+            self.registered_evidence.setPlainText(relation_text(item.data(Qt.ItemDataRole.UserRole)))
+        self.update_buttons()
+
+    def refresh_registered(self):
+        from dd_viewer.shared.models.registered_hero_relations import RegisteredRelationLookup
+        previous=self.registered_list.currentItem()
+        old_id=previous.data(Qt.ItemDataRole.UserRole).record.relation_id if previous is not None else None
+        self.registered_graph.present(None)
+        self.registered_lookup=None
+        self.registered_list.clear()
+        self.registered_evidence.clear()
+        self.close_registered()
+        self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),False)
+        self.registered_note.clear()
+        if self.snapshot is None or self.stale:return
+        service=self.shell.settings_service
+        if service is None or not hasattr(service,"relation_lookup"):
+            self.registered_note.setText("Registered relation lookup unavailable")
+            return
+        result=service.relation_lookup(self.snapshot.hero_ref)
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,RegisteredRelationLookup) or result.data.hero_ref!=self.snapshot.hero_ref:
+            self.registered_note.setText("Registered relation lookup failed")
+            return
+        self.registered_lookup=result.data
+        self.registered_graph.present(result.data)
+        self.registered_note.setText(f"Registered relation status: {result.data.status} | session only")
+        for entry in result.data.items:
+            item=QListWidgetItem(f"{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}")
+            item.setData(Qt.ItemDataRole.UserRole,entry)
+            self.registered_list.addItem(item)
+            if entry.record.relation_id==old_id:self.registered_list.setCurrentItem(item)
+        if not result.data.items:self.registered_mode.setCurrentIndex(0)
+        self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),bool(result.data.items))
+        self.update_buttons()
+
+    def inspect_registered(self):
+        if not self.registered_open.isEnabled():return
+        entry=self.registered_list.currentItem().data(Qt.ItemDataRole.UserRole)
+        # Recheck the user library before resolving the exact current game record.
+        result=self.shell.settings_service.relation_lookup(self.snapshot.hero_ref)
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or result.data!=self.registered_lookup:
+            self.refresh_registered()
+            self.message="Relation changed; reselect"
+            self.update_buttons()
+            return
+        self.registered_ref=entry.other_endpoint
+        self.registered_detail.setPlainText("Checking exact related hero")
+        self.registered_detail.show()
+        self.submit(ReadCommand(R.DETAIL,record_ref=self.registered_ref,expected_index_revision=self.snapshot.index_revision,
+            source_types=(self.registered_ref.source,)),"registered")
+
     def completed(self,event,result):
         if event.task.operation_id!=self.task_id:
+            settings=getattr(self.shell,"hero_comic_settings_panel",None)
+            if (settings is not None and event.task.operation_id==settings.task_id and self.snapshot is not None and
+                result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.revision is not None and
+                result.revision.index_revision==self.snapshot.index_revision):return
             if self.page is not None or self.snapshot is not None:self.invalidate("Other task completed; reload")
             return
         op=self.operation
         self.task_id=None
         self.operation=None
+        if op=="registered" and self.active and self.snapshot is not None and not self.stale and self.requested==self.conditions():
+            valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
+                and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
+                and result.data.record.ref==self.registered_ref and not result.data.record.metadata["stale"])
+            if valid:
+                from dd_viewer.frontend.app.registered_relation_editor import ref_label
+                self.registered_detail.setPlainText(ref_label(self.registered_ref)+"\n"+
+                    "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
+                self.message="Exact related hero (read-only)"
+            else:
+                self.registered_detail.setPlainText(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.message="Registered relation destination unavailable; selection retained"
+                if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
+                    self.stale=True
+                    self.picker_stale=True
+            self.update_buttons()
+            return
         if op=="related" and self.active and self.requested==self.conditions() and self.snapshot is not None and not self.stale:
             valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
                 and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
@@ -393,10 +544,11 @@ class HeroCodexPanel(QWidget):
         lines.extend(("Background: "+v.background_status,"Journal: "+v.journal_status,"No generated lore or default hero relationship."))
         self.overview.setPlainText("\n".join(lines))
         self.refresh_comic()
+        self.refresh_registered()
         self.coverage.setPlainText("\n".join((f"Text: {v.text_status} | truncated {v.truncated}",
             "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
             "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Native comic mapping: "+v.comic_status,
-            "Registered relationships: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
+            "Native relationship mapping: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")
         content=[]

@@ -4,7 +4,7 @@ No native import, external path, rendering, persistent storage, or full editor.
 """
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
-    QPushButton,QPlainTextEdit,QListWidget,QMessageBox)
+    QPushButton,QPlainTextEdit,QListWidget,QMessageBox,QTabWidget)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -43,21 +43,24 @@ class HeroComicSettingsPanel(QWidget):
         self.search.setMaxLength(256)
         self.source=QComboBox()
         self.source.addItem("All sources",None)
-        for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind)
+        for kind in SOURCE_TYPES:self.source.addItem(kind.value,kind.value)
         self.load=QPushButton("Load heroes")
         self.next=QPushButton("Next")
         self.heroes=QComboBox()
         self.select=QPushButton("Open exact hero")
         for w in (self.search,self.source,self.load,self.next,self.heroes,self.select):picker.addWidget(w)
         layout.addLayout(picker)
+        self.sections=QTabWidget()
+        comic_page=QWidget()
+        comic_layout=QVBoxLayout(comic_page)
         self.status=QLabel()
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
-        layout.addWidget(self.status)
+        comic_layout.addWidget(self.status)
         self.records=QComboBox()
-        layout.addWidget(self.records)
+        comic_layout.addWidget(self.records)
         self.pages=QListWidget()
-        layout.addWidget(self.pages,1)
+        comic_layout.addWidget(self.pages,1)
         row=QHBoxLayout()
         self.add=QPushButton("Import / register")
         self.replace=QPushButton("Replace")
@@ -65,10 +68,15 @@ class HeroComicSettingsPanel(QWidget):
         self.down=QPushButton("Move page down")
         self.delete=QPushButton("Delete staged copy")
         for w in (self.add,self.replace,self.up,self.down,self.delete):row.addWidget(w)
-        layout.addLayout(row)
+        comic_layout.addLayout(row)
         self.details=QPlainTextEdit()
         self.details.setReadOnly(True)
-        layout.addWidget(self.details,1)
+        comic_layout.addWidget(self.details,1)
+        self.sections.addTab(comic_page,"Background comic")
+        from dd_viewer.frontend.app.registered_relation_editor import RegisteredRelationEditor
+        self.relation_editor=RegisteredRelationEditor(self,service)
+        self.sections.addTab(self.relation_editor,"Registered relations")
+        layout.addWidget(self.sections,1)
         self.load.clicked.connect(lambda:self.load_choices(None))
         self.next.clicked.connect(lambda:self.load_choices(self.page.next_cursor if self.page else None))
         self.select.clicked.connect(self.select_hero)
@@ -95,8 +103,8 @@ class HeroComicSettingsPanel(QWidget):
 
     def translate(self):
         self.heading.setText(self.shell.tr_pair(
-            "영웅 설정 — 배경 만화 후보 관리 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
-            "Hero Settings — background comic candidates (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated."))
+            "영웅 설정 — 배경 만화 및 사용자 등록 관계 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
+            "Hero Settings — background comic and registered relations (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated."))
         self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
         self.update_buttons()
@@ -105,7 +113,9 @@ class HeroComicSettingsPanel(QWidget):
         self.active=route=="hero.settings"
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
-        if self.active and self.hero_ref is not None:self.refresh()
+        if self.active and self.hero_ref is not None:
+            self.refresh()
+            self.relation_editor.refresh()
         self.update_buttons()
 
     def invalidate_picker(self,*_):
@@ -120,6 +130,7 @@ class HeroComicSettingsPanel(QWidget):
         self.pages.clear()
         self.details.clear()
         self.status.setText(reason)
+        self.relation_editor.clear()
         self.update_buttons()
 
     def accept_context(self,ref,revision):
@@ -127,6 +138,7 @@ class HeroComicSettingsPanel(QWidget):
         self.hero_ref=ref
         self.index_revision=revision
         self.refresh()
+        self.relation_editor.refresh()
 
     def submit(self,command,operation):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
@@ -141,7 +153,7 @@ class HeroComicSettingsPanel(QWidget):
 
     def load_choices(self,cursor):
         if not self.load.isEnabled():return
-        types=SOURCE_TYPES if self.source.currentData() is None else (self.source.currentData(),)
+        types=SOURCE_TYPES if self.source.currentData() is None else tuple(s for s in SOURCE_TYPES if s.value==self.source.currentData())
         self.page_current=False
         self.clear_context()
         self.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.language(),text=self.search.text(),page_request=PageRequest(24,cursor)),source_types=types),"list")
@@ -163,6 +175,14 @@ class HeroComicSettingsPanel(QWidget):
         operation=self.operation
         self.task_id=None
         self.operation=None
+        if operation in ("relation_targets","relation_check") and self.active and self.requested==self.conditions() and self.hero_ref is not None:
+            observed=result.revision.index_revision if result.revision is not None else None
+            if observed is not None and observed!=self.index_revision:
+                self.page_current=False
+                self.clear_context("Index revision changed — reload exact hero")
+            else:self.relation_editor.completed(operation,result)
+            self.update_buttons()
+            return
         if not self.active or self.requested!=self.conditions() or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             self.clear_context(result.errors[0].message_key if result.errors else "Cancelled / unavailable")
             return
@@ -234,6 +254,7 @@ class HeroComicSettingsPanel(QWidget):
         self.up.setEnabled(mutable and i>0)
         self.down.setEnabled(mutable and 0<=i<self.pages.count()-1)
         self.delete.setEnabled(mutable)
+        if hasattr(self,'relation_editor'):self.relation_editor.update_buttons()
         for w in (self.add,self.replace):
             w.setEnabled(False)
             w.setToolTip("Trusted ingestion and native format verification are not implemented")
