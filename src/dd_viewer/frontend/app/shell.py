@@ -210,6 +210,7 @@ class AppShell(QMainWindow):
         self.hero_build_panel=None
         self.hero_codex_panel=None
         self.hero_comic_settings_panel=None
+        self.hero_skin_panel=None
         if self.favorites is not None and self.settings_service is not None:
             self.preference_panel=PreferencesPanel(self,self.favorites,self.settings_service)
             self.page_layout.addWidget(self.preference_panel)
@@ -235,6 +236,10 @@ class AppShell(QMainWindow):
             from dd_viewer.frontend.app.hero_codex_panel import HeroCodexPanel
             self.hero_codex_panel=HeroCodexPanel(self,bridge)
             self.page_layout.addWidget(self.hero_codex_panel)
+        if bridge is not None and navigation.resolve_menu('hero.skin').supported:
+            from dd_viewer.frontend.app.hero_skin_panel import HeroSkinPanel
+            self.hero_skin_panel=HeroSkinPanel(self,bridge)
+            self.page_layout.addWidget(self.hero_skin_panel)
         if bridge is not None and settings_service is not None and navigation.resolve_menu('hero.settings').supported:
             from dd_viewer.frontend.app.hero_comic_settings_panel import HeroComicSettingsPanel
             self.hero_comic_settings_panel=HeroComicSettingsPanel(self,bridge,settings_service)
@@ -427,6 +432,9 @@ class AppShell(QMainWindow):
         if self.hero_codex_panel is not None:
             self.hero_codex_panel.translate()
             self.hero_codex_panel.show_route(self.state.active_route)
+        if self.hero_skin_panel is not None:
+            self.hero_skin_panel.translate()
+            self.hero_skin_panel.show_route(self.state.active_route)
         if self.hero_comic_settings_panel is not None:
             self.hero_comic_settings_panel.translate()
             self.hero_comic_settings_panel.show_route(self.state.active_route)
@@ -533,6 +541,15 @@ class AppShell(QMainWindow):
         if not resolution.supported:return resolution
         result=self.open_route("hero.viewer")
         if result.supported:self.hero_viewer_panel.open_exact(snapshot.hero_ref,snapshot.index_revision,build=snapshot)
+        return result
+
+    def open_hero_skin(self,ref,index_revision,names=()):
+        resolution=self.state.service.resolve_record(ref,"hero.skin")
+        if not resolution.supported:return resolution
+        if self.hero_skin_panel is None or not self.bridge.accepting or self.hero_skin_panel.task_id is not None:
+            return RouteResolution("hero.skin",False,"skin_unavailable")
+        result=self.open_route("hero.skin")
+        if result.supported:self.hero_skin_panel.open_exact(ref,index_revision,names)
         return result
 
     def open_hero_codex(self,ref,index_revision):

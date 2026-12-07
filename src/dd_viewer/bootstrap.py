@@ -105,7 +105,7 @@ def main(argv=None):
         protected.append(Path(local)/"DDViewer")
     diagnostics=create_diagnostics()
     bridge=TaskBridge(lambda:create_read_session(protected_roots=tuple(protected)),diagnostics=diagnostics)
-    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','hero.list','hero.viewer','hero.build','hero.codex','hero.settings'))
+    navigation=RouteRegistry(enabled_routes=(*READ_ROUTES,'favorites','hero.list','hero.viewer','hero.build','hero.codex','hero.skin','hero.settings'))
     ui_language='koreana' if QLocale.system().language()==QLocale.Language.Korean else 'english'
     favorites,settings=create_preferences(navigation,ui_language=ui_language)
     window=AppShell(navigation,app_version,bridge,favorites=favorites,settings_service=settings)

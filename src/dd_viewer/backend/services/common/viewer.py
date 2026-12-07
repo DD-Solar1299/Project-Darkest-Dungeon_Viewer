@@ -257,6 +257,51 @@ class ViewerService:
         return Result(ResultStatus.PARTIAL,StaticHeroViewer(detail,projection,status,art_raw,files,complete,images,skills=tuple(skills),mechanics=mechanics),
             warnings=(*base.warnings,warning),revision=revision,verification=Verification.UNVERIFIED)
 
+    def get_hero_skins(self,ref,*,allowed_sources,scan_sources,ready_sources,expected_index_revision,cancelled=lambda:False):
+        """Read-only HS-01 inventory foundation. No runtime, effective files or merge approval."""
+        from dd_viewer.backend.services.common.skin_discovery import inspect_skin_candidates
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        if ref.entity_type!="hero_class" or ref.source_id not in ready_sources:
+            return failure(ErrorCode.STALE_REVISION,"skin.hero_source_not_current")
+        base=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
+        if base.status is ResultStatus.ERROR:return base
+        if base.status is not ResultStatus.OK or base.data.ref!=ref or base.data.metadata["stale"] or len(base.data.related_files)!=1:
+            return failure(ErrorCode.STALE_REVISION,"skin.hero_stale",base.revision)
+        try:
+            report=inspect_skin_candidates(self._index,base.data,scan_sources,ready_sources,base.revision.index_revision,cancelled)
+        except InterruptedError:return Result(ResultStatus.CANCELLED)
+        except ValueError:return failure(ErrorCode.STALE_REVISION,"skin.inventory_stale",base.revision)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.effective_scope_and_compatibility_unverified")
+        return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=base.revision,verification=Verification.UNVERIFIED)
+
+    def get_skin_preview(self,ref,*,scope,ready_sources,candidate_id,file,expected_index_revision,cancelled=lambda:False):
+        """Reconstruct candidate from trusted current A04 inventory; never trust caller file membership."""
+        from dd_viewer.shared.models.hero_skins import SkinPreview
+        if self._resources is None:return failure(ErrorCode.UNSUPPORTED,"skin.preview_unconfigured")
+        scan=self.get_hero_skins(ref,allowed_sources=ready_sources,scan_sources=(scope.ref,),
+            ready_sources=ready_sources,expected_index_revision=expected_index_revision,cancelled=cancelled)
+        if scan.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return scan
+        candidate=next((c for c in scan.data.candidates if c.candidate_id==candidate_id),None)
+        if candidate is None or candidate.source!=scope.ref or not any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL") for r in candidate.files):
+            return failure(ErrorCode.ACCESS_DENIED,"skin.preview_file_not_in_candidate",scan.revision)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        if file.path.casefold().endswith(".skel"):
+            try:spine=self._resources.inspect_skin_spine(scope,candidate,file,cancelled=cancelled)
+            except InterruptedError:return Result(ResultStatus.CANCELLED)
+            if cancelled():return Result(ResultStatus.CANCELLED)
+            report=SkinPreview(ref,scan.revision.index_revision,candidate_id,scope.ref,file,
+                spine.status,reason="Static skeleton/atlas/texture inspection; no playback",spine=spine)
+            warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.spine_runtime_blocked")
+            return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=scan.revision,verification=Verification.UNVERIFIED)
+        observation=self._index.resource_observation(file)
+        if observation.revision!=scan.revision:return failure(ErrorCode.STALE_REVISION,"skin.preview_revision_changed",scan.revision)
+        observed=observation.data if observation.status is ResultStatus.OK else None
+        asset,pages,status,reason=self._resources.preview_skin_asset(scope,candidate,file,observed)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        report=SkinPreview(ref,scan.revision.index_revision,candidate_id,scope.ref,file,status,asset,pages,reason)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.preview_static_only")
+        return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=scan.revision,verification=Verification.UNVERIFIED)
+
     def get_hero_codex(self,ref,*,allowed_sources,expected_index_revision,language,reference,cancelled=lambda:False):
         from dd_viewer.shared.models.hero_codex import HeroCodex,CodexKeyClaim
         base=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,

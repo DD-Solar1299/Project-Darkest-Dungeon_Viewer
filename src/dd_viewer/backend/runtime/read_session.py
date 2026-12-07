@@ -5,7 +5,7 @@ registration/index call. The fixed refresh handler consumes A04. No disk storage
 from dataclasses import replace
 from pathlib import Path
 from uuid import uuid4
-from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate
+from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,SourceRow,CandidateView,SourceUpdate,SOURCE_TYPES
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent
@@ -146,6 +146,29 @@ class LocalReadSession:
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)
+            if op is ReadOperation.HERO_SKIN_IMAGE:
+                if self._viewer is None:return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES
+                    and s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=="READY")
+                ready=tuple(s.ref.source_id for s in scopes)
+                scope=next((s for s in scopes if s.ref.source_id==command.skin_source_id
+                    and s.ref.source_type in command.source_types),None)
+                if scope is None:return problem(ErrorCode.ACCESS_DENIED,"skin.preview_source_unavailable")
+                result=self._viewer.get_skin_preview(command.record_ref,scope=scope,ready_sources=ready,
+                    candidate_id=command.skin_candidate_id,file=command.skin_image_file,
+                    expected_index_revision=command.expected_index_revision,cancelled=cancelled)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op is ReadOperation.HERO_SKINS:
+                if self._viewer is None:return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
+                all_scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES)
+                ready=tuple(s.ref.source_id for s in all_scopes if s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=="READY")
+                sources=tuple(s.ref for s in all_scopes if s.ref.source_type in command.source_types and
+                    (command.skin_source_id is None or s.ref.source_id==command.skin_source_id))
+                if command.skin_source_id is not None and not sources:
+                    return problem(ErrorCode.NOT_FOUND,"skin.source_not_registered_in_scope")
+                result=self._viewer.get_hero_skins(command.record_ref,allowed_sources=ready,scan_sources=sources,ready_sources=ready,
+                    expected_index_revision=command.expected_index_revision,cancelled=cancelled)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
                 if self._viewer is None:
                     return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
