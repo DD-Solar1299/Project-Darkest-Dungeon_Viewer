@@ -21,6 +21,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         skin.mkdir(parents=True)
         if name!="skin":(folder/"alpha.info.darkest").write_text("id_index: .index 0",encoding="utf-8")
         (skin/"alpha_portrait_roster.png").write_bytes(image)
+        (skin/"raw.png").write_bytes(image)
+        (skin/"raw.atlas").write_text("raw.png\nsize: 1,1\nformat: RGBA8888\n",encoding="utf-8")
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -63,6 +65,23 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.scan_scope.count()==8
         from PySide6.QtCore import Qt
         ids={c.candidate_id for c in report.candidates}
+        assert not panel.selection.selected_ids
+        panel.preview_tabs.setCurrentIndex(1)
+        assert panel.preview_load.isEnabled()
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.status=="PNG_READY"
+        assert not panel.preview_label.pixmap().isNull() and panel.preview_info.isReadOnly()
+        assert not panel.selection.selected_ids
+        atlas=next(i for i in range(panel.preview_files.count()) if panel.preview_files.itemText(i).endswith(".atlas"))
+        panel.preview_files.setCurrentIndex(atlas)
+        assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
+        panel.preview_load.click()
+        drain()
+        assert panel.preview_result.status=="ATLAS_METADATA_READY"
+        assert "EXACT_SIBLING_PATH_OBSERVED" in panel.preview_info.toPlainText()
+        panel.candidates.setCurrentRow(0)
+        assert panel.preview_result is None and panel.preview_label.pixmap().isNull()
         assert not panel.selection.selected_ids
         first_item=panel.candidates.item(0)
         first_id=first_item.data(256).candidate_id
@@ -124,7 +143,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
-        assert not panel.details.toPlainText() and not panel.selection.selected_ids
+        assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
     finally:
         drain()

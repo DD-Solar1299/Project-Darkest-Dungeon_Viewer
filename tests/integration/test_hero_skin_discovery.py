@@ -57,6 +57,27 @@ def test_skin_discovery_exact_source_candidates_and_refresh(tmp_path):
         assert by_source[second.source_id].candidates[0].association=="HERO_ID_PATH_CANDIDATE"
         assert by_source[second.source_id].candidates[0].effective_files_status=="UNVERIFIED_MANIFEST_OR_RULES"
         assert report.default_skin_id=="alpha_A"
+        from uuid import uuid4
+        a=next(c for c in report.candidates if c.observed_default)
+        other=by_source[second.source_id].candidates[0]
+        def preview_command(candidate,file):
+            return ReadCommand(R.HERO_SKIN_IMAGE,record_ref=hero,expected_index_revision=p.index_revision,
+                source_types=(candidate.source.source_type,),skin_source_id=candidate.source.source_id,
+                skin_candidate_id=candidate.candidate_id,skin_image_file=file)
+        request=preview_command(a,a.portrait_ref)
+        viewed=run(request)
+        assert viewed.status is ResultStatus.PARTIAL and viewed.data.image.png==png()
+        assert viewed.data.status=="PNG_READY" and viewed.data.preview_kind=="ORIGINAL_CANDIDATE"
+        assert run(preview_command(other,other.portrait_ref)).data.image.png==png()
+        assert run(replace(request,skin_candidate_id=uuid4())).status is ResultStatus.ERROR
+        assert run(replace(request,skin_image_file=by_source[first.source_id].shared_resources[0].ref)).status is ResultStatus.ERROR
+        assert s.execute(request,lambda:True).status is ResultStatus.CANCELLED
+        path=folder/"alpha_A"/"alpha_portrait_roster.png"
+        original=path.read_bytes()
+        path.write_bytes(original+b"changed")
+        stale=run(request)
+        assert stale.data.status=="STALE" and stale.data.image.png is None
+        path.write_bytes(original)
         detail=run(ReadCommand(R.HERO_DETAIL,record_ref=hero,expected_index_revision=p.index_revision,hero_language="english",source_types=(hero.source,))).data
         assert detail.images.default_skin_id==report.default_skin_id
         assert sum(c.observed_default for c in report.candidates)==1
@@ -68,6 +89,7 @@ def test_skin_discovery_exact_source_candidates_and_refresh(tmp_path):
         assert before==png()
         assert run(ReadCommand(R.REFRESH,source_id=first.source_id,source_revision=first.source_revision,confirmed=True)).status is ResultStatus.OK
         assert run(command).status is ResultStatus.ERROR
+        assert run(request).status is ResultStatus.ERROR
         p=page()
         fresh=next(x.record_ref for x in p.items if x.record_ref and x.record_ref.source_id==first.source_id)
         after=run(replace(command,record_ref=fresh,expected_index_revision=p.index_revision)).data

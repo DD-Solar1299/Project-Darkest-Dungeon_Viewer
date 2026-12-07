@@ -1,12 +1,13 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
-    QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter)
+    QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget)
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
-from dd_viewer.shared.models.hero_skins import SkinScanResult
+from dd_viewer.shared.models.hero_skins import SkinScanResult,SkinPreview
+from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -108,7 +109,28 @@ class HeroSkinPanel(QWidget):
         split.addWidget(self.candidates)
         self.details=QPlainTextEdit()
         self.details.setReadOnly(True)
-        split.addWidget(self.details)
+        self.preview_expected=None
+        self.preview_result=None
+        self.preview_candidate=None
+        self.preview_tabs=QTabWidget()
+        self.preview_tabs.addTab(self.details,"Details")
+        preview_page=QWidget()
+        preview_layout=QVBoxLayout(preview_page)
+        self.preview_files=QComboBox()
+        self.preview_load=QPushButton("Load exact image / atlas")
+        preview_layout.addWidget(self.preview_files)
+        preview_layout.addWidget(self.preview_load)
+        self.preview_label=QLabel()
+        self.preview_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.preview_label.setMinimumHeight(150)
+        self.preview_label.setWordWrap(True)
+        preview_layout.addWidget(self.preview_label,1)
+        self.preview_info=QPlainTextEdit()
+        self.preview_info.setReadOnly(True)
+        preview_layout.addWidget(self.preview_info,1)
+        self.preview_tabs.addTab(preview_page,"Original preview")
+        split.addWidget(self.preview_tabs)
         split.setSizes([360,480])
         layout.addWidget(split,1)
         self.merge=QPushButton()
@@ -126,6 +148,8 @@ class HeroSkinPanel(QWidget):
         self.cancel.clicked.connect(lambda:self.bridge.cancel(self.task_id))
         self.candidates.currentItemChanged.connect(self.show_candidate)
         self.candidates.itemChanged.connect(self.check_changed)
+        self.preview_files.currentIndexChanged.connect(self.preview_file_changed)
+        self.preview_load.clicked.connect(self.load_preview)
         self.candidate_search.textChanged.connect(self.render_candidates)
         for widget in (self.sort,self.direction,self.filter_source,self.filter_compatibility,self.filter_selected,self.filter_issue):
             widget.currentIndexChanged.connect(self.render_candidates)
@@ -164,6 +188,7 @@ class HeroSkinPanel(QWidget):
         self.scan.setText(self.t("후보 다시 조회","Reload candidates"))
         self.cancel.setText(self.t("취소","Cancel"))
         self.merge.setText(self.t("병합 — 검증 전 비활성","Merge — gated"))
+        self.preview_load.setText(self.t("정확한 이미지 / Atlas 조회","Load exact image / atlas"))
         self.candidate_search.setPlaceholderText(self.t("스킨·영웅·출처 ID 검색","Skin / hero / source ID"))
         self.reset_filters.setText(self.t("조건 초기화","Reset filters"))
         self.select_visible.setText(self.t("검색 결과 선택","Select results"))
@@ -190,6 +215,7 @@ class HeroSkinPanel(QWidget):
         self.report=None
         self.selection.suspend()
         self.visible_candidates=()
+        self.reset_preview(None)
         self.candidates.clear()
         self.details.clear()
         self.update_counts()
@@ -231,7 +257,7 @@ class HeroSkinPanel(QWidget):
             return
         self.operation=operation
         self.requested=requested
-        self.status.setText("Loading committed inventory" if operation=="scan" else "Loading hero choices")
+        self.status.setText("Loading committed inventory" if operation=="scan" else "Loading exact original preview" if operation=="preview" else "Loading hero choices")
         self.update_buttons()
 
     def load_choices(self,cursor):
@@ -278,6 +304,10 @@ class HeroSkinPanel(QWidget):
         operation=self.operation
         self.task_id=None
         self.operation=None
+        if operation=="preview":
+            self.complete_preview(result)
+            self.update_buttons()
+            return
         if not self.active or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             self.invalidate(result.errors[0].message_key if result.errors else "Cancelled / unavailable")
             return
@@ -417,9 +447,11 @@ class HeroSkinPanel(QWidget):
 
     def show_candidate(self,item,*_):
         self.details.clear()
-        if item is None or self.report is None:return
-        candidate=item.data(Qt.ItemDataRole.UserRole)
-        if candidate not in self.report.candidates:return
+        candidate=item.data(Qt.ItemDataRole.UserRole) if item is not None and self.report is not None else None
+        if candidate is None or candidate not in self.report.candidates:
+            self.reset_preview(None)
+            return
+        if self.preview_candidate!=candidate:self.reset_preview(candidate)
         row=next(s for s in self.report.sources if s.source==candidate.source)
         lines=[f"Candidate: {candidate.candidate_id}",f"Hero: {candidate.target_hero.data_id} | {candidate.target_hero.record_id}",
             f"Source: {candidate.source.source_type.value} | {candidate.source.source_id} | {candidate.source.mod_id or 'ID unavailable'}",
@@ -436,6 +468,74 @@ class HeroSkinPanel(QWidget):
             lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
         self.details.setPlainText("\n".join(lines))
 
+    def clear_preview_result(self,message):
+        self.preview_result=None
+        self.preview_label.clear()
+        self.preview_label.setText(message)
+        self.preview_info.clear()
+
+    def reset_preview(self,candidate):
+        self.preview_candidate=candidate
+        self.preview_expected=None
+        self.preview_files.blockSignals(True)
+        self.preview_files.clear()
+        self.preview_files.addItem("Select original PNG / Atlas",None)
+        if candidate is not None:
+            files=tuple(r.ref for r in candidate.files if r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS"))
+            for file in files:self.preview_files.addItem(file.path,file)
+            if candidate.portrait_ref is not None and candidate.portrait_ref in files:
+                self.preview_files.setCurrentIndex(files.index(candidate.portrait_ref)+1)
+        self.preview_files.blockSignals(False)
+        self.clear_preview_result("No original image loaded" if candidate is not None and candidate.portrait_ref is not None else "Portrait not observed — no substitute image")
+        self.update_buttons()
+
+    def preview_file_changed(self,*_):
+        self.preview_expected=None
+        self.clear_preview_result("Load selected original asset")
+        self.update_buttons()
+
+    def load_preview(self):
+        if not self.preview_load.isEnabled():return
+        candidate=self.preview_candidate
+        file=self.preview_files.currentData()
+        self.clear_preview_result("Loading exact original asset")
+        self.preview_expected=(self.hero_ref,self.index_revision,candidate.candidate_id,candidate.source,file)
+        self.submit(ReadCommand(R.HERO_SKIN_IMAGE,record_ref=self.hero_ref,expected_index_revision=self.index_revision,
+            source_types=(candidate.source.source_type,),skin_source_id=candidate.source.source_id,
+            skin_candidate_id=candidate.candidate_id,skin_image_file=file),"preview",self.conditions())
+
+    def complete_preview(self,result):
+        expected=self.preview_expected
+        self.preview_expected=None
+        if not self.active or self.report is None or expected is None or self.preview_candidate is None or self.requested!=self.conditions():
+            self.clear_preview_result("Preview cancelled or context changed")
+            return
+        if result.revision is not None and result.revision.index_revision!=self.index_revision:
+            self.invalidate("Preview index revision changed; reload")
+            return
+        if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,SkinPreview):
+            reason=result.errors[0].message_key if result.errors else "Preview cancelled / unavailable"
+            self.clear_preview_result(reason)
+            self.status.setText(reason)
+            return
+        p=result.data
+        if (result.revision is None or (p.hero_ref,p.index_revision,p.candidate_id,p.source,p.file)!=expected
+            or self.preview_candidate.candidate_id!=p.candidate_id or self.preview_files.currentData()!=p.file
+            or p.preview_kind!="ORIGINAL_CANDIDATE" or (p.image is not None and p.image.ref!=p.file)):
+            self.clear_preview_result("Preview response mismatch")
+            return
+        self.preview_result=p
+        pixmap=preview(p.image,480,300)
+        self.preview_label.clear()
+        if pixmap is not None:self.preview_label.setPixmap(pixmap)
+        else:self.preview_label.setText("PNG decode rejected" if p.status=="PNG_READY" else p.status)
+        lines=[f"Original candidate | {p.source.source_type.value} | {p.source.source_id}",p.file.path,
+            "SHA-256 "+p.file.fingerprint.digest,p.status,p.reason,"Raw asset, not assembled Spine image; merge remains blocked."]
+        if p.image is not None and p.image.dimensions:lines.append(f"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}")
+        for name,size,status in p.atlas_pages:lines.append(f"Declared page {name} | {size[0]} × {size[1]} | {status}")
+        self.preview_info.setPlainText("\n".join(lines))
+        self.status.setText("Original asset preview | "+p.status)
+
     def update_buttons(self,*_):
         ready=self.active and self.task_id is None and self.bridge.accepting
         for widget in (self.search,self.hero_source,self.heroes,self.load):widget.setEnabled(ready)
@@ -451,4 +551,9 @@ class HeroSkinPanel(QWidget):
         self.select_visible.setEnabled(current and bool(self.visible_candidates))
         self.deselect_visible.setEnabled(current and any(c.candidate_id in self.selection.selected_ids for c in self.visible_candidates))
         self.clear_selection.setEnabled(current and bool(self.selection.selected_ids))
+        if hasattr(self,"preview_files"):
+            file=self.preview_files.currentData()
+            valid=current and self.preview_candidate is not None and self.preview_candidate in self.visible_candidates
+            self.preview_files.setEnabled(valid)
+            self.preview_load.setEnabled(valid and file is not None and any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS") for r in self.preview_candidate.files))
         self.merge.setEnabled(False)

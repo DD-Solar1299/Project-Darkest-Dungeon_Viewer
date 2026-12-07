@@ -274,6 +274,26 @@ class ViewerService:
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.effective_scope_and_compatibility_unverified")
         return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=base.revision,verification=Verification.UNVERIFIED)
 
+    def get_skin_preview(self,ref,*,scope,ready_sources,candidate_id,file,expected_index_revision,cancelled=lambda:False):
+        """Reconstruct candidate from trusted current A04 inventory; never trust caller file membership."""
+        from dd_viewer.shared.models.hero_skins import SkinPreview
+        if self._resources is None:return failure(ErrorCode.UNSUPPORTED,"skin.preview_unconfigured")
+        scan=self.get_hero_skins(ref,allowed_sources=ready_sources,scan_sources=(scope.ref,),
+            ready_sources=ready_sources,expected_index_revision=expected_index_revision,cancelled=cancelled)
+        if scan.status not in (ResultStatus.OK,ResultStatus.PARTIAL):return scan
+        candidate=next((c for c in scan.data.candidates if c.candidate_id==candidate_id),None)
+        if candidate is None or candidate.source!=scope.ref or not any(r.ref==file and r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS") for r in candidate.files):
+            return failure(ErrorCode.ACCESS_DENIED,"skin.preview_file_not_in_candidate",scan.revision)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        observation=self._index.resource_observation(file)
+        if observation.revision!=scan.revision:return failure(ErrorCode.STALE_REVISION,"skin.preview_revision_changed",scan.revision)
+        observed=observation.data if observation.status is ResultStatus.OK else None
+        asset,pages,status,reason=self._resources.preview_skin_asset(scope,candidate,file,observed)
+        if cancelled():return Result(ResultStatus.CANCELLED)
+        report=SkinPreview(ref,scan.revision.index_revision,candidate_id,scope.ref,file,status,asset,pages,reason)
+        warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"skin.preview_static_only")
+        return Result(ResultStatus.PARTIAL,report,warnings=(warning,),revision=scan.revision,verification=Verification.UNVERIFIED)
+
     def get_hero_codex(self,ref,*,allowed_sources,expected_index_revision,language,reference,cancelled=lambda:False):
         from dd_viewer.shared.models.hero_codex import HeroCodex,CodexKeyClaim
         base=self.get_static_hero(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision,

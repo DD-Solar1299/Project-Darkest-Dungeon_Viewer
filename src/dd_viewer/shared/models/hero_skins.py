@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from uuid import UUID
 from dd_viewer.shared.models.identity import RecordRef,SourceRef
 from dd_viewer.shared.models.file_ref import FileRef
+from dd_viewer.shared.models.hero_images import HeroImage
 
 @dataclass(frozen=True,slots=True)
 class SkinResourceCandidate:
@@ -48,3 +49,18 @@ class SkinScanResult:
     @property
     def candidates(self):
         return tuple(c for source in self.sources for c in source.candidates)
+
+
+@dataclass(frozen=True,slots=True)
+class SkinPreview:
+    hero_ref: RecordRef
+    index_revision: int
+    candidate_id: UUID
+    source: SourceRef
+    file: FileRef
+    status: str
+    image: "HeroImage|None"=None
+    atlas_pages: tuple[tuple[str,tuple[int,int],str],...]=()
+    reason: str=""
+    preview_kind: str="ORIGINAL_CANDIDATE"
+    runtime_status: str="BLOCKED_A03"

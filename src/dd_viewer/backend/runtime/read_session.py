@@ -146,6 +146,18 @@ class LocalReadSession:
                     # Return actual old-state snapshot, not a claimed rollback after commit.
                     return Result(ResultStatus.CANCELLED,SourceUpdate(self._rows(),message_key="source.refresh_cancelled"))
                 return self._update("source.refresh_not_published",partial=True)
+            if op is ReadOperation.HERO_SKIN_IMAGE:
+                if self._viewer is None:return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES
+                    and s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=="READY")
+                ready=tuple(s.ref.source_id for s in scopes)
+                scope=next((s for s in scopes if s.ref.source_id==command.skin_source_id
+                    and s.ref.source_type in command.source_types),None)
+                if scope is None:return problem(ErrorCode.ACCESS_DENIED,"skin.preview_source_unavailable")
+                result=self._viewer.get_skin_preview(command.record_ref,scope=scope,ready_sources=ready,
+                    candidate_id=command.skin_candidate_id,file=command.skin_image_file,
+                    expected_index_revision=command.expected_index_revision,cancelled=cancelled)
+                return Result(ResultStatus.CANCELLED) if cancelled() else result
             if op is ReadOperation.HERO_SKINS:
                 if self._viewer is None:return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")
                 all_scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES)
