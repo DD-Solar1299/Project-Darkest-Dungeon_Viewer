@@ -83,6 +83,14 @@ def test_special_event_panel_preserves_status_and_exact_links(monkeypatch):
     panel.inspect_requested.connect(refs.append)
     panel.inspect.click()
     assert refs==[event]
+    panel.show_exact_detail("Exact detail")
+    assert panel.exact_detail.isReadOnly() and not panel.exact_detail.isHidden()
+    panel.clear_detail()
+    assert panel.exact_detail.isHidden() and panel.events.currentRow()==0 and panel.selected_ref()==event
+    panel.links.addItem("Unrelated injected ref",hero)
+    panel.links.setCurrentIndex(panel.links.count()-1)
+    assert panel.selected_ref() is None and not panel.inspect.isEnabled()
+    panel.links.setCurrentIndex(1)
     panel.set_current(False)
     assert not panel.inspect.isEnabled()
     relations.rows=()

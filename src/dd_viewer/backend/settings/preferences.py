@@ -4,8 +4,11 @@ from dd_viewer.shared.models.build_library import BuildLibrary
 from dd_viewer.shared.models.comic_library import ComicLibrary
 
 
-class SessionPreferencesStorage:
+from dd_viewer.backend.settings.registered_hero_relations import SessionRegisteredRelationStorage
+
+class SessionPreferencesStorage(SessionRegisteredRelationStorage):
     def __init__(self,defaults:SettingsSnapshot):
+        super().__init__()
         self.defaults=defaults
         self._favorites=FavoriteSnapshot()
         self._settings=defaults

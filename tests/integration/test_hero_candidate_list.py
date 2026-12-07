@@ -383,6 +383,19 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert codex.overview.isReadOnly() and codex.text_detail.isReadOnly()
         assert "UNVERIFIED_MAPPING" in codex.coverage.toPlainText()
         assert codex.snapshot.registered_names==()
+        special=codex.special_panel
+        report=codex.snapshot.special_events
+        assert report is not None and (report.hero_ref,report.index_revision)==(ref,page.index_revision)
+        assert report.coverage=="UNSUPPORTED_SCHEMA" and special.report==report
+        assert codex.tabs.isTabVisible(codex.tabs.indexOf(special))
+        assert special.categories.count()==3 and special.details.isReadOnly()
+        for i in range(3):
+            special.categories.setCurrentIndex(i)
+            assert special.events.count()==0 and not special.inspect.isEnabled()
+            assert "UNSUPPORTED_SCHEMA" in special.details.toPlainText()
+        codex.tabs.setCurrentWidget(special)
+        codex.inspect_special_event(ref)
+        assert codex.task_id is None and special.exact_detail.isHidden()
         # Existing app session store, not a trusted/native comic import.
         from dd_viewer.shared.models.comic_library import ComicDraft,ComicOrigin,ComicPage
         from dd_viewer.frontend.app import hero_comic_settings_panel as comic_ui
@@ -416,6 +429,7 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert "NOT_REGISTERED" in codex.comic_note.text()
         assert codex.snapshot.parties[0].members==("alpha","alpha","beta","gamma")
         assert codex.snapshot.town_events[0].ref.data_id=="recruit_alpha"
+        assert special.report==codex.snapshot.special_events and special.categories.count()==3
         assert "Authored member order" in codex.content_pane.toPlainText()
         assert "minimum_week" in codex.content_pane.toPlainText()
         choice=next(i for i in range(codex.content_choices.count()) if codex.content_choices.itemData(i) is not None and codex.content_choices.itemData(i).entity_type=="town_event")

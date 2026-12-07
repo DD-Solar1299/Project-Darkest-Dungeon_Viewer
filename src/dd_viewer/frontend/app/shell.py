@@ -544,14 +544,16 @@ class AppShell(QMainWindow):
         if result.supported:self.hero_codex_panel.open_exact(ref,index_revision)
         return result
 
-    def open_comic_settings(self):
+    def open_comic_settings(self,relations=False):
         codex=self.hero_codex_panel
         if (self.state.active_route!="hero.codex" or codex is None or codex.snapshot is None or codex.stale
-            or not codex.comic_manage.isEnabled() or self.hero_comic_settings_panel is None or not self.bridge.accepting):
+            or not (codex.registered_manage if relations else codex.comic_manage).isEnabled() or self.hero_comic_settings_panel is None or not self.bridge.accepting):
             return RouteResolution("hero.settings",False,"comic_context_unavailable")
         ref,revision=codex.snapshot.hero_ref,codex.snapshot.index_revision
         result=self.open_route("hero.settings")
-        if result.supported:self.hero_comic_settings_panel.accept_context(ref,revision)
+        if result.supported:
+            self.hero_comic_settings_panel.accept_context(ref,revision)
+            self.hero_comic_settings_panel.sections.setCurrentIndex(1 if relations else 0)
         return result
 
     def open_hero_build(self,ref,index_revision):
