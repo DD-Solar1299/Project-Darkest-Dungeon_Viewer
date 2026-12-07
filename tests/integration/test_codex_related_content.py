@@ -47,6 +47,10 @@ def test_codex_related_exact_class_scope_and_unresolved(tmp_path):
             return inspect_related_content(service._index,service._relations,result.data,allowed,result.revision,"english",cancelled)
         before=entries.read_bytes()
         report=inspect()
+        public=run(ReadCommand(R.HERO_CODEX,record_ref=hero,expected_index_revision=page.index_revision,
+            hero_language="english",source_types=types))
+        assert public.status is ResultStatus.PARTIAL and public.data.related_content==report
+        assert public.data.related_content_status==report.coverage
         assert report.hero_ref==hero and report.index_revision==page.index_revision
         by_id={x.data_id:x for x in report.entries}
         assert set(by_id)=={"only_alpha","shared","pair","missing_buff"}
@@ -57,6 +61,8 @@ def test_codex_related_exact_class_scope_and_unresolved(tmp_path):
         assert by_id["pair"].classification=="RELATED_DECLARATION"
         assert by_id["pair"].path==(hero,by_id["only_alpha"].ref,by_id["pair"].ref)
         assert len(by_id["pair"].evidence)==2
+        detail=run(ReadCommand(R.DETAIL,record_ref=by_id["only_alpha"].ref,expected_index_revision=page.index_revision,source_types=types))
+        assert detail.status in (ResultStatus.OK,ResultStatus.PARTIAL) and detail.data.record.ref==by_id["only_alpha"].ref
         assert by_id["missing_buff"].ref is None
         assert by_id["missing_buff"].classification=="UNRESOLVED_REFERENCE"
         assert all(x.ref is None or x.ref.source_id==first.source_id for x in report.entries)

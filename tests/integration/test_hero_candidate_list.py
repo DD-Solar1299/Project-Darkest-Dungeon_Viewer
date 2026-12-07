@@ -68,6 +68,10 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
     (root/"upgrades"/"heroes"/"alpha.upgrades.json").write_text('{"trees":[{"id":"alpha.hit","requirements":[{"code":"0","gold":1000,"prerequisite_resolve_level":0},{"code":"1","gold":250,"prerequisite_resolve_level":1}]}]}',encoding="utf-8")
     (root/"localization").mkdir()
     (root/"localization"/"alpha.string_table.xml").write_text('<root><language id="english"><entry id="alpha+str_combat_knockback">Combat candidate</entry><entry id="alpha+str_bark_encourage">Camp candidate</entry></language></root>',encoding="utf-8")
+    (root/"shared"/"party_name").mkdir(parents=True)
+    (root/"shared"/"party_name"/"party_name_library.json").write_text('{"party_names":[{"id":"sample_party","required_hero_class":["alpha","alpha","beta","gamma"]}]}',encoding="utf-8")
+    (root/"campaign"/"town_events").mkdir(parents=True)
+    (root/"campaign"/"town_events"/"alpha.town_events.events.json").write_text('{"events":[{"id":"recruit_alpha","requirements":{"minimum_week":3},"data":[{"type":"bonus_recruit","string_data":"alpha","number_data":2.0}]}]}',encoding="utf-8")
     (root/"trinkets").mkdir()
     (root/"trinkets"/"alpha.entries.trinkets.json").write_text('{"entries":[{"id":"token","hero_class_requirements":["alpha"],"buffs":[]}]}',encoding="utf-8")
     def factory():
@@ -379,6 +383,36 @@ def test_hero_list_actual_qt_worker(tmp_path,monkeypatch):
         assert codex.overview.isReadOnly() and codex.text_detail.isReadOnly()
         assert "UNVERIFIED_MAPPING" in codex.coverage.toPlainText()
         assert codex.snapshot.registered_names==()
+        assert codex.snapshot.parties[0].members==("alpha","alpha","beta","gamma")
+        assert codex.snapshot.town_events[0].ref.data_id=="recruit_alpha"
+        assert "Authored member order" in codex.content_pane.toPlainText()
+        assert "minimum_week" in codex.content_pane.toPlainText()
+        choice=next(i for i in range(codex.content_choices.count()) if codex.content_choices.itemData(i) is not None and codex.content_choices.itemData(i).entity_type=="town_event")
+        codex.content_choices.setCurrentIndex(choice)
+        assert codex.content_open.isEnabled()
+        codex.content_open.click()
+        drain()
+        assert "alpha.town_events.events.json" in codex.content_detail.toPlainText()
+        assert "recruit_alpha" in codex.content_detail.toPlainText()
+        assert codex.content_detail.isReadOnly()
+        codex.tabs.setCurrentWidget(codex.related_page)
+        assert codex.snapshot.related_content is not None
+        assert codex.related_evidence.isReadOnly() and codex.related_detail.isReadOnly()
+        codex.related_category.setCurrentIndex(codex.related_category.findData("trinket"))
+        codex.related_class.setCurrentIndex(codex.related_class.findData("EXCLUSIVE_DECLARATION"))
+        assert codex.related_list.count()==1
+        codex.related_list.setCurrentRow(0)
+        selected=codex.related_list.currentItem()
+        snapshot=codex.snapshot
+        assert "token" in codex.related_evidence.toPlainText() and codex.related_open.isEnabled()
+        codex.related_open.click()
+        drain()
+        assert "alpha.entries.trinkets.json" in codex.related_detail.toPlainText()
+        assert codex.snapshot is snapshot and codex.related_list.currentItem() is selected
+        codex.related_close.click()
+        assert codex.related_detail.isHidden() and codex.related_list.currentItem() is selected
+        codex.related_class.setCurrentIndex(codex.related_class.findData("UNRESOLVED_REFERENCE"))
+        assert codex.related_list.count()==0 and not codex.related_open.isEnabled()
         codex.category.setCurrentIndex(codex.category.findData("COMBAT_KEY_CANDIDATE"))
         assert codex.text_list.count()==1
         codex.text_list.setCurrentRow(0)

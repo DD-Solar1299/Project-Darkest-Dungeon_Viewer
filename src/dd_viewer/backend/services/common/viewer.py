@@ -281,7 +281,19 @@ class ViewerService:
             if revision!=base.revision.index_revision:return failure(ErrorCode.STALE_REVISION,"hero.codex_stale",base.revision)
         if cancelled():return Result(ResultStatus.CANCELLED)
         journal_status="KEY_TOKEN_CANDIDATES_ONLY" if any(row.category=="JOURNAL_KEY_CANDIDATE" for row in rows) else "UNVERIFIED_MAPPING"
-        report=HeroCodex(ref,base.revision.index_revision,view.detail,self._index.registered_hero_names(ref),rows,status,truncated,view.mechanics,journal_status=journal_status)
+        from dd_viewer.backend.services.common.codex_content import read_content
+        from dd_viewer.backend.services.common.codex_related import inspect_related_content
+        from dd_viewer.backend.services.common.build_upgrade import inspect_buildings
+        try:
+            parties,party_status=read_content(self._index,self._relations,self._localization,ref,"party_definition",allowed_sources,base.revision,language,reference,cancelled)
+            events,event_status=read_content(self._index,self._relations,self._localization,ref,"town_event",allowed_sources,base.revision,language,reference,cancelled)
+            buildings=inspect_buildings(self._index,ref,language,base.revision,cancelled)
+            related=inspect_related_content(self._index,self._relations,view,allowed_sources,base.revision,language,cancelled)
+        except InterruptedError:return Result(ResultStatus.CANCELLED)
+        except ValueError:return failure(ErrorCode.STALE_REVISION,"hero.codex_content_stale",base.revision)
+        report=HeroCodex(ref,base.revision.index_revision,view.detail,self._index.registered_hero_names(ref),rows,status,truncated,view.mechanics,journal_status=journal_status,
+            party_status=party_status,town_event_status=event_status,parties=parties,town_events=events,buildings=buildings,
+            related_content_status=related.coverage,related_content=related)
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RESOURCE,Severity.WARNING,"hero.codex_mapping_unverified")
         return Result(ResultStatus.PARTIAL,report,warnings=(*base.warnings,warning),revision=base.revision,verification=Verification.UNVERIFIED)
 

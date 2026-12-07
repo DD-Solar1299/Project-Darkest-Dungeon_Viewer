@@ -89,6 +89,7 @@ def inspect_related_content(index,relations,view,allowed,revision,language,cance
     # Direct hero edges, then explicitly bound skill component edges. The latter
     # retain the intermediate component; do not claim a direct hero->effect edge.
     edges(hero,(hero,),direction=RelationDirection.BOTH)
+    if any(level.record_ref is None for skill in view.skills for level in skill.levels):mark("SKILL_BINDING_UNAVAILABLE")
     anchors=tuple(dict.fromkeys(level.record_ref for skill in view.skills for level in skill.levels
         if level.record_ref is not None))
     if len(anchors)>MAX_ANCHORS:mark("SKILL_ANCHOR_LIMIT")
