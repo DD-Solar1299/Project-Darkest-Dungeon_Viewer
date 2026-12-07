@@ -48,9 +48,10 @@ class AllocationResult:
     def intents(self):
         # Never promote temporary previews to actual capacity. Preserve
         # unselected prior intent and invalid locks for later user resolution.
+        stale_ids={p.candidate.candidate_id for p in self.stale_intents}
         return tuple(SlotIntent(r.candidate,self.draft.index_revision,
             r.assigned_slot if r.selected and self.free_slots is not None else r.prior_slot,r.locked)
-            for r in self.rows)+self.stale_intents
+            for r in self.rows if r.candidate.candidate_id not in stale_ids)+self.stale_intents
 
 def allocate_slots(draft,previous=(),*,full_scope=False):
     if not isinstance(draft,PaletteDraft) or type(full_scope) is not bool:

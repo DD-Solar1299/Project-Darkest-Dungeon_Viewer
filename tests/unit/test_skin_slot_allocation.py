@@ -71,6 +71,7 @@ def test_auto_unknown_stale_scope_and_hero_isolation():
     stale=SlotIntent(replace(cs[0],original_slot="B"),9,"B",True)
     result=allocate_slots(d,(stale,),full_scope=True)
     assert result.status=="STALE_INTENT" and result.stale_intents==(stale,) and result.rows[0].assigned_slot is None
+    assert allocate_slots(d,result.intents,full_scope=True).stale_intents==(stale,)
     with pytest.raises(ValueError):allocate_slots(d,(replace(old,index_revision=8),),full_scope=True)
     with pytest.raises(ValueError):allocate_slots(d,(old,old),full_scope=True)
     others,other_report,other_policy=fixture()
