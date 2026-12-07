@@ -61,6 +61,9 @@ def test_codex_party_recruit_refs_and_building_reuse(tmp_path):
         assert recruit.recruit_claims[0][:3]==("alpha","bonus_recruit",2.0)
         assert dict(recruit.definition)["requirements"]["object_pairs"]==(("minimum_week",4),)
         assert v.special_event_status=="UNSUPPORTED_SCHEMA"
+        assert v.special_events.hero_ref==h and v.special_events.index_revision==p.index_revision
+        assert len(v.special_events.sections)==3
+        assert all(not section.observations and not section.hide_when_empty for section in v.special_events.sections)
         build=read(h,R.HERO_BUILD).data
         assert v.buildings==build.buildings
         assert v.buildings[0].tree_refs[0].source_id==first.source_id

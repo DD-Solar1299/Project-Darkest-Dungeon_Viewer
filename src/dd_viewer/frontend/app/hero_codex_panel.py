@@ -92,6 +92,12 @@ class HeroCodexPanel(QWidget):
         self.content_detail.setReadOnly(True)
         content_layout.addWidget(self.content_detail,1)
         self.tabs.addTab(content_page,"Party / Town / Buildings")
+        from dd_viewer.frontend.app.special_event_panel import SpecialEventPanel
+        self.special_panel=SpecialEventPanel()
+        self.special_ref=None
+        self.tabs.addTab(self.special_panel,"Special events")
+        self.tabs.setTabVisible(self.tabs.indexOf(self.special_panel),False)
+        self.special_panel.inspect_requested.connect(self.inspect_special_event)
         self.related_page=QWidget()
         related_layout=QVBoxLayout(self.related_page)
         filters=QHBoxLayout()
@@ -242,6 +248,10 @@ class HeroCodexPanel(QWidget):
         self.content_detail.clear()
         self.content_choices.clear()
         self.content_ref=None
+        self.special_ref=None
+        self.special_panel.present(None)
+        self.special_panel.set_current(False)
+        self.tabs.setTabVisible(self.tabs.indexOf(self.special_panel),False)
         self.related_ref=None
         self.related_list.clear()
         self.related_evidence.clear()
@@ -270,6 +280,7 @@ class HeroCodexPanel(QWidget):
         entry=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
         self.registered_open.setEnabled(self.text_search.isEnabled() and entry is not None and entry.selected_revision_status=="EXACT_SELECTED_REVISION")
         self.registered_close.setEnabled(self.task_id is None and not self.registered_detail.isHidden())
+        self.special_panel.set_current(self.text_search.isEnabled())
         self.content_choices.setEnabled(self.text_search.isEnabled())
         self.content_open.setEnabled(self.text_search.isEnabled() and self.content_choices.currentData() is not None)
         related_ready=self.text_search.isEnabled() and self.snapshot.related_content is not None
@@ -320,6 +331,31 @@ class HeroCodexPanel(QWidget):
         self.content_detail.clear()
         self.submit(ReadCommand(R.DETAIL,record_ref=self.content_ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(self.content_ref.source,)),"content")
+
+    def present_special_events(self):
+        from dd_viewer.shared.models.hero_special_events import SpecialEventReport
+        self.special_ref=None
+        v=self.snapshot
+        report=v.special_events if v is not None and not self.stale else None
+        if not isinstance(report,SpecialEventReport) or (report.hero_ref,report.index_revision)!=(v.hero_ref,v.index_revision):
+            report=None
+        self.special_panel.present(report)
+        self.tabs.setTabVisible(self.tabs.indexOf(self.special_panel),
+            v is not None and not self.stale and (report is None or self.special_panel.categories.count()>0))
+        self.special_panel.set_current(self.active and self.task_id is None and not self.stale and self.bridge.accepting)
+
+    def inspect_special_event(self,ref):
+        if (not self.active or self.stale or self.snapshot is None or self.task_id is not None
+            or not self.bridge.accepting or not self.special_panel.inspect.isEnabled()
+            or ref!=self.special_panel.selected_ref() or self.special_panel.report!=self.snapshot.special_events):
+            return
+        self.special_ref=ref
+        self.special_panel.show_exact_detail("Checking exact event destination")
+        self.submit(ReadCommand(R.DETAIL,record_ref=ref,expected_index_revision=self.snapshot.index_revision,
+            source_types=(ref.source,)),"special")
+        if self.task_id is None:
+            self.special_ref=None
+            self.special_panel.show_exact_detail("Exact detail request rejected")
 
     def close_related(self):
         self.related_detail.clear()
@@ -452,6 +488,28 @@ class HeroCodexPanel(QWidget):
         op=self.operation
         self.task_id=None
         self.operation=None
+        if op=="special":
+            if not self.active or self.snapshot is None or self.stale or self.requested!=self.conditions():
+                self.invalidate("Special event request cancelled or stale; reload")
+                return
+            if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
+                self.invalidate("Special event index revision changed; reload")
+                return
+            valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
+                and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
+                and result.data.record.ref==self.special_ref==self.special_panel.selected_ref()
+                and not result.data.record.metadata["stale"])
+            if valid:
+                ref=self.special_ref
+                self.special_panel.show_exact_detail(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\n"+
+                    "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
+                self.message="Exact event destination (read-only)"
+            else:
+                self.special_panel.show_exact_detail(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.message="Event detail unavailable; selection retained"
+            self.special_ref=None
+            self.update_buttons()
+            return
         if op=="registered" and self.active and self.snapshot is not None and not self.stale and self.requested==self.conditions():
             valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
                 and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
@@ -545,6 +603,7 @@ class HeroCodexPanel(QWidget):
         self.overview.setPlainText("\n".join(lines))
         self.refresh_comic()
         self.refresh_registered()
+        self.present_special_events()
         self.coverage.setPlainText("\n".join((f"Text: {v.text_status} | truncated {v.truncated}",
             "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
             "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Native comic mapping: "+v.comic_status,
@@ -579,7 +638,7 @@ class HeroCodexPanel(QWidget):
             content.append(f"{building.role} | {building.status}")
             content.extend(f"  {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in building.tree_refs)
             for ref in building.tree_refs:link(ref)
-        content.append("Special events: "+v.special_event_status+" — no inferred nightmare or other runtime event")
+        content.append("Special events are shown in their separate read-only tab; no inferred runtime events.")
         self.content_choices.blockSignals(False)
         self.content_pane.setPlainText("\n".join(content))
         report=v.related_content
