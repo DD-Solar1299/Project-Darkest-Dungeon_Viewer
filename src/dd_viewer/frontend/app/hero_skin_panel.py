@@ -13,6 +13,9 @@ from dd_viewer.shared.models.skin_merge_review import (review_merge,reconcile_in
 from dd_viewer.frontend.app.hero_image_preview import preview
 from dd_viewer.frontend.app.skin_palette_panel import SkinPalettePanel
 from dd_viewer.frontend.app.skin_fx_panel import SkinFxPanel
+from dd_viewer.shared.models.skin_merge_plan import HeroPlanInput,project_hero_merge
+from dd_viewer.shared.models.skin_integrity import make_integrity_request,inspect_integrity
+from dd_viewer.shared.models.skin_reference_changes import inspect_reference_changes
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -34,6 +37,10 @@ class HeroSkinPanel(QWidget):
         self.compatibility_assessment=None
         self.resource_inspection=None
         self.merge_review=None
+        self.merge_plan=None
+        self.destination_inspection=None
+        self.integrity_inspection=None
+        self.reference_inspection=None
         self.merge_intents=()
         self.merge_notice=""
         self.source_catalog={}
@@ -162,6 +169,10 @@ class HeroSkinPanel(QWidget):
         self.preview_tabs.addTab(review_page,"Merge review")
         self.fx=SkinFxPanel()
         self.preview_tabs.addTab(self.fx,"FX providers")
+        self.plan_info=QPlainTextEdit()
+        self.plan_info.setReadOnly(True)
+        self.preview_tabs.addTab(self.plan_info,"Merge plan")
+        self.fx.projection_changed.connect(self.refresh_merge_plan)
         self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
         self.restore_candidate.clicked.connect(lambda:self.edit_merge_intent("RESTORE"))
         self.force_candidate.clicked.connect(lambda:self.edit_merge_intent("FORCE_REQUEST"))
@@ -255,6 +266,11 @@ class HeroSkinPanel(QWidget):
         self.resource_inspection=None
         self.resource_info.clear()
         self.merge_review=None
+        self.merge_plan=None
+        self.destination_inspection=None
+        self.integrity_inspection=None
+        self.reference_inspection=None
+        self.plan_info.clear()
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
         self.merge_intents=()
         self.merge_review_info.clear()
@@ -559,6 +575,11 @@ class HeroSkinPanel(QWidget):
                 return
 
     def update_resource_inspection(self):
+        self.merge_plan=None
+        self.destination_inspection=None
+        self.integrity_inspection=None
+        self.reference_inspection=None
+        self.plan_info.clear()
         self.resource_inspection=None
         self.resource_info.clear()
         self.merge_review=None
@@ -612,6 +633,11 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def update_merge_review(self):
+        self.merge_plan=None
+        self.destination_inspection=None
+        self.integrity_inspection=None
+        self.reference_inspection=None
+        self.plan_info.clear()
         self.merge_review=None
         self.merge_review_info.clear()
         self.force_ack.blockSignals(True)
@@ -635,6 +661,76 @@ class HeroSkinPanel(QWidget):
             if len(r.requested_files)>200:lines.append("  Additional requested files retained in report")
         if len(result.rows)>200:lines.append(f"Showing first 200 of {len(result.rows)} review rows")
         self.merge_review_info.setPlainText("\n".join(lines))
+        self.refresh_merge_plan()
+
+    def refresh_merge_plan(self):
+        self.merge_plan=None
+        self.destination_inspection=None
+        self.integrity_inspection=None
+        self.reference_inspection=None
+        self.plan_info.clear()
+        if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
+            return
+        try:
+            plan=project_hero_merge(HeroPlanInput(self.report,self.selection.selected_candidates,self.palette.manual,
+                self.merge_intents,self.fx.selection,self.fx.priority,self.preview_result))
+            request=make_integrity_request(plan)
+            destinations=request.destinations
+            integrity=inspect_integrity(request)
+            references=inspect_reference_changes(request)
+        except (ValueError,TypeError):
+            self.plan_info.setPlainText("Merge draft unavailable: current context mismatch; Staging / Export BLOCKED")
+            return
+        self.merge_plan=plan
+        self.destination_inspection=destinations
+        self.integrity_inspection=integrity
+        self.reference_inspection=references
+        lines=[f"{plan.hero_ref.data_id} | {plan.hero_ref.record_id} | index r{plan.index_revision} | {plan.status}",
+            f"Selected {len(plan.review.selected)} | considered {len(plan.review.considered)} | FX requests {len(plan.fx.priority_result.selection.enabled)}",
+            "Observation draft only; no destination, copy, or automatic skeleton conversion.",
+            "Staging / Merge / Export BLOCKED"," / ".join(plan.blockers)]
+        for r in plan.candidates[:200]:
+            lines.append(f"Skin | {r.candidate.source.source_id} | {r.candidate.relative_folder} | original {r.original_slot} | requested {r.requested_slot or 'UNKNOWN'} | locally checked {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | destination UNKNOWN")
+            lines.append("  "+" / ".join(r.slot_issues+r.review_reasons))
+        for o in plan.observations[:200]:
+            f=o.resource.ref
+            lines.append(f"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | destination UNKNOWN")
+        if len(plan.candidates)>200 or len(plan.observations)>200:lines.append("Additional rows retained in current draft")
+        lines.append(f"FX original-path projection | {plan.fx.status} | {len(plan.fx.priority_result.paths)} paths")
+        for row in plan.fx.priority_result.paths[:200]:
+            lines.append(f"FX | {row.path} | {row.status} | destination UNKNOWN")
+        if len(plan.fx.priority_result.paths)>200:lines.append("Additional FX rows retained")
+        lines.extend(("",f"Destination inspection | {destinations.status} | mapped {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | collisions {len(destinations.collisions)}",
+            " / ".join(destinations.blockers),
+            "No verified destination rule provider; unresolved paths are not collision-free.",
+            "Reference review requires actual graph; no automatic rename or Skeleton conversion."))
+        for d in destinations.rows[:200]:
+            lines.append(f"Destination | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}")
+        for collision in destinations.collisions[:200]:
+            lines.append(f"{collision.status} | {' / '.join(collision.paths)}")
+        for ref in destinations.references[:200]:
+            lines.append(f"{ref.status} | {ref.file.path} -> {ref.destination}")
+        lines.extend(("",f"Reference change inspection | {references.status} | supplied edges {len(references.impacts)} | unexamined files {len(references.unexamined_files)}",
+            " / ".join(references.blockers),
+            "No verified reference graph provider; moved files are review candidates, not edits."))
+        for impact in references.impacts[:200]:
+            ev=impact.evidence
+            lines.append(f"Reference | {ev.origin.source.source_id} | {ev.origin.file.path} -> {ev.target.source.source_id} | {ev.target.file.path} | {impact.status}")
+            lines.append(f"  Owner destination {impact.owner_destination or 'UNKNOWN'} | Target destination {impact.target_destination or 'UNKNOWN'} | Existing declaration resolves to {impact.unchanged_resolution or 'UNKNOWN'}")
+        if len(references.impacts)>200:lines.append("Additional reference impacts retained")
+        lines.extend(("",f"Integrity inspection | {integrity.status} | {len(integrity.rows)} source observations",
+            "No current live source-probe provider; recorded SHA-256 is not a fresh check.",
+            " / ".join(integrity.blockers),
+            f"Baseline invalidated by current evidence: {integrity.baseline_invalidated} | Recheck required: {integrity.recheck_required}"))
+        for finding in integrity.findings[:200]:
+            target=finding.target
+            lines.append(f"Integrity finding | {finding.severity} | {finding.code}"+(f" | {target.source.source_id} | {target.file.path}" if target else ""))
+        if len(integrity.findings)>200:lines.append("Additional integrity findings retained")
+        for row in integrity.rows[:200]:
+            t=row.target
+            lines.append(f"Integrity | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}")
+        if len(integrity.rows)>200:lines.append("Additional integrity observations retained")
+        self.plan_info.setPlainText("\n".join(lines))
 
     def clear_preview_result(self,message):
         self.preview_result=None
