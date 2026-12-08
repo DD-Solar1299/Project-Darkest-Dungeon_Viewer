@@ -450,9 +450,16 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         panel.search.setText("alpha")
         panel.load.click()
         drain()
-        assert panel.heroes.count()==1
+        # The picker includes a non-record placeholder. Select the exact
+        # synthetic record, rather than treating every UI row as a hero.
+        matches=[i for i in range(panel.heroes.count()) if panel.heroes.itemData(i) is not None
+            and panel.heroes.itemData(i).data_id=="alpha"]
+        assert panel.heroes.itemData(0) is None and len(matches)==1
+        panel.heroes.setCurrentIndex(matches[0])
+        assert panel.select.isEnabled()
         panel.select.click()
         drain()
+        assert panel.report is not None and panel.report.hero_ref.data_id=="alpha"
         panel.select_visible.click()
         panel.pack_name.setText("Saved plan")
         panel.pack_add_hero.click()
