@@ -269,10 +269,17 @@ def test_recovery_failure_retains_backup_candidate_and_no_success(scenario):
 def test_new_destination_failure_does_not_authorize_cleanup(scenario):
     review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
     absent=PriorOutputObservation(uuid4(),prior.destination,"OBSERVED_ABSENT")
+    context=replace(context,capability="export.create",operation_id=uuid4())
     new=review_replacement(review,absent,context)
     candidate=replace(temp,proposal_fingerprint=new.fingerprint)
     result=review_temporary_output(new,candidate,current_review=review,current_prior=absent,context=context,
         expected_temporary_fingerprint=candidate.fingerprint)
+    assert result.status=="TEMPORARY_REVIEW_BLOCKED" and not result.publish_allowed
+    auth=ApprovalRef("synthetic-new-not-a-token","export.create",context.operation_id,
+        review.request.committed_ref.workspace_id,review.request.committed_ref.revision,new.fingerprint,
+        context,absent.destination.fingerprint,"OBSERVED_ABSENT_TARGET")
+    result=review_temporary_output(new,candidate,current_review=review,current_prior=absent,context=context,
+        expected_temporary_fingerprint=candidate.fingerprint,approval=auth)
     assert result.status=="SELECTED_FILE_OBSERVATIONS_MATCH_ONLY" and not result.publish_allowed
     failure=PublicationFailureObservation(uuid4(),new.fingerprint,"PUBLICATION_FAILED","OUTCOME_UNKNOWN")
     out=replace(absent,observation_id=uuid4(),state="OBSERVED_UNMANAGED",files=temp.files)
@@ -399,3 +406,54 @@ def test_reservation_group_atomic_conflict_and_no_implicit_authority(scenario):
         service.reserve(replace(context,operation_id=uuid4()),proposal.fingerprint,(prior.destination,replace(prior.destination,revision=5)))
     service.release(second)
     service.release(first)
+
+
+def test_audit_export_review_rejects_tampered_projection_and_cross_session(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    f=review.files[0]
+    for tampered in (replace(review,files=(replace(f,byte_count=f.byte_count+1),)),
+                     replace(review,files=()),replace(review,blockers=()),
+                     replace(review,validation=replace(review.validation,results=())),
+                     replace(review,preview_context=replace(review.preview_context,operation_id=uuid4()))):
+        with pytest.raises(ValueError):
+            review_replacement(tampered,prior,context)
+    for wrong in (replace(context,session_id=uuid4()),replace(context,caller="other"),
+                  replace(context,operation_id=review.preview_context.operation_id)):
+        with pytest.raises(ValueError):
+            review_replacement(review,prior,wrong)
+
+
+def test_audit_new_output_approval_cannot_authorize_replace_or_stale_target(scenario):
+    from dd_viewer.shared.models.export_replacement import inspect_new_output_approval
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    absent=PriorOutputObservation(uuid4(),prior.destination,"OBSERVED_ABSENT")
+    ctx=replace(context,capability="export.create",operation_id=uuid4())
+    new=review_replacement(review,absent,ctx)
+    auth=ApprovalRef("synthetic-create-not-a-token","export.create",ctx.operation_id,
+        review.request.committed_ref.workspace_id,review.request.committed_ref.revision,
+        new.fingerprint,ctx,absent.destination.fingerprint,"OBSERVED_ABSENT_TARGET")
+    def check(a):
+        return inspect_new_output_approval(new,current_review=review,current_prior=absent,context=ctx,approval=a)
+    assert check(None)=="APPROVAL_REQUIRED"
+    assert check(auth)=="BINDING_MATCH_TOKEN_UNVERIFIED"
+    assert check(approval)=="APPROVAL_BINDING_MISMATCH"
+    assert check(replace(auth,overwrite_scope="ALL"))=="APPROVAL_BINDING_MISMATCH"
+    assert not new.replacement_allowed
+    with pytest.raises(ValueError):
+        review_replacement(review,prior,ctx)
+    with pytest.raises(ValueError):
+        inspect_new_output_approval(new,current_review=review,current_prior=replace(absent,observation_id=uuid4()),context=ctx,approval=auth)
+
+
+def test_audit_restore_session_and_cancelled_report(scenario):
+    proposal,backup,target,kw,result,auth,old=restore_fixture(scenario)
+    with pytest.raises(ValueError):
+        review_restore(proposal,backup,target,**dict(kw,restore_context=replace(kw["restore_context"],session_id=uuid4())))
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    failure=PublicationFailureObservation(uuid4(),proposal.fingerprint,"TEMP_WRITE_FAILED","CANCELLED")
+    outcome=build_export_outcome_review(proposal,current_review=review,current_prior=prior,
+        context=context,failure=failure)
+    assert outcome.failure_code=="CANCELLED" and not outcome.success
+    events=[json.loads(line) for line in outcome.log_preview.splitlines()]
+    assert events[0]["operation_id"]==str(context.operation_id)
+    assert events[0]["workspace_revision"]==review.request.committed_ref.revision

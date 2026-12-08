@@ -10,3 +10,23 @@ Prior exact head 01c8ae5 CI #102 SUCCESS, 376 passed in 28.05s, Windows actual l
 
 ## HS20-09–12 outcome, restore and logical concurrency (2026-12-09 KST)
 Prior exact head c335bb0 CI #103 SUCCESS, 381 passed in 30.32s, Windows actual logs checked. SPEC-06-10 HS20-09–12, AC74–77/TV59–60, PLAN09-02/04. ExportOutcomeReview rebuilds temporary/failure review from exact supplied observations, separately reports selected and temporary observed counts (actual count unknown), typed failure code, blockers and in-memory JSONL review log; output/game recognition/activation/application independently NOT_RUN and never success. No actual log or receipt. RestoreReview binds exact related prior, backup, distinct fresh target observation and new restore operation; rejects unknown/unrelated/incomplete target or unmatched backup; distinguishes observed absent vs exact observed overwrite scope; existing ApprovalRef field match only, no authenticity/replay/effect. IsolatedExportReservations atomically reserves all supplied logical locations by root ID and case-folded folder ignoring revision, rejects overlapping groups and repeat operation IDs within one instance; bounded history fail closed, exact lease release. No physical lock, alias resolution across roots, cross-process/durable journal/replay, production authority or runtime wiring. Five new synthetic integration tests including concurrent threads, latest CI pending. No dependency/runtime edge or I/O change. No real receipt/first-success history, actual game check, restore approval provider/UI, I09 execution or physical safety. A01/A05/HS19 gates and AC73–77/TV59–60 NOT_RUN. T05-05 IMPLEMENTED_PARTIAL; 12/12 requirement IDs have foundation candidates, not product completion. Next exact-head CI and HS20 12-item exhaustive review, closeout separately approved.
+
+## HS20-01–12 exhaustive foundation audit (2026-12-09 KST)
+Prior exact head cef09b0 CI #104 SUCCESS, 386 passed in 30.02s, Windows actual logs checked. REQ-HERO-SKIN-001 SPEC-06-10, API-HERO-SKIN-001, PLAN09-02/04. Self-review, not independent acceptance. 12/12 requirement IDs traced to foundations, no actual product completion.
+
+| HS20 ID | Foundation evidence | Remaining product work |
+|---|---|---|
+| 01 | isolated A17 committed I08 read, real A14 FINAL | P02/common direct UI and I09 binding |
+| 02 | lexical destination candidate + separate create/replace approval field review | native path resolver, trusted approval provider/UI, recheck |
+| 03 | no I/O or grants, mandatory physical blockers | verified OS boundaries and source immutability |
+| 04 | prior observation + exact related replacement review | trusted inventory/managed output identity and confirmation |
+| 05 | backup observation path/hash/size diff | actual backup creation, complete reread/durability |
+| 06 | selected temporary observation diff and approval prerequisite | final PackagePlan, metadata, physical staging, atomic publication |
+| 07 | failure and prior state review | journal/reconcile and real restore |
+| 08 | preserve/no cleanup and redacted backup candidate | actual preservation and resolved user-visible path |
+| 09 | counts separated, correlated JSONL review | trusted receipt, UI, actual persisted log and first success history |
+| 10 | distinct NOT_RUN output/game/activation/application | actual game checks and recorded evidence |
+| 11 | separate restore scope and session, backup/target fingerprints | trusted approval, current physical checks, restore |
+| 12 | shared instance atomic logical reservations/replay | I09 cross-process physical locks, durable replay and crash reconciliation |
+
+Corrected logical omissions: canonical V2 export review projection rebuild binds entire validation observations, selected IDs/files, blockers, context/operation/session; stale/tampered projection rejected before downstream review (not signature/trust verification). Separate export.create field-binding candidate for observed absence; temporary selection matching status now requires explicit matching new output approval fields; no token authority. Related replacement/restore restricted to same caller/session and distinct operations. Cancellation code and log operation/workspace revision correlation added; reservation candidate permits export.create. Three new synthetic integration tests and existing new destination failure test amended. Latest CI pending; no local Windows run. No I/O, new dependencies, runtime wiring, OS authority, actual backup/restore/publish/game activation. Preserve A01/A05/HS19/I09 gates, dirty draft/historical selection limitations, AC73–77/TV59–60 NOT_RUN. T05-05 IMPLEMENTED_PARTIAL. Next exact-head CI then foundation closeout review and separate merge approval.

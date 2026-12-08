@@ -9,7 +9,7 @@ from dd_viewer.shared.models.identity import Fingerprint, require_uuid
 from dd_viewer.shared.models.export import ExportDestinationCandidate
 from dd_viewer.shared.models.export_replacement import (
     OutputFileStamp, PriorOutputObservation, ReplacementReview,
-    _files, _manifest, review_replacement, inspect_replacement_approval, review_backup,
+    _files, _manifest, review_replacement, inspect_replacement_approval, inspect_new_output_approval, review_backup,
 )
 from dd_viewer.shared.models.workspace import _digest
 
@@ -98,8 +98,12 @@ def review_temporary_output(proposal, temporary, *, current_review, current_prio
     blockers.extend(("TEMPORARY_OUTPUT_EXECUTION_UNAVAILABLE", "FINAL_PACKAGE_MEMBERSHIP_UNVERIFIED",
                      "TEMPORARY_METADATA_VALIDATION_UNAVAILABLE", "TEMPORARY_PHYSICAL_BOUNDARY_UNVERIFIED",
                      "PRE_PUBLICATION_RECHECK_REQUIRED", "ATOMIC_PUBLICATION_UNVERIFIED"))
-    approval_status = inspect_replacement_approval(proposal, current_review=current_review,
+    approval_inspector = (inspect_new_output_approval if proposal.status == "NEW_OUTPUT_CANDIDATE_ONLY"
+                          else inspect_replacement_approval)
+    approval_status = approval_inspector(proposal, current_review=current_review,
         current_prior=current_prior, context=context, approval=approval)
+    if proposal.status == "NEW_OUTPUT_CANDIDATE_ONLY" and approval_status != "BINDING_MATCH_TOKEN_UNVERIFIED":
+        blockers.append("NEW_OUTPUT_APPROVAL_BINDING_MISSING")
     backup_review = None
     if proposal.status == "REPLACEMENT_REVIEW_REQUIRED":
         backup_review = review_backup(proposal, backup, current_review=current_review,
@@ -132,7 +136,8 @@ def review_temporary_output(proposal, temporary, *, current_review, current_prio
     if diff.unexpected: blockers.append("TEMPORARY_FILES_OUTSIDE_SELECTION")
     if diff.mismatched: blockers.append("TEMPORARY_SELECTED_FILES_MISMATCH")
     if diff.unknown: blockers.append("TEMPORARY_FILE_EVIDENCE_INCOMPLETE")
-    eligible = (proposal.status == "NEW_OUTPUT_CANDIDATE_ONLY" or
+    eligible = ((proposal.status == "NEW_OUTPUT_CANDIDATE_ONLY"
+                 and approval_status == "BINDING_MATCH_TOKEN_UNVERIFIED") or
         (proposal.status == "REPLACEMENT_REVIEW_REQUIRED"
          and approval_status == "BINDING_MATCH_TOKEN_UNVERIFIED"
          and backup_review.status == "OBSERVATIONS_MATCH_ONLY"))
@@ -157,7 +162,7 @@ class PublicationFailureObservation:
                               "PUBLICATION_FAILED", "RECOVERY_FAILED"):
             raise ValueError("unknown failure phase")
         if self.code not in ("DISK_FULL", "PERMISSION_DENIED", "VALIDATION_FAILED",
-                            "IO_ERROR", "CONTEXT_CHANGED", "OUTCOME_UNKNOWN"):
+                            "IO_ERROR", "CONTEXT_CHANGED", "OUTCOME_UNKNOWN", "CANCELLED"):
             raise ValueError("unknown failure code")
 
 

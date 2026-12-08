@@ -6,7 +6,7 @@ validation. No physical scanning, backup creation, publication or deletion.
 from dataclasses import dataclass
 from uuid import UUID
 from dd_viewer.shared.contracts.context import ApprovalRef, RequestContext
-from dd_viewer.shared.models.export import ExportDestinationCandidate, ExportReview
+from dd_viewer.shared.models.export import ExportDestinationCandidate, ExportReview, require_export_review
 from dd_viewer.shared.models.file_ref import _relative_path
 from dd_viewer.shared.models.identity import Fingerprint, require_uuid, require_revision
 from dd_viewer.shared.models.workspace import _digest
@@ -101,22 +101,29 @@ class ReplacementReview:
 def review_replacement(review, prior, context):
     if not isinstance(review, ExportReview) or not isinstance(prior, PriorOutputObservation):
         raise TypeError("typed export review and prior output observation required")
+    require_export_review(review)
     ref = review.request.committed_ref
-    if (not isinstance(context, RequestContext) or context.capability != "export.replace"
-            or context.scope != str(ref.workspace_id)):
-        raise ValueError("exact replacement context required")
+    preview_context = review.preview_context
+    if (not isinstance(context, RequestContext) or context.capability not in ("export.replace","export.create")
+            or context.scope != str(ref.workspace_id)
+            or context.caller != preview_context.caller or context.session_id != preview_context.session_id
+            or context.operation_id == preview_context.operation_id):
+        raise ValueError("separate exact output context required")
+    if context.capability == "export.create" and prior.state != "OBSERVED_ABSENT":
+        raise ValueError("new output request requires observed absence")
     if prior.destination != review.request.destination:
         raise ValueError("prior destination does not match review")
     blockers = list(review.blockers)
     blockers.extend(("PRIOR_OUTPUT_AUTHORITY_UNVERIFIED", "PRIOR_OUTPUT_COMPLETENESS_UNVERIFIED",
         "REPLACEMENT_APPROVAL_AUTHORITY_UNAVAILABLE", "BACKUP_EXECUTION_UNAVAILABLE"))
-    if prior.state == "OBSERVED_MANAGED" and prior.workspace_id == ref.workspace_id:
+    if prior.state == "OBSERVED_MANAGED" and prior.workspace_id == ref.workspace_id and context.capability == "export.replace":
         status = "REPLACEMENT_REVIEW_REQUIRED"
         blockers.append("VERIFIED_BACKUP_REQUIRED")
         if not prior.files or any(r.fingerprint is None or r.byte_count is None for r in prior.files):
             blockers.append("PRIOR_FILE_EVIDENCE_INCOMPLETE")
     elif prior.state == "OBSERVED_ABSENT":
         status = "NEW_OUTPUT_CANDIDATE_ONLY"
+        blockers.append("NEW_OUTPUT_EXPLICIT_APPROVAL_REQUIRED")
     else:
         status = "REPLACEMENT_BLOCKED"
         blockers.append("PRIOR_OUTPUT_UNKNOWN_OR_UNRELATED")
@@ -144,6 +151,25 @@ def inspect_replacement_approval(proposal, *, current_review, current_prior, con
         and approval.plan_fingerprint == proposal.fingerprint and approval.request_context == context
         and approval.destination_fingerprint == current_prior.destination.fingerprint
         and approval.overwrite_scope == "EXACT_PRIOR_OUTPUT")
+    return "BINDING_MATCH_TOKEN_UNVERIFIED" if expected else "APPROVAL_BINDING_MISMATCH"
+
+
+def inspect_new_output_approval(proposal, *, current_review, current_prior, context, approval=None):
+    if not isinstance(proposal, ReplacementReview) or review_replacement(
+            current_review, current_prior, context) != proposal:
+        raise ValueError("new output context or observation changed")
+    if proposal.status != "NEW_OUTPUT_CANDIDATE_ONLY" or context.capability != "export.create":
+        return "NOT_ELIGIBLE"
+    if approval is None:
+        return "APPROVAL_REQUIRED"
+    if not isinstance(approval, ApprovalRef):
+        raise TypeError("typed opaque approval reference required")
+    ref = current_review.request.committed_ref
+    expected = (approval.purpose == "export.create" and approval.operation_id == context.operation_id
+        and approval.target_id == ref.workspace_id and approval.expected_revision == ref.revision
+        and approval.plan_fingerprint == proposal.fingerprint and approval.request_context == context
+        and approval.destination_fingerprint == current_prior.destination.fingerprint
+        and approval.overwrite_scope == "OBSERVED_ABSENT_TARGET")
     return "BINDING_MATCH_TOKEN_UNVERIFIED" if expected else "APPROVAL_BINDING_MISMATCH"
 
 

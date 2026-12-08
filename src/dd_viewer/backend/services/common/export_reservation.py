@@ -45,7 +45,7 @@ class IsolatedExportReservations:
 
     def reserve(self, context, review_fingerprint, locations):
         if (not isinstance(context, RequestContext) or context.capability not in
-                ("export.preview","export.replace","export.restore")
+                ("export.preview","export.replace","export.create","export.restore")
                 or self._authorize(context) is not True):
             raise PermissionError("trusted review context required")
         if not isinstance(review_fingerprint,Fingerprint):

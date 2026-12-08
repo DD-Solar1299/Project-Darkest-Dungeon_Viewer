@@ -8,7 +8,7 @@ import json
 from dd_viewer.shared.contracts.context import ApprovalRef, RequestContext
 from dd_viewer.shared.models.export_replacement import PriorOutputObservation, review_backup
 from dd_viewer.shared.models.export_publication import (
-    _exact, compare_inventory, review_temporary_output, review_publication_failure,
+    _exact, review_temporary_output, review_publication_failure,
 )
 from dd_viewer.shared.models.identity import Fingerprint
 from dd_viewer.shared.models.workspace import _digest
@@ -76,6 +76,8 @@ def build_export_outcome_review(proposal, *, current_review, current_prior, cont
     count = len(current_review.files)
     observed_count = len(temporary.files) if temporary is not None else None
     events = [{"kind":"EXPORT_REVIEW", "proposal":proposal.fingerprint.digest,
+        "operation_id":str(context.operation_id), "workspace_id":str(current_review.request.committed_ref.workspace_id),
+        "workspace_revision":current_review.request.committed_ref.revision,
         "selected_file_count":count, "temporary_observed_count":observed_count,
         "actual_file_count":None, "status":status}]
     for row in current_review.files:
@@ -125,7 +127,8 @@ def review_restore(proposal, backup, target, *, current_review, current_prior, c
     ref = current_review.request.committed_ref
     if (not isinstance(restore_context, RequestContext) or restore_context.capability != "export.restore"
             or restore_context.scope != str(ref.workspace_id)
-            or restore_context.operation_id == context.operation_id):
+            or restore_context.caller != context.caller or restore_context.session_id != context.session_id
+            or restore_context.operation_id in (context.operation_id,current_review.preview_context.operation_id)):
         raise ValueError("separate exact restore request required")
     if backup is None:
         raise ValueError("explicit backup observation required")

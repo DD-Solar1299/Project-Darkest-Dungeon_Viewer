@@ -5,9 +5,9 @@ Trusted local composition only; caller cannot supply a validation report.
 """
 from threading import get_ident
 from dd_viewer.shared.contracts.context import RequestContext
-from dd_viewer.shared.models.export import ExportReviewRequest, ExportFileObservation, ExportReview
+from dd_viewer.shared.models.export import ExportReviewRequest, ExportFileObservation, build_export_review
 from dd_viewer.shared.models.validation import ValidationContext, ValidationScope, ValidationReport
-from dd_viewer.shared.models.workspace import WorkspaceSnapshot, _digest
+from dd_viewer.shared.models.workspace import WorkspaceSnapshot
 from dd_viewer.shared.models.identity import require_text
 
 
@@ -51,17 +51,7 @@ class IsolatedExportReviewService:
                 raise ValueError("exact final validation report required")
             if self._store.current(ref.workspace_id) != current:
                 raise ValueError("committed pointer changed during review")
-            blockers = tuple(dict.fromkeys((*report.save_blockers, *report.export_blockers,
-                "PACKAGE_SCOPE_CLOSURE_UNVERIFIED", "NATIVE_METADATA_UNVERIFIED",
-                "DESTINATION_PHYSICAL_IDENTITY_UNVERIFIED", "DESTINATION_APPROVAL_REQUIRED",
-                "DIRTY_DRAFT_DISPOSITION_UNVERIFIED", "PRIOR_OUTPUT_INVENTORY_UNAVAILABLE",
-                "A01_PHYSICAL_EXPORT_GATE", "I09_EXECUTION_UNAVAILABLE")))
-            fingerprint = _digest(["EXPORT_REVIEW_V1", str(ref.workspace_id), ref.revision,
-                snapshot.fingerprint.digest, request.index_revision, self._ruleset,
-                request.destination.fingerprint.digest,
-                [[str(f.file_id), f.path, f.fingerprint.digest, f.byte_count] for f in files],
-                str(report.report_id), list(blockers)])
-            return ExportReview(request, files, report, blockers, fingerprint)
+            return build_export_review(request, files, report, context)
         finally:
             try:
                 if lease is not None:
