@@ -3,7 +3,7 @@
   "revision": "v0.1",
   "date": "2026-12-09 KST",
   "status": "SCOPED_PHYSICAL_DESIGN_CANDIDATE / HOST_BROKER_OWNER_AND_OS_ISOLATION_UNVERIFIED / ALL_ADDON_RUNTIME_UNBOUND / FULL_TASKS_NO_GO",
-  "scope": "EXT R002 and BAA permission references; no V1/V2 scope changes or actual plugin SDK/ABI, runtime, package standard, installation/uninstallation approval.",
+  "scope": "EXT R002 and BAA permission references; no V1/V2 scope changes or actual plugin SDK/ABI, runtime, package standard, installation/uninstallation approval. Port signatures are candidate envelopes, not a full compiled schema; precise typed visibility patch, launch preview and diagnostic references remain open.",
   "pins": [
     {
       "path": "docs/architecture/INV-V3-CR-EXT-001_R001_Change_Set.md",
@@ -514,10 +514,10 @@
     {
       "owner": "A11",
       "name": "change_extension",
-      "signature": "(intent: ExtensionLifecycleIntent, expected_revision: int) -> Result[ExtensionSettings]",
+      "signature": "(intent: AddonLifecycleIntent, expected_revision: int) -> Result[ExtensionSettings]",
       "caller": "P01/P02",
       "targets": "I11",
-      "guard": "CAS; register/update/deactivate/unregister metadata only; no loader",
+      "guard": "CAS; register/update/deactivate/unregister metadata only; no loader Reject INSPECT/CANCEL at A11; process lifecycle is separate held I12 intent.",
       "binding": "UNBOUND_DESIGN_ONLY",
       "execution": "NOT_RUN"
     },
@@ -815,10 +815,11 @@
     {
       "name": "AddonLifecycleIntent",
       "fields": [
-        "registration_id",
+        "registration_id: UUID|null (REGISTER requires host-assigned ID)",
         "expected_registry_revision",
-        "action: INSPECT|ACTIVATE|DEACTIVATE|UPDATE|REMOVE_REGISTRATION|CANCEL",
-        "expected_digest|null"
+        "action: REGISTER|EDIT|INSPECT|ACTIVATE|DEACTIVATE|UPDATE|REMOVE_REGISTRATION|CANCEL",
+        "expected_digest|null",
+        "typed_metadata_patch|null (REGISTER/EDIT only; host validates target reference)"
       ],
       "guard": "local only; unregister not uninstall or deletion",
       "status": "DESIGN_CANDIDATE"
@@ -924,7 +925,7 @@
     "authority": "I11 typed extension_registry/settings collection candidate, reuse P03 envelope CAS and app-only path. New collection not physical schema approved.",
     "persistent": "metadata, version, enabled/hidden/order, verified observation and requested permissions; no effective grants, secrets, live handles, raw Save or host DB, session-only permission lease",
     "migration": "copy/verify/activate; previous valid settings preserved on failure; restore never restores grants; never auto-execute at startup",
-    "registration": "register reference only, not install. update re-inspect digest and dependencies, revoke sessions/grants. unregister removes registry reference only after explicit local confirmation; no deleting executable/package/user files; install/uninstall/package acquisition separate review.",
+    "registration": "register reference only, not install. update re-inspect digest and dependencies, revoke sessions/grants. unregister removes registry reference only after explicit local confirmation; no deleting executable/package/user files; install/uninstall/package acquisition separate review. REGISTER/EDIT and ACTIVATE/DEACTIVATE/REMOVE_REGISTRATION are registry-only A11 operations; INSPECT/CANCEL and process lifecycle are held I12 intents, never A11 execution.",
     "module_state": "optional isolated disposable session scratch; persistent module-specific state only through separately reviewed host typed store; no broad host filesystem"
   },
   "manifest_policy": "strict data-only parse; reject unknown schema/invalid types, duplicate keys/IDs, unsupported host range, unresolved deps, altered package, unknown rights; canonical bounded metadata and detached package digest verified; no extraction/load before review; package archive limits, symlink/reparse/hardlink/path escape tested if packaging approved",
