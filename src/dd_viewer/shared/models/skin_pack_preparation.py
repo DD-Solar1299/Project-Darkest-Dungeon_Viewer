@@ -74,6 +74,7 @@ class PackPreparation:
     cross_hero_conflicts: tuple[CrossHeroConflict,...]
     reference_formats: tuple[str,...]
     blockers: tuple[str,...]
+    evidence: tuple[HeroBuildEvidence,...]
     status: str="BUILD_BLOCKED"
     @property
     def staging_allowed(self):return False
@@ -109,6 +110,7 @@ def prepare_pack(name,inputs,*,config=None,workspace=None,evidence=()):
     blockers.extend(draft.blockers)
     if config is None:blockers.append("WORKSPACE_CONFIGURATION_UNBOUND")
     reviews=[]
+    accepted_evidence=[]
     claims=[]
     sources={}
     def note(s,uid,use):
@@ -118,6 +120,7 @@ def prepare_pack(name,inputs,*,config=None,workspace=None,evidence=()):
         uid=d.hero_ref.record_id
         ev=by_id.get(uid)
         if ev is None:ev=HeroBuildEvidence(make_integrity_request(d))
+        accepted_evidence.append(ev)
         integrity=inspect_integrity(ev.request,ev.probes)
         references=inspect_reference_changes(ev.request,ev.references)
         reviews.append(HeroBuildReview(d,integrity,references))
@@ -165,4 +168,9 @@ def prepare_pack(name,inputs,*,config=None,workspace=None,evidence=()):
         if len({prefix for prefix,_ in group})>1:
             conflict(path,[c for _,c in group],"CROSS_HERO_DIRECTORY_CASE_ALIAS")
     return PackPreparation(name_check,draft,tuple(reviews),config,workspace,provenance,tuple(claims),tuple(conflicts),
-        ("project.xml","modfiles.txt","manifest.json","build_log.txt"),tuple(dict.fromkeys(blockers)))
+        ("project.xml","modfiles.txt","manifest.json","build_log.txt"),tuple(dict.fromkeys(blockers)),tuple(accepted_evidence))
+
+def require_pack_preparation(pack):
+    if not isinstance(pack,PackPreparation) or prepare_pack(pack.name.name,tuple(d.inputs for d in pack.draft.heroes),
+        config=pack.config,workspace=pack.workspace,evidence=pack.evidence)!=pack:
+        raise ValueError("exact current pack preparation required")

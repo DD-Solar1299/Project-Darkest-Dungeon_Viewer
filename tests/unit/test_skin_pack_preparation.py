@@ -99,3 +99,61 @@ def test_integrity_error_keeps_build_blocked_and_exclusion_not_copy():
     assert result.heroes[0].draft.review.considered==()
     assert all(c.observation.scope=="FX" for c in result.claims)
     assert not result.export_allowed
+
+from dd_viewer.shared.models.skin_pack_file_plan import FileDecision,MetadataFormatProposal,review_file_plan,review_metadata_generation
+
+def mapped_pack():
+    inp=fixture()
+    c=inp.selected[0]
+    policy=SlotPolicy(inp.report.hero_ref,9,("A","B"),(),(),"alpha_",("A","B"),("synthetic",),"VERIFIED")
+    manual=start_manual(project_palette(inp.report,inp.selected,policy=policy),(SlotIntent(c,9,"B"),),full_scope=True)
+    inp=replace(inp,manual=manual)
+    draft=project_hero_merge(inp)
+    rule=DestinationRule(draft,"heroes/alpha","alpha_",("synthetic",),True)
+    request=make_integrity_request(draft,rule=rule)
+    return prepare_pack("Pack",(inp,),evidence=(HeroBuildEvidence(request),))
+
+def test_file_plan_explicit_copy_and_omission_never_execute():
+    pack=mapped_pack()
+    review=review_file_plan(pack)
+    assert all(r.decision=="UNDECIDED" and r.origin is None for r in review.rows)
+    c=next(c for c in pack.claims if c.observation.scope=="SLOT")
+    other=next(x for x in pack.claims if x!=c)
+    decisions=(FileDecision(c,"COPY_UNCHANGED","Synthetic explicit choice"),FileDecision(other,"OMIT","Review only"))
+    review=review_file_plan(pack,decisions)
+    copied=next(r for r in review.rows if r.decision=="COPY_UNCHANGED")
+    assert copied.origin.file_ref==c.observation.resource.ref and copied.expected_digest==Fingerprint("a"*64)
+    assert copied.status=="COPY_REQUEST_REQUIRES_VALIDATION"
+    assert "OMISSION_REVIEW_REQUIRED" in review.blockers and not review.execution_allowed
+    assert review==review_file_plan(pack,tuple(reversed(decisions)))
+    with pytest.raises(ValueError):review_file_plan(pack,(decisions[0],decisions[0]))
+    with pytest.raises(ValueError):review_file_plan(replace(pack,blockers=()),decisions)
+
+def test_unmapped_claim_and_required_coverage_are_not_copy_operations():
+    inp=fixture()
+    draft=project_hero_merge(inp)
+    from dd_viewer.shared.models.skin_integrity import IntegrityTarget
+    source=draft.sources[0]
+    missing=IntegrityTarget(source,FileRef("heroes/alpha/required.skel",source=source.source_type,source_id=source.source_id),True)
+    request=make_integrity_request(draft,required=(missing,))
+    pack=prepare_pack("Pack",(inp,),evidence=(HeroBuildEvidence(request),))
+    review=review_file_plan(pack)
+    assert review.required_coverage[0].status=="REQUIRED_TARGET_NOT_MAPPED"
+    assert "NO_COPY_REQUESTS" in review.blockers
+    with pytest.raises(ValueError):review_file_plan(pack,(FileDecision(pack.claims[0],"COPY_UNCHANGED","invalid unmapped"),))
+    with pytest.raises(ValueError):review_file_plan(prepare_pack("Other",(fixture(),)),(FileDecision(pack.claims[0],"OMIT","stale"),))
+
+def test_metadata_generation_contract_is_not_schema_approval_or_output():
+    pack=mapped_pack()
+    plan=review_file_plan(pack)
+    metadata=review_metadata_generation(plan)
+    assert len(metadata.requirements)==4 and all(r.status=="FORMAT_RULES_UNAVAILABLE" for r in metadata.requirements)
+    fmt=MetadataFormatProposal("project.xml","synthetic-v0",("illustrative-field",),("synthetic only",))
+    metadata=review_metadata_generation(plan,(fmt,))
+    assert metadata.requirements[0].status=="SUPPLIED_FORMAT_UNVERIFIED"
+    assert metadata.requirements[0].supplied_format==fmt
+    assert not metadata.generation_allowed and not metadata.staging_allowed and not metadata.export_allowed
+    assert "METADATA_BYTES_NOT_GENERATED" in metadata.blockers
+    with pytest.raises(ValueError):review_metadata_generation(plan,(fmt,fmt))
+    with pytest.raises(ValueError):review_metadata_generation(plan,(replace(fmt,filename="../project.xml"),))
+    with pytest.raises(ValueError):review_metadata_generation(replace(plan,blockers=()),(fmt,))
