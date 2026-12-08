@@ -181,3 +181,101 @@ def test_backup_rejects_stale_evidence_and_self_backup(scenario):
         check(replace(backup,location=replace(prior.destination,folder=prior.destination.folder.upper())))
     with pytest.raises(ValueError):
         check(replace(backup,backup_id=prior.output_id))
+
+from dd_viewer.shared.models.export_publication import (
+    TemporaryOutputObservation, PublicationFailureObservation,
+    review_temporary_output, review_publication_failure,
+)
+
+
+def publication_fixture(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    backup=BackupObservation(uuid4(),ExportDestinationCandidate(uuid4(),0,"Backup"),prior.fingerprint,(stamp,))
+    expected=tuple(OutputFileStamp(f.path,f.fingerprint,f.byte_count) for f in review.files)
+    temp=TemporaryOutputObservation(uuid4(),ExportDestinationCandidate(uuid4(),0,"Temporary"),proposal.fingerprint,expected)
+    return review,context,prior,proposal,approval,backup,temp
+
+
+def test_temporary_output_matches_selection_but_never_authorizes_publication(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    def check(t, b=backup, a=approval):
+        return review_temporary_output(proposal,t,current_review=review,current_prior=prior,context=context,
+            expected_temporary_fingerprint=t.fingerprint if t else None,backup=b,
+            expected_backup_fingerprint=b.fingerprint if b else None,approval=a)
+    result=check(temp)
+    assert result.status=="SELECTED_FILE_OBSERVATIONS_MATCH_ONLY" and result.difference.matches
+    assert result.output_status=="NOT_RUN" and not result.publish_allowed
+    assert "FINAL_PACKAGE_MEMBERSHIP_UNVERIFIED" in result.blockers
+    assert check(temp,b=None).status=="TEMPORARY_REVIEW_BLOCKED"
+    assert check(temp,a=None).status=="TEMPORARY_REVIEW_BLOCKED"
+    assert check(None).status=="UNAVAILABLE"
+    row=temp.files[0]
+    assert check(replace(temp,files=())).difference.missing==(row.path,)
+    assert check(replace(temp,files=(replace(row,byte_count=row.byte_count+1),))).difference.mismatched==(row.path,)
+    assert check(replace(temp,files=(replace(row,fingerprint=None),))).difference.unknown==(row.path,)
+    assert check(replace(temp,files=temp.files+(OutputFileStamp("extra.xml",None,None),))).difference.unexpected==("extra.xml",)
+
+
+def test_temporary_rejects_alias_and_stale_context(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    def check(t,expected=None):
+        return review_temporary_output(proposal,t,current_review=review,current_prior=prior,context=context,
+            expected_temporary_fingerprint=expected or t.fingerprint,backup=backup,
+            expected_backup_fingerprint=backup.fingerprint,approval=approval)
+    for t in (replace(temp,location=prior.destination),replace(temp,location=backup.location),
+              replace(temp,temporary_id=backup.backup_id),replace(temp,proposal_fingerprint=Fingerprint("b"*64))):
+        with pytest.raises(ValueError): check(t)
+    with pytest.raises(ValueError):
+        check(replace(temp,files=()),temp.fingerprint)
+
+
+def test_failure_before_publication_needs_observed_prior_state(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    failure=PublicationFailureObservation(uuid4(),proposal.fingerprint,"TEMP_WRITE_FAILED","DISK_FULL")
+    def check(out=None):
+        return review_publication_failure(proposal,failure,current_review=review,current_prior=prior,context=context,
+            observed_output=out,expected_observed_fingerprint=out.fingerprint if out else None,
+            backup=backup,expected_backup_fingerprint=backup.fingerprint)
+    assert check().status=="RECOVERY_REQUIRED_OR_STATE_UNKNOWN"
+    with pytest.raises(ValueError): check(prior)
+    out=replace(prior,observation_id=uuid4())
+    result=check(out)
+    assert result.status=="PRIOR_STATE_OBSERVATIONS_MATCH_ONLY"
+    assert not result.restored and not result.cleanup_allowed and not result.recovery_allowed
+    assert result.preserve_backup_required and result.output_status=="NOT_RUN"
+    assert check(replace(out,files=())).status=="RECOVERY_REQUIRED_OR_STATE_UNKNOWN"
+    assert check(replace(out,output_id=uuid4())).status=="RECOVERY_REQUIRED_OR_STATE_UNKNOWN"
+
+
+def test_recovery_failure_retains_backup_candidate_and_no_success(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    failure=PublicationFailureObservation(uuid4(),proposal.fingerprint,"RECOVERY_FAILED","PERMISSION_DENIED")
+    out=replace(prior,observation_id=uuid4())
+    result=review_publication_failure(proposal,failure,current_review=review,current_prior=prior,context=context,
+        observed_output=out,expected_observed_fingerprint=out.fingerprint,backup=backup,
+        expected_backup_fingerprint=backup.fingerprint)
+    assert result.status=="RECOVERY_FAILURE_REVIEW"
+    assert result.backup_location==backup.location and result.backup_fingerprint==backup.fingerprint
+    assert result.preserve_backup_required and not result.cleanup_allowed and not result.restored
+    assert "RECOVERY_FAILURE_REPORTED" in result.blockers
+    no_backup=review_publication_failure(proposal,failure,current_review=review,current_prior=prior,context=context)
+    assert no_backup.status=="RECOVERY_FAILURE_REVIEW" and no_backup.backup_location is None
+    assert "BACKUP_LOCATION_UNAVAILABLE" in no_backup.blockers
+    with pytest.raises(ValueError):
+        review_publication_failure(proposal,replace(failure,proposal_fingerprint=Fingerprint("b"*64)),
+            current_review=review,current_prior=prior,context=context)
+
+
+def test_new_destination_failure_does_not_authorize_cleanup(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    absent=PriorOutputObservation(uuid4(),prior.destination,"OBSERVED_ABSENT")
+    new=review_replacement(review,absent,context)
+    candidate=replace(temp,proposal_fingerprint=new.fingerprint)
+    result=review_temporary_output(new,candidate,current_review=review,current_prior=absent,context=context,
+        expected_temporary_fingerprint=candidate.fingerprint)
+    assert result.status=="SELECTED_FILE_OBSERVATIONS_MATCH_ONLY" and not result.publish_allowed
+    failure=PublicationFailureObservation(uuid4(),new.fingerprint,"PUBLICATION_FAILED","OUTCOME_UNKNOWN")
+    out=replace(absent,observation_id=uuid4(),state="OBSERVED_UNMANAGED",files=temp.files)
+    result=review_publication_failure(new,failure,current_review=review,current_prior=absent,context=context,
+        observed_output=out,expected_observed_fingerprint=out.fingerprint)
+    assert result.status=="RECOVERY_REQUIRED_OR_STATE_UNKNOWN" and not result.cleanup_allowed
