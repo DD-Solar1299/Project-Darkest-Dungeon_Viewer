@@ -1,8 +1,8 @@
 {
   "document": "V2-DETAIL-PLAN-LOGICAL-APPROVAL-AND-EXIT_v0.1",
   "date": "2026-12-08 KST",
-  "status": "LOGICAL_DETAIL_PLAN_COMPLETE_WITH_RETAINED_GATES / CANONICAL_TRACE_PARTIAL / TASKS_NOT_AUTHORIZED",
-  "approval_basis": "User requested continuation of the recommended approval and exit sequence in 상세 PLAN 3. AI adopts reviewed logical design and Plan/Verify conditions within delegated scope, not separate manual user sign-off, physical approval or implementation authorization.",
+  "status": "SUPERSEDED_MISSCOPED_V3_REVIEW_NOT_V2_APPROVAL",
+  "approval_basis": "WITHDRAWN: V3 conversation, not V2 approval. Source review evidence only.",
   "source_pins": [
     {
       "path": "docs/architecture/DP2-02-AC-DISPOSITION-AND-RESIDUAL-REVIEW_v0.1.json",
@@ -116,9 +116,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-02",
@@ -145,9 +146,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-03",
@@ -174,9 +176,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-04",
@@ -203,9 +206,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-05",
@@ -232,9 +236,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-06",
@@ -261,9 +266,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-07",
@@ -290,9 +296,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-08",
@@ -319,9 +326,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-09",
@@ -348,9 +356,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-10",
@@ -377,9 +386,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-11",
@@ -406,9 +416,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-12",
@@ -435,9 +446,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-13",
@@ -464,9 +476,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-14",
@@ -493,9 +506,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-15",
@@ -522,9 +536,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-16",
@@ -551,9 +566,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-18",
@@ -592,9 +608,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-19",
@@ -621,9 +638,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-20",
@@ -650,9 +668,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-21",
@@ -679,9 +698,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-22",
@@ -708,9 +728,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-23",
@@ -737,9 +758,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-24",
@@ -766,9 +788,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-25",
@@ -807,9 +830,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "RPT-26",
@@ -846,9 +870,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_PARAMETERIZED_EXISTING_GROUP_CASE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-001",
@@ -881,9 +906,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-002",
@@ -926,9 +952,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-003",
@@ -971,9 +998,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-004",
@@ -1011,9 +1039,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-005",
@@ -1051,9 +1080,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-006",
@@ -1091,9 +1121,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-007",
@@ -1126,9 +1157,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-008",
@@ -1161,9 +1193,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-009",
@@ -1196,9 +1229,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-010",
@@ -1231,9 +1265,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-011",
@@ -1271,9 +1306,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-012",
@@ -1311,9 +1347,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-013",
@@ -1351,9 +1388,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-014",
@@ -1386,9 +1424,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-001",
@@ -1434,9 +1473,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-002",
@@ -1477,9 +1517,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-003",
@@ -1520,9 +1561,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-004",
@@ -1563,9 +1605,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-005",
@@ -1606,9 +1649,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-006",
@@ -1654,9 +1698,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-007",
@@ -1697,9 +1742,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-001",
@@ -1744,9 +1790,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-002",
@@ -1786,9 +1833,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-003",
@@ -1828,9 +1876,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-004",
@@ -1870,9 +1919,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-005",
@@ -1912,9 +1962,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "QUIRK-006",
@@ -1954,9 +2005,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MON-001",
@@ -2002,9 +2054,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MON-002",
@@ -2045,9 +2098,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MON-003",
@@ -2088,9 +2142,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MON-004",
@@ -2131,9 +2186,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MON-005",
@@ -2174,9 +2230,10 @@
         }
       ],
       "disposition": "RECOMMEND_ADOPT_AS_EXISTING_REQUIREMENT_LOCAL_ACCEPTANCE_NO_NEW_ID",
-      "approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
+      "approval": "USER_REVIEW_REQUIRED",
       "execution": "NOT_RUN",
-      "previous_approval": "USER_REVIEW_REQUIRED"
+      "previous_approval": "USER_REVIEW_REQUIRED",
+      "withdrawn_approval": "PLAN_VERIFY_CONDITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     }
   ],
   "preserved_conditions": [
@@ -2640,8 +2697,9 @@
       "owner": "DP2-04",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CUR-009",
@@ -2655,8 +2713,9 @@
       "owner": "DP2-04",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DUN-001",
@@ -2670,8 +2729,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DUN-002",
@@ -2685,8 +2745,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DUN-003",
@@ -2700,8 +2761,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DUN-004",
@@ -2715,8 +2777,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "INT-001",
@@ -2730,8 +2793,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "INT-002",
@@ -2745,8 +2809,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "INT-003",
@@ -2760,8 +2825,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-001",
@@ -2775,8 +2841,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-002",
@@ -2790,8 +2857,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-003",
@@ -2805,8 +2873,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-004",
@@ -2820,8 +2889,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-005",
@@ -2835,8 +2905,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "HAM-006",
@@ -2850,8 +2921,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "BUILD-001",
@@ -2865,8 +2937,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "BUILD-002",
@@ -2880,8 +2953,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "BUILD-003",
@@ -2895,8 +2969,9 @@
       "owner": "DP2-05",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-001",
@@ -2910,8 +2985,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-002",
@@ -2925,8 +3001,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-003",
@@ -2940,8 +3017,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-004",
@@ -2955,8 +3033,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-005",
@@ -2970,8 +3049,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-006",
@@ -2985,8 +3065,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-007",
@@ -3000,8 +3081,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-008",
@@ -3015,8 +3097,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-009",
@@ -3030,8 +3113,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-010",
@@ -3045,8 +3129,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "MINT-011",
@@ -3060,8 +3145,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_TITLE_AND_APPROVED_SHARED_SCOPE_ONLY",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-01",
@@ -3075,8 +3161,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-02",
@@ -3090,8 +3177,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-03",
@@ -3105,8 +3193,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-04",
@@ -3120,8 +3209,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-05",
@@ -3135,8 +3225,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-06",
@@ -3150,8 +3241,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "CREATE-07",
@@ -3165,8 +3257,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-01",
@@ -3180,8 +3273,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-02",
@@ -3195,8 +3289,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-03",
@@ -3210,8 +3305,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-04",
@@ -3225,8 +3321,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-05",
@@ -3240,8 +3337,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-06",
@@ -3255,8 +3353,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "LOCALIZE-07",
@@ -3270,8 +3369,9 @@
       "owner": "DP2-07",
       "proposed_disposition": "KEEP_GROUP_REFERENCE_ONLY_HISTORIC_LEAF_UNKNOWN",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-001",
@@ -3285,8 +3385,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-002",
@@ -3300,8 +3401,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-003",
@@ -3315,8 +3417,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-004",
@@ -3330,8 +3433,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-005",
@@ -3345,8 +3449,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-006",
@@ -3360,8 +3465,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "DOC-007",
@@ -3375,8 +3481,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_APPROVED_DOCUMENT_AUTHORITY_NOT_LEAF_EQUIVALENCE",
       "historical_leaf_status": "OPEN_NO_EQUIVALENCE",
-      "approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE",
-      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION"
+      "approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "previous_approval": "USER_REVIEW_REQUIRED_FOR_EXCEPTION_DISPOSITION",
+      "withdrawn_approval": "BOUNDED_REFERENCE_DISPOSITION_ADOPTED_IN_DELEGATED_LOGICAL_SCOPE"
     },
     {
       "id": "EXP-CUR-011",
@@ -3390,8 +3497,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
       "historical_leaf_status": "EXISTING_FORMAL",
-      "approval": "PRESERVE_EXISTING",
-      "previous_approval": "EXISTING"
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
     },
     {
       "id": "EXP-CUR-012",
@@ -3405,8 +3513,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
       "historical_leaf_status": "EXISTING_FORMAL",
-      "approval": "PRESERVE_EXISTING",
-      "previous_approval": "EXISTING"
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
     },
     {
       "id": "EXP-CUR-013",
@@ -3420,8 +3529,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
       "historical_leaf_status": "EXISTING_FORMAL",
-      "approval": "PRESERVE_EXISTING",
-      "previous_approval": "EXISTING"
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
     },
     {
       "id": "EXP-CUR-014",
@@ -3435,8 +3545,9 @@
       "owner": "DP2-08",
       "proposed_disposition": "KEEP_EXISTING_FORMAL_R001",
       "historical_leaf_status": "EXISTING_FORMAL",
-      "approval": "PRESERVE_EXISTING",
-      "previous_approval": "EXISTING"
+      "approval": "EXISTING",
+      "previous_approval": "EXISTING",
+      "withdrawn_approval": "PRESERVE_EXISTING"
     }
   ],
   "residual_groups": [
@@ -3892,64 +4003,71 @@
       "id": "DP2-03",
       "name": "공통 UI/UX·NAV·ERR·호환",
       "source": "DP2-03-SCREEN-NAV-ERR-MIGRATION-CONTRACT_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "49×16, NAV19, ERR8, migration; O는 삭제 아님",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-04",
       "name": "몬스터·골동품",
       "source": "DP2-04-MON-CUR-SCREEN-DATA-TRACE_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "11 화면, MON5/CUR7, 후보 미승격, 정확한 관계만",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-05",
       "name": "던전·마을",
       "source": "DP2-05-DUN-HAM-SCREEN-DATA-TRACE_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "12 화면, 4그룹/16 역사 ID, 개별 의미 미복구",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-06",
       "name": "도감·전문/공용 편집",
       "source": "DP2-06-CODEX-EDITOR-FUNCTION-TRACE_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "9 메뉴/19 기능, CSET012 R002, A13 단일 쓰기",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-07",
       "name": "자원 관리자·모드 관리/생성",
       "source": "DP2-07-RESOURCE-MOD-LOC-DETAIL-CONTRACT_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "공식3+보완2 화면, LOC27/MB20/AC20, Scene·가이드; 외부 적용 미검증",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-08",
       "name": "리포트·문서 출력·Save",
       "source": "DP2-08-REPORT-DOCUMENT-SAVE-CONTRACT_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "2 화면/32셀, RPT26/EXP14, 6 템플릿/4형식, 수동 RO Save, 조건부 챌린지",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     },
     {
       "id": "DP2-09",
       "name": "서비스·DTO·기술 게이트",
       "source": "DP2-09-10-SERVICE-GATE-AND-EXIT-REGISTER_v0.1.json",
-      "status": "LOGICAL_CONTRACT_ADOPTED",
+      "status": "V2_SOURCE_REVIEW_ONLY_NOT_APPROVED_HERE",
       "scope": "20서비스/15DTO/12정책/8영역/11fixture 후보, 기존 40/97, 18 흐름",
       "physical": "OPEN",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "withdrawn_status": "LOGICAL_CONTRACT_ADOPTED"
     }
   ],
   "stage_status": [
@@ -3959,39 +4077,39 @@
     ],
     [
       "DP2-02",
-      "57_CONDITIONS_AND_E04_DISPOSITION_ADOPTED; CANONICAL_TRACE_PARTIAL"
+      "PARTIAL_CANONICAL_TRACE_OPEN; V2_APPROVAL_PENDING"
     ],
     [
       "DP2-03",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-04",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-05",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-06",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-07",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-08",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "DRAFT_REVIEW"
     ],
     [
       "DP2-09",
-      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+      "LOGICAL_CONTRACT_AND_GATE_REGISTER_DRAFT_COMPLETE"
     ],
     [
       "DP2-10",
-      "LOGICAL_EXIT_REVIEW_COMPLETE_WITH_RETAINED_GATES; TASKS_NOT_AUTHORIZED"
+      "EXIT_AUDIT_COMPLETE_IN_SCOPE; FULL_APPROVAL_OPEN"
     ]
   ],
   "technical_gates": [
@@ -4079,5 +4197,54 @@
   ],
   "new_formal_ids": 0,
   "new_edges": 0,
-  "product_tests": 0
+  "product_tests": 0,
+  "correction": {
+    "date": "2026-12-08 KST",
+    "reason": "User clarified 상세 PLAN 3 is separate from PLAN V2. Prior AI incorrectly interpreted V3 prerequisite work as V2 approval. Prior V2 approvals and exit in this record withdrawn; source review evidence retained.",
+    "previous_status": "LOGICAL_DETAIL_PLAN_COMPLETE_WITH_RETAINED_GATES / CANONICAL_TRACE_PARTIAL / TASKS_NOT_AUTHORIZED",
+    "authoritative_scope": "V3 prerequisite reference review only",
+    "historical_commit": "9df30f2a7183ed8bf53b64d3c40a6018be24983a"
+  },
+  "withdrawn_stage_status": [
+    [
+      "DP2-01",
+      "STRUCTURE_CHECKED"
+    ],
+    [
+      "DP2-02",
+      "57_CONDITIONS_AND_E04_DISPOSITION_ADOPTED; CANONICAL_TRACE_PARTIAL"
+    ],
+    [
+      "DP2-03",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-04",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-05",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-06",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-07",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-08",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-09",
+      "LOGICAL_CONTRACT_ADOPTED; PHYSICAL_VERIFY_OPEN"
+    ],
+    [
+      "DP2-10",
+      "LOGICAL_EXIT_REVIEW_COMPLETE_WITH_RETAINED_GATES; TASKS_NOT_AUTHORIZED"
+    ]
+  ]
 }
