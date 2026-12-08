@@ -1106,7 +1106,7 @@
     "status.special_events": "Zvláštní události | ",
     "status.stale": "Neaktuální",
     "status.stale.378ca6e4": " | STALE",
-    "status.task_busy": "Úloha je zaneprázdněna",
+    "status.task_busy": "Zpracování úlohy probíhá",
     "status.task_request_rejected": "Požadavek úlohy zamítnut",
     "status.text_unavailable_metadata_only": "Text nedostupný; pouze metadata",
     "status.text_value_truncated_value": "Text: {v_text_status} | zkráceno {v_truncated}",
