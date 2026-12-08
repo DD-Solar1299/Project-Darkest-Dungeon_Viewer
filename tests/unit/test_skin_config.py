@@ -258,3 +258,30 @@ def test_worker_skin_plan_rejects_changed_observation_and_preserves_previous():
     restored=run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True))
     assert restored.restored.status=="HISTORICAL_ONLY" and restored.restored.draft is None
     assert drafts==before
+
+
+def test_worker_config_expiry_after_rescan_and_lineage_guard():
+    from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+    from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+    inp=fixture()
+    drafts={}
+    clock=[1]
+    service=SkinPlanDraftSession(drafts,{},revision=lambda:9,clock=lambda:clock[0],max_drafts=2,max_bytes=8*1024*1024,ttl=10)
+    def run(intent,scan=None):
+        return service.execute(intent,scan=scan or (lambda *_:inp.report),cancelled=lambda:False)
+    p=run(SkinPlanIntent("PREVIEW_SAVE",pack_name="Pack",inputs=(inp,)))
+    saved=run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    before=drafts.copy()
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=saved.selected,pack_name="Next",inputs=(inp,)))
+    def slow_scan(*_):
+        clock[0]=12
+        return inp.report
+    with pytest.raises(ValueError):run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True),slow_scan)
+    assert drafts==before
+    # A document claiming a generation not yet written is not a valid draft row.
+    d=before[saved.selected.workspace_id]
+    f=d.files[0]
+    malformed=replace(saved.config,draft_generation=d.generation)
+    drafts[d.workspace_id]=replace(d,files=(replace(f,content=encode_config(malformed)),))
+    assert service.rows()[0].read_status=="WORKSPACE_CONTEXT_MISMATCH"
+    with pytest.raises(ValueError):run(SkinPlanIntent("LOAD",target=service.rows()[0],confirmed=True))

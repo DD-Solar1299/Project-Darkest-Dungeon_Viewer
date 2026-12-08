@@ -25,3 +25,18 @@ Prior head 7deae1a CI106 SUCCESS 389 passed in 26.34s, Windows logs checked. HS0
 
 ## HS18 local Workspace configuration draft linkage (2026-12-09 KST)
 Prior exact head 09d33e8 CI107 SUCCESS, 391 passed in 19.71s, Windows logs checked. HS18-01–12/AC68–70/TV55: P02 Configuration tab sends typed local WORKSPACE intents through existing worker/A13 draft owner; shared existing draft collection, new dedicated volatile configuration Workspace or exact existing configuration row update. Preview and explicit apply bind selected input observations, index/generation/file hash, single-use preview/TTL; fresh read-only inventory scans before preview/apply and load; preserve previous draft on rejection, no auto retry. Existing schema/restore projection; historical-only findings on missing/changed/partial/force history, only matched restored request snapshots replace pack session, no live rule/force grants. Draft rows distinguish internal configuration provenance, generic lexical editor rejects internal config. Current dirty baseline tooltip only for known selected volatile baseline; actual durable save unavailable. Two synthetic worker tests plus Qt regression extension; newest CI pending. No actual committed snapshot save/load UI, OS storage, restart recovery, native schema migration, registry or staging/Export. A01/A03/A05/A14 unchanged. T05-05 IMPLEMENTED_PARTIAL; product AC/TV NOT_RUN. Next exact-head CI and UI/revision/confirmation audit.
+
+## HS18 exhaustive save/restore linkage audit (2026-12-09 KST)
+Prior exact head 3ad47c2 CI108 FAILURE: 392 passed, 1 failed in 28.57s; actual Qt integration selected None after successful volatile update (QVariant dataclass lookup), subsequent smoke/wheel skipped. Corrected Python exact typed row lookup, no silent fallback to new on missing old row, exact local preview/request context binding, disable pack name during work and clear confirmation on file decision changes, visible dirty baseline and session-only file decision warning. Worker checks document lineage and typed row, expiry after rescans, restored observation identity, constructs result before publishing volatile draft. Extended Qt integration for list selection, preview invalidation and historical restore, one new synthetic expiry/lineage test. New CI pending.
+
+| HS18 | Linked evidence | Remaining |
+|---|---|---|
+| 01 | existing A13/I08 volatile draft collection, exact row | general Workspace binding, committed disk save |
+| 02–06 | v1 capture/encode/decode name, IDs, selections, slots, exclusions, FX | physical persistence and migration |
+| 07 | visible exact volatile baseline dirty/unknown | durable dirty status, full plan file requests not v1 |
+| 08 | explicit confirmation and local context binding | durable restore approval and restart workflow |
+| 09–10 | fresh index scan findings, all-or-nothing historical review | physical file reread, A14 and native rules |
+| 11 | schema status and unsupported rejection | actual migration |
+| 12 | generation/hash/TTL, prepare before publish, prior draft preserved | durable commit/receipt/journal/recovery |
+
+All 12 IDs traced; self-audit, not actual product acceptance. No real disk/commit/registry, game or Export. A01/A03/A05/A14 gates; AC68–70/TV55 NOT_RUN. T05-05 IMPLEMENTED_PARTIAL. Next exact-head CI and remaining UI restore/Workspace integration audit, separate merge approval.

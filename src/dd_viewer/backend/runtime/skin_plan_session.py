@@ -27,13 +27,14 @@ class SkinPlanDraftSession:
             if d.base_ref is not None:continue
             for f in d.files:
                 if f.origin is not None or not f.path.startswith("skin-plans/") or not f.path.endswith(".json"):continue
-                try:pid=UUID(f.path[11:-5])
-                except ValueError:continue
-                if f.path!=config_path(pid):continue
+                try:
+                    pid=UUID(f.path[11:-5])
+                    if f.path!=config_path(pid):continue
+                except (ValueError,TypeError):continue
                 parsed=decode_config(f.content)
                 doc=parsed.config
                 status=parsed.status
-                if doc is not None and (doc.workspace_id!=d.workspace_id or doc.plan_id!=pid):
+                if doc is not None and (doc.workspace_id!=d.workspace_id or doc.plan_id!=pid or doc.base_revision is not None or doc.draft_generation>=d.generation):
                     doc=None
                     status="WORKSPACE_CONTEXT_MISMATCH"
                 rows.append(SkinPlanRow(d.workspace_id,d.generation,pid,f.file_id,f.fingerprint,
@@ -107,10 +108,22 @@ class SkinPlanDraftSession:
             if (new and before.workspace_id in self._drafts or not new and self._target(request.target)[0]!=before):
                 raise ValueError("target draft changed")
             self._budget(before,after,new)
-            if cancelled() or self._revision()!=rev:raise ValueError("cancelled or stale preview")
+            if cancelled() or self._revision()!=rev or self._clock()>expires:
+                raise ValueError("cancelled, expired or stale preview")
+            # Build the resulting row before publication, so a projection
+            # exception cannot turn a successful mutation into a failed reply.
+            file=next(f for f in after.files if f.path==config_path(doc.plan_id))
+            if decode_config(file.content).config!=doc:
+                raise ValueError("configuration readback mismatch")
+            row=SkinPlanRow(after.workspace_id,after.generation,doc.plan_id,file.file_id,
+                file.fingerprint,doc.pack_name,doc.schema_version,"PARSED_RECHECK_REQUIRED",len(doc.heroes))
+            rows=tuple(replace(r,generation=after.generation) if r.workspace_id==after.workspace_id else r
+                for r in self.rows() if (r.workspace_id,r.plan_id)!=(row.workspace_id,row.plan_id))+(row,)
+            result=SkinPlanView(rows,rev,"VOLATILE_DRAFT_UPDATED",selected=row,config=doc)
+            if cancelled() or self._revision()!=rev or self._clock()>expires:
+                raise ValueError("cancelled, expired or stale preview")
             self._drafts[after.workspace_id]=after
-            row=next(r for r in self.rows() if r.workspace_id==after.workspace_id and r.plan_id==doc.plan_id)
-            return self._view("VOLATILE_DRAFT_UPDATED",selected=row,config=doc)
+            return result
         self.cancel()
         before,_,doc=self._target(intent.target)
         rev=self._revision()
@@ -118,7 +131,10 @@ class SkinPlanDraftSession:
         for h in doc.heroes:
             if cancelled():raise ValueError("cancelled")
             report=scan(h.hero,None,rev)
-            if report is not None:reports.append(report)
+            if report is not None:
+                if report.index_revision!=rev or report.hero_ref.record_id!=h.hero.record_id:
+                    raise ValueError("unexpected restore observation")
+                reports.append(report)
         if cancelled() or self._revision()!=rev or self._target(intent.target)[0]!=before:
             raise ValueError("restore context changed")
         reports=tuple(reports)

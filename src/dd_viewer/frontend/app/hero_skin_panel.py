@@ -185,7 +185,10 @@ class HeroSkinPanel(QWidget):
         self.preview_tabs.addTab(self.plan_info,"Merge plan")
         self.config_view=None
         self.config_preview=None
+        self.config_preview_binding=None
+        self.config_request_binding=None
         self.config_baseline=None
+        self.config_baseline_row=None
         config_tab=QWidget()
         config_layout=QVBoxLayout(config_tab)
         self.config_targets=QComboBox()
@@ -196,6 +199,8 @@ class HeroSkinPanel(QWidget):
         self.config_apply=QPushButton("Apply to memory draft")
         self.config_load=QPushButton("Load / recheck selected configuration")
         self.config_confirm=QCheckBox("Confirm draft update / replace current pack requests")
+        self.config_dirty_label=QLabel("Durable save: NOT_RUN")
+        config_layout.addWidget(self.config_dirty_label)
         for w in (self.config_list,self.config_save,self.config_apply,self.config_load,self.config_confirm):config_layout.addWidget(w)
         self.config_info=QPlainTextEdit()
         self.config_info.setReadOnly(True)
@@ -894,6 +899,7 @@ class HeroSkinPanel(QWidget):
 
     def clear_pack_review(self):
         self.config_preview=None
+        self.config_preview_binding=None
         self.config_confirm.setChecked(False)
         self.pack_preparation=None
         self.file_plan_review=None
@@ -942,9 +948,13 @@ class HeroSkinPanel(QWidget):
         self.file_plan_review=file_plan
         self.metadata_review=metadata
         self.artifact_preview=artifacts
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_confirm.setChecked(False)
         self.pack_decision_notice.setText("Review request updated; no files changed.")
         self.present_pack_review()
         self.update_pack_request_buttons()
+        self.update_config_buttons()
 
     def refresh_pack_preparation(self,*_):
         self.clear_pack_review()
@@ -1110,11 +1120,18 @@ class HeroSkinPanel(QWidget):
 
     def config_target_changed(self,*_):
         self.config_preview=None
+        self.config_preview_binding=None
         self.config_confirm.setChecked(False)
         self.update_config_buttons()
 
     def config_inputs(self):
         return self.pack_session.inputs or ((self.merge_plan.inputs,) if self.merge_plan is not None else ())
+
+    def config_binding(self):
+        # Bind the exact local editor snapshot, including non-persisted file requests.
+        return (self.config_targets.currentIndex()>=0,self.config_targets.currentData(),
+            self.pack_name.text(),self.config_inputs(),self.language(),self.hero_ref,self.index_revision,
+            self.file_plan_review.decisions if self.file_plan_review is not None else ())
 
     def update_config_buttons(self,*_):
         if not hasattr(self,"config_apply") or not hasattr(self,"pack_name"):return
@@ -1123,21 +1140,26 @@ class HeroSkinPanel(QWidget):
         valid=row is not None and row.read_status=="PARSED_RECHECK_REQUIRED" and not row.editing_opened
         inputs=self.config_inputs()
         self.config_targets.setEnabled(ready)
+        self.pack_name.setEnabled(ready)
         self.config_list.setEnabled(ready)
-        self.config_save.setEnabled(ready and bool(inputs) and bool(self.pack_name.text().strip()) and (row is None or valid))
-        self.config_apply.setEnabled(ready and self.config_preview is not None and self.config_confirm.isChecked())
+        self.config_save.setEnabled(ready and self.config_targets.currentIndex()>=0 and bool(inputs) and bool(self.pack_name.text().strip()) and (row is None or valid))
+        self.config_apply.setEnabled(ready and self.config_preview is not None
+            and self.config_preview_binding==self.config_binding() and self.config_confirm.isChecked())
         self.config_load.setEnabled(ready and valid and self.config_confirm.isChecked())
         self.config_confirm.setEnabled(ready and (self.config_preview is not None or valid))
         # A draft update never clears the unsaved durable state. Compare only the
         # exact known volatile baseline, not an arbitrary selected row.
         baseline=self.config_baseline
         dirty="UNKNOWN"
-        if baseline is not None and inputs and row is not None and (row.workspace_id,row.plan_id)==(baseline.workspace_id,baseline.plan_id):
+        if baseline is not None and inputs and row is not None and row==self.config_baseline_row:
             try:
                 current=capture_skin_config(baseline.workspace_id,baseline.plan_id,None,row.generation,self.pack_name.text(),inputs)
                 dirty="YES" if config_dirty(current,baseline) else "NO (volatile only)"
             except (ValueError,TypeError):dirty="YES / RECHECK"
-        self.config_confirm.setToolTip("Changes since known volatile configuration: "+dirty+"; durable save NOT_RUN")
+        if self.file_plan_review is not None and self.file_plan_review.decisions:
+            dirty+="; file operation requests are not included in v1"
+        self.config_dirty_label.setText("Changes since volatile configuration: "+dirty+" | Durable save: NOT_RUN")
+        self.config_confirm.setToolTip(self.config_dirty_label.text())
 
     def submit_config(self,op):
         self.update_config_buttons()
@@ -1152,16 +1174,29 @@ class HeroSkinPanel(QWidget):
         except (ValueError,TypeError):
             self.config_info.setPlainText("Invalid configuration request; no change")
             return
+        self.config_request_binding=self.config_binding()
         self.config_preview=None
+        self.config_preview_binding=None
         self.config_confirm.setChecked(False)
         self.submit(ReadCommand(R.WORKSPACE,workspace=intent),"config",intent)
 
     def complete_config(self,result):
-        if not self.active or result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView):
-            self.config_preview=None
-            self.config_info.setPlainText("Configuration operation rejected or cancelled; no durable save. List and review again.")
+        binding=self.config_request_binding
+        self.config_request_binding=None
+        self.config_preview=None
+        self.config_preview_binding=None
+        if (not self.active or binding is None or binding!=self.config_binding()
+                or result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView)):
+            self.config_info.setPlainText("Configuration result unavailable or context changed; durable save NOT_RUN. List to reconcile any memory draft.")
             return
         view=result.data
+        request=self.requested
+        if (not isinstance(request,SkinPlanIntent)
+                or (request.operation=="PREVIEW_SAVE" and (view.status!="SAVE_PREVIEW_ONLY" or view.preview_id is None))
+                or (request.operation=="APPLY_SAVE" and (view.status!="VOLATILE_DRAFT_UPDATED" or view.selected not in view.rows))
+                or (request.operation=="LOAD" and (view.selected!=request.target or view.restored is None))):
+            self.config_info.setPlainText("Unexpected configuration result; list and review again.")
+            return
         self.config_view=view
         if not self.pack_session.accept_revision(view.index_revision):
             self.present_pack_heroes("Index revision changed; captured heroes cleared")
@@ -1173,10 +1208,13 @@ class HeroSkinPanel(QWidget):
         for row in view.rows:
             self.config_targets.addItem(f"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}",row)
         chosen=view.selected or previous
-        idx=self.config_targets.findData(chosen)
-        if idx>=0:self.config_targets.setCurrentIndex(idx)
+        # QVariant comparison of arbitrary Python dataclasses is not reliable.
+        # Match the complete typed row in Python, never silently choose New.
+        idx=next((i for i in range(self.config_targets.count()) if self.config_targets.itemData(i)==chosen),-1)
+        self.config_targets.setCurrentIndex(idx)
         self.config_targets.blockSignals(False)
         self.config_preview=view.preview_id
+        self.config_preview_binding=self.config_binding() if view.preview_id is not None and idx>=0 else None
         lines=[view.status,"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.",
             f"Configuration format: v{view.config.schema_version}" if view.config else "Configuration format: v1"]
         if view.config is not None:
@@ -1192,6 +1230,10 @@ class HeroSkinPanel(QWidget):
             else:lines.append("Historical review only; current pack requests retained")
         if view.status=="VOLATILE_DRAFT_UPDATED" or (view.restored is not None and view.restored.draft is not None):
             self.config_baseline=view.config
+            self.config_baseline_row=view.selected
+        if idx<0:lines.append("Previous target changed or disappeared; explicitly select a current row.")
+        if self.file_plan_review is not None and self.file_plan_review.decisions:
+            lines.append("File operation requests are session-only and not included in configuration v1.")
         self.config_info.setPlainText("\n".join(lines))
         self.update_config_buttons()
 

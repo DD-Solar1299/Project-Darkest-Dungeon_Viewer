@@ -19,6 +19,17 @@ class SkinPlanRow:
     hero_count: int
     editing_opened: bool=False
 
+    def __post_init__(self):
+        for key in ("workspace_id","plan_id","file_id"):require_uuid(getattr(self,key),key)
+        require_revision(self.generation,"draft generation")
+        require_revision(self.hero_count,"hero count")
+        if not isinstance(self.fingerprint,Fingerprint) or type(self.editing_opened) is not bool:
+            raise ValueError("exact configuration row required")
+        if self.schema_version is not None and type(self.schema_version) is not int:
+            raise ValueError("invalid schema version")
+        if type(self.name) is not str or type(self.read_status) is not str:
+            raise ValueError("invalid configuration row text")
+
 @dataclass(frozen=True,slots=True)
 class SkinPlanIntent:
     operation: str

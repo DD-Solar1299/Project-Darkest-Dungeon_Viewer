@@ -352,9 +352,34 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         panel.config_apply.click()
         drain()
         assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
-        assert panel.config_targets.count()==2 and panel.config_targets.currentData().hero_count==2
+        assert panel.config_targets.count()==2 and panel.config_targets.currentData()==panel.config_view.selected
+        assert panel.config_targets.currentData().hero_count==2
         assert not panel.config_view.durable_saved and not panel.build_pack.isEnabled()
+        assert "NO (volatile only)" in panel.config_dirty_label.text()
         assert panel.pack_session.inputs[0]==alpha
+        # Exact target remains selected after listing; changed name invalidates a preview.
+        saved_row=panel.config_targets.currentData()
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentData()==saved_row
+        panel.config_save.click()
+        drain()
+        panel.config_confirm.setChecked(True)
+        assert panel.config_apply.isEnabled()
+        panel.pack_name.setText("Changed since preview")
+        assert not panel.config_apply.isEnabled() and not panel.config_confirm.isChecked()
+        assert "YES" in panel.config_dirty_label.text()
+        # A pending source in this synthetic inventory means a full restore
+        # must stay historical; no current pack replacement.
+        before_load=panel.pack_session.inputs
+        panel.config_confirm.setChecked(True)
+        panel.config_load.click()
+        drain()
+        assert panel.config_view.restored is not None
+        assert panel.config_view.restored.status=="HISTORICAL_ONLY"
+        assert panel.pack_session.inputs==before_load
+        assert panel.pack_name.text()=="Changed since preview"
+        assert panel.config_targets.currentData()==saved_row
         panel.pack_heroes.setCurrentIndex(1)
         panel.pack_remove_hero.click()
         assert panel.pack_session.inputs==(alpha,)
