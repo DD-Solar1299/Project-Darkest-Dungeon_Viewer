@@ -5,12 +5,14 @@ elevation, external links, volume filling, or system configuration changes.
 """
 import ctypes as C
 from ctypes import wintypes as W
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from hashlib import sha256
 import os
+import sqlite3
 import stat
 import subprocess
 import sys
+from time import monotonic, sleep
 
 import pytest
 
@@ -21,6 +23,7 @@ SHARE_READ = 1
 SHARE_ALL = 7
 OPEN_EXISTING = 3
 BACKUP_SEMANTICS = 0x02000000
+OPEN_REPARSE_POINT = 0x00200000
 INVALID_HANDLE = C.c_void_p(-1).value
 
 
@@ -66,10 +69,10 @@ class _FileInfo(C.Structure):
 
 
 @contextmanager
-def _handle(path, *, access=READ, share=SHARE_ALL, directory=False):
+def _handle(path, *, access=READ, share=SHARE_ALL, directory=False, nofollow=False):
     k = _api()
-    h = k.CreateFileW(str(path), access, share, None, OPEN_EXISTING,
-                      BACKUP_SEMANTICS if directory else 0, None)
+    flags = (BACKUP_SEMANTICS if directory else 0) | (OPEN_REPARSE_POINT if nofollow else 0)
+    h = k.CreateFileW(str(path), access, share, None, OPEN_EXISTING, flags, None)
     if h == INVALID_HANDLE or h is None:
         raise C.WinError(C.get_last_error())
     try:
@@ -221,3 +224,141 @@ def test_ntfs_cross_process_byte_lock_and_release(ntfs_root):
             msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
     assert child() == 0
     assert _hash(lock) == before
+
+
+def test_ntfs_junction_target_and_link_have_distinct_handle_identity(ntfs_root):
+    import _winapi
+    protected = ntfs_root / "protected-junction-target"
+    protected.mkdir()
+    sentinel = protected / "sentinel.txt"
+    sentinel.write_bytes(b"synthetic protected junction bytes")
+    before = _hash(sentinel)
+    link = ntfs_root / "junction"
+    create = getattr(_winapi, "CreateJunction", None)
+    if create is None:
+        pytest.skip("CPython Windows junction fixture helper unavailable")
+    try:
+        create(str(protected), str(link))
+    except OSError as e:
+        if e.winerror in (5, 50, 1314):
+            assert not os.path.lexists(link)
+            assert _hash(sentinel) == before
+            pytest.skip(f"junction creation unavailable: winerror={e.winerror}")
+        raise
+    try:
+        assert os.path.isjunction(link)
+        assert link.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        with _handle(protected, access=0, directory=True) as (k, h), \
+             _handle(link, access=0, directory=True) as (fk, fh), \
+             _handle(link, access=0, directory=True, nofollow=True) as (lk, lh):
+            original = _identity(k, h)[0]
+            followed = _identity(fk, fh)[0]
+            junction = _identity(lk, lh)[0]
+            assert original == followed and junction != original
+        assert _hash(link / "sentinel.txt") == before
+    finally:
+        # Remove the directory junction itself, never its target tree.
+        os.rmdir(link)
+    assert not os.path.lexists(link) and _hash(sentinel) == before
+
+
+@contextmanager
+def _ready_child(script, args, ready):
+    """Bounded handshake; kill only the exact child created by this probe."""
+    proc = subprocess.Popen([sys.executable, "-c", script, *map(str, args)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        until = monotonic() + 15
+        while not ready.exists():
+            assert proc.poll() is None, f"fixture child exited before ready: {proc.returncode}"
+            if monotonic() >= until:
+                pytest.fail("fixture child readiness timeout")
+            sleep(.025)
+        assert proc.poll() is None
+        yield proc
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait(timeout=15)
+
+
+_LOCK_HOLDER = """
+import msvcrt, sys, time
+from pathlib import Path
+with open(sys.argv[1], "r+b", buffering=0) as f:
+    f.seek(0)
+    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+    Path(sys.argv[2]).touch(exist_ok=False)
+    time.sleep(60)
+"""
+
+
+def test_ntfs_lock_is_released_after_exact_holder_termination(ntfs_root):
+    lock = ntfs_root / "holder-lock.bin"
+    ready = ntfs_root / "holder-ready"
+    lock.write_bytes(b"\x00")
+    before = _hash(lock)
+
+    def contender():
+        return subprocess.run([sys.executable, "-c", _LOCK_CHILD, str(lock)],
+                              capture_output=True, timeout=15, check=False).returncode
+
+    assert contender() == 0
+    with _ready_child(_LOCK_HOLDER, (lock, ready), ready) as proc:
+        assert contender() == 23
+        proc.kill()
+        assert proc.wait(timeout=15) != 0
+    assert contender() == 0
+    assert _hash(lock) == before
+
+
+_SQLITE_INTERRUPTED = """
+import sqlite3, sys, time
+from pathlib import Path
+db = sqlite3.connect(sys.argv[1], timeout=5)
+db.execute("BEGIN IMMEDIATE")
+db.execute("UPDATE derived_index SET revision=2 WHERE id=1")
+Path(sys.argv[2]).touch(exist_ok=False)
+time.sleep(60)
+db.commit()
+db.close()
+"""
+
+
+def test_ntfs_interrupted_index_writer_preserves_committed_snapshot(ntfs_root):
+    # Independent miniature: pointer already published, derived index stale.
+    # Not the product recovery implementation and not a power-loss simulation.
+    old = ntfs_root / "revision-1.bin"
+    current = ntfs_root / "revision-2.bin"
+    pointer = ntfs_root / "current.txt"
+    db = ntfs_root / "derived.sqlite"
+    ready = ntfs_root / "index-ready"
+    old.write_bytes(b"previous normal snapshot")
+    current.write_bytes(b"committed new snapshot")
+    pointer.write_bytes(b"2")
+    before = {p.name: _hash(p) for p in (old, current, pointer)}
+    with closing(sqlite3.connect(db, timeout=5)) as conn:
+        assert conn.execute("PRAGMA journal_mode=WAL").fetchone()[0].lower() == "wal"
+        conn.execute("CREATE TABLE derived_index (id INTEGER PRIMARY KEY, revision INTEGER)")
+        conn.execute("INSERT INTO derived_index VALUES (1, 1)")
+        conn.commit()
+
+    def revision():
+        with closing(sqlite3.connect(db, timeout=5)) as reader:
+            return reader.execute("SELECT revision FROM derived_index WHERE id=1").fetchone()[0]
+
+    with _ready_child(_SQLITE_INTERRUPTED, (db, ready), ready) as proc:
+        assert revision() == 1
+        assert {p.name: _hash(p) for p in (old, current, pointer)} == before
+        proc.kill()
+        assert proc.wait(timeout=15) != 0
+    assert revision() == 1
+    assert {p.name: _hash(p) for p in (old, current, pointer)} == before
+    # Explicit fixture reconciliation; no replay of the snapshot publication.
+    assert pointer.read_bytes() == b"2" and _hash(current) == before[current.name]
+    for _ in range(2):
+        with closing(sqlite3.connect(db, timeout=5)) as conn:
+            conn.execute("UPDATE derived_index SET revision=2 WHERE id=1")
+            conn.commit()
+        assert revision() == 2
+        assert {p.name: _hash(p) for p in (old, current, pointer)} == before
