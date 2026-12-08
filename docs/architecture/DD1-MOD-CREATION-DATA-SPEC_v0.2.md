@@ -78,7 +78,7 @@ GR 참조 예외162/Prop22 등은 BM의 이름만으로 해소하지 않는다. 
 
 ## 6. 실제 산출물 보존 및 등록
 
-이전 Notion/GitHub에는 분석 보고서가 저장됐으나 상세 ZIP/CSV는 실제 첨부되지 않았다. 이번 회차 현재 로컬 10 ZIP, 3 CSV, 1 MD를 검증; 10 ZIP CRC 정상. 5 핵심 파일을 실제 바이트 그대로 새 보존 ZIP으로 묶음(7개 이전 GR ZIP+3 CSV는 통합 v1.0 내부 evidence에 포함). 실제 연구 자료는 사용자 개인 파일 라이브러리에 저장 성공. 게임 원본 아카이브, Save, EXE 등 미포함. 파생 데이터/시험 모드는 권리 확인 전 재배포하지 않음. Notion 파일 업로드 요청 URL 생성 성공 후 네트워크 DNS 실패로 바이트 첨부 실패; Notion에는 Library 링크/해시/문서 색인을 등록한다. GitHub AGENTS.md의 원본·게임 자산·Save·Export·생성 바이너리 커밋 금지와 기존 파생 데이터 미커밋 정책을 유지. GitHub에는 문서와 색인만 기록, PR #54 docs 브랜치 초안 유지, main 병합 없음. Library 저장은 Project 소스 자동 첨부가 아니다.
+이전 Notion/GitHub에는 분석 보고서가 저장됐으나 상세 ZIP/CSV는 실제 첨부되지 않았다. 이번 회차 현재 로컬 11 ZIP, 3 CSV, 1 MD를 검증; 11 ZIP CRC 정상. 5 핵심 파일을 실제 바이트 그대로 새 보존 ZIP으로 묶음(7개 이전 GR ZIP+3 CSV는 통합 v1.0 내부 evidence에 포함). 실제 연구 자료는 사용자 개인 파일 라이브러리에 저장 성공. 게임 원본 아카이브, Save, EXE 등 미포함. 파생 데이터/시험 모드는 권리 확인 전 재배포하지 않음. Notion 파일 업로드 요청 URL 생성 성공 후 네트워크 DNS 실패로 바이트 첨부 실패; Notion에는 Library 링크/해시/문서 색인을 등록한다. GitHub AGENTS.md의 원본·게임 자산·Save·Export·생성 바이너리 커밋 금지와 기존 파생 데이터 미커밋 정책을 유지. GitHub에는 문서와 색인만 기록, PR #54 docs 브랜치 초안 유지, main 병합 없음. Library 저장은 Project 소스 자동 첨부가 아니다.
 
 **실제 보존 위치:** [ChatGPT Library / DD1 Mod Tool Research](https://chatgpt.com/library/d/6b1844a7ba9c8191b32b9674c9c60c08). 파일 DD1_GR_Mod_Research_Archive_20261209.zip, 1658253 bytes, SHA256 a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6, CRC 정상. 내부 MANIFEST.json 및 README 포함.
 
