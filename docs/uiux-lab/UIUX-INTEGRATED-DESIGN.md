@@ -72,7 +72,7 @@ UX-03 선정표에서 ID/명칭/후보/화면/근거를 옮김. 구체 선정 �
 | CMP-03-02 | Secondary Button | 필수 | 전역 | T-11; MB-03/04 |
 | CMP-03-03 | Icon Button | 필수 | AppShell·영웅 목록 | T-09/10; HL-008 |
 | CMP-03-04 | Toggle Button | 필수 | 영웅 목록·스킨 | HL-008; HS-08~10 |
-| CMP-03-05 | Button Group | 선택 | 영웅 뷰어·목록 (Viewer 확장 역사만) | HL-001; HV-MODE-001~003 |
+| CMP-03-05 | Button Group | 선택 | 영웅 뷰어·목록 (확장 모드 표기만 V1/V2 역사) | HL-001; HV-MODE-001~003 |
 | CMP-03-06 | Split Button | 보류 | 내보내기 | DOC-001~007; MB-16 |
 | CMP-03-07 | Link / Command Link | 필수 | 영웅 도감·Viewer | HC-006; HD-007; HB-007 |
 | CMP-03-08 | Disabled Button | 필수 | 전역 | HC-006; MB-15/20; CFG-09 |
