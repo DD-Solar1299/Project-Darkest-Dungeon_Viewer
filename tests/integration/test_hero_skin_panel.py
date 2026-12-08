@@ -81,6 +81,9 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.integrity_inspection is not None and not panel.integrity_inspection.export_allowed
         assert all(r.digest=='UNKNOWN' for r in panel.integrity_inspection.rows)
         assert 'PRE_OUTPUT_RECHECK_REQUIRED' in panel.plan_info.toPlainText()
+        assert panel.reference_inspection is not None and not panel.reference_inspection.export_allowed
+        assert not panel.reference_inspection.impacts and panel.reference_inspection.unexamined_files
+        assert "REFERENCE_EVIDENCE_PROVIDER_UNAVAILABLE" in panel.plan_info.toPlainText()
         assert panel.integrity_inspection.recheck_required and not panel.integrity_inspection.baseline_invalidated
         assert "Integrity finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.plan_info.toPlainText()
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
@@ -244,7 +247,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
-        assert panel.merge_plan is None and panel.destination_inspection is None and panel.integrity_inspection is None and not panel.plan_info.toPlainText()
+        assert panel.merge_plan is None and panel.destination_inspection is None and panel.integrity_inspection is None and panel.reference_inspection is None and not panel.plan_info.toPlainText()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
