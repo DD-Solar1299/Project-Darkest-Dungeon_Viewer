@@ -236,7 +236,7 @@
     "error.code.validation_failed": "Walidacja nie powiodła się",
     "error.delete_failed": "Usuwanie nie powiodło się",
     "error.delete_failed_reload_required": "Usuwanie nie powiodło się; wczytaj ponownie",
-    "error.exact_destination_unavailable": "Konkretne miejsce docelowe niedostępne",
+    "error.exact_destination_unavailable": "Konkretny cel niedostępny",
     "error.other_hero_search_failed_or_revision_changed": "Wyszukiwanie innego bohatera nie powiodło się lub rewizja uległa zmianie",
     "error.registered_relation_lookup_failed": "Wyszukiwanie zarejestrowanej relacji nie powiodło się",
     "error.relation_lookup_failed": "Wyszukiwanie relacji nie powiodło się",
