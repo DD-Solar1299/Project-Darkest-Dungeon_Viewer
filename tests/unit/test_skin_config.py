@@ -133,3 +133,83 @@ def test_force_consent_not_restored_and_slot_conflicts_retained():
     result=inspect_restore(collision,doc.workspace_id,(inp.report,))
     assert sum(f.status=="SAVED_SLOT_CONFLICT" for f in result.findings)==2
     assert not result.export_allowed
+
+from dd_viewer.shared.models.skin_config_restore import project_restored_intents
+from dd_viewer.shared.models.skin_config_save import prepare_config_save,inspect_config_save,pointer_of
+from dd_viewer.shared.models.workspace import files_fingerprint
+from dd_viewer.shared.models.transaction import CommitPlan,CommitReceipt,JournalState
+
+def test_restore_projection_preserves_exact_intents_without_policy_or_authority():
+    inp,doc=saved_fixture()
+    proposal=prepare_load(doc,doc,doc,(inp.report,))
+    restored=project_restored_intents(proposal,doc,doc,(inp.report,))
+    assert restored.status=="SESSION_DRAFT_RECHECK_REQUIRED" and not restored.export_allowed
+    draft=restored.draft.heroes[0]
+    assert draft.review.selected==inp.selected and draft.review.rows[0].intent=="EXCLUDE"
+    assert draft.candidates[0].locked and draft.candidates[0].requested_slot=="B"
+    assert draft.candidates[0].checked_slot is None and draft.slots.draft.policy.verification=="UNKNOWN"
+    assert draft.fx.priority_result.selection.enabled==inp.fx_selection.enabled
+    assert dict(draft.fx.priority_result.priority.values)==dict(inp.fx_priority.values)
+    assert not draft.staging_allowed
+    assert not draft.inputs.manual.full_scope
+
+def test_restore_all_or_nothing_on_change_or_force_history():
+    from dd_viewer.shared.models.skin_merge_review import request_force,slot_request_files
+    inp,doc=saved_fixture()
+    newer=replace(inp.report,index_revision=10)
+    proposal=prepare_load(doc,doc,doc,(newer,))
+    result=project_restored_intents(proposal,doc,doc,(newer,))
+    assert result.draft is None and "INDEX_CHANGED" in result.blockers
+    c=inp.selected[0]
+    force=replace(inp,intents=(request_force(inp.report,inp.selected,c,slot_request_files(c),confirmed=True),))
+    target=capture_skin_config(doc.workspace_id,doc.plan_id,None,0,doc.pack_name,(force,))
+    result=project_restored_intents(prepare_load(doc,doc,target,(inp.report,)),doc,doc,(inp.report,))
+    assert result.draft is None and "FORCE_RECONFIRM_REQUIRED" in result.blockers
+    assert result.review.config==target
+    h=doc.heroes[0]
+    malformed=replace(doc,heroes=(replace(h,candidates=(replace(h.candidates[0],folder="heroes/alpha/other_A"),)),))
+    result=project_restored_intents(prepare_load(doc,doc,malformed,(inp.report,)),doc,doc,(inp.report,))
+    assert result.draft is None and "SAVED_IDENTITY_MISMATCH" in result.blockers
+
+def save_fixture():
+    inp,doc=saved_fixture()
+    first=WorkspaceDraft(doc.workspace_id,None,None,0,())
+    file_id=uuid4()
+    original=prepare_config_file(first,doc,file_id)
+    prev=WorkspaceSnapshot(WorkspaceRef(doc.workspace_id,0),None,uuid4(),(original,))
+    draft=WorkspaceDraft(doc.workspace_id,prev.ref,files_fingerprint(prev.files),1,prev.files)
+    edited=replace(doc,base_revision=0,draft_generation=1,pack_name="Edited")
+    proposal=prepare_config_save(draft,edited,file_id,uuid4(),previous=prev,expected_existing=original.fingerprint)
+    frozen=proposal.frozen
+    snap=WorkspaceSnapshot(WorkspaceRef(doc.workspace_id,1),0,uuid4(),frozen.files)
+    plan=CommitPlan(proposal.operation_id,snap.transaction_id,doc.workspace_id,pointer_of(prev),frozen.generation,
+        frozen.fingerprint,pointer_of(snap),9,"synthetic")
+    return doc,edited,proposal,prev,snap,plan
+
+def test_save_precommit_failure_preserves_previous_and_dirty():
+    original,edited,p,prev,snap,plan=save_fixture()
+    receipt=CommitReceipt(plan,JournalState.ABORTED,None,"precommit_failed")
+    result=inspect_config_save(p,edited,receipt,observed_pointer=pointer_of(prev),observed_snapshot=prev)
+    assert result.status=="PRECOMMIT_ABORTED_PREVIOUS_PROJECTION_UNCHANGED"
+    assert result.previous_config==original and result.previous_projection_verified and result.dirty
+    assert result.committed_config is None and result.retry_blocked and not result.registry_write_allowed
+    assert read_committed_config(prev,original.plan_id).config==original
+    assert inspect_config_save(p,edited,receipt).status=="RECOVERY_REQUIRED"
+    assert inspect_config_save(p,edited,None).status=="SAVE_OUTCOME_UNKNOWN"
+    with pytest.raises(ValueError):inspect_config_save(p,edited,replace(receipt,plan=replace(plan,operation_id=uuid4())))
+
+def test_save_pointer_uncertainty_and_index_failure_do_not_rewrite_baseline():
+    original,edited,p,prev,snap,plan=save_fixture()
+    unknown=CommitReceipt(plan,JournalState.RECOVERY_REQUIRED,None,"pointer_confirmation_unknown")
+    result=inspect_config_save(p,edited,unknown,observed_pointer=pointer_of(snap),observed_snapshot=snap)
+    assert result.status=="RECOVERY_REQUIRED" and result.dirty and not result.commit_projection_verified
+    committed=CommitReceipt(plan,JournalState.INDEX_PENDING,pointer_of(snap),"index_refresh_pending")
+    result=inspect_config_save(p,edited,committed,observed_pointer=pointer_of(snap),observed_snapshot=snap)
+    assert result.status=="COMMIT_PROJECTION_INDEX_PENDING" and result.commit_projection_verified
+    assert result.committed_config==edited and not result.dirty and not result.registry_write_allowed
+    newer=replace(edited,draft_generation=2,pack_name="Newer")
+    result=inspect_config_save(p,newer,committed,observed_pointer=pointer_of(snap),observed_snapshot=snap)
+    assert result.dirty and result.committed_config==edited and newer.pack_name=="Newer"
+    assert inspect_config_save(p,edited,committed,observed_pointer=pointer_of(prev),observed_snapshot=prev).status=="RECOVERY_REQUIRED"
+    assert read_committed_config(prev,original.plan_id).config==original
+    with pytest.raises(ValueError):inspect_config_save(p,replace(edited,pack_name="Untracked"),committed)

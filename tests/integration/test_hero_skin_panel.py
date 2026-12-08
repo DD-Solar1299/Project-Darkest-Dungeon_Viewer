@@ -74,6 +74,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert len(fx.selection.enabled)==1 and not panel.selection.selected_ids
         assert panel.merge_plan is not None and panel.plan_info.isReadOnly()
         assert panel.config_info.isReadOnly() and "Save / Restore unavailable" in panel.config_info.toPlainText()
+        assert "verified Workspace receipt and pointer" in panel.config_info.toPlainText()
         assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
         assert not panel.merge_plan.staging_allowed
         assert panel.destination_inspection is not None and not panel.destination_inspection.export_allowed

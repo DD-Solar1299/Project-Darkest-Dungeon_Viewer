@@ -175,7 +175,7 @@ class HeroSkinPanel(QWidget):
         self.config_info=QPlainTextEdit()
         self.config_info.setReadOnly(True)
         self.preview_tabs.addTab(self.config_info,"Configuration")
-        self.config_info.setPlainText("Workspace configuration format v1 (candidate). Save / Restore unavailable: A13/I08 binding required. No materialized pack or registry entry.")
+        self.config_info.setPlainText("Workspace configuration format v1 (candidate). Save / Restore unavailable: A13/I08 binding required. No materialized pack or registry entry. Restore requires exact current observations; save outcome requires verified Workspace receipt and pointer. Previous configuration retained on unresolved outcome.")
         self.fx.projection_changed.connect(self.refresh_merge_plan)
         self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
         self.restore_candidate.clicked.connect(lambda:self.edit_merge_intent("RESTORE"))

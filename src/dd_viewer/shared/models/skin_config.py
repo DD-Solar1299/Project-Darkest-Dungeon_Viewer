@@ -390,10 +390,13 @@ def inspect_restore(config,workspace_id,reports):
         observed={r.source.source_id:r for r in report.sources}
         if len(observed)!=len(report.sources):raise ValueError("ambiguous source inventory")
         saved_sources={s.source.source_id:s for s in h.sources}
+        stamps={sid:inventory_stamp(row) for sid,row in observed.items()}
+        for sid in sorted(observed.keys()-saved_sources.keys(),key=str):
+            add(h,sid,"SOURCE","NEW_SOURCE_RECHECK_REQUIRED")
         for s in h.sources:
             row=observed.get(s.source.source_id)
             add(h,s.source.source_id,"SOURCE","SOURCE_NOT_IN_SCAN" if row is None else
-                "SOURCE_CHANGED" if row.source!=s.source or inventory_stamp(row)!=s.stamp else
+                "SOURCE_CHANGED" if row.source!=s.source or stamps[s.source.source_id]!=s.stamp else
                 "INVENTORY_MATCH_AT_SCAN" if row.complete and row.inventory_status=="COMMITTED_INVENTORY" else "SOURCE_PARTIAL")
         candidates={c.candidate_id:c for c in report.candidates}
         if len(candidates)!=len(report.candidates):raise ValueError("ambiguous candidate identity")
@@ -405,12 +408,16 @@ def inspect_restore(config,workspace_id,reports):
             if not source.complete or source.inventory_status!="COMMITTED_INVENTORY":return "SOURCE_PARTIAL"
             if current is None:return "NOT_OBSERVED_IN_COMPLETE_SCAN"
             if current.source!=saved.source or stamp(current)!=saved.stamp:return "OBSERVATION_CHANGED"
-            if saved.source.source_id not in saved_sources or inventory_stamp(source)!=saved_sources[saved.source.source_id].stamp:
+            if saved.source.source_id not in saved_sources or stamps[saved.source.source_id]!=saved_sources[saved.source.source_id].stamp:
                 return "SOURCE_INVENTORY_CHANGED"
             return "EXACT_OBSERVATION_MATCH_RECHECK"
         claims={}
         for row in h.candidates:
-            add(h,row.candidate_id,"CANDIDATE",compare(row,candidates.get(row.candidate_id),candidate_stamp))
+            current=candidates.get(row.candidate_id)
+            state=compare(row,current,candidate_stamp)
+            if state=="EXACT_OBSERVATION_MATCH_RECHECK" and (current.relative_folder!=row.folder or current.original_slot!=row.original_slot):
+                state="SAVED_IDENTITY_MISMATCH"
+            add(h,row.candidate_id,"CANDIDATE",state)
             if row.intent_index!=report.index_revision:add(h,row.candidate_id,"SLOT","INTENT_REVISION_CHANGED")
             if row.locked:add(h,row.candidate_id,"SLOT","LOCK_RECHECK_REQUIRED")
             if row.selected and row.requested_slot is not None:claims.setdefault(row.requested_slot.casefold(),[]).append(row)
@@ -418,7 +425,12 @@ def inspect_restore(config,workspace_id,reports):
         for group in claims.values():
             if len(group)>1:
                 for row in group:add(h,row.candidate_id,"SLOT","SAVED_SLOT_CONFLICT")
-        for row in h.fx:add(h,row.provider_id,"FX",compare(row,providers.get(row.provider_id),provider_stamp))
+        for row in h.fx:
+            current=providers.get(row.provider_id)
+            state=compare(row,current,provider_stamp)
+            if state=="EXACT_OBSERVATION_MATCH_RECHECK" and current.hero_folder!=row.folder:
+                state="SAVED_IDENTITY_MISMATCH"
+            add(h,row.provider_id,"FX",state)
     return RestoreReview(config,reports,tuple(findings),("CURRENT_RULES_AND_REQUIRED_FILES_UNVERIFIED",
         "A14_REVALIDATION_REQUIRED","NO_AUTOMATIC_SUBSTITUTION","NO_FORCE_CONSENT_RESTORE"))
 
