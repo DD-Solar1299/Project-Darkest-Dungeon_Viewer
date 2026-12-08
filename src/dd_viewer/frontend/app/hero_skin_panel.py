@@ -826,6 +826,7 @@ class HeroSkinPanel(QWidget):
         lines.extend(("",f"Artifact review preview | {artifacts.status}",
             f"Manifest preview | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
             f"Review log | {'IN_MEMORY_ONLY' if artifacts.log_preview is not None else 'UNAVAILABLE'} | {artifacts.event_count} review events",
+            "Prior pack comparison | UNAVAILABLE: no bound prior inventory provider",
             "Actual file operations / staging / commit / Export / game recognition: NOT_RUN",
             " / ".join(artifacts.blockers)))
         self.pack_info.setPlainText("\n".join(lines))

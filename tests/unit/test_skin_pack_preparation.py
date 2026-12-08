@@ -279,3 +279,86 @@ def test_staging_rejects_stale_and_tampered_reviews():
         review_staged_copies(replace(review,blockers=()),(),current_workspace=workspace,current_index_revision=rev)
     with pytest.raises(ValueError):
         review_staged_copies(review,(),current_workspace=workspace,current_index_revision=rev+1)
+
+from dd_viewer.shared.models.skin_pack_comparison import (
+    PriorPackFile, PriorPackInventory, compare_prior_pack,
+)
+
+
+def prior_comparison_fixture():
+    preview, workspace = bound_staging_preview()
+    rev = preview.metadata.file_plan.preparation.draft.index_revision
+    review = review_staging(preview, workspace, rev)
+    config = preview.metadata.file_plan.preparation.config
+    prior = PriorPackInventory(uuid4(), workspace.workspace_id, config.plan_id, ())
+    return review, workspace, rev, prior
+
+
+def test_prior_comparison_missing_is_not_empty_and_never_removes():
+    review, workspace, rev, prior = prior_comparison_fixture()
+    def compare(p):
+        return compare_prior_pack(review, p, expected_prior_fingerprint=p.fingerprint if p else None,
+            current_workspace=workspace, current_index_revision=rev)
+    unavailable = compare(None)
+    assert unavailable.status == "UNAVAILABLE" and not unavailable.differences
+    assert compare(prior).differences[0].content_status == "REQUEST_ONLY_NOT_OBSERVED"
+    result = compare(replace(prior, files=(PriorPackFile("old.png", Fingerprint("b"*64)),)))
+    assert {row.content_status for row in result.differences} == {
+        "REQUEST_ONLY_NOT_OBSERVED", "PRIOR_ONLY_NOT_IN_REQUEST_SET"}
+    assert not result.replacement_allowed and not result.export_allowed
+    assert "PRIOR_PACK_COMPLETENESS_UNVERIFIED" in result.blockers
+
+
+def test_prior_comparison_content_and_origin_independent():
+    review, workspace, rev, prior = prior_comparison_fixture()
+    expected = review.expected_copies[0]
+    def compare(file):
+        p = replace(prior, files=(file,))
+        return compare_prior_pack(review, p, expected_prior_fingerprint=p.fingerprint,
+            current_workspace=workspace, current_index_revision=rev).differences[0]
+    same = PriorPackFile(expected.path, expected.fingerprint, expected.origin)
+    row = compare(same)
+    assert row.content_status == "SAME_CONTENT" and row.origin_status == "SAME_ORIGIN"
+    row = compare(replace(same, fingerprint=Fingerprint("b"*64), origin=None))
+    assert row.content_status == "CONTENT_CHANGE_CANDIDATE" and row.origin_status == "ORIGIN_UNKNOWN"
+    row = compare(replace(same, fingerprint=None))
+    assert row.content_status == "CONTENT_UNKNOWN" and row.origin_status == "SAME_ORIGIN"
+    source = expected.origin.source_ref
+    different = replace(expected.origin, source_ref=replace(source, source_revision=source.source_revision+1))
+    row = compare(replace(same, origin=different))
+    assert row.content_status == "SAME_CONTENT" and row.origin_status == "ORIGIN_CHANGE_CANDIDATE"
+
+
+def test_prior_comparison_case_and_directory_conflicts():
+    review, workspace, rev, prior = prior_comparison_fixture()
+    expected = review.expected_copies[0]
+    def compare(path):
+        p = replace(prior, files=(PriorPackFile(path, expected.fingerprint),))
+        return compare_prior_pack(review, p, expected_prior_fingerprint=p.fingerprint,
+            current_workspace=workspace, current_index_revision=rev)
+    alias = compare(expected.path.upper())
+    assert alias.differences[0].content_status == "CASE_PATH_DIFFERENCE"
+    assert alias.path_conflicts and "PRIOR_REQUEST_PATH_CONFLICT" in alias.blockers
+    assert compare(expected.path.rsplit("/",1)[0]).path_conflicts
+    with pytest.raises(ValueError):
+        replace(prior, files=(PriorPackFile("A/file.png", None), PriorPackFile("a/other.png", None)))
+    with pytest.raises(ValueError):
+        PriorPackFile("../escape", None)
+
+
+def test_prior_comparison_rejects_changed_inventory_context_and_scope():
+    review, workspace, rev, prior = prior_comparison_fixture()
+    def compare(p, *, current=workspace, expected=prior.fingerprint):
+        return compare_prior_pack(review, p, expected_prior_fingerprint=expected,
+            current_workspace=current, current_index_revision=rev)
+    with pytest.raises(ValueError):
+        compare(replace(prior, files=(PriorPackFile("different.png", None),)))
+    unrelated = replace(prior, plan_id=uuid4())
+    with pytest.raises(ValueError):
+        compare(unrelated, expected=unrelated.fingerprint)
+    with pytest.raises(ValueError):
+        compare(prior, current=replace(workspace, generation=1))
+    with pytest.raises(ValueError):
+        compare_prior_pack(replace(review, blockers=()), prior,
+            expected_prior_fingerprint=prior.fingerprint,
+            current_workspace=workspace, current_index_revision=rev)

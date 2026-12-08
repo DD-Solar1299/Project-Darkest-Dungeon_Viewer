@@ -86,6 +86,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.artifact_preview is not None and panel.artifact_preview.manifest_preview is None
         assert panel.artifact_preview.log_preview is not None and not panel.artifact_preview.materialized
         assert "Manifest preview | UNAVAILABLE" in panel.pack_info.toPlainText()
+        assert "Prior pack comparison | UNAVAILABLE" in panel.pack_info.toPlainText()
         assert "Actual file operations / staging / commit / Export / game recognition: NOT_RUN" in panel.pack_info.toPlainText()
         assert panel.config_info.isReadOnly() and "Save / Restore unavailable" in panel.config_info.toPlainText()
         assert "verified Workspace receipt and pointer" in panel.config_info.toPlainText()
