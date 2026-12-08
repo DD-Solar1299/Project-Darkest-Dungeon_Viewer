@@ -484,10 +484,16 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         panel.config_list.click()
         drain()
         assert panel.config_targets.currentData()==saved
+        responses=[]
+        bridge.completed.connect(lambda event,result:responses.append(result))
         panel.config_confirm.setChecked(True)
+        assert panel.config_load.isEnabled()
         panel.config_load.click()
         drain()
-        assert panel.config_view.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED"
+        assert len(responses)==1, "restore task did not complete"
+        assert responses[0].status is ResultStatus.OK, tuple(e.message_key for e in responses[0].errors)
+        assert panel.config_view is not None and panel.config_view.restored is not None, panel.config_info.toPlainText()
+        assert panel.config_view.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED", panel.config_view.restored.blockers
         assert panel.hero_ref is None and panel.merge_plan is None
         assert len(panel.pack_session.inputs)==1
         assert {c.candidate_id for c in panel.pack_session.inputs[0].selected}==selected_ids

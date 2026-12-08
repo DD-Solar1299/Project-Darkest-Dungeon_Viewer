@@ -240,3 +240,19 @@ def test_legacy_discovery_does_not_register_save_scope(tmp_path):
     from backend.discovery.source_discovery import SourceDiscovery
     with pytest.raises(ValueError):
         SourceDiscovery().register_root(SourceType.SAVE, tmp_path)
+
+
+def test_result_accepts_only_recursively_immutable_frozen_sets():
+    from dd_viewer.shared.models.snapshot import freeze
+    selected=frozenset((uuid4(),uuid4()))
+    assert Result(ResultStatus.OK,selected).data is selected
+    assert freeze(frozenset())==frozenset()
+    assert freeze({"nested":frozenset((("slot",1),))})["nested"]==frozenset((("slot",1),))
+    # Neither an ordinary mutable set nor a hashable mutable object inside
+    # a frozenset is admissible at the response boundary.
+    with pytest.raises(TypeError):
+        Result(ResultStatus.OK,set(selected))
+    with pytest.raises(TypeError):
+        Result(ResultStatus.OK,frozenset((object(),)))
+    with pytest.raises(ValueError):
+        Result(ResultStatus.OK,frozenset((float("nan"),)))

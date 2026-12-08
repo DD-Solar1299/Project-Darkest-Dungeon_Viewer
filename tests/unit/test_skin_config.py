@@ -232,6 +232,9 @@ def test_worker_skin_plan_draft_roundtrip_and_replay():
     loaded=run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True))
     assert loaded.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED"
     assert loaded.restored.draft.heroes[0].review.selected==inp.selected
+    # Exercise the actual immutable response boundary, not only the service.
+    from dd_viewer.shared.contracts.result import Result,ResultStatus
+    assert Result(ResultStatus.OK,loaded).data.restored.draft.heroes[0].inputs.fx_selection.enabled_ids==inp.fx_selection.enabled_ids
     assert not loaded.export_allowed
     update=run(SkinPlanIntent("PREVIEW_SAVE",target=saved.selected,pack_name="Renamed",inputs=(inp,)))
     result=run(SkinPlanIntent("APPLY_SAVE",preview_id=update.preview_id,confirmed=True))

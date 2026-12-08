@@ -1186,9 +1186,15 @@ class HeroSkinPanel(QWidget):
         self.config_request_binding=None
         self.config_preview=None
         self.config_preview_binding=None
-        if (not self.active or binding is None or binding!=self.config_binding()
-                or result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView)):
-            self.config_info.setPlainText("Configuration result unavailable or context changed; durable save NOT_RUN. List to reconcile any memory draft.")
+        if not self.active or binding is None or binding!=self.config_binding():
+            self.config_view=None
+            self.config_info.setPlainText("Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.")
+            return
+        if result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView):
+            self.config_view=None
+            # Only use structured diagnostic keys, never paths or raw exceptions.
+            keys=", ".join(e.message_key for e in result.errors)
+            self.config_info.setPlainText(f"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.")
             return
         view=result.data
         request=self.requested
@@ -1196,6 +1202,7 @@ class HeroSkinPanel(QWidget):
                 or (request.operation=="PREVIEW_SAVE" and (view.status!="SAVE_PREVIEW_ONLY" or view.preview_id is None))
                 or (request.operation=="APPLY_SAVE" and (view.status!="VOLATILE_DRAFT_UPDATED" or view.selected not in view.rows))
                 or (request.operation=="LOAD" and (view.selected!=request.target or view.restored is None))):
+            self.config_view=None
             self.config_info.setPlainText("Unexpected configuration result; list and review again.")
             return
         self.config_view=view
