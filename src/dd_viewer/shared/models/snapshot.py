@@ -18,7 +18,9 @@ def _scalar(value):
 def _check_immutable(value):
     if _scalar(value):
         return
-    if type(value) is tuple:
+    # Exact immutable sets are used by shared DTOs such as FxSelection.
+    # Check every member; hashability alone is not proof of immutability.
+    if type(value) in (tuple, frozenset):
         for item in value:
             _check_immutable(item)
         return

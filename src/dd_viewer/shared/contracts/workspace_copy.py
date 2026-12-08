@@ -81,8 +81,8 @@ class CopySourceRow:
 @dataclass(frozen=True, slots=True)
 class DraftFileRow:
     path: str
-    source: SourceRef
-    source_path: str
+    source: SourceRef|None
+    source_path: str|None
     fingerprint: Fingerprint
     file_id: UUID
 

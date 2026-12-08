@@ -409,3 +409,33 @@ def test_pack_audit_log_records_name_validation_without_raw_invalid_name():
     assert "PACK_NAME_UNSAFE_COMPONENT" in prep["pack_name_issues"]
     assert b"private-invalid-name" not in preview.log_preview
     assert events[-1]["staging"]=="NOT_RUN" and not preview.staging_allowed
+
+
+def test_pack_session_explicit_independent_capture_and_revision_invalidation():
+    from dd_viewer.frontend.app.skin_pack_session import PackSession
+    session=PackSession()
+    a=fixture("alpha")
+    b=fixture("beta",source=a.report.sources[0].source)
+    session.capture(a)
+    session.capture(b)
+    assert session.inputs==(a,b)
+    session.capture(a)
+    assert len(session.inputs)==2
+    assert session.accept_report(b.report)
+    session.remove(b.report.hero_ref.record_id)
+    assert session.inputs==(a,)
+    assert not session.accept_revision(a.report.index_revision+1)
+    assert not session.inputs
+
+
+def test_pack_session_rejects_changed_source_and_same_hero_observation():
+    from dd_viewer.frontend.app.skin_pack_session import PackSession
+    session=PackSession()
+    a=fixture("alpha")
+    session.capture(a)
+    changed=fixture("beta",source=replace(a.report.sources[0].source,source_revision=2))
+    assert not session.accept_report(changed.report)
+    assert not session.inputs
+    session.capture(a)
+    assert not session.accept_report(replace(a.report,default_reason="changed"))
+    assert not session.inputs

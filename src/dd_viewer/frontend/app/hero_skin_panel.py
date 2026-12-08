@@ -17,9 +17,12 @@ from dd_viewer.shared.models.skin_merge_plan import HeroPlanInput,project_hero_m
 from dd_viewer.shared.models.skin_integrity import make_integrity_request,inspect_integrity
 from dd_viewer.shared.models.skin_reference_changes import inspect_reference_changes
 from dd_viewer.shared.models.skin_pack_preparation import prepare_pack,HeroBuildEvidence
-from dd_viewer.shared.models.skin_pack_file_plan import review_file_plan,review_metadata_generation
+from dd_viewer.shared.models.skin_pack_file_plan import FileDecision,review_file_plan,review_metadata_generation
 from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.frontend.app.skin_pack_session import PackSession
+from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent,SkinPlanView
+from dd_viewer.shared.models.skin_config import capture_skin_config,config_dirty
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
 class HeroSkinPanel(QWidget):
@@ -41,6 +44,7 @@ class HeroSkinPanel(QWidget):
         self.resource_inspection=None
         self.merge_review=None
         self.merge_plan=None
+        self.pack_session=PackSession()
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
@@ -179,16 +183,79 @@ class HeroSkinPanel(QWidget):
         self.plan_info=QPlainTextEdit()
         self.plan_info.setReadOnly(True)
         self.preview_tabs.addTab(self.plan_info,"Merge plan")
+        self.config_view=None
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_request_binding=None
+        self.config_baseline=None
+        self.config_baseline_row=None
+        config_tab=QWidget()
+        config_layout=QVBoxLayout(config_tab)
+        self.config_targets=QComboBox()
+        self.config_targets.addItem("New volatile configuration draft",None)
+        config_layout.addWidget(self.config_targets)
+        self.config_list=QPushButton("List Workspace configurations")
+        self.config_save=QPushButton("Preview configuration save")
+        self.config_apply=QPushButton("Apply to memory draft")
+        self.config_load=QPushButton("Load / recheck selected configuration")
+        self.config_confirm=QCheckBox("Confirm draft update / replace current pack requests")
+        self.config_dirty_label=QLabel("Durable save: NOT_RUN")
+        config_layout.addWidget(self.config_dirty_label)
+        for w in (self.config_list,self.config_save,self.config_apply,self.config_load,self.config_confirm):config_layout.addWidget(w)
         self.config_info=QPlainTextEdit()
         self.config_info.setReadOnly(True)
-        self.preview_tabs.addTab(self.config_info,"Configuration")
-        self.config_info.setPlainText("Workspace configuration format v1 (candidate). Save / Restore unavailable: A13/I08 binding required. No materialized pack or registry entry. Restore requires exact current observations; save outcome requires verified Workspace receipt and pointer. Previous configuration retained on unresolved outcome.")
+        config_layout.addWidget(self.config_info)
+        self.preview_tabs.addTab(config_tab,"Configuration")
+        self.config_info.setPlainText("Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.")
+        self.config_list.clicked.connect(lambda:self.submit_config("LIST"))
+        self.config_save.clicked.connect(lambda:self.submit_config("PREVIEW_SAVE"))
+        self.config_apply.clicked.connect(lambda:self.submit_config("APPLY_SAVE"))
+        self.config_load.clicked.connect(lambda:self.submit_config("LOAD"))
+        self.config_confirm.toggled.connect(self.update_config_buttons)
+        self.config_targets.currentIndexChanged.connect(self.config_target_changed)
         self.pack_tab=QWidget()
         pack_layout=QVBoxLayout(self.pack_tab)
         pack_layout.addWidget(QLabel("Pack name (local check only)"))
         self.pack_name=QLineEdit()
         self.pack_name.setMaxLength(257)
         pack_layout.addWidget(self.pack_name)
+        pack_layout.addWidget(QLabel("Included heroes — session snapshots"))
+        self.pack_heroes=QComboBox()
+        pack_layout.addWidget(self.pack_heroes)
+        hero_actions=QHBoxLayout()
+        self.pack_add_hero=QPushButton("Add / update current hero")
+        self.pack_remove_hero=QPushButton("Remove included hero")
+        self.pack_clear_heroes=QPushButton("Clear included heroes")
+        for w in (self.pack_add_hero,self.pack_remove_hero,self.pack_clear_heroes):hero_actions.addWidget(w)
+        pack_layout.addLayout(hero_actions)
+        self.pack_hero_notice=QLabel("No captured heroes; current hero preview only.")
+        self.pack_hero_notice.setWordWrap(True)
+        pack_layout.addWidget(self.pack_hero_notice)
+        self.pack_add_hero.clicked.connect(self.capture_pack_hero)
+        self.pack_remove_hero.clicked.connect(self.remove_pack_hero)
+        self.pack_clear_heroes.clicked.connect(self.clear_pack_heroes)
+        self.pack_heroes.currentIndexChanged.connect(self.update_pack_hero_buttons)
+        pack_layout.addWidget(QLabel("File operation requests — review only"))
+        self.pack_claims=QComboBox()
+        pack_layout.addWidget(self.pack_claims)
+        self.pack_reason=QLineEdit()
+        self.pack_reason.setPlaceholderText("Explicit request reason")
+        self.pack_reason.setMaxLength(512)
+        pack_layout.addWidget(self.pack_reason)
+        actions=QHBoxLayout()
+        self.pack_copy=QPushButton("Request unchanged copy")
+        self.pack_omit=QPushButton("Request omission")
+        self.pack_reset=QPushButton("Clear selected request")
+        for w in (self.pack_copy,self.pack_omit,self.pack_reset):actions.addWidget(w)
+        pack_layout.addLayout(actions)
+        self.pack_decision_notice=QLabel()
+        self.pack_decision_notice.setWordWrap(True)
+        pack_layout.addWidget(self.pack_decision_notice)
+        self.pack_claims.currentIndexChanged.connect(self.update_pack_request_buttons)
+        self.pack_reason.textChanged.connect(self.update_pack_request_buttons)
+        self.pack_copy.clicked.connect(lambda:self.edit_pack_request("COPY_UNCHANGED"))
+        self.pack_omit.clicked.connect(lambda:self.edit_pack_request("OMIT"))
+        self.pack_reset.clicked.connect(lambda:self.edit_pack_request("CLEAR"))
         self.pack_info=QPlainTextEdit()
         self.pack_info.setReadOnly(True)
         pack_layout.addWidget(self.pack_info)
@@ -274,7 +341,13 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def show_route(self,route):
+        was_active=self.active
         self.active=route=="hero.skin"
+        if was_active and not self.active:
+            self.pack_session.clear()
+            self.present_pack_heroes("Route changed; captured heroes cleared")
+            self.picker_current=False
+            self.clear_context("Route changed; reload heroes or restore a Workspace configuration")
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
         self.update_buttons()
@@ -295,11 +368,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
         self.merge_intents=()
@@ -336,6 +405,8 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def invalidate(self,message):
+        self.pack_session.clear()
+        self.present_pack_heroes("Context invalidated; captured heroes cleared")
         self.picker_current=False
         self.clear_context(message)
 
@@ -371,6 +442,8 @@ class HeroSkinPanel(QWidget):
     def open_exact(self,ref,revision,names=()):
         if not self.active or self.task_id is not None or not self.bridge.accepting or not isinstance(ref,RecordRef) or ref.entity_type!="hero_class" or ref.record_revision is None:return
         self.clear_context("Checking exact hero")
+        if not self.pack_session.accept_revision(revision):
+            self.present_pack_heroes("Index revision changed; captured heroes cleared")
         self.hero_ref,self.index_revision=ref,revision
         self.hero_names=tuple(v for v in names if isinstance(v,str) and v.strip())
         self.hero_label.setText(f"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}")
@@ -393,11 +466,15 @@ class HeroSkinPanel(QWidget):
         if event.task.operation_id!=self.task_id:
             # Conservative invalidation: unknown external work could change
             # source registration, index or game language; no stale display.
-            if self.page is not None or self.hero_ref is not None:self.invalidate("Other task completed; reload heroes")
+            if self.page is not None or self.hero_ref is not None or self.pack_session.inputs:self.invalidate("Other task completed; reload heroes")
             return
         operation=self.operation
         self.task_id=None
         self.operation=None
+        if operation=="config":
+            self.complete_config(result)
+            self.update_buttons()
+            return
         if operation=="preview":
             self.complete_preview(result)
             self.update_buttons()
@@ -407,6 +484,8 @@ class HeroSkinPanel(QWidget):
             return
         if operation=="list" and self.requested==self.conditions() and isinstance(result.data,Page) and all(isinstance(r,HeroCandidateItem) for r in result.data.items):
             self.page=result.data
+            if not self.pack_session.accept_revision(self.page.index_revision):
+                self.present_pack_heroes("Index revision changed; captured heroes cleared")
             self.heroes.clear()
             self.hero_name_catalog={}
             self.heroes.addItem("Select exact hero",None)
@@ -435,6 +514,8 @@ class HeroSkinPanel(QWidget):
             self.invalidate("Ambiguous skin candidate identities")
             return
         if dropped:self.selection_notice=f"{dropped} changed or missing selection(s) removed; review required"
+        if not self.pack_session.accept_report(report):
+            self.present_pack_heroes("Hero or source observation changed; captured heroes cleared")
         self.report=report
         self.fx.present(report)
         if types==SOURCE_TYPES and sid is None:
@@ -609,11 +690,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.resource_inspection=None
         self.resource_info.clear()
@@ -672,11 +749,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.merge_review=None
         self.merge_review_info.clear()
@@ -708,11 +781,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
             return
@@ -778,16 +847,123 @@ class HeroSkinPanel(QWidget):
         self.plan_info.setPlainText("\n".join(lines))
         self.refresh_pack_preparation()
 
-    def refresh_pack_preparation(self,*_):
+    def present_pack_heroes(self,message=None):
+        previous=self.pack_heroes.currentData()
+        self.pack_heroes.blockSignals(True)
+        self.pack_heroes.clear()
+        for inp in self.pack_session.inputs:
+            ref=inp.report.hero_ref
+            self.pack_heroes.addItem(f"{ref.data_id} | {ref.source_id} | {ref.record_id} | skins {len(inp.selected)} | FX {len(inp.fx_selection.enabled_ids)}",ref.record_id)
+        idx=self.pack_heroes.findData(previous)
+        if idx>=0:self.pack_heroes.setCurrentIndex(idx)
+        self.pack_heroes.blockSignals(False)
+        self.pack_hero_notice.setText(message or (f"{len(self.pack_session.inputs)} captured hero(s); current editor changes require Add / update."
+            if self.pack_session.inputs else "No captured heroes; current hero preview only."))
+        self.update_pack_hero_buttons()
+
+    def update_pack_hero_buttons(self,*_):
+        if not hasattr(self,"pack_clear_heroes"):return
+        ready=self.active and self.task_id is None and self.bridge.accepting
+        current=ready and self.merge_plan is not None and self.report is not None and self.merge_plan.inputs.report==self.report
+        inp=self.merge_plan.inputs if current else None
+        eligible=bool(inp and (inp.selected or inp.fx_selection.enabled_ids)
+            and all(c in inp.report.candidates for c in inp.selected))
+        self.pack_add_hero.setEnabled(eligible)
+        self.pack_heroes.setEnabled(ready and bool(self.pack_session.inputs))
+        self.pack_remove_hero.setEnabled(ready and self.pack_heroes.currentData() is not None)
+        self.pack_clear_heroes.setEnabled(ready and bool(self.pack_session.inputs))
+
+    def capture_pack_hero(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_add_hero.isEnabled():return
+        try:self.pack_session.capture(self.merge_plan.inputs)
+        except (ValueError,TypeError):
+            self.present_pack_heroes("Capture rejected; check exact hero, revision and selection")
+            self.refresh_pack_preparation()
+            return
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
+    def remove_pack_hero(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_remove_hero.isEnabled():return
+        self.pack_session.remove(self.pack_heroes.currentData())
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
+    def clear_pack_heroes(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_clear_heroes.isEnabled():return
+        self.pack_session.clear()
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
+    def clear_pack_review(self):
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_confirm.setChecked(False)
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
         self.artifact_preview=None
         self.pack_info.clear()
-        if self.merge_plan is None or self.integrity_inspection is None:return
+        self.pack_claims.blockSignals(True)
+        self.pack_claims.clear()
+        self.pack_claims.blockSignals(False)
+        self.pack_reason.clear()
+        self.pack_decision_notice.clear()
+        self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
+        self.update_config_buttons()
+
+    def update_pack_request_buttons(self,*_):
+        if not hasattr(self,"pack_reset"):return
+        ready=(self.active and self.task_id is None and self.bridge.accepting
+               and self.file_plan_review is not None and self.pack_preparation is not None)
+        claim=self.pack_claims.currentData()
+        current=ready and claim is not None and claim in self.pack_preparation.claims
+        reason=self.pack_reason.text()
+        valid_reason=bool(reason.strip()) and not any(ord(ch)<32 for ch in reason)
+        row=claim.observation if current else None
+        mapped=bool(row and row.path is not None and row.status in ("HYPOTHETICAL_DESTINATION","FX_TENTATIVE_TOP"))
+        self.pack_claims.setEnabled(ready and self.pack_claims.count()>0)
+        self.pack_reason.setEnabled(current)
+        self.pack_copy.setEnabled(current and valid_reason and mapped)
+        self.pack_omit.setEnabled(current and valid_reason)
+        self.pack_reset.setEnabled(current and any(d.claim==claim for d in self.file_plan_review.decisions))
+
+    def edit_pack_request(self,mode):
+        self.update_pack_request_buttons()
+        controls={"COPY_UNCHANGED":self.pack_copy,"OMIT":self.pack_omit,"CLEAR":self.pack_reset}
+        if mode not in controls or not controls[mode].isEnabled():return
+        claim=self.pack_claims.currentData()
+        decisions=tuple(d for d in self.file_plan_review.decisions if d.claim!=claim)
+        if mode!="CLEAR":decisions+=(FileDecision(claim,mode,self.pack_reason.text()),)
         try:
-            pack=prepare_pack(self.pack_name.text(),(self.merge_plan.inputs,),
-                evidence=(HeroBuildEvidence(self.integrity_inspection.request),))
+            file_plan=review_file_plan(self.pack_preparation,decisions)
+            metadata=review_metadata_generation(file_plan)
+            artifacts=prepare_artifact_preview(metadata)
+        except (ValueError,TypeError):
+            self.pack_decision_notice.setText("Request rejected: current claim or reason is not eligible. Previous review retained.")
+            return
+        self.file_plan_review=file_plan
+        self.metadata_review=metadata
+        self.artifact_preview=artifacts
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_confirm.setChecked(False)
+        self.pack_decision_notice.setText("Review request updated; no files changed.")
+        self.present_pack_review()
+        self.update_pack_request_buttons()
+        self.update_config_buttons()
+
+    def refresh_pack_preparation(self,*_):
+        self.clear_pack_review()
+        if not self.pack_session.inputs and (self.merge_plan is None or self.integrity_inspection is None):return
+        try:
+            inputs=self.pack_session.inputs or (self.merge_plan.inputs,)
+            evidence=() if self.pack_session.inputs else (HeroBuildEvidence(self.integrity_inspection.request),)
+            pack=prepare_pack(self.pack_name.text(),inputs,evidence=evidence)
             file_plan=review_file_plan(pack)
             metadata=review_metadata_generation(file_plan)
             artifacts=prepare_artifact_preview(metadata)
@@ -798,11 +974,28 @@ class HeroSkinPanel(QWidget):
         self.file_plan_review=file_plan
         self.metadata_review=metadata
         self.artifact_preview=artifacts
-        lines=[f"Pack name | {pack.name.status}","Current hero only; no Workspace binding or final copy list.",
+        self.pack_claims.blockSignals(True)
+        for claim in pack.claims:
+            row=claim.observation
+            self.pack_claims.addItem(f"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}",claim)
+        self.pack_claims.blockSignals(False)
+        self.present_pack_review()
+        self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
+        self.update_config_buttons()
+
+    def present_pack_review(self):
+        pack=self.pack_preparation
+        file_plan=self.file_plan_review
+        metadata=self.metadata_review
+        artifacts=self.artifact_preview
+        lines=[f"Pack name | {pack.name.status}",
+            f"Included heroes | {len(pack.heroes)} | "+("Explicit captured snapshots" if self.pack_session.inputs else "Current hero preview only"),
+            "No Workspace binding or final copy list.",
             f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
         for review in pack.heroes:
             draft=review.draft
-            lines.append(f"Hero {draft.hero_ref.data_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
+            lines.append(f"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
             for row in draft.candidates[:200]:
                 lines.append(f"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
             if len(draft.candidates)>200:lines.append("Additional candidates retained")
@@ -814,10 +1007,10 @@ class HeroSkinPanel(QWidget):
             lines.append(f"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
         if len(pack.claims)>200:lines.append("Additional claims retained")
         lines.extend(("",f"File operation review | {file_plan.status} | {len(file_plan.rows)} observations",
-            "No explicit decision provider: no copy requests inferred.",
+            f"Explicit session requests: {len(file_plan.decisions)}; no copy requests inferred. Context changes clear requests.",
             " / ".join(file_plan.blockers)))
         for row in file_plan.rows[:200]:
-            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status}")
+            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
         if len(file_plan.rows)>200:lines.append("Additional file decisions retained")
         lines.append("Required resource coverage | supplied targets only; final required set UNVERIFIED")
         for row in file_plan.required_coverage[:200]:
@@ -926,6 +1119,136 @@ class HeroSkinPanel(QWidget):
         self.update_resource_inspection()
         self.status.setText("Original asset preview | "+p.status)
 
+    def config_target_changed(self,*_):
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_confirm.setChecked(False)
+        self.update_config_buttons()
+
+    def config_inputs(self):
+        return self.pack_session.inputs or ((self.merge_plan.inputs,) if self.merge_plan is not None else ())
+
+    def config_binding(self):
+        # Bind the exact local editor snapshot, including non-persisted file requests.
+        return (self.config_targets.currentIndex()>=0,self.config_targets.currentData(),
+            self.pack_name.text(),self.config_inputs(),self.language(),self.hero_ref,self.index_revision,
+            self.file_plan_review.decisions if self.file_plan_review is not None else ())
+
+    def update_config_buttons(self,*_):
+        if not hasattr(self,"config_apply") or not hasattr(self,"pack_name"):return
+        ready=self.active and self.task_id is None and self.bridge.accepting
+        row=self.config_targets.currentData()
+        valid=row is not None and row.read_status=="PARSED_RECHECK_REQUIRED" and not row.editing_opened
+        inputs=self.config_inputs()
+        self.config_targets.setEnabled(ready)
+        self.pack_name.setEnabled(ready)
+        self.config_list.setEnabled(ready)
+        self.config_save.setEnabled(ready and self.config_targets.currentIndex()>=0 and bool(inputs) and bool(self.pack_name.text().strip()) and (row is None or valid))
+        self.config_apply.setEnabled(ready and self.config_preview is not None
+            and self.config_preview_binding==self.config_binding() and self.config_confirm.isChecked())
+        self.config_load.setEnabled(ready and valid and self.config_confirm.isChecked())
+        self.config_confirm.setEnabled(ready and (self.config_preview is not None or valid))
+        # A draft update never clears the unsaved durable state. Compare only the
+        # exact known volatile baseline, not an arbitrary selected row.
+        baseline=self.config_baseline
+        dirty="UNKNOWN"
+        if baseline is not None and inputs and row is not None and row==self.config_baseline_row:
+            try:
+                current=capture_skin_config(baseline.workspace_id,baseline.plan_id,None,row.generation,self.pack_name.text(),inputs)
+                dirty="YES" if config_dirty(current,baseline) else "NO (volatile only)"
+            except (ValueError,TypeError):dirty="YES / RECHECK"
+        if self.file_plan_review is not None and self.file_plan_review.decisions:
+            dirty+="; file operation requests are not included in v1"
+        self.config_dirty_label.setText("Changes since volatile configuration: "+dirty+" | Durable save: NOT_RUN")
+        self.config_confirm.setToolTip(self.config_dirty_label.text())
+
+    def submit_config(self,op):
+        self.update_config_buttons()
+        control={"LIST":self.config_list,"PREVIEW_SAVE":self.config_save,"APPLY_SAVE":self.config_apply,"LOAD":self.config_load}[op]
+        if not control.isEnabled():return
+        row=self.config_targets.currentData()
+        try:
+            if op=="PREVIEW_SAVE":intent=SkinPlanIntent(op,target=row,pack_name=self.pack_name.text(),inputs=self.config_inputs())
+            elif op=="APPLY_SAVE":intent=SkinPlanIntent(op,preview_id=self.config_preview,confirmed=True)
+            elif op=="LOAD":intent=SkinPlanIntent(op,target=row,confirmed=True)
+            else:intent=SkinPlanIntent(op)
+        except (ValueError,TypeError):
+            self.config_info.setPlainText("Invalid configuration request; no change")
+            return
+        self.config_request_binding=self.config_binding()
+        self.config_preview=None
+        self.config_preview_binding=None
+        self.config_confirm.setChecked(False)
+        self.submit(ReadCommand(R.WORKSPACE,workspace=intent),"config",intent)
+
+    def complete_config(self,result):
+        binding=self.config_request_binding
+        self.config_request_binding=None
+        self.config_preview=None
+        self.config_preview_binding=None
+        if not self.active or binding is None or binding!=self.config_binding():
+            self.config_view=None
+            self.config_info.setPlainText("Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.")
+            return
+        if result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView):
+            self.config_view=None
+            # Only use structured diagnostic keys, never paths or raw exceptions.
+            keys=", ".join(e.message_key for e in result.errors)
+            self.config_info.setPlainText(f"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.")
+            return
+        view=result.data
+        request=self.requested
+        if (not isinstance(request,SkinPlanIntent)
+                or (request.operation=="PREVIEW_SAVE" and (view.status!="SAVE_PREVIEW_ONLY" or view.preview_id is None))
+                or (request.operation=="APPLY_SAVE" and (view.status!="VOLATILE_DRAFT_UPDATED" or view.selected not in view.rows))
+                or (request.operation=="LOAD" and (view.selected!=request.target or view.restored is None))):
+            self.config_view=None
+            self.config_info.setPlainText("Unexpected configuration result; list and review again.")
+            return
+        self.config_view=view
+        if not self.pack_session.accept_revision(view.index_revision):
+            self.present_pack_heroes("Index revision changed; captured heroes cleared")
+            self.clear_pack_review()
+        if self.index_revision is not None and self.index_revision!=view.index_revision:
+            self.picker_current=False
+            self.clear_context("Index revision changed; reload hero editor")
+        previous_selected=self.config_targets.currentIndex()>=0
+        previous=self.config_targets.currentData()
+        self.config_targets.blockSignals(True)
+        self.config_targets.clear()
+        self.config_targets.addItem("New volatile configuration draft",None)
+        for row in view.rows:
+            self.config_targets.addItem(f"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}",row)
+        chosen=view.selected or previous
+        # QVariant comparison of arbitrary Python dataclasses is not reliable.
+        # Match the complete typed row in Python, never silently choose New.
+        idx=next((i for i in range(self.config_targets.count()) if self.config_targets.itemData(i)==chosen),-1) if view.selected is not None or previous_selected else -1
+        self.config_targets.setCurrentIndex(idx)
+        self.config_targets.blockSignals(False)
+        self.config_preview=view.preview_id
+        self.config_preview_binding=self.config_binding() if view.preview_id is not None and idx>=0 else None
+        lines=[view.status,"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.",
+            f"Configuration format: v{view.config.schema_version}" if view.config else "Configuration format: v1"]
+        if view.config is not None:
+            lines.append(f"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes")
+        if view.restored is not None:
+            lines.extend(f"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}" for f in view.restored.review.findings)
+            lines.extend(view.restored.blockers)
+            if view.restored.draft is not None:
+                self.pack_session.inputs=tuple(h.inputs for h in view.restored.draft.heroes)
+                self.pack_name.setText(view.config.pack_name)
+                self.present_pack_heroes("Restored requests only; fresh validation required")
+                self.refresh_pack_preparation()
+            else:lines.append("Historical review only; current pack requests retained")
+        if view.status=="VOLATILE_DRAFT_UPDATED" or (view.restored is not None and view.restored.draft is not None):
+            self.config_baseline=view.config
+            self.config_baseline_row=view.selected
+        if idx<0:lines.append("Previous target changed or disappeared; explicitly select a current row.")
+        if self.file_plan_review is not None and self.file_plan_review.decisions:
+            lines.append("File operation requests are session-only and not included in configuration v1.")
+        self.config_info.setPlainText("\n".join(lines))
+        self.update_config_buttons()
+
     def update_buttons(self,*_):
         ready=self.active and self.task_id is None and self.bridge.accepting
         for widget in (self.search,self.hero_source,self.heroes,self.load):widget.setEnabled(ready)
@@ -955,4 +1278,7 @@ class HeroSkinPanel(QWidget):
             self.restore_candidate.setEnabled(valid_review and any(i.candidate==target for i in self.merge_intents))
             self.force_ack.setEnabled(valid_review)
             self.force_candidate.setEnabled(valid_review and self.force_ack.isChecked())
+        self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
+        self.update_config_buttons()
         self.merge.setEnabled(False)

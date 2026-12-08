@@ -30,6 +30,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (folder/"fx"/"hit.png").write_bytes(image+name.encode())
         (skin/"fx").mkdir()
         (skin/"fx"/"hit.png").write_bytes(image)
+    beta=tmp_path/"hero"/"heroes"/"beta"
+    (beta/"beta_A").mkdir(parents=True)
+    (beta/"beta.info.darkest").write_text("id_index: .index 1",encoding="utf-8")
+    (beta/"beta_A"/"beta_portrait_roster.png").write_bytes(image)
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -81,7 +85,25 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.pack_preparation.staging_allowed
         assert panel.file_plan_review is not None and all(r.decision=="UNDECIDED" for r in panel.file_plan_review.rows)
         assert panel.metadata_review is not None and not panel.metadata_review.generation_allowed
-        assert "No explicit decision provider" in panel.pack_info.toPlainText()
+        assert "Explicit session requests: 0" in panel.pack_info.toPlainText()
+        assert panel.pack_claims.count()==len(panel.pack_preparation.claims)>0
+        assert not panel.pack_copy.isEnabled() and not panel.pack_omit.isEnabled()
+        panel.pack_reason.setText("Synthetic omission request")
+        assert panel.pack_omit.isEnabled() and not panel.pack_copy.isEnabled()
+        panel.pack_omit.click()
+        assert len(panel.file_plan_review.decisions)==1
+        assert panel.file_plan_review.decisions[0].mode=="OMIT"
+        assert "Synthetic omission request" in panel.pack_info.toPlainText()
+        assert not panel.artifact_preview.materialized and not panel.build_pack.isEnabled()
+        assert panel.pack_reset.isEnabled()
+        panel.pack_reset.click()
+        assert panel.file_plan_review.decisions==()
+        panel.pack_omit.click()
+        assert len(panel.file_plan_review.decisions)==1
+        panel.pack_name.setText("Renamed example pack")
+        assert panel.file_plan_review.decisions==() and not panel.pack_reason.text()
+        assert not panel.pack_reset.isEnabled()
+        panel.pack_name.setText("Example pack")
         assert "Required resource coverage | supplied targets only" in panel.pack_info.toPlainText()
         assert "Validation detail |" in panel.pack_info.toPlainText()
         assert "independent A14 NOT_RUN" in panel.pack_info.toPlainText()
@@ -270,6 +292,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
         assert panel.file_plan_review is None and panel.metadata_review is None and panel.artifact_preview is None
         assert panel.pack_preparation is None and not panel.pack_info.toPlainText() and not panel.build_pack.isEnabled()
+        assert panel.pack_claims.count()==0 and not panel.pack_copy.isEnabled() and not panel.pack_omit.isEnabled() and not panel.pack_reset.isEnabled()
         assert panel.merge_plan is None and panel.destination_inspection is None and panel.integrity_inspection is None and panel.reference_inspection is None and not panel.plan_info.toPlainText()
         panel.scan.click()
         drain()
@@ -296,16 +319,199 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.candidates.currentItem().data(256).candidate_id==chosen
         panel.select_visible.click()
         assert panel.selection.selected_ids==ids
+        # Capture alpha, navigate to an independent beta scan, then explicitly add beta.
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==1 and panel.pack_heroes.count()==1
+        alpha=panel.pack_session.inputs[0]
+        assert {c.candidate_id for c in alpha.selected}==ids
+        panel.search.setText("beta")
+        panel.load.click()
+        drain()
+        assert panel.heroes.count()==2 and panel.pack_preparation is None
+        assert panel.pack_session.inputs==(alpha,)
+        panel.heroes.setCurrentIndex(1)
+        panel.select.click()
+        drain()
+        assert panel.report.hero_ref.data_id=="beta"
+        assert panel.pack_preparation.draft.heroes[0].hero_ref==alpha.report.hero_ref
+        panel.select_visible.click()
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==2 and panel.pack_heroes.count()==2
+        assert {h.draft.hero_ref.data_id for h in panel.pack_preparation.heroes}=={"alpha","beta"}
+        assert panel.pack_session.inputs[0]==alpha
+        assert "Included heroes | 2" in panel.pack_info.toPlainText()
+        assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.count()==1
+        panel.config_save.click()
+        drain()
+        assert panel.config_view.status=="SAVE_PREVIEW_ONLY" and panel.config_preview is not None
+        assert not panel.config_apply.isEnabled()
+        panel.config_confirm.setChecked(True)
+        panel.config_apply.click()
+        drain()
+        assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
+        assert panel.config_targets.count()==2 and panel.config_targets.currentData()==panel.config_view.selected
+        assert panel.config_targets.currentData().hero_count==2
+        assert not panel.config_view.durable_saved and not panel.build_pack.isEnabled()
+        assert "NO (volatile only)" in panel.config_dirty_label.text()
+        assert panel.pack_session.inputs[0]==alpha
+        # Exact target remains selected after listing; changed name invalidates a preview.
+        saved_row=panel.config_targets.currentData()
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentData()==saved_row
+        panel.config_save.click()
+        drain()
+        panel.config_confirm.setChecked(True)
+        assert panel.config_apply.isEnabled()
+        panel.pack_name.setText("Changed since preview")
+        assert not panel.config_apply.isEnabled() and not panel.config_confirm.isChecked()
+        assert "YES" in panel.config_dirty_label.text()
+        # A pending source in this synthetic inventory means a full restore
+        # must stay historical; no current pack replacement.
+        before_load=panel.pack_session.inputs
+        panel.config_confirm.setChecked(True)
+        panel.config_load.click()
+        drain()
+        assert panel.config_view.restored is not None
+        assert panel.config_view.restored.status=="HISTORICAL_ONLY"
+        assert panel.pack_session.inputs==before_load
+        assert panel.pack_name.text()=="Changed since preview"
+        assert panel.config_targets.currentData()==saved_row
+        panel.pack_heroes.setCurrentIndex(1)
+        panel.pack_remove_hero.click()
+        assert panel.pack_session.inputs==(alpha,)
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==2
+        panel.clear_selection.click()
+        assert len(panel.pack_session.inputs)==2 # captured input unchanged
+        assert not panel.pack_add_hero.isEnabled()
         # Other work invalidates current context, no stale candidate details remain.
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
+        assert not panel.pack_session.inputs and panel.pack_heroes.count()==0
+        assert not panel.pack_add_hero.isEnabled() and not panel.pack_remove_hero.isEnabled()
+        assert (beta/"beta_A"/"beta_portrait_roster.png").read_bytes()==image
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
         assert panel.resource_inspection is None and not panel.resource_info.toPlainText()
         assert panel.merge_review is None and not panel.merge_intents and not panel.merge_review_info.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.details.toPlainText()
         assert palette.draft is None and palette.table.rowCount()==0 and palette.allocation is None and palette.manual is None and palette.inspection is None
         assert all((tmp_path/name/"heroes"/"alpha"/"alpha_A"/"alpha_portrait_roster.png").read_bytes()==image for name in ("hero","skin","pending"))
+    finally:
+        drain()
+        shell.close()
+        assert bridge.shutdown()
+
+
+def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeypatch):
+    """Real Qt/worker round trip in a complete single synthetic inventory."""
+    monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
+    image=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b"")
+    source=tmp_path/"hero"
+    folder=source/"heroes"/"alpha"
+    skin=folder/"alpha_A"
+    skin.mkdir(parents=True)
+    (folder/"alpha.info.darkest").write_text("id_index: .index 0",encoding="utf-8")
+    original=skin/"alpha_portrait_roster.png"
+    original.write_bytes(image)
+    def factory():
+        session=create_read_session()
+        def run(c):return session.execute(c,lambda:False)
+        p=run(ReadCommand(R.PREVIEW,path=str(source),source_type=SourceType.LOCAL_MOD)).data
+        ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+        assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+        return session
+    app=QApplication.instance() or QApplication([])
+    bridge=TaskBridge(factory)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.skin","favorites"))
+    favorites,settings=create_preferences(nav)
+    shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
+    shell.show()
+    def drain():
+        until=monotonic()+10
+        while monotonic()<until:
+            app.processEvents()
+            if bridge.accepting and not bridge.busy:break
+            sleep(.005)
+        assert bridge.accepting and not bridge.busy
+    try:
+        drain()
+        assert shell.open_route("hero.skin").supported
+        panel=shell.hero_skin_panel
+        panel.search.setText("alpha")
+        panel.load.click()
+        drain()
+        # The picker includes a non-record placeholder. Select the exact
+        # synthetic record, rather than treating every UI row as a hero.
+        matches=[i for i in range(panel.heroes.count()) if panel.heroes.itemData(i) is not None
+            and panel.heroes.itemData(i).data_id=="alpha"]
+        assert panel.heroes.itemData(0) is None and len(matches)==1
+        panel.heroes.setCurrentIndex(matches[0])
+        assert panel.select.isEnabled()
+        panel.select.click()
+        drain()
+        assert panel.report is not None and panel.report.hero_ref.data_id=="alpha"
+        panel.select_visible.click()
+        panel.pack_name.setText("Saved plan")
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==1
+        selected_ids={c.candidate_id for c in panel.pack_session.inputs[0].selected}
+        assert selected_ids
+        panel.config_list.click()
+        drain()
+        panel.config_save.click()
+        drain()
+        assert panel.config_view.status=="SAVE_PREVIEW_ONLY"
+        panel.config_confirm.setChecked(True)
+        panel.config_apply.click()
+        drain()
+        assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
+        saved=panel.config_view.selected
+        # Invalidate the current UI with independent worker work; the
+        # Workspace owner still holds the explicitly applied volatile draft.
+        bridge.submit(ReadCommand(R.LIST))
+        drain()
+        assert panel.hero_ref is None and panel.merge_plan is None and not panel.pack_session.inputs
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentData()==saved
+        responses=[]
+        bridge.completed.connect(lambda event,result:responses.append(result))
+        panel.config_confirm.setChecked(True)
+        assert panel.config_load.isEnabled()
+        panel.config_load.click()
+        drain()
+        assert len(responses)==1, "restore task did not complete"
+        assert responses[0].status is ResultStatus.OK, tuple(e.message_key for e in responses[0].errors)
+        assert panel.config_view is not None and panel.config_view.restored is not None, panel.config_info.toPlainText()
+        assert panel.config_view.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED", panel.config_view.restored.blockers
+        assert panel.hero_ref is None and panel.merge_plan is None
+        assert len(panel.pack_session.inputs)==1
+        assert {c.candidate_id for c in panel.pack_session.inputs[0].selected}==selected_ids
+        assert panel.pack_name.text()=="Saved plan"
+        assert panel.pack_preparation is not None and panel.file_plan_review is not None
+        assert "Included heroes | 1" in panel.pack_info.toPlainText()
+        assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
+        assert not panel.config_view.durable_saved and original.read_bytes()==image
+        # Missing selection never becomes a new-draft selection by relisting.
+        panel.config_targets.setCurrentIndex(-1)
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentIndex()==-1 and not panel.config_save.isEnabled()
+        # Route departure cannot resurrect a stale editor.
+        panel.show_route("home")
+        panel.show_route("hero.skin")
+        assert panel.hero_ref is None and panel.merge_plan is None and not panel.pack_session.inputs
+        assert not panel.config_save.isEnabled()
     finally:
         drain()
         shell.close()

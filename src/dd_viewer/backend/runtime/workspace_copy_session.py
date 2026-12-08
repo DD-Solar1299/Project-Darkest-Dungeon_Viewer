@@ -21,6 +21,7 @@ from dd_viewer.backend.workspace.acquisition import plan_copy, stage_copy, proje
 from dd_viewer.backend.workspace.serializer import TEXT, MAX_BYTES
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation,ProjectTarget
 from dd_viewer.backend.runtime.workspace_project_session import ProjectEditor
+from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
 
 MAX_ROWS = 250
 MAX_DRAFTS = 16
@@ -33,6 +34,8 @@ class WorkspaceCopySession:
         self._owner = get_ident()
         self._drafts = {}
         self._editors = {}
+        self._skin_plans=SkinPlanDraftSession(self._drafts,self._editors,revision=lambda:self._index.revision,
+            clock=self._clock,max_drafts=MAX_DRAFTS,max_bytes=MAX_DRAFT_BYTES,ttl=PLAN_TTL)
         self._active_project=None
         self._editor_factory,self._serializer=editor_factory,serializer
         self._targets=()
@@ -56,7 +59,7 @@ class WorkspaceCopySession:
 
     def _view(self):
         drafts = tuple(DraftProjectRow(d.workspace_id,d.generation,d.dirty,
-            tuple(DraftFileRow(f.path,f.origin.source_ref,f.origin.file_ref.path,f.fingerprint,f.file_id) for f in d.files),d.workspace_id in self._editors)
+            tuple(DraftFileRow(f.path,f.origin.source_ref if f.origin else None,f.origin.file_ref.path if f.origin else None,f.fingerprint,f.file_id) for f in d.files),d.workspace_id in self._editors)
             for d in self._drafts.values())
         registered = tuple(r.pointer.ref for r in self._store.registry())
         return CopyProjectsView(self._index.revision,tuple(v[0] for v in self._rows.values()),drafts,
@@ -280,15 +283,22 @@ class WorkspaceCopySession:
         self._targets=tuple(targets)
         self._outcome="STAGED" if all(d.status is CopyStatus.STAGED for d in stage.report.items) else "PARTIAL"
 
+    def execute_skin_plan(self,intent,*,scan,cancelled):
+        self._guard()
+        if self._pending is not None:
+            raise ValueError("cancel copy preview first")
+        return self._skin_plans.execute(intent,scan=scan,cancelled=cancelled)
+
     def execute(self,intent,*,scopes,revalidate,cancelled):
         self._guard()
+        self._skin_plans.cancel()
         if isinstance(intent,ProjectIntent):
             if self._pending is not None:
                 raise ValueError("cancel copy preview before opening editor")
             draft=self._drafts.get(intent.workspace_id)
             if draft is None or draft.generation!=intent.generation or self._editor_factory is None:
                 raise ValueError("unknown or stale project")
-            if not any(f.file_id==intent.file_id for f in draft.files):
+            if not any(f.file_id==intent.file_id and f.origin is not None for f in draft.files):
                 raise ValueError("unknown project file")
             previous=self._active_project
             switching=previous is not None and previous!=draft.workspace_id
@@ -359,6 +369,7 @@ class WorkspaceCopySession:
 
     def close(self):
         self._guard()
+        self._skin_plans.cancel()
         self._pending=None
         for editor in self._editors.values():
             editor.close()

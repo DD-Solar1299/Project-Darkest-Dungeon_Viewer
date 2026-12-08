@@ -88,7 +88,7 @@ class WorkspaceCopyPanel(QWidget):
                 if d.editing_opened:
                     lines.append(f"{d.workspace_id} | editor opened — cancel edit preview before append")
                 lines.append(f"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}")
-                lines.extend(f"  {f.path} ← {f.source.source_type.value}/{f.source.source_id}/{f.source_path} [{f.fingerprint.digest}]" for f in d.files)
+                lines.extend(f"  {f.path} ← "+(f"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}" if f.source else "Internal configuration")+f" [{f.fingerprint.digest}]" for f in d.files)
             for ref in v.registered:
                 lines.append(f"REGISTERED {ref.workspace_id} / revision {ref.revision}")
             for source in v.sources:
