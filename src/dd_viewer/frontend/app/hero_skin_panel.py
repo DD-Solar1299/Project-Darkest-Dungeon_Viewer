@@ -16,6 +16,9 @@ from dd_viewer.frontend.app.skin_fx_panel import SkinFxPanel
 from dd_viewer.shared.models.skin_merge_plan import HeroPlanInput,project_hero_merge
 from dd_viewer.shared.models.skin_integrity import make_integrity_request,inspect_integrity
 from dd_viewer.shared.models.skin_reference_changes import inspect_reference_changes
+from dd_viewer.shared.models.skin_pack_preparation import prepare_pack,HeroBuildEvidence
+from dd_viewer.shared.models.skin_pack_file_plan import review_file_plan,review_metadata_generation
+from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -38,6 +41,10 @@ class HeroSkinPanel(QWidget):
         self.resource_inspection=None
         self.merge_review=None
         self.merge_plan=None
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
@@ -176,6 +183,20 @@ class HeroSkinPanel(QWidget):
         self.config_info.setReadOnly(True)
         self.preview_tabs.addTab(self.config_info,"Configuration")
         self.config_info.setPlainText("Workspace configuration format v1 (candidate). Save / Restore unavailable: A13/I08 binding required. No materialized pack or registry entry. Restore requires exact current observations; save outcome requires verified Workspace receipt and pointer. Previous configuration retained on unresolved outcome.")
+        self.pack_tab=QWidget()
+        pack_layout=QVBoxLayout(self.pack_tab)
+        pack_layout.addWidget(QLabel("Pack name (local check only)"))
+        self.pack_name=QLineEdit()
+        self.pack_name.setMaxLength(257)
+        pack_layout.addWidget(self.pack_name)
+        self.pack_info=QPlainTextEdit()
+        self.pack_info.setReadOnly(True)
+        pack_layout.addWidget(self.pack_info)
+        self.build_pack=QPushButton("Build pack — validation required")
+        self.build_pack.setEnabled(False)
+        pack_layout.addWidget(self.build_pack)
+        self.preview_tabs.addTab(self.pack_tab,"Pack preparation")
+        self.pack_name.textChanged.connect(self.refresh_pack_preparation)
         self.fx.projection_changed.connect(self.refresh_merge_plan)
         self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
         self.restore_candidate.clicked.connect(lambda:self.edit_merge_intent("RESTORE"))
@@ -274,6 +295,11 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
+        self.pack_info.clear()
         self.plan_info.clear()
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
         self.merge_intents=()
@@ -583,6 +609,11 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
+        self.pack_info.clear()
         self.plan_info.clear()
         self.resource_inspection=None
         self.resource_info.clear()
@@ -641,6 +672,11 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
+        self.pack_info.clear()
         self.plan_info.clear()
         self.merge_review=None
         self.merge_review_info.clear()
@@ -672,6 +708,11 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
+        self.pack_info.clear()
         self.plan_info.clear()
         if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
             return
@@ -735,6 +776,76 @@ class HeroSkinPanel(QWidget):
             lines.append(f"Integrity | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}")
         if len(integrity.rows)>200:lines.append("Additional integrity observations retained")
         self.plan_info.setPlainText("\n".join(lines))
+        self.refresh_pack_preparation()
+
+    def refresh_pack_preparation(self,*_):
+        self.pack_preparation=None
+        self.file_plan_review=None
+        self.metadata_review=None
+        self.artifact_preview=None
+        self.pack_info.clear()
+        if self.merge_plan is None or self.integrity_inspection is None:return
+        try:
+            pack=prepare_pack(self.pack_name.text(),(self.merge_plan.inputs,),
+                evidence=(HeroBuildEvidence(self.integrity_inspection.request),))
+            file_plan=review_file_plan(pack)
+            metadata=review_metadata_generation(file_plan)
+            artifacts=prepare_artifact_preview(metadata)
+        except (ValueError,TypeError):
+            self.pack_info.setPlainText("Pack preparation unavailable: current context mismatch")
+            return
+        self.pack_preparation=pack
+        self.file_plan_review=file_plan
+        self.metadata_review=metadata
+        self.artifact_preview=artifacts
+        lines=[f"Pack name | {pack.name.status}","Current hero only; no Workspace binding or final copy list.",
+            f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
+        for review in pack.heroes:
+            draft=review.draft
+            lines.append(f"Hero {draft.hero_ref.data_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
+            for row in draft.candidates[:200]:
+                lines.append(f"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
+            if len(draft.candidates)>200:lines.append("Additional candidates retained")
+        for source in pack.sources[:200]:
+            lines.append(f"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}")
+        if len(pack.sources)>200:lines.append("Additional sources retained")
+        for claim in pack.claims[:200]:
+            row=claim.observation
+            lines.append(f"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
+        if len(pack.claims)>200:lines.append("Additional claims retained")
+        lines.extend(("",f"File operation review | {file_plan.status} | {len(file_plan.rows)} observations",
+            "No explicit decision provider: no copy requests inferred.",
+            " / ".join(file_plan.blockers)))
+        for row in file_plan.rows[:200]:
+            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status}")
+        if len(file_plan.rows)>200:lines.append("Additional file decisions retained")
+        lines.append("Required resource coverage | supplied targets only; final required set UNVERIFIED")
+        for row in file_plan.required_coverage[:200]:
+            lines.append(f"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}")
+        if len(file_plan.required_coverage)>200:lines.append("Additional required coverage retained")
+        for hero in pack.heroes:
+            lines.append(f"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN")
+            for finding in hero.integrity.findings[:200]:
+                path=finding.target.file.path if finding.target else "PACK_CONTEXT"
+                lines.append(f"Validation finding | {finding.severity} | {finding.code} | {path}")
+            if len(hero.integrity.findings)>200:lines.append("Additional validation findings retained")
+            for collision in hero.integrity.request.destinations.collisions[:200]:
+                lines.append(f"Destination collision | {collision.status} | {' / '.join(collision.paths)}")
+            if len(hero.integrity.request.destinations.collisions)>200:lines.append("Additional destination collisions retained")
+        for conflict in pack.cross_hero_conflicts[:200]:
+            lines.append(f"Cross-hero collision | {conflict.code} | {conflict.path}")
+        if len(pack.cross_hero_conflicts)>200:lines.append("Additional cross-hero collisions retained")
+        lines.append(f"Metadata generation | {metadata.status}")
+        for item in metadata.requirements:
+            lines.append(f"{item.filename} | {item.purpose} | {item.status}")
+        lines.append("Reference output formats (not materialized): "+", ".join(pack.reference_formats))
+        lines.extend(("",f"Artifact review preview | {artifacts.status}",
+            f"Manifest preview | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
+            f"Review log | {'IN_MEMORY_ONLY' if artifacts.log_preview is not None else 'UNAVAILABLE'} | {artifacts.event_count} review events",
+            "Prior pack comparison | UNAVAILABLE: no bound prior inventory provider",
+            "Actual file operations / staging / commit / Export / game recognition: NOT_RUN",
+            " / ".join(artifacts.blockers)))
+        self.pack_info.setPlainText("\n".join(lines))
 
     def clear_preview_result(self,message):
         self.preview_result=None
