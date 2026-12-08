@@ -91,3 +91,93 @@ def test_export_review_candidate_destination_and_stale_index(scenario):
     assert "candidate.context.index:FAIL" in result.blockers
     assert not result.export_allowed
     assert not store.maintenance_blocked(pointer.ref.workspace_id)
+
+from dd_viewer.shared.contracts.context import ApprovalRef
+from dd_viewer.shared.models.export_replacement import (
+    OutputFileStamp, PriorOutputObservation, BackupObservation,
+    review_replacement, inspect_replacement_approval, review_backup,
+)
+
+
+def replacement_fixture(scenario):
+    store,index,pointer,req,ctx,service,f=scenario
+    review=service.preview(req,ctx)
+    context=replace(ctx,capability="export.replace",operation_id=uuid4())
+    stamp=OutputFileStamp("old/body.png",Fingerprint("a"*64),100)
+    prior=PriorOutputObservation(uuid4(),req.destination,"OBSERVED_MANAGED",(stamp,),
+        uuid4(),pointer.ref.workspace_id)
+    proposal=review_replacement(review,prior,context)
+    approval=ApprovalRef("synthetic-not-a-token","export.replace",context.operation_id,
+        prior.output_id,pointer.ref.revision,proposal.fingerprint,context,
+        prior.destination.fingerprint,"EXACT_PRIOR_OUTPUT")
+    return review,context,prior,proposal,approval,stamp
+
+
+def test_replacement_distinguishes_absence_unknown_and_unrelated(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    assert proposal.status=="REPLACEMENT_REVIEW_REQUIRED" and not proposal.replacement_allowed
+    for state,expected in (("UNKNOWN","REPLACEMENT_BLOCKED"),
+            ("OBSERVED_ABSENT","NEW_OUTPUT_CANDIDATE_ONLY"),("OBSERVED_UNMANAGED","REPLACEMENT_BLOCKED")):
+        p=PriorOutputObservation(uuid4(),prior.destination,state)
+        result=review_replacement(review,p,context)
+        assert result.status==expected and not result.replacement_allowed
+        assert inspect_replacement_approval(result,current_review=review,current_prior=p,context=context)=="NOT_ELIGIBLE"
+    assert review_replacement(review,replace(prior,workspace_id=uuid4()),context).status=="REPLACEMENT_BLOCKED"
+    with pytest.raises(ValueError):
+        review_replacement(review,replace(prior,destination=replace(prior.destination,revision=1)),context)
+    with pytest.raises(ValueError):
+        replace(prior,files=(stamp,replace(stamp,path="OLD/body.png")))
+
+
+def test_replacement_approval_binds_exact_target_revision_and_context(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    def check(a=None,p=prior):
+        return inspect_replacement_approval(proposal,current_review=review,current_prior=p,context=context,approval=a)
+    assert check()=="APPROVAL_REQUIRED"
+    assert check(approval)=="BINDING_MATCH_TOKEN_UNVERIFIED" and not proposal.replacement_allowed
+    for a in (replace(approval,target_id=uuid4()),replace(approval,expected_revision=1),
+            replace(approval,plan_fingerprint=Fingerprint("b"*64)),
+            replace(approval,destination_fingerprint=Fingerprint("b"*64)),
+            replace(approval,overwrite_scope="ALL")):
+        assert check(a)=="APPROVAL_BINDING_MISMATCH"
+    with pytest.raises(ValueError):
+        check(approval,replace(prior,files=(replace(stamp,byte_count=101),)))
+    with pytest.raises(ValueError):
+        inspect_replacement_approval(proposal,current_review=review,current_prior=prior,
+            context=replace(context,session_id=uuid4()),approval=approval)
+
+
+def test_backup_review_compares_entire_observed_prior_not_new_selection(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    backup=BackupObservation(uuid4(),ExportDestinationCandidate(uuid4(),0,"Backup"),prior.fingerprint,(stamp,))
+    def check(b):
+        return review_backup(proposal,b,current_review=review,current_prior=prior,context=context,
+            expected_backup_fingerprint=b.fingerprint if b else None)
+    assert check(None).status=="UNAVAILABLE"
+    match=check(backup)
+    assert match.status=="OBSERVATIONS_MATCH_ONLY" and not match.backup_created and not match.replacement_allowed
+    assert "BACKUP_DURABILITY_UNVERIFIED" in match.blockers
+    assert check(replace(backup,files=())).missing==(stamp.path,)
+    changed=replace(stamp,fingerprint=Fingerprint("b"*64))
+    extra=OutputFileStamp("extra.png",None,None)
+    result=check(replace(backup,files=(changed,extra)))
+    assert result.mismatched==(stamp.path,) and result.unexpected==("extra.png",)
+    assert check(replace(backup,files=(replace(stamp,fingerprint=None),))).unknown==(stamp.path,)
+    assert check(replace(backup,files=(replace(stamp,byte_count=99),))).mismatched==(stamp.path,)
+    assert check(replace(backup,files=(replace(stamp,path="OLD/body.png"),))).missing==(stamp.path,)
+
+
+def test_backup_rejects_stale_evidence_and_self_backup(scenario):
+    review,context,prior,proposal,approval,stamp=replacement_fixture(scenario)
+    backup=BackupObservation(uuid4(),ExportDestinationCandidate(uuid4(),0,"Backup"),prior.fingerprint,(stamp,))
+    def check(b,expected=None):
+        return review_backup(proposal,b,current_review=review,current_prior=prior,context=context,
+            expected_backup_fingerprint=expected or b.fingerprint)
+    with pytest.raises(ValueError):
+        check(replace(backup,prior_fingerprint=Fingerprint("b"*64)))
+    with pytest.raises(ValueError):
+        check(replace(backup,files=()),backup.fingerprint)
+    with pytest.raises(ValueError):
+        check(replace(backup,location=replace(prior.destination,folder=prior.destination.folder.upper())))
+    with pytest.raises(ValueError):
+        check(replace(backup,backup_id=prior.output_id))
