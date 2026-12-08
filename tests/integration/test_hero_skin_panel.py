@@ -81,7 +81,25 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.pack_preparation.staging_allowed
         assert panel.file_plan_review is not None and all(r.decision=="UNDECIDED" for r in panel.file_plan_review.rows)
         assert panel.metadata_review is not None and not panel.metadata_review.generation_allowed
-        assert "No explicit decision provider" in panel.pack_info.toPlainText()
+        assert "Explicit session requests: 0" in panel.pack_info.toPlainText()
+        assert panel.pack_claims.count()==len(panel.pack_preparation.claims)>0
+        assert not panel.pack_copy.isEnabled() and not panel.pack_omit.isEnabled()
+        panel.pack_reason.setText("Synthetic omission request")
+        assert panel.pack_omit.isEnabled() and not panel.pack_copy.isEnabled()
+        panel.pack_omit.click()
+        assert len(panel.file_plan_review.decisions)==1
+        assert panel.file_plan_review.decisions[0].mode=="OMIT"
+        assert "Synthetic omission request" in panel.pack_info.toPlainText()
+        assert not panel.artifact_preview.materialized and not panel.build_pack.isEnabled()
+        assert panel.pack_reset.isEnabled()
+        panel.pack_reset.click()
+        assert panel.file_plan_review.decisions==()
+        panel.pack_omit.click()
+        assert len(panel.file_plan_review.decisions)==1
+        panel.pack_name.setText("Renamed example pack")
+        assert panel.file_plan_review.decisions==() and not panel.pack_reason.text()
+        assert not panel.pack_reset.isEnabled()
+        panel.pack_name.setText("Example pack")
         assert "Required resource coverage | supplied targets only" in panel.pack_info.toPlainText()
         assert "Validation detail |" in panel.pack_info.toPlainText()
         assert "independent A14 NOT_RUN" in panel.pack_info.toPlainText()
@@ -270,6 +288,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
         assert panel.file_plan_review is None and panel.metadata_review is None and panel.artifact_preview is None
         assert panel.pack_preparation is None and not panel.pack_info.toPlainText() and not panel.build_pack.isEnabled()
+        assert panel.pack_claims.count()==0 and not panel.pack_copy.isEnabled() and not panel.pack_omit.isEnabled() and not panel.pack_reset.isEnabled()
         assert panel.merge_plan is None and panel.destination_inspection is None and panel.integrity_inspection is None and panel.reference_inspection is None and not panel.plan_info.toPlainText()
         panel.scan.click()
         drain()

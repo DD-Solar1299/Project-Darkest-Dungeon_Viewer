@@ -17,7 +17,7 @@ from dd_viewer.shared.models.skin_merge_plan import HeroPlanInput,project_hero_m
 from dd_viewer.shared.models.skin_integrity import make_integrity_request,inspect_integrity
 from dd_viewer.shared.models.skin_reference_changes import inspect_reference_changes
 from dd_viewer.shared.models.skin_pack_preparation import prepare_pack,HeroBuildEvidence
-from dd_viewer.shared.models.skin_pack_file_plan import review_file_plan,review_metadata_generation
+from dd_viewer.shared.models.skin_pack_file_plan import FileDecision,review_file_plan,review_metadata_generation
 from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
@@ -189,6 +189,27 @@ class HeroSkinPanel(QWidget):
         self.pack_name=QLineEdit()
         self.pack_name.setMaxLength(257)
         pack_layout.addWidget(self.pack_name)
+        pack_layout.addWidget(QLabel("File operation requests — review only"))
+        self.pack_claims=QComboBox()
+        pack_layout.addWidget(self.pack_claims)
+        self.pack_reason=QLineEdit()
+        self.pack_reason.setPlaceholderText("Explicit request reason")
+        self.pack_reason.setMaxLength(512)
+        pack_layout.addWidget(self.pack_reason)
+        actions=QHBoxLayout()
+        self.pack_copy=QPushButton("Request unchanged copy")
+        self.pack_omit=QPushButton("Request omission")
+        self.pack_reset=QPushButton("Clear selected request")
+        for w in (self.pack_copy,self.pack_omit,self.pack_reset):actions.addWidget(w)
+        pack_layout.addLayout(actions)
+        self.pack_decision_notice=QLabel()
+        self.pack_decision_notice.setWordWrap(True)
+        pack_layout.addWidget(self.pack_decision_notice)
+        self.pack_claims.currentIndexChanged.connect(self.update_pack_request_buttons)
+        self.pack_reason.textChanged.connect(self.update_pack_request_buttons)
+        self.pack_copy.clicked.connect(lambda:self.edit_pack_request("COPY_UNCHANGED"))
+        self.pack_omit.clicked.connect(lambda:self.edit_pack_request("OMIT"))
+        self.pack_reset.clicked.connect(lambda:self.edit_pack_request("CLEAR"))
         self.pack_info=QPlainTextEdit()
         self.pack_info.setReadOnly(True)
         pack_layout.addWidget(self.pack_info)
@@ -295,11 +316,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
         self.merge_intents=()
@@ -609,11 +626,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.resource_inspection=None
         self.resource_info.clear()
@@ -672,11 +685,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         self.merge_review=None
         self.merge_review_info.clear()
@@ -708,11 +717,7 @@ class HeroSkinPanel(QWidget):
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
-        self.pack_preparation=None
-        self.file_plan_review=None
-        self.metadata_review=None
-        self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_pack_review()
         self.plan_info.clear()
         if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
             return
@@ -778,12 +783,58 @@ class HeroSkinPanel(QWidget):
         self.plan_info.setPlainText("\n".join(lines))
         self.refresh_pack_preparation()
 
-    def refresh_pack_preparation(self,*_):
+    def clear_pack_review(self):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
         self.artifact_preview=None
         self.pack_info.clear()
+        self.pack_claims.blockSignals(True)
+        self.pack_claims.clear()
+        self.pack_claims.blockSignals(False)
+        self.pack_reason.clear()
+        self.pack_decision_notice.clear()
+        self.update_pack_request_buttons()
+
+    def update_pack_request_buttons(self,*_):
+        if not hasattr(self,"pack_reset"):return
+        ready=(self.active and self.task_id is None and self.bridge.accepting
+               and self.file_plan_review is not None and self.pack_preparation is not None)
+        claim=self.pack_claims.currentData()
+        current=ready and claim is not None and claim in self.pack_preparation.claims
+        reason=self.pack_reason.text()
+        valid_reason=bool(reason.strip()) and not any(ord(ch)<32 for ch in reason)
+        row=claim.observation if current else None
+        mapped=bool(row and row.path is not None and row.status in ("HYPOTHETICAL_DESTINATION","FX_TENTATIVE_TOP"))
+        self.pack_claims.setEnabled(ready and self.pack_claims.count()>0)
+        self.pack_reason.setEnabled(current)
+        self.pack_copy.setEnabled(current and valid_reason and mapped)
+        self.pack_omit.setEnabled(current and valid_reason)
+        self.pack_reset.setEnabled(current and any(d.claim==claim for d in self.file_plan_review.decisions))
+
+    def edit_pack_request(self,mode):
+        self.update_pack_request_buttons()
+        controls={"COPY_UNCHANGED":self.pack_copy,"OMIT":self.pack_omit,"CLEAR":self.pack_reset}
+        if mode not in controls or not controls[mode].isEnabled():return
+        claim=self.pack_claims.currentData()
+        decisions=tuple(d for d in self.file_plan_review.decisions if d.claim!=claim)
+        if mode!="CLEAR":decisions+=(FileDecision(claim,mode,self.pack_reason.text()),)
+        try:
+            file_plan=review_file_plan(self.pack_preparation,decisions)
+            metadata=review_metadata_generation(file_plan)
+            artifacts=prepare_artifact_preview(metadata)
+        except (ValueError,TypeError):
+            self.pack_decision_notice.setText("Request rejected: current claim or reason is not eligible. Previous review retained.")
+            return
+        self.file_plan_review=file_plan
+        self.metadata_review=metadata
+        self.artifact_preview=artifacts
+        self.pack_decision_notice.setText("Review request updated; no files changed.")
+        self.present_pack_review()
+        self.update_pack_request_buttons()
+
+    def refresh_pack_preparation(self,*_):
+        self.clear_pack_review()
         if self.merge_plan is None or self.integrity_inspection is None:return
         try:
             pack=prepare_pack(self.pack_name.text(),(self.merge_plan.inputs,),
@@ -798,6 +849,19 @@ class HeroSkinPanel(QWidget):
         self.file_plan_review=file_plan
         self.metadata_review=metadata
         self.artifact_preview=artifacts
+        self.pack_claims.blockSignals(True)
+        for claim in pack.claims:
+            row=claim.observation
+            self.pack_claims.addItem(f"{row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}",claim)
+        self.pack_claims.blockSignals(False)
+        self.present_pack_review()
+        self.update_pack_request_buttons()
+
+    def present_pack_review(self):
+        pack=self.pack_preparation
+        file_plan=self.file_plan_review
+        metadata=self.metadata_review
+        artifacts=self.artifact_preview
         lines=[f"Pack name | {pack.name.status}","Current hero only; no Workspace binding or final copy list.",
             f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
         for review in pack.heroes:
@@ -814,10 +878,10 @@ class HeroSkinPanel(QWidget):
             lines.append(f"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
         if len(pack.claims)>200:lines.append("Additional claims retained")
         lines.extend(("",f"File operation review | {file_plan.status} | {len(file_plan.rows)} observations",
-            "No explicit decision provider: no copy requests inferred.",
+            f"Explicit session requests: {len(file_plan.decisions)}; no copy requests inferred. Context changes clear requests.",
             " / ".join(file_plan.blockers)))
         for row in file_plan.rows[:200]:
-            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status}")
+            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
         if len(file_plan.rows)>200:lines.append("Additional file decisions retained")
         lines.append("Required resource coverage | supplied targets only; final required set UNVERIFIED")
         for row in file_plan.required_coverage[:200]:
@@ -955,4 +1019,5 @@ class HeroSkinPanel(QWidget):
             self.restore_candidate.setEnabled(valid_review and any(i.candidate==target for i in self.merge_intents))
             self.force_ack.setEnabled(valid_review)
             self.force_candidate.setEnabled(valid_review and self.force_ack.isChecked())
+        self.update_pack_request_buttons()
         self.merge.setEnabled(False)
