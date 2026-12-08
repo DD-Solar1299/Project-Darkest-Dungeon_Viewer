@@ -429,6 +429,13 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         p=run(ReadCommand(R.PREVIEW,path=str(source),source_type=SourceType.LOCAL_MOD)).data
         ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
         assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+        from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation
+        def copy(intent):return run(ReadCommand(R.WORKSPACE,workspace=intent))
+        listed=copy(CopyIntent(CopyOperation.LIST)).data
+        item=next(s for s in listed.sources if s.path=="heroes/alpha/alpha.info.darkest")
+        proposed=copy(CopyIntent(CopyOperation.PREVIEW,selections=(item.selection_id,))).data
+        applied=copy(CopyIntent(CopyOperation.APPLY,plan_id=proposed.plan_id,confirmed=True)).data
+        assert applied.outcome=="STAGED" and len(applied.drafts)==1
         return session
     app=QApplication.instance() or QApplication([])
     bridge=TaskBridge(factory)
@@ -468,6 +475,10 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         assert selected_ids
         panel.config_list.click()
         drain()
+        assert len(panel.config_view.workspace_targets)==1 and panel.config_targets.count()==2
+        target=panel.config_view.workspace_targets[0]
+        panel.config_targets.setCurrentIndex(1)
+        assert panel.config_targets.currentData()==target
         panel.config_save.click()
         drain()
         assert panel.config_view.status=="SAVE_PREVIEW_ONLY"
@@ -476,6 +487,8 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         drain()
         assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
         saved=panel.config_view.selected
+        assert saved.workspace_id==target.workspace_id and saved.generation==target.generation+1
+        assert not panel.config_view.workspace_targets
         # Invalidate the current UI with independent worker work; the
         # Workspace owner still holds the explicitly applied volatile draft.
         bridge.submit(ReadCommand(R.LIST))
@@ -502,6 +515,7 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         assert "Included heroes | 1" in panel.pack_info.toPlainText()
         assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
         assert not panel.config_view.durable_saved and original.read_bytes()==image
+        assert (folder/"alpha.info.darkest").read_text(encoding="utf-8")=="id_index: .index 0"
         # Missing selection never becomes a new-draft selection by relisting.
         panel.config_targets.setCurrentIndex(-1)
         panel.config_list.click()

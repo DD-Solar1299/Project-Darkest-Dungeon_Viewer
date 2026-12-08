@@ -31,9 +31,25 @@ class SkinPlanRow:
             raise ValueError("invalid configuration row text")
 
 @dataclass(frozen=True,slots=True)
+class SkinPlanWorkspaceRow:
+    """Exact existing uncommitted Workspace without a configuration namespace."""
+    workspace_id: UUID
+    generation: int
+    fingerprint: Fingerprint
+    original_copy_count: int
+
+    def __post_init__(self):
+        require_uuid(self.workspace_id,"workspace_id")
+        require_revision(self.generation,"draft generation")
+        require_revision(self.original_copy_count,"original copy count")
+        if not isinstance(self.fingerprint,Fingerprint) or not self.original_copy_count:
+            raise ValueError("exact existing copy draft required")
+
+
+@dataclass(frozen=True,slots=True)
 class SkinPlanIntent:
     operation: str
-    target: SkinPlanRow|None=None
+    target: SkinPlanRow|SkinPlanWorkspaceRow|None=None
     pack_name: str|None=None
     inputs: tuple[HeroPlanInput,...]=()
     preview_id: UUID|None=None
@@ -42,7 +58,7 @@ class SkinPlanIntent:
     def __post_init__(self):
         if self.operation not in ("LIST","PREVIEW_SAVE","APPLY_SAVE","LOAD","CANCEL") or type(self.confirmed) is not bool:
             raise ValueError("typed skin plan intent required")
-        if self.target is not None and not isinstance(self.target,SkinPlanRow):
+        if self.target is not None and not isinstance(self.target,(SkinPlanRow,SkinPlanWorkspaceRow)):
             raise TypeError("exact target row required")
         if self.operation=="PREVIEW_SAVE":
             if (type(self.pack_name) is not str or not self.pack_name.strip() or len(self.pack_name)>256
@@ -55,7 +71,7 @@ class SkinPlanIntent:
             require_uuid(self.preview_id,"preview_id")
         elif self.preview_id is not None:
             raise ValueError("unexpected preview identity")
-        if self.operation=="LOAD" and self.target is None:
+        if self.operation=="LOAD" and not isinstance(self.target,SkinPlanRow):
             raise ValueError("exact load target required")
         if self.operation not in ("LOAD","PREVIEW_SAVE") and self.target is not None:
             raise ValueError("unexpected target")
@@ -71,6 +87,7 @@ class SkinPlanView:
     preview_id: UUID|None=None
     config: SkinConfig|None=None
     restored: RestoreProjection|None=None
+    workspace_targets: tuple[SkinPlanWorkspaceRow,...]=()
 
     @property
     def durable_saved(self):return False

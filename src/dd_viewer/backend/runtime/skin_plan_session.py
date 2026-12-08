@@ -5,7 +5,7 @@ by the same read session; no caller-supplied validation or OS authority.
 """
 from dataclasses import replace
 from uuid import UUID,uuid4
-from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent,SkinPlanRow,SkinPlanView
+from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent,SkinPlanRow,SkinPlanView,SkinPlanWorkspaceRow
 from dd_viewer.shared.models.skin_config import (capture_skin_config,decode_config,config_path,
     prepare_config_file,prepare_load)
 from dd_viewer.shared.models.skin_config_restore import project_restored_intents
@@ -42,8 +42,24 @@ class SkinPlanDraftSession:
                     d.workspace_id in self._editors))
         return tuple(rows)
 
+    def workspace_targets(self):
+        # Existing ordinary drafts only. An open editor owns its snapshot;
+        # do not bypass it. A reserved namespace collision is not an empty slot.
+        return tuple(SkinPlanWorkspaceRow(d.workspace_id,d.generation,d.fingerprint,
+            sum(f.origin is not None for f in d.files))
+            for d in self._drafts.values()
+            if d.base_ref is None and d.workspace_id not in self._editors
+            and any(f.origin is not None for f in d.files)
+            and not any(f.path.casefold().split("/")[0]=="skin-plans" for f in d.files))
+
+    def _workspace_target(self,row):
+        if row not in self.workspace_targets():
+            raise ValueError("unknown, occupied, editing or stale Workspace target")
+        return self._drafts[row.workspace_id]
+
     def _view(self,status,**kw):
-        return SkinPlanView(self.rows(),self._revision(),status,**kw)
+        return SkinPlanView(self.rows(),self._revision(),status,
+            workspace_targets=self.workspace_targets(),**kw)
 
     def _target(self,row):
         if row not in self.rows() or row.editing_opened or row.read_status!="PARSED_RECHECK_REQUIRED":
@@ -86,6 +102,9 @@ class SkinPlanDraftSession:
             if intent.target is None:
                 before=new_draft(uuid4())
                 pid,fid,old=uuid4(),uuid4(),None
+            elif isinstance(intent.target,SkinPlanWorkspaceRow):
+                before=self._workspace_target(intent.target)
+                pid,fid,old=uuid4(),uuid4(),None
             else:
                 before,f,_=self._target(intent.target)
                 pid,fid,old=intent.target.plan_id,f.file_id,f.fingerprint
@@ -105,8 +124,12 @@ class SkinPlanDraftSession:
             if self._clock()>expires or self._check_inputs(request,scan,cancelled)!=rev:
                 raise ValueError("expired or stale preview")
             new=request.target is None
-            if (new and before.workspace_id in self._drafts or not new and self._target(request.target)[0]!=before):
-                raise ValueError("target draft changed")
+            if new:
+                if before.workspace_id in self._drafts:raise ValueError("target draft changed")
+            else:
+                latest=(self._workspace_target(request.target) if isinstance(request.target,SkinPlanWorkspaceRow)
+                    else self._target(request.target)[0])
+                if latest!=before:raise ValueError("target draft changed")
             self._budget(before,after,new)
             if cancelled() or self._revision()!=rev or self._clock()>expires:
                 raise ValueError("cancelled, expired or stale preview")
@@ -119,7 +142,9 @@ class SkinPlanDraftSession:
                 file.fingerprint,doc.pack_name,doc.schema_version,"PARSED_RECHECK_REQUIRED",len(doc.heroes))
             rows=tuple(replace(r,generation=after.generation) if r.workspace_id==after.workspace_id else r
                 for r in self.rows() if (r.workspace_id,r.plan_id)!=(row.workspace_id,row.plan_id))+(row,)
-            result=SkinPlanView(rows,rev,"VOLATILE_DRAFT_UPDATED",selected=row,config=doc)
+            targets=tuple(t for t in self.workspace_targets() if t.workspace_id!=after.workspace_id)
+            result=SkinPlanView(rows,rev,"VOLATILE_DRAFT_UPDATED",selected=row,config=doc,
+                workspace_targets=targets)
             if cancelled() or self._revision()!=rev or self._clock()>expires:
                 raise ValueError("cancelled, expired or stale preview")
             self._drafts[after.workspace_id]=after

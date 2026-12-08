@@ -287,7 +287,10 @@ class WorkspaceCopySession:
         self._guard()
         if self._pending is not None:
             raise ValueError("cancel copy preview first")
-        return self._skin_plans.execute(intent,scan=scan,cancelled=cancelled)
+        result=self._skin_plans.execute(intent,scan=scan,cancelled=cancelled)
+        if result.status=="VOLATILE_DRAFT_UPDATED":
+            self._targets=() # previous copy/editor target generation is obsolete
+        return result
 
     def execute(self,intent,*,scopes,revalidate,cancelled):
         self._guard()

@@ -21,7 +21,7 @@ from dd_viewer.shared.models.skin_pack_file_plan import FileDecision,review_file
 from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_pack_session import PackSession
-from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent,SkinPlanView
+from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent,SkinPlanView,SkinPlanRow,SkinPlanWorkspaceRow
 from dd_viewer.shared.models.skin_config import capture_skin_config,config_dirty
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -1138,12 +1138,13 @@ class HeroSkinPanel(QWidget):
         if not hasattr(self,"config_apply") or not hasattr(self,"pack_name"):return
         ready=self.active and self.task_id is None and self.bridge.accepting
         row=self.config_targets.currentData()
-        valid=row is not None and row.read_status=="PARSED_RECHECK_REQUIRED" and not row.editing_opened
+        valid=isinstance(row,SkinPlanRow) and row.read_status=="PARSED_RECHECK_REQUIRED" and not row.editing_opened
+        attach=isinstance(row,SkinPlanWorkspaceRow)
         inputs=self.config_inputs()
         self.config_targets.setEnabled(ready)
         self.pack_name.setEnabled(ready)
         self.config_list.setEnabled(ready)
-        self.config_save.setEnabled(ready and self.config_targets.currentIndex()>=0 and bool(inputs) and bool(self.pack_name.text().strip()) and (row is None or valid))
+        self.config_save.setEnabled(ready and self.config_targets.currentIndex()>=0 and bool(inputs) and bool(self.pack_name.text().strip()) and (row is None or valid or attach))
         self.config_apply.setEnabled(ready and self.config_preview is not None
             and self.config_preview_binding==self.config_binding() and self.config_confirm.isChecked())
         self.config_load.setEnabled(ready and valid and self.config_confirm.isChecked())
@@ -1152,7 +1153,7 @@ class HeroSkinPanel(QWidget):
         # exact known volatile baseline, not an arbitrary selected row.
         baseline=self.config_baseline
         dirty="UNKNOWN"
-        if baseline is not None and inputs and row is not None and row==self.config_baseline_row:
+        if baseline is not None and inputs and isinstance(row,SkinPlanRow) and row==self.config_baseline_row:
             try:
                 current=capture_skin_config(baseline.workspace_id,baseline.plan_id,None,row.generation,self.pack_name.text(),inputs)
                 dirty="YES" if config_dirty(current,baseline) else "NO (volatile only)"
@@ -1219,6 +1220,8 @@ class HeroSkinPanel(QWidget):
         self.config_targets.addItem("New volatile configuration draft",None)
         for row in view.rows:
             self.config_targets.addItem(f"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}",row)
+        for target in view.workspace_targets:
+            self.config_targets.addItem(f"Attach to existing Workspace | {target.workspace_id} | g{target.generation} | {target.original_copy_count} original copies",target)
         chosen=view.selected or previous
         # QVariant comparison of arbitrary Python dataclasses is not reliable.
         # Match the complete typed row in Python, never silently choose New.
@@ -1231,6 +1234,8 @@ class HeroSkinPanel(QWidget):
             f"Configuration format: v{view.config.schema_version}" if view.config else "Configuration format: v1"]
         if view.config is not None:
             lines.append(f"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes")
+            if view.status=="SAVE_PREVIEW_ONLY" and isinstance(request.target,SkinPlanWorkspaceRow):
+                lines.append(f"Attach configuration to {request.target.workspace_id} | g{request.target.generation} | {request.target.original_copy_count} existing original copies preserved")
         if view.restored is not None:
             lines.extend(f"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}" for f in view.restored.review.findings)
             lines.extend(view.restored.blockers)

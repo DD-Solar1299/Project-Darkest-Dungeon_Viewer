@@ -288,3 +288,61 @@ def test_worker_config_expiry_after_rescan_and_lineage_guard():
     drafts[d.workspace_id]=replace(d,files=(replace(f,content=encode_config(malformed)),))
     assert service.rows()[0].read_status=="WORKSPACE_CONTEXT_MISMATCH"
     with pytest.raises(ValueError):run(SkinPlanIntent("LOAD",target=service.rows()[0],confirmed=True))
+
+
+def test_attach_config_to_existing_copy_draft_preserves_every_file_and_identity():
+    from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+    from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+    from dd_viewer.shared.models.workspace import WorkspaceOrigin,WorkspaceFile
+    inp=fixture()
+    source=inp.report.sources[0].source
+    origin=WorkspaceOrigin(source,inp.selected[0].files[0].ref)
+    copied=WorkspaceFile(uuid4(),"heroes/alpha/alpha.info.darkest",b"existing draft bytes",origin)
+    draft=WorkspaceDraft(uuid4(),None,None,4,(copied,))
+    drafts={draft.workspace_id:draft}
+    service=SkinPlanDraftSession(drafts,{},revision=lambda:9,clock=lambda:1,max_drafts=1,max_bytes=8*1024*1024,ttl=10)
+    def run(intent):return service.execute(intent,scan=lambda *_:inp.report,cancelled=lambda:False)
+    target=run(SkinPlanIntent("LIST")).workspace_targets[0]
+    assert target.fingerprint==draft.fingerprint and target.original_copy_count==1
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=target,pack_name="Attached",inputs=(inp,)))
+    assert drafts[draft.workspace_id]==draft and p.config.workspace_id==draft.workspace_id
+    saved=run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    after=drafts[draft.workspace_id]
+    assert len(drafts)==1 and after.generation==5 and len(after.files)==2
+    assert next(f for f in after.files if f.file_id==copied.file_id)==copied
+    assert saved.selected.workspace_id==draft.workspace_id and not saved.workspace_targets
+    assert run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True)).restored.draft is not None
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=saved.selected,pack_name="Updated",inputs=(inp,)))
+    saved=run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    assert next(f for f in drafts[draft.workspace_id].files if f.file_id==copied.file_id)==copied
+    assert saved.selected.generation==6 and not saved.durable_saved and not saved.export_allowed
+    with pytest.raises(ValueError):run(SkinPlanIntent("PREVIEW_SAVE",target=target,pack_name="Duplicate",inputs=(inp,)))
+
+
+def test_attach_config_rejects_stale_open_and_reserved_namespace_targets():
+    from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+    from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+    from dd_viewer.shared.models.workspace import WorkspaceOrigin,WorkspaceFile
+    inp=fixture()
+    origin=WorkspaceOrigin(inp.report.sources[0].source,inp.selected[0].files[0].ref)
+    copied=WorkspaceFile(uuid4(),"existing.txt",b"copy",origin)
+    draft=WorkspaceDraft(uuid4(),None,None,1,(copied,))
+    drafts={draft.workspace_id:draft}
+    editors={}
+    service=SkinPlanDraftSession(drafts,editors,revision=lambda:9,clock=lambda:1,max_drafts=2,max_bytes=8*1024*1024,ttl=10)
+    def run(intent):return service.execute(intent,scan=lambda *_:inp.report,cancelled=lambda:False)
+    target=run(SkinPlanIntent("LIST")).workspace_targets[0]
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=target,pack_name="Attach",inputs=(inp,)))
+    changed=replace(draft,files=(replace(copied,content=b"changed"),))
+    drafts[draft.workspace_id]=changed
+    with pytest.raises(ValueError):run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    assert drafts[draft.workspace_id]==changed
+    drafts[draft.workspace_id]=draft
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=target,pack_name="Attach",inputs=(inp,)))
+    editors[draft.workspace_id]=object()
+    with pytest.raises(ValueError):run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    assert drafts[draft.workspace_id]==draft and not service.workspace_targets()
+    editors.clear()
+    drafts[draft.workspace_id]=replace(draft,files=(copied,WorkspaceFile(uuid4(),"Skin-Plans/foreign.json",b"foreign")))
+    assert not service.workspace_targets()
+    with pytest.raises(ValueError):run(SkinPlanIntent("PREVIEW_SAVE",target=target,pack_name="Attach",inputs=(inp,)))
