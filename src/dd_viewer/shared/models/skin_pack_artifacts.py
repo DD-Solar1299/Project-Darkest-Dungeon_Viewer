@@ -75,7 +75,12 @@ def prepare_artifact_preview(metadata):
     events=[]
     def event(kind,**fields):
         events.append({"sequence":len(events)+1,"kind":kind,**fields})
-    event("PREPARATION",status=pack.status,context=context)
+    event("PREPARATION",status=pack.status,context=context,
+        pack_name_status=pack.name.status,pack_name_issues=pack.name.issues)
+    for conflict in pack.cross_hero_conflicts:
+        event("CROSS_HERO_COLLISION",code=conflict.code,path=conflict.path,
+            claims=[{"hero_id":str(c.hero_id),"file":_file(c.observation.source,c.observation.resource.ref),
+                     "destination":c.observation.path} for c in conflict.claims])
     for row in plan.rows:
         claim=row.claim
         obs=claim.observation
@@ -87,6 +92,9 @@ def prepare_artifact_preview(metadata):
         event("REQUIRED_COVERAGE",hero_id=str(row.hero_id),target=_target(row.target),status=row.status)
     for hero in pack.heroes:
         uid=str(hero.draft.hero_ref.record_id)
+        for collision in hero.integrity.request.destinations.collisions:
+            event("DESTINATION_COLLISION",hero_id=uid,code=collision.status,paths=collision.paths,
+                claims=[{"file":_file(c.source,c.resource.ref),"destination":c.path} for c in collision.claims])
         for row in hero.integrity.rows:
             event("INTEGRITY_OBSERVATION",hero_id=uid,target=_target(row.target),existence=row.existence,
                 readability=row.readability,digest_status=row.digest,path_safety=row.path_safety,

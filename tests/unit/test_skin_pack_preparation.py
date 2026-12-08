@@ -362,3 +362,50 @@ def test_prior_comparison_rejects_changed_inventory_context_and_scope():
         compare_prior_pack(replace(review, blockers=()), prior,
             expected_prior_fingerprint=prior.fingerprint,
             current_workspace=workspace, current_index_revision=rev)
+
+
+def test_pack_audit_conflicted_required_copy_excluded_from_staging():
+    # Reuse the known cross-hero collision pattern with a required slot target
+    # on both heroes, neither allowed to count as eligible coverage.
+    from dd_viewer.shared.models.skin_integrity import IntegrityTarget
+    def setup(name):
+        inp=fixture(name)
+        candidate=inp.selected[0]
+        policy=SlotPolicy(inp.report.hero_ref,9,("A","B"),(),(),"pack_",("A","B"),("synthetic",),"VERIFIED")
+        manual=start_manual(project_palette(inp.report,inp.selected,policy=policy),(SlotIntent(candidate,9,"B"),),full_scope=True)
+        inp=replace(inp,manual=manual)
+        draft=project_hero_merge(inp)
+        rule=DestinationRule(draft,"heroes/output","pack_",("synthetic",),True)
+        slot=next(o for o in draft.observations if o.scope=="SLOT" and o.resource.ref.path.endswith("/body.png"))
+        req=make_integrity_request(draft,rule=rule,required=(IntegrityTarget(slot.source,slot.resource.ref,True),))
+        return inp,HeroBuildEvidence(req)
+    a,ae=setup("alpha")
+    b,be=setup("beta")
+    workspace=WorkspaceDraft(uuid4(),None,None,0,())
+    config=capture_skin_config(workspace.workspace_id,uuid4(),None,0,"Pack",(a,b))
+    pack=prepare_pack("Pack",(a,b),workspace=workspace,config=config,evidence=(ae,be))
+    claims=tuple(c for c in pack.claims if c.observation.scope=="SLOT" and c.observation.resource.ref.path.endswith("/body.png"))
+    assert len(claims)==2
+    plan=review_file_plan(pack,tuple(FileDecision(c,"COPY_UNCHANGED","Synthetic collision") for c in claims))
+    assert all(r.status=="REQUIRED_COPY_DESTINATION_CONFLICT" for r in plan.required_coverage)
+    assert len(plan.required_coverage)==2
+    assert all(r.status=="COPY_DESTINATION_CONFLICT" for r in plan.rows if r.decision=="COPY_UNCHANGED")
+    preview=prepare_artifact_preview(review_metadata_generation(plan))
+    review=review_staging(preview,workspace,9)
+    assert not review.expected_copies and not review.staging_allowed
+    log=[json.loads(line) for line in preview.log_preview.splitlines()]
+    assert any(r.get("kind")=="CROSS_HERO_COLLISION" and len(r["claims"])==2 for r in log)
+    assert all(r["status"]=="REQUIRED_COPY_DESTINATION_CONFLICT" for r in log if r.get("kind")=="REQUIRED_COVERAGE")
+    assert not preview.materialized
+
+
+def test_pack_audit_log_records_name_validation_without_raw_invalid_name():
+    inp=fixture()
+    pack=prepare_pack("../private-invalid-name",(inp,))
+    preview=prepare_artifact_preview(review_metadata_generation(review_file_plan(pack)))
+    events=[json.loads(line) for line in preview.log_preview.splitlines()]
+    prep=next(r for r in events if r.get("kind")=="PREPARATION")
+    assert prep["pack_name_status"]=="INVALID"
+    assert "PACK_NAME_UNSAFE_COMPONENT" in prep["pack_name_issues"]
+    assert b"private-invalid-name" not in preview.log_preview
+    assert events[-1]["staging"]=="NOT_RUN" and not preview.staging_allowed

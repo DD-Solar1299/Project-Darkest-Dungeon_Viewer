@@ -807,11 +807,11 @@ class HeroSkinPanel(QWidget):
                 lines.append(f"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
             if len(draft.candidates)>200:lines.append("Additional candidates retained")
         for source in pack.sources[:200]:
-            lines.append(f"Source {source.source.source_id} | {source.source.source_type.value} | {source.dependency_status} | {' / '.join(source.uses)}")
+            lines.append(f"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}")
         if len(pack.sources)>200:lines.append("Additional sources retained")
         for claim in pack.claims[:200]:
             row=claim.observation
-            lines.append(f"Observed claim | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
+            lines.append(f"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
         if len(pack.claims)>200:lines.append("Additional claims retained")
         lines.extend(("",f"File operation review | {file_plan.status} | {len(file_plan.rows)} observations",
             "No explicit decision provider: no copy requests inferred.",
@@ -819,6 +819,22 @@ class HeroSkinPanel(QWidget):
         for row in file_plan.rows[:200]:
             lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status}")
         if len(file_plan.rows)>200:lines.append("Additional file decisions retained")
+        lines.append("Required resource coverage | supplied targets only; final required set UNVERIFIED")
+        for row in file_plan.required_coverage[:200]:
+            lines.append(f"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}")
+        if len(file_plan.required_coverage)>200:lines.append("Additional required coverage retained")
+        for hero in pack.heroes:
+            lines.append(f"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN")
+            for finding in hero.integrity.findings[:200]:
+                path=finding.target.file.path if finding.target else "PACK_CONTEXT"
+                lines.append(f"Validation finding | {finding.severity} | {finding.code} | {path}")
+            if len(hero.integrity.findings)>200:lines.append("Additional validation findings retained")
+            for collision in hero.integrity.request.destinations.collisions[:200]:
+                lines.append(f"Destination collision | {collision.status} | {' / '.join(collision.paths)}")
+            if len(hero.integrity.request.destinations.collisions)>200:lines.append("Additional destination collisions retained")
+        for conflict in pack.cross_hero_conflicts[:200]:
+            lines.append(f"Cross-hero collision | {conflict.code} | {conflict.path}")
+        if len(pack.cross_hero_conflicts)>200:lines.append("Additional cross-hero collisions retained")
         lines.append(f"Metadata generation | {metadata.status}")
         for item in metadata.requirements:
             lines.append(f"{item.filename} | {item.purpose} | {item.status}")

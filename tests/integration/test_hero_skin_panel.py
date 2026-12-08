@@ -82,6 +82,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.file_plan_review is not None and all(r.decision=="UNDECIDED" for r in panel.file_plan_review.rows)
         assert panel.metadata_review is not None and not panel.metadata_review.generation_allowed
         assert "No explicit decision provider" in panel.pack_info.toPlainText()
+        assert "Required resource coverage | supplied targets only" in panel.pack_info.toPlainText()
+        assert "Validation detail |" in panel.pack_info.toPlainText()
+        assert "independent A14 NOT_RUN" in panel.pack_info.toPlainText()
+        assert "Validation finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.pack_info.toPlainText()
         assert "project.xml | Custom Mod metadata reference format | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
         assert panel.artifact_preview is not None and panel.artifact_preview.manifest_preview is None
         assert panel.artifact_preview.log_preview is not None and not panel.artifact_preview.materialized

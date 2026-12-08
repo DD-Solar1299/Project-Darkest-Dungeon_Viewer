@@ -100,16 +100,25 @@ def review_file_plan(preparation,decisions=()):
             copied[row.path.casefold()].append(claim)
         if status not in blockers:blockers.append(status)
         rows.append(FileOperationReview(claim,mode,reason,origin,ref.fingerprint if origin else None,status))
-    for group in copied.values():
-        if len(group)>1:blockers.append("MULTIPLE_COPY_REQUESTS_SAME_DESTINATION")
+    # A repeated request is ambiguous even if its bytes match. Do not count
+    # it as eligible coverage or include it in the expected staging set.
+    repeated={claim for group in copied.values() if len(group)>1 for claim in group}
+    if repeated:
+        blockers.append("MULTIPLE_COPY_REQUESTS_SAME_DESTINATION")
+        rows=[FileOperationReview(r.claim,r.decision,r.reason,r.origin,r.expected_digest,
+            "COPY_DESTINATION_CONFLICT" if r.claim in repeated else r.status) for r in rows]
     if not copied:blockers.append("NO_COPY_REQUESTS")
     coverage=[]
     for h in preparation.heroes:
         uid=h.draft.hero_ref.record_id
         for target in h.integrity.request.required:
             matches=[r for r in rows if r.claim.hero_id==uid and r.claim.observation.source==target.source and r.claim.observation.resource.ref==target.file]
+            requests=[r for r in matches if r.decision=="COPY_UNCHANGED"]
             state=("REQUIRED_TARGET_NOT_MAPPED" if not matches else
-                "REQUIRED_COPY_REQUESTED_RECHECK" if any(r.decision=="COPY_UNCHANGED" for r in matches) else "REQUIRED_TARGET_WITHOUT_COPY_REQUEST")
+                "REQUIRED_COPY_DESTINATION_CONFLICT" if any(r.status=="COPY_DESTINATION_CONFLICT" for r in requests) else
+                "REQUIRED_COPY_REQUEST_AMBIGUOUS" if len(requests)>1 else
+                "REQUIRED_COPY_REQUESTED_RECHECK" if len(requests)==1 and requests[0].status=="COPY_REQUEST_REQUIRES_VALIDATION"
+                else "REQUIRED_TARGET_WITHOUT_COPY_REQUEST")
             coverage.append(RequiredCoverage(uid,target,state))
             if state!="REQUIRED_COPY_REQUESTED_RECHECK":blockers.append(state)
     return FilePlanReview(preparation,tuple(by_claim[c] for c in preparation.claims if c in by_claim),tuple(rows),tuple(coverage),tuple(dict.fromkeys(blockers)))
