@@ -222,3 +222,60 @@ def test_artifact_size_limit_does_not_return_truncated_documents(monkeypatch):
     assert preview.manifest_preview is None and preview.log_preview is None
     assert preview.manifest_fingerprint is None and preview.log_fingerprint is None
     assert "MANIFEST_PREVIEW_SIZE_LIMIT" in preview.blockers and "LOG_PREVIEW_SIZE_LIMIT" in preview.blockers
+
+from dd_viewer.shared.models.skin_pack_staging import review_staging, review_staged_copies
+from dd_viewer.shared.models.workspace import WorkspaceFile
+
+
+def bound_staging_preview():
+    pack=mapped_pack()
+    inputs=tuple(h.inputs for h in pack.draft.heroes)
+    workspace=WorkspaceDraft(uuid4(),None,None,0,())
+    config=capture_skin_config(workspace.workspace_id,uuid4(),None,0,"Pack",inputs)
+    pack=prepare_pack("Pack",inputs,config=config,workspace=workspace,evidence=pack.evidence)
+    claim=next(c for c in pack.claims if c.observation.scope=="SLOT")
+    plan=review_file_plan(pack,(FileDecision(claim,"COPY_UNCHANGED","Synthetic copy"),))
+    return prepare_artifact_preview(review_metadata_generation(plan)),workspace
+
+
+def test_staging_review_binds_exact_context_and_never_authorizes_effect():
+    preview,workspace=bound_staging_preview()
+    rev=preview.metadata.file_plan.preparation.draft.index_revision
+    review=review_staging(preview,workspace,rev)
+    assert review.review_fingerprint is not None and len(review.expected_copies)==1
+    assert review==review_staging(preview,workspace,rev)
+    assert not review.staging_allowed and not review.commit_allowed and not review.export_allowed
+    assert review.execution_status=="NOT_RUN"
+    assert "STAGING_A01_WRITE_GATE" in review.blockers
+    assert review_staging(preview,replace(workspace,generation=1),rev).review_fingerprint is None
+    assert review_staging(preview,workspace,rev+1).review_fingerprint is None
+    with pytest.raises(ValueError):
+        review_staging(replace(preview,log_preview=b"tampered"),workspace,rev)
+
+
+def test_staged_copy_review_detects_missing_unexpected_and_changed_bytes():
+    preview,workspace=bound_staging_preview()
+    rev=preview.metadata.file_plan.preparation.draft.index_revision
+    review=review_staging(preview,workspace,rev)
+    expected=review.expected_copies[0]
+    empty=review_staged_copies(review,(),current_workspace=workspace,current_index_revision=rev)
+    assert empty.missing==(expected.path,) and not empty.commit_allowed
+    changed=WorkspaceFile(uuid4(),expected.path,b"changed",expected.origin)
+    extra=WorkspaceFile(uuid4(),"extra.png",b"extra")
+    result=review_staged_copies(review,(changed,extra),current_workspace=workspace,current_index_revision=rev)
+    assert result.mismatched==(expected.path,) and result.unexpected==("extra.png",)
+    assert result.execution_status=="NOT_RUN" and not result.commit_allowed
+    with pytest.raises(ValueError):
+        review_staged_copies(review,(changed,replace(changed,file_id=uuid4())),current_workspace=workspace,current_index_revision=rev)
+
+
+def test_staging_rejects_stale_and_tampered_reviews():
+    preview,workspace=bound_staging_preview()
+    rev=preview.metadata.file_plan.preparation.draft.index_revision
+    review=review_staging(preview,workspace,rev)
+    with pytest.raises(ValueError):
+        review_staged_copies(review,(),current_workspace=replace(workspace,generation=1),current_index_revision=rev)
+    with pytest.raises(ValueError):
+        review_staged_copies(replace(review,blockers=()),(),current_workspace=workspace,current_index_revision=rev)
+    with pytest.raises(ValueError):
+        review_staged_copies(review,(),current_workspace=workspace,current_index_revision=rev+1)
