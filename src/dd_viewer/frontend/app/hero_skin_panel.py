@@ -18,6 +18,7 @@ from dd_viewer.shared.models.skin_integrity import make_integrity_request,inspec
 from dd_viewer.shared.models.skin_reference_changes import inspect_reference_changes
 from dd_viewer.shared.models.skin_pack_preparation import prepare_pack,HeroBuildEvidence
 from dd_viewer.shared.models.skin_pack_file_plan import review_file_plan,review_metadata_generation
+from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
@@ -43,6 +44,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
@@ -296,6 +298,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.pack_info.clear()
         self.plan_info.clear()
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
@@ -609,6 +612,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.pack_info.clear()
         self.plan_info.clear()
         self.resource_inspection=None
@@ -671,6 +675,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.pack_info.clear()
         self.plan_info.clear()
         self.merge_review=None
@@ -706,6 +711,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.pack_info.clear()
         self.plan_info.clear()
         if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
@@ -776,6 +782,7 @@ class HeroSkinPanel(QWidget):
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
+        self.artifact_preview=None
         self.pack_info.clear()
         if self.merge_plan is None or self.integrity_inspection is None:return
         try:
@@ -783,12 +790,14 @@ class HeroSkinPanel(QWidget):
                 evidence=(HeroBuildEvidence(self.integrity_inspection.request),))
             file_plan=review_file_plan(pack)
             metadata=review_metadata_generation(file_plan)
+            artifacts=prepare_artifact_preview(metadata)
         except (ValueError,TypeError):
             self.pack_info.setPlainText("Pack preparation unavailable: current context mismatch")
             return
         self.pack_preparation=pack
         self.file_plan_review=file_plan
         self.metadata_review=metadata
+        self.artifact_preview=artifacts
         lines=[f"Pack name | {pack.name.status}","Current hero only; no Workspace binding or final copy list.",
             f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
         for review in pack.heroes:
@@ -813,7 +822,12 @@ class HeroSkinPanel(QWidget):
         lines.append(f"Metadata generation | {metadata.status}")
         for item in metadata.requirements:
             lines.append(f"{item.filename} | {item.purpose} | {item.status}")
-        lines.append("Reference formats only (not generated): "+", ".join(pack.reference_formats))
+        lines.append("Reference output formats (not materialized): "+", ".join(pack.reference_formats))
+        lines.extend(("",f"Artifact review preview | {artifacts.status}",
+            f"Manifest preview | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
+            f"Review log | {'IN_MEMORY_ONLY' if artifacts.log_preview is not None else 'UNAVAILABLE'} | {artifacts.event_count} review events",
+            "Actual file operations / staging / commit / Export / game recognition: NOT_RUN",
+            " / ".join(artifacts.blockers)))
         self.pack_info.setPlainText("\n".join(lines))
 
     def clear_preview_result(self,message):

@@ -83,6 +83,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.metadata_review is not None and not panel.metadata_review.generation_allowed
         assert "No explicit decision provider" in panel.pack_info.toPlainText()
         assert "project.xml | Custom Mod metadata reference format | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
+        assert panel.artifact_preview is not None and panel.artifact_preview.manifest_preview is None
+        assert panel.artifact_preview.log_preview is not None and not panel.artifact_preview.materialized
+        assert "Manifest preview | UNAVAILABLE" in panel.pack_info.toPlainText()
+        assert "Actual file operations / staging / commit / Export / game recognition: NOT_RUN" in panel.pack_info.toPlainText()
         assert panel.config_info.isReadOnly() and "Save / Restore unavailable" in panel.config_info.toPlainText()
         assert "verified Workspace receipt and pointer" in panel.config_info.toPlainText()
         assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
@@ -259,7 +263,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
-        assert panel.file_plan_review is None and panel.metadata_review is None
+        assert panel.file_plan_review is None and panel.metadata_review is None and panel.artifact_preview is None
         assert panel.pack_preparation is None and not panel.pack_info.toPlainText() and not panel.build_pack.isEnabled()
         assert panel.merge_plan is None and panel.destination_inspection is None and panel.integrity_inspection is None and panel.reference_inspection is None and not panel.plan_info.toPlainText()
         panel.scan.click()

@@ -157,3 +157,68 @@ def test_metadata_generation_contract_is_not_schema_approval_or_output():
     with pytest.raises(ValueError):review_metadata_generation(plan,(fmt,fmt))
     with pytest.raises(ValueError):review_metadata_generation(plan,(replace(fmt,filename="../project.xml"),))
     with pytest.raises(ValueError):review_metadata_generation(replace(plan,blockers=()),(fmt,))
+
+import json
+from dd_viewer.shared.models.skin_config import encode_config,decode_config
+from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview,require_artifact_preview
+
+def test_unbound_manifest_and_review_log_never_claim_execution():
+    pack=mapped_pack()
+    claim=next(c for c in pack.claims if c.observation.scope=="SLOT")
+    plan=review_file_plan(pack,(FileDecision(claim,"COPY_UNCHANGED","Private review reason"),))
+    preview=prepare_artifact_preview(review_metadata_generation(plan))
+    assert preview.manifest_preview is None and "MANIFEST_CONFIGURATION_UNBOUND" in preview.blockers
+    lines=[json.loads(line) for line in preview.log_preview.splitlines()]
+    assert lines[0]["kind"]=="SKIN_PACK_REVIEW_LOG"
+    requests=[r for r in lines[1:] if r["kind"]=="FILE_REQUEST"]
+    assert len(requests)==len(plan.rows)
+    assert any(r["decision"]=="COPY_UNCHANGED" and r["execution_status"]=="NOT_RUN" for r in requests)
+    assert all(r["execution_status"]=="NOT_RUN" for r in requests)
+    assert lines[-1]["staging"]==lines[-1]["export"]==lines[-1]["game_recognition"]=="NOT_RUN"
+    assert b"Private review reason" not in preview.log_preview
+    assert not preview.materialized and not preview.staging_allowed and not preview.export_allowed
+    require_artifact_preview(preview)
+
+def test_bound_manifest_embeds_existing_configuration_and_matches_log():
+    inp=fixture()
+    workspace=WorkspaceDraft(uuid4(),None,None,0,())
+    config=capture_skin_config(workspace.workspace_id,uuid4(),None,0,"Pack",(inp,))
+    pack=prepare_pack("Pack",(inp,),config=config,workspace=workspace)
+    metadata=review_metadata_generation(review_file_plan(pack))
+    preview=prepare_artifact_preview(metadata)
+    assert preview==prepare_artifact_preview(metadata)
+    obj=json.loads(preview.manifest_preview)
+    canonical=json.dumps(obj["configuration"],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+    assert canonical==encode_config(config) and decode_config(canonical).config==config
+    assert obj["context"]["workspace_draft_sha256"]==workspace.fingerprint.digest
+    assert obj["context"]["plan_id"]==str(config.plan_id)
+    assert obj["materialization"]==obj["actual_application"]=="NOT_RUN"
+    last=json.loads(preview.log_preview.splitlines()[-1])
+    assert last["manifest_preview_sha256"]==preview.manifest_fingerprint.digest
+    assert "ARTIFACT_SCHEMA_AUTHORITY_UNVERIFIED" in preview.blockers
+    with pytest.raises(ValueError):require_artifact_preview(replace(preview,manifest_preview=b"tampered"))
+    with pytest.raises(ValueError):prepare_artifact_preview(replace(metadata,blockers=()))
+
+def test_changed_probe_evidence_is_logged_not_a_success():
+    inp=fixture()
+    req=make_integrity_request(project_hero_merge(inp))
+    target=req.targets[0]
+    probe=ResourceProbe(req,target,"READ_CHECKED",Fingerprint("b"*64))
+    pack=prepare_pack("Pack",(inp,),evidence=(HeroBuildEvidence(req,(probe,)),))
+    preview=prepare_artifact_preview(review_metadata_generation(review_file_plan(pack)))
+    lines=[json.loads(line) for line in preview.log_preview.splitlines()]
+    assert any(r.get("code")=="ORIGINAL_DIGEST_CHANGED" and r["severity"]=="ERROR" for r in lines)
+    assert any(r.get("observed_sha256")=="b"*64 for r in lines)
+    assert lines[-1]["commit"]=="NOT_RUN" and not preview.export_allowed
+
+def test_artifact_size_limit_does_not_return_truncated_documents(monkeypatch):
+    from dd_viewer.shared.models import skin_pack_artifacts as artifacts
+    inp=fixture()
+    workspace=WorkspaceDraft(uuid4(),None,None,0,())
+    config=capture_skin_config(workspace.workspace_id,uuid4(),None,0,"Pack",(inp,))
+    metadata=review_metadata_generation(review_file_plan(prepare_pack("Pack",(inp,),config=config,workspace=workspace)))
+    monkeypatch.setattr(artifacts,"MAX_PREVIEW_BYTES",32)
+    preview=artifacts.prepare_artifact_preview(metadata)
+    assert preview.manifest_preview is None and preview.log_preview is None
+    assert preview.manifest_fingerprint is None and preview.log_fingerprint is None
+    assert "MANIFEST_PREVIEW_SIZE_LIMIT" in preview.blockers and "LOG_PREVIEW_SIZE_LIMIT" in preview.blockers
