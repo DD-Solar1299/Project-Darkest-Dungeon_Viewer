@@ -20,6 +20,7 @@ from dd_viewer.shared.models.skin_pack_preparation import prepare_pack,HeroBuild
 from dd_viewer.shared.models.skin_pack_file_plan import FileDecision,review_file_plan,review_metadata_generation
 from dd_viewer.shared.models.skin_pack_artifacts import prepare_artifact_preview
 from dd_viewer.shared.models.identity import RecordRef
+from dd_viewer.frontend.app.skin_pack_session import PackSession
 from dd_viewer.frontend.app.skin_list_state import SkinListSelection,SkinListFilter,folder_name,issue_status,CLASSIFICATIONS,ISSUES
 
 class HeroSkinPanel(QWidget):
@@ -41,6 +42,7 @@ class HeroSkinPanel(QWidget):
         self.resource_inspection=None
         self.merge_review=None
         self.merge_plan=None
+        self.pack_session=PackSession()
         self.pack_preparation=None
         self.file_plan_review=None
         self.metadata_review=None
@@ -189,6 +191,22 @@ class HeroSkinPanel(QWidget):
         self.pack_name=QLineEdit()
         self.pack_name.setMaxLength(257)
         pack_layout.addWidget(self.pack_name)
+        pack_layout.addWidget(QLabel("Included heroes — session snapshots"))
+        self.pack_heroes=QComboBox()
+        pack_layout.addWidget(self.pack_heroes)
+        hero_actions=QHBoxLayout()
+        self.pack_add_hero=QPushButton("Add / update current hero")
+        self.pack_remove_hero=QPushButton("Remove included hero")
+        self.pack_clear_heroes=QPushButton("Clear included heroes")
+        for w in (self.pack_add_hero,self.pack_remove_hero,self.pack_clear_heroes):hero_actions.addWidget(w)
+        pack_layout.addLayout(hero_actions)
+        self.pack_hero_notice=QLabel("No captured heroes; current hero preview only.")
+        self.pack_hero_notice.setWordWrap(True)
+        pack_layout.addWidget(self.pack_hero_notice)
+        self.pack_add_hero.clicked.connect(self.capture_pack_hero)
+        self.pack_remove_hero.clicked.connect(self.remove_pack_hero)
+        self.pack_clear_heroes.clicked.connect(self.clear_pack_heroes)
+        self.pack_heroes.currentIndexChanged.connect(self.update_pack_hero_buttons)
         pack_layout.addWidget(QLabel("File operation requests — review only"))
         self.pack_claims=QComboBox()
         pack_layout.addWidget(self.pack_claims)
@@ -295,7 +313,12 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def show_route(self,route):
+        was_active=self.active
         self.active=route=="hero.skin"
+        if was_active and not self.active:
+            self.pack_session.clear()
+            self.present_pack_heroes("Route changed; captured heroes cleared")
+            self.clear_pack_review()
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
         self.update_buttons()
@@ -353,6 +376,8 @@ class HeroSkinPanel(QWidget):
         self.update_buttons()
 
     def invalidate(self,message):
+        self.pack_session.clear()
+        self.present_pack_heroes("Context invalidated; captured heroes cleared")
         self.picker_current=False
         self.clear_context(message)
 
@@ -388,6 +413,8 @@ class HeroSkinPanel(QWidget):
     def open_exact(self,ref,revision,names=()):
         if not self.active or self.task_id is not None or not self.bridge.accepting or not isinstance(ref,RecordRef) or ref.entity_type!="hero_class" or ref.record_revision is None:return
         self.clear_context("Checking exact hero")
+        if not self.pack_session.accept_revision(revision):
+            self.present_pack_heroes("Index revision changed; captured heroes cleared")
         self.hero_ref,self.index_revision=ref,revision
         self.hero_names=tuple(v for v in names if isinstance(v,str) and v.strip())
         self.hero_label.setText(f"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}")
@@ -410,7 +437,7 @@ class HeroSkinPanel(QWidget):
         if event.task.operation_id!=self.task_id:
             # Conservative invalidation: unknown external work could change
             # source registration, index or game language; no stale display.
-            if self.page is not None or self.hero_ref is not None:self.invalidate("Other task completed; reload heroes")
+            if self.page is not None or self.hero_ref is not None or self.pack_session.inputs:self.invalidate("Other task completed; reload heroes")
             return
         operation=self.operation
         self.task_id=None
@@ -424,6 +451,8 @@ class HeroSkinPanel(QWidget):
             return
         if operation=="list" and self.requested==self.conditions() and isinstance(result.data,Page) and all(isinstance(r,HeroCandidateItem) for r in result.data.items):
             self.page=result.data
+            if not self.pack_session.accept_revision(self.page.index_revision):
+                self.present_pack_heroes("Index revision changed; captured heroes cleared")
             self.heroes.clear()
             self.hero_name_catalog={}
             self.heroes.addItem("Select exact hero",None)
@@ -452,6 +481,8 @@ class HeroSkinPanel(QWidget):
             self.invalidate("Ambiguous skin candidate identities")
             return
         if dropped:self.selection_notice=f"{dropped} changed or missing selection(s) removed; review required"
+        if not self.pack_session.accept_report(report):
+            self.present_pack_heroes("Hero or source observation changed; captured heroes cleared")
         self.report=report
         self.fx.present(report)
         if types==SOURCE_TYPES and sid is None:
@@ -783,6 +814,57 @@ class HeroSkinPanel(QWidget):
         self.plan_info.setPlainText("\n".join(lines))
         self.refresh_pack_preparation()
 
+    def present_pack_heroes(self,message=None):
+        previous=self.pack_heroes.currentData()
+        self.pack_heroes.blockSignals(True)
+        self.pack_heroes.clear()
+        for inp in self.pack_session.inputs:
+            ref=inp.report.hero_ref
+            self.pack_heroes.addItem(f"{ref.data_id} | {ref.source_id} | {ref.record_id} | skins {len(inp.selected)} | FX {len(inp.fx_selection.enabled_ids)}",ref.record_id)
+        idx=self.pack_heroes.findData(previous)
+        if idx>=0:self.pack_heroes.setCurrentIndex(idx)
+        self.pack_heroes.blockSignals(False)
+        self.pack_hero_notice.setText(message or (f"{len(self.pack_session.inputs)} captured hero(s); current editor changes require Add / update."
+            if self.pack_session.inputs else "No captured heroes; current hero preview only."))
+        self.update_pack_hero_buttons()
+
+    def update_pack_hero_buttons(self,*_):
+        if not hasattr(self,"pack_clear_heroes"):return
+        ready=self.active and self.task_id is None and self.bridge.accepting
+        current=ready and self.merge_plan is not None and self.report is not None and self.merge_plan.inputs.report==self.report
+        inp=self.merge_plan.inputs if current else None
+        eligible=bool(inp and (inp.selected or inp.fx_selection.enabled_ids)
+            and all(c in inp.report.candidates for c in inp.selected))
+        self.pack_add_hero.setEnabled(eligible)
+        self.pack_heroes.setEnabled(ready and bool(self.pack_session.inputs))
+        self.pack_remove_hero.setEnabled(ready and self.pack_heroes.currentData() is not None)
+        self.pack_clear_heroes.setEnabled(ready and bool(self.pack_session.inputs))
+
+    def capture_pack_hero(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_add_hero.isEnabled():return
+        try:self.pack_session.capture(self.merge_plan.inputs)
+        except (ValueError,TypeError):
+            self.present_pack_heroes("Capture rejected; check exact hero, revision and selection")
+            self.refresh_pack_preparation()
+            return
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
+    def remove_pack_hero(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_remove_hero.isEnabled():return
+        self.pack_session.remove(self.pack_heroes.currentData())
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
+    def clear_pack_heroes(self):
+        self.update_pack_hero_buttons()
+        if not self.pack_clear_heroes.isEnabled():return
+        self.pack_session.clear()
+        self.present_pack_heroes()
+        self.refresh_pack_preparation()
+
     def clear_pack_review(self):
         self.pack_preparation=None
         self.file_plan_review=None
@@ -795,6 +877,7 @@ class HeroSkinPanel(QWidget):
         self.pack_reason.clear()
         self.pack_decision_notice.clear()
         self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
 
     def update_pack_request_buttons(self,*_):
         if not hasattr(self,"pack_reset"):return
@@ -837,8 +920,9 @@ class HeroSkinPanel(QWidget):
         self.clear_pack_review()
         if self.merge_plan is None or self.integrity_inspection is None:return
         try:
-            pack=prepare_pack(self.pack_name.text(),(self.merge_plan.inputs,),
-                evidence=(HeroBuildEvidence(self.integrity_inspection.request),))
+            inputs=self.pack_session.inputs or (self.merge_plan.inputs,)
+            evidence=() if self.pack_session.inputs else (HeroBuildEvidence(self.integrity_inspection.request),)
+            pack=prepare_pack(self.pack_name.text(),inputs,evidence=evidence)
             file_plan=review_file_plan(pack)
             metadata=review_metadata_generation(file_plan)
             artifacts=prepare_artifact_preview(metadata)
@@ -852,21 +936,24 @@ class HeroSkinPanel(QWidget):
         self.pack_claims.blockSignals(True)
         for claim in pack.claims:
             row=claim.observation
-            self.pack_claims.addItem(f"{row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}",claim)
+            self.pack_claims.addItem(f"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}",claim)
         self.pack_claims.blockSignals(False)
         self.present_pack_review()
         self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
 
     def present_pack_review(self):
         pack=self.pack_preparation
         file_plan=self.file_plan_review
         metadata=self.metadata_review
         artifacts=self.artifact_preview
-        lines=[f"Pack name | {pack.name.status}","Current hero only; no Workspace binding or final copy list.",
+        lines=[f"Pack name | {pack.name.status}",
+            f"Included heroes | {len(pack.heroes)} | "+("Explicit captured snapshots" if self.pack_session.inputs else "Current hero preview only"),
+            "No Workspace binding or final copy list.",
             f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
         for review in pack.heroes:
             draft=review.draft
-            lines.append(f"Hero {draft.hero_ref.data_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
+            lines.append(f"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
             for row in draft.candidates[:200]:
                 lines.append(f"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
             if len(draft.candidates)>200:lines.append("Additional candidates retained")
@@ -1020,4 +1107,5 @@ class HeroSkinPanel(QWidget):
             self.force_ack.setEnabled(valid_review)
             self.force_candidate.setEnabled(valid_review and self.force_ack.isChecked())
         self.update_pack_request_buttons()
+        self.update_pack_hero_buttons()
         self.merge.setEnabled(False)

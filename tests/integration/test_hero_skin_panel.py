@@ -30,6 +30,10 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         (folder/"fx"/"hit.png").write_bytes(image+name.encode())
         (skin/"fx").mkdir()
         (skin/"fx"/"hit.png").write_bytes(image)
+    beta=tmp_path/"hero"/"heroes"/"beta"
+    (beta/"beta_A").mkdir(parents=True)
+    (beta/"beta.info.darkest").write_text("id_index: .index 1",encoding="utf-8")
+    (beta/"beta_A"/"beta_portrait_roster.png").write_bytes(image)
     def factory():
         session=create_read_session()
         def run(c):return session.execute(c,lambda:False)
@@ -315,10 +319,43 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.candidates.currentItem().data(256).candidate_id==chosen
         panel.select_visible.click()
         assert panel.selection.selected_ids==ids
+        # Capture alpha, navigate to an independent beta scan, then explicitly add beta.
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==1 and panel.pack_heroes.count()==1
+        alpha=panel.pack_session.inputs[0]
+        assert {c.candidate_id for c in alpha.selected}==ids
+        panel.search.setText("beta")
+        panel.load.click()
+        drain()
+        assert panel.heroes.count()==2 and panel.pack_preparation is None
+        assert panel.pack_session.inputs==(alpha,)
+        panel.heroes.setCurrentIndex(1)
+        panel.select.click()
+        drain()
+        assert panel.report.hero_ref.data_id=="beta"
+        assert panel.pack_preparation.draft.heroes[0].hero_ref==alpha.report.hero_ref
+        panel.select_visible.click()
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==2 and panel.pack_heroes.count()==2
+        assert {h.draft.hero_ref.data_id for h in panel.pack_preparation.heroes}=={"alpha","beta"}
+        assert panel.pack_session.inputs[0]==alpha
+        assert "Included heroes | 2" in panel.pack_info.toPlainText()
+        assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
+        panel.pack_heroes.setCurrentIndex(1)
+        panel.pack_remove_hero.click()
+        assert panel.pack_session.inputs==(alpha,)
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==2
+        panel.clear_selection.click()
+        assert len(panel.pack_session.inputs)==2 # captured input unchanged
+        assert not panel.pack_add_hero.isEnabled()
         # Other work invalidates current context, no stale candidate details remain.
         bridge.submit(ReadCommand(R.LIST))
         drain()
         assert panel.report is None and panel.hero_ref is None and not panel.scan.isEnabled()
+        assert not panel.pack_session.inputs and panel.pack_heroes.count()==0
+        assert not panel.pack_add_hero.isEnabled() and not panel.pack_remove_hero.isEnabled()
+        assert (beta/"beta_A"/"beta_portrait_roster.png").read_bytes()==image
         assert not panel.details.toPlainText() and not panel.selection.selected_ids and panel.preview_result is None and panel.comparison is None and panel.compatibility_assessment is None
         assert panel.resource_inspection is None and not panel.resource_info.toPlainText()
         assert panel.merge_review is None and not panel.merge_intents and not panel.merge_review_info.toPlainText()
