@@ -75,6 +75,9 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.merge_plan is not None and panel.plan_info.isReadOnly()
         assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
         assert not panel.merge_plan.staging_allowed
+        assert panel.destination_inspection is not None and not panel.destination_inspection.export_allowed
+        assert all(r.path is None for r in panel.destination_inspection.rows)
+        assert 'DESTINATION_RULE_UNAVAILABLE' in panel.plan_info.toPlainText()
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
@@ -236,7 +239,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.report is None and panel.candidates.count()==0 and not panel.details.toPlainText()
         assert fx.selection is None and fx.providers.count()==0 and not fx.providers.isEnabled()
         assert fx.priority is None and fx.priority_result is None and fx.set_inspection is None and not fx.priority_info.toPlainText()
-        assert panel.merge_plan is None and not panel.plan_info.toPlainText()
+        assert panel.merge_plan is None and panel.destination_inspection is None and not panel.plan_info.toPlainText()
         panel.scan.click()
         drain()
         assert panel.report.candidates==(other,)
