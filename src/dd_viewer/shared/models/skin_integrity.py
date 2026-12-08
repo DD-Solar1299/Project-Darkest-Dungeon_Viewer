@@ -54,6 +54,11 @@ class IntegrityInspection:
     blockers: tuple[str,...]
     status: str="DRAFT_BLOCKED"
     @property
+    def baseline_invalidated(self):
+        return any(f.code in ("ORIGINAL_DIGEST_CHANGED","BASELINE_EXISTENCE_CHANGED","UNSAFE_OR_CHANGED") for f in self.findings)
+    @property
+    def recheck_required(self):return True
+    @property
     def staging_allowed(self):return False
     @property
     def merge_allowed(self):return False
@@ -66,7 +71,7 @@ def make_integrity_request(draft,*,rule=None,mappings=(),required=()):
     known={s.source_id:s for s in draft.sources}
     targets={}
     def insert(t):
-        if not isinstance(t,IntegrityTarget) or type(t.required) is not bool or known.get(t.source.source_id)!=t.source:
+        if not isinstance(t,IntegrityTarget) or not isinstance(t.source,SourceRef) or not isinstance(t.file,FileRef) or type(t.required) is not bool or known.get(t.source.source_id)!=t.source:
             raise ValueError("exact current source target required")
         f=t.file
         f.require_exact()
@@ -81,7 +86,7 @@ def make_integrity_request(draft,*,rule=None,mappings=(),required=()):
     for row in destinations.rows:insert(IntegrityTarget(row.source,row.resource.ref))
     seen=set()
     for t in required:
-        if not isinstance(t,IntegrityTarget) or t.required is not True:raise ValueError("explicit required target required")
+        if not isinstance(t,IntegrityTarget) or not isinstance(t.source,SourceRef) or not isinstance(t.file,FileRef) or t.required is not True:raise ValueError("explicit required target required")
         k=(t.source.source_id,t.file.path.casefold())
         if k in seen:raise ValueError("duplicate required target")
         seen.add(k)
@@ -90,10 +95,14 @@ def make_integrity_request(draft,*,rule=None,mappings=(),required=()):
 
 _PROBE_STATES={"READ_CHECKED","MISSING_AT_PROBE","INACCESSIBLE","UNSAFE_OR_CHANGED","SOURCE_UNAVAILABLE","READ_LIMIT_OR_ERROR","NOT_RUN"}
 
-def inspect_integrity(request,probes=()):
-    if not isinstance(request,IntegrityRequest) or make_integrity_request(request.draft,rule=request.destinations.rule,
+def require_integrity_request(request):
+    """Rebuild the projection before any probe; equality is not freshness."""
+    if not isinstance(request,IntegrityRequest) or not isinstance(request.destinations,DestinationInspection) or make_integrity_request(request.draft,rule=request.destinations.rule,
         mappings=request.mappings,required=request.required)!=request:
         raise ValueError("stale or mismatched integrity request")
+
+def inspect_integrity(request,probes=()):
+    require_integrity_request(request)
     if not isinstance(probes,tuple):raise ValueError("explicit probe tuple required")
     by_target={}
     for p in probes:
@@ -116,6 +125,7 @@ def inspect_integrity(request,probes=()):
             existence="PRESENT_AT_PROBE"
             readability="READABLE_AT_PROBE"
             safety="CONSERVATIVE_READ_CHECK_ONLY"
+            if t.file.exists is False:issue("BASELINE_EXISTENCE_CHANGED","ERROR",t)
             if t.file.fingerprint is None:issue("BASELINE_DIGEST_UNAVAILABLE","UNKNOWN",t)
             elif observed!=t.file.fingerprint:
                 digest="CHANGED"
@@ -123,6 +133,7 @@ def inspect_integrity(request,probes=()):
             else:digest="MATCH_AT_PROBE"
         elif state=="MISSING_AT_PROBE":
             existence="MISSING_AT_PROBE"
+            if t.file.exists is True:issue("BASELINE_EXISTENCE_CHANGED","ERROR",t)
             issue("REQUIRED_FILE_MISSING" if t.required else "OBSERVED_FILE_MISSING","ERROR",t)
         elif state in ("INACCESSIBLE","READ_LIMIT_OR_ERROR"):
             readability=state

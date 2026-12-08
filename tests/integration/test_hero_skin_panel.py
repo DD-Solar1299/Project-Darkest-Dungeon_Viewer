@@ -81,6 +81,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.integrity_inspection is not None and not panel.integrity_inspection.export_allowed
         assert all(r.digest=='UNKNOWN' for r in panel.integrity_inspection.rows)
         assert 'PRE_OUTPUT_RECHECK_REQUIRED' in panel.plan_info.toPlainText()
+        assert panel.integrity_inspection.recheck_required and not panel.integrity_inspection.baseline_invalidated
+        assert "Integrity finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.plan_info.toPlainText()
         assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)

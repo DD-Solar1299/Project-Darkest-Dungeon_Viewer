@@ -93,3 +93,60 @@ def test_link_and_excluded_path_read_boundary(tmp_path):
     path.write_bytes(b"fixture")
     assert probe_skin_resource(request,target,replace(scope,exclusions=(target.file.path,))).status=="UNSAFE_OR_CHANGED"
     assert path.read_bytes()==b"fixture"
+
+def test_forged_request_rejected_before_filesystem_probe(tmp_path,monkeypatch):
+    from dd_viewer.backend.validation import skin_integrity_probe as adapter
+    request=make_integrity_request(project_hero_merge(fixture()))
+    source=request.draft.sources[0]
+    injected=IntegrityTarget(source,FileRef("unrelated.png",source=source.source_type,source_id=source.source_id))
+    forged=replace(request,targets=request.targets+(injected,))
+    scope=SourceScope(source,tmp_path,root_identity=(0,0))
+    def forbidden(*args,**kwargs):pytest.fail("invalid request reached filesystem")
+    monkeypatch.setattr(adapter,"checked_path",forbidden)
+    monkeypatch.setattr(adapter,"read_scope",forbidden)
+    with pytest.raises(ValueError):adapter.probe_skin_resource(forged,injected,scope)
+    with pytest.raises(ValueError):adapter.probe_skin_resource(request,injected,scope)
+
+def test_same_size_mtime_change_and_missing_root(tmp_path):
+    import os
+    request=make_integrity_request(project_hero_merge(fixture()))
+    target=next(t for t in request.targets if t.file.path.endswith("/body.png"))
+    root=tmp_path/"source"
+    path=root.joinpath(*target.file.path.split("/"))
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"fixture")
+    st=root.stat()
+    scope=SourceScope(target.source,root,root_identity=(st.st_dev,st.st_ino))
+    initial=probe_skin_resource(request,target,scope)
+    assert not inspect_integrity(request,(initial,)).baseline_invalidated
+    old=path.stat()
+    path.write_bytes(b"changed")
+    os.utime(path,ns=(old.st_atime_ns,old.st_mtime_ns))
+    assert path.stat().st_size==old.st_size
+    assert path.stat().st_mtime_ns==old.st_mtime_ns
+    result=inspect_integrity(request,(probe_skin_resource(request,target,scope),))
+    assert result.baseline_invalidated and result.recheck_required
+    assert "ORIGINAL_DIGEST_CHANGED" in result.blockers
+    path.unlink()
+    missing=inspect_integrity(request,(probe_skin_resource(request,target,scope),))
+    assert missing.baseline_invalidated and "BASELINE_EXISTENCE_CHANGED" in missing.blockers
+    assert not missing.export_allowed
+    root.rename(tmp_path/"relocated")
+    unavailable=probe_skin_resource(request,target,scope)
+    assert unavailable.status=="SOURCE_UNAVAILABLE"
+    assert "OBSERVED_FILE_MISSING" not in inspect_integrity(request,(unavailable,)).blockers
+
+def test_previous_absence_now_present_invalidates_baseline(tmp_path):
+    draft=project_hero_merge(fixture())
+    source=draft.sources[0]
+    target=IntegrityTarget(source,FileRef("required.skel",source=source.source_type,source_id=source.source_id,exists=False),True)
+    request=make_integrity_request(draft,required=(target,))
+    root=tmp_path/"source"
+    root.mkdir()
+    (root/"required.skel").write_bytes(b"new")
+    st=root.stat()
+    scope=SourceScope(source,root,root_identity=(st.st_dev,st.st_ino))
+    check=inspect_integrity(request,(probe_skin_resource(request,target,scope),))
+    assert check.baseline_invalidated and check.recheck_required
+    assert "BASELINE_EXISTENCE_CHANGED" in check.blockers and "BASELINE_DIGEST_UNAVAILABLE" in check.blockers
+    assert not check.merge_allowed and not check.export_allowed
