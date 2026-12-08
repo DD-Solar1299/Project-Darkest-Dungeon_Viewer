@@ -346,7 +346,8 @@ class HeroSkinPanel(QWidget):
         if was_active and not self.active:
             self.pack_session.clear()
             self.present_pack_heroes("Route changed; captured heroes cleared")
-            self.clear_pack_review()
+            self.picker_current=False
+            self.clear_context("Route changed; reload heroes or restore a Workspace configuration")
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
         self.update_buttons()
@@ -958,7 +959,7 @@ class HeroSkinPanel(QWidget):
 
     def refresh_pack_preparation(self,*_):
         self.clear_pack_review()
-        if self.merge_plan is None or self.integrity_inspection is None:return
+        if not self.pack_session.inputs and (self.merge_plan is None or self.integrity_inspection is None):return
         try:
             inputs=self.pack_session.inputs or (self.merge_plan.inputs,)
             evidence=() if self.pack_session.inputs else (HeroBuildEvidence(self.integrity_inspection.request),)
@@ -1201,6 +1202,10 @@ class HeroSkinPanel(QWidget):
         if not self.pack_session.accept_revision(view.index_revision):
             self.present_pack_heroes("Index revision changed; captured heroes cleared")
             self.clear_pack_review()
+        if self.index_revision is not None and self.index_revision!=view.index_revision:
+            self.picker_current=False
+            self.clear_context("Index revision changed; reload hero editor")
+        previous_selected=self.config_targets.currentIndex()>=0
         previous=self.config_targets.currentData()
         self.config_targets.blockSignals(True)
         self.config_targets.clear()
@@ -1210,7 +1215,7 @@ class HeroSkinPanel(QWidget):
         chosen=view.selected or previous
         # QVariant comparison of arbitrary Python dataclasses is not reliable.
         # Match the complete typed row in Python, never silently choose New.
-        idx=next((i for i in range(self.config_targets.count()) if self.config_targets.itemData(i)==chosen),-1)
+        idx=next((i for i in range(self.config_targets.count()) if self.config_targets.itemData(i)==chosen),-1) if view.selected is not None or previous_selected else -1
         self.config_targets.setCurrentIndex(idx)
         self.config_targets.blockSignals(False)
         self.config_preview=view.preview_id

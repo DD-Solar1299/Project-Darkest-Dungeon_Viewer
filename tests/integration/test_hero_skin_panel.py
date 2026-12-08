@@ -405,3 +405,101 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         drain()
         shell.close()
         assert bridge.shutdown()
+
+
+def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeypatch):
+    """Real Qt/worker round trip in a complete single synthetic inventory."""
+    monkeypatch.setenv("QT_QPA_PLATFORM","offscreen")
+    from PySide6.QtWidgets import QApplication
+    from dd_viewer.backend.services.common.navigation import RouteRegistry
+    from dd_viewer.frontend.app.shell import AppShell
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    def chunk(k,d):return pack(">I",len(d))+k+d+pack(">I",zlib.crc32(k+d)&0xffffffff)
+    image=b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",pack(">IIBBBBB",1,1,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(b"\x00\x01\x02\x03"))+chunk(b"IEND",b"")
+    source=tmp_path/"hero"
+    folder=source/"heroes"/"alpha"
+    skin=folder/"alpha_A"
+    skin.mkdir(parents=True)
+    (folder/"alpha.info.darkest").write_text("id_index: .index 0",encoding="utf-8")
+    original=skin/"alpha_portrait_roster.png"
+    original.write_bytes(image)
+    def factory():
+        session=create_read_session()
+        def run(c):return session.execute(c,lambda:False)
+        p=run(ReadCommand(R.PREVIEW,path=str(source),source_type=SourceType.LOCAL_MOD)).data
+        ref=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+        assert run(ReadCommand(R.REFRESH,source_id=ref.source_id,source_revision=ref.source_revision,confirmed=True)).status is ResultStatus.OK
+        return session
+    app=QApplication.instance() or QApplication([])
+    bridge=TaskBridge(factory)
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.skin","favorites"))
+    favorites,settings=create_preferences(nav)
+    shell=AppShell(nav,"test",bridge,favorites=favorites,settings_service=settings)
+    shell.show()
+    def drain():
+        until=monotonic()+10
+        while monotonic()<until:
+            app.processEvents()
+            if bridge.accepting and not bridge.busy:break
+            sleep(.005)
+        assert bridge.accepting and not bridge.busy
+    try:
+        drain()
+        assert shell.open_route("hero.skin").supported
+        panel=shell.hero_skin_panel
+        panel.search.setText("alpha")
+        panel.load.click()
+        drain()
+        assert panel.heroes.count()==1
+        panel.select.click()
+        drain()
+        panel.select_visible.click()
+        panel.pack_name.setText("Saved plan")
+        panel.pack_add_hero.click()
+        assert len(panel.pack_session.inputs)==1
+        selected_ids={c.candidate_id for c in panel.pack_session.inputs[0].selected}
+        assert selected_ids
+        panel.config_list.click()
+        drain()
+        panel.config_save.click()
+        drain()
+        assert panel.config_view.status=="SAVE_PREVIEW_ONLY"
+        panel.config_confirm.setChecked(True)
+        panel.config_apply.click()
+        drain()
+        assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
+        saved=panel.config_view.selected
+        # Invalidate the current UI with independent worker work; the
+        # Workspace owner still holds the explicitly applied volatile draft.
+        bridge.submit(ReadCommand(R.LIST))
+        drain()
+        assert panel.hero_ref is None and panel.merge_plan is None and not panel.pack_session.inputs
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentData()==saved
+        panel.config_confirm.setChecked(True)
+        panel.config_load.click()
+        drain()
+        assert panel.config_view.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED"
+        assert panel.hero_ref is None and panel.merge_plan is None
+        assert len(panel.pack_session.inputs)==1
+        assert {c.candidate_id for c in panel.pack_session.inputs[0].selected}==selected_ids
+        assert panel.pack_name.text()=="Saved plan"
+        assert panel.pack_preparation is not None and panel.file_plan_review is not None
+        assert "Included heroes | 1" in panel.pack_info.toPlainText()
+        assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
+        assert not panel.config_view.durable_saved and original.read_bytes()==image
+        # Missing selection never becomes a new-draft selection by relisting.
+        panel.config_targets.setCurrentIndex(-1)
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.currentIndex()==-1 and not panel.config_save.isEnabled()
+        # Route departure cannot resurrect a stale editor.
+        panel.show_route("home")
+        panel.show_route("hero.skin")
+        assert panel.hero_ref is None and panel.merge_plan is None and not panel.pack_session.inputs
+        assert not panel.config_save.isEnabled()
+    finally:
+        drain()
+        shell.close()
+        assert bridge.shutdown()
