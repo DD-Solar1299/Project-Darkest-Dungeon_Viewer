@@ -279,3 +279,123 @@ def test_new_destination_failure_does_not_authorize_cleanup(scenario):
     result=review_publication_failure(new,failure,current_review=review,current_prior=absent,context=context,
         observed_output=out,expected_observed_fingerprint=out.fingerprint)
     assert result.status=="RECOVERY_REQUIRED_OR_STATE_UNKNOWN" and not result.cleanup_allowed
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from dd_viewer.shared.models.export_outcome import (
+    build_export_outcome_review, review_restore, inspect_restore_approval,
+)
+from dd_viewer.backend.services.common.export_reservation import (
+    IsolatedExportReservations, ExportReservationBusy,
+)
+
+
+def test_outcome_counts_and_logs_never_claim_actual_output_or_game_test(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    def check(**kw):
+        return build_export_outcome_review(proposal,current_review=review,current_prior=prior,context=context,**kw)
+    empty=check()
+    assert empty.selected_file_count==len(review.files) and empty.temporary_observed_count is None
+    failure=PublicationFailureObservation(uuid4(),proposal.fingerprint,"RECOVERY_FAILED","PERMISSION_DENIED")
+    outcome=check(temporary=temp,expected_temporary_fingerprint=temp.fingerprint,
+        backup=backup,expected_backup_fingerprint=backup.fingerprint,approval=approval,failure=failure)
+    assert outcome.selected_file_count==len(review.files)
+    assert outcome.temporary_observed_count==len(temp.files) and outcome.actual_file_count is None
+    assert outcome.review_status=="RECOVERY_FAILURE_REVIEW" and outcome.failure_code=="PERMISSION_DENIED"
+    assert not outcome.success and not outcome.actual_log_created
+    assert outcome.output_status==outcome.game_recognition==outcome.activation==outcome.actual_application=="NOT_RUN"
+    events=[json.loads(line) for line in outcome.log_preview.splitlines()]
+    assert any(e["kind"]=="SUPPLIED_FAILURE" and e["code"]=="PERMISSION_DENIED" for e in events)
+    assert events[-1]["output"]==events[-1]["game_recognition"]=="NOT_RUN"
+    assert b"synthetic-not-a-token" not in outcome.log_preview
+    with pytest.raises(ValueError): check(observed_output=prior,expected_observed_fingerprint=prior.fingerprint)
+
+
+def restore_fixture(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    target=replace(prior,observation_id=uuid4(),files=(replace(prior.files[0],byte_count=101),))
+    rc=replace(context,capability="export.restore",operation_id=uuid4())
+    kwargs=dict(current_review=review,current_prior=prior,context=context,restore_context=rc,
+        expected_backup_fingerprint=backup.fingerprint,expected_target_fingerprint=target.fingerprint)
+    result=review_restore(proposal,backup,target,**kwargs)
+    auth=ApprovalRef("synthetic-restore-not-a-token","export.restore",rc.operation_id,backup.backup_id,
+        review.request.committed_ref.revision,result.fingerprint,rc,target.destination.fingerprint,result.overwrite_scope)
+    return proposal,backup,target,kwargs,result,auth,approval
+
+
+def test_restore_requires_separate_exact_target_and_approval(scenario):
+    proposal,backup,target,kw,result,auth,old=restore_fixture(scenario)
+    assert result.status=="RESTORE_CONFIRMATION_REQUIRED" and result.overwrite_scope=="EXACT_OBSERVED_TARGET"
+    assert not result.restore_allowed
+    def check(a=None):
+        return inspect_restore_approval(result,proposal,backup,target,**kw,approval=a)
+    assert check()=="APPROVAL_REQUIRED"
+    assert check(auth)=="BINDING_MATCH_TOKEN_UNVERIFIED"
+    assert check(old)=="APPROVAL_BINDING_MISMATCH"
+    assert check(replace(auth,overwrite_scope="ALL"))=="APPROVAL_BINDING_MISMATCH"
+    assert check(replace(auth,target_id=uuid4()))=="APPROVAL_BINDING_MISMATCH"
+    changed=replace(target,files=(replace(target.files[0],byte_count=102),))
+    with pytest.raises(ValueError):
+        inspect_restore_approval(result,proposal,backup,changed,
+            **dict(kw,expected_target_fingerprint=changed.fingerprint),approval=auth)
+    with pytest.raises(ValueError):
+        review_restore(proposal,backup,target,**dict(kw,restore_context=replace(kw["restore_context"],operation_id=kw["context"].operation_id)))
+
+
+def test_restore_blocks_unknown_unrelated_and_unmatched_backup(scenario):
+    proposal,backup,target,kw,result,auth,old=restore_fixture(scenario)
+    unknown=PriorOutputObservation(uuid4(),target.destination,"UNKNOWN")
+    absent=replace(unknown,state="OBSERVED_ABSENT")
+    unrelated=replace(target,workspace_id=uuid4())
+    for obs,expected in ((unknown,"RESTORE_REVIEW_BLOCKED"),(unrelated,"RESTORE_REVIEW_BLOCKED"),
+                         (absent,"RESTORE_CONFIRMATION_REQUIRED")):
+        r=review_restore(proposal,backup,obs,**dict(kw,expected_target_fingerprint=obs.fingerprint))
+        assert r.status==expected and not r.restore_allowed
+    r=review_restore(proposal,backup,absent,**dict(kw,expected_target_fingerprint=absent.fingerprint))
+    assert r.overwrite_scope=="OBSERVED_ABSENT_TARGET"
+    bad=replace(backup,files=())
+    assert review_restore(proposal,bad,target,**dict(kw,expected_backup_fingerprint=bad.fingerprint)).status=="RESTORE_REVIEW_BLOCKED"
+
+
+def test_concurrent_reservations_same_logical_destination_and_replay(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    service=IsolatedExportReservations(authorize=lambda _:True)
+    contexts=(context,replace(context,operation_id=uuid4()))
+    alias=replace(prior.destination,folder=prior.destination.folder.upper(),revision=1)
+    barrier=Barrier(2)
+    def worker(pair):
+        c,dest=pair
+        barrier.wait(timeout=5)
+        try:
+            return service.reserve(c,proposal.fingerprint,(dest,))
+        except ExportReservationBusy:
+            return None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        leases=list(pool.map(worker,zip(contexts,(prior.destination,alias))))
+    assert sum(x is not None for x in leases)==1
+    lease=next(x for x in leases if x is not None)
+    assert not lease.export_allowed
+    with pytest.raises(PermissionError): service.release(replace(lease))
+    service.release(lease)
+    with pytest.raises(ExportReservationBusy):
+        service.reserve(lease.context,proposal.fingerprint,(prior.destination,))
+    other=next(c for c in contexts if c!=lease.context)
+    new=service.reserve(other,proposal.fingerprint,(prior.destination,))
+    service.release(new)
+
+
+def test_reservation_group_atomic_conflict_and_no_implicit_authority(scenario):
+    review,context,prior,proposal,approval,backup,temp=publication_fixture(scenario)
+    service=IsolatedExportReservations(authorize=lambda c:c.scope==context.scope)
+    first=service.reserve(context,proposal.fingerprint,(prior.destination,backup.location))
+    c2=replace(context,operation_id=uuid4())
+    with pytest.raises(ExportReservationBusy):
+        service.reserve(c2,proposal.fingerprint,(temp.location,backup.location))
+    second=service.reserve(c2,proposal.fingerprint,(temp.location,))
+    with pytest.raises(PermissionError):
+        service.reserve(replace(context,scope="other",operation_id=uuid4()),proposal.fingerprint,(backup.location,))
+    with pytest.raises(ValueError):
+        service.reserve(replace(context,operation_id=uuid4()),proposal.fingerprint,(prior.destination,replace(prior.destination,revision=5)))
+    service.release(second)
+    service.release(first)
