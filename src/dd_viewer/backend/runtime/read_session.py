@@ -9,6 +9,8 @@ from dd_viewer.shared.contracts.read_session import ReadOperation,ReadCommand,So
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent
+from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+from dd_viewer.shared.models.hero_skins import SkinScanResult
 from dd_viewer.shared.models.identity import SourceStatus,RevisionContext
 from dd_viewer.shared.models.refresh_plan import RefreshNeed
 from dd_viewer.shared.models.snapshot import Verification
@@ -65,6 +67,19 @@ class LocalReadSession:
         op=command.operation
         try:
             if op is ReadOperation.WORKSPACE:
+                if isinstance(command.workspace,SkinPlanIntent):
+                    if self._workspace_copy is None or self._viewer is None:
+                        return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                    def scan(ref,ids,revision):
+                        all_scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in SOURCE_TYPES)
+                        ready=tuple(s.ref.source_id for s in all_scopes if s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=="READY")
+                        sources=tuple(s.ref for s in all_scopes if ids is None or s.ref.source_id in ids)
+                        if ids is not None and set(ids)!={s.source_id for s in sources}:return None
+                        result=self._viewer.get_hero_skins(ref,allowed_sources=ready,scan_sources=sources,ready_sources=ready,
+                            expected_index_revision=revision,cancelled=cancelled)
+                        return result.data if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,SkinScanResult) else None
+                    view=self._workspace_copy.execute_skin_plan(command.workspace,scan=scan,cancelled=cancelled)
+                    return Result(ResultStatus.OK,view,verification=Verification.UNVERIFIED)
                 if isinstance(command.workspace,(CopyIntent,ProjectIntent)):
                     if self._workspace_copy is None:
                         return problem(ErrorCode.UNSUPPORTED,'session.unsupported')

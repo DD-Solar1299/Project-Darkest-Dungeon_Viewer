@@ -213,3 +213,48 @@ def test_save_pointer_uncertainty_and_index_failure_do_not_rewrite_baseline():
     assert inspect_config_save(p,edited,committed,observed_pointer=pointer_of(prev),observed_snapshot=prev).status=="RECOVERY_REQUIRED"
     assert read_committed_config(prev,original.plan_id).config==original
     with pytest.raises(ValueError):inspect_config_save(p,replace(edited,pack_name="Untracked"),committed)
+
+
+def test_worker_skin_plan_draft_roundtrip_and_replay():
+    from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+    from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+    inp=fixture()
+    drafts={}
+    service=SkinPlanDraftSession(drafts,{},revision=lambda:9,clock=lambda:1,max_drafts=2,max_bytes=8*1024*1024,ttl=10)
+    def scan(ref,ids,rev):return inp.report if ref==inp.report.hero_ref and rev==9 else None
+    def run(intent):return service.execute(intent,scan=scan,cancelled=lambda:False)
+    preview=run(SkinPlanIntent("PREVIEW_SAVE",pack_name="Pack",inputs=(inp,)))
+    assert preview.status=="SAVE_PREVIEW_ONLY" and not drafts
+    saved=run(SkinPlanIntent("APPLY_SAVE",preview_id=preview.preview_id,confirmed=True))
+    assert saved.status=="VOLATILE_DRAFT_UPDATED" and len(drafts)==1 and not saved.durable_saved
+    assert saved.selected.generation==1 and drafts[saved.selected.workspace_id].dirty
+    with pytest.raises(ValueError):run(SkinPlanIntent("APPLY_SAVE",preview_id=preview.preview_id,confirmed=True))
+    loaded=run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True))
+    assert loaded.restored.status=="SESSION_DRAFT_RECHECK_REQUIRED"
+    assert loaded.restored.draft.heroes[0].review.selected==inp.selected
+    assert not loaded.export_allowed
+    update=run(SkinPlanIntent("PREVIEW_SAVE",target=saved.selected,pack_name="Renamed",inputs=(inp,)))
+    result=run(SkinPlanIntent("APPLY_SAVE",preview_id=update.preview_id,confirmed=True))
+    assert result.selected.generation==2 and len(drafts)==1
+    with pytest.raises(ValueError):run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True))
+
+
+def test_worker_skin_plan_rejects_changed_observation_and_preserves_previous():
+    from dd_viewer.backend.runtime.skin_plan_session import SkinPlanDraftSession
+    from dd_viewer.shared.contracts.skin_plan_session import SkinPlanIntent
+    inp=fixture()
+    drafts={}
+    current=[inp.report]
+    service=SkinPlanDraftSession(drafts,{},revision=lambda:9,clock=lambda:1,max_drafts=2,max_bytes=8*1024*1024,ttl=10)
+    def run(intent):return service.execute(intent,scan=lambda *_:current[0],cancelled=lambda:False)
+    p=run(SkinPlanIntent("PREVIEW_SAVE",pack_name="Pack",inputs=(inp,)))
+    saved=run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    before=drafts.copy()
+    p=run(SkinPlanIntent("PREVIEW_SAVE",target=saved.selected,pack_name="Changed",inputs=(inp,)))
+    current[0]=replace(inp.report,default_reason="different")
+    with pytest.raises(ValueError):run(SkinPlanIntent("APPLY_SAVE",preview_id=p.preview_id,confirmed=True))
+    assert drafts==before
+    current[0]=None
+    restored=run(SkinPlanIntent("LOAD",target=saved.selected,confirmed=True))
+    assert restored.restored.status=="HISTORICAL_ONLY" and restored.restored.draft is None
+    assert drafts==before

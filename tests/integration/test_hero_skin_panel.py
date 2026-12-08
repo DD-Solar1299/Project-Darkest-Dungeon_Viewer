@@ -341,6 +341,20 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.pack_session.inputs[0]==alpha
         assert "Included heroes | 2" in panel.pack_info.toPlainText()
         assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
+        panel.config_list.click()
+        drain()
+        assert panel.config_targets.count()==1
+        panel.config_save.click()
+        drain()
+        assert panel.config_view.status=="SAVE_PREVIEW_ONLY" and panel.config_preview is not None
+        assert not panel.config_apply.isEnabled()
+        panel.config_confirm.setChecked(True)
+        panel.config_apply.click()
+        drain()
+        assert panel.config_view.status=="VOLATILE_DRAFT_UPDATED"
+        assert panel.config_targets.count()==2 and panel.config_targets.currentData().hero_count==2
+        assert not panel.config_view.durable_saved and not panel.build_pack.isEnabled()
+        assert panel.pack_session.inputs[0]==alpha
         panel.pack_heroes.setCurrentIndex(1)
         panel.pack_remove_hero.click()
         assert panel.pack_session.inputs==(alpha,)
