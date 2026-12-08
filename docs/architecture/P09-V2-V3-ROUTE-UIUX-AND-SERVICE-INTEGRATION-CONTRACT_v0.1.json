@@ -50,7 +50,7 @@
     [
       "INV-V3-CR-NAV-001_R001_Change_Set.json",
       "f3d3b1420f40ac32bf49cecd9c3b41463d41b173",
-      "source reopened; exact pin"
+      "003ba7ecac108e87bebb8f8ced6839ade87d9358"
     ],
     [
       "NAV-MATRIX-001_NM-A07_R002_Sync_Check.json",
@@ -123,8 +123,8 @@
     "new_route_id_candidates": 10,
     "raw_areas": 11,
     "directions": 130,
-    "static_candidate_directions": 92,
-    "dynamic_or_unresolved": 30,
+    "static_candidate_directions": 97,
+    "dynamic_or_unresolved": 25,
     "held": 8,
     "approved_cards": 19,
     "hero_existing": 5,
@@ -144,7 +144,10 @@
     "product_tests": 0,
     "new_formal_ids": 0,
     "new_modules": 0,
-    "new_edges": 0
+    "new_edges": 0,
+    "partition_ok": true,
+    "all_route_candidate_targets_exist": true,
+    "all_card_candidates_have_endpoints": true
   },
   "v1_observed": {
     "group_routes": {
@@ -29681,6 +29684,38 @@
       "since": 3,
       "sidebar": false,
       "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "route_id": "dungeon.build",
+      "label": "Encounter",
+      "subview": "encounter",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "route_id": "codex.settings",
+      "label": "공용 정의",
+      "subview": "shared_definition",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "route_id": "tools.batch_automation",
+      "label": "검증 결과",
+      "subview": "validation_result",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
+    },
+    {
+      "route_id": "tools.document_export",
+      "label": "출력 대상 선택",
+      "subview": "output_target",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE"
     }
   ],
   "route_id_policy": "Observed V1 IDs reused when compatible; changed semantic scopes retain old route and explicit migration candidate. V2/V3 55 unique target IDs across versions, report.main stable across reparent (candidate, not existing ID); group_id separate from route. No actual route activation or automatic rename. Labels not identity. New candidate IDs are implementation identifiers, not formal REQ/AC/TV.",
@@ -30127,7 +30162,11 @@
         "condition": "기존 NAV/Related/편집/작업 연계 구체화 후보; 정확 목적지·지원/권한·근거 확인, 범위 확대는 별도 CR",
         "policy": "PLAN_CONDITIONAL_EXISTING_SCOPE",
         "source_route_candidate": null,
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "codex.settings",
+          "subview": "shared_definition",
+          "guard": "only confirmed shared definition; origin dynamic"
+        },
         "version_evidence": [
           [
             "NM-007.2",
@@ -30154,7 +30193,11 @@
         "source_route_candidate": {
           "route_id": "monster.build"
         },
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "dungeon.build",
+          "subview": "encounter",
+          "guard": "exact supported context and verified owner; not actual bound route"
+        },
         "version_evidence": [
           [
             "NM-008",
@@ -30168,8 +30211,9 @@
           ]
         ],
         "activation": "NOT_AUTHORIZED",
-        "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "resolution": "STATIC_CANDIDATE_ONLY",
+        "execution": "NOT_RUN",
+        "guard": "Encounter ownership belongs to dungeon; not arbitrary layout or monster mutation."
       },
       {
         "id": "NM-009",
@@ -30384,7 +30428,11 @@
         "source_route_candidate": {
           "route_id": "tools.mod_builder"
         },
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "tools.mod_builder",
+          "subview": "modding_techniques",
+          "guard": "exact supported context and verified owner; not actual bound route"
+        },
         "version_evidence": [
           [
             "NM-016",
@@ -30398,8 +30446,9 @@
           ]
         ],
         "activation": "NOT_AUTHORIZED",
-        "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "resolution": "STATIC_CANDIDATE_ONLY",
+        "execution": "NOT_RUN",
+        "interaction_kind": "INTERNAL_SUBVIEW_EXISTING_MENU"
       },
       {
         "id": "NM-017",
@@ -32386,7 +32435,11 @@
         "source_route_candidate": {
           "route_id": "codex.raw_data"
         },
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "codex.settings",
+          "subview": "shared_definition",
+          "guard": "exact supported context and verified owner; not actual bound route"
+        },
         "version_evidence": [
           [
             "NM-066.2",
@@ -32400,7 +32453,7 @@
           ]
         ],
         "activation": "NOT_AUTHORIZED",
-        "resolution": "DYNAMIC_OR_UNRESOLVED",
+        "resolution": "STATIC_CANDIDATE_ONLY",
         "execution": "NOT_RUN"
       },
       {
@@ -32617,7 +32670,24 @@
         ],
         "activation": "NOT_AUTHORIZED",
         "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "execution": "NOT_RUN",
+        "source_route_candidates_by_version": [
+          {
+            "version": 1,
+            "route_id": "tools.translation",
+            "guard": "existing V1 frozen and observed registry, not runtime enabled"
+          },
+          {
+            "version": 2,
+            "route_id": "tools.resource_manager",
+            "subview": "localization_fonts"
+          },
+          {
+            "version": 3,
+            "route_id": "tools.resource_manager",
+            "subview": "localization_fonts"
+          }
+        ]
       },
       {
         "id": "NM-076",
@@ -32656,7 +32726,11 @@
         "source_route_candidate": {
           "route_id": "tools.batch_automation"
         },
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "tools.batch_automation",
+          "subview": "validation_result",
+          "guard": "exact supported context and verified owner; not actual bound route"
+        },
         "version_evidence": [
           [
             "NM-077",
@@ -32670,8 +32744,9 @@
           ]
         ],
         "activation": "NOT_AUTHORIZED",
-        "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "resolution": "STATIC_CANDIDATE_ONLY",
+        "execution": "NOT_RUN",
+        "interaction_kind": "SAME_PAGE_SUBVIEW_NOT_NEW_HISTORY_OR_BUTTON"
       },
       {
         "id": "NM-078",
@@ -32683,7 +32758,11 @@
         "source_route_candidate": {
           "route_id": "tools.document_export"
         },
-        "target_route_candidate": null,
+        "target_route_candidate": {
+          "route_id": "tools.document_export",
+          "subview": "output_target",
+          "guard": "exact supported context and verified owner; not actual bound route"
+        },
         "version_evidence": [
           [
             "NM-078",
@@ -32697,8 +32776,9 @@
           ]
         ],
         "activation": "NOT_AUTHORIZED",
-        "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "resolution": "STATIC_CANDIDATE_ONLY",
+        "execution": "NOT_RUN",
+        "interaction_kind": "SAME_PAGE_SUBVIEW_NOT_NEW_HISTORY_OR_BUTTON"
       },
       {
         "id": "NM-079",
@@ -33422,30 +33502,38 @@
       {
         "id": "NM-108",
         "direction": "Main Content Drop → 지원 편집 Viewer",
-        "historical_exposure": "REQ-EDIT-001 IMP-001\\~005",
-        "historical_disposition": "기존 명시 흐름 유지. 유형/내용 검사→User Custom 보관 복사→Workspace 편집 복사→지원 대상 자동 이동; 다중 대상/부분 실패 세부 보류. 추가 버튼 없음.",
+        "historical_exposure": "existing explicit drop workflow",
+        "historical_disposition": "EXISTING_CONNECTION_RESTORED_FROM_AUDIT",
         "policy": "EXISTING_IMPORT_CONTRACT",
         "source_route_candidate": null,
         "target_route_candidate": null,
-        "version_evidence": [],
+        "version_evidence": [
+          "existing supported import scope; do not expand V1"
+        ],
         "activation": "NOT_AUTHORIZED",
         "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "execution": "NOT_RUN",
+        "source_requirement": "REQ-EDIT-001 IMP-001\\~005",
+        "condition": "기존 명시 흐름 유지. 유형/내용 검사→User Custom 보관 복사→Workspace 편집 복사→지원 대상 자동 이동; 다중 대상/부분 실패 세부 보류. 추가 버튼 없음."
       },
       {
         "id": "NM-109",
         "direction": "Home 미해결 오류 → 관련 Viewer/설정/상세",
-        "historical_exposure": "SDD-V2-COM-001 COM-V2-19 확장 계약(번호 임시)",
-        "historical_disposition": "기존 진단 정책 유지, 정확한 오류 대상 행 클릭 후보; V2+, 별도 오류 DB/신규 버튼 없음.",
+        "historical_exposure": "conditional issue row",
+        "historical_disposition": "EXISTING_CONNECTION_RESTORED_FROM_AUDIT",
         "policy": "EXISTING_V2_PLUS_ERROR_NAV",
         "source_route_candidate": {
           "route_id": "home"
         },
         "target_route_candidate": null,
-        "version_evidence": [],
+        "version_evidence": [
+          "V2+ per CR-V2-ERR-001 R001 and P08"
+        ],
         "activation": "NOT_AUTHORIZED",
         "resolution": "DYNAMIC_OR_UNRESOLVED",
-        "execution": "NOT_RUN"
+        "execution": "NOT_RUN",
+        "source_requirement": "SDD-V2-COM-001 COM-V2-19 확장 계약(번호 임시)",
+        "condition": "기존 진단 정책 유지, 정확한 오류 대상 행 클릭 후보; V2+, 별도 오류 DB/신규 버튼 없음."
       }
     ],
     "aliases": [
@@ -34530,7 +34618,8 @@
     "V2 canonical per-leaf REQ/AC/TV remains P02 partial; DP2 784 classifications carried, not new formal acceptance. V3 inherited 49 screens and 6 extra profile designs, not exhaustive V3 component applicability matrix.",
     "72 UX component candidates retained; final visual approval UX10 HOLD, not product UAT. V1 integrated UX '5 card links' scope overlay for V2+ 19, no V1 change; C05 V3 combat and R003/R005 current menu take precedence.",
     "Actual persistent route schema, stored ID migration, dynamic routes, 8 holds, per-version source applicability, exact UI slots Qt/accessibility and physical DI remain unverified.",
-    "A19 P08 residual count placement is design choice; current actual diagnostic storage memory-only. P07 runtime blocked. No new capability enabled."
+    "A19 P08 residual count placement is design choice; current actual diagnostic storage memory-only. P07 runtime blocked. No new capability enabled.",
+    "Five explicitly named internal destinations normalized during readback (NM-008/016/066.2/077/078); static here means candidate endpoint labels, not verified capability or a new UI button. Conditional and future version rows remain unbound. Version evidence may be absent and actual route proof is still needed."
   ],
   "tests": {
     "model_sources": {
