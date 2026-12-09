@@ -98,7 +98,7 @@ class ReadCommand:
             raise ValueError("invalid operation")
         if self.operation in (ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE):
             require_uuid(self.source_id,"localization source")
-            if (self.confirmed or len(self.source_types)!=1 or self.source_types[0] not in SOURCE_TYPES
+            if (self.confirmed or not isinstance(self.source_types,tuple) or len(self.source_types)!=1 or not isinstance(self.source_types[0],SourceType) or self.source_types[0] not in SOURCE_TYPES
                 or any(v is not None for v in (self.path,self.source_type,self.token,self.source_revision,self.query,self.record_ref,
                     self.workspace,self.hero_language,self.hero_reference_language,self.hero_file,self.build_selection,
                     self.build_compare,self.build_handoff,self.skin_source_id,self.skin_candidate_id,self.skin_image_file))
