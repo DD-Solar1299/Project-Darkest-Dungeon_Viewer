@@ -234,3 +234,17 @@ PLAN01~10 기존 조건부 승인 10/10 및 Master MP01~12 상위 논리 설계 
 
 ## 완료 범위와 제한
 V1 승인 기준선 주요 표·영웅/도구 설계 추적표, D01~08, 40 모듈 책임, 출력/MCP 본문, V2~6 버전별 개정 경계를 한 문서로 통합했다. 원문 및 명시적 최신 정정 적용; 신규 승인/정식 ID/기능·코드·main·Tasks 변경 없음. 기존 545 후보 경로의 본문 전수 감사, V1 805개 개별 의미/AC/TV, V2 상세 추적 및 V3 물리 계약 전체, 실제 기술/권리/제품 실행, Notion DB 행 정본 매핑은 아직 미완. R1~R6 전체 완료 아님. 새 분할 작업·개별 관리대장 생성 없이 기존 두 허브 및 동일 통합본을 갱신한다.
+
+
+## 현행 관리 구조 및 연구·UI 언어 연결 — 2026-12-09 KST
+
+사용자 채택: 제작자는 [WORK-AREA-001 작업 영역 통합 관리표](https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac) 한 곳에서 출시 목표, 작업 상태, 결과, 제한, 승인/다음 판단을 관리한다. 기존 [Project Dashboard](https://app.notion.com/p/419c68f5db4c8162a584c90cd63ef75c)는 진입점만 유지. AI는 [요구사항 통합 정의서](https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2) 및 [설계 통합 정의서](https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948)에서 관련 절/원문/Revision만 선택 조회한다. [프로젝트 가이드](https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d) 운영 규칙 반영. 기존 Registry/Library DB 항목은 속성/이력 보존을 위해 물리 이동/복제하지 않고 직접 참조한다. 새 페이지/DB/세부 작업 ID 없음.
+
+| 설계 영역 | 직접 조회 위치 및 주요 근거 |
+| --- | --- |
+| 공통 시스템·백엔드·데이터·서비스 | [설계 02](https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3): ENV-05, Python 3.14.10/PySide6 6.11.3/pytest 9.2.0/SQLite, Windows x64 및 GitHub 설정; [GR v1.0](https://app.notion.com/p/42fc68f5db4c81ec9a5fc73288685fb1), [생성 규격 v0.3](https://app.notion.com/p/430c68f5db4c814daceec23df4348b12), [공식 문헌](https://app.notion.com/p/430c68f5db4c81c39322ea88209e460a), [OSS 권리](https://app.notion.com/p/431c68f5db4c81b98211cf8ddc44907f). 실제 엔진·권리·지원 형식 검증 별도. |
+| 프론트엔드·UI/UX·Route | [설계 03](https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd): UI/UX 통합 설계, 제작자 보고서, P09, [Settings 언어 기준본](https://app.notion.com/p/42dc68f5db4c81fcb477fa95c7da9738), [언어 인계 고정본](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9dd596795d403e9b7a391510f439e83645cdac40/docs/architecture/ui-terminology/UI-LANGUAGE-BASELINE-HANDOFF_v1.0.md). 기본 13+ko2 1개, 1,189키/파일, 정적 기준본 완료; 실제 UI 연계·글꼴·폴백·게임 LOC2/UAT 잔여. UX10 HOLD. |
+| Version Plan·기능별 상세 설계 | [설계 04](https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0): [BM 표본](https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c), [THM R002](https://app.notion.com/p/42ec68f5db4c819c86cdd03a9328f04c); 기존 메뉴/도구 소분류에 연구 근거 연결. V2 제작자 가이드 및 Scene Composer, V3 MTL 모딩 기법 도감/구현 방식 분석은 모드 생성 내부, MA 구성·변경점 분석은 모드 관리 내부 진입(정확 leaf 검토), 자원 관리자 번역/폰트, 일괄 조정 및 분석·연구에 검증된 근거만 사용. V4 테마 창작은 기존 기능 확장, Route 미확정. |
+| 검증·위험·호환·개발 인계 | [설계 05](https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b): A01~06 계획/고정 증거, GR/생성 규격 실제 게임 시험, OSS/배포 권리, Tasks/CI/제품 UAT 경계. 최신 시험 원문 별도 조회. |
+
+W35~40은 부분 완료(언어 제작·정적 기준판 및 원문 연결 확인, 실제 제품 검증 잔여). W19/W26/W28~30은 검증/Tasks 근거 연결 보완, 실제 상태 유지. W15 사용자 UI/UX 보고서와 AI 상세 설계 분리. W33 단일 관리 구조. 기존 승인 ID·V1 Tasks·기술 게이트·코드/main·제품 시험 변경 없음. 이 개정은 문서 관리와 연구 참조 연결이며 개별 REQ/AC/TV 전수 통합, 실제 서비스 binding, 완결 QA/UAT 보고서 작성 완료가 아니다.
