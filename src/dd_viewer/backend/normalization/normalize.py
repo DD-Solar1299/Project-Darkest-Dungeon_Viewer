@@ -76,7 +76,10 @@ def normalize(result):
                 else "upgrade_requirement" if entity in ("weapon", "armour") and f.name == "upgradeRequirementCode"
                 else None)
             if target:
-                claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values if v.value)
+                # Empty/whitespace-only direct IDs cannot form ReferenceClaim.
+                # Keep their original fields below; never trim a nonblank ID.
+                claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values
+                    if (v.value.strip() if target in ("effect", "buff") else v.value))
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.
         raw = tuple((f.name, tuple(v.raw for v in f.values)) for f in node.fields)
         parsed = {"node": node.name, "fields": tuple((f.name, tuple(v.value for v in f.values)) for f in node.fields)}
