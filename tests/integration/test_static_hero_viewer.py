@@ -131,11 +131,11 @@ def test_r02_effect_buff_declarations_and_level_isolation(tmp_path):
         hero=root/"heroes"/"alpha"
         hero.mkdir(parents=True)
         info=hero/"alpha.info.darkest"
-        original=b'id_index: .index 0\ncombat_skill: .id hit .level 0 .effect full absent empty invalid ambiguous .effect ""\ncombat_skill: .id hit .level 1 .effect full\n'
+        original=b'id_index: .index 0\ncombat_skill: .id hit .level 0 .effect full absent empty invalid ambiguous large .effect ""\ncombat_skill: .id hit .level 1 .effect full\n'
         info.write_bytes(original)
         effects=root/"effects"
         effects.mkdir()
-        (effects/"a.effects.darkest").write_text('effect: .name full .buff_ids ok\neffect: .name absent\neffect: .name empty .buff_ids\neffect: .name invalid .buff_ids " " ok\neffect: .name ambiguous .buff_ids dup',encoding="utf-8")
+        (effects/"a.effects.darkest").write_text('effect: .name full .buff_ids ok\neffect: .name absent\neffect: .name empty .buff_ids\neffect: .name invalid .buff_ids " " ok\neffect: .name ambiguous .buff_ids dup\neffect: .name large .buff_ids '+' '.join(['ok']*101),encoding="utf-8")
         buffs=root/"shared"/"buffs"
         buffs.mkdir(parents=True)
         (buffs/"a.buffs.json").write_text('{"buffs":[{"id":"ok"},{"id":"dup"}]}',encoding="utf-8")
@@ -157,6 +157,7 @@ def test_r02_effect_buff_declarations_and_level_isolation(tmp_path):
         assert rows["ambiguous"].coverage=="PARTIAL_OR_UNKNOWN"
         assert rows["ambiguous"].buffs[0].edge.resolution.value=="AMBIGUOUS"
         assert len(rows["ambiguous"].buffs[0].edge.candidates)==2
+        assert rows["large"].coverage=="LIMITED" and len(rows["large"].buffs)==100
         assert len(l1.effect_buffs)==1 and l1.effect_buffs[0].effect.edge.from_ref==l1.record_ref
         assert l0.record_ref!=l1.record_ref
         assert info.read_bytes()==original
