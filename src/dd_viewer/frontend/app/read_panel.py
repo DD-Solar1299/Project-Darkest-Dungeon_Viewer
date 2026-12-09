@@ -403,7 +403,7 @@ class ReadPanel(QWidget):
         choice=self.loc_files.currentData()
         if choice is not None:
             self.loc_result.setPlainText(choice.file_ref.path+" | "+choice.status.value
-                +"\\n"+self.t("관측된 언어 (최대 128개): ","Observed languages (up to 128): ")
+                +"\n"+self.t("관측된 언어 (최대 128개): ","Observed languages (up to 128): ")
                 +", ".join(choice.observed_languages))
 
     def load_loc_files(self):
@@ -460,7 +460,7 @@ class ReadPanel(QWidget):
             for issue in data.issues:
                 lines.append(f"{issue.severity} | {issue.code} | {issue.key or '—'} | {value(issue.source_count)}/{value(issue.target_count)}"
                     +f" | {', '.join(issue.source_spans)} → {', '.join(issue.target_spans)}")
-            self.loc_result.setPlainText("\\n".join(lines))
+            self.loc_result.setPlainText("\n".join(lines))
         else:
             self.loc_result.setPlainText(result.errors[0].message_key if result.errors else result.status.value)
 
@@ -497,6 +497,8 @@ class ReadPanel(QWidget):
         self.search_changed()
 
     def search_changed(self,*_):
+        row=self.selected_row()
+        if row is None or row.ref.source_type not in self.selected_types:self.invalidate_loc()
         self.invalidate_detail()
         self.query_epoch+=1
         self._restore=None
