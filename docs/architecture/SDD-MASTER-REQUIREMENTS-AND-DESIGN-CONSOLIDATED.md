@@ -98,16 +98,153 @@ V1 및 실제 착수 범위 동결. V1 대분류 도감·몬스터·골동품·�
 
 Steam 빌드 `27064903`에서 확인한 영웅·DLC·Workshop의 화면별 입력 파일, 연결 키, 실제 값은 [DATA-002 — 게임 파일 구조 및 Parser 입력 — v1.0](https://app.notion.com/p/418c68f5db4c813d9fb7ddcec37d12e0)의 「실파일 입력 및 화면 매핑」을 적용 근거로 사용한다. 승인된 수락 기준의 통과 여부는 구현·게임 검증에서 판정한다.
 
-## 버전별 증분 및 변경 권위
-| 버전 | 적용 경계 | 원문 |
+## R4 — Version Plan: 재사용·확장·신규 및 적용 경계
+
+2026-12-09 KST. 기존 승인 원문 보존, R1~R3와 함께 기능별 선택 조회. R4는 기존 W14/W43 범위 내 실내용 통합.
+
+### 통합 적용 규칙
+
+R4 Version Plan은 공통 계약을 재정의하지 않고 실제 버전별 사용 책임을 정리한다. 승인 범위/논리 설계/물리 후보/실제 구현·시험은 독립. 공통 원문은 [설계 02 데이터·API·저장](https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3), [설계 03 UI/Route/언어](https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd), [설계 05 권한·검증](https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b) 및 본 파일 R3 계약. 기존 PLAN/REQ/AC/TV/Revision·권리/안전 원문 우선. 아래 재사용/확장/신규는 R4 관리 분류이지 정식 요구사항·새 module/edge/실행 승인 아님.
+
+| 분류 | 판정 | 관리 방식 |
 | --- | --- | --- |
-| V1 Alpha | 위 승인 범위·FIX15/29; 이후 명시 승인 범위 명확화(HD-U01 등). 전체 승인 기능 수락 필요 | [V1 기준선](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) |
-| V2 중간 | 전체 콘텐츠·편집·자원·Report/Save·외부 매니저 조건부. MEDIA R002/RES R005/NAV A~D/ERR 및 승인 개정; 9/49, 93 등록 부분집합, 정식 추적 잔여 | [V2 기준선](https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db) |
-| V3 Beta | V1/V2 계승+분석·연구·전투 시뮬레이션·자동화·EXT. FIX30+승인 overlay+EXT R002+NAV A~D+ERR; 265/365/141, NAV22/32/15, 10/55. 259/359/136은 역사. PH-TV15 보류 | [V3 기준선](https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0) |
-| V4 | 창작 8영역+NAV 지원, THM/CM R002, AIC 오류 연계, 96/96/40 기존 승인 스냅샷, 추가 작업 별도 | [V4 기준선](https://app.notion.com/p/42ec68f5db4c8130a0ead38b5901524c) |
-| V5 | 엔진 연구·지원 분류 35/35/17, G14 OPEN; 실제 실행·권리 별도 | [V5 기준선](https://app.notion.com/p/42ec68f5db4c810987cee2117dcdb27b) |
-| V6 | 외부 I/O 연구·지원 분류 24/24/14, D06/D18 OPEN; 실제 연동/전송/실행/비용 별도 | [V6 기준선](https://app.notion.com/p/42ec68f5db4c818f8b91c0aefd37b154) |
-MP-CR-03 승인 정책: V1 및 착수 범위 동결, 미착수 버전 승인 개정 허용. V4~6 정확 메뉴/Route 미확정. 실제 V2/V3 FULL TASKS NO-GO, 제한 후보 별도 승인. 전체 승인 기능의 출시 수락과 개별 기술 게이트를 낮추지 않는다.
+| 재사용 | 기존 의미·권한·데이터/서비스 경계 동일 | 현행 ID/Revision 참조, 적용 범위·선행 검증만 기록 |
+| 확장 | 기존 기능/계약에 버전별 능력·필드·문맥 추가/변경 | 기존 ID 및 승인 overlay 참조, 호환·이관·회귀 조건 명시 |
+| 신규 | 기존 기능에 없는 사용자 가치/도메인 책임 | 해당 버전 고유 요구·설계만 관리; 신규 module/edge/DB 여부는 별도 설계/승인 |
+
+V1 및 착수 범위 동결(MP-CR-03 v0.2); 미착수 V2~6은 승인 개정 허용, 실제 구현 착수 시 고정. Alpha V1 전체 승인 범위, V2 중간 이정표, Beta 누적 V1/V2/V3. V4~6 별도 후속; 이후 버전은 아래 확장 규칙. V2/V3 FULL TASKS NO-GO, 기존 제한 후보는 별도 사용자 승인 전 미착수. 기존 V1 Tasks 및 기술 검증 계속.
+
+### V1 — Alpha 승인 기준 및 최초 소비
+
+권위: [V1 기준선 v1.0](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) · [PLAN-001 01~10 10/10 승인](https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921) · [TASKS-001](https://app.notion.com/p/42ec68f5db4c81b39cffe0071550cd8b). FIX15/29 및 D01~08/D08-A/B 유지. R2 등록724와 후보808/활성805는 서로 다른 분모. V1 메뉴 9/51은 전체 실제 활성 범위 아님. 아래 고유 초기 제품 범위 외 나머지 전문 콘텐츠는 참조만, 대분류 도감 제외 및 영웅 도감 유지.
+
+| 기능 범위 | V1 적용·고유 설계 | 공통 계약/게이트 |
+| --- | --- | --- |
+| 데이터 파일·공통 Viewer | 4종 원본 등록/정확 출처 및 Workspace·출력, 검색·즐겨찾기·Pin·설정 | R3 A01~A12, Index/Route; source/identity/LOC 실제 검증 |
+| 영웅 6개 | 목록·뷰어·구성·도감·스킨·설정; virtual build와 편집 분리; HD-U01/X01 현행, HS18/19 내부 계획·파일 근거 | PLAN07; A06/A07/A08/A12, A13/A14/I08, A11/I11 앱 라이브러리; 실제 계산·Spine·파일 보호 |
+| 번역 도구 | LOC-001~027 중 LOC014 제외, 지원 형식 및 실제 검증 범위만; 독립 메뉴 유지 | A07→지원된 Workspace 변경, LOC2 A04; 새 V2 Resource Manager UI 금지 |
+| 모드 관리/생성 | MODMETA/MOD/ADV(ADV004 제외), MB01~20, diff/order plan≠실제 적용, 저장된 Workspace만 등록 | PLAN08; A15/A16/A13/A14, 실제 package/load order 미확인 |
+| 내보내기·MCP | Custom Mod와 PPTX/XLSX/DOCX/TXT 분리; MCP001~015 기본 OFF, 로컬 명시 승인 | PLAN09 A17/I09 A18/I10 I13; 지원/권리/안전 gate |
+| 미지원 전문 영역 | 몬스터/골동품/던전/마을/대분류 도감 상세 V2, V1 필수 참조만 | 정확 ref/미지원 사유, V2 Route 강제 이동 금지 |
+
+실제 상태: R3 확인 main 81e21c07e6b7ed2a9e4f441281ff7e138d186443, PR76 병합; LOC_FILES/LOC_DIAGNOSE 읽기 진단, CI122 기존 PR 450 PASS 기록. B06 당시 17 묶음 1 제한 검증/12 기반/3 제품 미구현/1 검증 필요는 역사 분류이며 현재 완성률 아님. 메모리 I05/I08/I11/I12, A01/WRITE·실제 Save/LOC2/Spine/package/권리/제품 수락 잔여. PLAN07~09 기존 상세 본문은 본 파일 후반에 유지. V1 Tasks의 우선순위·동결·실제 수락 조건 변경 없음.
+
+### V2 — 콘텐츠·편집·도구 확장
+
+권위: [V2 기준선 v1.5](https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db) · [V2 Detail Plan](https://app.notion.com/p/42fc68f5db4c814aa60ad247386e85f1) · [B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json). 10/10 논리 종료; DP2-03~09 7개 계약별로 공통 재사용과 신규/확장 분리. 93 등록 부분집합/57 조건(32 기능별+RPT25 그룹)/E04 50 제한+4 유지, V2 전체 formal leaf 분모 아님. G13 49×16=784 M397/O342/N17/E28. 실제 소비 PASS0은 B06 당시 판정; 이번 신규 실제 소비 검증0.
+
+| 계약 | 적용 유형 | 버전별 고유·증분 설계 | 재사용 계약(B06) | 실제 차단 조건(B06) |
+| --- | --- | --- | --- | --- |
+| DP2-03 공통 UI/UX·NAV·ERR | 확장 | NAV19/ERR8, 9/49, 화면 적용 및 호환 | V1 route, task diagnostics, query | P09 actual route/dirty/migration; B03/B05 storage/identity; P08 error categories |
+| DP2-04 몬스터·골동품 | 신규+재사용 | 몬스터6·골동품5; AI/출현/보상 및 상호작용/조건 | V1 source/parser/index and common Viewer | domain grammar, stats/interaction/conditions exact typed corpus, actual pages |
+| DP2-05 던전·마을 | 신규+재사용 | 던전6·마을6; Quest/시설/이벤트/배치 | V1 source/relations and limited building evidence | domain models, quest/event/building relations and actual pages |
+| DP2-06 도감·전문/공용 편집 | 신규+확장 | 도감9 통합, 내부 raw lookup 11 영역, 전문/공용 편집과 Loot 예외, 수동 Batch/4종 템플릿 | V1 exact read + Workspace/validation memory foundation | 12 domain pages, semantic rules and safe edits, A01 |
+| DP2-07 자원·모드 관리/생성·Workspace/Export | 확장 | 자원 관리자·모드 관리/생성, Scene Composer·제작자 가이드, Workspace/Export | V1 skin/resource/Workspace/export review, XML lookup | A03/A04/A05/A01, T06/T07 actual tools, A11/P05 adapter and I09 actual package |
+| DP2-08 Report·문서 출력·Save | 신규+확장 | Report/Save 수동 RO, 복수 Save·챌린지 조건부, 6 전용 템플릿, 4형식 출력 | V1 exact read/hero projection only | P04 Save decoder/identity A06 technical, A18/I10 actual output, trusted I12 and rights |
+| DP2-09 공통 서비스·DTO·권한 | 확장 | B02 typed 포트/DTO, B03 저장·이관, B04/B05 owner 제한 | V1 15 observed service paths/15 read-operation members in prior P03; current bootstrap still fixed session | B01/B02 exact trace/typed ports/DI/dispatch, B03 persistence, B04/B05 owner and permission proofs |
+
+**현행 개정 우선순위**: MEDIA R002 CSET-012(P1, 리소스 참조/복사/검사, 권리·폰트·충돌); M01 그룹/미지원 기법 구분. RES R003→R004→R005: 자원 관리자에 번역 전체 편입, 독립 번역 메뉴는 V2부터 제외; Scene Composer/통합 수정·검증은 모드 생성, 명시 최종 package는 내보내기, 제작자 가이드는 모드 생성 내부 대표 위치 및 자원/출력 문맥 링크. 외부 매니저는 P05/B04의 별도 version/schema/lock/backup/readback/권리/승인, actual config 적용≠게임 runtime. Report 분석과 A18 문서 제작 분리. NAV A~D 정확 ref/복귀 및 ERR Home 8종; R3 P09/B07 physical binding, A01~06/RIGHTS, B01~05 유지. 기존 V1과 별개로 적용하며 신규 도구/메뉴 중복 금지.
+근거: [RES R005](https://app.notion.com/p/42ec68f5db4c81fd8f4ad90fe4165673) · [MEDIA R002](https://app.notion.com/p/42ec68f5db4c818d8b89e2869f5a64ff) · [NAV 매트릭스](https://app.notion.com/p/42ec68f5db4c815d99cdcc2f99529ccb).
+
+### V3 — Beta 분석·연구·자동화 증분
+
+권위: [V3 기준선](https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0) · [V3 Detail Plan](https://app.notion.com/p/42ec68f5db4c815f98c8d7e0d23a7691) · [B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json) · [P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json). FIX30+승인 overlay+EXT R002+NAV A~D+ERR, 265 REQ/365 AC/141 TV(140 활성, PH-TV15 보류), 13영역 논리 종료. 259/359/136 및 10/57은 역사. P06/P09/B06의 실제 의존성을 사용. 아래 domain별 분류는 기능 배치 관리용, 공통 engine/API 구현 승인 아님. 모든 신규 port UNBOUND, 실제 선행 능력 OPEN.
+
+| 영역 | REQ | R4 분류 | 배치 후보(P09) | 호출 후보(P09) | 실제 선행 증거(B06) |
+| --- | --- | --- | --- | --- | --- |
+| COM 공통 분석 | 13 | 확장 | all supported analysis surfaces, no new menu | A06.analyze_scope | V1 identity/index baseline reusable in session; V2 typed scope/query and durable identity not proven |
+| NAV 메뉴·확장 | 22 | 확장 | global P01/P02 route context | A09.resolve_analysis_route | V1 route policy reusable; V2 route/migration/dirty state and EXT runtime held |
+| MA 모드 분석 | 13 | 확장 | tools.mod_manager / tools.mod_builder per C01; exact MA leaf placement review | A15.analyze_mod_difference | No active V2 Mod List/Diff/Order; A05 actual winner, P05 optional external adapter |
+| DRE 데이터 관계 탐색 | 15 | 신규 | analysis.relations | A08.trace_relation_paths | Hero relationship evidence only; V2 exact domain relation/reverse graph/corpus |
+| GSE 게임 시스템 탐색 | 16 | 신규 | analysis.systems | A06.evaluate_rule_scope | No effective game formula/condition evaluator accepted; V2 domain rule corpus + D03 |
+| MTL 모딩 기법 도감 | 16 | 신규 | tools.mod_builder / modding_techniques | A06.review_technique | V2 creator/guide/document renderer and rights/storage not proven |
+| CS 전투 시뮬레이션 | 22 | 신규 | analysis.combat; hero.viewer conditional link | A06.simulate_combat_step | Hero build projection not verified combat; V2 monster/skill and actual formulas/RNG |
+| BA 밸런스 분석 | 22 | 신규 | analysis.balance | A06.compare_battle_metrics | V2 Report/metrics and comparable evidence; selected MA/GSE/CS results only when actual consumer needs them |
+| PH 플레이 이력 | 26 | 확장 | report.main / play_history | A06.analyze_play_history | P04 Save manually selected observation + A06 technical actual decoder/identity, I12 trust; PH-TV15 held |
+| PERF 성능 분석 | 24 | 신규 | analysis.performance plus tools.mod_manager / mod_performance; P01 A19 bridge | A19.summarize_measurements | CI is not product performance; actual repeatable measurements and A02/A03/rights per feature, PERF018 separate |
+| AMM 고급 모드 관리 | 24 | 확장 | tools.mod_manager | A15.propose_advanced_order | V2 P05 compare/profile/adapter design, actual A05 order and B04 grants; no auto sync |
+| BAA 일괄 조정 및 자동화 | 26 | 확장 | tools.batch_automation | A13.preview_batch_rule | V1 memory draft/validation only; V2 actual edit/validate/apply, A01, P08 recheck and owner approval |
+| AL 고급 번역 | 26 | 확장 | tools.resource_manager / localization_fonts | A07.propose_translation_candidates | V1 read-only A07; V2 translation edit/format/occurrence, A04 matched pair, A01 and separate MCP/addon gates |
+
+- NAV EXT R002의 6 REQ/6 AC/5 TV는 NAV22/32/15에 포함(별도 합산 금지). 외부 링크 ON, 외부/내부 Add-on/사용자 가이드 OFF; 등록≠활성≠실행, actual OS 격리/권한/owner 승인 전 차단. V1 MCP와 별개.
+- MA 구조/변경점/의존성·충돌은 모드 관리, 구현 방식·기법은 모드 생성 내부. MTL과 제작자 가이드는 용도 독립·상호 참조. AL 자원 관리자 내부, BAA 별도 도구. CS 별도 분석 화면, 영웅 정보/애니메이션 유지 및 조건부 연결, auto simulate/writeback 금지. PH report.main 내부 수동 Save 분석; raw Save/자동 감시 금지. PERF P01→A19/I12 projection(직접 P02→A19 금지). AMM/BAA 효과는 기존 A13/A14/I08 및 P05 gated owner, 별도 명시 승인/재검사.
+- 제한 후보 V3 COM-01, COM-02, COM-04, COM-07, COM-12, COM-13, NAV-009, NAV-011, NAV-014 및 V2 16그룹: 별도 승인 후 정확 read-only/격리 합성(특히 COM-12 모의)만; actual effect/제품 Tasks 미승인. 13 domain/265 REQ 전체 actual predecessor OPEN; B07~09 및 V1/V2 선행 수락 유지.
+
+### V2→V3 화면·이관 차이
+
+P09 고정 104 versioned rows(49+55), 55 unique target ID, V2/V3 각각 V1 ID45 재사용 후보, 10 신규 후보, 130 방향(97 정적 후보/25 동적·미해결/8 보류). 9/49 및 10/55에는 즐겨찾기 독립 화면 0 포함. 정확한 route_id/required_context/owner_ports 및 784 분류는 P09 versioned_routes/내부 subview의 원문을 선택 조회. 신규 binding 실행 NOT_RUN.
+
+| 대분류 | V2 | V3 |
+| --- | --- | --- |
+| 데이터 파일 | 6 | 6 |
+| 영웅 | 6 | 6 |
+| 몬스터 | 6 | 6 |
+| 골동품 | 5 | 5 |
+| 던전 | 6 | 6 |
+| 마을 | 6 | 6 |
+| 도감 | 9 | 9 |
+| 도구 | 5 | 5 |
+| 분석 및 연구 | 0 | 6 |
+
+V3에는 아래 6개 신규 대상 후보, Report는 같은 report.main 후보를 도구→분석 및 연구로 이동(새 route 아님).
+| 신규 대상 후보 | route_id | owner ports(후속) |
+| --- | --- | --- |
+| 데이터 관계 탐색기 | analysis.relations | A08 |
+| 게임 시스템 탐색기 | analysis.systems | A06 |
+| 전투 시뮬레이션 | analysis.combat | A06 |
+| 밸런스 분석 | analysis.balance | A06 |
+| 성능 분석 및 최적화 | analysis.performance | A19 |
+| 일괄 조정 및 자동화 | tools.batch_automation | A13, A14 |
+
+공통 UI·Route 이관은 R3/MP08/P09 규칙만 사용. quirk/disease·skill/narration/media→통합 도감/raw lookup, translation→resource_manager/localization_fonts; media 모호 시 원래 ref 및 사유 유지·선택, 표시명으로 이관 금지. Back/dirty/cancel·exact identity·scope/revision 보존, preview→명시 승인→backup/copy→검증→원자 activation 후보. Favorite/record Pin/sidebar Pin 독립. 실제 저장 schema/Route 지원·이관/회귀 B07, UX10 HOLD. V4~6 메뉴/Route 미확정.
+
+### V4 — 창작·콘텐츠 확장 (Pre-Plan 경계)
+
+권위: [V4 기준선](https://app.notion.com/p/42ec68f5db4c8130a0ead38b5901524c) 및 [THM R002](https://app.notion.com/p/42ec68f5db4c819c86cdd03a9328f04c) + CM R002, 96/96/40, 8개 REQ/AC R002, AIC 오류 통합 및 NAV 승인. 추가 요구사항 작업 진행 중이므로 이 수량은 확인한 승인 기준본이며 후속 작업 전체 종료 아님. 신규 DB/독립 창작 메뉴/실제 Route 미승인. 아래는 승인 CL 범위의 설계 인계 분류, V4 상세 Plan 대체 아님.
+
+| 영역 | REQ/AC/TV | 적용 분류 | 버전별 설계 경계 |
+| --- | --- | --- | --- |
+| COM | 8/8/0 | 재사용·확장 | 기존 원본 보호/권리/공통 창작 계획·Workspace 선택·출력 |
+| THM | 12/12/5 | 신규 | 테마 기반 복수 콘텐츠 후보, THM 기본9종, 질병/퀘스트 테마 확대 후보. R002 C01~05 채택, C06 연구/지원 분류만 |
+| AIC | 12/12/5 | 확장 | 기존 외부 MCP를 통한 선택적 텍스트/대사/설정·구조화 초안; 검수·토큰·revision, 실제 게임 실시간 AI/자체 Provider 제외 |
+| STY | 12/12/5 | 신규 | 분기·연쇄 이벤트/퀘스트, 관계·질병, CM R002 STY002/005 변경; 실제 지원 별도 |
+| SYS | 12/12/6 | 신규 | 상태/조건 표현의 검증된 기존 형식 조합, 새 Save 필드·임의 런타임 변수 보장 금지 |
+| ECO | 12/12/6 | 신규 | 시설/이벤트/아이템/자원 기반 경제·생활 표현 후보, 신규 통화/엔진 보장 금지 |
+| DUN | 12/12/6 | 신규 | 캠페인/동적 던전 기획, 기존 지원 규격과 검증 기법, 게임 중 임의 재구성 미승인 |
+| UCT | 12/12/5 | 확장 | 구성형 도구·입력양식·BAA Workflow/템플릿, 등록/Import≠실행/권한; SDK·임의 스크립트 미승인 |
+| NAV | 4/4/2 | 확장 | 모드 생성 내부 진입 우선, 독립 창작 메뉴 대안, 실제 메뉴/Route 미확정 |
+
+V3 연구 근거/MTL·BAA·모드 생성/Validation/Workspace/Export 재사용. GR/BM/CM은 연구·원문 등급 유지, 실제 지원 보장 금지. V4 기존 형식으로 표현 가능한 기능과 V5 엔진 연구/V6 외부 I/O를 capability 단위로 분리. 권리 및 실제 실행·생성 검증 별도.
+
+### V5·V6 — 엔진 및 외부 I/O (Pre-Plan 경계)
+
+V5 [기준선](https://app.notion.com/p/42ec68f5db4c810987cee2117dcdb27b) 35/35/17, 6 CL A안, G14 OPEN. V6 [기준선](https://app.notion.com/p/42ec68f5db4c818f8b91c0aefd37b154) 24/24/14, 7 CL A안, D06/D18 OPEN. 두 기준선은 연구·지원 분류와 보호 계약 승인이지 실제 엔진·Provider·API/ABI·실행·송신·비용·배포 승인 아님. 기존 추가 요구사항 작업 진행, 독립 상세 Plan 미확인.
+
+| 버전 영역 | R4 분류 | 승인 범위 및 고유 설계 인계 |
+| --- | --- | --- |
+| V5 COM/ENG | 재사용+신규 | 보호/회귀 및 권한 있는 기존 접근 우선, DLL/엔진/API/ABI 연구; 실제 접근 방식 미선정 |
+| V5 AI | 신규 | 게임 중 대사 연구, 기본 OFF·수동 호출, 제공자/실시간 실행·자동 비용 별도 |
+| V5 SYS/ECO/DUN | 신규 | 신규 상태 모델·지속성/경제·통화/동적 던전 엔진 의존 연구, Save RO |
+| V5 GFX | 확장 | GFX001/002 최소 표시 연구 우선, G11 속성별 대체, 프리셋·출력 구분; G13 독립 CM ID 보류, G14 입력·실증 OPEN |
+| V6 COM/OPS | 재사용+확장 | 기존 보호·설정·상태/진단, 최소 데이터·권리·비용·보존/감사 독립 승인 |
+| V6 BRG/EVT | 신규 | 수동 Save/별도 승인 세션 관측·허가 API 우선, V5 실제 엔진 필요 시 G14; 인증→이벤트 후보→매핑→preview→독립 승인, 자동/무인 실행 금지 |
+| V6 G2G | 신규 | 개체/단위/revision/방향/권위 명시, 단방향 모의 우선, 양방향 별도 연구, 실제 통화 제외 |
+| V6 STR/DEV | 신규 | 방송·후원과 안전한 조명/소리/진동 연구, 실제 전송/기기 출력 OFF·안전 한도/긴급 중지·실증 별도 |
+
+V5 CL06/V6 CL06 기존 도구·연구 진입점 및 공통 설정·권한/상태·미리보기·감사 표시 우선 재사용, 메뉴·Route·데이터 스키마·실제 서비스 책임 미확정. 실제 장기 기억/새 Save 필드/자동 Save 수집·상주/무인 적용/자동 복구/자동 비용 집행 금지. V5 G14 및 V6 D06/D18, 역사 예외 BL-R04/05, 기술·권리 게이트 유지. Alpha/Beta 직접 의존성이 아닌 연구는 독립 관리.
+
+### 버전 호환·V7 이후 및 개발 인계
+
+[MP-08-INTEGRATED-VERSION-COMPATIBILITY_v0.1.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d60ddf22f4d9e61c948df9a79d736c0baf506369/docs/architecture/MP-08-INTEGRATED-VERSION-COMPATIBILITY_v0.1.md) · [MP-11-INTEGRATED-EXTENSIBILITY-DESIGN_v0.1.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/27df6345504f5fbc9e168887b60f06ba15297512/docs/architecture/MP-11-INTEGRATED-EXTENSIBILITY-DESIGN_v0.1.md). 기존 13 이관 데이터군(경로/설정/Route·Favorite·Pin/검색·필터·프로필/build·collection/모드 순서·계획/Workspace/번역 자료/템플릿·Report·출력/Index·cache/외부 AI 권한/EXT/ERR)과 11 semantic mapping 그룹·14 MX 후보 유지. 실제 schema/owner별 activation·권리·실증은 R3 및 B07~09. 프로그램 버전≠스키마≠source/record/index/workspace revision. 모르는 형식 보존, 새 키에만 기본값, 권한 자동 이전 금지; 다운그레이드는 이전 검증본 사용, 자동 reverse 변환 금지. 앱 Add-on≠게임 Mod≠엔진 모듈≠외부 I/O.
+
+V7+ 관리 원칙(사용자가 요청한 구조 개선의 적용 방식, 아직 신규 버전 범위/아키텍처 승인 없음): 재사용은 existing ID/Revision, 확장은 승인된 changed revision/기존 계약 호환 조건, 신규는 고유 책임과 승인된 신규 ID만. 기능별 적용 버전/의존성/데이터 이관/API/UI/권한/회귀/권리·비용 영향 기록. V1~6 소급 적용 금지, 검증 없이 공통 엔진/SDK/새 edge·DB 확정 금지. 기능 단위 책임에 따라 기존 형식(V1/V2/V4)·미검증 기법(V3 연구→V4)·엔진(V5)·외부 I/O(V6)·불명(연구)으로 분류. 미래 버전 추가 시 본 문서/기존 Registry와 계약 색인만 갱신; 독립 DB/관리 ID 생성 금지.
+
+R4 판정: V1~6 승인 경계, V2 7 논리 계약 및 V3 13 영역/265 REQ의 관리 분류·공통 재사용/증분·선행 조건, V4~6 Pre-Plan 경계, Route/이관 연결 1차 통합 완료. 모든 개별 요구사항/AC/TV/Revision 의미 감사, V2/V3 actual predecessor/물리 binding, V4~6 추가 요구사항 최신 전수 대조/독립 상세 Plan, R3 잔여, B07~09 및 실제 UAT/릴리스 잔여. R4 전체 부분 완료. R5 검증·인계에서 출시 기능별 actual evidence/gate 연결, R6 정합성. V1 구현/기술 검증 병행; 새 제품 시험/CI/승인/ID/DB/edge/code/main/Tasks 변경 없음. R4 분류 및 새 구조는 통합 조회용이지 새 기능 승인 아님.
+| 근거 | blob |
+| --- | --- |
+| [B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json) | f32c2aeef05f8bcd9294a5f8b2cd26faffdc0929 |
+| [P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json) | 94bce4b0332b25365c6642762cf472fdf98f770f |
+| [V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2e25336c9115df28d22b58830be3180cd8d6546e/docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json) | ebb896b3667f093fae61edc4b162cba45e76c007 |
 
 ## 요구사항 추적 — 기존 등록부 유지
 Inventory MP12는 V1 등록724, V2 등록93(전체 기능 분모 아님), 별도 V1 trace808 후보/805 활성/2 제외/1 번호 공백, V3~6 정식 ID1152, G13 784셀, 메뉴51+49+55=155, H01~34. 69 overlay, 역사503/Viewer33, E04 50 제한/4 유지, BL-R04/05·역사 82/16 및 FAV004/WORKS UNKNOWN 그대로. 후보/정식 REQ/AC/TV/실제 PASS 혼합 금지. [Inventory](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md), [808 Trace](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md). 초기 literal union 및 이후 append 수치는 의미적 기능 총량 아님. 개별 ID 전수 의미·원문/AC/TV 충족성 감사 미완. 별도 Inventory 복제 없음.
