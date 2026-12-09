@@ -92,3 +92,20 @@ class LocalizationIntegrity:
     truncated: bool = False
     index_revision: int | None = None
     source_coverage_complete: bool | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class LocalizationFileChoice:
+    file_ref: FileRef
+    status: LocalizationStatus
+    observed_languages: tuple[str,...]
+
+
+@dataclass(frozen=True, slots=True)
+class LocalizationFileList:
+    source_id: UUID
+    index_revision: int
+    items: tuple[LocalizationFileChoice,...]
+    coverage_complete: bool
+    truncated: bool
+    stale: bool

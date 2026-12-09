@@ -148,3 +148,59 @@ def test_ime_preedit_does_not_submit_until_commit():
         window.close()
         assert bridge.shutdown()
         app.processEvents()
+
+
+def test_localization_diagnostic_ui_read_only_and_invalidation(tmp_path):
+    app=QApplication.instance() or QApplication([])
+    root=tmp_path/"source"
+    (root/"effects").mkdir(parents=True)
+    (root/"effects/a.effects.darkest").write_bytes(b'effect: .name alpha')
+    (root/"localization").mkdir()
+    xml=root/"localization/a.string_table.xml"
+    raw=b'<root><language id="english"><entry id="k">%s</entry></language><language id="koreana"><entry id="k">%d</entry></language></root>'
+    xml.write_bytes(raw)
+    bridge=TaskBridge(create_read_session)
+    window=AppShell(RouteRegistry(enabled_routes=READ_ROUTES),"test",bridge)
+    panel=window.read_panel
+    try:
+        window.show()
+        window.open_route("settings")
+        panel.path.setText(str(root))
+        panel.kind.setCurrentIndex(3)
+        panel.preview.click()
+        wait_for(lambda:panel.candidate is not None and not bridge.busy)
+        panel.confirm=lambda _:True
+        panel.register.click()
+        wait_for(lambda:panel.rows and panel.rows[0].scan_state=="READY" and not bridge.busy)
+        window.open_route("data.custom")
+        assert panel.loc_box.isVisible() and panel.loc_load.isEnabled()
+        panel.loc_load.click()
+        wait_for(lambda:panel.loc_list is not None and not bridge.busy)
+        assert panel.loc_files.count()==1
+        assert "english, koreana" in panel.loc_result.toPlainText()
+        assert not panel.loc_run.isEnabled()
+        panel.loc_source.setText("english")
+        panel.loc_target.setText("english")
+        assert not panel.loc_run.isEnabled()
+        panel.loc_target.setText("koreana")
+        assert panel.loc_run.isEnabled()
+        panel.loc_run.click()
+        wait_for(lambda:"PROTECTED_SIGNATURE_MISMATCH" in panel.loc_result.toPlainText() and not bridge.busy)
+        assert "ISSUES_OBSERVED" in panel.loc_result.toPlainText()
+        assert xml.read_bytes()==raw
+        panel.loc_target.setText("english")
+        assert "PROTECTED_SIGNATURE_MISMATCH" not in panel.loc_result.toPlainText()
+        panel.selected_types=()
+        panel.search_changed()
+        assert not panel.loc_load.isEnabled() and panel.loc_list is None
+        panel.selected_types=tuple(x.ref.source_type for x in panel.rows)
+        panel.search_changed()
+        panel.loc_load.click()
+        wait_for(lambda:panel.loc_list is not None and not bridge.busy)
+        window.open_route("home")
+        assert panel.loc_list is None and not panel.loc_box.isVisible()
+    finally:
+        bridge.cancel()
+        wait_for(lambda:not bridge.busy)
+        window.close()
+        assert bridge.shutdown()

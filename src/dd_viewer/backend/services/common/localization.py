@@ -176,3 +176,23 @@ class LocalizationService:
         if cancelled():raise InterruptedError()
         if self._index.revision!=snapshot.index_revision:return unavailable("STALE")
         return replace(report,index_revision=snapshot.index_revision,source_coverage_complete=snapshot.coverage_complete)
+
+
+    def list_diagnostic_files(self, source_id, *, allowed_sources, cancelled=lambda:False):
+        """Bounded selection of committed localization files, no paths from UI."""
+        from dd_viewer.shared.models.localization import LocalizationFileList,LocalizationFileChoice
+        from dd_viewer.shared.models.identity import require_uuid
+        require_uuid(source_id,"source id")
+        if source_id not in allowed_sources:raise PermissionError("localization scope denied")
+        if self._index is None:raise ValueError("index not configured")
+        if cancelled():raise InterruptedError()
+        snapshot=self._index.localization_snapshot(source_id)
+        rows=[]
+        if not snapshot.stale:
+            for report in snapshot.reports[:500]:
+                if cancelled():raise InterruptedError()
+                languages=tuple(dict.fromkeys(e.language for e in report.entries))
+                rows.append(LocalizationFileChoice(report.file_ref,report.status,languages[:128]))
+        stale=snapshot.stale or self._index.revision!=snapshot.index_revision
+        return LocalizationFileList(source_id,snapshot.index_revision,() if stale else tuple(rows),
+            snapshot.coverage_complete and not stale,len(snapshot.reports)>500,stale)
