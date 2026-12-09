@@ -385,7 +385,7 @@ Import 검사→User Custom 보관→Workspace 복사→Index 갱신→지원 �
 
 | 작업 관리 ID(제안) | 작업 | 종료 조건 | 상태 |
 |---|---|---|---|
-| BUX-01 | V3 기준선·화면 인벤토리 | 55개 route 후보, global/internal 구분, 최신 통합/개별 기준 및 overlay 고정 | 초기 목록 추출 |
+| BUX-01 | V3 기준선·화면 인벤토리 | 55개 route 후보, global/internal 구분, 최신 통합/개별 기준 및 overlay 고정 | 완료 — 기준 입력 고정 |
 | BUX-02 | 요구사항 양방향 추적 | 계승 V1/V2 + V3 REQ/AC/TV의 화면·내부 진입·비UI 책임 및 예외 연결, 미연결 명시 | 대기 |
 | BUX-03 | Alpha 공유 계약·V3 차이 | 실제 공유 컴포넌트 ID, props/상태/이벤트, 토큰/아이콘, 공통 변경 영향, 버전별 차이, 고정 증거 | 대기 |
 | BUX-04 | V3 AppShell·공통 UX | Data Sources 체크 dropdown, 열린 화살표, hover/pin, 10 아이콘, navigation/Back/권한·상태 | 대기 |
@@ -400,3 +400,7 @@ Alpha 결과를 받을 때 공통 변경은 컴포넌트 ID/변경 전후/적용
 초기 근거: [P09 고정 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json). V3 55 소분류 route 후보(중복 0), V2 component contract 연결 49개/784셀, V3 extension 필드 11개, global 3개, internal_views 전체 계약 30개(버전 적용 여부 개별 확인). 이는 P09 데이터의 구조 추출이며 REQ/AC/TV 전수 검수·실제 라우트 동작·V3 개별 컴포넌트 적용성 검증 아님. P09의 후보 판정 및 open evidence 유지. 다음 BUX-01 최신 원문 기준 고정 및 BUX-02 화면별 추적.
 
 [초기 55개 화면 매핑표 및 작업 계획](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f464e66a155c34d54ea80de9c1a1a1937ab0b08d/docs/uiux-lab/V3-BETA-UIUX-MAPPING.md)
+
+## BUX-01 — V3 Beta 기준 입력 확정 (2026-12-09 KST)
+
+[전체 화면 매핑·원문 고정 목록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/606ac98a984b2adb1aac7cd45b1145d1dac56096/docs/uiux-lab/V3-BETA-UIUX-MAPPING.md)에 BUX-01 검수 결과 추가. 최신 V1/V2/V3 기준선·통합 원문·13개 V3 개별 페이지 및 승인 overlay, P09 직접 대조. 10/55, global3, V3 적용 내부 후보30/30 상위 route 일치, V2 49/784 계승 +6 신규(확장 필드 11). FIX30+EXT R002 REQ265/AC365/TV141 중복0, PH-TV15 보류. MA/MTL 내부 이동, Report 이동, AL 자원 관리자, CS 전투 전담 등 버전별 변경 보존. 별도 V3 Alpha 리뷰 PR79(6e6851a) 확인, 제품 Alpha와 분리, 재사용 검토 대상. BAA R08 연구·GR/BM은 참고, 승인 범위 확대 없음. BASELINE_INPUT_PINNED / ROUTE_INVENTORY_COMPLETE / DETAIL_TRACE_PENDING. 다음 BUX-02 개별 REQ/AC/TV↔화면/비UI 책임 전수 매핑. UX10 HOLD 및 V2/V3 전체 Tasks NO-GO, 실제 제품 검증/route binding 미실행, 기존 요구사항/PLAN/main/Alpha 브랜치 불변.
