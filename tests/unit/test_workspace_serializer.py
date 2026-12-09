@@ -113,3 +113,18 @@ def test_new_malformed_text_blocked_but_exact_old_bytes_preserved(path,raw):
     assert s.inspect(uid,f).preservation is V.UNKNOWN
     row=s.inspect(uid,f,base=f)
     assert row.preservation is V.PASS and row.syntax is ParseStatus.ERROR
+
+def test_r01_serializer_rejects_ambiguous_input_and_candidate():
+    s=serializer()
+    uid=uuid4()
+    raw=b'armour: .hp 38 .spd 0'
+    f=file("a.darkest",raw)
+    with pytest.raises(ValueError,match="result syntax rejected"):
+        s.apply_token(uid,f,edit(f,b"38",b"38.spd"))
+    assert f.content==raw
+    bad=file("a.darkest",b'armour: .hp 38.spd 0')
+    with pytest.raises(ValueError,match="input syntax not fully parsed"):
+        s.apply_token(uid,bad,edit(bad,b"38.spd",b"38"))
+    inspected=s.inspect(uid,bad,base=bad)
+    assert inspected.syntax is ParseStatus.ERROR and inspected.preservation is V.PASS
+    assert bad.content==b'armour: .hp 38.spd 0'
