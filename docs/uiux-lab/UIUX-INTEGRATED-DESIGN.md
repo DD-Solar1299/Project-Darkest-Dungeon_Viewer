@@ -386,7 +386,7 @@ Import 검사→User Custom 보관→Workspace 복사→Index 갱신→지원 �
 | 작업 관리 ID(제안) | 작업 | 종료 조건 | 상태 |
 |---|---|---|---|
 | BUX-01 | V3 기준선·화면 인벤토리 | 55개 route 후보, global/internal 구분, 최신 통합/개별 기준 및 overlay 고정 | 완료 — 기준 입력 고정 |
-| BUX-02 | 요구사항 양방향 추적 | 계승 V1/V2 + V3 REQ/AC/TV의 화면·내부 진입·비UI 책임 및 예외 연결, 미연결 명시 | 대기 |
+| BUX-02 | 요구사항 양방향 추적 | 계승 V1/V2 + V3 REQ/AC/TV의 화면·내부 진입·비UI 책임 및 예외 연결, 미연결 명시 | 진행 — V3 자체 추적 초안/계승 일부 |
 | BUX-03 | Alpha 공유 계약·V3 차이 | 실제 공유 컴포넌트 ID, props/상태/이벤트, 토큰/아이콘, 공통 변경 영향, 버전별 차이, 고정 증거 | 대기 |
 | BUX-04 | V3 AppShell·공통 UX | Data Sources 체크 dropdown, 열린 화살표, hover/pin, 10 아이콘, navigation/Back/권한·상태 | 대기 |
 | BUX-05 | 계승 화면 상세 설계 | 49개 계승 화면 기준 확인 및 V3 변경 반영; Alpha 공통 재사용 | 대기 |
@@ -404,3 +404,14 @@ Alpha 결과를 받을 때 공통 변경은 컴포넌트 ID/변경 전후/적용
 ## BUX-01 — V3 Beta 기준 입력 확정 (2026-12-09 KST)
 
 [전체 화면 매핑·원문 고정 목록](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/606ac98a984b2adb1aac7cd45b1145d1dac56096/docs/uiux-lab/V3-BETA-UIUX-MAPPING.md)에 BUX-01 검수 결과 추가. 최신 V1/V2/V3 기준선·통합 원문·13개 V3 개별 페이지 및 승인 overlay, P09 직접 대조. 10/55, global3, V3 적용 내부 후보30/30 상위 route 일치, V2 49/784 계승 +6 신규(확장 필드 11). FIX30+EXT R002 REQ265/AC365/TV141 중복0, PH-TV15 보류. MA/MTL 내부 이동, Report 이동, AL 자원 관리자, CS 전투 전담 등 버전별 변경 보존. 별도 V3 Alpha 리뷰 PR79(6e6851a) 확인, 제품 Alpha와 분리, 재사용 검토 대상. BAA R08 연구·GR/BM은 참고, 승인 범위 확대 없음. BASELINE_INPUT_PINNED / ROUTE_INVENTORY_COMPLETE / DETAIL_TRACE_PENDING. 다음 BUX-02 개별 REQ/AC/TV↔화면/비UI 책임 전수 매핑. UX10 HOLD 및 V2/V3 전체 Tasks NO-GO, 실제 제품 검증/route binding 미실행, 기존 요구사항/PLAN/main/Alpha 브랜치 불변.
+
+## BUX-02-01 — V3 자체 요구사항 추적 및 V2 등록 부분집합 (2026-12-09 KST)
+
+상태: V3_OWN_TRACE_DRAFT_COMPLETE / INHERITED_TRACE_PARTIAL / BUX-02_IN_PROGRESS. 사용자 지시로 Alpha 인계 답변 대기와 독립적으로 진행.
+
+- FIX30 정식 포인터 754개 및 10개 원문 스냅샷 blob 일치, EXT R002 17개 반영. V3 자체 REQ 265/AC 365/TV 141. 원문 REQ↔AC 468, AC↔TV 517(역방향 517, active/conditional/context/deferred 구분), 관계 불일치 0. 공통/상위 gate 참조는 별도, PH-TV15 보류 유지. 이는 문서 관계 확인이지 제품 시험 아님.
+- 265개 REQ 각각에 실제 원문 제목·output·source pointer·선행 참조·제약·후보 화면/슬롯/CMP ID·AC/TV를 기록. 후보 37개 CMP 역색인, 화면 역색인. V3-NAV-016은 제품 UI가 아닌 Master 관리로 분리. UI 배치·서비스 연결·컴포넌트 구현 승인 아님. chart 후보 보류 상태 등 기존 CMP 판정 유지. V3-NAV의 역사 10/57 문구는 최신 CR/RES/NAV/EXT 현행 10/55 우선. 확장 4종 비활성화 시 등록 데이터 유지.
+- G14/G15 V2 등록 93개 원문 행 및 승인/AC 초안 상태를 유지하고 V3 후보 host를 연결. E04 54개 처분 이력 별도, 중복 가능, 신규 ID 합산 금지. V1 계승 전체/V2 나머지 leaf·현행 CR 상세·784셀 재분류·전문 컴포넌트 및 정확 AC별 UI/서비스 검증은 미완료. 따라서 BUX-02 전체 완료로 표시하지 않음.
+- 다음 BUX-02-02: V1 계승 정식 원문 및 V2 잔여 등록/그룹/overlay를 구분하여 실제 UI 적용 범위 검수, 누락·충돌·미확인 근거 명시. 이후 Alpha PR79 인계 결과 기반 공통/전문 CMP props/state/event/DTO 대조(BUX-03 등). 기존 BUX-01 55 route+3 global+30 내부 후보 유지. 제품 Tasks 전체 진입 NO-GO, UX10 HOLD, main/SDD/PLAN/Alpha 및 제품 코드 변경 없음.
+
+[V3 265행 양방향 추적 JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d808b255dcf800a2096b29377b1f0c1772f9952d/docs/uiux-lab/BUX-02-V3-OWN-REQUIREMENT-TRACE_v0.1.json) · [V2 93행 계승 후보 JSON](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/45fbfe140749b7336f1cf17e41a640707a47077b/docs/uiux-lab/BUX-02-V2-REGISTER-SUBSET_v0.1.json)
