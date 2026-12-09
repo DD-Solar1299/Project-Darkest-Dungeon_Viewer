@@ -104,3 +104,132 @@ def resolve_entry(report, *, language, key, occurrence, expected_fingerprint):
     if not matches:
         return LocalizedValue(LocalizationStatus.MISSING)
     return LocalizedValue(LocalizationStatus.OK, matches, matches[0].language, 0)
+
+
+# R06/R07 observed subset, not the full native token grammar. Unknown syntax
+# deliberately requires review. XML text has parser-normalized line endings.
+import re
+from collections import Counter, defaultdict
+from dd_viewer.shared.models.localization import LocalizationIntegrity, LocalizationIssue
+
+_PROTECTED = re.compile(
+    r'%\+d|%[sd%]|\{colour_start\|[^{}\r\n|]+\}|\{colour_end\}'
+    r'|\\n|\n|%|\{[^{}\r\n]*\}|[{}]|<[^<>\r\n]*>|[<>]|\\[^\r\n]?'
+)
+_MAX_DIAGNOSTIC_ENTRIES = 25000
+_MAX_DIAGNOSTIC_CHARS = 2 * 1024 * 1024
+_MAX_DIAGNOSTIC_ISSUES = 500
+
+
+def _protected_signature(text):
+    tokens, unknown = [], False
+    depth, unbalanced = 0, False
+    for match in _PROTECTED.finditer(text):
+        token = match.group()
+        if token in ("%s", "%d", "%+d", "%%", "\\n", "\n"):
+            tokens.append(token)
+        elif token.startswith("{colour_start|") and token.endswith("}") and len(token)>15:
+            tokens.append(token)
+            depth += 1
+        elif token == "{colour_end}":
+            tokens.append(token)
+            if not depth:unbalanced=True
+            else:depth -= 1
+        else:
+            unknown = True
+    return tuple(tokens), unknown, unbalanced or depth!=0
+
+
+def diagnose_localization(report, *, source_language, target_language,
+                          expected_fingerprint, cancelled=lambda:False):
+    """R06/R07 exact single-file diagnostic; no fallback, edits or repair."""
+    if not isinstance(report, LocalizationReport):
+        raise TypeError("typed localization report required")
+    if not isinstance(expected_fingerprint, Fingerprint):
+        raise TypeError("expected fingerprint required")
+    if any(not isinstance(v,str) or not v.strip() or len(v)>64
+           for v in (source_language,target_language)):
+        raise ValueError("explicit language pair required")
+    source_language, target_language = source_language.casefold(), target_language.casefold()
+    if source_language == target_language:
+        raise ValueError("distinct languages required")
+    ref=report.file_ref
+    ref.require_exact()
+    def result(status, **kwargs):
+        return LocalizationIntegrity(ref,source_language,target_language,status,**kwargs)
+    if cancelled():raise InterruptedError()
+    if report.status is not LocalizationStatus.OK:
+        return result(report.status.value)
+    if ref.fingerprint!=expected_fingerprint or hashlib.sha256(report.raw).hexdigest()!=expected_fingerprint.digest:
+        return result("STALE")
+    if len(report.raw)>MAX_BYTES or len(report.entries)>_MAX_DIAGNOSTIC_ENTRIES:
+        return result("LIMITED",truncated=True)
+    # Re-read the pinned bytes using the existing strict reader. Never trust
+    # caller-altered entries or infer absence from an incomplete report.
+    checked=read_localization(ref,report.raw)
+    if checked.status is not LocalizationStatus.OK or checked.entries!=report.entries:
+        return result("UNAVAILABLE")
+    if cancelled():raise InterruptedError()
+    # Empty language blocks and duplicate blocks cannot be derived solely
+    # from entry rows. Parse the same bytes, never another file or revision.
+    root=parse_xml(report.raw.decode("utf-8-sig"))
+    blocks=Counter(node["attributes"]["id"].casefold() for node in root["children"])
+    issues=[]
+    issue_count=0
+    error_count=0
+    def add(code,severity,key=None,a=(),b=()):
+        nonlocal issue_count,error_count
+        issue_count+=1
+        error_count+=severity=="ERROR"
+        if len(issues)<_MAX_DIAGNOSTIC_ISSUES:
+            issues.append(LocalizationIssue(code,severity,key,len(a) if key is not None else None,
+                len(b) if key is not None else None,tuple(e.span for e in a[:8]),tuple(e.span for e in b[:8])))
+    for lang,side in ((source_language,"SOURCE"),(target_language,"TARGET")):
+        if blocks[lang]==0:add(side+"_LANGUAGE_MISSING","ERROR")
+        elif blocks[lang]>1:add(side+"_LANGUAGE_BLOCK_AMBIGUOUS","REVIEW")
+    left,right=defaultdict(list),defaultdict(list)
+    left_order,right_order=[],[]
+    budget=0
+    for entry in report.entries:
+        if cancelled():raise InterruptedError()
+        if entry.language==source_language:
+            left[entry.key].append(entry);left_order.append(entry.key)
+        elif entry.language==target_language:
+            right[entry.key].append(entry);right_order.append(entry.key)
+        else:continue
+        budget+=len(entry.text)
+        if budget>_MAX_DIAGNOSTIC_CHARS:
+            return result("LIMITED",truncated=True)
+    if any(blocks[lang]!=1 for lang in (source_language,target_language)):
+        return result("LANGUAGE_UNAVAILABLE" if any(blocks[lang]==0 for lang in (source_language,target_language))
+                      else "LANGUAGE_AMBIGUOUS",source_entries=len(left_order),target_entries=len(right_order),
+                      issues=tuple(issues),issue_count=issue_count)
+    missing=extra=compared=0
+    # Multiset counts in both directions. Repeated IDs are not errors per se,
+    # but equal counts/order cannot prove which dialogue translation matches.
+    for key in dict.fromkeys((*left_order,*right_order)):
+        if cancelled():raise InterruptedError()
+        a,b=left.get(key,()),right.get(key,())
+        if len(a)>len(b):
+            missing+=len(a)-len(b);add("MISSING_OCCURRENCES","ERROR",key,a,b)
+        if len(b)>len(a):
+            extra+=len(b)-len(a);add("EXTRA_OCCURRENCES","ERROR",key,a,b)
+        if any(not e.text.strip() for e in a):add("SOURCE_EMPTY","REVIEW",key,a,b)
+        if any(not e.text.strip() for e in b):add("TARGET_EMPTY","REVIEW",key,a,b)
+        if len(a)>1 or len(b)>1:
+            add("DUPLICATE_ALIGNMENT_UNVERIFIED","REVIEW",key,a,b)
+            continue
+        if len(a)!=1 or len(b)!=1:continue
+        compared+=1
+        sa,ua,ba=_protected_signature(a[0].text)
+        sb,ub,bb=_protected_signature(b[0].text)
+        if sa!=sb:add("PROTECTED_SIGNATURE_MISMATCH","ERROR",key,a,b)
+        if ba or bb:add("COLOUR_BALANCE_INVALID","ERROR",key,a,b)
+        if ua or ub:add("UNKNOWN_TOKEN_SYNTAX","REVIEW",key,a,b)
+    if missing==0 and extra==0 and left_order!=right_order:
+        add("KEY_ORDER_CHANGED","REVIEW")
+    status=("ISSUES_OBSERVED" if error_count else "REVIEW_REQUIRED" if issue_count
+            else "NO_ISSUES_IN_SUPPORTED_CHECKS")
+    return result(status,source_entries=len(left_order),target_entries=len(right_order),
+        compared_unique_keys=compared,missing_occurrences=missing,extra_occurrences=extra,
+        issues=tuple(issues),issue_count=issue_count,truncated=issue_count>len(issues))
