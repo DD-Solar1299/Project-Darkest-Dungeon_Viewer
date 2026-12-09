@@ -556,6 +556,11 @@ class HeroViewerPanel(QWidget):
                 for related in value.effects:
                     edge=related.edge
                     lines.append(f"Effect {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
+                for path in value.effect_buffs:
+                    lines.append(f"Effect → Buff: {path.effect.edge.target_data_id} | {path.coverage}")
+                    for buff in path.buffs:
+                        edge=buff.edge
+                        lines.append(f"  Buff {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
                 for key,obs in (("Launch",value.launch),("Target",value.target)):
                     lines.append(f"{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
             if skill.action is None:lines.append("Action/FX link unavailable or ambiguous")

@@ -16,6 +16,13 @@ class RankObservation:
     rule: str=""
 
 @dataclass(frozen=True,slots=True)
+class EffectBuffObservation:
+    """Two direct hops, never a calculated or transitive game effect."""
+    effect: RelatedItem
+    buffs: tuple[RelatedItem,...]=()
+    coverage: str="UNAVAILABLE"
+
+@dataclass(frozen=True,slots=True)
 class SkillLevel:
     info_ref: FileRef
     node: Node
@@ -27,6 +34,7 @@ class SkillLevel:
     binding_status: str="UNBOUND"
     effects: tuple[RelatedItem,...]=()
     effects_complete: bool=False
+    effect_buffs: tuple[EffectBuffObservation,...]=()
 
 @dataclass(frozen=True,slots=True)
 class SkillAction:

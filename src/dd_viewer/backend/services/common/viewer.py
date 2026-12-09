@@ -227,8 +227,13 @@ class ViewerService:
         if cancelled():
             return Result(ResultStatus.CANCELLED)
         from dd_viewer.shared.models.related import RelationDirection
+        from dd_viewer.shared.models.hero_skill import EffectBuffObservation
         skills=[]
         cache={}
+        # Per hero-detail request, not a new graph traversal or runtime service.
+        # Bound extra effect reads and returned buff rows; retain each first-hop occurrence.
+        remaining_effect_reads=128
+        remaining_buff_rows=512
         for skill in self._index.hero_skill_projection(projection):
             levels=[]
             for level in skill.levels:
@@ -240,7 +245,57 @@ class ViewerService:
                     if rel.revision!=revision:
                         return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
                     if rel.status in (ResultStatus.OK,ResultStatus.PARTIAL):
-                        level=replace(level,effects=rel.data.items,effects_complete=rel.data.total is not None and rel.data.next_cursor is None)
+                        declared=tuple(f.values for f in level.node.fields if f.name=="effect")
+                        invalid=any(not values or any(not t.value.strip() for t in values) for values in declared)
+                        complete=(not invalid and rel.data.total is not None and rel.data.next_cursor is None
+                            and len(rel.data.items)==sum(len(values) for values in declared))
+                        paths=[]
+                        for effect in rel.data.items:
+                            if cancelled():return Result(ResultStatus.CANCELLED)
+                            target=effect.other_ref
+                            if target is None:
+                                paths.append(EffectBuffObservation(effect,coverage="UNRESOLVED_EFFECT"))
+                                continue
+                            if target.source_id!=level.record_ref.source_id or target.entity_type!="effect":
+                                paths.append(EffectBuffObservation(effect,coverage="UNAVAILABLE"))
+                                continue
+                            if remaining_effect_reads<=0 or remaining_buff_rows<=0:
+                                paths.append(EffectBuffObservation(effect,coverage="LIMITED"))
+                                continue
+                            remaining_effect_reads-=1
+                            observed=self._index.get_record(target,allowed_sources=allowed_sources,
+                                expected_index_revision=index_rev)
+                            if observed.revision!=revision:
+                                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+                            if observed.status is not ResultStatus.OK or observed.data.ref!=target:
+                                paths.append(EffectBuffObservation(effect,coverage="UNAVAILABLE"))
+                                continue
+                            if cancelled():return Result(ResultStatus.CANCELLED)
+                            buffs=self._relations.get_relations(target,allowed_sources=allowed_sources,
+                                direction=RelationDirection.OUTGOING,target_type="buff",
+                                page_request=PageRequest(min(100,remaining_buff_rows)),
+                                expected_index_revision=index_rev)
+                            if buffs.revision!=revision:
+                                return failure(ErrorCode.STALE_REVISION,"hero.viewer_stale",revision)
+                            if buffs.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
+                                paths.append(EffectBuffObservation(effect,coverage="UNAVAILABLE"))
+                                continue
+                            rows=buffs.data.items
+                            remaining_buff_rows-=len(rows)
+                            fields=tuple(values for name,values in observed.data.parsed_data.get("fields",()) if name=="buff_ids")
+                            invalid_buffs=any(not values or any(not v.strip() for v in values) for values in fields)
+                            if buffs.data.next_cursor is not None:
+                                coverage="LIMITED"
+                            elif invalid_buffs:
+                                coverage="EMPTY_OR_INVALID_DECLARATION"
+                            elif buffs.data.total is None or len(rows)!=sum(len(values) for values in fields):
+                                coverage="PARTIAL_OR_UNKNOWN"
+                            elif not fields:
+                                coverage="NOT_DECLARED"
+                            else:
+                                coverage="DIRECT_CLAIMS_COMPLETE"
+                            paths.append(EffectBuffObservation(effect,rows,coverage))
+                        level=replace(level,effects=rel.data.items,effects_complete=complete,effect_buffs=tuple(paths))
                 levels.append(level)
             skill=replace(skill,levels=tuple(levels))
             if self._localization is not None:
