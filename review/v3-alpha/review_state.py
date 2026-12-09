@@ -94,7 +94,7 @@ class ReviewData:
         candidate = self.specs["delta"].get(key)
         if candidate:
             return candidate["ko" if locale in ("ko", "ko-x-project") else "en"]
-        raise KeyError(key)
+        return key  # defensive display fallback for missing UI keys
 
     def route_key(self, route):
         if route in self.config["globals"]:
@@ -136,6 +136,7 @@ class ReviewSession:
     pending_scope: tuple[int, ...] | None = None
     generation: int = 0
     ordinal: int = 0
+    preferences_draft: dict | None = None
     favorites: set[str] = field(default_factory=set)
     pins: set[str] = field(default_factory=lambda: {"hero"})
     hover: str | None = None
@@ -217,6 +218,20 @@ class ReviewSession:
         if changed:
             self.generation += 1
         return changed
+
+    def open_preferences(self):
+        if self.preferences_draft is None:
+            self.preferences_draft = {"locale": self.locale, "game_locale": self.game_locale,
+                                      "theme": self.theme, "scale": self.scale}
+        return self.preferences_draft
+
+    def cancel_preferences(self):
+        self.preferences_draft = None
+
+    def apply_preferences(self):
+        if self.preferences_draft is not None:
+            self.set_preferences(**self.preferences_draft)
+            self.preferences_draft = None
 
     def set_preferences(self, locale, game_locale, theme, scale):
         if (locale not in self.data.catalogs or game_locale not in self.data.catalogs

@@ -105,11 +105,21 @@ class SourceChoice(QToolButton):
         self.menu_popup.clear()
         w, layout = column()
         layout.setContentsMargins(12, 12, 12, 12)
+        checks = []
         for index, key in enumerate(SOURCES):
             check = ChoiceField(self.win.t(key))
             check.setChecked(index in self.win.state.pending_scope)
             check.toggled.connect(lambda selected, i=index: self.win.state.change_source(i, selected))
+            checks.append(check)
             layout.addWidget(check)
+        bulk, bulk_line = row()
+        all_button = ActionButton(self.win.t("common.select_all"))
+        none_button = ActionButton(self.win.t("common.none"))
+        all_button.clicked.connect(lambda: [check.setChecked(True) for check in checks])
+        none_button.clicked.connect(lambda: [check.setChecked(False) for check in checks])
+        bulk_line.addWidget(all_button)
+        bulk_line.addWidget(none_button)
+        layout.addWidget(bulk)
         buttons, line = row()
         cancel = ActionButton(self.win.t("common.cancel"))
         apply = ActionButton(self.win.t("common.apply"))
@@ -194,6 +204,15 @@ class GroupFrame(QFrame):
     def click(self):
         if not self.items:
             self.win.navigate("favorites")
+        elif self.win.state.collapsed:
+            menu = QMenu(self.head)
+            for route, _ in self.items:
+                action = menu.addAction(self.win.t(route["key"]))
+                action.triggered.connect(lambda checked=False, r=route["id"]: self.win.navigate(r))
+            menu.aboutToShow.connect(lambda: self.head.setProperty("expanded", True))
+            menu.aboutToHide.connect(lambda: self.head.setProperty("expanded", False))
+            menu.aboutToHide.connect(menu.deleteLater)
+            menu.popup(self.head.mapToGlobal(QPoint(self.head.width(), 0)))
         else:
             self.win.state.toggle_group(self.key)
             self.win.refresh_nav()
@@ -234,12 +253,29 @@ class ReviewWindow(QMainWindow):
         self.card_widgets = []
         self.main_scroll = None
         self.tabs = None
+        self.layout_band = None
         self.setWindowTitle("DD Viewer — V3 Alpha (native UI review)")
         self.setMinimumSize(800, 600)
         self.resize(1280, 800)
         self.base_font = QApplication.instance().font()
         self.apply_theme()
         self.rebuild()
+
+    def closeEvent(self, event):
+        draft = self.state.preferences_draft
+        if draft is not None and any(draft[k] != getattr(self.state, k) for k in draft):
+            dialog = QMessageBox(self)
+            dialog.setWindowTitle(self.t("menu.settings"))
+            dialog.setText(self.t("status.applied_for_this_session"))
+            discard = dialog.addButton(self.t("common.close"), QMessageBox.ButtonRole.DestructiveRole)
+            cancel = dialog.addButton(self.t("common.cancel"), QMessageBox.ButtonRole.RejectRole)
+            dialog.setDefaultButton(cancel)
+            dialog.exec()
+            if dialog.clickedButton() != discard:
+                event.ignore()
+                return
+            self.state.cancel_preferences()
+        event.accept()
 
     def t(self, key):
         return self.data.text(key, self.state.locale)
@@ -353,6 +389,11 @@ class ReviewWindow(QMainWindow):
             self.state.set_width(self.width())
             if was != self.state.collapsed:
                 self.resize_sidebar()
+            band = 2 if self.width() >= 1200 else 1 if self.width() >= 1000 else 0
+            if self.layout_band is not None and band != self.layout_band and self.main_scroll is not None:
+                self.save_view()
+                self.layout_band = band
+                self.refresh_page()
 
     def locale_options(self, game=False):
         return [(k, c["native_name"]) for k, c in self.data.catalogs.items()
@@ -361,6 +402,8 @@ class ReviewWindow(QMainWindow):
     def select_language(self, locale):
         self.save_view()
         self.state.set_preferences(locale, self.state.game_locale, self.state.theme, self.state.scale)
+        if self.state.preferences_draft is not None:
+            self.state.preferences_draft["locale"] = locale
         self.rebuild()
 
     def rebuild(self):
@@ -439,6 +482,7 @@ class ReviewWindow(QMainWindow):
         self.refresh_status()
 
     def refresh_page(self):
+        self.layout_band = 2 if self.width() >= 1200 else 1 if self.width() >= 1000 else 0
         if self.main_scroll is not None:
             self.page_layout.removeWidget(self.main_scroll)
             self.main_scroll.deleteLater()
@@ -513,24 +557,32 @@ class ReviewWindow(QMainWindow):
 
     def preference_editor(self):
         state = self.state
-        draft = {"locale":state.locale,"game_locale":state.game_locale,"theme":state.theme,"scale":state.scale}
+        draft = state.open_preferences()
         w, layout = column()
         form = QFormLayout()
         def choice(key, field, options):
             control = ChevronChoice(options, draft[field], lambda value: draft.update({field:value}), self.t(key))
             form.addRow(label(self.t(key)), control)
-        choice("language.program_language", "locale", self.locale_options())
-        choice("language.game_data_language", "game_locale", self.locale_options(game=True))
+        form.addRow(label(self.t("language.program_language")),
+                    ChevronChoice(self.locale_options(), state.locale, self.select_language, self.t("language.program_language")))
+        game = QToolButton()
+        game.setText(self.t("status.not_queried") + "  ›")
+        game.setEnabled(False)
+        game.setAccessibleName(self.t("language.game_data_language"))
+        form.addRow(label(self.t("language.game_data_language")), game)
         choice("label.theme_live_preview", "theme", [(x, self.t("label."+x)) for x in ("dark","light","system")])
         choice(self.data.specs["labels"]["scale"], "scale", [(x, f"{x}%") for x in range(80,151,10)])
         layout.addLayout(form)
         buttons, line = row()
         def apply():
-            self.state.set_preferences(**draft)
+            self.state.apply_preferences()
             self.apply_theme()
             self.rebuild()
+        def cancel():
+            self.state.cancel_preferences()
+            self.refresh_page()
         line.addWidget(self.action("common.apply", apply))
-        line.addWidget(self.action("common.cancel", self.refresh_page))
+        line.addWidget(self.action("common.cancel", cancel))
         layout.addWidget(buttons)
         layout.addWidget(self.note("status.applied_for_this_session"))
         return SummaryCard(w)

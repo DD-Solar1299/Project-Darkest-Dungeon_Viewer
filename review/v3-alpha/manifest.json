@@ -7400,5 +7400,25 @@
   "localeDelta": {
     "count": 163,
     "policy": "Draft EN/KO; ko-x-project KO candidate; other 11 catalogs English fallback; not approved translation"
+  },
+  "nativeReview": {
+    "version": "0.3-preparation",
+    "status": "NATIVE_QT_REVIEW_AUTHORED_RUNTIME_PENDING",
+    "files": [
+      "native-review-config.json",
+      "review_state.py",
+      "native_review.py"
+    ],
+    "tests": "tests/test_v3_alpha_native_review.py",
+    "catalogs": 14,
+    "officialKeys": 182,
+    "draftTerms": 163,
+    "routes": 55,
+    "internalViews": 30,
+    "detailTabs": 298,
+    "settingsTabs": 13,
+    "panels": 652,
+    "serviceBinding": "UNBOUND",
+    "productBootstrapChanged": false
   }
 }
