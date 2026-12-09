@@ -5,3 +5,7 @@ Isolated executable frontend shell, not a finished product frontend. Main snapsh
 - Catalogs 14×1189 = 16646 entries; 138 distinct bound keys, remaining strings not claimed used. Existing display keys reused; route IDs independent. HTML has embedded projection for offline use. New strings, remaining detailed UI and exact 265 REQ/365 AC/141 TV plus inherited trace still need verification; no final approval. Technical product label V3 Alpha remains intentionally unchanged; detailed string inventory and translation delta review remain.
 - JS syntax PASS; pure model checks 80/80 (55 routes, 14 locales, scope/hover/history and integrity); additional final mock DOM assertions 138/138 (all 55 route layouts and 14 locale renders plus scope and navigation); actual browser/Qt NOT_RUN. Smoke runner authored, not executed. Actual layout, accessibility, integration, UAT pending.
 - User request: alpha frontend creation. Delivered first integrated executable review foundation, not frontend completion. Existing UX-10 HOLD, V2/V3 product Tasks NO-GO retained.
+
+
+## v0.2
+See FA-02-04-SPECIALIST-SCREENS.md. Updated counts and specialist screens supersede v0.1 review scope. Existing original catalogs unchanged. Actual Qt runtime remains unverified.

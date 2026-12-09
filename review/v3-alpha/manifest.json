@@ -1,6 +1,6 @@
 {
-  "version": "v3-alpha-review-0.1",
-  "status": "FRONTEND_SHELL_IMPLEMENTED_DOMAIN_UI_PARTIAL",
+  "version": "v3-alpha-review-0.2",
+  "status": "SPECIALIST_LAYOUTS_EXPANDED_REVIEW_ONLY",
   "routeSource": "e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2",
   "localeSource": "eea95c7dec29a111f1c3da6b5e8e29de9ad33ee1",
   "uxSource": "c9bf4076dc8ac9f091ff3d5414861e9c424745b3",
@@ -91,6 +91,8 @@
     }
   ],
   "usedKeys": [
+    "action.browse",
+    "action.duplicate",
     "common.all",
     "common.apply",
     "common.back",
@@ -103,7 +105,9 @@
     "common.edit",
     "common.export",
     "common.filter",
+    "common.import",
     "common.localization",
+    "common.mod_id",
     "common.name",
     "common.next",
     "common.none",
@@ -112,40 +116,73 @@
     "common.raw_data",
     "common.read_only",
     "common.record_revision",
+    "common.redo",
+    "common.refresh",
     "common.related_data",
     "common.remove",
+    "common.reset",
     "common.save",
     "common.search",
     "common.select_all",
     "common.sort",
     "common.source_path",
+    "common.translation_key",
     "common.unavailable",
+    "common.undo",
+    "common.unknown",
     "common.user_changes",
     "common.validate",
     "common.workspace",
+    "common.workspace_copy",
+    "diagnostic.category.source",
+    "display.state.verified",
     "field.difference",
+    "field.direct_input",
     "field.graph",
     "field.list",
+    "field.select_exact_hero",
     "field.select_exact_record",
+    "label.acc",
+    "label.background",
     "label.basic",
+    "label.bleed",
+    "label.blight",
+    "label.crit",
     "label.dark",
+    "label.deathblow",
+    "label.debuff",
+    "label.disease",
+    "label.dmg",
+    "label.dodge",
+    "label.effects",
     "label.exit",
+    "label.grid",
     "label.hero_card",
+    "label.horizontal",
     "label.light",
     "label.list",
+    "label.max_hp",
+    "label.move",
+    "label.party_definitions",
     "label.path",
+    "label.path_settings",
     "label.preview",
+    "label.protection",
     "label.records",
     "label.records.ece84ae1",
     "label.selected_equipment",
     "label.skill",
     "label.skins_unknown",
     "label.source",
+    "label.spd",
+    "label.stun",
     "label.system",
     "label.target",
     "label.theme_live_preview",
     "label.toggle_sidebar",
+    "label.trap",
     "label.validation_not_run",
+    "label.virtue_chance",
     "language.game_data_language",
     "language.language",
     "language.program_language",
@@ -154,7 +191,9 @@
     "menu.codex.affliction",
     "menu.codex.buff",
     "menu.codex.journal",
+    "menu.codex.narration",
     "menu.codex.settings",
+    "menu.codex.skill",
     "menu.codex.trinket",
     "menu.curio",
     "menu.curio.codex",
@@ -227,7 +266,12 @@
     "status.not_queried",
     "status.this_section_awaits_implementation_and_verification",
     "status.unavailable",
+    "tab.background_comic",
     "tab.compare_builds",
+    "tab.registered_relations",
+    "tab.related_content_more",
+    "tab.special_events",
+    "tab.special_mechanisms",
     "tab.stats_resistances_8_8"
   ],
   "routes": [
@@ -6613,16 +6657,748 @@
   ],
   "limitations": [
     "No real backend/service binding",
-    "Profile templates are incomplete domain UX",
-    "Not approved V3 Tasks or product release",
-    "No full requirement ID/AC/TV mapping"
+    "Domain layouts and many data-bearing controls are incomplete/disabled",
+    "No full individual REQ/AC/TV mapping",
+    "Native Qt product integration not performed",
+    "New language delta not approved"
   ],
   "verification": {
     "syntax": "PASS",
     "pureModelInitial": 80,
-    "mockDOMAssertions": 138,
+    "mockDOMAssertions": 2019,
     "finalBrowser": "NOT_RUN",
     "qt": "NOT_RUN",
-    "catalogBlobs": 14
+    "catalogBlobs": 14,
+    "packedPanelDefinitions": 203,
+    "standaloneUtf8Bytes": 187883
+  },
+  "screenSpecs": {
+    "data.base": {
+      "source": "UX08-01",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "data.local": {
+      "source": "UX08-01",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "data.steam": {
+      "source": "UX08-01",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "data.custom": {
+      "source": "UX08-01",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "data.workspace": {
+      "source": "UX08-02",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 10,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "data.export": {
+      "source": "UX08-03",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.list": {
+      "source": "UX07-01",
+      "layout": "list",
+      "tabs": 2,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.viewer": {
+      "source": "UX07-02 v0.2",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.codex": {
+      "source": "UX07-04",
+      "layout": "split",
+      "tabs": 12,
+      "panels": 17,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.settings": {
+      "source": "UX07-06 HSET001–014",
+      "layout": "editor",
+      "tabs": 14,
+      "panels": 30,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.skin": {
+      "source": "UX07-05",
+      "layout": "skin",
+      "tabs": 5,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.list": {
+      "source": "P09 list",
+      "layout": "list",
+      "tabs": 2,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.viewer": {
+      "source": "P09 viewer",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.codex": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 9,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.settings": {
+      "source": "P09 editor",
+      "layout": "editor",
+      "tabs": 10,
+      "panels": 22,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.skin": {
+      "source": "P09 skin",
+      "layout": "skin",
+      "tabs": 5,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "curio.list": {
+      "source": "P09 list",
+      "layout": "list",
+      "tabs": 2,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "curio.viewer": {
+      "source": "P09 viewer",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "curio.codex": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 9,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "curio.settings": {
+      "source": "P09 editor",
+      "layout": "editor",
+      "tabs": 10,
+      "panels": 22,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "curio.skin": {
+      "source": "P09 skin",
+      "layout": "skin",
+      "tabs": 5,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.list": {
+      "source": "P09 list",
+      "layout": "list",
+      "tabs": 2,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.viewer": {
+      "source": "P09 viewer",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.codex": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 9,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.settings": {
+      "source": "P09 editor",
+      "layout": "editor",
+      "tabs": 10,
+      "panels": 22,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.skin": {
+      "source": "P09 skin",
+      "layout": "skin",
+      "tabs": 5,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.viewer": {
+      "source": "P09 viewer",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.codex": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 9,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.settings": {
+      "source": "P09 editor",
+      "layout": "editor",
+      "tabs": 10,
+      "panels": 22,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.skin": {
+      "source": "P09 skin",
+      "layout": "skin",
+      "tabs": 5,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hero.build": {
+      "source": "UX07-03 NM010",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 12,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "monster.build": {
+      "source": "P09 encounter",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "dungeon.build": {
+      "source": "P09 layout",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 10,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.build": {
+      "source": "P09 layout",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "hamlet.list": {
+      "source": "P09 hamlet",
+      "layout": "split",
+      "tabs": 2,
+      "panels": 5,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.quirk_disease": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 13,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.buff": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.trinket": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.item": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.effect": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.affliction": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.journal": {
+      "source": "P09 codex",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.raw_data": {
+      "source": "P09 raw",
+      "layout": "split",
+      "tabs": 13,
+      "panels": 27,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "codex.settings": {
+      "source": "P09 editor",
+      "layout": "editor",
+      "tabs": 5,
+      "panels": 11,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "analysis.relations": {
+      "source": "P09 DRE",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "analysis.systems": {
+      "source": "P09 GSE",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "analysis.combat": {
+      "source": "P09 CS / C05 C06 NM009 NM010",
+      "layout": "split",
+      "tabs": 3,
+      "panels": 7,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "analysis.balance": {
+      "source": "P09 BA",
+      "layout": "split",
+      "tabs": 2,
+      "panels": 6,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "analysis.performance": {
+      "source": "P09 PERF",
+      "layout": "split",
+      "tabs": 2,
+      "panels": 6,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "report.main": {
+      "source": "P09 RPT",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 8,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "tools.mod_manager": {
+      "source": "UX08-06/P09",
+      "layout": "split",
+      "tabs": 7,
+      "panels": 14,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "tools.mod_builder": {
+      "source": "UX08-07/P09",
+      "layout": "split",
+      "tabs": 9,
+      "panels": 18,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "tools.batch_automation": {
+      "source": "P09 BAA",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "tools.document_export": {
+      "source": "UX08-08/P09",
+      "layout": "split",
+      "tabs": 4,
+      "panels": 9,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    },
+    "tools.resource_manager": {
+      "source": "P09 RES/UX08-05",
+      "layout": "split",
+      "tabs": 6,
+      "panels": 13,
+      "binding": "UNBOUND",
+      "trace": "FUNCTION_GROUP_ONLY"
+    }
+  },
+  "internalViews": [
+    {
+      "label": "미분류 데이터",
+      "route_id": "codex.raw_data",
+      "subview": "unclassified",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_unclassified"
+    },
+    {
+      "label": "능력치",
+      "route_id": "codex.raw_data",
+      "subview": "stats",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_stats"
+    },
+    {
+      "label": "스킬",
+      "route_id": "codex.raw_data",
+      "subview": "skills",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "menu.codex.skill"
+    },
+    {
+      "label": "상태",
+      "route_id": "codex.raw_data",
+      "subview": "status",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "language.status"
+    },
+    {
+      "label": "보상 테이블",
+      "route_id": "codex.raw_data",
+      "subview": "loot_table",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_loot_table"
+    },
+    {
+      "label": "대사",
+      "route_id": "codex.raw_data",
+      "subview": "dialogue",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_dialogue"
+    },
+    {
+      "label": "나레이션",
+      "route_id": "codex.raw_data",
+      "subview": "narration",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "menu.codex.narration"
+    },
+    {
+      "label": "사운드",
+      "route_id": "codex.raw_data",
+      "subview": "sound",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_sound"
+    },
+    {
+      "label": "영상",
+      "route_id": "codex.raw_data",
+      "subview": "video",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_video"
+    },
+    {
+      "label": "시각효과",
+      "route_id": "codex.raw_data",
+      "subview": "fx",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_fx"
+    },
+    {
+      "label": "게임규칙",
+      "route_id": "codex.raw_data",
+      "subview": "game_rules",
+      "scope": "V2+",
+      "sidebar": false,
+      "access": "READ_ONLY",
+      "binding": "UNBOUND",
+      "key": "alpha.internal_game_rules"
+    },
+    {
+      "route_id": "codex.quirk_disease",
+      "label": "기벽",
+      "subview": "quirk",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_quirk"
+    },
+    {
+      "route_id": "codex.quirk_disease",
+      "label": "질병",
+      "subview": "disease",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "label.disease"
+    },
+    {
+      "route_id": "tools.resource_manager",
+      "label": "번역 및 폰트",
+      "subview": "localization_fonts",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_localization_fonts"
+    },
+    {
+      "route_id": "tools.mod_builder",
+      "label": "Scene Composer",
+      "subview": "scene_composer",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_scene_composer"
+    },
+    {
+      "route_id": "tools.mod_builder",
+      "label": "제작자 가이드",
+      "subview": "creator_guide",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_creator_guide"
+    },
+    {
+      "route_id": "tools.mod_builder",
+      "label": "모딩 기법 도감",
+      "subview": "modding_techniques",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "menu.design.modding_techniques_codex"
+    },
+    {
+      "route_id": "tools.mod_builder",
+      "label": "구현 방식·특수 기능·기법 분석",
+      "subview": "implementation_analysis",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_implementation_analysis"
+    },
+    {
+      "route_id": "tools.mod_manager",
+      "label": "구성·변경점·의존성·충돌 분석",
+      "subview": "mod_difference",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_mod_difference"
+    },
+    {
+      "route_id": "tools.mod_manager",
+      "label": "모드 성능 분석",
+      "subview": "mod_performance",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_mod_performance"
+    },
+    {
+      "route_id": "report.main",
+      "label": "플레이 이력",
+      "subview": "play_history",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_play_history"
+    },
+    {
+      "route_id": "settings",
+      "label": "로그 및 정보 > 미해결 오류",
+      "subview": "unresolved_errors",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_unresolved_errors"
+    },
+    {
+      "route_id": "settings",
+      "label": "외부 링크",
+      "subview": "external_links",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_external_links"
+    },
+    {
+      "route_id": "settings",
+      "label": "외부 Add-on",
+      "subview": "external_addons",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_external_addons"
+    },
+    {
+      "route_id": "settings",
+      "label": "내부 Add-on",
+      "subview": "internal_addons",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_internal_addons"
+    },
+    {
+      "route_id": "settings",
+      "label": "사용자 가이드",
+      "subview": "user_guides",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_user_guides"
+    },
+    {
+      "route_id": "dungeon.build",
+      "label": "Encounter",
+      "subview": "encounter",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_encounter"
+    },
+    {
+      "route_id": "codex.settings",
+      "label": "공용 정의",
+      "subview": "shared_definition",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_shared_definition"
+    },
+    {
+      "route_id": "tools.batch_automation",
+      "label": "검증 결과",
+      "subview": "validation_result",
+      "since": 3,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_validation_result"
+    },
+    {
+      "route_id": "tools.document_export",
+      "label": "출력 대상 선택",
+      "subview": "output_target",
+      "since": 2,
+      "sidebar": false,
+      "binding": "UNBOUND_DESIGN_CANDIDATE",
+      "key": "alpha.internal_output_target"
+    }
+  ],
+  "localeDelta": {
+    "count": 163,
+    "policy": "Draft EN/KO; ko-x-project KO candidate; other 11 catalogs English fallback; not approved translation"
   }
 }
