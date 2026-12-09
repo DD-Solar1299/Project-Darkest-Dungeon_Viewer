@@ -62,3 +62,33 @@ class LocalizationSearch:
     index_revision: int
     coverage_complete: bool
     truncated: bool
+
+
+@dataclass(frozen=True, slots=True)
+class LocalizationIssue:
+    code: str
+    severity: str
+    key: str | None = None
+    source_count: int | None = None
+    target_count: int | None = None
+    source_spans: tuple[str,...] = ()
+    target_spans: tuple[str,...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class LocalizationIntegrity:
+    """One exact XML file, explicit language pair; never translation approval."""
+    file_ref: FileRef
+    source_language: str
+    target_language: str
+    status: str
+    source_entries: int | None = None
+    target_entries: int | None = None
+    compared_unique_keys: int = 0
+    missing_occurrences: int | None = None
+    extra_occurrences: int | None = None
+    issues: tuple[LocalizationIssue,...] = ()
+    issue_count: int = 0
+    truncated: bool = False
+    index_revision: int | None = None
+    source_coverage_complete: bool | None = None

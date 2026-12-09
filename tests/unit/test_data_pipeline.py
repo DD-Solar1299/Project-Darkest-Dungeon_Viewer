@@ -495,3 +495,146 @@ def test_r01_cache_old_version_not_reused(tmp_path):
     assert service._reusable_parse(s,entry,entry) is None
     store.version="4"
     assert service._reusable_parse(s,entry,entry)==parsed
+
+
+# R06/R07 synthetic diagnostics, not native game grammar or write acceptance.
+def _loc_pair(s, left, right, *, extra=""):
+    from xml.sax.saxutils import escape,quoteattr
+    def block(lang, rows):
+        if rows is None:return ""
+        return '<language id='+quoteattr(lang)+'>'+''.join(
+            '<entry id='+quoteattr(key)+'>'+escape(value)+'</entry>' for key,value in rows)+'</language>'
+    raw=('<root>'+block("english",left)+block("koreana",right)+extra+'</root>').encode("utf-8")
+    f=ref(s,"localization/a.string_table.xml",raw)
+    return read_localization(f,raw)
+
+
+def _loc_diagnose(report, **kwargs):
+    from dd_viewer.backend.localization.xml_entries import diagnose_localization
+    return diagnose_localization(report,source_language="english",target_language="koreana",
+        expected_fingerprint=report.file_ref.fingerprint,**kwargs)
+
+
+@pytest.mark.parametrize("source_text,target_text,expected",[
+    ("%s %d %+d %%", "%s %d %+d %%", ()),
+    ("%s %d", "%d %s", ("PROTECTED_SIGNATURE_MISMATCH",)),
+    ("%s %s", "%s", ("PROTECTED_SIGNATURE_MISMATCH",)),
+    ("%d", "%+d", ("PROTECTED_SIGNATURE_MISMATCH",)),
+    ("a\\nb\nc", "x\\ny\nz", ()),
+    ("a\\nb", "a\nb", ("PROTECTED_SIGNATURE_MISMATCH",)),
+    ("{colour_start|red}%d{colour_end}", "{colour_start|blue}%d{colour_end}", ("PROTECTED_SIGNATURE_MISMATCH",)),
+    ("{colour_start|red}%d", "{colour_start|red}%d", ("COLOUR_BALANCE_INVALID",)),
+    ("{colour_end}", "{colour_end}", ("COLOUR_BALANCE_INVALID",)),
+    ("{colour_start|red|x}", "{colour_start|red|x}", ("UNKNOWN_TOKEN_SYNTAX",)),
+    ("%f", "%f", ("UNKNOWN_TOKEN_SYNTAX",)),
+    ("<b>x</b>", "<b>y</b>", ("UNKNOWN_TOKEN_SYNTAX",)),
+    ("{variable}", "{variable}", ("UNKNOWN_TOKEN_SYNTAX",)),
+    ("100% raw", "100% raw", ("UNKNOWN_TOKEN_SYNTAX",)),
+    ("", " ", ("SOURCE_EMPTY","TARGET_EMPTY")),
+])
+def test_r06_protection_signature_subset(tmp_path,source_text,target_text,expected):
+    s=scope(tmp_path/"root")
+    report=_loc_pair(s,[("k",source_text)],[("k",target_text)])
+    before=report.raw
+    result=_loc_diagnose(report)
+    assert tuple(i.code for i in result.issues)==expected
+    assert result.compared_unique_keys==1
+    assert result.source_entries==result.target_entries==1
+    assert result.missing_occurrences==result.extra_occurrences==0
+    assert result.status==("ISSUES_OBSERVED" if any(i.severity=="ERROR" for i in result.issues)
+        else "REVIEW_REQUIRED" if expected else "NO_ISSUES_IN_SUPPORTED_CHECKS")
+    assert report.raw==before
+    assert all(i.source_spans==("language[0]/entry[0]",) and i.target_spans==("language[1]/entry[0]",) for i in result.issues)
+
+
+def test_r07_multiset_counts_duplicate_alignment_and_order(tmp_path):
+    s=scope(tmp_path/"root")
+    report=_loc_pair(s,[("a","%s"),("a","%d"),("b","B"),("c","C")],
+        [("a","%d"),("b","B"),("b","B"),("d","D")])
+    result=_loc_diagnose(report)
+    assert result.missing_occurrences==2 and result.extra_occurrences==2
+    assert result.compared_unique_keys==0
+    rows={(i.code,i.key):i for i in result.issues}
+    assert rows["MISSING_OCCURRENCES","a"].source_count==2
+    assert rows["MISSING_OCCURRENCES","a"].target_count==1
+    assert rows["EXTRA_OCCURRENCES","b"].target_count==2
+    assert ("DUPLICATE_ALIGNMENT_UNVERIFIED","a") in rows
+    assert ("MISSING_OCCURRENCES","c") in rows and ("EXTRA_OCCURRENCES","d") in rows
+    assert not any(i.code=="PROTECTED_SIGNATURE_MISMATCH" for i in result.issues)
+    reordered=_loc_diagnose(_loc_pair(s,[("a","%s"),("b","%d"),("a","%d")],
+        [("a","%d"),("a","%s"),("b","%d")]))
+    assert reordered.missing_occurrences==reordered.extra_occurrences==0
+    assert reordered.compared_unique_keys==1 and reordered.status=="REVIEW_REQUIRED"
+    assert {i.code for i in reordered.issues}=={"DUPLICATE_ALIGNMENT_UNVERIFIED","KEY_ORDER_CHANGED"}
+
+
+def test_r07_language_coverage_and_exact_bytes(tmp_path):
+    from dataclasses import replace
+    from dd_viewer.backend.localization.xml_entries import diagnose_localization
+    s=scope(tmp_path/"root")
+    absent=_loc_diagnose(_loc_pair(s,[("k","x")],None))
+    assert absent.status=="LANGUAGE_UNAVAILABLE" and absent.missing_occurrences is None
+    empty=_loc_diagnose(_loc_pair(s,[("k","x")],[]))
+    assert empty.status=="ISSUES_OBSERVED" and empty.missing_occurrences==1
+    assert any(i.code=="TARGET_LANGUAGE_EMPTY" for i in empty.issues)
+    duplicate=_loc_diagnose(_loc_pair(s,[("k","x")],[("k","y")],extra='<language id="KOREANA"/>'))
+    assert duplicate.status=="LANGUAGE_AMBIGUOUS" and duplicate.missing_occurrences is None
+    good=_loc_pair(s,[("k","x")],[("k","y")])
+    changed=replace(good,entries=(replace(good.entries[0],text="forged"),good.entries[1]))
+    assert _loc_diagnose(changed).status=="UNAVAILABLE"
+    assert diagnose_localization(good,source_language="english",target_language="koreana",
+        expected_fingerprint=Fingerprint("0"*64)).status=="STALE"
+    with pytest.raises(ValueError):diagnose_localization(good,source_language="ENGLISH",target_language="english",expected_fingerprint=good.file_ref.fingerprint)
+    with pytest.raises(InterruptedError):_loc_diagnose(good,cancelled=lambda:True)
+    unsupported=read_localization(ref(s,"localization/a.loc2",b"x"),b"x")
+    assert _loc_diagnose(unsupported).status=="UNSUPPORTED"
+    invalid=b'<!DOCTYPE root [<!ENTITY x "x">]><root/>'
+    assert _loc_diagnose(read_localization(ref(s,"localization/a.string_table.xml",invalid),invalid)).status=="ERROR"
+
+
+def test_r07_diagnostic_limits(tmp_path):
+    s=scope(tmp_path/"root")
+    report=_loc_pair(s,[(str(i), "x") for i in range(501)],[])
+    result=_loc_diagnose(report)
+    assert result.missing_occurrences==501 and result.issue_count==502
+    assert len(result.issues)==500 and result.truncated
+    oversized=_loc_pair(s,[("k","x"*(2*1024*1024+1))],[("k","x")])
+    result=_loc_diagnose(oversized)
+    assert result.status=="LIMITED" and result.truncated and result.missing_occurrences is None
+
+
+def test_r07_indexed_diagnostic_scope_and_stale(tmp_path):
+    from dataclasses import replace
+    from dd_viewer.backend.services.common.localization import LocalizationService
+    s=scope(tmp_path/"root")
+    fixture(s)
+    original=_loc_pair(s,[("k","x %d")],[("k","y %d")]).raw
+    p=put(s.root,"localization/a.string_table.xml",original)
+    put(s.root,"localization/a.loc2",b"unsupported")
+    store,index=setup_index(s)
+    try:
+        sid=s.ref.source_id
+        service=LocalizationService(store)
+        snapshot=store.localization_snapshot(sid)
+        f=next(x.file_ref for x in snapshot.reports if x.status is LocalizationStatus.OK)
+        def check(file_ref=f, revision=snapshot.index_revision, allowed=(sid,), **kwargs):
+            return service.diagnose_indexed(file_ref,allowed_sources=allowed,expected_index_revision=revision,
+                source_language="english",target_language="koreana",**kwargs)
+        result=check()
+        assert result.status=="NO_ISSUES_IN_SUPPORTED_CHECKS" and not result.source_coverage_complete
+        assert result.index_revision==snapshot.index_revision and result.file_ref==f
+        assert result.compared_unique_keys==1
+        with pytest.raises(PermissionError):check(allowed=())
+        with pytest.raises(InterruptedError):check(cancelled=lambda:True)
+        assert check(replace(f,fingerprint=Fingerprint("0"*64))).status=="STALE"
+        assert check(replace(f,path="localization/unknown.string_table.xml")).status=="UNAVAILABLE"
+        assert p.read_bytes()==original
+        p.write_bytes(original.replace(b"y %d",b"y %s"))
+        assert index.refresh(s,expected_revision=0,generation=1)[1]
+        assert check().status=="STALE"
+        current=store.localization_snapshot(sid)
+        new=next(x.file_ref for x in current.reports if x.status is LocalizationStatus.OK)
+        changed=check(new,current.index_revision)
+        assert changed.status=="ISSUES_OBSERVED"
+        assert changed.issues[0].code=="PROTECTED_SIGNATURE_MISMATCH"
+    finally:store.close()
