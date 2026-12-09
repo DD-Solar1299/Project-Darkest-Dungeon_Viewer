@@ -1,0 +1,429 @@
+{
+  "version": "2026-12-09-r1",
+  "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
+  "status": "INDEX_SAVED_ARCHIVE_UPLOAD_PENDING",
+  "notion": {
+    "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
+    "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
+    "gr_master": "https://app.notion.com/p/42fc68f5db4c81ec9a5fc73288685fb1",
+    "creation_spec": "https://app.notion.com/p/430c68f5db4c814daceec23df4348b12",
+    "official": "https://app.notion.com/p/430c68f5db4c81c39322ea88209e460a",
+    "licenses": "https://app.notion.com/p/431c68f5db4c81b98211cf8ddc44907f"
+  },
+  "documents": [
+    {
+      "id": "BM01",
+      "commit": "4da365b3bbe2cae078845015ab92668e201136c3",
+      "path": "docs/architecture/BM01-LLE-20261207-Evidence_Integration.json",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4da365b3bbe2cae078845015ab92668e201136c3/docs/architecture/BM01-LLE-20261207-Evidence_Integration.json",
+      "status": "main static integrated; FX/evolution source follow-up blocked"
+    },
+    {
+      "id": "BM01 FX",
+      "commit": "d024cb307dc9b9a663c5b10d9cb62fea584baba3",
+      "path": "docs/architecture/BM01-LLE-Spectre-Status-Linked-Hero-FX-Evidence.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d024cb307dc9b9a663c5b10d9cb62fea584baba3/docs/architecture/BM01-LLE-Spectre-Status-Linked-Hero-FX-Evidence.md",
+      "status": "partial projected evidence"
+    },
+    {
+      "id": "BM01 evolution",
+      "commit": "2071efe403055a2fdd91bd22c6db2694ac795773",
+      "path": "docs/architecture/BM01-LLE-State-Evolution-Exclusion-FX-Followup.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/2071efe403055a2fdd91bd22c6db2694ac795773/docs/architecture/BM01-LLE-State-Evolution-Exclusion-FX-Followup.md",
+      "status": "historical 5-state source; Dec source not verified"
+    },
+    {
+      "id": "BM02",
+      "commit": "46506375a92904027b106e5b0545861fd64b50e3",
+      "path": "docs/architecture/BM02-Sunward-Isles-20261208-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/46506375a92904027b106e5b0545861fd64b50e3/docs/architecture/BM02-Sunward-Isles-20261208-Evidence_Integration.md",
+      "status": "main static integrated"
+    },
+    {
+      "id": "BM03",
+      "commit": "bd152c208fb8b96d43c6abd53b6d7d1a9a8cbc96",
+      "path": "docs/architecture/BM03-KCC-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/bd152c208fb8b96d43c6abd53b6d7d1a9a8cbc96/docs/architecture/BM03-KCC-20261209-Evidence_Integration.md",
+      "status": "main static integrated"
+    },
+    {
+      "id": "BM04",
+      "commit": "e85222b1a71fcebfb4fdd7919e12623645692c69",
+      "path": "docs/architecture/BM04-Black-Reliquary-20261118-Captains-Log-Documentary-Evidence.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e85222b1a71fcebfb4fdd7919e12623645692c69/docs/architecture/BM04-Black-Reliquary-20261118-Captains-Log-Documentary-Evidence.md",
+      "status": "main deferred; documentary only"
+    },
+    {
+      "id": "BM05",
+      "commit": "068ae7af4cd03f615175ff180710f15bcb1264e4",
+      "path": "docs/architecture/BM05-Pitch-Black-Dungeon-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/068ae7af4cd03f615175ff180710f15bcb1264e4/docs/architecture/BM05-Pitch-Black-Dungeon-20261209-Evidence_Integration.md",
+      "status": "main static integrated; historical source drift"
+    },
+    {
+      "id": "BM06",
+      "commit": "faa71033c2bfdb648feac62d716bfbe80d5b86ea",
+      "path": "docs/architecture/BM06-The-Nightmare-GRLAB-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/faa71033c2bfdb648feac62d716bfbe80d5b86ea/docs/architecture/BM06-The-Nightmare-GRLAB-20261209-Evidence_Integration.md",
+      "status": "main static integrated; historical source drift; GRLAB runtime separate"
+    },
+    {
+      "id": "BM07",
+      "commit": "9c729dfaea84e0fe38b5eeb79d6b536d99798e88",
+      "path": "docs/architecture/BM07-Vermintide-20261209-Evidence_Integration.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9c729dfaea84e0fe38b5eeb79d6b536d99798e88/docs/architecture/BM07-Vermintide-20261209-Evidence_Integration.md",
+      "status": "main static integrated; reference/reuse partial"
+    },
+    {
+      "id": "BM07 Rev4",
+      "commit": "f5e590e94fc71e63e7316b9bf7ce92c888e4eb00",
+      "path": "docs/architecture/BM07-Vermintide-Analysis-Handoff.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f5e590e94fc71e63e7316b9bf7ce92c888e4eb00/docs/architecture/BM07-Vermintide-Analysis-Handoff.md",
+      "status": "current reusable evidence contract"
+    },
+    {
+      "id": "GR",
+      "commit": "0ce83a53e782e692b7674e7fd265f5ec89dd4630",
+      "path": "docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0ce83a53e782e692b7674e7fd265f5ec89dd4630/docs/architecture/DD1-GAME-RULES-DATA-DICTIONARY_v1.0.md",
+      "status": "static reference baseline with exceptions"
+    },
+    {
+      "id": "Creation spec",
+      "commit": "e5e26b4e176e1e24f9af72666c9f462fad0769c2",
+      "path": "docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e5e26b4e176e1e24f9af72666c9f462fad0769c2/docs/architecture/DD1-MOD-CREATION-DATA-SPEC_v0.3-TRINKET-QUIRK-LAB.md",
+      "status": "v0.3; runtime 39 NOT_RUN"
+    },
+    {
+      "id": "Ode",
+      "commit": "e33e12121ee195b856923133d897e366c1f64f5d",
+      "path": "docs/architecture/DD1-MODDING-RESEARCH-ACQUISITION-AND-ODE-DELTA_v0.2.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e33e12121ee195b856923133d897e366c1f64f5d/docs/architecture/DD1-MODDING-RESEARCH-ACQUISITION-AND-ODE-DELTA_v0.2.md",
+      "status": "pinned historical v0.2; latest Notion official master"
+    },
+    {
+      "id": "Feature List",
+      "commit": "0bc5ebf252ab8bad8dd665e7921544de6a88e913",
+      "path": "docs/architecture/DD1-MODDING-UPDATE-FEATURE-LIST-2026-REVIEW.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0bc5ebf252ab8bad8dd665e7921544de6a88e913/docs/architecture/DD1-MODDING-UPDATE-FEATURE-LIST-2026-REVIEW.md",
+      "status": "documentary reference"
+    },
+    {
+      "id": "Specialist",
+      "commit": "93abdd451cb4f134aee940e8abdff15dfedf4564",
+      "path": "docs/architecture/DD1-MODDING-SPECIALIST-REFERENCES_v0.1.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/93abdd451cb4f134aee940e8abdff15dfedf4564/docs/architecture/DD1-MODDING-SPECIALIST-REFERENCES_v0.1.md",
+      "status": "MR18–35 mixed access"
+    },
+    {
+      "id": "License",
+      "commit": "96df79e121256c2121c348a4238ae163ae09bc8b",
+      "path": "docs/architecture/DD1-DISTRIBUTION-RESOURCE-LICENSE-REGISTER_v0.2.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/96df79e121256c2121c348a4238ae163ae09bc8b/docs/architecture/DD1-DISTRIBUTION-RESOURCE-LICENSE-REGISTER_v0.2.md",
+      "status": "rights/adoption separate"
+    },
+    {
+      "id": "CMT",
+      "commit": "560cfb5f1158b9ed54329fce5c3a77e84bd63975",
+      "path": "docs/architecture/DD1-CROSS-MOD-TECHNIQUE-CATALOG_v0.1.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/560cfb5f1158b9ed54329fce5c3a77e84bd63975/docs/architecture/DD1-CROSS-MOD-TECHNIQUE-CATALOG_v0.1.md",
+      "status": "18 technique families; no full synthesis yet"
+    },
+    {
+      "id": "Storage",
+      "commit": "489a3bb036c5b170437d7562371877e7abac46f8",
+      "path": "docs/architecture/DD1-RESEARCH-ARTIFACT-STORAGE-POLICY_v1.0.md",
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/489a3bb036c5b170437d7562371877e7abac46f8/docs/architecture/DD1-RESEARCH-ARTIFACT-STORAGE-POLICY_v1.0.md",
+      "status": "project-wide preservation policy"
+    }
+  ],
+  "archives": [
+    {
+      "scope": "BM01",
+      "name": "DD1_LLE_GPT_Review_20261207.zip",
+      "bytes": 3534987,
+      "sha256": "f6352a3a9dd4e23dee51e47d359ff7244cf5d3d49c538a523d802e054259b240",
+      "hash_evidence": "HISTORICAL_PINNED_REPORT_AND_LIBRARY_SIZE_ONLY",
+      "local_bytes_verified": false,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM01",
+      "name": "DD1_LLE_Analysis_Full_20261207.zip",
+      "bytes": 303947297,
+      "sha256": "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc",
+      "hash_evidence": "HISTORICAL_PINNED_REPORT_AND_LIBRARY_SIZE_ONLY",
+      "local_bytes_verified": false,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM02",
+      "name": "BM02_Sunward_Isles_GPT_Review_20261208.zip",
+      "bytes": 2151519,
+      "sha256": "bbd5624d24ba4efb419b1ef9ce3924d9b8f4dec1be026597e34dd19c21dcac71",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM02",
+      "name": "BM02_Sunward_Isles_Full_Analysis_20261208.zip",
+      "bytes": 63627474,
+      "sha256": "5a9c1f3ca424b20d9612fa7c44249902a39fa7f9d716f21b9192ca6c435c1b5b",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM03",
+      "name": "BM03_KCC_GPT_Review_20261209.zip",
+      "bytes": 2288883,
+      "sha256": "a72913170a4e0bdffea558e31c4be3c5cdfb9cb4bc2d8720fb480847150b71d9",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM03",
+      "name": "BM03_KCC_Full_Analysis_20261209.zip",
+      "bytes": 71958302,
+      "sha256": "71ddbd83b8dc5ea41992b55f7211c1ac96bcb7a9783153c7f6c845b8822f4390",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM05",
+      "name": "BM05_Pitch_Black_Dungeon_GPT_Review_20261209.zip",
+      "bytes": 3189217,
+      "sha256": "1022389687eded87f6e6b993c734c08177ef8cada90ecd4b87a59ae2b8c37e52",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM05",
+      "name": "BM05_Pitch_Black_Dungeon_Full_Analysis_20261209.zip",
+      "bytes": 149383817,
+      "sha256": "ddb767ee2a9aded8e1e6f9dbf3a41797d5ba692961be800a2510dcdab86c7505",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM06",
+      "name": "BM06_The_Nightmare_GPT_Review_20261209.zip",
+      "bytes": 2544190,
+      "sha256": "881658ea8d933ff4f9d793a875dd254c13c6d2860277b9cd061feb678c0a8fe0",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM06",
+      "name": "BM06_The_Nightmare_Full_Analysis_20261209.zip",
+      "bytes": 69839893,
+      "sha256": "d2c1cb860c83b27dac606af41e51f99d2ae4238cbffa0f18a8acc481d16299e6",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Vermintide_GPT_Review_20261209.zip",
+      "bytes": 6277478,
+      "sha256": "164978bbc494009feef601ebbd0b62ca5407a9d4c94c64494a39f1f877d2fefd",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Vermintide_Full_Analysis_20261209.zip",
+      "bytes": 149148854,
+      "sha256": "5a113e564e4cce9af150fc2d7743eae79282f39bc75e1bf6e48102af45f2ecee",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "BM07",
+      "name": "BM07_Reference_Reuse_Supplement_20261209.zip",
+      "bytes": 178160,
+      "sha256": "933c17c5622b21cfaff4587af0042176a4f364db9548fe81b06d4d41caf32f68",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "GR",
+      "name": "DD1_GR_Mod_Research_Archive_20261209.zip",
+      "bytes": 1658253,
+      "sha256": "a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "Ode",
+      "name": "DD1_Ode_to_Mods_Delta_v0.1.csv",
+      "bytes": 17791,
+      "sha256": "a8a9cebd8dc49b47d2c35cdd0275f4ea47cab5fb6811fd35c4f6f67c069da2b7",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    },
+    {
+      "scope": "TQ",
+      "name": "DD1_TQ_Creation_Lab_v0.1.zip",
+      "bytes": 20031,
+      "sha256": "1328d06e78f45dc8d4d6741a51b7851c8db30a8a277c3d97782e1a189ef010cf",
+      "hash_evidence": "REHASHED_CURRENT_TURN",
+      "local_bytes_verified": true,
+      "rights": "REVIEW_REQUIRED",
+      "release_status": "PENDING_UPLOAD",
+      "release_tag": null,
+      "release_asset_id": null,
+      "release_url": null,
+      "readback_verified": false
+    }
+  ],
+  "counts": {
+    "files": 16,
+    "zips": 15,
+    "total_bytes": 829766146,
+    "rehash_verified": 14,
+    "uploaded_zip_count": 0
+  },
+  "other_library_candidates": {
+    "status": "METADATA_ONLY_REVIEW_PENDING",
+    "names": [
+      "GR03_04_06_07_Preserved_Evidence_Recheck_20261209.zip",
+      "GR03_04_06_07_Source_Reconciliation_20261209.zip",
+      "DD1_OSS_R08_Lab_v0.1.zip",
+      "DD1_OSS_R06_R07_Lab_v0.1.zip",
+      "DD1_OSS_R02_R05_Lab_v0.1.zip",
+      "DD1_OSS_R01_R03_R04_Lab_v0.1.zip",
+      "Sherin_Modding_Resources_20261209.zip",
+      "DD1_Workshop_262060_Review_v0.1.zip",
+      "GR-01_12_Dictionary_v1.0.zip",
+      "DD1_Mod_Creation_Spec_v0.1.zip",
+      "DD1_GR_Test_Lab_v0.1.zip",
+      "DD1_GR_Test_Lab_v0.2.zip"
+    ],
+    "notes": "Library listing only; check actual contents/rights/hash and nested duplicate identity before transfer. Raw game/mod ZIPs (including 262060.zip), executables and personal Saves are outside upload scope by default."
+  },
+  "resume": {
+    "main_integrated": [
+      "BM01",
+      "BM02",
+      "BM03",
+      "BM05",
+      "BM06",
+      "BM07"
+    ],
+    "deferred": [
+      "BM04"
+    ],
+    "next": "BM08 The Mountain; Workshop2279458041",
+    "remaining": [
+      "BM08",
+      "BM09",
+      "BM10",
+      "BM11",
+      "BM12 (special video)"
+    ],
+    "bm07": {
+      "review_payloads": 80,
+      "full_payloads": 125,
+      "common": 80,
+      "files": 1824,
+      "records": 23903,
+      "technique_cases": 14,
+      "comparison_rows": 70,
+      "conflict_candidates": 20,
+      "GR": "117 table hashes verified; 776/777 reported Base hashes; 8919 provisional rows,1270 no selected-table ID,7649 scope only",
+      "Ode": "73/87 linked to prior searches;14 targeted scope review",
+      "TQ": "11 fixture hashes;30 exact omission keys;39 runtime NOT_RUN",
+      "reusable": "599 technical evidence +795 relation rows; partial Rev4",
+      "runtime": "NOT_RUN"
+    },
+    "guard": "Finish remaining specimens before broad technique synthesis. BM01 FX/evolution missing original values and BM04 not dependencies. No approved SDD/code/GR changes. Research archive private target proposed, not visible to current connector. Do not pretend ZIP can be opened from index; use actual authorized bytes when necessary."
+  }
+}
