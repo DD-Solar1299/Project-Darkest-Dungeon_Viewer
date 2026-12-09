@@ -4,6 +4,68 @@
 ## AI 운영
 작업 대상 버전과 기능 → 아래 관련 절 → 필요할 때만 원문 ID/Revision/승인·AC/TV/실제 증거 확인. 충돌 시 명시 승인된 대체 조항을 우선; 불명확하면 OPEN, 임의 병합·추론 금지. 변경은 해당 버전 원문과 영향을 받는 공통 계약만 수정한 뒤 통합 조회를 갱신. 완료 선언은 문서/기술/구현/실제 수락을 구별. 작업 현황은 W14/W43 기존 범위로만 관리하고 새 세부 작업 ID·DB·페이지를 만들지 않는다.
 
+## R1 — Alpha 활성 권위·Revision 확인 (2026-12-09 KST)
+범위 검수: PLAN01~10 상위 승인 기록 10/10 및 MP02~09 고정 문서 8/8 재조회, 주요 Registry 개별 페이지 속성 확인, B01~06/P09 7개 고정본 조회. 전체 DB 행·개별 ID/AC/TV·역사 원문 및 후속 버전 전수 권위 검수 아님. 기존 W14/W43만 관리.
+
+### V1 승인 Plan과 적용 기준
+[PLAN-001 v1.1](https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921) 속성 Draft/미검증과 12-06 본문 사용자 승인 10/10 조건부 종료는 별개. [V1 기준선 v1.0](https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68) Confirmed/검증 필요, FIX15/29와 착수 범위 동결 유지.
+| Plan | 승인 원문 | 적용 기준 |
+| --- | --- | --- |
+| PLAN01 | [목표·추적](https://app.notion.com/p/42cc68f5db4c81c3a0a8e18a5965eea8) | 기존 기능/AC/TV 참조 유지 |
+| PLAN02 | [아키텍처](https://app.notion.com/p/42cc68f5db4c81a09e92e89e1ba9928e) | D01~08, 40/97 |
+| PLAN03 | [데이터 기반](https://app.notion.com/p/42cc68f5db4c81bbbdfec29e96f46a4f) | Source/Parser/Index/LOC/Relation/Resource |
+| PLAN04 | [서비스·인터페이스](https://app.notion.com/p/42cc68f5db4c81fab52dffba322e70a9) | A05→A04-only, I01 CLOSED/I02~08 OPEN |
+| PLAN05 | [공통 UI](https://app.notion.com/p/42dc68f5db4c8132be91cec79caa1b5c) | 12-07 Figma 보류, UI 수락 별도 |
+| PLAN06 | [Workspace/Validation](https://app.notion.com/p/42dc68f5db4c8130ac1ce37734e80dc6) | D08-A/B, A01 실제 저장/복구 |
+| PLAN07 | [영웅](https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d) | HD-U01, OSS-R02/R05 제한 증거 |
+| PLAN08 | [도구](https://app.notion.com/p/42ec68f5db4c81f194bbf180bc5ee91f) | 63 적용/2 제외, PPT 제공 완료 |
+| PLAN09 | [Export/MCP](https://app.notion.com/p/42ec68f5db4c814f91d7e7786b864249) | 출력 분리·MCP OFF·명시 승인 |
+| PLAN10 | [통합 인계](https://app.notion.com/p/42ec68f5db4c817b8452db66b5c4a160) | 조건부 종료 및 기존 Tasks |
+[D01~08 PLAN02-10](https://app.notion.com/p/42dc68f5db4c8141b90af7b4fec43202), [PLAN05-10](https://app.notion.com/p/42dc68f5db4c813eac68e15fe0ab83a3), [PLAN06-09](https://app.notion.com/p/42dc68f5db4c81e4b008f6ab8e5740d7), [TASKS-001](https://app.notion.com/p/42ec68f5db4c81b39cffe0071550cd8b) 실제 소비 계약 및 검증 근거. 승인 원문을 대체하지 않는다.
+
+### MP02~09 논리 권위 (실제 물리 승인 아님)
+| MP | 고정 원문 | blob | 적용 경계 |
+| --- | --- | --- | --- |
+| MP02 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ade8e25dfc9a8e0a00fe1552f6ce7b6be95df24a/docs/architecture/MP-02-INTEGRATED-ARCHITECTURE_v0.1.md) | 0079c2d2cd345a8f7dce437195bc6e2225c0c941 | 40/97 논리 |
+| MP03 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7facca2e20eda397582b041577c617007fda31e5/docs/architecture/MP-03-INTEGRATED-DATA-ARCHITECTURE_v0.1.md) | 4ddab295fd242b035a26f01b98821ff32c6e49c4 | 22 데이터 계약 |
+| MP04 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1a7887564db885a329eea28659b2e583709a3ee6/docs/architecture/MP-04-INTEGRATED-RELATION-ARCHITECTURE_v0.1.md) | 5b3ef340ef54f74991d929e49d5e2db2bc4dc305 | 관계/의존/영향 분리 |
+| MP05 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7a92286a7fcc3128ad2d4e817eb0037ced0e9788/docs/architecture/MP-05-INTEGRATED-SERVICE-ARCHITECTURE_v0.1.md) | 157ac997be72abfbe2d31359d14faa4ca4ef0d1e | 20 서비스·DI 별도 |
+| MP06 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1533880e79a6c2080f3663d58037a55da91f4650/docs/architecture/MP-06-INTEGRATED-UI-UX-ARCHITECTURE_v0.1.md) | ade2ebe8fba58c2af937ff9873276a3ac234403f | 버전 UI, 후속 NAV/P09 우선 |
+| MP07 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7afd8469251ed1d24efc2e7dd5b40ecb0d899315/docs/architecture/MP-07-INTEGRATED-WORKSPACE-ARCHITECTURE_v0.1.md) | ff4cee6ef07a9754d9f8ecc567048c79c7508a76 | 단일 pointer/owner |
+| MP08 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/d60ddf22f4d9e61c948df9a79d736c0baf506369/docs/architecture/MP-08-INTEGRATED-VERSION-COMPATIBILITY_v0.1.md) | 48df6322c7378c7ad5aedd6953a98e14a4aad755 | 13 이관 데이터군 |
+| MP09 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/cf33a53f266fc4e414f960d0a9e8a34de432d620/docs/architecture/MP-09-LOGICAL-DESIGN-CLOSURE_v0.3.md) | b4d0e4520f17df4576ae8a1d691ab2b4084906a5 | G13 784/G14 93, 정식 추적 OPEN |
+MP01/10~12 기존 색인 유지. 전문 의미 전수 재검수 아님.
+### 후속 상세 계약의 적용 제한
+| 계약 | 고정 참조 | 상태 |
+| --- | --- | --- |
+| B01 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B01-V2-REGISTERED-LEAF-TRACE-AND-AC-ROLE-REVIEW_v0.1.json) · 8cd718cbbc46c0eee097159842e2ba5f2653d23e | leaf·조건 추적 부분 완료 |
+| B02 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json) · 384e580dc89c63b58a8bf903f9242a579f80fb7a | API/DTO 실제 binding OPEN |
+| B03 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json) · c37e5f5d692742e1e6be597c0f68064da4e86415 | 저장·이관 실증 OPEN |
+| B04 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json) · 400e1d78cfffc497034edec0916025aa6801b403 | I11 owner 후보/실제 연동 미승인 |
+| B05 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json) · 1b931c0959262fabad6dda417e38aed79ae1ec22 | I12 trust/broker/writer 미승인 |
+| B06 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json) · f32c2aeef05f8bcd9294a5f8b2cd26faffdc0929 | 이전 main/CI 시점 증거, 실제 능력 OPEN |
+| P09 | [원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/6f0f383360fde46450cbd1d63961714efa46a297/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json) · 94bce4b0332b25365c6642762cf472fdf98f770f | 49/55·130방향, 동적/미해결25·보류8 |
+B02~05 승인된 대상 버전·권한·실증 전 V1 자동 소급 금지. V2 10/10·V3 13/13 논리 종료, 전체 Tasks NO-GO.
+
+### 충돌/역사 표시의 현행 처분
+| 관측 | 적용 기준 |
+| --- | --- |
+| PLAN-001 속성 Draft vs 본문 승인 | 설계 승인 10/10과 문서/제품 검증 별개, 속성 불변 |
+| 과거 V1 대분류 도감 포함 | V1 기준선 최신 정정: 대분류 도감 제외, 영웅 도감 유지; 필수 참조 유지 |
+| A05→A07 최대 허용표 vs 실제 검색 | D01/D04 및 PLAN04 승인 A05→A04-only; 최대 허용표 유지 |
+| Figma 필수 인계 | PLAN05 12-07 보류 결정 우선, 실제 UI/Qt/UAT 별도 |
+| PPT 미제공/만화 별도 제출 필수 | PLAN07~10 최신 정정: PPT 제공 완료, HD-U01 정책 승인, 실제 형식/권리/복구 검증 유지 |
+| V1~V3 일괄 동결 | [V2 기준선](https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db), [V3 기준선](https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0) MP-CR-03 v0.2: V1/착수 범위 동결, 미착수 승인 개정 허용 |
+| V3 기준선 속성 설명 259/359/136 | 최신 본문 EXT R002 265/365/141; 이전 숫자 역사, 원본 속성 변경 없음 |
+| OSS-R01~08 vs 통합 R1~R6 | 별개 작업; 연구 결과를 승인 게임 공식/기능으로 승격 금지 |
+
+### 실제 구현 증거 최신 delta
+main 92377af33b4f2e64ed998dd6e39f93f56f42882d, PR74 merge 15:04:53 KST, exact PR74 head c144a87ef9e2ebfb438eb77d9d1b66ca4cb113e9 및 tree f2c739bbe40aefb3b736870fc60c21e59cb1b58d 일치. [CI120](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/48240465016) job148085965339 원시 로그 checkout 3f5f91a merge head into b6a85648fe3d6e42afc0b32c8cf50ea14eaab370, 429 passed in 40.93s. PLAN07 기록 dependency/import/compile/Qt/wheel/install 성공. PR71 parser 모호 경계, PR72 Skill→Effect→Buff 제한 근거, PR74 raw declaration 설명 병합. 고급 Tooltip/실제 효과·계산·전체 corpus 수락 아님. PR66 최신 상태 직접 재확인하지 않음; B06 증거는 역사. T05-05 부분, T06~08 전체 수락 미입증; A01~06/7위험/RIGHTS 유지, 최신 전수 검증 R5/B08. 신규 CI/제품 시험0.
+
+### 범위 판정
+R1 Alpha 첫 묶음 완료, 전체 R1 및 W14/W43 부분 완료. R1 나머지 Registry 행·중복/미색인 링크·개별 Revision 및 Beta 적용 변경은 R2 활성 Inventory/trace 작업과 기능 단위로 이어서 검수. R3 공통 물리 계약, B07 관련 계약 정리 후 병행 가능. R4~6 출시 우선 순서 유지. 이전 통합본의 제작자/AI 관리 구조 및 연구·언어 연결(6f0f383) 보존. 기존 승인 원문, 기존 DB 행/속성, 코드/main, Tasks 불변. 새 문서·파일·ID 없음. AI 선정 범위의 권위 검수이며 전수 독립 감사 또는 사용자 새 승인 아님.
+
+
 ## 요구사항 — V1 Alpha 승인 범위
 V1 및 실제 착수 범위 동결. V1 대분류 도감·몬스터·골동품·던전·마을 전문 기능은 제외(필수 참조 및 메뉴는 유지), 영웅 도감 포함. 2026-12-03 승인 및 2026-12-06 동결. 아래는 V1 승인 기준선의 주요 범위/영웅 세부 기준에서 추출(원문 URL 유지, 표시 태그만 변환).
 ## 요구사항 기준 및 원문
