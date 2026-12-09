@@ -507,11 +507,30 @@ class AppShell(QMainWindow):
         self.update_sidebar()
 
     def group_clicked(self,group):
-        if self.state.collapsed or not group.routes:
+        if not group.routes:
             self.open_route(group.group_id)
+        elif self.state.collapsed:
+            widget=next((item for item in self.groups if item.group.group_id==group.group_id),None)
+            if widget is not None:
+                menu=self.build_group_menu(group)
+                try:
+                    menu.exec(widget.button.mapToGlobal(widget.button.rect().topRight()))
+                finally:
+                    menu.deleteLater()
         else:
             self.state.toggle_group(group.group_id)
             self.update_sidebar()
+
+    def build_group_menu(self,group):
+        """Expose existing V1 routes in collapsed mode without bypassing resolution."""
+        menu=QMenu(self)
+        menu.setTitle(group.label(self.language))
+        for route in group.routes:
+            action=menu.addAction(route.label(self.language))
+            action.setData(route.route_id)
+            action.setEnabled(route.support is not RouteSupport.DEFERRED)
+            action.triggered.connect(lambda checked=False,key=route.route_id:self.open_route(key))
+        return menu
 
     def hover_enter(self,key):
         self.state.enter(key)
