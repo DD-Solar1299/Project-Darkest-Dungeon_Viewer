@@ -104,7 +104,20 @@ class RelationService:
         if cursor is not None and (offset<1 or offset>=len(rows)):
             return error(ErrorCode.STALE_REVISION,"viewer.relation_cursor_stale")
         # Unknown/missing/ambiguous are not resolved targets; stale incoming coverage is unknown.
-        incomplete=stale or incoming_unknown or any(i.edge.resolution is not RelationStatus.RESOLVED for i in rows)
+        # A blank explicit declaration is preserved in I04 raw fields, but is not
+        # a valid target ID. Do not report a confirmed empty/complete outgoing page.
+        declaration_field=None
+        declaration_type=None
+        if ref.entity_type in ("combat_skill","combat_move_skill","riposte_skill"):
+            declaration_field,declaration_type="effect","effect"
+        elif ref.entity_type=="effect":
+            declaration_field,declaration_type="buff_ids","buff"
+        invalid_declaration=(declaration_field is not None
+            and direction in (RelationDirection.BOTH,RelationDirection.OUTGOING)
+            and target_type in (None,declaration_type)
+            and any(not values or any(not v.strip() for v in values)
+                for name,values in snapshot.parsed_data.get("fields",()) if name==declaration_field))
+        incomplete=stale or incoming_unknown or invalid_declaration or any(i.edge.resolution is not RelationStatus.RESOLVED for i in rows)
         items=tuple(rows[offset:offset+request.limit])
         next_cursor=PageCursor(str(offset+request.limit),revision,fingerprint) if offset+request.limit<len(rows) else None
         page=Page(items,revision,None if incomplete else len(rows),next_cursor)
