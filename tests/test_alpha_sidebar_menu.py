@@ -11,11 +11,12 @@ def test_alpha_collapsed_menu_preserves_route_support():
     class Host(QMainWindow):
         language="english"
         build_group_menu=AppShell.build_group_menu
+        route_label=AppShell.route_label
         def open_route(self,key):
             self.opened.append(key)
     host=Host()
     host.opened=[]
-    group=SimpleNamespace(label=lambda lang:"Hero",routes=[
+    group=SimpleNamespace(group_id="hero",label=lambda lang:"Hero",routes=[
         SimpleNamespace(route_id="hero.list",label=lambda lang:"List",support=RouteSupport.READY),
         SimpleNamespace(route_id="hero.future",label=lambda lang:"Future",support=RouteSupport.DEFERRED)])
     menu=host.build_group_menu(group)

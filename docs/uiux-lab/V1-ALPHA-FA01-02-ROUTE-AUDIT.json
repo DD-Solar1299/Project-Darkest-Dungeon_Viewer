@@ -1,0 +1,414 @@
+{
+  "baseline": "eea95c7dec29a111f1c3da6b5e8e29de9ad33ee1",
+  "rows": [
+    {
+      "route": "data.base",
+      "label": "기본 게임",
+      "key": "menu.data.base",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "data.local",
+      "label": "로컬 모드",
+      "key": "menu.data.local",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "data.steam",
+      "label": "Steam Workshop Mods",
+      "key": "menu.data.steam",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "data.custom",
+      "label": "사용자 커스텀 모드",
+      "key": "menu.data.custom",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "data.workspace",
+      "label": "Workspace Copy",
+      "key": "menu.data.workspace",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "data.export",
+      "label": "모드 내보내기",
+      "key": "menu.data.export",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "PENDING",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.list",
+      "label": "영웅 목록",
+      "key": "menu.hero.list",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.viewer",
+      "label": "영웅 뷰어",
+      "key": "menu.hero.viewer",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.build",
+      "label": "영웅 구성",
+      "key": "menu.hero.build",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.codex",
+      "label": "영웅 도감",
+      "key": "menu.hero.codex",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.skin",
+      "label": "영웅 스킨",
+      "key": "menu.hero.skin",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hero.settings",
+      "label": "영웅 설정",
+      "key": "menu.hero.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "READY",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.list",
+      "label": "몬스터 목록",
+      "key": "menu.monster.list",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.viewer",
+      "label": "몬스터 뷰어",
+      "key": "menu.monster.viewer",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.build",
+      "label": "몬스터 구성",
+      "key": "menu.monster.build",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.codex",
+      "label": "몬스터 도감",
+      "key": "menu.monster.codex",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.skin",
+      "label": "몬스터 스킨",
+      "key": "menu.monster.skin",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "monster.settings",
+      "label": "몬스터 설정",
+      "key": "menu.monster.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "curio.list",
+      "label": "골동품 목록",
+      "key": "menu.curio.list",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "curio.viewer",
+      "label": "골동품 뷰어",
+      "key": "menu.curio.viewer",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "curio.codex",
+      "label": "골동품 도감",
+      "key": "menu.curio.codex",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "curio.skin",
+      "label": "골동품 스킨",
+      "key": "menu.curio.skin",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "curio.settings",
+      "label": "골동품 설정",
+      "key": "menu.curio.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.list",
+      "label": "던전 목록",
+      "key": "menu.dungeon.list",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.viewer",
+      "label": "던전 뷰어",
+      "key": "menu.dungeon.viewer",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.build",
+      "label": "던전 구성",
+      "key": "menu.dungeon.build",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.codex",
+      "label": "던전 도감",
+      "key": "menu.dungeon.codex",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.skin",
+      "label": "던전 스킨",
+      "key": "menu.dungeon.skin",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "dungeon.settings",
+      "label": "던전 설정",
+      "key": "menu.dungeon.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.list",
+      "label": "마을 모습",
+      "key": "menu.hamlet.list",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.viewer",
+      "label": "마을 뷰어",
+      "key": "menu.hamlet.viewer",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.build",
+      "label": "마을 구성",
+      "key": "menu.hamlet.build",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.codex",
+      "label": "마을 도감",
+      "key": "menu.hamlet.codex",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.skin",
+      "label": "마을 스킨",
+      "key": "menu.hamlet.skin",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "hamlet.settings",
+      "label": "마을 설정",
+      "key": "menu.hamlet.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.quirk",
+      "label": "기벽",
+      "key": "menu.codex.quirk",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.disease",
+      "label": "질병",
+      "key": "menu.codex.disease",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.trinket",
+      "label": "장신구",
+      "key": "menu.codex.trinket",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.skill",
+      "label": "스킬",
+      "key": "menu.codex.skill",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.buff",
+      "label": "버프 / 디버프",
+      "key": "menu.codex.buff",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.effect",
+      "label": "효과",
+      "key": "menu.codex.effect",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.affliction",
+      "label": "영웅의 기상 / 절망",
+      "key": "menu.codex.affliction",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.item",
+      "label": "아이템",
+      "key": "menu.codex.item",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.narration",
+      "label": "나레이션",
+      "key": "menu.codex.narration",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.journal",
+      "label": "일지",
+      "key": "menu.codex.journal",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.media",
+      "label": "사운드 / 영상",
+      "key": "menu.codex.media",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "codex.settings",
+      "label": "설정",
+      "key": "menu.codex.settings",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "DEFERRED",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "tools.translation",
+      "label": "번역 도구",
+      "key": "menu.tools.translation",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "PENDING",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "tools.mod_manager",
+      "label": "모드 관리",
+      "key": "menu.tools.mod_manager",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "PENDING",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "tools.mod_builder",
+      "label": "모드 생성",
+      "key": "menu.tools.mod_builder",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "PENDING",
+      "individual_requirement_trace": "OPEN"
+    },
+    {
+      "route": "tools.document_export",
+      "label": "내보내기",
+      "key": "menu.tools.document_export",
+      "source": "PLAN-05-04 / R01~09 / UI-SB001~005 (group-level)",
+      "support": "PENDING",
+      "individual_requirement_trace": "OPEN"
+    }
+  ],
+  "limits": "Group-level trace only; individual REQ/AC/TV open. READY menu access only."
+}

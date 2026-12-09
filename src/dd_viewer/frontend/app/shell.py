@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout
     QLineEdit,QComboBox,QScrollArea,QFrame,QSizePolicy,QStyle)
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.state import count_text
+from dd_viewer.frontend.ui_language import ui_text
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
@@ -98,14 +99,14 @@ class GroupWidget(QFrame):
 
     def update_view(self):
         state=self.shell.state
-        name=self.group.label(self.shell.language)
+        name=self.shell.route_label(self.group)
         self.button.setText("" if state.collapsed else name)
         self.button.setAccessibleName(name)
         self.button.setToolTip(name)
         self.button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.sub.setVisible(bool(self.group.routes) and state.expanded(self.group.group_id))
         for route,button in self.items:
-            label=route.label(self.shell.language)
+            label=self.shell.route_label(route)
             button.setText(label)
             button.setAccessibleName(label)
             # Deferred routes remain visible but cannot open V2 screens.
@@ -284,6 +285,9 @@ class AppShell(QMainWindow):
     def _button(self,text,slot):
         return IntentToolButton(text,slot)
 
+    def route_label(self,route):
+        return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
+
     def tr_pair(self,ko,en):
         return ko if self.language=="koreana" else en
 
@@ -385,8 +389,8 @@ class AppShell(QMainWindow):
         t=self.tr_pair
         route=self.state.service.route(self.state.active_route)
         group=self.state.service.route(route.group_id) if route and route.group_id else None
-        label=route.label(self.language) if route else t("홈","Home")
-        self.current.setText(group.label(self.language)+" : "+label if group else label)
+        label=self.route_label(route) if route else t("홈","Home")
+        self.current.setText(self.route_label(group)+" : "+label if group else label)
         self.current.setToolTip(self.current.text())
         self.search.setPlaceholderText(t("통합검색","Global search") if self.bridge is not None else t("통합검색 — 연결 대기","Global search — pending"))
         self.search.setAccessibleName(t("통합검색","Global search"))
@@ -524,9 +528,9 @@ class AppShell(QMainWindow):
     def build_group_menu(self,group):
         """Expose existing V1 routes in collapsed mode without bypassing resolution."""
         menu=QMenu(self)
-        menu.setTitle(group.label(self.language))
+        menu.setTitle(self.route_label(group))
         for route in group.routes:
-            action=menu.addAction(route.label(self.language))
+            action=menu.addAction(self.route_label(route))
             action.setData(route.route_id)
             action.setEnabled(route.support is not RouteSupport.DEFERRED)
             action.triggered.connect(lambda checked=False,key=route.route_id:self.open_route(key))
@@ -615,7 +619,7 @@ class AppShell(QMainWindow):
             self.notice.clear()
         else:
             route=self.state.service.route(key)
-            self.notice.setText((route.label(self.language)+": "+self.reason(route.support)) if route else
+            self.notice.setText((self.route_label(route)+": "+self.reason(route.support)) if route else
                 self.tr_pair("알 수 없는 메뉴","Unknown menu"))
         self.back_button.setEnabled(bool(self.state.history))
         return result

@@ -287,7 +287,7 @@ class PreferencesPanel(QWidget):
     def favorite_label(self,target):
         if target.kind is FavoriteKind.MENU_ROUTE:
             route=self.shell.state.service.route(target.route_id)
-            label=route.label(self.shell.language) if route else target.route_id
+            label=self.shell.route_label(route) if route else target.route_id
             if route is None or route.support is not RouteSupport.READY:
                 label+=" · "+self.t("사용 불가","Unavailable")
             return label
