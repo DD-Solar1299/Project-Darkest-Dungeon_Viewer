@@ -112,6 +112,74 @@ MP-CR-03 승인 정책: V1 및 착수 범위 동결, 미착수 버전 승인 개
 ## 요구사항 추적 — 기존 등록부 유지
 Inventory MP12는 V1 등록724, V2 등록93(전체 기능 분모 아님), 별도 V1 trace808 후보/805 활성/2 제외/1 번호 공백, V3~6 정식 ID1152, G13 784셀, 메뉴51+49+55=155, H01~34. 69 overlay, 역사503/Viewer33, E04 50 제한/4 유지, BL-R04/05·역사 82/16 및 FAV004/WORKS UNKNOWN 그대로. 후보/정식 REQ/AC/TV/실제 PASS 혼합 금지. [Inventory](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md), [808 Trace](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md). 초기 literal union 및 이후 append 수치는 의미적 기능 총량 아님. 개별 ID 전수 의미·원문/AC/TV 충족성 감사 미완. 별도 Inventory 복제 없음.
 
+## R2 — Master Inventory·REQ/AC/TV 추적 통합 (2026-12-09 KST)
+기존 등록부와 원문을 직접 다시 조회한 범위 검수. 새로운 Inventory/정식 ID/AC/TV/Tasks를 생성하지 않는다. 원본 승인/기존 개별 Revision·scope·execution 보존. W43 및 W14에서만 상태 관리.
+
+### 분모와 구조 검사
+- FIX29/MP12 기존 V1 등록724, V2 등록93, 후속4/역사33의 관리 분모와 별도 V1 후보 추적808(805 활성, ADV-004/LOC-014 제외, FAV004 번호 공백)을 구분. 808개 ID 고유, FIX15 candidate_pins 양방향 차집합0.
+- 808 추적행 판정: DIRECT_ID_ROW_REVIEW 735, SOURCE_BACKED_AC_CANDIDATE 39, GROUP_OR_MENTION_REVIEW 16, GROUP_CHILDREN_LINKED 8, GROUP_SOURCE_AC_LINKED 7, V1_EXCLUDED 2, NUMBER_GAP_CLOSED 1. 역사 첫 문단의 직접736은 유효 행 집계와 구분.
+- 참조 대상 13개 문서 재조회, #L 숫자 anchor 757/757 실제 줄 존재 및 해당 ID 문자열 포함, 잘못된 참조0. 이 검사는 정확한 역할/조건 충족 검사가 아님(그룹 link는 별도).
+- TV 의미 적용표의 요구 ID: Skin270 + NonSkin538 =808, 누락0, 중복0. NonSkin 표의 별도 P1-TV 분야 정의16개는 요구 ID 집계 제외. 빈 TV 자동 N/A 금지. 기존 NOT_RUN/부분 기술 증거 보존.
+- FIX15 기존 759 live-source pin/48 reference-only/1 gap, refinement146(50 source/95 individual source OPEN/1 gap), legacy33 유지. 최초 핀을 새 승인으로 해석 금지. 69 overlay, 역사503/Viewer33, E04 50 제한/4 유지, BL-R04/05 및 기타 OPEN 보존.
+
+### 실제 Notion 원문 대조 (정규화는 공백 및 Markdown escape만)
+| 원문 | 기존 문서 Revision | 기존 고정 조항 수 | 전행 일치 | 적용 |
+| --- | --- | ---: | ---: | --- |
+| [UI Master](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1) | v1.1 | 272 | 272 | Draft 문서, V1 승인 범위/후속 overlay 적용; 개별 승인 자동 승격 금지 |
+| [Hero Skin](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586) | v1.0 | 270 | 270 | 기존 P2/보류/기술 제한 유지 |
+| [Mod Builder](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351) | v1.0 | 20 | 20 | V1 R001 20개 기존 승인 핀, RES-02 우선 |
+| [MCP](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d) | v1.0 | 15 | 15 | V1 R001 15개 기존 승인 핀; 기본 OFF |
+| [Codex Setting](https://app.notion.com/p/42bc68f5db4c8186a208da78ac6c7d1d) | v1.0 | 24 | 24 | V2 기존 R001 원문, CSET-012 현행 R002 overlay |
+| 합계 | — | 601 | 601 | 기존 핀 59(35 V1/24 V2) 포함, 신규 formal revision0 |
+V1 577개 원문 기록(272+270+20+15)의 모든 저장된 source_rows 일치, V2 CSET24 별도. 한 조항에 복수 source_rows가 있으면 모두 대조. 원문 일치는 AC 의미/후속 변경 전수 검증이나 개별 승인 아님.
+
+### 수락 연결 의미 검토 — 기존 승인 MB/MCP 35개
+MB20 원문 AC-MB01~20 및 기존 추적 AC 행 비교: 19/20 동일, MB-19만 명시 RES-02 반영으로 정당한 차이. 현행 AC가 V1 미지원 시 이유·Workspace/이슈 문맥 유지·성공 표시 금지로 정정되어 있고 과거 도감 설정 fallback 행은 역사. MCP15 원문 ID/입력·처리·결과 및 우선순위와 기존 AC표 비교 15/15(추가 검증 조건 유지), TV 의미표 35/35. MCP별 P1-TV-AUTH와 기존 MCP-Txx는 역할이 다르며 실제 쓰기/출력 검증 의무 대체 금지.
+| ID / 적용 | 원문·수락 조건 요약 | 기존 TV | 담당 논리 경계 및 실제 게이트 |
+| --- | --- | --- | --- |
+| MB-01 R001 V1 | 명시 저장 후 한 건 등록, 재저장/재시작 중복 없음; 자동저장·실패 제외 (AC-MB-01) | P1-TV-WRITE | D03 A16→A13 RO registry, I08 실제 commit/restart; 실제 쓰기 A01 |
+| MB-19 R001 V1+RES-02 | 지원 설정으로 이슈/Workspace 문맥, 미지원 이유·문맥 유지 (AC-MB-19 현행) | P1-TV-LINK/WRITE | A09 resolve, P02 handoff, A16/Workspace; V2 도감 설정 강제 금지 |
+| MCP-001 R001 | 기본 OFF 호출 거부·일반 UI 정상 | P1-TV-AUTH; MCP-T03/T08 | I13 capability OFF, A11/I11 설정; 실제 연결/권한 검증 |
+| MCP-009 R001 | 승인·revision 재확인 후 Workspace만, stale/replay/범위 밖 거부 | P1-TV-AUTH; MCP-T04/T05/T06 | I13 제한 A13/I08, A01/권한/commit 실증 |
+| MCP-011 R001 | 검증 Workspace 별도 출력 승인, 기존 출력 보호 | P1-TV-AUTH; MCP-T07 | I13 제한 A17/I09; A01/A05/A14, 실제 Export gate |
+| CSET-012 R002 V2 | 리소스 참조/복사 및 누락·경로 검사, 권리/폰트·충돌 및 미확인 필수 규칙 차단 | TV-D07/D08/W02/W14 선행 후보 | B01 A12.inspect/preview_metadata, A13.preview_edit 후보; AC-G01/G09/G11/COM-AC05 참고 후보, 개별 동등성 아님 |
+V1 책임은 기존 D01~08/MP05/PLAN06/08/09의 요약 연결, 실제 DI/허용 capability 및 AC/TV 실행 검증 별도. 새 edge/port/권한 승인 없음.
+
+### V2 기존 등록 부분집합 93개 최신 재확인
+[B01 고정본](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/60aa43d179eef0119618847da53752205d693437/docs/architecture/B01-V2-REGISTERED-LEAF-TRACE-AND-AC-ROLE-REVIEW_v0.1.json) blob 8cd718cbbc46c0eee097159842e2ba5f2653d23e; Notion 5개 원문 실제 표 행 93/93 일치: CSET24, [RPT26](https://app.notion.com/p/42bc68f5db4c81dd873aeaa0eb25cdfe), [Curio/Quirk27](https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c), [Monster5](https://app.notion.com/p/418c68f5db4c815cb06af0d142ff1a19), [Codex View11](https://app.notion.com/p/42bc68f5db4c81da9a85c1df8353d8f1). B01 현재 R001 92/R002 1(CSET-012); CSET24는 위 601에 포함되므로 중복 합산하지 않는다. B01 기존 조건36/그룹25/정책32 처분 유지(이번 모든 AC 의미·overlay 전수 재검증 아님). 기존 V2 16 그룹의 상세 추적, B02 binding, B06 실제 소비, V3 후속 선행 조건 OPEN. V2/V3 전체 Tasks NO-GO.
+
+### 현재 Notion 요구사항 DB 등록 행 확인
+[기존 SDD DB](https://app.notion.com/p/41cc68f5db4c81b1aef2ec7cd7ba6808), collection 41cc68f5-db4c-815d-96ed-000b85029f5a: SQL 조회 171 문서 행(Confirmed99, Review68, Draft3, Deprecated1), 기능 ID 분모와 다름. ID null 4(로드맵·V4 추천·V6 범위·BM01 연구 문서), 중복 문서 ID SDD-HERO-001 v1.0 역사 Phase1/v1.1 현행 두 행. 단순 중복 삭제/ID 부여 금지. 기존 버전/근거 관리, 원문 유지. 이번 집계 범위 내 비어있지 않은 고유 문서 ID 166. 전체 Document Registry 및 모든 문서 본문 전수 audit 아님.
+
+### 근거 핀 (기존 파일 보존)
+| 파일 | blob (commit 77cd3048e7cd77cf22e1633544d97a18d6489515) |
+| --- | --- |
+| [PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-INTEGRATED-REQUIREMENT-INVENTORY.md) | f8f3c5468b873933217b4d3962dbce31c497e809 |
+| [PLAN-01-808-AC-TV-RECONCILIATION.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-808-AC-TV-RECONCILIATION.md) | 734e23cb5cc717d394b01a6d25e6bac58233a98a |
+| [INV-FIX-15_V1_V2_E03_Clause_Revision_Pins.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/INV-FIX-15_V1_V2_E03_Clause_Revision_Pins.json) | 717d7a42436f2c1538f9a72a86dadb0a41f54efe |
+| [INV-FIX-15_V1_V2_E03_Approved_Clause_Revision_Subset.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/INV-FIX-15_V1_V2_E03_Approved_Clause_Revision_Subset.json) | 5863c7580b5ff9053b58909a0170be364d9f018d |
+| [INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/INV-FIX-15_V1_V2_E03_Remaining_Direct_Source_B.json) | a79207c3af79db7bf7664681147df97067d3b752 |
+| [INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json) | 27f9478d5d8c99fa698eba0a531aa67a1fbc2a28 |
+| [INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/INV-FIX-29_V1_V2_V3_E03_E05_Cross_Audit.json) | 7e96cefba205fbc6d6053cda7f51fcbf2292ec7d |
+| [MP-12-BASELINE-TRACE-AUDIT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/MP-12-BASELINE-TRACE-AUDIT_v0.1.json) | c3bf61809f9988cf3c516ef902424992becfb0d1 |
+| [PLAN-01-RESIDUAL-TOOLS-AC.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-TOOLS-AC.md) | 4418e9b26ba9511a1fe746cdcf0309b4bdff750e |
+| [PLAN-01-NONSKIN-TV-SEMANTIC-REVIEW.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-NONSKIN-TV-SEMANTIC-REVIEW.md) | da06f5b6432323eedcd4f73c16f7def12c62e83d |
+| [PLAN-01-AC-COMMON-UI.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-AC-COMMON-UI.md) | 9230e90a06dfeaf0a17fa9bbb5d8872b68ab24e3 |
+| [PLAN-01-RESIDUAL-AC-SOURCE-REFINEMENT.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-AC-SOURCE-REFINEMENT.md) | 62edea2757f90136fbcfda7934c2dcd21adf3172 |
+| [PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md) | 547e74aead939ea4419a6d4dc1c4e3c154970140 |
+| [PLAN-01-AC-COMMON-DATA.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-AC-COMMON-DATA.md) | becfdac803aa4b1426a9b24406f771e74aba6a21 |
+| [PLAN-01-GROUPED-SEVEN-AC.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md) | 8574cc6d1a3514fa844f89d73704700da52730df |
+| [PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-AC-HERO-NONSKIN-REFINEMENT.md) | a0ff5bbea479971193fb73a660efdb82a491172f |
+| [PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-HERO-AC-CROSSWALK.md) | 7bf590652695196f9b43af4abb031f4e9de88cca |
+| [PLAN-01-RESIDUAL-HERO-COMMON-NFR.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-HERO-COMMON-NFR.md) | ad779c1a5a9294fe5e596c98c41ed976988157e9 |
+| [PLAN-01-AC-HERO-SKIN-UNIFIED.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-AC-HERO-SKIN-UNIFIED.md) | 6c56b3ac8cddbfb19c6ff47f2eea1040fb786b03 |
+| [PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md) | 5f47e6998bde0eb4af9b508505e51f9af82e6da9 |
+| [PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/PLAN-01-RESIDUAL-HERO-AC-SUPPLEMENT.md) | c7047d546a22e51bfa8971b74e4fb8c0f89ef97a |
+
+### 종료 범위 및 다음
+R2 구조 검수와 V1 5개 원문군 중 4개 및 V2 CSET, V2 B01 93 원문 행의 대조 완료(중첩 포함); 전체 R2 부분 완료. 아직 나머지 V1 개별 원문/Revision, 48 reference-only 및 95 refinement 개인 원문 OPEN, 전체 805 의미·AC/TV 역할·서비스 연결 및 제품 시험, Beta 확장/상속 전수 검토가 남는다. R1/R2 잔여를 기능별 병행하고 R3 실제 소비에 필요한 공통 계약/DB/API/권한/Route 우선 검수. V1 기존 개발 및 A01~06 자동화 독립, B07 기능 단위 병행 조건 유지. 신규 제품 시험0/CI0/공식 ID0/새 파일0. 원문/DB 속성/코드/main/Tasks 변경 없음. AI 선정 검수 범위이며 새 사용자 승인/제품 수락 아님.
+
+
 ## 공통 설계 — 승인 D01~08
 아래는 PLAN02-10 최종 결정 원문의 해당 절 그대로(출처 pin 포함). D08 이후 D08-A/B 및 실제 사용자 승인 개정은 해당 영향 범위에만 우선한다.
 ## 1. 설계 확정 및 해소 항목
