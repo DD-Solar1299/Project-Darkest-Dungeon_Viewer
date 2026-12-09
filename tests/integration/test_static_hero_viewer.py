@@ -18,7 +18,10 @@ def test_static_hero_source_pair_raw_skills_and_stale(tmp_path):
             info.write_text('id_index: .index 0\ncombat_skill: .id "hit" .level 0 .launch 21 .target ~12 .effect "one"\ncombat_skill: .id "hit" .level 1 .launch 43 .target @4321 .effect "two"',encoding="utf-8")
             effects=root/"effects"
             effects.mkdir()
-            (effects/"alpha.effects.darkest").write_text('effect: .name "one" .chance 100%',encoding="utf-8")
+            (effects/"alpha.effects.darkest").write_text('effect: .name "one" .chance 100% .buff_ids sharp sharp missing_buff',encoding="utf-8")
+            buffs=root/"shared"/"buffs"
+            buffs.mkdir(parents=True)
+            (buffs/"alpha.buffs.json").write_text('{"buffs":[{"id":"sharp","amount":0}'+('' if art else ',{"id":"missing_buff","amount":1}')+']}',encoding="utf-8")
             if not art:
                 (effects/"second.effects.darkest").write_text('effect: .name "one" .chance 50%',encoding="utf-8")
             loc=root/"localization"
@@ -68,6 +71,15 @@ def test_static_hero_source_pair_raw_skills_and_stale(tmp_path):
         assert l0.effects[0].edge.resolution.value=="RESOLVED" and l0.effects[0].other_ref.data_id=="one"
         assert l0.effects[0].other_ref.source_id==first.source_id
         assert l1.effects[0].edge.resolution.value=="MISSING" and l1.effects[0].other_ref is None
+        path=l0.effect_buffs[0]
+        assert path.effect==l0.effects[0] and path.coverage=="PARTIAL_OR_UNKNOWN"
+        assert len(path.buffs)==3
+        resolved=[x for x in path.buffs if x.edge.target_data_id=="sharp"]
+        assert len(resolved)==2 and len({x.edge.evidence.span for x in resolved})==2
+        assert all(x.other_ref.source_id==first.source_id and x.edge.from_ref==path.effect.other_ref for x in resolved)
+        absent=next(x for x in path.buffs if x.edge.target_data_id=="missing_buff")
+        assert absent.edge.resolution.value=="MISSING" and absent.other_ref is None
+        assert l1.effect_buffs[0].coverage=="UNRESOLVED_EFFECT" and not l1.effect_buffs[0].buffs
         assert projected.localized_name.status.value=="OK" and projected.localized_name.entries[0].text=="First"
         assert projected.localization_key=="combat_skill_name_alpha_hit"
         selected=v.art_raw.file_ref
@@ -99,6 +111,8 @@ def test_static_hero_source_pair_raw_skills_and_stale(tmp_path):
         assert missing.images.default_skin_id is None and missing.images.roster==()
         assert missing.skills[0].localized_name.status.value=="AMBIGUOUS"
         assert missing.skills[0].levels[0].effects[0].edge.resolution.value=="AMBIGUOUS"
+        assert missing.skills[0].levels[0].effect_buffs[0].coverage=="UNRESOLVED_EFFECT"
+        assert not missing.skills[0].levels[0].effect_buffs[0].buffs
         assert all(f.source_id==second.source_id for f in missing.context_files)
         assert detail(refs[first.source_id],types=(SourceType.BASE_GAME,)).status is ResultStatus.ERROR
         info.write_text(info.read_text(encoding="utf-8").replace(".launch 21",".launch 12"),encoding="utf-8")
@@ -108,3 +122,43 @@ def test_static_hero_source_pair_raw_skills_and_stale(tmp_path):
         assert scope(selected).status is ResultStatus.ERROR
     finally:
         s.close()
+
+def test_r02_effect_buff_declarations_and_level_isolation(tmp_path):
+    session=create_read_session()
+    try:
+        def run(command):return session.execute(command,lambda:False)
+        root=tmp_path/"mod"
+        hero=root/"heroes"/"alpha"
+        hero.mkdir(parents=True)
+        info=hero/"alpha.info.darkest"
+        original=b'id_index: .index 0\ncombat_skill: .id hit .level 0 .effect full absent empty invalid ambiguous .effect ""\ncombat_skill: .id hit .level 1 .effect full\n'
+        info.write_bytes(original)
+        effects=root/"effects"
+        effects.mkdir()
+        (effects/"a.effects.darkest").write_text('effect: .name full .buff_ids ok\neffect: .name absent\neffect: .name empty .buff_ids\neffect: .name invalid .buff_ids " " ok\neffect: .name ambiguous .buff_ids dup',encoding="utf-8")
+        buffs=root/"shared"/"buffs"
+        buffs.mkdir(parents=True)
+        (buffs/"a.buffs.json").write_text('{"buffs":[{"id":"ok"},{"id":"dup"}]}',encoding="utf-8")
+        (buffs/"b.buffs.json").write_text('{"buffs":[{"id":"dup"}]}',encoding="utf-8")
+        p=run(ReadCommand(R.PREVIEW,path=str(root),source_type=SourceType.LOCAL_MOD)).data
+        source=run(ReadCommand(R.REGISTER,token=p.token,confirmed=True)).data.refresh_ref
+        assert run(ReadCommand(R.REFRESH,source_id=source.source_id,source_revision=source.source_revision,confirmed=True)).status is ResultStatus.OK
+        page=run(ReadCommand(R.VIEW_LIST,query=Query("hero_list","english",page_request=PageRequest(24)),source_types=(SourceType.LOCAL_MOD,))).data
+        ref=page.items[0].record_ref
+        result=run(ReadCommand(R.HERO_DETAIL,record_ref=ref,expected_index_revision=page.index_revision,hero_language="english",source_types=(SourceType.LOCAL_MOD,)))
+        levels=result.data.skills[0].levels
+        l0,l1=levels
+        assert not l0.effects_complete and l1.effects_complete
+        rows={x.effect.edge.target_data_id:x for x in l0.effect_buffs}
+        assert rows["full"].coverage=="DIRECT_CLAIMS_COMPLETE"
+        assert rows["absent"].coverage=="NOT_DECLARED" and not rows["absent"].buffs
+        assert rows["empty"].coverage=="EMPTY_OR_INVALID_DECLARATION" and not rows["empty"].buffs
+        assert rows["invalid"].coverage=="EMPTY_OR_INVALID_DECLARATION" and len(rows["invalid"].buffs)==1
+        assert rows["ambiguous"].coverage=="PARTIAL_OR_UNKNOWN"
+        assert rows["ambiguous"].buffs[0].edge.resolution.value=="AMBIGUOUS"
+        assert len(rows["ambiguous"].buffs[0].edge.candidates)==2
+        assert len(l1.effect_buffs)==1 and l1.effect_buffs[0].effect.edge.from_ref==l1.record_ref
+        assert l0.record_ref!=l1.record_ref
+        assert info.read_bytes()==original
+    finally:
+        session.close()
