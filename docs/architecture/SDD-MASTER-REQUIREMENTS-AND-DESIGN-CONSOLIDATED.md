@@ -733,8 +733,79 @@ I13 adapter, 최대 allowlist A01,A02,A04,A05,A06,A07,A08,A12,A13,A14,A15,A16,A1
 
 Preview, trusted local approval, apply 및 validate 분리, Export 별도 승인. 승인 목적/세션·범위·revision·fingerprint·operation 및 대상 결합, 외부 AI 자체 승인 불가. 정확 local approval 중재 방식 후보, 안전 검증 전 쓰기/Export tool 비활성. 최소 outbound, Save/민감 절대경로/비밀 기본 제외, 사용자 확인, redacted log/operation correlation/A19. OFF/revoke/disconnect 및 stale/중복·다른 payload 거부, 불확실 commit reconcile. Timeout/동시성/페이지/전송량 등 정확 한도 후속 실측. 외부 AI 추론과 실제 계산/관계 구분. MCP 실패 일반 UI 유지.
 
-## 검증·출시·인계
-PLAN01~10 기존 조건부 승인 10/10 및 Master MP01~12 상위 논리 설계 12/12 유지. 7 위험 IDENTITY/RUNTIME/LOC2/WRITE/PACKAGE/LOADORDER/SAVE 및 RIGHTS와 A01~06 실제 기술 조건, P04-I02~08, H01~34 잔여 원문 유지. 실제 제품 수락은 해당 버전 REQ/AC/TV·Windows/게임/안전·UIUX·회귀·이관·UAT·배포 증거. A01 fail closed, 해당 기능별 게이트; 전체 문서 정리 완료가 V1 독립 구현의 선행 조건 아님. 현재 T05~08 및 실제 구현/기술 상태는 TASKS-001/기술 검증 최신 원문 조회, 이전 CI/NOT_RUN은 당시 기록이지 현재 모든 테스트 상태를 덮어쓰지 않음. Beta는 V2 실제 선행 능력과 V1/V2 계승 검증 필요. V4~6 독립 관리.
+## R5 — 검증 및 개발 인계: 기능별 증거·출시 조건
+
+2026-12-09 KST. 현행 승인·R1~R4 유지. 제품 시험을 새로 실행하지 않는 실내용 통합. 제작자 현황은 WORK-AREA-001, 구현 기록은 TASKS-001/PR/CI, 기술 검증은 PLAN06-09/독립 증거, 사용자 인수/출시 승인은 별도 권위. 공통 설계는 R3, 버전별 적용은 R4 재사용. 이번 매핑은 신규 AC/TV, 승인, 검증 결과 또는 Tasks 진입 권한이 아니다.
+
+### 증거 판정과 개발 인계
+
+권위: [PLAN10](https://app.notion.com/p/42ec68f5db4c817b8452db66b5c4a160), [TEST-001](https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13), [TASKS-001](https://app.notion.com/p/42ec68f5db4c81b39cffe0071550cd8b), [PROJ-001 출시 판단](https://app.notion.com/p/418c68f5db4c810dbca5c3b173f626c7). 기존 PLAN01~10 승인 10/10 및 MP01~12 상위 논리 종료 유지. R2 808 후보/805 활성/2 제외/1 번호 공백, AC anchor757/757, TV 역참조808/808은 구조/선정 원문 검수; 역사 NOT_RUN을 현재 모든 기능 상태로 재기록하지 않는다. 69 overlay 및 BL-R04/05·E04/FAV004/WORKS 예외 보존. 증거 없으면 UNKNOWN/NOT_RUN/BLOCKED_INPUT 등 실제 근거에 맞게 표시.
+
+| 증거 수준 | 판정에 사용할 수 있는 범위 | 승격 금지 |
+| --- | --- | --- |
+| 승인 설계·정적 원문 | 정확 ID/Revision·소유권·허용 흐름·입력 조건 | 실제 기능 PASS |
+| 합성·가상·격리 probe | 해당 fixture와 환경의 관측 결과 | 실게임/실제 파일 쓰기·권리·전체 AC/TV |
+| PR/CI | exact checkout·head/base/tree, 실제 로그·job/step·빌드/설치 smoke | 별도 main CI, 독립 QA, 제품 UAT, 출시 |
+| 실제 제품 시험 | 특정 빌드·실제 승인된 표본·환경에서 해당 AC/TV의 expected/observed, 오류/복구/원본 불변 | 미시험 기능·다른 버전 자동 승인 |
+| 사용자 인수·출시 | 사용자 수락 기록, 지원 범위/잔여 조건 및 별도 배포 승인 | 가상 사용자/개발자 자체 시험으로 대체 |
+
+기능별 인계 시 기존 REQ ID·Revision→해당 AC/TV 역할(직접/조건/회귀/참고)→적용 버전/공통 계약→선행 능력/실제 gate→정확 commit·환경/fixture·기대/관측·pass/fail/blocked·원본 해시·결과/잔여 조건을 기존 Tasks/Verify에 연결한다. 통합 문서에 실행 로그나 전수 등록부를 복제하지 않는다. 신기능·권한·지원 형식은 별도 승인. 계약 변경이 있을 때 영향받는 시험만 무효화/재검증. 승인된 독립 읽기/합성 구현은 해당 쓰기·게임 게이트와 분리; 모든 문서 정리 완료까지 중단하지 않는다.
+
+### Alpha V1 — 구현 증거와 기능별 검증
+
+2026-12-09 조회 main 81e21c07e6b7ed2a9e4f441281ff7e138d186443, [PR76](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/76) merged=true, head 0cec40937cf344193767f75265ee5654a93309e1, main과 PR head tree 571c668260c017c30d74114c89e949abc06a79f3 일치. [CI122](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/48243869556) 실제 Windows job148097380207 로그: a5d0572 merge head into base, 450 passed in 39.77s, dependency/import/compile/Qt smoke/wheel build/install 모두 성공. 별도 main push run 조회 0, merge checkout의 전체 SHA tree는 짧은 ref 조회 실패로 미확인(따라서 exact tested merge tree 동일성까지 주장하지 않음). 기존 TASKS-001/WORK-AREA-001의 PR76 Draft 문구는 당시 이력. R06/R07 읽기 전용 번역 진단 병합 확인, LOC2/쓰기/자동 수정/Export 비활성, 실제 설치 자료/UAT 미검증.
+[PR66](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/66) Draft 미병합 head8b315dadd840888312f57fbf6c4bf8bdb5c9eb8c, [CI117](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/48127271694) job147693573088 로그 416 passed in 28.57s, 동일 pipeline 성공; Windows 경로 보호 8개 후보 시험은 별도 PR이며 제품 저장 승인 아님. PR65 10개 NTFS probe 병합 및 B06 당시 17그룹 1/12/3/1 분류는 역사 근거. I05/I08/I11/I12 volatile 확인은 R3 정적 검수, 실제 내구 저장 증거 없음.
+
+| 기존 구현 범위 | 기존 수락·검증 근거(선택 색인) | 인계/완료 조건 |
+| --- | --- | --- |
+| T01 환경·CI | ENV06~12, H01/H11 | exact commit/build/import/설치 smoke, 환경 및 의존성/라이선스 증거; 설치·업데이트·rollback 별도 |
+| T02 데이터/Parser/Index·번역 조회 | PLAN03, TV-D01~10, COM-AC01/02/03/12, LDB-AC01/06 | 실제 source 등록·반복/오류·정확 identity/revision/stale·검색/LOC 한국어·원본 증거; A04 matched LOC2 별도 |
+| T03 공통 UI·Route·설정 | PLAN05, COM-AC04, H10/H13 | 실제 Qt/AppShell·검색/필터·Back/dirty/stale·Favorite/Pin·언어/접근성·DPI/IME·취소, UX10 별도 |
+| T04 Workspace/Validation | PLAN06, TV-W01~16/SAFE/COM-AC05~08, H09/H14 | A01 보호 inventory/handle identity/권한/경합/lock·journal/pointer/복구·원본 해시; 승인 scope 및 recheck, commit 후 INDEX_PENDING 별도; 실제 쓰기 차단 유지 |
+| T05 영웅 6개 | PLAN07, 기존 HS/HB/HV/HD/HSET AC/TV, H12 | 조회 정확 ref·스킬/관계/근거·virtual/actual 구별, 실제 계산/Spine/FX/권리/Save별 검증, 구성/스킨 정상본/복구; T05-05 부분 상태 유지 |
+| T06 번역·모드 관리/생성·도구 | PLAN08, LOC/MOD/ADV/MB AC/TV | 실제 format/관측 vs edit·diff/load plan≠실제 적용, 명시 저장·검증/원본 불변, 지원·권리/LOC2/A01/A05; PR76은 읽기 진단만 |
+| T07 Export/MCP | PLAN09/TEST-001, W23/24, MB16, HS-AC71~77/TV57~60, DOC001~007/COM-AC08/11, MCP001~015/T01~10 | exact committed revision, 별도 승인, metadata/manifest/bytes/closure, 실제 인식·활성·적용 분리; 네 문서 reopen/값/형식/권리; MCP OFF·same service/권한·취소/재생/비밀 제외 |
+| T08 통합 수락 | PLAN10/TEST-001/H34 | 승인된 V1 전체 범위의 실제 제품 AC/TV·Windows/game·회귀/부정/복구·사용자 인수·배포 조건. 미지원/실패 이유와 근거 분리 |
+
+정확 세부 AC/TV는 TEST-001 및 R2 Inventory, 해당 PLAN07~09 원문/기존 TASKS 조회. 위 행은 중복 수락 ID가 아닌 개발 인계 색인. 작업별 상태 변경은 TASKS에서 실제 근거로만 처리, V1 전체 제품 승인·출시 아님.
+
+### 기술 및 권리 — 기존 게이트와 해제 증거
+
+[PLAN06-09](https://app.notion.com/p/42dc68f5db4c81e4b008f6ab8e5740d7) 및 [REV01~05 고정 판정](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81ee7516e9079dc459547370201fa3b86871a6e4/docs/verification/plan-06/2026-12-06-final/results.json)에 근거. 자동화 실행 결과 자체는 이번 호출에서 조회 실패(404), 최신 별도 실행이 있었는지 확정하지 못함. 아래는 확인 가능한 고정 증거와 Notion 최신 기록의 한계; 새 통과/해제 선언 없음.
+
+| 게이트 | 확인된 증거 범위 | 실제 해제에 필요한 기존 조건 |
+| --- | --- | --- |
+| A01 / WRITE·IDENTITY | DEFERRED, PR65 병합10 probe, PR66 미병합8 후보; 실제 TV-W01~16/SAFE NOT_RUN 기록 | 보호 root 완전성/신뢰, held native identity, 새 대상 생성 및 안전 mutation/ACL/reparse/hardlink/TOCTOU, OS lock/lease, journal/pointer/flush/ENOSPC/중단·재시작·readback·원본 해시. fail closed |
+| A02 / RUNTIME | 제한 lifecycle23 PASS, 장기 부하 범위 미정·resource PARTIAL | Windows 실제 Qt/WebEngine 장기/CPU·RAM·VRAM·프로세스·취소/해제·예외, 정량 조건 확정 후 비교 |
+| A03 / RUNTIME·RIGHTS | 12/06 정적 Atlas411/region3805 범위, PNG 후보1127 중5 크기 불일치, 실제 render NOT_RUN | Spine/Body/FX 버전·UV/mesh/실제 재생 및 시각 정확성/해제; Leper hew 본체 미확보 유지, 권리 별도 |
+| A04 / LOC2 | matched sample intake BLOCKED, Hash53/영어-한국어 mapping/roundtrip 미검증; PR76 XML read-only 진단은 별개 | 동일 빌드 XML/LOC2 provenance·키/occurrence/flags/variant·compiler roundtrip 및 실제 게임 표시, 원본 불변 |
+| A05 / LOADORDER·PACKAGE | 정상 package 관측만, NEITHER/A_ONLY/B_ONLY/AB/BA winner UNKNOWN, 실제 package/recognition/activation/application NOT_RUN | 5대조 실험, 정확 manifest·필수 참조 및 4단계 생성/인식/수동 활성/게임 적용, 충돌·실패·보호 검증 |
+| A06 / SAVE·IDENTITY | 11+4 합성 역사, 설치본 DSON10 occurrences/9 unique 및 type shape2908 연구 관측은 활성 Save 아님 | 승인된 격리 복사·identity/hash 전후·실제 build/decode/roster/time range·게임 화면 대조, Windows 경합, 수동 RO/최소 데이터 |
+| RIGHTS | OPEN, DEC-DIST-001·OSS 등록부 | 정확 버전/전이 의존성/호환·권리 및 SBOM/고지/대응 소스·원본/DLC·타인 모드 제외, 실제 배포 승인 |
+
+7 위험 IDENTITY/WRITE/RUNTIME/SAVE/LOC2/LOADORDER/PACKAGE는 확인된 기존 기록 OPEN. A02 제한 완료≠RUNTIME 전체 해제. 라이선스/권리 및 실증 없이 런타임 도입·실제 출력 금지. OSS R01~08 연구 근거를 실제 제품 승인으로 승격하지 않는다. 독립 기술 검증/기존 자동화 일정 변경 없음.
+
+### Beta V3 — 선행 능력·물리 계약·회귀
+
+[B06](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/58b01c0048d75b89b7a59b1cf114651ca1c48ebd/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json) · [최종 통합 검수](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/58b01c0048d75b89b7a59b1cf114651ca1c48ebd/docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json) · R4 Version Plan. V2 7개 계약·V3 13영역의 실제 필요한 선행 능력별로 수락. B06의 V2 actual consumer PASS0, V3 all OPEN은 당시 정적 검수; PR76 부분 증분이 전수 소비 능력 해제를 뜻하지 않는다. FULL TASKS NO-GO, V2 16그룹 및 V3 COM01/02/04/07/12/13·NAV009/011/014는 별도 승인 후 read-only/격리 합성만.
+| 기존 조건 | 기능별 종료 증거 |
+| --- | --- |
+| B01/B02 | 정확 leaf REQ/AC/TV/Revision·예외, 실제 Python/DTO/DI/dispatch/허용 호출·부정 fixture; 120 포트 후보≠실행 API |
+| B03/B04/B05 | R3 owner별 실제 persistence/migration/Windows recovery, 제한 외부 adapter 및 broker/IPC/OS 격리·권한, trusted result·진단/로그; 합성 18/31/94 등 역사 증거 별도 |
+| B06 | 필요한 V1/V2 실제 predecessor 및 대상 기능 소비 검증, exact scope 및 회귀 |
+| B07 | P09 130방향 중25 dynamic/unresolved·8 held, 실제 route/Back/dirty/context, Favorite/Pin/설정 이관·Qt 접근성, UX10 |
+| B08 | 위 A01~06/7 risks/RIGHTS의 해당 기능별 실제 실증, PH-TV15 보류 유지 |
+| B09 | 실제 승인 범위 AC/TV·V1/V2 상속 및 migration/rollback·UAT·별도 출시 승인 |
+
+V2 중간 이정표(공개 출시 미정). Beta는 V1/V2 계승 및 V3 승인 전체 범위, 265/365/141(1 보류) 원문에 따라 잔여 PH-TV15 처분을 별도로 확인; 미검증 기능을 통과로 간주하거나 요구사항을 몰래 삭제하지 않는다. V4~6은 H22~25 및 G14/D06/D18 독립 연구·Plan/Verify, Alpha/Beta 실제 의존성만 우선. H01~34 원문 유지, R5에서 owner를 변경하지 않는다.
+
+### UAT·QA·출시·운영 인계
+
+[UI/UX 보고서](https://app.notion.com/p/430c68f5db4c814cbd66e34f70d2ee97) R01~12 사용자 설계 검수 완료, UX10 HOLD; HTML 시각화/가상 시나리오 [UX-REFERENCE-001 v0.4](https://app.notion.com/p/42fc68f5db4c81238b3ec9848a6fbfff) A~H는 Reference/Draft/NOT_RUN, 실제 만족도 조사·실사용자 통계 아님. W17 미착수 유지. UAT 준비와 실제 사용자 인수 구별: 기존 목표 VIEW/MANAGE/CREATE/LOCALIZE를 사용하여 지원된 해당 버전 흐름을 실제 설치 후보 빌드에서 시험; 기능별 기대/실측, 오류·중단/복구, 원본 불변·접근성·다국어·지원 제약·수락/보류 이유, 정확 시험 환경과 사용자 결정 기록. Beta에는 분석/자동화, 상속/이관 회귀 추가. 구체적인 시나리오·판정은 기존 AC/TV 원문, 사용자 승인에 따름. 신규 정식 UAT ID 없음. 독립 QA는 구현자 자체 검토·CI·AI 통합 검사와 분리, 실제 독립 검수 및 완결 UAT 보고서 확인되지 않음. 
+[DEC-DIST-001](https://app.notion.com/p/42ec68f5db4c81e5be4dfdae46b8289f) 12/09 승인: 전체 무료·자발적 후원·자체 실행 파일 보호·원본 게임/DLC 미포함, 기존 무료 소스/의무 대응 소스·빌드 자료 및 독립 자료 판매 조건 임의 폐기 금지. 현재 최종 라이선스/보호 기술/권리 미확정. 출시 전 package 설치/재설치/업데이트/rollback·설정/Workspace 안전 이관·원본 비포함·SBOM/고지/대응 소스·재현성·권리·제품 수락·사용자 출시 승인. W32 확인 필요 유지. W42 운영/유지보수는 설치/복구·오류 보고·지원 문서·업데이트 정책·실제 지원 책임/기간/방식의 후속 설계 입력으로만 연결(독립 운영 정책 승인 아님). 출시 날짜/정량 KPI/지원 SLA 미정.
+R5 전체 부분 완료: 기능별 인계·검증 증거/위험·권리·UAT/출시 기준 1차 본문 통합. 실제 시험/권리 해제·QA/UAT·배포·운영 정책 및 개별 AC/TV 전수 판정은 남음. B07~09 관련 독립 작업은 전체 R1~6 완료를 기다리지 않음. 신규 제품 시험/CI/코드/main/Tasks/승인/ID/DB 없음.
+
+기존 H01~34 선택 조회: [MP12 인계 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/77cd3048e7cd77cf22e1633544d97a18d6489515/docs/architecture/MP-12-OPEN-ITEM-OWNER-AND-HANDOFF-REGISTER_v0.1.json) (34행, 원래 owner/exit 그대로), H01~12 구현·추적·안전/identity, H13~21 UI·이관·버전, H22~25 후속 연구, H26~32 기술/권리, H33 연구·DSL, H34 수락/출시. R6에서 누락·충돌 및 현행 참조 정합성 검수.
 
 ## 원문 및 관리 연결
 - [요구사항 통합 정의서](https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2) / [설계 통합 정의서](https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948) / [Master Plan](https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709)
