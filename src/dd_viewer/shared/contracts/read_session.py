@@ -34,6 +34,8 @@ class ReadOperation(str,Enum):
     HERO_SKINS="HERO_SKINS"
     HERO_SKIN_IMAGE="HERO_SKIN_IMAGE"
     HERO_FILE="HERO_FILE"
+    LOC_FILES="LOC_FILES"
+    LOC_DIAGNOSE="LOC_DIAGNOSE"
     WORKSPACE="WORKSPACE"
 
 
@@ -87,10 +89,37 @@ class ReadCommand:
     skin_source_id: UUID|None=None
     skin_candidate_id: UUID|None=None
     skin_image_file: FileRef|None=None
+    loc_file: FileRef|None=None
+    loc_source_language: str|None=None
+    loc_target_language: str|None=None
 
     def __post_init__(self):
         if not isinstance(self.operation,ReadOperation) or type(self.confirmed) is not bool:
             raise ValueError("invalid operation")
+        if self.operation in (ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE):
+            require_uuid(self.source_id,"localization source")
+            if (self.confirmed or len(self.source_types)!=1 or self.source_types[0] not in SOURCE_TYPES
+                or any(v is not None for v in (self.path,self.source_type,self.token,self.source_revision,self.query,self.record_ref,
+                    self.workspace,self.hero_language,self.hero_reference_language,self.hero_file,self.build_selection,
+                    self.build_compare,self.build_handoff,self.skin_source_id,self.skin_candidate_id,self.skin_image_file))
+                or self.roster_preview or self.build_check):
+                raise ValueError("exclusive localization read request required")
+            if self.operation is ReadOperation.LOC_FILES:
+                if any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language,self.expected_index_revision)):
+                    raise ValueError("file list selection only")
+            else:
+                if (not isinstance(self.loc_file,FileRef) or self.loc_file.source_id!=self.source_id
+                    or self.loc_file.source!=self.source_types[0] or self.loc_file.fingerprint is None
+                    or self.loc_file.absolute_path is not None):
+                    raise ValueError("exact localization file required")
+                self.loc_file.require_exact()
+                require_revision(self.expected_index_revision,"expected index revision")
+                if any(not isinstance(x,str) or not x.strip() or len(x)>64 for x in (self.loc_source_language,self.loc_target_language)):
+                    raise ValueError("explicit languages required")
+                if self.loc_source_language.casefold()==self.loc_target_language.casefold():
+                    raise ValueError("distinct languages required")
+        elif any(v is not None for v in (self.loc_file,self.loc_source_language,self.loc_target_language)):
+            raise ValueError("unexpected localization selection")
         if type(self.roster_preview) is not bool or (self.roster_preview and (self.operation is not ReadOperation.VIEW_LIST or not isinstance(self.query,Query) or self.query.scope!='hero_list')):
             raise ValueError('roster preview requires hero list query')
         if self.operation is ReadOperation.HERO_SKINS:
