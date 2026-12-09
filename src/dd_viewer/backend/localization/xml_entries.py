@@ -128,7 +128,7 @@ def _protected_signature(text):
         token = match.group()
         if token in ("%s", "%d", "%+d", "%%", "\\n", "\n"):
             tokens.append(token)
-        elif token.startswith("{colour_start|") and token.endswith("}") and len(token)>15:
+        elif re.fullmatch(r"\{colour_start\|[^{}\r\n|]+\}",token):
             tokens.append(token)
             depth += 1
         elif token == "{colour_end}":
@@ -204,6 +204,8 @@ def diagnose_localization(report, *, source_language, target_language,
         return result("LANGUAGE_UNAVAILABLE" if any(blocks[lang]==0 for lang in (source_language,target_language))
                       else "LANGUAGE_AMBIGUOUS",source_entries=len(left_order),target_entries=len(right_order),
                       issues=tuple(issues),issue_count=issue_count)
+    if not left_order:add("SOURCE_LANGUAGE_EMPTY","REVIEW")
+    if not right_order:add("TARGET_LANGUAGE_EMPTY","REVIEW")
     missing=extra=compared=0
     # Multiset counts in both directions. Repeated IDs are not errors per se,
     # but equal counts/order cannot prove which dialogue translation matches.
