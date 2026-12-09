@@ -144,3 +144,26 @@ def test_viewer_list_source_order_and_cursor(tmp_path):
         assert viewer.get_data_list(query,allowed_sources=()).data.total==0
     finally:
         store.close()
+
+
+def test_r02_explicit_blank_direct_claims_are_partial(tmp_path):
+    scope,effect=setup(tmp_path/"a")
+    original=b'effect: .name hit .buff_ids " " sharp sharp .buff_ids'
+    effect.write_bytes(original)
+    store=IndexStore()
+    index=IndexService(ScannerService(),ParserService(),store)
+    relations=RelationService(store)
+    try:
+        publish(index,scope)
+        ids=(scope.ref.source_id,)
+        ref=store.resolve("effect","hit",ids[0]).exact_ref
+        page=relations.get_relations(ref,allowed_sources=ids,direction=RelationDirection.OUTGOING,
+            target_type="buff",expected_index_revision=store.revision)
+        assert page.status is ResultStatus.PARTIAL and page.data.total is None
+        assert len(page.data.items)==2 and all(i.edge.resolution is RelationStatus.RESOLVED for i in page.data.items)
+        assert len({i.edge.evidence.span for i in page.data.items})==2
+        reverse=relations.get_relations(page.data.items[0].other_ref,allowed_sources=ids,direction=RelationDirection.INCOMING)
+        assert len(reverse.data.items)==2 and all(any(i.edge==j.edge for j in page.data.items) for i in reverse.data.items)
+        assert effect.read_bytes()==original
+    finally:
+        store.close()
