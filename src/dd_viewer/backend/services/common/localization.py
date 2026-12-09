@@ -1,5 +1,5 @@
 """A07 read adapter only; translation editing and compiler are not enabled."""
-from dd_viewer.backend.localization.xml_entries import read_entry, resolve_localization, resolve_entry
+from dd_viewer.backend.localization.xml_entries import read_entry, resolve_localization, resolve_entry, diagnose_localization
 from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
 
 
@@ -139,3 +139,40 @@ class LocalizationService:
         if self._index is None:
             raise ValueError("index not configured")
         return self._index.search_localization(source_id, language=language, text=text, limit=limit)
+
+
+    def diagnose_indexed(self, file_ref, *, allowed_sources, expected_index_revision,
+                         source_language, target_language, cancelled=lambda:False):
+        """Read-only A07 diagnostic on a caller-authorized exact committed file.
+
+        File-local coverage is independent of source-wide LOC2 availability.
+        No fallback or implicit refresh; caller must discard outdated results.
+        """
+        from dataclasses import replace
+        from dd_viewer.shared.models.file_ref import FileRef
+        from dd_viewer.shared.models.identity import require_revision
+        from dd_viewer.shared.models.localization import LocalizationIntegrity
+        if self._index is None:raise ValueError("index not configured")
+        if not isinstance(file_ref,FileRef) or file_ref.absolute_path is not None or file_ref.fingerprint is None:
+            raise ValueError("exact relative fingerprinted file required")
+        file_ref.require_exact()
+        require_revision(expected_index_revision,"expected index revision")
+        if any(not isinstance(v,str) or not v.strip() or len(v)>64 for v in (source_language,target_language)):
+            raise ValueError("explicit language pair required")
+        source_language,target_language=source_language.casefold(),target_language.casefold()
+        if source_language==target_language:raise ValueError("distinct languages required")
+        if file_ref.source_id not in allowed_sources:raise PermissionError("localization scope denied")
+        if cancelled():raise InterruptedError()
+        snapshot=self._index.localization_snapshot(file_ref.source_id)
+        def unavailable(status):
+            return LocalizationIntegrity(file_ref,source_language,target_language,status,
+                index_revision=snapshot.index_revision,source_coverage_complete=snapshot.coverage_complete)
+        if snapshot.stale or snapshot.index_revision!=expected_index_revision:return unavailable("STALE")
+        reports=tuple(r for r in snapshot.reports if r.file_ref.path==file_ref.path)
+        if len(reports)!=1:return unavailable("UNAVAILABLE")
+        if reports[0].file_ref!=file_ref:return unavailable("STALE")
+        report=diagnose_localization(reports[0],source_language=source_language,target_language=target_language,
+            expected_fingerprint=file_ref.fingerprint,cancelled=cancelled)
+        if cancelled():raise InterruptedError()
+        if self._index.revision!=snapshot.index_revision:return unavailable("STALE")
+        return replace(report,index_revision=snapshot.index_revision,source_coverage_complete=snapshot.coverage_complete)
