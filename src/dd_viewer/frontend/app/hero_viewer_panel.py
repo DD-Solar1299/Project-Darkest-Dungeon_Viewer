@@ -12,6 +12,7 @@ from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
 from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
+from dd_viewer.frontend.app.viewer_preview import declaration_text
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -127,7 +128,7 @@ class HeroViewerPanel(QWidget):
         for widget in (self.hover,self.description,self.pin_description):controls.addWidget(widget)
         layout.addLayout(controls)
         self.effects=QComboBox()
-        self.effect_detail=QPushButton('Open resolved effect')
+        self.effect_detail=QPushButton('Open resolved effect / buff')
         controls.addWidget(self.effects)
         controls.addWidget(self.effect_detail)
         self.effects.currentIndexChanged.connect(self.update_buttons)
@@ -296,11 +297,11 @@ class HeroViewerPanel(QWidget):
                 self.file_preview.setPlainText(f"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}"+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else "Text unavailable; metadata only"))
             elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
                 dialog=QDialog(self)
-                dialog.setWindowTitle("Effect · read-only")
+                dialog.setWindowTitle("Effect / Buff · read-only")
                 layout=QVBoxLayout(dialog)
                 raw=QPlainTextEdit()
                 raw.setReadOnly(True)
-                raw.setPlainText(f"{result.data.record.ref.data_id} | {result.data.record.ref.record_id}\n"+"\n".join(f"{x.file_ref.path}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
+                raw.setPlainText(declaration_text(result.data)+"\n\nOriginal file preview (bounded)\n"+"\n".join(f"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
                 layout.addWidget(raw)
                 dialog.resize(700,480)
                 dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
@@ -533,11 +534,15 @@ class HeroViewerPanel(QWidget):
         prior=self.effects.currentData()
         self.effects.blockSignals(True)
         self.effects.clear()
-        self.effects.addItem("Effect references",None)
+        self.effects.addItem("Effect / Buff references",None)
         if value is not None:
             for related in value.effects:
                 edge=related.edge
-                self.effects.addItem(f"{edge.target_data_id} | {edge.resolution.value}",related.other_ref)
+                self.effects.addItem(f"Effect: {edge.target_data_id} | {edge.resolution.value}",related.other_ref)
+            for path in value.effect_buffs:
+                for buff in path.buffs:
+                    edge=buff.edge
+                    self.effects.addItem(f"Buff: {edge.target_data_id} | {edge.resolution.value}",buff.other_ref)
         pos=self.effects.findData(prior)
         self.effects.setCurrentIndex(max(0,pos))
         self.effects.blockSignals(False)
