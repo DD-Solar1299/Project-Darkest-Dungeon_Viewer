@@ -77,7 +77,7 @@ class FavoriteSnapshot:
             raise ValueError("duplicate preference identity")
 
 
-UI_LANGUAGE_OPTIONS=(("english","English"),("koreana","한국어"),("ja","日本語"),("zh-CN","简体中文"),("zh-TW","繁體中文"),("fr","Français"),("de","Deutsch"),("es-ES","Español"),("it","Italiano"),("ru","Русский"),("pl","Polski"),("cs","Čeština"),("pt-BR","Português (Brasil)"),("ko-x-project","한국어 (프로젝트)"))
+UI_LANGUAGE_OPTIONS=(("koreana","한국어"),("english","English"),("ja","日本語"),("zh-CN","简体中文"),("zh-TW","繁體中文"),("fr","Français"),("de","Deutsch"),("es-ES","Español"),("it","Italiano"),("ru","Русский"),("pl","Polski"),("cs","Čeština"),("pt-BR","Português (Brasil)"),("ko-x-project","한국어 (프로젝트)"))
 UI_LANGUAGE_VALUES=tuple(value for value,_ in UI_LANGUAGE_OPTIONS)
 
 SETTINGS_SECTIONS=(
