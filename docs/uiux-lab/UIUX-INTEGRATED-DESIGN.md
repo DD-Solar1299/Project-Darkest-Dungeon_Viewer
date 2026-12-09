@@ -378,3 +378,25 @@ Import 검사→User Custom 보관→Workspace 복사→Index 갱신→지원 �
 [영웅 화면 연동 및 통합 검수 HTML — 고정 GitHub](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b5f058c7f349ef7ecc9f441962ac785c74e2a028/docs/uiux-lab/hero-integration.html) · blob f254c2fbd6151323c530c7b45262d91052edac78. UX07-07 기존 합성 6개 영웅 화면의 연동 상태와 V3 이전 계약 확인용. 이번 변경사항 또는 전체 Beta 55 화면을 구현한 새 HTML이 아님. 실제 브라우저/Qt 실행 검증 추가 미실행. 제작자용 [UI/UX 통합 보고서](https://app.notion.com/p/430c68f5db4c814cbd66e34f70d2ee97)에도 기존 HTML 12개 삽입됨. 이 통합 설계 문서에 해당 HTML을 직접 첨부하여 접근 제공.
 
 변경 기록: 사용자 수정 요청 수록 및 후속 작업 계획 추가, 기존 v0.1 설계 원문·사용자 검수 이력 보존. 새 변경분 미구현/미검수. 실제 제품/SDD/PLAN/Tasks/언어 파일/기존 HTML 소스/main 변경 0. UX-10 HOLD 유지.
+
+## 15. 2026-12-09 — Alpha/Beta 병행 작업 경계 및 V3 화면 매핑
+
+사용자 결정: Alpha(V1) 실제 프론트엔드 설계·제작은 별도 대화, 현재 대화는 V3 Beta 전체 화면 요구사항 매핑 및 UI/UX 설계 전용. Alpha 공통 구현 결과를 참조하되 별도 대화의 작업 상태를 임의 변경하지 않음. 14절 사용자 변경 요청 유지. UX-10 HOLD, V2/V3 전체 Tasks NO-GO 및 기존 승인 범위 유지. 실제 Beta 제품 구현/라우트 활성화/병합 승인은 이번 결정에 포함되지 않음.
+
+| 작업 관리 ID(제안) | 작업 | 종료 조건 | 상태 |
+|---|---|---|---|
+| BUX-01 | V3 기준선·화면 인벤토리 | 55개 route 후보, global/internal 구분, 최신 통합/개별 기준 및 overlay 고정 | 초기 목록 추출 |
+| BUX-02 | 요구사항 양방향 추적 | 계승 V1/V2 + V3 REQ/AC/TV의 화면·내부 진입·비UI 책임 및 예외 연결, 미연결 명시 | 대기 |
+| BUX-03 | Alpha 공유 계약·V3 차이 | 실제 공유 컴포넌트 ID, props/상태/이벤트, 토큰/아이콘, 공통 변경 영향, 버전별 차이, 고정 증거 | 대기 |
+| BUX-04 | V3 AppShell·공통 UX | Data Sources 체크 dropdown, 열린 화살표, hover/pin, 10 아이콘, navigation/Back/권한·상태 | 대기 |
+| BUX-05 | 계승 화면 상세 설계 | 49개 계승 화면 기준 확인 및 V3 변경 반영; Alpha 공통 재사용 | 대기 |
+| BUX-06 | V3 전문 기능 화면 | 6개 신규 프로파일 및 내부 화면·조건부 진입 설계, 실제 기능 미연동 명시 | 대기 |
+| BUX-07 | 다국어 차이표 | 14개 기준 카탈로그와 UI 키 비교, 신규/변경/누락/변수·문맥 확인, 실제 연동은 Alpha 공통 기반과 협의 | 대기 |
+| BUX-08 | V3 통합 검토용 HTML | 전체 화면 탐색과 실제 사용자 UI 구조, test harness 분리; 실제 제품 코드와 혼동 금지 | 대기 |
+| BUX-09 | 통합 검수/인계 준비 | 사용자 변경 검수, Alpha 차이·UI coverage·잔여 기술 게이트, 사용자 확인 및 별도 승인 | 대기 |
+
+Alpha 결과를 받을 때 공통 변경은 컴포넌트 ID/변경 전후/적용 버전/이벤트·상태 계약/고정 commit/검증 근거/영향 화면을 기록하고 Beta에서 수용 여부 검토. Alpha가 끝날 때까지 Beta 설계를 중단하지 않고 공통 미확정 사항은 후보로 표시. 실제 구현은 제품 Tasks 및 기술 게이트에 따름.
+
+초기 근거: [P09 고정 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json). V3 55 소분류 route 후보(중복 0), V2 component contract 연결 49개/784셀, V3 extension 필드 11개, global 3개, internal_views 전체 계약 30개(버전 적용 여부 개별 확인). 이는 P09 데이터의 구조 추출이며 REQ/AC/TV 전수 검수·실제 라우트 동작·V3 개별 컴포넌트 적용성 검증 아님. P09의 후보 판정 및 open evidence 유지. 다음 BUX-01 최신 원문 기준 고정 및 BUX-02 화면별 추적.
+
+[초기 55개 화면 매핑표 및 작업 계획](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f464e66a155c34d54ea80de9c1a1a1937ab0b08d/docs/uiux-lab/V3-BETA-UIUX-MAPPING.md)
