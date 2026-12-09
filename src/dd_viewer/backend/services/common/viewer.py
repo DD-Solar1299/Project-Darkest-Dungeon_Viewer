@@ -540,8 +540,11 @@ class ViewerService:
             return RecordDeclaration(ref,record.evidence,(),"UNAVAILABLE",form)
         # Bounded, JSON-like representation of parsed values. Preserve duplicate
         # object keys as ordered pairs, never collapse to a dict of game fields.
+        remaining_nodes=256
         def display(value,depth=0):
-            if depth>=4:return "<LIMITED>",True
+            nonlocal remaining_nodes
+            if depth>=4 or remaining_nodes<=0:return "<LIMITED>",True
+            remaining_nodes-=1
             if isinstance(value,Mapping):
                 children=value.get("object_pairs")
                 if not isinstance(children,tuple):return "<UNAVAILABLE>",True
@@ -552,6 +555,9 @@ class ViewerService:
                     text,cut=display(child,depth+1)
                     parts.append(name+": "+text)
                     limited|=short or cut
+                    if remaining_nodes<=0:
+                        limited=True
+                        break
                 text="{"+", ".join(parts)+"}"
             elif isinstance(value,tuple):
                 parts=[]
@@ -560,6 +566,9 @@ class ViewerService:
                     text,cut=display(child,depth+1)
                     parts.append(text)
                     limited|=cut
+                    if remaining_nodes<=0:
+                        limited=True
+                        break
                 text="["+ ", ".join(parts)+"]"
             elif type(value) in (str,int,float,bool) or value is None:
                 if isinstance(value,str) and len(value)>512:
@@ -592,7 +601,7 @@ class ViewerService:
                 continue
             value=values[0]
             if value is None:fields.append(DeclarationField(name,"NULL"))
-            elif dark and not value:fields.append(DeclarationField(name,"EMPTY"))
+            elif (dark and not value) or value=="" or value==():fields.append(DeclarationField(name,"EMPTY"))
             else:
                 text,cut=display(value)
                 fields.append(DeclarationField(name,"LIMITED" if cut else "DECLARED",(text,)))
@@ -632,11 +641,13 @@ class ViewerService:
         declaration_name="buff_ids" if ref.entity_type=="effect" else "buffs"
         declared=next((f for f in root.fields if f.name==declaration_name),None)
         if outgoing.data.next_cursor is not None:coverage="LIMITED"
-        elif (declared is None or declared.status not in ("DECLARED","NOT_DECLARED")
+        elif (declared is None or declared.status not in ("DECLARED","NOT_DECLARED","EMPTY")
+            or (ref.entity_type=="effect" and declared.status=="EMPTY")
             or (ref.entity_type=="trinket" and record.parsed_data.get("buff_ids") is None and declared.status!="NOT_DECLARED")
             or outgoing.data.total is None or any(x.declaration is None for x in links)):
             coverage="PARTIAL_OR_UNKNOWN"
         elif declared.status=="NOT_DECLARED":coverage="NOT_DECLARED"
+        elif declared.status=="EMPTY":coverage="EMPTY_DECLARATION"
         else:coverage="DIRECT_CLAIMS_ONLY"
         return RawDescription(root,tuple(links),coverage)
 
