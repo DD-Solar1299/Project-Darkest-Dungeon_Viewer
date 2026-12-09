@@ -5,7 +5,7 @@ from dataclasses import replace
 from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import Result,ResultStatus
 from dd_viewer.shared.models.identity import RecordRef
-from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview
+from dd_viewer.shared.models.viewer import ViewerDetail,RawPreview,DeclarationField,RecordDeclaration,BuffDescriptionLink,RawDescription
 from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.localization import LocalizedValue,LocalizationStatus
 from dd_viewer.shared.models.snapshot import Verification
@@ -524,6 +524,122 @@ class ViewerService:
         warning=ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.IO,Severity.WARNING,"hero.file_committed_preview_only")
         return Result(ResultStatus.PARTIAL,raw,warnings=(warning,),revision=rev,verification=Verification.UNVERIFIED)
 
+    @staticmethod
+    def _declaration(record):
+        """A06 neutral record projection; no tooltip binding, units or activation."""
+        from collections.abc import Mapping
+        import json
+        ref=record.ref
+        dark=ref.entity_type=="effect"
+        form="DARKEST_RAW_TOKENS" if dark else "JSON_PARSED_VALUES"
+        if record.metadata["stale"]:
+            return RecordDeclaration(ref,record.evidence,(),"STALE",form)
+        raw=record.raw_data.get("fields")
+        pairs=raw if dark else raw.get("object_pairs") if isinstance(raw,Mapping) else None
+        if not isinstance(pairs,tuple):
+            return RecordDeclaration(ref,record.evidence,(),"UNAVAILABLE",form)
+        # Bounded, JSON-like representation of parsed values. Preserve duplicate
+        # object keys as ordered pairs, never collapse to a dict of game fields.
+        def display(value,depth=0):
+            if depth>=4:return "<LIMITED>",True
+            if isinstance(value,Mapping):
+                children=value.get("object_pairs")
+                if not isinstance(children,tuple):return "<UNAVAILABLE>",True
+                parts=[]
+                limited=len(children)>16
+                for name,child in children[:16]:
+                    name,short=display(name,depth+1)
+                    text,cut=display(child,depth+1)
+                    parts.append(name+": "+text)
+                    limited|=short or cut
+                text="{"+", ".join(parts)+"}"
+            elif isinstance(value,tuple):
+                parts=[]
+                limited=len(value)>16
+                for child in value[:16]:
+                    text,cut=display(child,depth+1)
+                    parts.append(text)
+                    limited|=cut
+                text="["+ ", ".join(parts)+"]"
+            elif type(value) in (str,int,float,bool) or value is None:
+                if isinstance(value,str) and len(value)>512:
+                    return json.dumps(value[:512],ensure_ascii=False)+" <LIMITED>",True
+                text=json.dumps(value,ensure_ascii=False,allow_nan=False)
+                limited=False
+            else:return "<UNAVAILABLE>",True
+            return (text[:1024]+" <LIMITED>",True) if len(text)>1024 else (text,limited)
+        # Limit presentation, not the stored raw record. Include missing known
+        # fields explicitly; do not substitute zero, false or an empty value.
+        expected={"effect":("chance","duration","buff_ids"),"buff":("stat_type","stat_sub_type","amount","rule_type","rule_data","has_description"),"trinket":("buffs","hero_class_requirements","set_id","description_tooltip_id")}[ref.entity_type]
+        names={}
+        limited=len(pairs)>128
+        for name,value in pairs[:128]:
+            if name in names:names[name].append(value)
+            elif len(names)<40:names[name]=[value]
+            else:limited=True
+        # An omitted suffix can contain duplicate fields; don't certify a
+        # partially inspected prefix as a unique field.
+        fields=[]
+        for name,values in names.items():
+            if len(name)>256:
+                limited=True
+                continue
+            if len(values)>1:
+                fields.append(DeclarationField(name,"AMBIGUOUS_DUPLICATE"))
+                continue
+            if len(pairs)>128:
+                fields.append(DeclarationField(name,"UNVERIFIED_LIMIT"))
+                continue
+            value=values[0]
+            if value is None:fields.append(DeclarationField(name,"NULL"))
+            elif dark and not value:fields.append(DeclarationField(name,"EMPTY"))
+            else:
+                text,cut=display(value)
+                fields.append(DeclarationField(name,"LIMITED" if cut else "DECLARED",(text,)))
+                limited|=cut
+        for name in expected:
+            if name not in names:
+                fields.append(DeclarationField(name,"UNKNOWN_LIMIT" if limited else "NOT_DECLARED"))
+        coverage="LIMITED" if limited else "PARTIAL" if any(f.status=="AMBIGUOUS_DUPLICATE" for f in fields) else "OBSERVED"
+        return RecordDeclaration(ref,record.evidence,tuple(fields),coverage,form)
+
+    def _raw_description(self,record,allowed_sources,revision):
+        from dd_viewer.shared.models.related import RelationDirection
+        ref=record.ref
+        root=self._declaration(record)
+        if root.coverage=="STALE":return RawDescription(root,buff_coverage="STALE")
+        if ref.entity_type=="buff":return RawDescription(root)
+        # Only explicit outgoing Buff edges, not a recursive graph or an
+        # inferred cross-source lookup. Per selection, at most 16 target reads.
+        outgoing=self._relations.get_relations(ref,allowed_sources=allowed_sources,
+            direction=RelationDirection.OUTGOING,target_type="buff",page_request=PageRequest(16),
+            expected_index_revision=revision.index_revision)
+        if outgoing.revision!=revision:
+            return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+        if outgoing.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
+            return RawDescription(root,buff_coverage="UNAVAILABLE")
+        links=[]
+        for item in outgoing.data.items:
+            target=item.other_ref
+            declaration=None
+            if target is not None and target.source_id==ref.source_id and target.entity_type=="buff":
+                got=self._index.get_record(target,allowed_sources=allowed_sources,
+                    expected_index_revision=revision.index_revision)
+                if got.revision!=revision:return failure(ErrorCode.STALE_REVISION,"viewer.index_stale",revision)
+                if got.status is ResultStatus.OK and got.data.ref==target:
+                    declaration=self._declaration(got.data)
+            links.append(BuffDescriptionLink(item,declaration))
+        declaration_name="buff_ids" if ref.entity_type=="effect" else "buffs"
+        declared=next((f for f in root.fields if f.name==declaration_name),None)
+        if outgoing.data.next_cursor is not None:coverage="LIMITED"
+        elif (declared is None or declared.status not in ("DECLARED","NOT_DECLARED")
+            or (ref.entity_type=="trinket" and record.parsed_data.get("buff_ids") is None and declared.status!="NOT_DECLARED")
+            or outgoing.data.total is None or any(x.declaration is None for x in links)):
+            coverage="PARTIAL_OR_UNKNOWN"
+        elif declared.status=="NOT_DECLARED":coverage="NOT_DECLARED"
+        else:coverage="DIRECT_CLAIMS_ONLY"
+        return RawDescription(root,tuple(links),coverage)
+
     def get_data(self,ref,*,allowed_sources,expected_index_revision=None):
         result=self._index.get_record(ref,allowed_sources=allowed_sources,expected_index_revision=expected_index_revision)
         if result.status is ResultStatus.ERROR:
@@ -568,5 +684,9 @@ class ViewerService:
             warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.RELATION,Severity.WARNING,"viewer.relation_preview_limited",record_ref=ref))
         localization=LocalizedValue(LocalizationStatus.UNKNOWN,display_id=ref.data_id)
         warnings.append(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"viewer.localization_binding_unknown",record_ref=ref))
-        return Result(ResultStatus.PARTIAL,ViewerDetail(record,tuple(previews),localization,related.data),
+        description=None
+        if ref.entity_type in ("effect","buff","trinket"):
+            description=self._raw_description(record,allowed_sources,revision)
+            if isinstance(description,Result):return description
+        return Result(ResultStatus.PARTIAL,ViewerDetail(record,tuple(previews),localization,related.data,description),
             warnings=tuple(warnings),evidence=record.evidence,revision=revision,verification=Verification.UNVERIFIED)
