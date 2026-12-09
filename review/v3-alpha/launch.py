@@ -67,7 +67,14 @@ def main():
     profile = QWebEngineProfile(win)  # off-the-record
     interceptor = BlockExternal(profile)
     profile.setUrlRequestInterceptor(interceptor)
-    page = QWebEnginePage(profile, win)
+    class ReviewPage(QWebEnginePage):
+        def javaScriptAlert(self, security_origin, message):
+            if message == "DD1_ALPHA_CLOSE_WINDOW":
+                QTimer.singleShot(0, win.close)
+            else:
+                super().javaScriptAlert(security_origin, message)
+
+    page = ReviewPage(profile, win)
     page.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, False)
     page.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
     view = QWebEngineView(win)
@@ -78,7 +85,7 @@ def main():
         if not ok:
             app.exit(2)
             return
-        page.runJavaScript("window.qtAlphaClose = () => window.close();")
+        page.runJavaScript("window.qtAlphaClose = () => alert(\"DD1_ALPHA_CLOSE_WINDOW\");")
         if args.smoke:
             code = """(() => {try {let n=0;for(const r of D.routes){navigate(r.id);if(s.route!==r.id||!document.querySelector('#content h1'))return false;n++}for(const id of Object.keys(D.locales)){s={...s,locale:id};render();if(document.documentElement.lang!==id)return false}return n===55}catch(e){return false}})()"""
             page.runJavaScript(code, lambda success: app.exit(0 if success is True else 3))

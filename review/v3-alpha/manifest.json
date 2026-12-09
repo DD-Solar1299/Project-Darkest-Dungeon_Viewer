@@ -105,12 +105,15 @@
     "common.filter",
     "common.localization",
     "common.name",
+    "common.next",
     "common.none",
     "common.preview",
+    "common.previous",
     "common.raw_data",
     "common.read_only",
     "common.record_revision",
     "common.related_data",
+    "common.remove",
     "common.save",
     "common.search",
     "common.select_all",
@@ -141,8 +144,11 @@
     "label.system",
     "label.target",
     "label.theme_live_preview",
+    "label.toggle_sidebar",
     "label.validation_not_run",
+    "language.game_data_language",
     "language.language",
+    "language.program_language",
     "language.status",
     "menu.codex",
     "menu.codex.affliction",
@@ -6610,5 +6616,13 @@
     "Profile templates are incomplete domain UX",
     "Not approved V3 Tasks or product release",
     "No full requirement ID/AC/TV mapping"
-  ]
+  ],
+  "verification": {
+    "syntax": "PASS",
+    "pureModelInitial": 80,
+    "mockDOMAssertions": 138,
+    "finalBrowser": "NOT_RUN",
+    "qt": "NOT_RUN",
+    "catalogBlobs": 14
+  }
 }
