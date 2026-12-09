@@ -412,3 +412,86 @@ def test_source_boundary_imports():
             assert not any(n.startswith(("dd_viewer.frontend", "PySide6", "backend.")) for n in names), file
             if "services" in file.parts:
                 assert not any(n == "dd_viewer.backend.io_readonly" for n in names), file
+
+
+# OSS-R01 / existing issue #47, T02-04. No engine grammar assertion.
+@pytest.mark.parametrize("field,token",[
+    ("hp","38.spd"),("target","1234.is_user_selected_targets"),
+    ("chance","+7.5%.on_hit"),("duration","-.5.queue"),
+    ("dmg","-2.crit"),("level","0.target"),
+])
+def test_r01_attached_numeric_candidate_is_not_normalized(tmp_path,field,token):
+    s=scope(tmp_path / "root")
+    line=f'combat_skill: .id "한글" .{field} {token} 0'
+    raw=b"\xef\xbb\xbf"+(line+"\r\n").encode("utf-8")
+    f=ref(s,"a.info.darkest",raw)
+    parsed=parse_bytes(f,FileKind.HERO_INFO,raw)
+    assert parsed.status is ParseStatus.ERROR
+    assert parsed.raw==raw and parsed.fingerprint==f.fingerprint
+    assert not parsed.nodes and not normalize(parsed).complete
+    assert parsed.diagnostics==(f"line 1: ambiguous attached field at column {line.index(token)+1}",)
+
+
+def test_r01_partial_keeps_only_trusted_rows_and_exact_bytes(tmp_path):
+    s=scope(tmp_path / "root")
+    raw=b'combat_skill: .id good .level 0 .effect hit\r\ncombat_skill: .id bad .level 0.target 1\r\n'
+    parsed=parse_bytes(ref(s,"a.info.darkest",raw),FileKind.HERO_INFO,raw)
+    assert parsed.status is ParseStatus.PARTIAL and parsed.raw==raw
+    assert len(parsed.nodes)==1 and parsed.nodes[0].name=="combat_skill"
+    assert parsed.diagnostics==("line 2: ambiguous attached field at column 30",)
+    result=normalize(parsed)
+    assert not result.complete and not result.candidates
+
+
+@pytest.mark.parametrize("raw",[
+    b'armour: .hp 38 .spd 0',
+    b'weapon: .crit 7.5% .spd -2 .dmg 1 3',
+    b'row: .id 1234.is_user_selected_targets .path 38.spd',
+    b'row: .target "1234.is_user_selected_targets" .hp "38.spd"',
+    b'row: .hp .5 .spd +2 .crit -7.5% .duration 1.',
+    b'row: .hp 38.mod_specific .effect a.b .effect c .empty // comment',
+    b'row: .id x .target 1234 .is_user_selected_targets true',
+])
+def test_r01_unambiguous_or_unclassified_values_preserved(tmp_path,raw):
+    s=scope(tmp_path / "root")
+    parsed=parse_bytes(ref(s,"a.darkest",raw),FileKind.DARKEST,raw)
+    assert parsed.status is ParseStatus.OK and parsed.raw==raw
+    assert not parsed.diagnostics
+
+
+def test_r01_index_last_good_and_stale_on_attached_field(tmp_path):
+    s=scope(tmp_path / "root")
+    fixture(s)
+    store,service=setup_index(s)
+    try:
+        effect=store.resolve("effect","hit",s.ref.source_id).exact_ref
+        revision=store.revision
+        path=put(s.root,"effects/a.effects.darkest",b'effect: .name hit .buff_ids buff1 .chance 20.on_hit true')
+        before=path.read_bytes()
+        assert not service.refresh(s,expected_revision=0,generation=1)[1]
+        assert store.revision==revision and store.get(effect).metadata["stale"]
+        assert store.resolve("effect","hit",s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        assert path.read_bytes()==before
+    finally:
+        store.close()
+
+
+def test_r01_cache_old_version_not_reused(tmp_path):
+    from dataclasses import replace
+    from types import SimpleNamespace
+    s=scope(tmp_path / "root")
+    raw=b'combat_skill: .id good .level 0'
+    put(s.root,"a.info.darkest",raw)
+    entry=scan(s,generation=0).entries[0]
+    parsed=ParserService().parse(s,entry)
+    assert parsed.status is ParseStatus.OK and parsed.parser_version=="4"
+    class SnapshotStore:
+        version="3"
+        def file_snapshot(self,ref):
+            return SimpleNamespace(source_revision=s.ref.source_revision,
+                parsed=replace(parsed,parser_version=self.version))
+    store=SnapshotStore()
+    service=IndexService(ScannerService(),ParserService(),store)
+    assert service._reusable_parse(s,entry,entry) is None
+    store.version="4"
+    assert service._reusable_parse(s,entry,entry)==parsed

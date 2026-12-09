@@ -8,13 +8,35 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "3"
+PARSER_VERSION = "4"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
 _HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*:")
 _FIELD = re.compile(r"\.[A-Za-z_][A-Za-z0-9_.-]*")
 _TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|[^\s"]+')
+
+
+# Narrow ambiguity detector, not a new DD1 grammar. Only inspect unquoted
+# numeric/position values in observed value fields and known suffix names.
+# Unknown/dotted identifiers and quoted content are not split or reinterpreted.
+_ATTACHED_VALUE_FIELDS = frozenset((
+    "hp", "spd", "atk", "dmg", "crit", "def", "prot", "level",
+    "chance", "duration", "launch", "target",
+))
+_ATTACHED_FIELD_NAMES = _ATTACHED_VALUE_FIELDS | frozenset((
+    "is_user_selected_targets", "on_hit", "on_miss", "queue",
+))
+_ATTACHED_NUMERIC_FIELD = re.compile(
+    r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)%?\.([A-Za-z_][A-Za-z0-9_]*)"
+)
+
+
+def _ambiguous_attached_field(field, raw):
+    if field not in _ATTACHED_VALUE_FIELDS:
+        return False
+    match = _ATTACHED_NUMERIC_FIELD.fullmatch(raw)
+    return match is not None and match.group(1) in _ATTACHED_FIELD_NAMES
 
 
 def parse_darkest(text):
@@ -35,6 +57,7 @@ def parse_darkest(text):
         current = None
         values = []
         valid = True
+        diagnostic_count = len(errors)
         while pos < len(line):
             if line[pos].isspace():
                 pos += 1
@@ -61,12 +84,19 @@ def parse_darkest(text):
                 break
             else:
                 quoted = raw.startswith('"')
+                if not quoted and _ambiguous_attached_field(current[0], raw):
+                    # Discard the entire uncertain record; retain raw bytes via ParseResult.
+                    # Other valid lines remain available as PARTIAL, never normalized as OK.
+                    errors.append(f"line {number}: ambiguous attached field at column {pos + 1}")
+                    valid = False
+                    break
                 value = raw[1:-1] if quoted else raw
                 # Preserve escape spelling; no unverified unescape rules.
                 values.append(Token(raw, value, number, pos + 1, quoted))
             pos = m.end()
         if not valid:
-            errors.append(f"line {number}: unsupported field/token")
+            if len(errors) == diagnostic_count:
+                errors.append(f"line {number}: unsupported field/token")
             continue
         if current is not None:
             fields.append(Field(current[0], tuple(values), number, current[1]))
