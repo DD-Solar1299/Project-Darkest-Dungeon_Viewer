@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,ChoiceField,SegmentBar,label as plain_label
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,question
+from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.shared.models.preferences import FavoriteKind,SettingsPatch,SETTINGS_SECTIONS,SETTINGS_FIELDS
 from dd_viewer.shared.contracts.result import ResultStatus
 from dd_viewer.shared.models.navigation import RouteSupport
@@ -77,7 +78,7 @@ class PreferencesPanel(QWidget):
                     control=SelectField()
                     options={
                         "theme":(("dark","어두움","Dark"),("light","밝음","Light"),("system","시스템","System")),
-                        "ui_language":(("koreana","한국어","Korean"),("english","English","English")),
+                        "ui_language":tuple((value,name,name) for value,name in UI_LANGUAGE_OPTIONS),
                         "game_language":(("koreana","한국어","Korean"),("english","English","English")),
                         "search_mode":(("auto","자동 검색","Automatic"),("enter","Enter 검색","Enter only")),
                     }[field]

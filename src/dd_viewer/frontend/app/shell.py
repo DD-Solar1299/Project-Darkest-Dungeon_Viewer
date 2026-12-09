@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QMenu,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout
 from dd_viewer.frontend.components.primitives import IntentToolButton,SelectField,ScrollContainer,SummaryCard,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.state import count_text
 from dd_viewer.frontend.ui_language import ui_text
+from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
 from dd_viewer.frontend.app.navigation_state import NavigationState
 from dd_viewer.shared.models.navigation import RouteSupport,RouteResolution
 from dd_viewer.frontend.app.read_panel import ReadPanel
@@ -145,8 +146,8 @@ class AppShell(QMainWindow):
         self.search.setEnabled(bridge is not None)
         self.search.setMaxLength(256)
         self.lang=SelectField()
-        self.lang.addItem("한국어","koreana")
-        self.lang.addItem("English","english")
+        for value,name in UI_LANGUAGE_OPTIONS:
+            self.lang.addItem(name,value)
         self.lang.setCurrentIndex(self.lang.findData(self.language))
         self.lang.currentIndexChanged.connect(self.change_language)
         self.favorite=self._button("☆",self.toggle_page_favorite)
@@ -289,7 +290,7 @@ class AppShell(QMainWindow):
         return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
 
     def tr_pair(self,ko,en):
-        return ko if self.language=="koreana" else en
+        return ko if self.language in ("koreana","ko-x-project") else en
 
     def reason(self,support):
         return self.tr_pair("V2 예정 — 현재 미지원","V2 — unsupported in V1") if support is RouteSupport.DEFERRED else self.tr_pair("기능 구현 대기","Implementation pending")
