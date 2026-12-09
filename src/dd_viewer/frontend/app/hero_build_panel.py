@@ -14,6 +14,7 @@ from dd_viewer.shared.models.build_comparison import BuildComparisonRequest,Buil
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
+from dd_viewer.frontend.app.viewer_preview import declaration_text
 
 class HeroBuildPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -655,8 +656,9 @@ class HeroBuildPanel(QWidget):
                 self.invalidate("Modifier detail no longer current")
                 return
             target=self.upgrade_detail if op=="upgrade_detail" else self.mod_detail
-            target.setPlainText(f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n"+
-                "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
+            summary=declaration_text(result.data)
+            target.setPlainText((summary+"\n\nOriginal file preview (bounded)\n" if summary else f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n")+
+                "\n".join(f"{raw.file_ref.path} | {'TRUNCATED' if raw.truncated else 'FULL'}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
             if op=='upgrade_detail':self.upgrade_detail.show()
         elif op=="compare" and isinstance(result.data,BuildComparison):
             v=result.data
