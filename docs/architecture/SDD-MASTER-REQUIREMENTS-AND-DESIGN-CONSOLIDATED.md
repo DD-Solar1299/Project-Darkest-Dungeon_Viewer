@@ -269,16 +269,23 @@ MP02 고정 JSON의 V1 module_rows 40개에서 ID/name/responsibility/ownership�
 
 ## R3 — Common Detail Design: 데이터·백엔드·서비스·저장 (현행 적용 계약)
 
-2026-12-09 KST. 기존 PLAN03/04/06 승인 및 D01~08, D08-A/B를 보호한다. 아래는 현행 공통 구현 계약과 후속 물리 후보의 구분된 통합 본문이다. B02~05/P09의 v0.1 설계 후보는 승인된 V1 실제 API/권한을 대체하지 않는다. 본문은 새 정식 ID/Revision/edge/승인 생성이 아닌 기존 계약의 선택 조회용 통합. 원문 정확한 승인·필드/DDL/시그니처가 우선. 작업 상태는 W14/W43만 관리한다.
+2026-12-09 KST. V1 승인 논리 계약/실제 코드/후속 물리 후보를 구분한다. 현행 승인 원문은 [PLAN03](https://app.notion.com/p/42cc68f5db4c81bbbdfec29e96f46a4f), [PLAN04](https://app.notion.com/p/42cc68f5db4c81fab52dffba322e70a9), [PLAN06](https://app.notion.com/p/42dc68f5db4c8130ac1ce37734e80dc6), [API-COM-001](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def), D01~08/D08-A/B. MP02 40/97, MP05 20서비스, MP03 22 데이터군 유지. 기존 동결/게이트 유지; 아래 통합은 새 승인이나 실제 코드 변경이 아니다. 정확한 스키마·타입·호출자·권한·실패 필드는 해당 owner 원문의 지정 절을 조회한다.
 
-### 적용 권위 및 데이터 처리
-- V1 승인: [PLAN03](https://app.notion.com/p/42cc68f5db4c81bbbdfec29e96f46a4f), [PLAN04](https://app.notion.com/p/42cc68f5db4c81fab52dffba322e70a9), [PLAN06](https://app.notion.com/p/42dc68f5db4c8130ac1ce37734e80dc6), [API-COM-001](https://app.notion.com/p/418c68f5db4c818c96ecf0c0581f5def). 승인된 논리 책임/COM-AC01~12와 실제 Python 시그니처 구별. MP02 40/97 및 MP05 20 서비스 유지.
-- SourceID 및 등록 revision(A01/I11) → A02 scan/fingerprint/manifest → A03 format parser(원문, 반복, span, 오류 보존) → A04 normalize/identity/Index publish → A05 search/A06 viewer/A07 LOC read/A08 relations. A05→A04-only, 조회/편집 DI·Protocol 격리. SourceType SAVE는 별도 읽기 전용 세션이며 일반 4종 우선순위/Index 등록에 넣지 않는다. 동일 data_id 복수 출처 유지; DataID만으로 exact RecordRef 선택 금지.
-- 실제 A04 publish는 complete authorized generation만 활성화. source revision, index revision, record revision, workspace revision 및 UI generation은 대체 불가. 실패/취소/부분 관측은 이전 정상본과 stale/pending 표기, 원본 불변. A08 claim은 후보/직접 관계/추론 근거 구별. UI/게임 언어 독립, 게임 선택→참조→영어→data_id. 지원되지 않는 LOC2/실행/공식 계산은 UNKNOWN/UNSUPPORTED, 가짜 0 금지. 연구 GR/모드 생성 규격은 기존 설계 02의 근거를 참조하며 관측을 게임 규칙 승인으로 승격하지 않는다.
-- main 81e21c07e6b7ed2a9e4f441281ff7e138d186443 실제 정적 소스 확인: [bootstrap.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/bootstrap.py) worker에 IndexStore()/MemoryTransactionStore()/SessionRegistrationStorage(), create_preferences SessionPreferencesStorage, create_diagnostics SessionDiagnosticStorage. 실제 제품의 디스크 영속 저장 구현으로 판정하지 않는다. [identity.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/shared/models/identity.py) SourceType.SAVE 별도 scope, exact RecordRef; [read_session.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/shared/contracts/read_session.py) LOC_FILES/LOC_DIAGNOSE 포함. PR76 병합 확인, CI122 450 PASS는 TASKS-001 기록의 PR 시험(별도 main CI 재실행 아님). 번역 진단 읽기 전용, A07.list_diagnostic_files / diagnose_indexed, exact FileRef/hash/index revision, 목록 최대500/관측 언어128, 25k entry/500 issue 진단 제한은 당시 임시 구현 조건, 실제 LOC2 변환/편집/전체 제품 수락 아님.
+### 데이터 처리 — 승인 원칙 및 실제 소비
+| 처리 | 책임 | 입력→출력 및 실패 경계 |
+| --- | --- | --- |
+| 출처 | A01/I11 | 명시 경로/등록→SourceRef·revision·scope; 원본4종 독립, Save 별도 세션. 등록 성공 후 호출자가 명시 RefreshSource, 실패 경로 독립 |
+| 스캔·파싱 | A02/A03 | exact FileRef·fingerprint→manifest/원문·반복·span·진단; 알 수 없는 형식/필드 보존, 파싱 실패≠빈 데이터 |
+| 인덱스 | A04/I05 | 정규화·identity→committed snapshot; source/index/record revision 및 generation 분리; complete authorized generation만 publish, 부분/취소/실패 이전 정상본 유지·stale |
+| 검색·조회 | A05→A04-only; A06 | scope 권한 교집합, exact RecordRef/안정 정렬/cursor, 동일 DataID 복수 출처 유지; stale cursor 거부, 없는 값 가짜 0 금지 |
+| 관계 | A08 | exact ref/claim/evidence→직접·역참조·파생·추론 구분; 모호/미확인·권한 밖 대상 임의 선택 금지 |
+| 자원·번역 | A07/A12 | 형식·키·언어·리소스 세트 및 출처 검증; UI와 게임 언어 독립; LOC2/Spine/native 규칙 실증 전 지원 단정 금지 |
+| 연구 | GR/생성 규격 | 설계 02 기존 사전·규격 근거를 사용; 정적 관측/문헌/추론/실제 실행 분리, 미검증 게임 공식·필수 필드 확정 금지 |
 
-### 공통 DTO 및 호출 계약
-[B02](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json)의 기존 논리 계약/상세 후보 15종 필드 및 불변조건을 색인한다. 실제 V1 물리형은 shared/models 및 contracts, 승인 PLAN04/API-COM을 대조하여 호환 유지한다(이 표를 현재 모든 Python 생성자 시그니처로 해석 금지).
+main 81e21c07e6b7ed2a9e4f441281ff7e138d186443의 [bootstrap.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/bootstrap.py)는 worker IndexStore, MemoryTransactionStore, SessionRegistrationStorage, SessionPreferencesStorage, SessionDiagnosticStorage를 생성. 현재 영속화 아님. [identity.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/shared/models/identity.py) SourceType.SAVE는 일반 index 우선순위 아님. [read_session.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/shared/contracts/read_session.py) LOC_FILES/LOC_DIAGNOSE, [localization.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/services/common/localization.py) list_diagnostic_files/diagnose_indexed 구현 확인. PR76 병합, CI122 450 PASS는 기존 PR 기록(새 CI 아님); exact FileRef/hash/index revision, 읽기 전용, 파일500·언어128·25k entry/500 issue 임시 제한, LOC2 unsupported 및 편집/변환 미승인 유지.
+
+### DTO·API — V1 호환과 V2/V3 후보
+[B02 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json) base_dtos 15종 논리 필드/제약. 실제 Python signature는 현행 shared 모델/포트 확인; nullable·세부 타입·권한은 원문 우선.
 | DTO | 논리 필드 | 불변조건 |
 | --- | --- | --- |
 | RecordRef | entity_type, record_id, data_id, source, source_id, source_mod_id?, record_revision? | exact identity; no DataID-only selection |
@@ -297,76 +304,58 @@ MP02 고정 JSON의 V1 module_rows 40개에서 ID/name/responsibility/ownership�
 | ErrorInfo | code, category, severity, message_key, safe_context, source_ref?, file_ref?, record_ref?, revision?, operation_id?, retryable, cause_ref? | redacted diagnostics |
 | ApprovalRef | purpose, caller/session, target, expected revision, plan hash, destination where applicable, operation | candidate binding; final recheck/replay prevention |
 
-V2/V3 B02 후속 후보 125 raw / 120 unique key(5 중복) 및 nested 16종. 120은 실행 API 수가 아니다. 아래 대표 25개 대상 시그니처는 B02의 설계 후보 그대로이며 V1 메서드에 자동 소급하지 않는다. 전체 포트·호출자·대상·권한·실패 필드는 고정 JSON base_operations/overlay_operations/precedence를 선택 조회한다.
-| 포트 후보 | 대상 시그니처 | 권한·불변조건 |
+B02 125 raw/120 unique 후보(중복5), nested16, 실제 binding OPEN. 대표 소비 포트 아래는 **V2/V3 대상 시그니처 후보**이며 V1 API 자동 변경 아님. 정확한 호출자·targets·guard·failure와 나머지 포트는 base_operations/overlay_operations에서 조회.
+| 포트 | 대상 후보 시그니처 |
+| --- | --- |
+| A04.refresh | refresh(scope: SourceScope, *, expected_revision: int, generation: int, cancelled: CancelCheck) -> Result[IndexRefreshReceipt] |
+| A04.query | query(query: Query, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[Page[RecordSnapshot]] |
+| A05.search | search(query: Query, *, allowed_sources: tuple[UUID,...]) -> Result[Page[RecordSnapshot]] |
+| A06.project_domain | project_domain(request: DomainProjectionRequest, context: RequestContext) -> Result[DomainProjection] |
+| A07.resolve_indexed | resolve_indexed(source_id: UUID, *, key: str, selected: str, reference: str \| None, data_id: str \| None) -> Result[LocalizedValue] |
+| A07.preview_translation | preview_translation(request: TranslationChangeRequest, context: RequestContext) -> Result[ChangePreview] |
+| A08.get_relations | get_relations(ref: RecordRef, *, allowed_sources: tuple[UUID,...], direction: RelationDirection, expected_index_revision: int, page: PageRequest) -> Result[Page[RelatedItem]] |
+| A09.resolve_record | resolve_record(ref: RecordRef, capability: str) -> RouteResolution |
+| A13.preview_edit | preview_edit(intent: EditIntent, context: RequestContext) -> Result[ChangePreview] |
+| A13.approve | approve(preview_id: UUID, context: RequestContext) -> Result[ApprovalStatus] |
+| A13.apply | apply(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus] |
+| A14.validate | validate(snapshot: WorkspaceSnapshot, context: ValidationContext) -> Result[ValidationReport] |
+| A17.preview_export | preview_export(request: PackageRequest, context: RequestContext) -> Result[PackagePreview] |
+| A17.export_package | export_package(preview_id: UUID, context: RequestContext) -> Result[ExportReceipt] |
+| A18.preview_document | preview_document(request: DocumentRequest, context: RequestContext) -> Result[DocumentPreview] |
+| A18.export_document | export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt] |
+- 우선 규칙: A18.preview_report_dataset(DocumentRequest, InternalResolvedInputs, RequestContext) P04 후보가 이전 ToolResultRef-only 예약보다 우선; A18.export_document 단일 writer 유지. A15 external_manager_operation generic 예약 보류, A15 순수 분석/A11 제한 adapter 별도.
+- A19 V1 signature 유지; P08 typed query/receipt는 additive adapter 후보, 암묵 coercion 금지. A09 동일 pure resolve, A13 preview/approve/apply와 A14 recheck 재사용, 신규 batch/issue 전용 writer 금지. A11 typed collection만; I12 broker 신규 handler/edge 미승인.
+| nested 후보 | 주요 불변조건 |
+| --- | --- |
+| ProjectionSection | key must be registered supported domain section; empty complete vs partial distinct; evidence immutable |
+| VerifiedTypedEdit | only owner-verified schema fields and explicit Workspace target; typed candidate, no arbitrary path or dynamic expression; TokenEdit remains existing supported variant |
+| TypedFieldValue | tag and value exact; bool != int; NULL only schema permits; absence not null; Decimal finite; reference exact source |
+| UserCollectionChangePayload | no generic dict; preserve V1 preferences schema; P04 preset, P05 internal profile, P07 registry independently typed, other kinds unsupported until exact schema approved; CAS |
+| LoadConstraint | different exact source UUID; both within scope; observed order not game precedence; unknown dependency advisory; cycle is conflict not automatic repair |
+| CompositionSelection | replacement iff REPLACE; member exact committed workspace manifest; preview only, no raw arbitrary file |
+| DependencyIssue | at least related or error; missing/ambiguous/unsupported distinct; not inferred relation |
+| PackageConflict | canonical relative only; decision not approval; exact current destination fingerprint and separate A4 grant; no overwrite protected root |
+| ToolArgsEnvelope | I13 OFF; no generic arbitrary JSON-to-command, local host creates RequestContext; reject unknown/extra keys; no Save/Addon/manager effects |
+| DocumentRequestTarget | P04 exact trusted handle+scope, required evidence cannot be suppressed; output approval separate; A18 direct viewer adapter may construct trusted input; no PDF/MD, no raw Save |
+| SupportDecision | support, evidence and actual execution independent; no new official enum; unknown not supported |
+| ResourceLayoutElement | positions and units unknown if not observed; dimensions nonnegative; view transform separate from native coordinates; no game runtime claim |
+| NavigationIntentTarget | exact route and required ref capability; target absent only allowed for menu or approved same context; P09 dirty guard; stale requery, no fallback data ID |
+| DiagnosticQueryTarget | scope discriminator and exact target consistent; count independent of page; partial aggregate unknown; no raw paths |
+| IssueRecheckReceiptTarget | trusted fixed owner only, same exact predicate+scope and current revision vector, complete coverage and accepted watermark; unknown effect keeps OPEN |
+| SaveReadScopeBoundary | existing SourceType.SAVE exists at pinned V1 identity code, but not registered SourceScope or index precedence; source_ref session-only, manually selected; no raw external serialization; no actual decoder assumptions |
+정확한 nested field/type/nullability는 B02 nested_candidates. preview≠grant≠commit, trusted host 권한, immutable typed DTO, arbitrary dict/command 금지. 결과 OK/PARTIAL/ERROR/CANCELLED와 실제 효과, unknown/empty 분리. 모든 canonical signature/AST/DI/dispatch, per-leaf AC 검수 별도.
+
+### 저장 owner 및 스키마 — 실제 상태와 목표
+| Owner | 현재 | 후속 설계/권위 |
 | --- | --- | --- |
-| A01.discover | discover(request: SourceDiscoveryRequest) -> Result[tuple[SourceCandidate,...]] | local user selected root, four original types; Save excluded |
-| A01.register | register(candidate_token: UUID, expected_registry_revision: int, context: RequestContext) -> Result[SourceUpdate] | trusted preview and explicit confirm; CAS; return refresh intent only |
-| A04.refresh | refresh(scope: SourceScope, *, expected_revision: int, generation: int, cancelled: CancelCheck) -> Result[IndexRefreshReceipt] | existing fixed P01 refresh dispatch; A13 only after committed pointer; CAS single writer |
-| A04.query | query(query: Query, *, allowed_sources: tuple[UUID,...], expected_index_revision: int) -> Result[Page[RecordSnapshot]] | scope intersect, cursor binding, stable order; None vs empty |
-| A05.search | search(query: Query, *, allowed_sources: tuple[UUID,...]) -> Result[Page[RecordSnapshot]] | A04-only active; IME and latest request policy P01; history independent A11 |
-| A05.suggest | suggest(prefix: str, *, allowed_sources: tuple[UUID,...], source_filter: tuple[UUID,...] \| None, language: str, limit: int = 10) -> Result[tuple[SearchSuggestion,...]] | bounded search; source authorization first |
-| A06.project_domain | project_domain(request: DomainProjectionRequest, context: RequestContext) -> Result[DomainProjection] | existing 49 screens and current supported fields; layout/virtual != runtime, no Save decoder or invented rule |
-| A07.resolve_indexed | resolve_indexed(source_id: UUID, *, key: str, selected: str, reference: str \| None, data_id: str \| None) -> Result[LocalizedValue] | fallback language independent of actual translation, duplicate source separate |
-| A07.read_format | read_format(file: FileRef, context: RequestContext) -> Result[LocalizationSnapshot] | verified format only; A04 matched corpus gate |
-| A07.preview_translation | preview_translation(request: TranslationChangeRequest, context: RequestContext) -> Result[ChangePreview] | selected occurrence+fingerprint; preserve tokens and approved translations; A13 sole write |
-| A07.apply_translation | apply_translation(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus] | trusted local approval retained internally by A13; no automatic candidate apply, no own store |
-| A08.get_relations | get_relations(ref: RecordRef, *, allowed_sources: tuple[UUID,...], direction: RelationDirection, expected_index_revision: int, page: PageRequest) -> Result[Page[RelatedItem]] | direct/derived/inferred/user/AI roles not conflated; reverse uses same evidence |
-| A09.resolve_menu | resolve_menu(route_id: str) -> RouteResolution | registry known, unavailable remains reason; physical route names P09 |
-| A09.resolve_record | resolve_record(ref: RecordRef, capability: str) -> RouteResolution | no external MCP navigation; context saved by UI; no auto-save/discard |
-| A10.change_favorite_or_pin | change_favorite_or_pin(intent: FavoriteChange, expected_revision: int) -> Result[FavoriteSnapshot] | CAS, exact stable ref; no game mutation |
-| A11.change_user_collection | change_user_collection(request: UserCollectionChange, context: RequestContext) -> Result[UserCollectionSnapshot] | independent glossary/TM/profile/guide references; no game package by default; A07/A15 no direct A11 |
-| A13.preview_edit | preview_edit(intent: EditIntent, context: RequestContext) -> Result[ChangePreview] | supported lexical/typed fields only; unknown byte preservation; exact generation and base fingerprint |
-| A13.approve | approve(preview_id: UUID, context: RequestContext) -> Result[ApprovalStatus] | local trusted user confirmation; opaque grant kept inside coordinator, no caller token issuance |
-| A13.apply | apply(preview_id: UUID, context: RequestContext) -> Result[WorkspaceStatus] | same approved context; stage only; new draft generation, invalidates reports |
-| A14.validate | validate(snapshot: WorkspaceSnapshot, context: ValidationContext) -> Result[ValidationReport] | exact bound revisions/ruleset/fingerprint; evidence scope, mandatory unknown blocks as policy; no approval |
-| A14.recheck | recheck(ref: WorkspaceRef, context: ValidationContext) -> Result[ValidationReport] | fresh committed snapshot; no stale report reuse |
-| A17.preview_export | preview_export(request: PackageRequest, context: RequestContext) -> Result[PackagePreview] | leased committed snapshot only; destination protected; final validation preview not grant |
-| A17.export_package | export_package(preview_id: UUID, context: RequestContext) -> Result[ExportReceipt] | separate approval with destination+snapshot+ruleset+overwrite binding; I09 staging and readback; never install |
-| A18.preview_document | preview_document(request: DocumentRequest, context: RequestContext) -> Result[DocumentPreview] | A06-derived trusted projection only; format PPTX/XLSX/DOCX/TXT; non-A06 P04 held |
-| A18.export_document | export_document(preview_id: UUID, context: RequestContext) -> Result[DocumentReceipt] | recheck trusted projection, rights, protected destination, stage/reopen; no game validation bypass |
+| I05/A04 | 메모리 SQLite 11테이블 | app index DB, identity·retired 보존/파생 재빌드 가능 |
+| I08/A13 | MemoryTransactionStore | Workspace immutable revision, journal/current pointer; commit만 권위 |
+| I11/A01/A10/A11 | session 설정/등록 | 앱 typed collection 별도 CAS, 원본·외부 효과 금지 |
+| I12/A19 | session 진단 | 별도 진단 DB 후보, 실제 효과 권위 없음 |
+| I09/A17 | 출력 제한 | 검증된 committed Workspace의 별도 Mod package·receipt |
+| I10/A18 | 출력 제한 | 문서 별도 목적지/receipt, game package 아님 |
 
-중복/우선 규칙:
-- A18.preview_report_dataset, A18.export_document: P04 preview_report_dataset(DocumentRequest, InternalResolvedInputs, RequestContext) candidate supersedes P03 reserved ToolResultRef-only input for report. Existing A06 direct preview_document remains. Single A18 export_document(preview_id,context), not second writer. P04 trust and rendering gates, no activation.
-- A15.external_manager_operation: Generic P03 reservation remains held; use P05 A15 compare/map/compatibility and separate A11 restricted adapter candidate; actual I11 owner approval unresolved.
-- A19.list_errors, A19.record_task, A19.delete_logs, A19.snapshot: Preserve existing V1 signatures; P08 typed query, immutable snapshot/IssuePage and trusted receipt envelope are additive candidate adapter semantics. Do not overload by implicit runtime coercion. A19.record_extension_diagnostic is projection through same P01 fixed bridge, not separate arbitrary writer. Log export preview only; actual writer owner held.
-- A09.resolve_record, A09.resolve_menu, A09.resolve_analysis_route, A09.resolve_issue_target: Existing menu/record functions stay compatible. P09 NavigationIntent/RouteResolution is shared target schema; analysis/issue routes are typed wrappers invoking same pure resolution policy, no separate store or authority.
-- A13.preview_edit, A13.preview_batch_rule, A13.preview_resolution, A14.recheck, A14.recheck_validation: Batch/issue-specific preview are typed wrappers over A13 preview/approve/apply and existing A14 recheck contracts; no second writer, no direct A14→A19. A13/A17/P05 apply_or_export is a flow label, not a generic API.
-- A11.get_challenge_preset, A11.change_challenge_preset, A11.get_mod_profile, A11.change_mod_profile, A11.list_extensions, A11.change_extension: Typed app-owned collections only, separate kind-specific revisions and validation. P04/P05 external exchange and P07 execution not inherited from A11 app ownership.
-- I12 candidate.inspect_target, I12 candidate.prepare_launch, I12 candidate.start_session, I12 candidate.receive_request, I12 candidate.cancel_or_revoke, I12 candidate.collect_receipt: I12 launcher/broker candidate not assigned active graph edge; no actual enum/handler, no I13 substitute.
-nested 후보 필드와 타입(필드 nullable은 원문 필드별 확인; 실제 enum/type 승인 아님):
-| 후속 타입 | 필드: 타입 | 불변조건 |
-| --- | --- | --- |
-| ProjectionSection | key: str; records: tuple[RecordSnapshot,...]; evidence: tuple[Evidence,...]; coverage: Coverage; status: existing support/result projection | key must be registered supported domain section; empty complete vs partial distinct; evidence immutable |
-| VerifiedTypedEdit | field_id: str; target: RecordRef\|FileRef; field_path: tuple[str\|int,...]; before_fingerprint: Fingerprint; value: TypedFieldValue; unit: str (nullable); schema_version: str | only owner-verified schema fields and explicit Workspace target; typed candidate, no arbitrary path or dynamic expression; TokenEdit remains existing supported variant |
-| TypedFieldValue | kind: BOOL\|INT\|DECIMAL\|TEXT\|REFERENCE\|NULL; value: tagged bool\|int\|finite Decimal\|str\|RecordRef\|None | tag and value exact; bool != int; NULL only schema permits; absence not null; Decimal finite; reference exact source |
-| UserCollectionChangePayload | kind: registered collection discriminator; collection_id: UUID; expected_revision: int; action: owner allowlisted operation; item: kind-specific immutable DTO | no generic dict; preserve V1 preferences schema; P04 preset, P05 internal profile, P07 registry independently typed, other kinds unsupported until exact schema approved; CAS |
-| LoadConstraint | before: SourceRef; after: SourceRef; kind: DEPENDENCY\|USER_ORDER\|OBSERVED_ORDER; evidence: tuple[Evidence,...]; verification: Verification | different exact source UUID; both within scope; observed order not game precedence; unknown dependency advisory; cycle is conflict not automatic repair |
-| CompositionSelection | workspace_ref: WorkspaceRef; member: RecordRef\|FileRef; action: INCLUDE\|EXCLUDE\|REPLACE; replacement: RecordRef\|FileRef (nullable) | replacement iff REPLACE; member exact committed workspace manifest; preview only, no raw arbitrary file |
-| DependencyIssue | target: RecordRef\|FileRef; related: RelatedItem (nullable); error: ErrorInfo (nullable); support: SupportDecision | at least related or error; missing/ambiguous/unsupported distinct; not inferred relation |
-| PackageConflict | relative_path: str; prior_fingerprint: Fingerprint (nullable); proposed_fingerprint: Fingerprint; reason: str; decision: UNDECIDED\|SKIP\|EXPLICIT_REPLACE | canonical relative only; decision not approval; exact current destination fingerprint and separate A4 grant; no overwrite protected root |
-| ToolArgsEnvelope | tool_id: str; schema_version: str; payload: approved operation-specific immutable DTO | I13 OFF; no generic arbitrary JSON-to-command, local host creates RequestContext; reject unknown/extra keys; no Save/Addon/manager effects |
-| DocumentRequestTarget | dataset_ref: ToolResultRef; dataset_fingerprint: Fingerprint; format: PPTX\|XLSX\|DOCX\|TXT; language: str; selected_fields: tuple[str,...]; template_id: UUID; template_revision: int; destination_ref: UUID; overwrite_scope: str (nullable) | P04 exact trusted handle+scope, required evidence cannot be suppressed; output approval separate; A18 direct viewer adapter may construct trusted input; no PDF/MD, no raw Save |
-| SupportDecision | operation: str; target_ref: RecordRef\|FileRef; version: str; support_status: existing support policy; verification: Verification; reason: str (nullable); evidence: tuple[Evidence,...]; required_gate: str (nullable) | support, evidence and actual execution independent; no new official enum; unknown not supported |
-| ResourceLayoutElement | element_id: str; owner: RecordRef; file: FileRef; role: verified resource role; x: finite Decimal (nullable); y: finite Decimal (nullable); width: finite Decimal (nullable); height: finite Decimal (nullable); unit: str (nullable); order: int (nullable); evidence: tuple[Evidence,...] | positions and units unknown if not observed; dimensions nonnegative; view transform separate from native coordinates; no game runtime claim |
-| NavigationIntentTarget | origin_route: str; target_route: str; subview: str (nullable); target: RecordRef\|SourceRef\|FileRef (nullable); revision: RevisionContext; generation: int; action_kind: MENU\|RECORD\|HANDOFF\|BACK | exact route and required ref capability; target absent only allowed for menu or approved same context; P09 dirty guard; stale requery, no fallback data ID |
-| DiagnosticQueryTarget | scope: GLOBAL\|SOURCE\|TARGET; source_ref: SourceRef (nullable); target: IssueTargetRef (nullable); snapshot_revision: int (nullable); page: PageRequest (nullable) | scope discriminator and exact target consistent; count independent of page; partial aggregate unknown; no raw paths |
-| IssueRecheckReceiptTarget | issue_id: UUID; episode: int; key: IssueKey; state_revision: int; checked_revision: RevisionContext; current_revision: RevisionContext; coverage: COMPLETE\|PARTIAL\|UNKNOWN; verdict: PRESENT\|ABSENT_VERIFIED\|UNKNOWN; event_watermark: int; evidence: tuple[Evidence,...]; operation_id: UUID; effect: owner effect receipt | trusted fixed owner only, same exact predicate+scope and current revision vector, complete coverage and accepted watermark; unknown effect keeps OPEN |
-| SaveReadScopeBoundary | selection_id: UUID; source_ref: SourceRef[source_type=SAVE]; root: private Path; root_identity: verified handle identity; expected_manifest: tuple[SaveFileSpec,...]; format_profile: verified decoder profile (nullable); read_budget: trusted limits | existing SourceType.SAVE exists at pinned V1 identity code, but not registered SourceScope or index precedence; source_ref session-only, manually selected; no raw external serialization; no actual decoder assumptions |
-공통 가드: immutable typed DTO, arbitrary dict/명령 coercion 금지, 권한은 trusted local host에서 생성, preview≠grant≠commit. PARTIAL/ERROR/CANCELLED 및 빈 결과·unknown 구분. 실제 canonical signature/DI/dispatch/owner approval 및 per-leaf AC 의미 검수 OPEN.
-
-### 영속 저장 책임 및 스키마
-[B03](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json)의 저장 후보를 기존 owner별로 통합. I05/I08/I11/I12는 실제 현재 volatile임을 별도 표시한다. I09/I10은 별도 출력 책임; 네 owner를 단일 DB/분산 트랜잭션으로 합치지 않는다.
-| Owner | 후속 설계 위치 | 권위 및 사용 경계 | 호출 경계 |
-| --- | --- | --- | --- |
-| I05 | app-owned index DB and independently verified backup/checkpoint | identity_map + retired_sources not disposable; derived index rebuildable | A04/I05 |
-| I08 | approved Workspace root, immutable snapshots, pointer/journal | only committed user changes authoritative; draft/recovery distinct | A13/I08 |
-| I11 | app-owned typed JSON envelopes / existing registration codec | registration/settings/favorites/pins and user libraries authoritative | A01/A10/A11 via existing I11 |
-| I12 | app-owned separate diagnostic SQLite candidate | diagnostic episode/events/receipt projection; no actual effect authority | A19/I12 |
-| I09 | separate approved game Mod output | A17 receipt and immutable package | A17/I09 |
-| I10 | separate approved document output | A18 receipt and document only | A18/I10 |
-
-I05 현재 [store.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/index/store.py)의 :memory: SQLite 11테이블, B03의 의미/키 색인:
+[B03 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json) I05 현재 [store.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/index/store.py) :memory: SQLite와 B03 키/권위:
 | 테이블 | 키/역할 | 권위 |
 | --- | --- | --- |
 | source_state | source revision/generation/stale/pending/retired | derived state; never authority for registration |
@@ -380,28 +369,23 @@ I05 현재 [store.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Vi
 | search_values | FK records, ordinal | derived values and spans |
 | claim_targets | FK records; typed target claim | candidate relation only, not confirmed effective target |
 | index_meta | revision | single published revision; one row, application invariant |
-후속 4 후보: storage_meta, source_publication, localization_occurrence_meta, unresolved_localization_observation. B03 corrected_delta_sql 및 correction_precedence를 사용하고 기존 base_ddl/SQL 함수/제약은 원문 고정, 임의 DDL 보강 금지. P03 review corrected SQL, not earlier permissive delta. No schema version selected from document revision.
-- Stage scan/parse in worker memory before SQL write. Prepare exact source revision/scope/generation marks stale/pending; last valid publication remains prior, not current. Verify exact source still registered and not retired through trusted input, no direct I05→I11 call.
-- Only complete successful authorized generation may BEGIN IMMEDIATE, recheck generation/source revision/scope and current index revision under writer, publish records/files/derived indexes and identity revisions plus source_publication and index_meta in same transaction; no fabricated locator/LOC key. Failure before commit rolls back, abort exact generation. Partial/unknown observations can be diagnostics, no new authoritative source_publication or tombstones.
-- Retire/reconcile only explicit trusted I11 tombstone via existing A04 flow, deletes derived records/files/publication atomically; preserves identity_map/retired_sources. clear_derived removes publication and derived, marks stale, keeps identities. Existing historical source_publication cannot be treated as current.
-- Checkpoint and DB backup on verified stable writer state (no active write); exact identity key+UUID+revision+payload fingerprint+tombstone+retired IDs; compare independent trusted digest. Rebuild with original identity authority; never generate replacement UUID for historical unknown. Source revision and index revision separate, cursor invalidation only after activation. No Save entries.
-내구성 후보: Candidate persistent SQLite path under approved app data, one writer, per-connection FK ON, deterministic dd_casefold/dd_hero_candidate functions before DDL, serialized schema change; explicit version registry. Journal mode selected after isolated Windows evidence (no WAL assumption). Whole DB backup with consistent checkpoint, verify old normal; no raw DB sharing or UI direct SQL.
-기존 checkpoint codec v1/v2는 순수 codec이며 디스크 연결 아님. identity_map/retired_sources는 재빌드에서 보존, 독립 trusted digest 없이 새 stable ID 발급 금지. 실제 Windows journal/락/DDL 활성화/이관 미실행.
+후속 4개: storage_meta, source_publication, localization_occurrence_meta, unresolved_localization_observation. B03 i05.base_ddl 및 corrected_delta_sql만 사용; 이전 permissive SQL 우선 금지. exact source/generation/revision/scope 재검증 후 complete publication 단일 SQL transaction, 부분/실패 rollback, 이전 publication stale, trusted retirement만 tombstone. clear derived/재빌드 시 identity_map·retired_sources 유지. checkpoint v1/v2 독립 trusted digest/안정 ID 유지; FK ON, SQL 함수/버전 registry, single writer/backup, journal mode·실제 Windows 검증 전 확정 금지.
 
-### Workspace·설정·저장/복구
-승인 V1: A13/I08 단일 writer/commit, A14 exact validation, D08-A 앱 내부 자료/계획 A11/I11 분리, D08-B I08 제한 serializer/이미지 변환/GIF PNG 추출만. [transaction.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/workspace/transaction.py) MemoryTransactionStore, HS18 내부 구성은 같은 Workspace 계보/파일 ID로 관리, 실제 내구 commit 아님. 아래는 B03의 미활성 물리 후보(실제 경로 확정 아님).
-| 후속 파일·영역 | 형식/정보 | 권위/제약 |
-| --- | --- | --- |
-| current.json | schema_version:int; workspace_id:UUID; revision:int; transaction_id:UUID; manifest_sha256:str | only current authority when matching confirmed journal and manifest |
-| revisions/<revision>/manifest.json | schema_version:int; workspace_id:UUID; revision:int; parent_revision:int\|null; transaction_id:UUID; files:[{file_id:UUID,path:canonical_relpath,sha256,size,origin:{SourceRef,FileRef,RecordRef\|null}\|null}]; manifest_sha256:str | immutable; digest computed excluding own digest field, canonical serialized bytes; origin raw paths internal only |
-| revisions/<revision>/files/<relative_path> | exact file bytes | immutable snapshot; preserve unknown and encoding; no links/reparse |
-| journal/<transaction_id>.json | schema_version:int; tx_id:UUID; operation_id:UUID; workspace_id:UUID; expected_old_pointer\|null; proposed_pointer; draft_generation:int; draft_fingerprint; validation_report_ref; ruleset_version; index_revision; state; reason; updated_at_utc | write-ahead state; verified before current pointer considered committed |
-| staging/<transaction_id>/ | same manifest+files; not published | isolated temp, no registry entry |
-| recovery/<recovery_id>/ | schema_version; workspace_id; base_ref\|null; base_fingerprint\|null; generation; draft manifest/files; created_at; fingerprint | not committed; never output directly |
-| backups/<backup_id>.json | verified revision pointer/ref, manifest fingerprint, created_at, retention class | reference immutable historical revision; user saved backups excluded from automatic cleanup |
-| validation/<report_id>.json | ValidationContext, RuleObservation list, blockers and evidence refs | only bound to exact fingerprint/index/ruleset; not approval |
-| receipts/<operation_id>.json | bound request fingerprint, tx id, commit receipt state, safe error metadata | replay detection; no secret approval token persisted |
-| 후속 journal 상태 | 정확한 의미 |
+### Workspace·설정·복구
+승인 D08-A 앱 자료/내부 계획 A11/I11, D08-B I08 지원 serializer·이미지/GIF PNG 추출만. A13 sole writer, A14 exact validation. [transaction.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/workspace/transaction.py) 현재 memory 기반.
+B03 물리 후보:
+| 경로 후보 | 권위/제약 |
+| --- | --- |
+| current.json | only current authority when matching confirmed journal and manifest |
+| revisions/<revision>/manifest.json | immutable; digest computed excluding own digest field, canonical serialized bytes; origin raw paths internal only |
+| revisions/<revision>/files/<relative_path> | immutable snapshot; preserve unknown and encoding; no links/reparse |
+| journal/<transaction_id>.json | write-ahead state; verified before current pointer considered committed |
+| staging/<transaction_id>/ | isolated temp, no registry entry |
+| recovery/<recovery_id>/ | not committed; never output directly |
+| backups/<backup_id>.json | reference immutable historical revision; user saved backups excluded from automatic cleanup |
+| validation/<report_id>.json | only bound to exact fingerprint/index/ruleset; not approval |
+| receipts/<operation_id>.json | replay detection; no secret approval token persisted |
+| 상태 | 의미 |
 | --- | --- |
 | PREPARING | journal with exact previous/proposed pointer, draft and operation fingerprints |
 | PREPARED | staged bytes and manifest verified; bound validation and local one-use grant recheck before promotion |
@@ -411,28 +395,9 @@ I05 현재 [store.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Vi
 | COMPLETED | exact refresh receipt, no repeated commit |
 | ABORTED | known no effect or old pointer independently verified |
 | RECOVERY_REQUIRED | ambiguous pointer/effect/manifest/journal, block affected project |
-| 처리 단계 | 계약 |
-| --- | --- |
-| PREPARING | trusted local authority, target canonicalization + expected base/generation/fingerprint, stage journal; exclusive project writer; leases protect existing revision |
-| STAGED_AND_VALIDATED | copy/write temp within root, fsync file and manifest where supported, validate exact staged bytes and ruleset; unknown mandatory blocks; acquire/recheck grant before pointer switch |
-| POINTER_SWITCH | same-volume atomic replace candidate, re-open and compare exact fingerprint, revalidate path handles and permission immediately before switch; no actual Windows semantics claimed |
-| COMMITTED | durably confirm matching pointer+journal; only then A13 registry-visible, reset corresponding dirty generation; future edits remain dirty |
-| INDEX_PENDING | invoke permitted A13→A04 refresh after commit; failed/cancelled refresh does not roll back saved snapshot; mark index stale, retry idempotently |
-| COMPLETED | index revision and confirmed receipt recorded; only exact receipt returned; retention eligible after confirmed commit and leases release |
-| 실패·예외 | 처분 |
-| --- | --- |
-| before pointer switch | ABORTED; old current pointer+bytes preserved, dirty stays; remove only known staging after recovery inspection |
-| pointer switch uncertain or journal mismatch | RECOVERY_REQUIRED; no success, no auto choose; verify old/proposed manifests and explicit recovery; block affected project only |
-| after confirmed pointer | INDEX_PENDING on failure; never mark save failed/rollback; retry derived refresh |
-| duplicate operation_id | same bound request return existing terminal receipt; changed fingerprint/context reject conflict; session grant not replayable |
-| read lease held | do not delete referenced revision; maintenance blocks until release; other project independent |
-| restore | verified backup/recovery snapshot -> new draft generation; explicit commit later; no direct overwrite |
-| autosave | separate recovery draft; 5min default, 1/3/5/10/15/off; keep dirty, committed unchanged |
-| delete workspace | explicit scoped confirmed target, original and Export paths untouched; retain journal/evidence per approved policy, permanent delete separate |
-| retention | default recent 10, options 5/10/20; exclude current, user saved, recovery required and active leases; never delete by unverified path |
-HS18: Use existing typed internal configuration file and lineage, preserve exact file_id, plan_id, workspace_id, base/draft generation, schema_version, content hash; no separate config DB or copy from old observations as current. Existing volatile save is not durable commit; fresh scan, schema, native/dependency validation before restore preview. Exclude reserved internal metadata from game output according to existing HS19 policy; actual packaging proof open.
-I11 현재 [preferences.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/settings/preferences.py) SessionPreferencesStorage와 등록 codec. B03 기존 collection 분류(실제 디스크 구현 아님):
-| Collection | 책임/제약 |
+검증된 stage/manifest/old pointer·draft fingerprint→별도 grant와 lock/recheck→same-volume pointer switch 후보→readback+journal 확인 후 registry-visible→A13→A04 명시 refresh. before switch ABORTED/old normal 유지; 불확실 pointer RECOVERY_REQUIRED; confirmed commit 이후 index 실패 INDEX_PENDING(저장 유지). 동일 operation/digest receipt 재사용, 변경 conflict, unknown blind retry 금지. lease·사용자 backup 보호, restore는 새 draft, autosave는 recovery/dirty. HS18 내부 typed config 및 lineage 유지, 별도 DB/실제 내구 저장 아님. B03 i08 entries/transaction/failure/retention/gates에서 정확 필드·기본값 조회.
+I11 [preferences.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/settings/preferences.py) SessionPreferencesStorage. B03:
+| Collection | 소유권/제약 |
 | --- | --- |
 | registration | exact root_ref/source_id/type/mod_id/revision/status/internal canonical path, source identity and retired refs; A01→A11 |
 | settings | typed SettingsSnapshot section patches; separate UI/game/reference/document/target language; no token secrets |
@@ -441,24 +406,10 @@ I11 현재 [preferences.py](https://github.com/DD-Solar1299/Project-Darkest-Dung
 | user_libraries | existing build/comic/relation refs; translation glossaries/style/rules/TM/prompts and guide refs; typed scope, version, active pointer; no source duplication |
 | mod_profile_internal | ordered exact source refs, profile revision, internal plan only, observed actual state separate; P02 invokes A11 after A15 plan |
 | translation_reference_versions | immutable official corpus versions, active pointer, user data independent; update/restore validates and retains prior active on fail |
-후속 collection 후보: challenge_preset — P04 RPT19–26 app-owned typed only; extension_registry — P07 four categories metadata only; links ON, other three OFF by default; modding_technique — P06 MTL app-owned typed candidate, no external exchange; localization_reference — P06 AL existing glossary/TM and existing reference version policy, not second authority. Existing registration codec canonical bytes preserved (platform/schema_version/revision/scopes/retired_source_ids); no generic wrap that breaks V1. For each other supported collection explicit codec version, UUID/revision and independent SHA-256; candidate JSON envelope from P03. Preserve old typed schema, no generic Mapping accepted for mutation. Unknown/invalid schema fails closed; never auto default to empty when previous normal unreadable.
-- Read trusted current envelope and expected revision+fingerprint; verify target owner and local capability, lock per collection; reject stale/unknown type; stage sibling temp under verified app path.
-- Canonical serialize and validate readback; backup previous normal with hash; exact current fingerprint recheck just before replace; atomic replace candidate and reopen verify; only then publish new revision; cancellation before switch no effect; unknown effect recovery-required.
-- Do not cross-commit multiple collections as one transaction; related versions linked by explicit intent, reconcile exact owner revision, no cross-store implicit rollback. Source retirement I11 authority first then explicit A04 I05 retire/reconcile; pending stale until complete; if index fails no source registration rollback. No external files touched.
-- Old Route aliases P09 migration preview; exact persisted IDs and ref context, unresolved tombstone, codex.media requires sound/video evidence/user choice; preserve record pin, favorite, sidebar pin separately. No grant persistence, no auto launch on startup; do not store raw Save/result handles.
+후속 후보 challenge_preset/extension_registry/modding_technique/localization_reference, exact typed codec 및 per-kind revision; CAS lock→canonical stage→backup·fingerprint 재검사→replace 후보→readback. 실패 old normal, 불확실 recovery required. 등록 원래 codec 유지, unreadable을 empty로 초기화 금지. grant/비밀/Save/result/session handle 영속 금지. I11의 실제 외부 exchange/manager는 별도 권한 후보.
 
-### 호환 및 저장 이관
-B03 owner별 독립 이관, 실제 NOT_RUN. 입력→검증→실패 처분:
-| Owner | 기존 상태 | 변환 | 검증 | 실패 |
-| --- | --- | --- | --- | --- |
-| I05 | current memory index/checkpoint codec v1/v2; 11 tables | copy durable identity rows exactly; reconcile trusted registry tombstones; build fresh 11+4 tables using registered SQL functions, FK ON; rebuild derived from authorized complete read; no partial publication | exact ID/key/revision/tombstone equality, retired source union from trusted registry only, monotonic new index revision, schema singleton, integrity/FK, complete supported scope; unknown/partial remains stale | stop if missing identity authority; no regenerate stable IDs; preserve old; invalidate cursors only after confirmed activation |
-| I08 | current volatile draft, transaction simulation and HS18 config | preserve file_id/origin/bytes, exact manifest & parent revision; copy immutable historical snapshots; versioned config as internal typed file, not new store; migrate draft into recovery/explicit preview, not committed | hash & typed WorkspaceSnapshot equality, pointer/journal/receipt reconciliation, fresh native validation; original hash unchanged | old normal preserved; unknown pointer/journal recovery-required; restore into new draft, no revision rollback or auto commit |
-| I11 | current registration codec and session preference models | one typed collection at a time, copy/validate/CAS, preserve unresolved route and record refs; no auto grant or default fabricated evidence; add app-owned candidate collections only with versioned schemas | per-kind counts, exact IDs/refs, typed roundtrip, schema and fingerprint, source registry/tombstone consistency | failed replace old verified copy; ambiguous media route preserve unresolved; unknown format read-only/hold; no external exchange |
-| I12 | current bounded session diagnostic store | candidate six-table DB; preserve legacy issue ID and source/ref, classification LEGACY_UNCLASSIFIED when warning/identity unknown; do not silently mark resolved or drop; mint new event watermark under owner | exact issue IDs/counts/episode history, log count/truncation separate, accepted-event and receipt links, integrity/FK, unresolved count unknown until classification/coverage known | keep old snapshot and degraded incomplete flag; no blind empty DB as normal; actual prior lost sessions unavailable |
-공통 이관: inventory exact existing schema/version/path/identity and authority; unknown version stop and preserve; current memory != disk format → explicit scoped approval and exclusive verified migration lease; record old normal and independent backup manifest; no original game/Save access or mutation → prepare candidate copy under same owner verified root; version-specific transform only, preserve unknown fields via supported version policy or hold; no guessing unsupported data → validate counts/IDs/revisions/hashes, FK/integrity where applicable, readback, non-rebuildable authority and source isolation; show unresolved list, no silent fallback → separate owner activation via approved atomic candidate; reopen and verify exact pointer/receipt; record completion only after verified readback; partial cross-owner migration remains blocked by compatibility check; no distributed transaction claim → failure before switch keeps prior normal; uncertain switch recovery-required, inspect both old/new before approval; no blind rollback; if candidate confirmed and later derived failure, preserve saved owner and mark stale; old backup retained, no destructive downgrade. ledger는 owner namespace, 비밀/grant 영속화 금지. - I05 derived index no source write; source registration I11 authority, A04 trusted refresh or retire; index failure doesn't undo I11
-- I08 committed receipt authoritative; A13→A04 derived refresh after verified commit; diagnostic projection through trusted P01→A19→I12; I12 failure not effect failure
-- I09/A17 and I10/A18 separate approved output destination and receipt; no shared output DB authority, no actual installed mod
-- P04 Save/report trusted result refs volatile; P07 extension metadata I11, sessions/leases/grants volatile; P05 external adapter authority unresolved
+### 이관
+B03 migration: owner별 정확 schema/path/identity→명시 승인/lease 및 backup→copy transform→counts/ID/revision/hash/FK/integrity/readback→검증 후 owner별 activation. 미지원 schema 보존/중지; 실패 old normal, 불확실 reconcile; 다른 owner commit 암묵 rollback 금지. I05 durable identities 보존, I08 file_id/origin/manifest/parent revision 보존(초안은 recovery), I11 typed collection/Route tombstone 및 unresolved ref 유지, I12 legacy issue 보존/미분류·unknown count. ledger는 기존 owner namespace, 권한 토큰 영속 금지. 실제 제품 이관 NOT_RUN. 세부 per_owner와 shared_sequence 원문 선택 조회. 
 
 ## R3 — Common Detail Design: UI/UX·Route·비동기·언어
 
@@ -492,50 +443,34 @@ CL-06: actual persisted key/source/RecordRef/schema inventory; typed semantic ma
 V3 전투 시뮬레이션 별도 화면은 V1/V2 승인 전투 범위 소급 변경 아님. 모드 분석기는 관리 구조/변경/의존성과 제작 기법/구현 방식 분석의 소유 분리, 모드 생성 내부 가이드/MTL, 자원 관리자 번역/폰트. P09 내부 진입·정확 문맥 및 V2→V3 report.main 후보 유지. 외부 실행·권한 자동 승계 금지.
 
 ### 프로그램 언어 및 게임 Localization
-[PLAN05-08 Settings](https://app.notion.com/p/42dc68f5db4c81fcb477fa95c7da9738), [언어 고정 인계](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9dd596795d403e9b7a391510f439e83645cdac40/docs/architecture/ui-terminology/UI-LANGUAGE-BASELINE-HANDOFF_v1.0.md). 기본13+ko2 1, 각1189키 정적 기준본 완료; UI JSON UTF-8 Languages/, 선택→영어→내부키, 게임 선택→참조→영어→data_id, 소스 근거 및 해시. 사용자판 ko2 독립 전체 카탈로그; 희소 override 구현 아님. 실제 loader/전환/fallback/font/layout/UAT·동일 빌드 LOC2·권리 검증 별도. V1 PR76 읽기 진단만 실제 병합, LOC2 unsupported/편집 미활성. 새 UI 문자열만 기존 en 기준키/변수/문맥과 대조, 기존 사용자의 번역 보존. 
+[PLAN05-08 Settings](https://app.notion.com/p/42dc68f5db4c81fcb477fa95c7da9738), [언어 고정 인계](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/9dd596795d403e9b7a391510f439e83645cdac40/docs/architecture/ui-terminology/UI-LANGUAGE-BASELINE-HANDOFF_v1.0.md). 기본13+ko2 1, 각1189키 정적 기준본 완료; UI JSON UTF-8 Languages/, 선택→영어→내부키, 게임 선택→참조→영어→data_id, 소스 근거 및 해시. 사용자판 ko2 독립 전체 카탈로그; 희소 override 구현 아님. 실제 loader/전환/fallback/font/layout/UAT·동일 빌드 LOC2·권리 검증 별도. V1 PR76 읽기 진단만 실제 병합, LOC2 unsupported/편집 미활성. 새 UI 문자열만 기존 en 기준키/변수/문맥과 대조, 기존 사용자의 번역 보존.
 
 ## R3 — Common Detail Design: 신뢰·권한·진단·출력·검증
 
-### I11 외부 연동 및 앱 소유권
-[B04](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json): MP02 I11 app-only remains binding; no game path writes. Select restricted I11 adapter and typed exchange target owner; Master explicit overlay approval and exact capabilities required before binding. No general IO. MINT-001~011 조건부 scope 승인과 실제 외부 설정 쓰기 권한 구분.
-| 책임 | 기능 | 적용 상태 |
-| --- | --- | --- |
-| I11 core | B03 7 collections unchanged; app CAS | no external effect |
-| I11 manager adapter | P05 private probe/read/preview/backup/apply/readback/restore | UNBOUND |
-| I11 exchange adapter | P04 challenge preset and P05 mod profile only | UNBOUND |
-| A15 | pure compare/map/order/dependency; no direct A11 or external IO |
-| I12 | trusted injection and redacted receipt projection; B05, no business writer |
-상태축: Source priority / internal planned order / observed manager configuration / manager recognition / actual game runtime order/override UNKNOWN until A05 / historical Save observation via P04 only. 실제 게임 load order는 A05 검증 전 UNKNOWN.
-프로필: P05 ModProfile/ProfileMember/ProfileChangeRequest; B03 mod_profile_internal collection. CREATE/COPY/EDIT/IMPORT exact immutable revisions; copy/import new profile default, explicit update exact destination revision and approval. No auto active profile switch/apply/install/sync. Foreign UUID/title/path not local identity; typed portable namespace/id/version hints and ordered enabled flags untrusted. Independent A15 exact map via trusted transport. Unresolved imports stay draft until mapping or explicit omission with new preview; no fabricated SourceRef or silent removal. Existing exact locally retired ref remains tombstone. Distinct profile and collection revisions, CAS under lock with expected digest; previous versions immutable; no cross-store rollback.
-교환: MOD_PROFILE P05, CHALLENGE_PRESET P04 RPT26만 대상 후보. Explicit selected regular file, bounded strict decode; duplicate keys, unknown schema, invalid types, executable content, links/traversal rejected. No network/path auto-resolution. Exact mapping/validation and collection revision preview; explicit grant, re-read file hash, CAS app-only. P04 finite grammar and default cloning. Exact immutable version, explicit canonical destination disjoint from protected roots and manager config; exclusive no-clobber creation or verified equivalent. Overwrite only same-kind supported output with explicit approval and verified backup/restore. Stage/validate/recheck/readback; uncertain effect recovery required. No implicit manager apply or mod/document/Save output.
-Manager: Exact version/build/schema/scope, read/write independently gated. No nearest parser fallback or auto launch. Protected game/mod/Workshop/Save/Workspace/output, ambiguous or linked target denies external write. Safe protected read only through existing approved owner, no generic access. OBSERVED→COMPARED→PREVIEW_READY→BACKUP_VERIFIED→APPROVED→PREPARED→APPLYING→READBACK→CONFIG_APPLIED. Exact backup/restore contract; one-use local grant binds base/proposed/comparison/backup/profile/index/adapter/schema/target/scope; verified exclusive quiescence or documented transaction, fresh handle/fingerprint recheck. Pre-effect abort; mismatch observe first; only exact own effect and authorized rollback; otherwise RECOVERY_REQUIRED. Separate restore preview/grant. CONFIG_APPLIED not game success. Same op and bound fingerprint returns known receipt; unknown effect no retry. Retain unresolved backup/journal, verify current target and backup before restore, no third-party overwrite; exact readback; no cross-store atomicity. Actual Windows crash/lock/power-loss/ACL tests required.
-B04 15 ports/7 adapter ports/24 DTO/13 상태 기존 상세 유지, 합성31/31 당시 증거. 명시 Master owner overlay, 실제 schema/API/version, A01/A05/RIGHTS, persistence/transport 및 AC/TV/binding/UAT 필수.
+### I11 외부 연동 — B04 후보
+[B04 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json). 기존 MP02 I11 app-only가 승인 범위; 외부 manager adapter/typed exchange는 Master owner overlay 승인 및 실제 version/schema/capability 전 UNBOUND. MINT 조건부 요구 승인≠효과 승인. A15 순수 compare/map/order; A11/I11 좁은 adapter 후보만 외부 대상. I12 transport/진단, I08/I09/I10/I13 별도.
+| 흐름 | 입력/처리/실패 |
+| --- | --- |
+| 내부 프로필 | exact immutable profile revision/CAS; 외국 UUID/path는 불신; mapping 미해결 draft, 임의 SourceRef·삭제 금지 |
+| 제한 exchange | MOD_PROFILE/CHALLENGE_PRESET만 후보; 선택 regular file, bounded strict decode, unknown schema/duplicate/실행·link 거부; 별도 preview/approval, hash recheck/CAS; export 별도 safe target·backup·readback |
+| 외부 manager | OBSERVED→COMPARED→PREVIEW_READY→BACKUP_VERIFIED→APPROVED→PREPARED→APPLYING→READBACK→CONFIG_APPLIED; exact target/fingerprint/backup/grant·lock; 불명확 효과 recovery required; 승인 없는/third-party overwrite 금지 |
+| 결과 | source priority/계획/manager config/recognition/actual runtime order/historical Save 관측은 독립, CONFIG_APPLIED≠game success |
 
-### I12 신뢰·Add-on·진단
-[B05](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json): I12 existing Worker/Logging operation lifetime and diagnostic storage; A19 diagnostic policy; no UI change or business-effect ownership. Five logical responsibilities within I12: Worker Runtime, Trusted Result Registry, Add-on Broker candidate, Diagnostics Store, Diagnostic Log Writer candidate. A19 controls query/redaction/preview/receipt policy; I12 owns constrained log-only serializer and writer through existing P01→A19→I12, subject to explicit Master owner overlay approval and implementation evidence. No new graph permission. 실제 A19/I12은 [diagnostics.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/services/common/diagnostics.py) 및 SessionDiagnosticStorage 기반. B05 I12 5 논리 책임의 overlay 미승인/미활성. 
-ToolResultRef 후보 필드: result_id: UUID; session_id: UUID; operation_id: UUID; generation: int; producer: fixed owner enum; result_kind: fixed discriminator; payload_fingerprint: Fingerprint; scope_fingerprint: Fingerprint; schema_version: str. Host fixed producer handler result matches independently bound operation/generation/context; actual typed payload and permitted kind/schema; OK or explicitly usable PARTIAL with coverage. ERROR/CANCELLED no normal result handle. Defensive copy/canonical typed serialization (stable keys, ordered lists, explicit tags, finite values). Never trust caller-created Result, digest alone or existing TaskEvent.result_ref as authentication. Cross-thread A11 result only through reviewed fixed transport. Exact registry membership, every ref field, session, producer-kind-consumer allowlist, current permission and scope subset, dependency/revision vector, digest and schema, expiry/revocation. Owner projects permitted subset; all required refs coherent or reject; no UI-provided InternalResolvedInputs. In-flight lease prevents eviction only, never bypasses revocation/expiry/current authorization. Revalidate immediately before use/owner effect. Bounded session-only, monotonic elapsed deadline candidate, explicit pin until terminal, budget eviction unpinned; if all pinned refuse new mint, never silently drop evidence. Session close invalidates refs/grants; revision change invalidates current use. Explicit frozen historical observation only for allowlisted historical read/report scope, not current apply/validation, current permission still required; no automatic Save reread or history. Numeric budgets/TTL, canonical codec, real dispatch/DI pending. P02 receives safe projections and opaque ref only. A06/A15/A18/A11 consume injected private typed inputs, not direct I12 call. Add-on/MCP never mint or receive live ToolResultRef, grants, private payload, raw Save/manager bytes. Existing A18 preview binds exact dataset and rendering inputs, no recomputation.
-| 승인 검토 producer | 후속 kind | 허용 소비 후보 |
-| --- | --- | --- |
-| A04 via A06 | SAVE_OBSERVATION | A06 analyze/compare/challenge; no direct A18 raw Save |
-| A06 | VIEWER_PROJECTION | A06 report, A18 document |
-| A06 | REPORT_DATASET | A18 document only; report composition if typed and authorized |
-| A15 | MOD_LIST\|MOD_DIFF\|INTERNAL_PLAN | A06 report, A18 tool document via exact approved projection |
-| A16 | COMPOSITION\|DEPENDENCY\|COMMITTED_MANIFEST | A06 report, A18 document |
-| A07 | LOCALIZATION_PROGRESS\|VALIDATION_OBSERVATION | A06 report, A18 document |
-| A12 | RESOURCE_METADATA | A06 report, A18 document |
-| A14 | VALIDATION_REPORT | A06 report, A18 safe validation document |
-| A11 | CHALLENGE_PRESET | A06 challenge only; not raw A18 or MCP |
-P05 kind 확장은 Names are B05 proposed discriminators for P05 typed outputs; no existing enum claim. P05 owner review + B04 approval + B02 exact kind/consumer signature mapping needed before mint; safe A15 MOD_LIST/MOD_DIFF/INTERNAL_PLAN projections only to report, no raw manager config to A18.
-| 권한 후보 | 이름 | 조건 | 실제 효과 owner | 금지 |
-| --- | --- | --- | --- | --- |
-| A0 | read | approved exact Source/RecordRef and redacted bounded projection | A05/A06/A08 | no raw FS/DB/Save/secret |
-| A1 | virtual | verified calculation, virtual state only | A06/D03 | no implicit A0 or mutation |
-| A2 | draft | typed proposal and nonmutating preview; explicit scopes for any reads | A13/A14 | no staging/commit/export |
-| A3 | workspace | separate local one-use grant bound to exact approved preview/target/revisions | A13/I08 | only owner performs effect; actual A01 and support required |
-| A4 | mod_export | separate local one-use grant, committed validated snapshot and exact destination | A17/I09 | no automatic install or overwrite |
-| A5 | external_settings | separate local one-use grant, verified protected-root-external interface, backup/readback/restore | P05 A11/I11 | unbound owner overlay and actual external adapter; no direct addon effect |
-A11 metadata CAS only; A09 display pure; static inspect/prepare/start/receive/revoke/receipt remain I12 candidate caller UNBOUND. Explicit local launch, verified exact target/package/dependencies/rights/policy/OS isolation, host-authenticated bounded IPC fixed typed enum, principal/session/sequence/deadline/quota. Default deny/no inherited capability. A0-A2 bounded read/virtual/proposal only; A3-A5 proposal to existing local UI and separate one-use owner grant, not effectful IPC. No arbitrary command, shell, network, direct source/Save/Workspace/DB or inherited handles/credentials. External tool independent process; local guide inert, links manual HTTP(S). No auto installation/launch or restored grants. No in-process plugin or I13 bypass. First reject new requests and invalidate sessions/grants, cancel pre-effect eligible work; already committed owner receipt wins, unknown effect recovery-required. No arbitrary process termination of game/manager; terminate only verified contained session. Exit code is not effect result. OS isolation mechanism, package/SDK/IPC implementation, quotas and real Windows containment tests open. 등록/활성/실행 구분, 기본 LINK ON, EXTERNAL_ADDON/INTERNAL_ADDON/USER_GUIDE OFF. 재시작 세션/grant 복구 금지.
-B03 I12 진단 DB 6테이블(미활성):
+B04 15 ports/7 adapter ports/24 DTO/13 states 상세 원문; A01/A05/RIGHTS, schema/owner/실제 storage/transport/UAT OPEN. 31/31 합성은 과거 증거.
+
+### I12 신뢰·Add-on·진단 — B05 후보
+[B05 원문](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json). 기존 I12 worker/logging·A19 policy 유지. 후보 5 책임 Worker Runtime/Trusted Result Registry/Add-on Broker/Diagnostics Store/Diagnostic Log Writer, 실제 owner overlay 미승인. [diagnostics.py](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/81e21c07e6b7ed2a9e4f441281ff7e138d186443/src/dd_viewer/backend/services/common/diagnostics.py) 및 bootstrap은 현재 session 기반.
+ToolResultRef 후보: result_id: UUID; session_id: UUID; operation_id: UUID; generation: int; producer: fixed owner enum; result_kind: fixed discriminator; payload_fingerprint: Fingerprint; scope_fingerprint: Fingerprint; schema_version: str. host fixed producer/typed immutable payload/schema/digest/op/generation/scope 검사 후 OK 또는 사용 가능 PARTIAL만 mint; exact registry/session/consumer allowlist/current permission/revision/expiry 재검사 후 owner private projection. 사용자 제공 ref/hash/TaskEvent alone 불신. session-only·lease·revoke, grant/handle 영속 금지; raw Save/manager/비밀/직접 I12/I13/addon 접근 금지. B05 trust.p04_producer_allowlist/p05_extension_candidates를 사용, P05 확장 kind 미승인.
+| 권한 후보 | 조건 | 효과 owner | 금지 |
+| --- | --- | --- | --- |
+| A0 | approved exact Source/RecordRef and redacted bounded projection | A05/A06/A08 | no raw FS/DB/Save/secret |
+| A1 | verified calculation, virtual state only | A06/D03 | no implicit A0 or mutation |
+| A2 | typed proposal and nonmutating preview; explicit scopes for any reads | A13/A14 | no staging/commit/export |
+| A3 | separate local one-use grant bound to exact approved preview/target/revisions | A13/I08 | only owner performs effect; actual A01 and support required |
+| A4 | separate local one-use grant, committed validated snapshot and exact destination | A17/I09 | no automatic install or overwrite |
+| A5 | separate local one-use grant, verified protected-root-external interface, backup/readback/restore | P05 A11/I11 | unbound owner overlay and actual external adapter; no direct addon effect |
+A0~2 read/virtual/proposal 한정, A3~5는 local UI proposal→별도 one-use owner grant; 실제 IPC/broker/OS sandbox unbound, default deny, LINK ON 나머지 OFF, 등록≠설치/실행, 재시작 자동 launch/grant 복구 금지. revoke 선차단, 실제 commit receipt 유지, unknown recovery. 
+B03 I12 진단 SQLite 6테이블 후보:
 | 테이블 | 역할 |
 | --- | --- |
 | diagnostic_meta | schema/snapshot revision, monotonic accepted event watermark, completeness |
@@ -544,33 +479,29 @@ B03 I12 진단 DB 6테이블(미활성):
 | log_entry | independent redacted log rows; deletion never cascades to issues |
 | task_receipt_projection | redacted owner receipt outcome, not source-of-truth effect |
 | issue_resolution_receipt | exact trusted owner predicate/scope/revision/watermark/evidence |
-- I12 only authenticated fixed producer; canonical key tuple normalized under exact versioned owner rule, full tuple equality, bounded encoding, no raw secrets/absolute path in public projection. Unknown targets operation/event scoped. SQL constraints do not prove auth, key canonicalization, schema type, actual effect, owner identity. All validation in typed repository before write.
-- One writer transaction: validate event identity+digest and op/generation/sequence; exact replay no-op, changed digest conflict; allocate monotonic watermark from meta, insert accepted event + open/update episode/log/receipt projection + increment snapshot revision atomically. No watermark reuse, no blind retry on uncertain commit. Receipt projection may advance only from trusted owner monotonic outcome, cannot authorize effects; effect source remains original I08/I09/I10/P05 owner.
-- Resolve only trusted current exact predicate+scope+revision vector, full coverage, no newer observation, known effect; CAS state_revision/latest_watermark under writer; update OPEN→RESOLVED and insert resolution receipt atomically, increment snapshot revision. No direct set-resolved, warning downgrade/disable/log delete/partial absence cannot resolve. Recurrence new episode, previous history retained. Receipt projection not resolution by itself.
-- P08 global total distinct unresolved ERROR; WARNING separate, 8 approved buckets plus residual count (no ninth formal category); legacy classification or coverage unknown yields null/unknown with last verified labelled. Log truncation distinct from issue completeness. All UI same immutable snapshot; log deletion and retention never erase active issue/event identity or resolution receipt. 30d default 7/30/90; 10MB/file 100MB total candidate log policy only, DB page reclamation/limits not equated. No automatic deletion of accepted-event replay ledger or unresolved records until retention/replay proof; pressure -> fail closed and incomplete, no false zero.
-- Restart validate schema/integrity/FK, metadata singleton, watermark and receipt linkage, owner reconciliation, replay dedup, incomplete state until known. Bounded memory fallback, no recursive logging failure, preserve owner outcome even if diagnostics fails. No prior memory sessions recoverable. Restore backup verified before activation. Actual I12 trust/broker B05 held; no persistent ToolResultRef, approvals, secrets, raw Save or addon live handles.
-B05 진단 이벤트: Only fixed trusted P01 bridge, producer-specific typed observation and verified owner receipt. Bind event UUID and producer/operation/generation/sequence/digest; accept exact replay no-op, changed duplicate conflict, unknown authority rejected. Task sequence monotonic not contiguous due to legitimate cancel ordering; Add-on IPC uses strict per-session replay/sequence policy. Missing required evidence marks completeness incomplete; never infer resolved or no effect. Single I12 writer atomically updates accepted event/watermark, episode, log, receipt projection and snapshot revision; no recursion on store failure. 이슈 해결: Versioned full semantic cause/target/field tuple, unknown operation/event scoped; duplicates update episode; reappearance after resolution new episode. Only trusted owner exact predicate/scope/current revision/full coverage/latest watermark/known effect + ABSENT_VERIFIED resolves, CAS and receipt atomic. Delete log/disable/quarantine/approval alone not resolution. Existing actionable warnings retained as legacy until recheck; distinct global unresolved ERROR, WARNING separate; 8 exclusive buckets and residual unclassified, incomplete null not zero; shared revision Home/statusbar/log. 효과/상태 분리: TaskState and ResultStatus distinct from effect and issue. P07 HOST_EFFECT_PENDING is nonterminal, FAILED_NO_EFFECT maps to B03 NO_EFFECT plus failed task; do not insert new outcome enum without schema review. B03 NO_EFFECT/PROPOSAL_ONLY/COMMITTED/RESTORED_VERIFIED/RECOVERY_REQUIRED/UNKNOWN. Owner receipt authoritative, diagnostic projection redacted and non-effectful. Cancellation after commit not rollback. Diagnostic failure never rewrites owner receipt. Bounded fallback, last verified labelled, no prior volatile history recovery.
-로그 출력: A19 prepares/authorizes local explicit export; I12 narrowly scoped serializer+writer candidate. Existing P08 prepare_log_export stays preview; proposed apply_log_export(preview_id,context) -> Result[DiagnosticExportReceipt] under A19/I12 only, B02 approval pending; no active new API. P01 local UI path only. TXT/CSV/JSON UTF-8 only. Typed allowlisted safe rows: timestamp, severity, stable code/category/key, localized safe message if selected, safe feature, pseudonymous or explicitly allowed references, operation/issue IDs as permitted; schema/version/coverage/filter/snapshot metadata. No raw Save, config, full file, translation corpus, token, password, arbitrary exception, command payload or untrusted addon free text. Default redact paths/identifiers; optional safe approved exact path field only when available/allowed, no secret or protected Save location ever. CSV formula-safe text escaping candidate (leading formula/control chars, quotes/newline handling), JSON strict encoding, TXT escape control characters; real format tests pending. Freeze exact selected filter/all-log snapshot, row set/count, completeness, selected fields/locale, format/codec version, redaction policy and digest; local approved destination opaque ref, expected fingerprint/existence, expiry/session/operation. Review included fields, redaction and overwrite scope. Later appended rows not part of labeled historical snapshot; deleted/expired/revoked rows invalidate preview, no resurrected logs. No user-submitted raw data or paths in grant. Separate trusted one-use local authorization. CFG-02 approved Export root or explicitly approved safe log destination within established policy; distinct log file target, do not forbid entire approved Export root. Reject source/game/mod/Workshop/Save/Workspace/app private data and existing unrelated mod/document output overlap, traversal, links/reparse/hardlinks/ambiguous ACL or target. No network, elevation, remote transmission or automatic upload. New files no-clobber, existing same-kind log export only explicit overwrite+verified backup/restore; no arbitrary overwrite. Preview → validated snapshot/destination → explicit grant → lock/recheck → stage+parse/readback → no-clobber/verified replace → reopen exact hash/format/count → receipt. Backup before overwrite; exact old/current/staged digests and operation identity, candidate app-private journal for uncertain effects (not new diagnostic DB or fifth authority); no secrets/grant persist. Cancel before effect safe, after effect use actual readback, unknown recover required. Rollback only exact own effect and authorization; third-party changes preserved. Replay same operation and bound digest returns known receipt, changed conflicts, unknown no retry. Log export does not resolve/delete issues or alter business effect. LG-13 30d default, 7/30/90 choices; applies to ordinary logs only. LG-14 rotating file logs 10MB/file and 100MB total initial technical candidates, LG-18 app Logs/ location candidate: B03 SQLite remains sole authoritative diagnostic store; optional bounded redacted rotating file projection (not second issue authority) proposed for LG14/18. Physical rotation, synchronization, limits, retention reconciliation and safe directory remain open; do not equate SQLite page size with rotating files or mark LG14 complete. No export to app private Logs path via public writer; open folder local read action only when actual path bound. On log writer failure bounded nonrecursive fallback, diagnostics health separate.
-B05 기존 synthetic94/94, B03 SQLite18/18, B02 24/24는 기록 시점 합성 검증이며 실제 store/broker/log writer 시험 아님.
+P01→A19→I12 fixed trusted event; event identity/digest/op/generation/sequence 및 monotonic watermark, exact replay no-op/변경 conflict; 동일 transaction accepted_event/episode/log/receipt/revision. resolve는 trusted owner exact predicate+scope+current revision/full coverage/latest watermark/known effect/ABSENT_VERIFIED만 CAS. 삭제/disable/부분 absence는 해결 아님. 재발 새 episode; 8 분류+residual, ERROR global count와 WARNING, incomplete unknown(가짜 0 금지). UI 동일 immutable snapshot, log 삭제/rotation과 issue/ledger 분리. storage failure bounded fallback/이전 정상본/owner receipt 불변. 실제 진단 DB/Windows/replay/restart 미검증.
+로그 출력 후보 A19 preview/explicit local approval→I12 constrained TXT/CSV/JSON UTF-8 serializer/writer, I10/A18과 구분. fixed snapshot/filter/digest/field redaction/target fingerprint, CSV formula-safe 후보, raw secret/Save/path default redaction, no-clobber 또는 동일 log 대상 명시 overwrite+backup, stage/reopen/readback, unknown recovery, log 출력≠issue resolve. retention 30d 기본(7/30/90), 10MB/file·100MB total rotation은 후보, DB와 동일시 금지. 세부 B05 log_writer 및 B03 i12 DDL. 합성94/94·B03 18/18·B02 24/24는 이전 설계 모델, 제품 효과0.
 
 ### 출력·권한·검증 경계
-V1 승인 PLAN09 별도 상세 본문 유지: A17/I09 Custom Mod, A18/I10 문서 PPTX/XLSX/DOCX/TXT, I13 MCP OFF·동일 지원 서비스/권한 교집합·로컬 승인, 원본 및 Save RO. I12 로그 TXT/CSV/JSON 후보는 A18 문서 출력과 다른 책임. P04 Save session-only manual read, A06 분석·A18 safe report projection, raw Save/manager payload/외부 arbitrary command 금지. 미지원 포맷·권리·실제 쓰기 fail closed. 
-기존 COM-AC 역할 연결(신규 ID/수락 추가 아님):
-| 기존 AC | 상위 공통 설계 확인 책임 | 현행 검증 경계 |
+V1 PLAN09 상세 아래 기존 본문 유지: A17/I09 Custom Mod, A18/I10 PPTX/XLSX/DOCX/TXT, I13 MCP OFF·실제 지원/권한 교집합·local approval. P04 Save manual session-only RO, A06 분석/A18 안전 Report projection; raw Save/manager·임의 명령/비밀 유출 금지. A13/I08와 별도 Export 승인·권리·지원 포맷·Windows 안전 fail closed.
+| 기존 AC | 공통 설계 연결 | 검증 경계 |
 | --- | --- | --- |
-| COM-AC01/02/03/12 | Source/Index/identity/search/LOC·오류 | D01/D02/D04, TV-D, 실제 데이터/LOC2 |
-| COM-AC04 | A09 Route/Back/context | 실제 exact binding·회귀 |
-| COM-AC05/06/07/08 | A13/I08/A14/A17/I09 안전·revision·최종 검증 | A01/WRITE, A05/PACKAGE, SAFE/TV-W |
-| COM-AC09/10 | I13 같은 조회/권한 및 OFF | 실제 MCP·권리·실행 |
-| COM-AC11 | A18/I10 문서 4종 | 실제 renderer/권리/파일 readback |
-R3 완료 범위: 공통 실제 소비용 조회 본문(데이터/DTO/서비스, storage/권한/Route, 실패/이관/진단) 통합, V1 실제 소스 정적 확인. 기존 40/97, 20서비스, 22데이터군, COM-AC01~12, R1/R2 추적 수치·승인 그대로. B02~05/P09의 원문 pin과 실제 권위 분리. 미완: 모든 120 후보 물리 시그니처/전수 AC/TV·DI/AST/dispatch/실제 DB·Windows/Save/LOC2·rights, B07~09 및 V2/V3 actual predecessor, V4~6 물리 상세. R3 통합 범위는 1차 본문 반영 완료/전체 부분 완료. B07은 관련 계약 정리 후 독립 진행 가능, FULL TASKS NO-GO 유지. 신규 제품 시험/CI/코드/main/승인/정식 ID/파일/DB/Tasks 없음. 
-| 고정 설계 근거 | blob |
+| COM-AC01/02/03/12 | Source/Index/identity/search/LOC 및 오류 | D01/02/04, TV-D, 실제 데이터/LOC2 |
+| COM-AC04 | Route/Back/context | 실제 exact binding·회귀 |
+| COM-AC05/06/07/08 | A13/I08/A14/A17/I09 | A01/WRITE·A05/PACKAGE·SAFE/TV-W |
+| COM-AC09/10 | I13 동일 조회/권한/OFF | MCP·권리·실행 |
+| COM-AC11 | A18/I10 4형식 | renderer/권리/readback |
+
+기존 AC 역할 색인이지 새 ID/수락 승인 아님. R3 1차 공통 실제 소비용 본문 통합, 전체 부분 완료. 120 후보 전수 물리 시그니처, 개별 AC/TV·AST/DI/dispatch, 실제 DB·Windows/Save/LOC2/rights, B07~09 및 실제 선행 능력, V4~6 물리 상세 잔여. R1/R2 기존 승인/수치 유지, FULL TASKS NO-GO 유지; 관련 B07 기능별 병행 가능. 신규 제품 시험/CI/코드/main/승인/ID/DB/Tasks/파일 없음.
+| 원문 고정 근거 | blob |
 | --- | --- |
 | [B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json) | 384e580dc89c63b58a8bf903f9242a579f80fb7a |
 | [B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json) | c37e5f5d692742e1e6be597c0f68064da4e86415 |
 | [B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json) | 400e1d78cfffc497034edec0916025aa6801b403 |
 | [B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json) | 1b931c0959262fabad6dda417e38aed79ae1ec22 |
 | [P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/8f0174a68e6d8c3fdb0885d8a98e24c1b68732d0/docs/architecture/P09-V2-V3-ROUTE-UIUX-AND-SERVICE-INTEGRATION-CONTRACT_v0.1.json) | 94bce4b0332b25365c6642762cf472fdf98f770f |
+
+조회 방식: 현행 Notion 설계 02(데이터/API/저장), 03(UI/Route/언어), 05(신뢰/권한/검증) 중 대상만 확인. 이 절은 최초 R3 상세 추출본 ed3112e91f23a394281d44e3281e2c18ef1bb8c0의 내용을 압축하여 기존 B02~05/P09 원문 선택 조회로 대체한 현행 작업용 본문이다. 정확한 필드·DDL·전수 후보는 위 pin에 남아 있으며 삭제/승격되지 않았다.
 
 ## V1 기능별 설계 — 영웅
 ### 1. 하위 작업 및 추적성 확인
