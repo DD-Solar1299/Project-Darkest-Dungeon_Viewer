@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from PySide6.QtCore import Qt,QTimer,Signal
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,QPushButton,
-    QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog)
+    QListWidget,QListWidgetItem,QMessageBox,QDialog,QDialogButtonBox,QCheckBox,QFileDialog,QPlainTextEdit)
 from dd_viewer.frontend.components.primitives import ActionButton,TextField,SelectField,label as plain_label,CommittedSearchInput
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.dialogs import confirm as confirm_dialog,MultiSelectDialog
@@ -15,6 +15,7 @@ from dd_viewer.shared.models.navigation import RouteSupport
 from dd_viewer.shared.models.preferences import FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.viewer_preview import ViewerPreview
 from dd_viewer.shared.models.viewer import ViewerDetail
+from dd_viewer.shared.models.localization import LocalizationFileList,LocalizationIntegrity,LocalizationStatus
 
 TYPES={
     SourceType.BASE_GAME:("기본 게임","Base Game"),
@@ -108,6 +109,40 @@ class ReadPanel(QWidget):
         for w in (self.refresh,self.remove,self.settings_link,self.cancel):
             controls.addWidget(w)
         source_layout.addLayout(controls)
+        self.loc_box=QWidget()
+        loc_layout=QVBoxLayout(self.loc_box)
+        self.loc_list=None
+        self.loc_epoch=0
+        self.loc_request_epoch=-1
+        self.loc_load=ActionButton()
+        self.loc_files=SelectField()
+        self.loc_source=TextField()
+        self.loc_target=TextField()
+        self.loc_source.setMaxLength(64)
+        self.loc_target.setMaxLength(64)
+        self.loc_run=ActionButton()
+        self.loc_summary=plain_label()
+        self.loc_summary.setWordWrap(True)
+        self.loc_summary.setTextFormat(Qt.TextFormat.PlainText)
+        self.loc_result=QPlainTextEdit()
+        self.loc_result.setReadOnly(True)
+        self.loc_result.setMaximumHeight(180)
+        loc_layout.addWidget(self.loc_load)
+        loc_layout.addWidget(self.loc_files)
+        languages=QHBoxLayout()
+        languages.addWidget(self.loc_source)
+        languages.addWidget(self.loc_target)
+        languages.addWidget(self.loc_run)
+        loc_layout.addLayout(languages)
+        loc_layout.addWidget(self.loc_summary)
+        loc_layout.addWidget(self.loc_result)
+        source_layout.addWidget(self.loc_box)
+        self.loc_load.clicked.connect(self.load_loc_files)
+        self.loc_run.clicked.connect(self.run_loc_diagnosis)
+        self.source_list.currentItemChanged.connect(self.invalidate_loc)
+        self.loc_files.currentIndexChanged.connect(self.loc_choice_changed)
+        self.loc_source.textChanged.connect(self.invalidate_loc_result)
+        self.loc_target.textChanged.connect(self.invalidate_loc_result)
         self.layout_root.addWidget(self.source_box)
 
         self.search_box=QWidget()
@@ -198,6 +233,12 @@ class ReadPanel(QWidget):
             (self.cancel,"취소 요청","Request cancel"),(self.search_cancel,"검색 취소","Cancel search"),(self.next,"다음 페이지","Next page"),(self.open_record,"공통 상세 조회","Inspect record")):
             widget.setText(t(ko,en))
             widget.setAccessibleName(t(ko,en))
+        self.loc_load.setText(t("번역 진단 · 파일 목록","Translation diagnostics · files"))
+        self.loc_run.setText(t("읽기 전용 검사","Read-only check"))
+        self.loc_files.setAccessibleName(t("번역 파일","Localization file"))
+        self.loc_source.setPlaceholderText(t("원문 언어 ID (english)","Source language ID (english)"))
+        self.loc_target.setPlaceholderText(t("대상 언어 ID (koreana)","Target language ID (koreana)"))
+        self.loc_result.setAccessibleName(t("번역 진단 결과","Localization diagnostic result"))
         self.render_sources()
         self.update_buttons()
         self.update_record_favorite()
@@ -208,6 +249,7 @@ class ReadPanel(QWidget):
         section=self.shell.preference_panel.section_id if self.shell.preference_panel is not None else "CFG-02"
         source_page=(route=="settings" and section=="CFG-02") or route=="data" or route in ROUTES
         self.source_box.setVisible(source_page)
+        self.loc_box.setVisible(route=="data" or route in ROUTES)
         self.registration.setVisible(route=="settings")
         self.remove.setVisible(route=="settings")
         self.refresh.setVisible(route!="settings")
@@ -234,6 +276,7 @@ class ReadPanel(QWidget):
         self.enter_search()
 
     def route_changed(self):
+        self.invalidate_loc()
         self.invalidate_detail()
         self._restore=None
         self.shell.search.clear()
@@ -292,6 +335,7 @@ class ReadPanel(QWidget):
         selected=dialog.choose()
         if selected is not None and selected!=self.selected_types:
             self.selected_types=selected
+            self.invalidate_loc()
             self.render_sources()
             self.search_changed()
 
@@ -327,7 +371,98 @@ class ReadPanel(QWidget):
         self.next.setEnabled(available and self.cursor is not None)
         self.open_record.setEnabled(available and self.record_target() is not None)
         self.viewer_preview.update_buttons()
+        row=self.selected_row()
+        eligible=(row is not None and row.scan_state=="READY" and row.ref.source_type in self.selected_types
+            and (self.route=="data" or self.route in ROUTES))
+        self.loc_load.setEnabled(available and eligible)
+        choice=self.loc_files.currentData()
+        self.loc_run.setEnabled(bool(available and eligible and self.loc_list is not None and choice is not None
+            and self.loc_list.source_id==row.ref.source_id and choice.status is LocalizationStatus.OK
+            and self.loc_source.text().strip() and self.loc_target.text().strip()
+            and self.loc_source.text().strip().casefold()!=self.loc_target.text().strip().casefold()))
+        for w in (self.loc_files,self.loc_source,self.loc_target):w.setEnabled(not busy)
         self.update_record_favorite()
+
+    def invalidate_loc(self,*_):
+        self.loc_epoch+=1
+        self.loc_list=None
+        self.loc_files.blockSignals(True)
+        self.loc_files.clear()
+        self.loc_files.blockSignals(False)
+        self.loc_summary.clear()
+        self.loc_result.clear()
+        if hasattr(self,"viewer_preview"):self.update_buttons()
+
+    def invalidate_loc_result(self,*_):
+        self.loc_epoch+=1
+        self.loc_result.clear()
+        self.update_buttons()
+
+    def loc_choice_changed(self,*_):
+        self.invalidate_loc_result()
+        choice=self.loc_files.currentData()
+        if choice is not None:
+            self.loc_result.setPlainText(choice.file_ref.path+" | "+choice.status.value
+                +"\\n"+self.t("관측된 언어 (최대 128개): ","Observed languages (up to 128): ")
+                +", ".join(choice.observed_languages))
+
+    def load_loc_files(self):
+        row=self.selected_row()
+        if not self.loc_load.isEnabled() or row is None:return
+        self.invalidate_loc()
+        self.timer.stop()
+        self.pending_search=False
+        self.loc_request_epoch=self.loc_epoch
+        self.submit(ReadCommand(ReadOperation.LOC_FILES,source_id=row.ref.source_id,source_types=(row.ref.source_type,)))
+
+    def run_loc_diagnosis(self):
+        row=self.selected_row()
+        choice=self.loc_files.currentData()
+        if not self.loc_run.isEnabled() or row is None or choice is None:return
+        self.invalidate_loc_result()
+        self.timer.stop()
+        self.pending_search=False
+        self.loc_request_epoch=self.loc_epoch
+        self.submit(ReadCommand(ReadOperation.LOC_DIAGNOSE,source_id=row.ref.source_id,source_types=(row.ref.source_type,),
+            loc_file=choice.file_ref,expected_index_revision=self.loc_list.index_revision,
+            loc_source_language=self.loc_source.text().strip(),loc_target_language=self.loc_target.text().strip()))
+
+    def complete_loc(self,command,result):
+        row=self.selected_row()
+        if (self.loc_request_epoch!=self.loc_epoch or row is None or row.ref.source_id!=command.source_id
+            or row.ref.source_type not in self.selected_types or not (self.route=="data" or self.route in ROUTES)):
+            return
+        data=result.data
+        if isinstance(data,LocalizationFileList) and command.operation is ReadOperation.LOC_FILES and data.source_id==command.source_id:
+            self.loc_list=data
+            self.loc_files.blockSignals(True)
+            self.loc_files.clear()
+            for choice in data.items:self.loc_files.addItem(choice.file_ref.path+" | "+choice.status.value,choice)
+            self.loc_files.blockSignals(False)
+            self.loc_summary.setText(self.t("파일 목록 · 읽기 전용","File list · READ ONLY")+f" | revision {data.index_revision} | {len(data.items)}"
+                +(" | STALE" if data.stale else "")+(" | TRUNCATED" if data.truncated else "")
+                +(" | SOURCE COVERAGE INCOMPLETE" if not data.coverage_complete else ""))
+            self.loc_choice_changed()
+        elif (isinstance(data,LocalizationIntegrity) and command.operation is ReadOperation.LOC_DIAGNOSE
+            and data.file_ref==command.loc_file and self.loc_list is not None
+            and data.source_language==command.loc_source_language.casefold() and data.target_language==command.loc_target_language.casefold()):
+            if data.status=="STALE" or data.index_revision!=self.loc_list.index_revision:
+                self.invalidate_loc()
+                self.loc_summary.setText("STALE — "+self.t("파일 목록 다시 조회","Reload file list"))
+                return
+            def value(n):return "—" if n is None else str(n)
+            lines=[self.t("읽기 전용 · 번역 승인 아님","READ ONLY · not translation approval"),data.file_ref.path,
+                f"SourceID: {data.file_ref.source_id} | SHA256: {data.file_ref.fingerprint.digest} | revision {data.index_revision}",
+                f"{data.source_language} → {data.target_language} | {data.status}",
+                f"Entries: {value(data.source_entries)} / {value(data.target_entries)} | Compared: {data.compared_unique_keys}",
+                f"Missing: {value(data.missing_occurrences)} | Extra: {value(data.extra_occurrences)} | Issues: {data.issue_count}",
+                f"Source coverage complete: {data.source_coverage_complete} | Truncated: {data.truncated}"]
+            for issue in data.issues:
+                lines.append(f"{issue.severity} | {issue.code} | {issue.key or '—'} | {value(issue.source_count)}/{value(issue.target_count)}"
+                    +f" | {', '.join(issue.source_spans)} → {', '.join(issue.target_spans)}")
+            self.loc_result.setPlainText("\\n".join(lines))
+        else:
+            self.loc_result.setPlainText(result.errors[0].message_key if result.errors else result.status.value)
 
     def submit(self,command):
         if not self.bridge.accepting:
@@ -342,6 +477,7 @@ class ReadPanel(QWidget):
             self.update_buttons()
             return False
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
+            self.invalidate_loc()
             self.search_changed()
         self.update_buttons()
         return True
@@ -452,6 +588,8 @@ class ReadPanel(QWidget):
             if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
                 self.submit_refresh(data.refresh_ref)
                 return
+        elif command.operation in (ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE):
+            self.complete_loc(command,result)
         elif command.operation is ReadOperation.DETAIL:
             if self.detail_request_epoch==self.detail_epoch:
                 if isinstance(data,ViewerDetail) and data.record.ref==command.record_ref and result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
