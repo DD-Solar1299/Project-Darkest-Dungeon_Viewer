@@ -210,9 +210,9 @@
           "source": "for kind in (\"trinket\",\"trinket_set\",\"quirk\",\"disease\",\"effect\",\"buff\"):self.mod_kind.addItem(kind,kind)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -320,9 +320,9 @@
           "source": "self.compare_note=QLabel(\"Exact same hero and current index only; unknown final values are not equal.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -401,8 +401,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
-            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+            "reason": "Existing opened detail language refresh still requires verification.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -450,9 +450,9 @@
           "source": "lines=[\"Virtual selections only — actual active effects UNKNOWN\"]",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -500,9 +500,9 @@
           "source": "lines.append(f\"Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -520,9 +520,9 @@
           "source": "self.panes[\"Base stats\"].setPlainText(\"\\n\".join(rows))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "sink",
-            "reason": "Display sink references internal pane keys rather than directly supplying a display literal; inspect upstream report generation.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -530,9 +530,9 @@
           "source": "self.panes[\"Selected equipment\"].setPlainText(\"\\n\".join(rows))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "sink",
-            "reason": "Display sink references internal pane keys rather than directly supplying a display literal; inspect upstream report generation.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -540,9 +540,9 @@
           "source": "self.panes[\"Skill\"].setPlainText(\"\\n\".join(rows))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "sink",
-            "reason": "Display sink references internal pane keys rather than directly supplying a display literal; inspect upstream report generation.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -550,9 +550,9 @@
           "source": "self.panes[\"Effects\"].setPlainText(\"\\n\".join(effects))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "sink",
-            "reason": "Display sink references internal pane keys rather than directly supplying a display literal; inspect upstream report generation.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -560,9 +560,9 @@
           "source": "self.panes[\"Final / validation\"].setPlainText(\"\\n\".join((*final,*v.blockers)))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "sink",
-            "reason": "Display sink references internal pane keys rather than directly supplying a display literal; inspect upstream report generation.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         }
       ]
@@ -673,9 +673,9 @@
           "source": "lines.extend(f\"Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\" for ref in entry.path)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -693,9 +693,9 @@
           "source": "if entry.ref is None:lines.append(\"Exact destination unavailable\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -704,8 +704,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "reason": "Retained loading/error detail does not have proven live language refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -724,8 +724,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "reason": "Retained loading/error detail does not have proven live language refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -734,8 +734,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "reason": "Retained loading/error detail does not have proven live language refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -754,8 +754,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time key connection added; retained result language refresh still requires targeted verification.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "reason": "Retained loading/error detail does not have proven live language refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -883,9 +883,9 @@
           "source": "lines=[row.key,row.association,row.category,row.trigger_status,f\"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}\"]",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
-            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -893,9 +893,9 @@
           "source": "lines.append(f\"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
-            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -903,9 +903,9 @@
           "source": "lines.extend((f\"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}\",entry.text))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
-            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         }
       ]
@@ -1010,9 +1010,9 @@
           "source": "self.details.setPlainText(f\"{claim_label(record.origin)}\\n{record.status}\\nRecord: {record.comic_id} | r{record.revision}\\n\"",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         }
       ]
@@ -1062,9 +1062,9 @@
           "source": "lines.append(f\"{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else 'raw node only'}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         }
       ]
@@ -1089,9 +1089,9 @@
           "source": "self.config_info.setPlainText(\"Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1129,9 +1129,9 @@
           "source": "for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,\"type:\"+kind.value)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1159,9 +1159,9 @@
           "source": "lines=[f\"Candidate: {candidate.candidate_id}\",f\"Hero: {candidate.target_hero.data_id} | {candidate.target_hero.record_id}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1179,9 +1179,9 @@
           "source": "lines.append(\"Shared source observations (not assigned to this candidate)\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1199,9 +1199,9 @@
           "source": "lines.append(\"Spine inventory comparison — observed paths only; not live bytes or effective manifest\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1209,9 +1209,9 @@
           "source": "lines.append(\"Comparison unavailable: exact inventory mismatch\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1219,9 +1219,9 @@
           "source": "lines.extend((f\"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1239,9 +1239,9 @@
           "source": "lines.append(f\"  {label}: {ref.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1249,9 +1249,9 @@
           "source": "if len(resources)>4:lines.append(f\"  {label}: additional ambiguous refs not displayed\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1259,9 +1259,9 @@
           "source": "if len(comparison.rows)>200:lines.append(f\"Showing first 200 of {len(comparison.rows)} comparison paths\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1269,9 +1269,9 @@
           "source": "self.resource_info.setPlainText(\"Inspection unavailable: exact evidence mismatch; merge BLOCKED\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1279,9 +1279,9 @@
           "source": "self.merge_review_info.setPlainText(\"Review unavailable; Merge / Export BLOCKED\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1289,9 +1289,9 @@
           "source": "lines=[f\"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1309,9 +1309,9 @@
           "source": "lines.append(f\"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1319,9 +1319,9 @@
           "source": "if len(report.collisions)>200:lines.append(f\"Showing first 200 of {len(report.collisions)} paths\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1329,9 +1329,9 @@
           "source": "lines.append(f\"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1349,9 +1349,9 @@
           "source": "lines.append(\"Unverified: \"+\" / \".join(report.unverified_checks))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1359,9 +1359,9 @@
           "source": "self.merge_review_info.setPlainText(\"Review unavailable: exact evidence mismatch; Merge / Export BLOCKED\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1369,9 +1369,9 @@
           "source": "lines=[f\"Selected {len(result.selected)} | considered {len(result.considered)} | manually excluded {len(result.selected)-len(result.considered)}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1389,9 +1389,9 @@
           "source": "for f in r.requested_files[:200]:lines.append(f\"  Requested: {f.path} | SHA-256 {f.fingerprint.digest}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1399,9 +1399,9 @@
           "source": "if len(result.rows)>200:lines.append(f\"Showing first 200 of {len(result.rows)} review rows\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1409,9 +1409,9 @@
           "source": "self.plan_info.setPlainText(\"Merge draft unavailable: current context mismatch; Staging / Export BLOCKED\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1429,9 +1429,9 @@
           "source": "lines.append(f\"Skin | {r.candidate.source.source_id} | {r.candidate.relative_folder} | original {r.original_slot} | requested {r.requested_slot or 'UNKNOWN'} | locally checked {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | destination UNKNOWN\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1439,9 +1439,9 @@
           "source": "lines.append(f\"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | destination UNKNOWN\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1449,9 +1449,9 @@
           "source": "if len(plan.candidates)>200 or len(plan.observations)>200:lines.append(\"Additional rows retained in current draft\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1459,9 +1459,9 @@
           "source": "lines.append(f\"FX original-path projection | {plan.fx.status} | {len(plan.fx.priority_result.paths)} paths\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1469,9 +1469,9 @@
           "source": "lines.append(f\"FX | {row.path} | {row.status} | destination UNKNOWN\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1479,9 +1479,9 @@
           "source": "if len(plan.fx.priority_result.paths)>200:lines.append(\"Additional FX rows retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1489,9 +1489,9 @@
           "source": "lines.extend((\"\",f\"Destination inspection | {destinations.status} | mapped {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | collisions {len(destinations.collisions)}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1499,9 +1499,9 @@
           "source": "lines.append(f\"Destination | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1529,9 +1529,9 @@
           "source": "lines.extend((\"\",f\"Reference change inspection | {references.status} | supplied edges {len(references.impacts)} | unexamined files {len(references.unexamined_files)}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1549,9 +1549,9 @@
           "source": "lines.append(f\"  Owner destination {impact.owner_destination or 'UNKNOWN'} | Target destination {impact.target_destination or 'UNKNOWN'} | Existing declaration resolves to {impact.unchanged_resolution or 'UNKNOWN'}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1559,9 +1559,9 @@
           "source": "if len(references.impacts)>200:lines.append(\"Additional reference impacts retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1569,9 +1569,9 @@
           "source": "lines.extend((\"\",f\"Integrity inspection | {integrity.status} | {len(integrity.rows)} source observations\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1589,9 +1589,9 @@
           "source": "if len(integrity.findings)>200:lines.append(\"Additional integrity findings retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1609,9 +1609,9 @@
           "source": "if len(integrity.rows)>200:lines.append(\"Additional integrity observations retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1889,9 +1889,9 @@
           "source": "lines=[f\"Original candidate | {p.source.source_type.value} | {p.source.source_id}\",p.file.path,",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1909,9 +1909,9 @@
           "source": "for name,size,status in p.atlas_pages:lines.append(f\"Declared page {name} | {size[0]} × {size[1]} | {status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1919,9 +1919,9 @@
           "source": "lines.extend((f\"Spine header: {inspection.version or 'UNKNOWN'}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1929,9 +1929,9 @@
           "source": "lines.append(f\"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1939,9 +1939,9 @@
           "source": "self.config_info.setPlainText(\"Invalid configuration request; no change\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1949,9 +1949,9 @@
           "source": "self.config_info.setPlainText(\"Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1959,9 +1959,9 @@
           "source": "self.config_info.setPlainText(f\"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1969,9 +1969,9 @@
           "source": "self.config_info.setPlainText(\"Unexpected configuration result; list and review again.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1979,9 +1979,9 @@
           "source": "lines=[view.status,\"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1989,9 +1989,9 @@
           "source": "lines.append(f\"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -1999,9 +1999,9 @@
           "source": "lines.append(f\"Attach configuration to {request.target.workspace_id} | g{request.target.generation} | {request.target.original_copy_count} existing original copies preserved\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2019,9 +2019,9 @@
           "source": "else:lines.append(\"Historical review only; current pack requests retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2029,9 +2029,9 @@
           "source": "if idx<0:lines.append(\"Previous target changed or disappeared; explicitly select a current row.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2039,9 +2039,9 @@
           "source": "lines.append(\"File operation requests are session-only and not included in configuration v1.\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         }
       ]
@@ -2126,9 +2126,9 @@
           "source": "self.file_preview.setPlainText(f\"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}\"+(\" | TRUNCATED\" if raw.truncated else \"\")+\"\\n\"+(raw.text if raw.text is not None else \"Text unavailable; metadata only\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2137,8 +2137,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "generation",
-            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
-            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
+            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2157,8 +2157,8 @@
           "disposition": "unclassified_display_candidate",
           "review": {
             "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2176,9 +2176,9 @@
           "source": "self.panes[\"Source\"].setPlainText(f\"{ref.source.value}\\n{ref.source_id}\\n{ref.record_id}\\nRecord revision: {ref.record_revision}\\nIndex revision: {self.expected[1]}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2186,9 +2186,9 @@
           "source": "self.panes[\"Raw\"].setPlainText(\"\\n\\n\".join(f\"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes\"+(' | TRUNCATED' if raw.truncated else '')+f\"\\n{raw.text if raw.text is not None else 'UNAVAILABLE'}\" for raw in raws))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2196,9 +2196,9 @@
           "source": "self.panes[\"Localization\"].setPlainText(f\"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\\n\"+\"\\n\".join(e.text for e in loc.entries))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2216,9 +2216,9 @@
           "source": "self.panes[\"Related\"].setPlainText(\"Same-context inventory (not dependency closure)\\n\"+(\"TRUNCATED\\n\" if not v.inventory_complete else \"\")+\"\\n\".join(",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current report/label rendering connected to catalog; original evidence remains intact. CI206 passed; individual visual/native acceptance remains pending.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2372,9 +2372,9 @@
           "source": "self.loc_summary.setText(self.shell.ui(\"alpha.loc.files_read_only\")+f\" | revision {data.index_revision} | {len(data.items)}\"",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Localization diagnostic summary and retained report need semantic labels and live refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -2382,9 +2382,9 @@
           "source": "self.loc_summary.setText(\"STALE — \"+self.shell.ui(\"alpha.loc.reload_files\"))",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Localization diagnostic summary and retained report need semantic labels and live refresh.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -3245,9 +3245,9 @@
           "source": "self.targets.addItem(f\"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}\",t)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Existing target list labels need full language refresh verification.",
+            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
           }
         },
         {
@@ -3309,15 +3309,14 @@
   "candidates": 304,
   "unclassified": 288,
   "review": {
-    "revision": "ddede736e503de3f428f40a4866348069d9447f1",
+    "revision": "72b193a744b124e6b51a531219a4570c184a4665",
     "method": "Manual line-level preliminary disposition against the R004 captured source and relevant current generators/translate methods; not a complete AST traversal, all paths runtime coverage, or per-string translation acceptance. raw classification preserves original evidence; mixed decoration/indirect producers may still require analysis. Pending and generation are actionable; fixed requires current CI.",
     "counts": {
       "linked": 57,
       "raw": 71,
-      "fixed": 95,
-      "pending": 63,
-      "generation": 13,
-      "sink": 5
+      "fixed": 165,
+      "generation": 10,
+      "pending": 1
     },
     "initial_unclassified_counts": {
       "linked": 43,
@@ -3327,8 +3326,9 @@
       "generation": 13,
       "sink": 5
     },
-    "remaining_actionable": 81,
-    "ci": "CI190 SUCCESS 460 PASS (37.16s). New report changes and targeted tests await latest CI.",
-    "limitations": "Historical lexical inventory of 057f2b1, not a new complete static/runtime screen. Some mixed lines are raw plus UI text; classification is provisional. Declaration helper and retained common inspector, pack and Workspace reports connected, but specialist detail refresh, skin merge plan, configuration and resource reports, indirect producers, semantic/UI visual review remain."
+    "remaining_actionable": 11,
+    "ci": "CI196 failed (460/461); CI197 fixed. CI203 passed 461 tests. CI205 failed (461/462); CI206 passed all steps after localized count assertion fix.",
+    "limitations": "Historical candidate inventory only; fixed denotes code mapping, not native or visible UI acceptance. New lexical inventory R005 is wider; remaining live detail refresh and localization diagnostic labels require work. No release/write/Export gate change.",
+    "processed_in_this_pass": 70
   }
 }
