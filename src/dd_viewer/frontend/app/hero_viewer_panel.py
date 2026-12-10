@@ -197,6 +197,11 @@ class HeroViewerPanel(QWidget):
         self.open_file.setText(self.shell.ui("action.read_committed_file"))
         self.import_file.setText(self.shell.ui("action.import_selected_workspace"))
         self.render_skill()
+        if self.snapshot is not None:
+            build=self.snapshot.build_snapshot
+            report=build.mechanics if build is not None else self.snapshot.mechanics
+            self.mechanic_pane.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
+            if build is not None:self.present_build(build)
 
     def show_route(self,route):
         self.active=route=="hero.viewer"
@@ -400,7 +405,7 @@ class HeroViewerPanel(QWidget):
         build=v.build_snapshot
         selected=set(build.selection.skill_refs) if build is not None else None
         mechanics=build.mechanics if build is not None else v.mechanics
-        self.mechanic_pane.setPlainText('\n'.join(mechanic_lines(mechanics)))
+        self.mechanic_pane.setPlainText('\n'.join(mechanic_lines(mechanics,self.shell.ui)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),mechanics is None or mechanics.discovery_status!='NOT_OBSERVED_IN_SUPPORTED_FIELDS')
         if build is not None:self.present_build(build)
         for skill in v.skills:
@@ -432,7 +437,7 @@ class HeroViewerPanel(QWidget):
         for ref in (build.selection.weapon,build.selection.armour,*build.selection.modifiers):
             if ref is not None:lines.append(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}")
         lines.append("Active effects: "+build.active_effects_status)
-        if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics)))
+        if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics,self.shell.ui)))
         self.build_pane.setPlainText('\n'.join(lines))
         index=self.tabs.indexOf(self.build_pane)
         self.tabs.setTabEnabled(index,True)
