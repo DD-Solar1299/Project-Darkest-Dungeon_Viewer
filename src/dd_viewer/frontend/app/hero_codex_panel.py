@@ -229,6 +229,7 @@ class HeroCodexPanel(QWidget):
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))
+        if self.snapshot is not None:self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         self.update_buttons()
 
     def show_route(self,route):
@@ -627,7 +628,7 @@ class HeroCodexPanel(QWidget):
             "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
             "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Native comic mapping: "+v.comic_status,
             "Native relationship mapping: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
-        self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics)))
+        self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics,self.shell.ui)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")
         content=[]
         self.content_choices.blockSignals(True)
