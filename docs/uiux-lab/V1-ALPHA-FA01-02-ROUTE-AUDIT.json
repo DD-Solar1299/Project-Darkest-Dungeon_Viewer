@@ -90,7 +90,17 @@
         "W-01~26",
         "IMP-001~007"
       ],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_IDS_LINKED_PARTIAL_LATEST_REVISION_AND_AC_TV_OPEN",
+      "source_observed_requirement_ids": [
+        "IMP-001",
+        "IMP-002",
+        "IMP-003",
+        "IMP-004",
+        "IMP-005",
+        "IMP-006",
+        "IMP-007"
+      ],
+      "evidence_note": "REQ-EDIT-001 explicitly references IMP-001~005, 006, 007. W-01~26 is a referenced domain range, not individual verified rows."
     },
     {
       "route": "data.export",
@@ -1059,8 +1069,38 @@
       "baseline_source": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
       "domain_source": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
       "domain_requirement_ranges": [],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_RANGE_REFERENCED_INDIVIDUAL_DEFINITIONS_OPEN",
+      "source_observed_requirement_ids": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003",
+        "DOC-004",
+        "DOC-005",
+        "DOC-006",
+        "DOC-007"
+      ],
+      "evidence_note": "SDD-DOC-004 explicitly references DOC-001~007; individual definitions and AC/TV are not verified."
     }
   ],
-  "limits": "Source-observed IDs, not exhaustive latest approved REQ/AC/TV or implementation proof; excluded/proposed entries retained as historical scope evidence. READY is menu access only."
+  "limits": "Source-observed IDs and explicit range references, not latest revision or individual AC/TV proof. DOC range separate. READY menu access only.",
+  "independent_surface_trace": {
+    "favorites": {
+      "source": "https://app.notion.com/p/418c68f5db4c81368988e0e6378cd8a8",
+      "ids": [
+        "FAV-001",
+        "FAV-002",
+        "FAV-003",
+        "FAV-005"
+      ],
+      "excluded": [
+        "FAV-004"
+      ],
+      "note": "User-confirmed original numbering gap, no inferred feature; not included in 51 submenu count."
+    },
+    "global_search": {
+      "source": "same REQ-COM-002",
+      "referenced_range": "Q-01~52",
+      "individual_definitions": "OPEN"
+    }
+  }
 }
