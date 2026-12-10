@@ -19,7 +19,7 @@ def test_alpha_catalogs_and_route_keys():
 def test_alpha_delta_is_separate_complete_and_resolvable():
     from dd_viewer.frontend.ui_language import _delta
     keys=set(_delta("en"))
-    assert len(keys)==156
+    assert len(keys)==199
     for language in LANGUAGE_IDS:
         assert set(_delta(language))==keys
         assert keys.isdisjoint(_catalog(language))
@@ -36,8 +36,6 @@ def test_standard_catalog_placeholder_contract():
     from dd_viewer.frontend.ui_language import _delta
     tokens=lambda value: sorted(re.findall(r"\{([^{}]+)\}",value))
     for language in LANGUAGE_IDS:
-        if language=="ko-x-project":
-            continue
         for catalog,reference in ((_catalog(language),_catalog("en")),(_delta(language),_delta("en"))):
             assert set(catalog)==set(reference)
             for key,value in catalog.items():
