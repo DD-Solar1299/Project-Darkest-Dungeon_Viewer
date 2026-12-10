@@ -201,7 +201,7 @@ class HeroViewerPanel(QWidget):
             build=self.snapshot.build_snapshot
             report=build.mechanics if build is not None else self.snapshot.mechanics
             self.mechanic_pane.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
-            if build is not None:self.present_build(build)
+            if build is not None:self.present_build(build,activate=False)
 
     def show_route(self,route):
         self.active=route=="hero.viewer"
@@ -418,30 +418,31 @@ class HeroViewerPanel(QWidget):
         if v.projection is not None:
             # Equipment nodes are available as raw observations, not computed ranks.
             eq=[self.fields(n) for n in v.projection.info_nodes if n.name in ("weapon","armour")]
-            self.panes["Basic"].appendPlainText("\n\nEquipment raw fields:\n"+"\n".join(eq))
+            self.panes["Basic"].appendPlainText(self.shell.ui("label.equipment_raw_fields")+"\n".join(eq))
         if build is not None and self.skill.count()>1:self.skill.setCurrentIndex(1)
         self.skill_changed()
 
-    def present_build(self,build):
-        lines=[f"Virtual Build | {build.hero_ref.data_id} | index {build.index_revision} | input generation {build.selection.generation}",
-            f"Mode {build.mode} | direct mode {build.selection.direct_mode} | Resolve {build.selection.resolve_level}",
-            "Final calculation UNKNOWN; execution BLOCKED; no writeback"]
+    def present_build(self,build,activate=True):
+        ui=self.shell.ui
+        lines=[ui("field.virtual_build_value_index_value_input_generation_value").format(hero_ref_data_id=build.hero_ref.data_id,build_index_revision=build.index_revision,selection_generation=build.selection.generation),
+            ui("label.mode_value_direct_mode_value_resolve_value").format(build_mode=build.mode,selection_direct_mode=build.selection.direct_mode,selection_resolve_level=build.selection.resolve_level),
+            ui("status.final_calculation_unknown_execution_blocked_no_writeback")]
         for stat in build.stats:
-            lines.append(f"{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else 'NOT_ENTERED'}")
+            lines.append(ui("status.value_normal_unknown_direct_value").format(stat_name=stat.name,value_1=" / ".join(stat.direct_values) if stat.direct_values is not None else "NOT_ENTERED"))
         for skill in build.skills:
             for level in skill.levels:
                 if level.record_ref is None or level.record_ref not in build.selection.skill_refs:continue
-                lines.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
-                for key,obs in (("Launch",level.launch),("Target",level.target)):
-                    lines.append(f"  {key}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}")
+                lines.append(ui("field.value_level_value_value").format(skill_data_id=skill.data_id,level_level=level.level,record_ref_record_id=level.record_ref.record_id))
+                for key,obs in (("label.launch",level.launch),("label.target",level.target)):
+                    lines.append(f"  {ui(key)}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}")
         for ref in (build.selection.weapon,build.selection.armour,*build.selection.modifiers):
             if ref is not None:lines.append(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}")
-        lines.append("Active effects: "+build.active_effects_status)
+        lines.append(ui("label.active_effects")+build.active_effects_status)
         if build.mechanics is not None:lines.extend(("",*mechanic_lines(build.mechanics,self.shell.ui)))
         self.build_pane.setPlainText('\n'.join(lines))
         index=self.tabs.indexOf(self.build_pane)
         self.tabs.setTabEnabled(index,True)
-        self.tabs.setCurrentIndex(index)
+        if activate:self.tabs.setCurrentIndex(index)
 
     def file_changed(self,*_):
         self.file_preview.clear()
