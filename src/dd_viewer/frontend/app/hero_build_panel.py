@@ -182,7 +182,8 @@ class HeroBuildPanel(QWidget):
         self.compare=QPushButton("Compare current definitions")
         for w in (self.compare_left,self.compare_right,self.compare):compare_row.addWidget(w,1)
         compare_layout.addLayout(compare_row)
-        self.compare_note=QLabel("Exact same hero and current index only; unknown final values are not equal.")
+        self.compare_note=QLabel()
+        self.compare_note_spec=("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq",{})
         self.compare_note.setWordWrap(True)
         compare_layout.addWidget(self.compare_note)
         self.compare_table=QTableWidget(0,5)
@@ -265,8 +266,8 @@ class HeroBuildPanel(QWidget):
         self.resolve_level.setPrefix(ui("label.resolve"))
         for kind,key in (("trinket","menu.codex.trinket"),("quirk","menu.codex.quirk"),("disease","menu.codex.disease"),("effect","menu.codex.effect"),("buff","menu.codex.buff")):
             relabel_choice(self.mod_kind,kind,ui(key))
-        if self.compare_table.rowCount()==0 and self.compare_note.text() in (ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"),"Exact same hero and current index only; unknown final values are not equal."):
-            self.compare_note.setText(ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"))
+        key,values=self.compare_note_spec
+        self.set_compare_note(key,**values)
         for w in self.pending_buttons:w.setText(ui("label.share_file_blocked_a01"))
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
@@ -593,10 +594,15 @@ class HeroBuildPanel(QWidget):
             combo.blockSignals(False)
         self.clear_comparison()
 
+    def set_compare_note(self,key,**values):
+        self.compare_note_spec=(key,values)
+        text=self.shell.ui(key)
+        self.compare_note.setText(text.format(**values) if values else text)
+
     def clear_comparison(self,*_):
         self.comparison=None
         self.compare_table.setRowCount(0)
-        self.compare_note.setText(self.shell.ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"))
+        self.set_compare_note("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq")
         self.update_buttons()
 
     def comparison_request(self):
@@ -616,7 +622,7 @@ class HeroBuildPanel(QWidget):
         if request is None:return
         self.comparison=None
         self.compare_table.setRowCount(0)
-        self.compare_note.setText(self.shell.ui("label.checking_current_definitions_for_both_selections"))
+        self.set_compare_note("label.checking_current_definitions_for_both_selections")
         self.compare_request=request
         v=self.snapshot
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=v.hero_ref,expected_index_revision=v.index_revision,
@@ -634,7 +640,7 @@ class HeroBuildPanel(QWidget):
         self.compare_table.resizeRowsToContents()
         changed=sum(row.status=="CHANGED" for row in result.rows)
         unknown=sum(row.status=="UNKNOWN" for row in result.rows)
-        self.compare_note.setText(self.shell.ui("label.index_value_value_changed_evidence_input_rows_value_unknown_execution_").format(result_index_revision=result.index_revision,changed=changed,unknown=unknown))
+        self.set_compare_note("label.index_value_value_changed_evidence_input_rows_value_unknown_execution_",result_index_revision=result.index_revision,changed=changed,unknown=unknown)
 
     def handoff(self):
         if self.send_viewer.isEnabled():self.shell.open_build_viewer(self.snapshot)
@@ -671,7 +677,7 @@ class HeroBuildPanel(QWidget):
         self.loaded_language=self.language()
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             if op=="compare" and self.snapshot is not None and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision:
-                self.compare_note.setText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("state.resultstatus."+result.status.value.lower()))
+                self.set_compare_note(result.errors[0].message_key if result.errors else "state.resultstatus."+result.status.value.lower())
                 self.update_buttons()
                 return
             self.invalidate(result.errors[0].message_key if result.errors else result.status.value)

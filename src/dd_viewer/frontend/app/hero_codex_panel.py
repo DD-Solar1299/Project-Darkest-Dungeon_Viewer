@@ -236,7 +236,7 @@ class HeroCodexPanel(QWidget):
             self.render_overview(self.snapshot)
             self.render_coverage(self.snapshot)
             self.show_text(self.text_list.currentItem())
-            self.show_related(self.related_list.currentItem())
+            self.render_related_evidence(self.related_list.currentItem())
             self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         if self.registered_lookup is not None:
             self.registered_graph.present(self.registered_lookup)
@@ -424,11 +424,14 @@ class HeroCodexPanel(QWidget):
 
     def show_related(self,item,*_):
         self.close_related()
+        self.render_related_evidence(item)
+
+    def render_related_evidence(self,item):
         self.related_evidence.clear()
         if item is None or self.snapshot is None or self.stale:return
         entry=item.data(Qt.ItemDataRole.UserRole)
         lines=[f"{entry.category} | {entry.data_id}",entry.classification,entry.summary,entry.resolution,
-            "Native localized name / description: UNVERIFIED_MAPPING"]
+            self.shell.ui("label.native_localized_name_description_unverified_mapping")]
         lines.extend(self.shell.ui("label.path_value_value_value_value_rvalue").format(ref_entity_type=ref.entity_type,ref_data_id=ref.data_id,ref_source_id=ref.source_id,ref_record_id=ref.record_id,ref_record_revision=ref.record_revision) for ref in entry.path)
         for evidence in entry.evidence:
             lines.append(f"{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}")
