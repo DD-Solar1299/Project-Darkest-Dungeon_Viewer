@@ -3,7 +3,7 @@
   "revision": "057f2b1295a71ac3981d9a11ede4438685cf76b6",
   "tree_truncated": false,
   "total_files": 40,
-  "files_scanned": 32,
+  "files_scanned": 40,
   "files": [
     {
       "path": "src/dd_viewer/frontend/__init__.py",
@@ -1704,6 +1704,88 @@
           "disposition": "unclassified_display_candidate"
         }
       ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+      "blob": "6a97fea85bc699e597a626633b79300675387114",
+      "line_count": 202,
+      "candidates": [
+        {
+          "line": 56,
+          "source": "self.input.setPlaceholderText(self.t(\"정확한 토큰 원문 (JSON 문자열은 따옴표 포함)\",\"Exact raw token (JSON strings include quotes)\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 57,
+          "source": "self.targets.setAccessibleName(self.t(\"프로젝트 복사 파일\",\"Project copied file\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 58,
+          "source": "self.tokens.setAccessibleName(self.t(\"편집 가능한 값 토큰\",\"Editable value token\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 69,
+          "source": "self.targets.addItem(self.t(\"프로젝트 파일 선택\",\"Select project file\"),None)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 78,
+          "source": "self.targets.addItem(f\"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}\",t)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 113,
+          "source": "self.tokens.addItem(f\"{token.start}:{token.end} | {token.raw}\",token)",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/__init__.py",
+      "blob": "d6bf4b6406347d4328c813e94b0e0660ce9f795b",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/collection.py",
+      "blob": "cd67db58881bf88c25d437187f8a03af27e2e765",
+      "line_count": 36,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/dialogs.py",
+      "blob": "a3afdae37f22634631ad66a11e0e800e8f9aac35",
+      "line_count": 73,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/primitives.py",
+      "blob": "3c329d1696a49bcfa93340443e4397bfb816e5e9",
+      "line_count": 116,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/state.py",
+      "blob": "c557bb372bbbb4d4aadbf0451b57c5bb52cc1c54",
+      "line_count": 120,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/components/theme.py",
+      "blob": "ed975996199282adf5df03f8eb3bbf94b4ee48cc",
+      "line_count": 54,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/ui_language.py",
+      "blob": "1b411b90a83ec85cfefef9718fc6ff33777be086",
+      "line_count": 53,
+      "candidates": []
     }
-  ]
+  ],
+  "total_lines": 9761,
+  "candidates": 304,
+  "unclassified": 288
 }
