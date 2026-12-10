@@ -2,14 +2,16 @@
 No native parser or mutation. Actual Codex tab hookup follows PR #50 merge.
 """
 from PySide6.QtCore import Qt,Signal
+from dd_viewer.frontend.ui_language import ui_text
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QComboBox,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton
 from dd_viewer.shared.models.hero_special_events import SpecialEventReport,SpecialEventCoverage
 from dd_viewer.shared.models.identity import RecordRef
 
 class SpecialEventPanel(QWidget):
     inspect_requested=Signal(object)
-    def __init__(self):
+    def __init__(self,ui=None):
         super().__init__()
+        self.ui=ui or (lambda key:ui_text("en",key))
         self.report=None
         layout=QVBoxLayout(self)
         self.status=QLabel()
@@ -40,6 +42,18 @@ class SpecialEventPanel(QWidget):
         self.inspect.clicked.connect(self.request)
         self.current=False
         self.present(None)
+        self.translate()
+
+    def translate(self):
+        self.inspect.setText(self.ui("action.inspect_exact_related_record"))
+        self.close_detail.setText(self.ui("action.close_exact_record_details"))
+        if self.links.count():self.links.setItemText(0,self.ui("field.select_exact_related_record"))
+        self.render_status()
+
+    def render_status(self):
+        if self.report is not None:self.status.setText(self.ui("status.special_events")+self.report.coverage+self.ui("status.authored_declarations_only_runtime_unverified"))
+        else:self.status.setText(self.ui("status.special_event_lookup_unavailable"))
+
     def present(self,report):
         self.report=report if isinstance(report,SpecialEventReport) else None
         self.current=self.report is not None
@@ -49,8 +63,7 @@ class SpecialEventPanel(QWidget):
             for section in self.report.sections:
                 if not (section.hide_when_empty and section.coverage is SpecialEventCoverage.NOT_OBSERVED and not section.observations):
                     self.categories.addItem(section.category.value,section)
-            self.status.setText("Special events | "+self.report.coverage+" | authored declarations only; runtime unverified")
-        else:self.status.setText("Special event lookup unavailable")
+        self.render_status()
         self.categories.blockSignals(False)
         self.show_category()
         self.update_buttons()
@@ -69,7 +82,7 @@ class SpecialEventPanel(QWidget):
         self.clear_detail()
         self.details.clear()
         self.links.clear()
-        self.links.addItem("Select exact related record",None)
+        self.links.addItem(self.ui("field.select_exact_related_record"),None)
         if item is not None:
             event=item.data(Qt.ItemDataRole.UserRole)
             proof=event.association_evidence
@@ -77,7 +90,7 @@ class SpecialEventPanel(QWidget):
                 f"{proof.file_ref.path}:{proof.span} | {proof.raw_value}",
                 *(f"{role} [{key}]: {value!r}" for role,key,value in event.fields),*event.limitations]
             self.details.setPlainText("\n".join(lines))
-            self.links.addItem("Event definition | "+event.ref.data_id,event.ref)
+            self.links.addItem(self.ui("field.event_definition")+event.ref.data_id,event.ref)
             for link in event.links:
                 edge=link.edge
                 self.links.addItem(f"{edge.target_type} | {edge.target_data_id} | {edge.resolution.value}",link.other_ref)

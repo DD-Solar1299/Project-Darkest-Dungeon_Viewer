@@ -94,7 +94,7 @@ class HeroCodexPanel(QWidget):
         content_layout.addWidget(self.content_detail,1)
         self.tabs.addTab(content_page,self.shell.ui("tab.party_town_buildings"))
         from dd_viewer.frontend.app.special_event_panel import SpecialEventPanel
-        self.special_panel=SpecialEventPanel()
+        self.special_panel=SpecialEventPanel(self.shell.ui)
         self.special_ref=None
         self.tabs.addTab(self.special_panel,self.shell.ui("tab.special_events"))
         self.tabs.setTabVisible(self.tabs.indexOf(self.special_panel),False)
@@ -204,6 +204,7 @@ class HeroCodexPanel(QWidget):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
 
     def translate(self):
+        self.special_panel.translate()
         for combo,pairs in ((self.category,(("field.all",""),("label.combat_candidate","COMBAT_KEY_CANDIDATE"),("label.camping_candidate","CAMPING_KEY_CANDIDATE"),("label.mode_bark_id","MODE_BARK_ID"),("label.unclassified_bark","BARK_UNCLASSIFIED"),("label.journal_candidate","JOURNAL_KEY_CANDIDATE"),("label.unclassified","UNCLASSIFIED"))),(self.related_class,(("label.all_declarations",None),("label.exclusive_declaration","EXCLUSIVE_DECLARATION"),("label.related_declaration","RELATED_DECLARATION"),("label.unresolved_reference","UNRESOLVED_REFERENCE")))):
             for key,value in pairs:relabel_choice(combo,value,self.shell.ui(key))
         relabel_choice(self.source,None,self.shell.ui("field.all_sources"))

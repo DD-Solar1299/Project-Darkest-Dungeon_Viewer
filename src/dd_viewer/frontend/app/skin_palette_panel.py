@@ -1,5 +1,6 @@
 """P02 original-slot observation and pending palette configuration. No policy guessing."""
 from PySide6.QtCore import Qt,Signal
+from dd_viewer.frontend.ui_language import ui_text
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QTableWidget,QTableWidgetItem,QPushButton,QAbstractItemView
 from dd_viewer.shared.models.skin_palette import project_palette
 from dd_viewer.shared.models.skin_slot_allocation import allocate_slots
@@ -8,8 +9,10 @@ from dd_viewer.shared.models.skin_slot_inspection import inspect_manual
 
 class SkinPalettePanel(QWidget):
     portrait_requested=Signal(object)
-    def __init__(self):
+    def __init__(self,ui=None):
         super().__init__()
+        self.ui=ui or (lambda key:ui_text("en",key))
+        self._status_key=None
         self.draft=None
         self.allocation=None
         self.manual=None
@@ -45,8 +48,17 @@ class SkinPalettePanel(QWidget):
         self.table.itemSelectionChanged.connect(self.update_buttons)
         self.portrait.clicked.connect(self.request_portrait)
         self.present(None,(),())
+        self.translate()
+
+    def translate(self):
+        self.table.setHorizontalHeaderLabels(tuple(self.ui(key) for key in ("alpha.palette.original","alpha.palette.planned","alpha.palette.candidate_source","alpha.skin.selected","alpha.palette.default_observation","label.protection","alpha.palette.state","alpha.palette.lock","alpha.palette.conflicts")))
+        for widget,key in ((self.portrait,"alpha.palette.open_portrait"),(self.assign,"alpha.palette.assign"),(self.swap,"alpha.palette.swap"),(self.auto,"alpha.palette.auto"),(self.lock,"alpha.palette.lock_slot"),(self.unlock,"alpha.palette.unlock_slot"),(self.reset_one,"alpha.palette.reset_selected"),(self.reset_all,"alpha.palette.reset_hero")):
+            widget.setText(self.ui(key))
+        if self._status_key is not None:self.status.setText(self.ui(self._status_key))
+
     def present(self,report,selected,visible):
         old=self.selected_id()
+        self._status_key=None
         self.draft=None
         self.allocation=None
         self.manual=None
@@ -54,12 +66,14 @@ class SkinPalettePanel(QWidget):
         self.visible_ids=frozenset(c.candidate_id for c in visible)
         self.table.setRowCount(0)
         if report is None:
-            self.status.setText("No current palette context")
+            self._status_key="alpha.palette.no_context"
+            self.status.setText(self.ui(self._status_key))
             self.update_buttons()
             return
         try:self.draft=project_palette(report,selected)
         except (ValueError,TypeError):
-            self.status.setText("Palette context invalid; reload")
+            self._status_key="alpha.palette.invalid_context"
+            self.status.setText(self.ui(self._status_key))
             self.update_buttons()
             return
         d=self.draft

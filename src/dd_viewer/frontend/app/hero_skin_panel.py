@@ -161,7 +161,7 @@ class HeroSkinPanel(QWidget):
         self.preview_info.setReadOnly(True)
         preview_layout.addWidget(self.preview_info,1)
         self.preview_tabs.addTab(preview_page,self.shell.ui("alpha.skin.tab_original_preview"))
-        self.palette=SkinPalettePanel()
+        self.palette=SkinPalettePanel(self.shell.ui)
         self.preview_tabs.addTab(self.palette,self.shell.ui("alpha.skin.tab_palette"))
         self.resource_info=QPlainTextEdit()
         self.resource_info.setReadOnly(True)
@@ -180,7 +180,7 @@ class HeroSkinPanel(QWidget):
         self.force_ack=QCheckBox(self.shell.ui("alpha.skin.slot_only_ack"))
         review_layout.addWidget(self.force_ack)
         self.preview_tabs.addTab(review_page,self.shell.ui("alpha.skin.tab_merge_review"))
-        self.fx=SkinFxPanel()
+        self.fx=SkinFxPanel(self.shell.ui)
         self.preview_tabs.addTab(self.fx,self.shell.ui("alpha.skin.tab_fx_providers"))
         self.plan_info=QPlainTextEdit()
         self.plan_info.setReadOnly(True)
@@ -349,6 +349,8 @@ class HeroSkinPanel(QWidget):
         return self.shell.ui("alpha.skin.new_volatile_configuration")
 
     def translate(self):
+        self.palette.translate()
+        self.fx.translate()
         for inp in self.pack_session.inputs:
             relabel_choice(self.pack_heroes,inp.report.hero_ref.record_id,self.pack_row_text(inp))
         for combo in (self.config_targets,self.filter_source):

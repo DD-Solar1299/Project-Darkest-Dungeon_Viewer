@@ -1,5 +1,6 @@
 """P02 FX provider session selection from the existing A06 scan."""
 from PySide6.QtCore import Qt,Signal
+from dd_viewer.frontend.ui_language import ui_text
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QLabel,QListWidget,QListWidgetItem,QPlainTextEdit,QPushButton,QSpinBox,QHBoxLayout
 from dd_viewer.shared.models.skin_fx import discover_fx,FxSelection,set_fx_enabled
 from dd_viewer.shared.models.skin_fx_priority import FxPriority,set_priority,resolve_fx_priority,MAX_PRIORITY
@@ -7,8 +8,9 @@ from dd_viewer.shared.models.skin_fx_sets import inspect_fx_sets
 
 class SkinFxPanel(QWidget):
     projection_changed=Signal()
-    def __init__(self):
+    def __init__(self,ui=None):
         super().__init__()
+        self.ui=ui or (lambda key:ui_text("en",key))
         self.selection=None
         self.priority=None
         self.priority_result=None
@@ -23,7 +25,9 @@ class SkinFxPanel(QWidget):
         self.providers=QListWidget()
         layout.addWidget(self.providers,1)
         priority_row=QHBoxLayout()
-        priority_row.addWidget(QLabel("Pack priority (lower wins; equal content may share)"))
+        self.priority_label=QLabel()
+        self.priority_label.setWordWrap(True)
+        priority_row.addWidget(self.priority_label)
         self.priority_input=QSpinBox()
         self.priority_input.setRange(0,MAX_PRIORITY)
         priority_row.addWidget(self.priority_input)
@@ -41,6 +45,14 @@ class SkinFxPanel(QWidget):
         self.providers.itemChanged.connect(self.changed)
         self.priority_input.valueChanged.connect(self.change_priority)
         self.present(None)
+        self.translate()
+
+    def translate(self):
+        self.priority_label.setText(self.ui("alpha.fx.priority"))
+        self.runtime.setText(self.ui("alpha.fx.runtime_gated"))
+        if self.selection is None:
+            self.status.setText(self.ui(self.notice or "alpha.fx.no_context"))
+        if self.priority_result is None:self.priority_info.setPlainText(self.ui("alpha.fx.priority_unavailable"))
 
     def present(self,report):
         previous=bool(self.selection and self.selection.enabled_ids)
@@ -52,10 +64,10 @@ class SkinFxPanel(QWidget):
         self.providers.blockSignals(True)
         self.providers.clear()
         self.details.clear()
-        self.notice="Previous FX requests cleared; reconfirm after scan" if previous else self.notice if report is not None else ""
+        self.notice="alpha.fx.requests_cleared" if previous else self.notice if report is not None else ""
         if report is not None:
             try:self.selection=FxSelection(discover_fx(report))
-            except (ValueError,TypeError):self.notice="FX inventory mismatch; reload"
+            except (ValueError,TypeError):self.notice="alpha.fx.inventory_mismatch"
         if self.selection:
             self.priority=FxPriority(self.selection.catalog)
             for p in self.selection.catalog.providers:
@@ -80,11 +92,11 @@ class SkinFxPanel(QWidget):
     def update_status(self):
         self.refresh_priority()
         if self.selection is None:
-            self.status.setText(self.notice or "No current FX context")
+            self.status.setText(self.ui(self.notice or "alpha.fx.no_context"))
             self.projection_changed.emit()
             return
         s=self.selection
-        self.status.setText(f"{s.catalog.hero_ref.data_id} | r{s.catalog.index_revision} | providers {len(s.catalog.providers)} | enabled requests {len(s.enabled_ids)} | {s.catalog.coverage} | effective / binding / required UNKNOWN | merge BLOCKED. {self.notice}")
+        self.status.setText(f"{s.catalog.hero_ref.data_id} | r{s.catalog.index_revision} | providers {len(s.catalog.providers)} | enabled requests {len(s.enabled_ids)} | {s.catalog.coverage} | effective / binding / required UNKNOWN | merge BLOCKED. {self.ui(self.notice)}")
         self.show_details(self.providers.currentItem())
         self.projection_changed.emit()
 
@@ -117,7 +129,7 @@ class SkinFxPanel(QWidget):
             r=resolve_fx_priority(self.selection,self.priority)
             inspection=inspect_fx_sets(r)
         except (ValueError,TypeError):
-            self.priority_info.setPlainText("Priority unavailable; Export BLOCKED")
+            self.priority_info.setPlainText(self.ui("alpha.fx.priority_unavailable"))
             return
         self.priority_result=r
         self.set_inspection=inspection
