@@ -85,7 +85,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.pack_preparation.staging_allowed
         assert panel.file_plan_review is not None and all(r.decision=="UNDECIDED" for r in panel.file_plan_review.rows)
         assert panel.metadata_review is not None and not panel.metadata_review.generation_allowed
-        assert "Explicit session requests: 0" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.session_requests").format(count=0) in panel.pack_info.toPlainText()
         assert panel.pack_claims.count()==len(panel.pack_preparation.claims)>0
         assert not panel.pack_copy.isEnabled() and not panel.pack_omit.isEnabled()
         panel.pack_reason.setText("Synthetic omission request")
@@ -104,16 +104,16 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert panel.file_plan_review.decisions==() and not panel.pack_reason.text()
         assert not panel.pack_reset.isEnabled()
         panel.pack_name.setText("Example pack")
-        assert "Required resource coverage | supplied targets only" in panel.pack_info.toPlainText()
-        assert "Validation detail |" in panel.pack_info.toPlainText()
-        assert "independent A14 NOT_RUN" in panel.pack_info.toPlainText()
-        assert "Validation finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.required_coverage") in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.validation_detail")+" |" in panel.pack_info.toPlainText()
+        assert "A14 NOT_RUN" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.validation_finding")+" | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.pack_info.toPlainText()
         assert "project.xml | Custom Mod metadata reference format | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
         assert panel.artifact_preview is not None and panel.artifact_preview.manifest_preview is None
         assert panel.artifact_preview.log_preview is not None and not panel.artifact_preview.materialized
-        assert "Manifest preview | UNAVAILABLE" in panel.pack_info.toPlainText()
-        assert "Prior pack comparison | UNAVAILABLE" in panel.pack_info.toPlainText()
-        assert "Actual file operations / staging / commit / Export / game recognition: NOT_RUN" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.manifest_preview")+" | UNAVAILABLE" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.prior_comparison") in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.pack.actual_operations") in panel.pack_info.toPlainText()
         assert panel.config_info.isReadOnly() and "Save / Restore unavailable" in panel.config_info.toPlainText()
         assert "verified Workspace receipt and pointer" in panel.config_info.toPlainText()
         assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
@@ -145,6 +145,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
         language=shell.language
         fx_state=(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)
+        pack_state=(panel.pack_preparation,panel.file_plan_review,panel.metadata_review,panel.artifact_preview)
         palette_state=(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)
         for lang,_ in UI_LANGUAGE_OPTIONS:
             index=shell.lang.findData(lang)
@@ -158,6 +159,9 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
             assert all(a is b for a,b in zip(fx_state,(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)))
             assert all(a is b for a,b in zip(palette_state,(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)))
             assert fx.priority_input.value()==1 and fx.providers.currentRow()==0
+            assert all(a is b for a,b in zip(pack_state,(panel.pack_preparation,panel.file_plan_review,panel.metadata_review,panel.artifact_preview)))
+            assert shell.ui("alpha.pack.actual_operations") in panel.pack_info.toPlainText()
+            assert "WORKSPACE_CONFIGURATION_UNBOUND" in panel.pack_info.toPlainText()
             assert not fx.runtime.isEnabled() and not panel.palette.assign.isEnabled() and not panel.merge.isEnabled()
         shell.lang.setCurrentIndex(shell.lang.findData(language))
         app.processEvents()
@@ -358,7 +362,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert len(panel.pack_session.inputs)==2 and panel.pack_heroes.count()==2
         assert {h.draft.hero_ref.data_id for h in panel.pack_preparation.heroes}=={"alpha","beta"}
         assert panel.pack_session.inputs[0]==alpha
-        assert "Included heroes | 2" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.skin.included_heroes")+" | 2" in panel.pack_info.toPlainText()
         assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
         panel.config_list.click()
         drain()
@@ -531,7 +535,7 @@ def test_skin_configuration_restore_without_current_hero_editor(tmp_path,monkeyp
         assert {c.candidate_id for c in panel.pack_session.inputs[0].selected}==selected_ids
         assert panel.pack_name.text()=="Saved plan"
         assert panel.pack_preparation is not None and panel.file_plan_review is not None
-        assert "Included heroes | 1" in panel.pack_info.toPlainText()
+        assert shell.ui("alpha.skin.included_heroes")+" | 1" in panel.pack_info.toPlainText()
         assert not panel.build_pack.isEnabled() and not panel.artifact_preview.materialized
         assert not panel.config_view.durable_saved and original.read_bytes()==image
         assert (folder/"alpha.info.darkest").read_text(encoding="utf-8")=="id_index: .index 0"

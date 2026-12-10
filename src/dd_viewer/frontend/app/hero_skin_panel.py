@@ -351,6 +351,8 @@ class HeroSkinPanel(QWidget):
     def translate(self):
         self.palette.translate()
         self.fx.translate()
+        if all(x is not None for x in (self.pack_preparation,self.file_plan_review,self.metadata_review,self.artifact_preview)):
+            self.present_pack_review()
         for inp in self.pack_session.inputs:
             relabel_choice(self.pack_heroes,inp.report.hero_ref.record_id,self.pack_row_text(inp))
         for combo in (self.config_targets,self.filter_source):
@@ -1032,7 +1034,7 @@ class HeroSkinPanel(QWidget):
             metadata=review_metadata_generation(file_plan)
             artifacts=prepare_artifact_preview(metadata)
         except (ValueError,TypeError):
-            self.pack_info.setPlainText("Pack preparation unavailable: current context mismatch")
+            self.pack_info.setPlainText(self.shell.ui("alpha.pack.unavailable"))
             return
         self.pack_preparation=pack
         self.file_plan_review=file_plan
@@ -1053,54 +1055,55 @@ class HeroSkinPanel(QWidget):
         file_plan=self.file_plan_review
         metadata=self.metadata_review
         artifacts=self.artifact_preview
-        lines=[f"Pack name | {pack.name.status}",
-            f"Included heroes | {len(pack.heroes)} | "+("Explicit captured snapshots" if self.pack_session.inputs else "Current hero preview only"),
-            "No Workspace binding or final copy list.",
-            f"{pack.status} | Staging / Export BLOCKED"," / ".join(pack.blockers)]
+        ui=self.shell.ui
+        lines=[ui("alpha.pack.name")+f" | {pack.name.status}",
+            ui("alpha.skin.included_heroes")+f" | {len(pack.heroes)} | "+ui("alpha.pack.captured" if self.pack_session.inputs else "alpha.pack.current"),
+            ui("alpha.pack.no_binding"),
+            f"{pack.status} | "+ui("alpha.pack.staging_blocked")," / ".join(pack.blockers)]
         for review in pack.heroes:
             draft=review.draft
-            lines.append(f"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}")
+            lines.append(f"{draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | "+ui("alpha.skin.selected")+f" {len(draft.review.selected)} | "+ui("alpha.pack.considered")+f" {len(draft.review.considered)} | FX "+ui("alpha.fx.enabled_requests")+f" {len(draft.inputs.fx_selection.enabled)}")
             for row in draft.candidates[:200]:
-                lines.append(f"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
-            if len(draft.candidates)>200:lines.append("Additional candidates retained")
+                lines.append(f"{row.candidate.relative_folder} | "+ui("alpha.pack.requested")+f" {row.requested_slot or 'UNKNOWN'} | "+ui("alpha.pack.checked")+f" {row.checked_slot or 'UNKNOWN'} | {row.review_status}")
+            if len(draft.candidates)>200:lines.append(ui("alpha.pack.additional_rows"))
         for source in pack.sources[:200]:
-            lines.append(f"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}")
-        if len(pack.sources)>200:lines.append("Additional sources retained")
+            lines.append(ui("label.source")+f" {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}")
+        if len(pack.sources)>200:lines.append(ui("alpha.pack.additional_rows"))
         for claim in pack.claims[:200]:
             row=claim.observation
-            lines.append(f"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
-        if len(pack.claims)>200:lines.append("Additional claims retained")
-        lines.extend(("",f"File operation review | {file_plan.status} | {len(file_plan.rows)} observations",
-            f"Explicit session requests: {len(file_plan.decisions)}; no copy requests inferred. Context changes clear requests.",
+            lines.append(ui("alpha.pack.observed_claim")+f" | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
+        if len(pack.claims)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.extend(("",ui("alpha.pack.file_review")+f" | {file_plan.status} | {len(file_plan.rows)}",
+            ui("alpha.pack.session_requests").format(count=len(file_plan.decisions)),
             " / ".join(file_plan.blockers)))
         for row in file_plan.rows[:200]:
-            lines.append(f"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
-        if len(file_plan.rows)>200:lines.append("Additional file decisions retained")
-        lines.append("Required resource coverage | supplied targets only; final required set UNVERIFIED")
+            lines.append(ui("alpha.pack.file_review")+f" | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
+        if len(file_plan.rows)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.append(ui("alpha.pack.required_coverage"))
         for row in file_plan.required_coverage[:200]:
-            lines.append(f"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}")
-        if len(file_plan.required_coverage)>200:lines.append("Additional required coverage retained")
+            lines.append(ui("alpha.pack.required_row")+f" | {row.hero_id} | {row.target.file.path} | {row.status}")
+        if len(file_plan.required_coverage)>200:lines.append(ui("alpha.pack.additional_rows"))
         for hero in pack.heroes:
-            lines.append(f"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN")
+            lines.append(ui("alpha.pack.validation_detail")+f" | {hero.draft.hero_ref.data_id} | A14 NOT_RUN")
             for finding in hero.integrity.findings[:200]:
                 path=finding.target.file.path if finding.target else "PACK_CONTEXT"
-                lines.append(f"Validation finding | {finding.severity} | {finding.code} | {path}")
-            if len(hero.integrity.findings)>200:lines.append("Additional validation findings retained")
+                lines.append(ui("alpha.pack.validation_finding")+f" | {finding.severity} | {finding.code} | {path}")
+            if len(hero.integrity.findings)>200:lines.append(ui("alpha.pack.additional_rows"))
             for collision in hero.integrity.request.destinations.collisions[:200]:
-                lines.append(f"Destination collision | {collision.status} | {' / '.join(collision.paths)}")
-            if len(hero.integrity.request.destinations.collisions)>200:lines.append("Additional destination collisions retained")
+                lines.append(ui("alpha.pack.destination_collision")+f" | {collision.status} | {' / '.join(collision.paths)}")
+            if len(hero.integrity.request.destinations.collisions)>200:lines.append(ui("alpha.pack.additional_rows"))
         for conflict in pack.cross_hero_conflicts[:200]:
-            lines.append(f"Cross-hero collision | {conflict.code} | {conflict.path}")
-        if len(pack.cross_hero_conflicts)>200:lines.append("Additional cross-hero collisions retained")
-        lines.append(f"Metadata generation | {metadata.status}")
+            lines.append(ui("alpha.pack.cross_collision")+f" | {conflict.code} | {conflict.path}")
+        if len(pack.cross_hero_conflicts)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.append(ui("alpha.pack.metadata")+f" | {metadata.status}")
         for item in metadata.requirements:
             lines.append(f"{item.filename} | {item.purpose} | {item.status}")
-        lines.append("Reference output formats (not materialized): "+", ".join(pack.reference_formats))
-        lines.extend(("",f"Artifact review preview | {artifacts.status}",
-            f"Manifest preview | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
-            f"Review log | {'IN_MEMORY_ONLY' if artifacts.log_preview is not None else 'UNAVAILABLE'} | {artifacts.event_count} review events",
-            "Prior pack comparison | UNAVAILABLE: no bound prior inventory provider",
-            "Actual file operations / staging / commit / Export / game recognition: NOT_RUN",
+        lines.append(ui("alpha.pack.reference_formats")+": "+", ".join(pack.reference_formats))
+        lines.extend(("",ui("alpha.pack.artifact_preview")+f" | {artifacts.status}",
+            ui("alpha.pack.manifest_preview")+f" | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
+            ui("alpha.pack.review_log")+f" | {'IN_MEMORY_ONLY' if artifacts.log_preview is not None else 'UNAVAILABLE'} | {artifacts.event_count} "+ui("alpha.pack.review_events"),
+            ui("alpha.pack.prior_comparison"),
+            ui("alpha.pack.actual_operations"),
             " / ".join(artifacts.blockers)))
         self.pack_info.setPlainText("\n".join(lines))
 
