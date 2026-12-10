@@ -240,7 +240,10 @@
       "alpha.pack.prior_comparison": "Prior pack comparison — UNAVAILABLE: no bound prior inventory provider",
       "alpha.pack.actual_operations": "Actual file operations / staging / commit / Export / game recognition: NOT_RUN",
       "alpha.pack.additional_rows": "Additional rows retained in report",
-      "alpha.pack.unavailable": "Pack preparation unavailable: current context mismatch"
+      "alpha.pack.unavailable": "Pack preparation unavailable: current context mismatch",
+      "alpha.pack.independent_a14": "Independent A14 NOT_RUN",
+      "alpha.pack.file_decision": "File decision",
+      "alpha.pack.observations": "Observations"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -480,7 +483,10 @@
       "alpha.pack.prior_comparison": "이전 팩 비교 — UNAVAILABLE: 연결된 이전 인벤토리 제공자 없음",
       "alpha.pack.actual_operations": "실제 파일 작업 / 스테이징 / 커밋 / 내보내기 / 게임 인식: NOT_RUN",
       "alpha.pack.additional_rows": "추가 행은 보고서에 유지",
-      "alpha.pack.unavailable": "팩 준비 불가: 현재 문맥 불일치"
+      "alpha.pack.unavailable": "팩 준비 불가: 현재 문맥 불일치",
+      "alpha.pack.independent_a14": "독립 A14 NOT_RUN",
+      "alpha.pack.file_decision": "파일 결정",
+      "alpha.pack.observations": "관측"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -720,7 +726,10 @@
       "alpha.pack.prior_comparison": "以前のパックとの比較 — UNAVAILABLE: 紐付けられた以前のインベントリ提供元なし",
       "alpha.pack.actual_operations": "実際のファイル操作 / ステージング / コミット / エクスポート / ゲーム認識: NOT_RUN",
       "alpha.pack.additional_rows": "追加行はレポートに保持",
-      "alpha.pack.unavailable": "パック準備不可: 現在のコンテキスト不一致"
+      "alpha.pack.unavailable": "パック準備不可: 現在のコンテキスト不一致",
+      "alpha.pack.independent_a14": "独立したA14 NOT_RUN",
+      "alpha.pack.file_decision": "ファイルの決定",
+      "alpha.pack.observations": "観測"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -960,7 +969,10 @@
       "alpha.pack.prior_comparison": "先前包比较 — UNAVAILABLE: 无绑定的先前清单提供方",
       "alpha.pack.actual_operations": "实际文件操作 / 暂存 / 提交 / 导出 / 游戏识别: NOT_RUN",
       "alpha.pack.additional_rows": "其他行保留在报告中",
-      "alpha.pack.unavailable": "包准备不可用：当前上下文不匹配"
+      "alpha.pack.unavailable": "包准备不可用：当前上下文不匹配",
+      "alpha.pack.independent_a14": "独立 A14 NOT_RUN",
+      "alpha.pack.file_decision": "文件决定",
+      "alpha.pack.observations": "观测"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -1200,7 +1212,10 @@
       "alpha.pack.prior_comparison": "先前套件比較 — UNAVAILABLE: 無繫結的先前清冊提供者",
       "alpha.pack.actual_operations": "實際檔案操作 / 暫存 / 提交 / 匯出 / 遊戲辨識: NOT_RUN",
       "alpha.pack.additional_rows": "其他列保留於報告",
-      "alpha.pack.unavailable": "套件準備不可用：目前情境不符"
+      "alpha.pack.unavailable": "套件準備不可用：目前情境不符",
+      "alpha.pack.independent_a14": "獨立 A14 NOT_RUN",
+      "alpha.pack.file_decision": "檔案決定",
+      "alpha.pack.observations": "觀測"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -1440,7 +1455,10 @@
       "alpha.pack.prior_comparison": "Comparaison au pack précédent — UNAVAILABLE : aucun fournisseur d’inventaire antérieur lié",
       "alpha.pack.actual_operations": "Opérations réelles / préparation / commit / export / reconnaissance du jeu : NOT_RUN",
       "alpha.pack.additional_rows": "Autres lignes conservées dans le rapport",
-      "alpha.pack.unavailable": "Préparation du pack indisponible : contexte actuel incompatible"
+      "alpha.pack.unavailable": "Préparation du pack indisponible : contexte actuel incompatible",
+      "alpha.pack.independent_a14": "A14 indépendant NOT_RUN",
+      "alpha.pack.file_decision": "Décision de fichier",
+      "alpha.pack.observations": "Observations"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -1680,7 +1698,10 @@
       "alpha.pack.prior_comparison": "Vergleich mit früherem Paket — UNAVAILABLE: kein gebundener früherer Inventaranbieter",
       "alpha.pack.actual_operations": "Tatsächliche Dateioperationen / Staging / Commit / Export / Spielerkennung: NOT_RUN",
       "alpha.pack.additional_rows": "Weitere Zeilen im Bericht erhalten",
-      "alpha.pack.unavailable": "Paketvorbereitung nicht verfügbar: aktueller Kontext stimmt nicht überein"
+      "alpha.pack.unavailable": "Paketvorbereitung nicht verfügbar: aktueller Kontext stimmt nicht überein",
+      "alpha.pack.independent_a14": "Unabhängiges A14 NOT_RUN",
+      "alpha.pack.file_decision": "Dateientscheidung",
+      "alpha.pack.observations": "Beobachtungen"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -1920,7 +1941,10 @@
       "alpha.pack.prior_comparison": "Comparación con paquete anterior — UNAVAILABLE: sin proveedor de inventario previo vinculado",
       "alpha.pack.actual_operations": "Operaciones reales / preparación / commit / exportación / reconocimiento del juego: NOT_RUN",
       "alpha.pack.additional_rows": "Otras filas conservadas en el informe",
-      "alpha.pack.unavailable": "Preparación del paquete no disponible: contexto actual incompatible"
+      "alpha.pack.unavailable": "Preparación del paquete no disponible: contexto actual incompatible",
+      "alpha.pack.independent_a14": "A14 independiente NOT_RUN",
+      "alpha.pack.file_decision": "Decisión de archivo",
+      "alpha.pack.observations": "Observaciones"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -2160,7 +2184,10 @@
       "alpha.pack.prior_comparison": "Confronto con pacchetto precedente — UNAVAILABLE: nessun fornitore di inventario precedente associato",
       "alpha.pack.actual_operations": "Operazioni effettive / staging / commit / esportazione / riconoscimento gioco: NOT_RUN",
       "alpha.pack.additional_rows": "Ulteriori righe conservate nel rapporto",
-      "alpha.pack.unavailable": "Preparazione pacchetto non disponibile: contesto corrente incompatibile"
+      "alpha.pack.unavailable": "Preparazione pacchetto non disponibile: contesto corrente incompatibile",
+      "alpha.pack.independent_a14": "A14 indipendente NOT_RUN",
+      "alpha.pack.file_decision": "Decisione file",
+      "alpha.pack.observations": "Osservazioni"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -2400,7 +2427,10 @@
       "alpha.pack.prior_comparison": "Сравнение с предыдущим пакетом — UNAVAILABLE: нет привязанного поставщика прежнего инвентаря",
       "alpha.pack.actual_operations": "Фактические операции / подготовка / фиксация / экспорт / распознавание игрой: NOT_RUN",
       "alpha.pack.additional_rows": "Дополнительные строки сохранены в отчёте",
-      "alpha.pack.unavailable": "Подготовка пакета недоступна: несоответствие текущего контекста"
+      "alpha.pack.unavailable": "Подготовка пакета недоступна: несоответствие текущего контекста",
+      "alpha.pack.independent_a14": "Независимая A14 NOT_RUN",
+      "alpha.pack.file_decision": "Решение по файлу",
+      "alpha.pack.observations": "Наблюдения"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -2640,7 +2670,10 @@
       "alpha.pack.prior_comparison": "Porównanie z wcześniejszym pakietem — UNAVAILABLE: brak powiązanego dostawcy wcześniejszego inwentarza",
       "alpha.pack.actual_operations": "Rzeczywiste operacje / przygotowanie / zatwierdzenie / eksport / rozpoznanie przez grę: NOT_RUN",
       "alpha.pack.additional_rows": "Dodatkowe wiersze zachowano w raporcie",
-      "alpha.pack.unavailable": "Przygotowanie pakietu niedostępne: niezgodność bieżącego kontekstu"
+      "alpha.pack.unavailable": "Przygotowanie pakietu niedostępne: niezgodność bieżącego kontekstu",
+      "alpha.pack.independent_a14": "Niezależne A14 NOT_RUN",
+      "alpha.pack.file_decision": "Decyzja dotycząca pliku",
+      "alpha.pack.observations": "Obserwacje"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -2880,7 +2913,10 @@
       "alpha.pack.prior_comparison": "Porovnání s předchozím balíčkem — UNAVAILABLE: bez navázaného poskytovatele dřívějšího inventáře",
       "alpha.pack.actual_operations": "Skutečné operace / příprava / potvrzení / export / rozpoznání hrou: NOT_RUN",
       "alpha.pack.additional_rows": "Další řádky zachovány v hlášení",
-      "alpha.pack.unavailable": "Příprava balíčku nedostupná: nesoulad aktuálního kontextu"
+      "alpha.pack.unavailable": "Příprava balíčku nedostupná: nesoulad aktuálního kontextu",
+      "alpha.pack.independent_a14": "Nezávislé A14 NOT_RUN",
+      "alpha.pack.file_decision": "Rozhodnutí o souboru",
+      "alpha.pack.observations": "Pozorování"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -3120,7 +3156,10 @@
       "alpha.pack.prior_comparison": "Comparação com pacote anterior — UNAVAILABLE: sem provedor de inventário anterior vinculado",
       "alpha.pack.actual_operations": "Operações reais / preparação / commit / exportação / reconhecimento pelo jogo: NOT_RUN",
       "alpha.pack.additional_rows": "Linhas adicionais mantidas no relatório",
-      "alpha.pack.unavailable": "Preparação do pacote indisponível: contexto atual incompatível"
+      "alpha.pack.unavailable": "Preparação do pacote indisponível: contexto atual incompatível",
+      "alpha.pack.independent_a14": "A14 independente NOT_RUN",
+      "alpha.pack.file_decision": "Decisão de arquivo",
+      "alpha.pack.observations": "Observações"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -3360,7 +3399,10 @@
       "alpha.pack.prior_comparison": "이전 팩 비교 — UNAVAILABLE: 연결된 이전 인벤토리 제공자 없음",
       "alpha.pack.actual_operations": "실제 파일 작업 / 스테이징 / 커밋 / 내보내기 / 게임 인식: NOT_RUN",
       "alpha.pack.additional_rows": "추가 행은 보고서에 유지",
-      "alpha.pack.unavailable": "팩 준비 불가: 현재 문맥 불일치"
+      "alpha.pack.unavailable": "팩 준비 불가: 현재 문맥 불일치",
+      "alpha.pack.independent_a14": "독립 A14 NOT_RUN",
+      "alpha.pack.file_decision": "파일 결정",
+      "alpha.pack.observations": "관측"
     }
   }
 }

@@ -54,8 +54,8 @@ class WorkspaceCopyPanel(QWidget):
             Op.IMPORT_STATUS:("Import 상태","Import status")}
         for op,b in self.buttons.items():
             b.setText(self.t(*labels[op]))
-        self.projects.setAccessibleName(self.t("대상 Workspace 초안","Target Workspace draft"))
-        self.sources.setAccessibleName(self.t("등록 출처의 인덱스 텍스트 파일","Indexed text files from registered sources"))
+        self.projects.setAccessibleName(self.shell.ui("hint.target_workspace_draft"))
+        self.sources.setAccessibleName(self.shell.ui("hint.indexed_text_files_from_registered_sources"))
         self.render()
 
     def show_route(self,active):
@@ -78,7 +78,7 @@ class WorkspaceCopyPanel(QWidget):
         self.projects.blockSignals(True)
         self.sources.blockSignals(True)
         self.projects.clear()
-        self.projects.addItem(self.t("새 미등록 초안","New unregistered draft"),None)
+        self.projects.addItem(self.shell.ui("field.new_unregistered_draft"),None)
         self.sources.clear()
         lines=[self.t("외부 Import: A01 미검증 — 신규 보관/RO 등록 차단",
                       "External import: A01 unverified — archive creation / RO registration blocked")]

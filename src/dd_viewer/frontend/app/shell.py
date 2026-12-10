@@ -462,8 +462,7 @@ class AppShell(QMainWindow):
             selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
             source=t(f"세션 등록 출처 {len(panel.rows)} · 검증 갱신 완료 {ready} · 선택 범위 {selected}",
                 f"Session sources {len(panel.rows)} · verified refresh ready {ready} · selected {selected}")
-        self.summary.setText(t(f"프로그램 {self.version} · 게임 버전 미확인\n{source}\n모드/Workspace 완료 집계 미확인",
-            f"Application {self.version} · Game version unknown\n{source}\nMod/Workspace completion counts unknown"))
+        self.summary.setText(self.ui("status.application_value_game_version_unknown_value_mod_workspace_completion_").format(self_version=self.version,source=source))
 
     def show_diagnostics_section(self):
         if self.diagnostic_panel is not None:

@@ -1073,18 +1073,18 @@ class HeroSkinPanel(QWidget):
             row=claim.observation
             lines.append(ui("alpha.pack.observed_claim")+f" | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}")
         if len(pack.claims)>200:lines.append(ui("alpha.pack.additional_rows"))
-        lines.extend(("",ui("alpha.pack.file_review")+f" | {file_plan.status} | {len(file_plan.rows)}",
+        lines.extend(("",ui("alpha.pack.file_review")+f" | {file_plan.status} | {len(file_plan.rows)} "+ui("alpha.pack.observations"),
             ui("alpha.pack.session_requests").format(count=len(file_plan.decisions)),
             " / ".join(file_plan.blockers)))
         for row in file_plan.rows[:200]:
-            lines.append(ui("alpha.pack.file_review")+f" | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
+            lines.append(ui("alpha.pack.file_decision")+f" | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}")
         if len(file_plan.rows)>200:lines.append(ui("alpha.pack.additional_rows"))
         lines.append(ui("alpha.pack.required_coverage"))
         for row in file_plan.required_coverage[:200]:
             lines.append(ui("alpha.pack.required_row")+f" | {row.hero_id} | {row.target.file.path} | {row.status}")
         if len(file_plan.required_coverage)>200:lines.append(ui("alpha.pack.additional_rows"))
         for hero in pack.heroes:
-            lines.append(ui("alpha.pack.validation_detail")+f" | {hero.draft.hero_ref.data_id} | A14 NOT_RUN")
+            lines.append(ui("alpha.pack.validation_detail")+f" | {hero.draft.hero_ref.data_id} | "+ui("alpha.pack.independent_a14"))
             for finding in hero.integrity.findings[:200]:
                 path=finding.target.file.path if finding.target else "PACK_CONTEXT"
                 lines.append(ui("alpha.pack.validation_finding")+f" | {finding.severity} | {finding.code} | {path}")

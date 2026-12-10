@@ -729,9 +729,9 @@ class HeroCodexPanel(QWidget):
         self.text_detail.clear()
         if item is None or self.snapshot is None or self.stale:return
         row=item.data(Qt.ItemDataRole.UserRole)
-        lines=[row.key,row.association,row.category,row.trigger_status,f"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}"]
+        lines=[row.key,row.association,row.category,row.trigger_status,self.shell.ui("label.value_language_value_fallback_value").format(status_value=row.value.status.value,value_language=row.value.language,value_fallback_step=row.value.fallback_step)]
         for claim in row.claims:
-            lines.append(f"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}")
+            lines.append(self.shell.ui("field.declared_value_value_value_value_value_sha_256_value").format(claim_field=claim.field,claim_raw=claim.raw,origin_ref_record_id=claim.origin_ref.record_id,file_ref_path=claim.file_ref.path,claim_line=claim.line,fingerprint_digest=claim.file_ref.fingerprint.digest))
         for entry in row.value.entries:
-            lines.extend((f"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}",entry.text))
+            lines.extend((self.shell.ui("field.value_value_occurrence_value_sha_256_value").format(file_ref_path=entry.file_ref.path,entry_span=entry.span,entry_occurrence=entry.occurrence,fingerprint_digest=entry.fingerprint.digest),entry.text))
         self.text_detail.setPlainText("\n".join(lines))

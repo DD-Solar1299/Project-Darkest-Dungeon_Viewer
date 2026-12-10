@@ -53,9 +53,13 @@ class WorkspaceProjectPanel(QWidget):
             Op.UNDO:("Undo","Undo"),Op.REDO:("Redo","Redo"),Op.VALIDATE:("프로젝트 검증","Validate project")}
         for op,b in self.buttons.items():
             b.setText(self.t(*labels[op]))
-        self.input.setPlaceholderText(self.t("정확한 토큰 원문 (JSON 문자열은 따옴표 포함)","Exact raw token (JSON strings include quotes)"))
-        self.targets.setAccessibleName(self.t("프로젝트 복사 파일","Project copied file"))
-        self.tokens.setAccessibleName(self.t("편집 가능한 값 토큰","Editable value token"))
+        self.input.setPlaceholderText(self.shell.ui("hint.exact_raw_token_json_strings_include_quotes"))
+        self.targets.setAccessibleName(self.shell.ui("hint.project_copied_file"))
+        self.tokens.setAccessibleName(self.shell.ui("hint.editable_value_token"))
+        if self.targets.count() and self.targets.itemData(0) is None:
+            old=self.targets.blockSignals(True)
+            self.targets.setItemText(0,self.shell.ui("field.select_project_file"))
+            self.targets.blockSignals(old)
         self.render()
 
     def show_route(self,active):
@@ -66,7 +70,7 @@ class WorkspaceProjectPanel(QWidget):
         prev=self.targets.currentData()
         self.targets.blockSignals(True)
         self.targets.clear()
-        self.targets.addItem(self.t("프로젝트 파일 선택","Select project file"),None)
+        self.targets.addItem(self.shell.ui("field.select_project_file"),None)
         # Successful copy result choices first, other draft files remain selectable.
         targets=list(copy_view.targets)
         keys={(t.workspace_id,t.file_id) for t in targets}
