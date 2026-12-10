@@ -398,7 +398,7 @@ class HeroSkinPanel(QWidget):
         self.update_counts()
         if self.observed_language!=self.language():
             self.observed_language=self.language()
-            self.invalidate("Language changed; reload hero")
+            self.invalidate("alpha.skin.language_reload")
         self.update_buttons()
 
     def show_route(self,route):
@@ -406,16 +406,16 @@ class HeroSkinPanel(QWidget):
         self.active=route=="hero.skin"
         if was_active and not self.active:
             self.pack_session.clear()
-            self.present_pack_heroes("Route changed; captured heroes cleared")
+            self.present_pack_heroes("alpha.skin.route_clear")
             self.picker_current=False
-            self.clear_context("Route changed; reload heroes or restore a Workspace configuration")
+            self.clear_context("alpha.skin.route_reload")
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
         self.update_buttons()
 
     def picker_changed(self,*_):
         self.picker_current=False
-        self.clear_context("Hero search changed; reload")
+        self.clear_context("alpha.skin.search_reload")
         self.update_buttons()
 
     def clear_report(self,message):
@@ -467,19 +467,19 @@ class HeroSkinPanel(QWidget):
 
     def invalidate(self,message):
         self.pack_session.clear()
-        self.present_pack_heroes("Context invalidated; captured heroes cleared")
+        self.present_pack_heroes("alpha.skin.context_clear")
         self.picker_current=False
         self.clear_context(message)
 
     def scope_changed(self,*_):
-        self.clear_report("Source scope changed; reload candidates")
+        self.clear_report("alpha.skin.scope_reload")
         self.update_buttons()
 
     def submit(self,command,operation,requested):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.invalidate("Request rejected")
+            self.invalidate("status.request_rejected")
             return
         self.operation=operation
         self.requested=requested
@@ -491,7 +491,7 @@ class HeroSkinPanel(QWidget):
         source=self.hero_source.currentData()
         types=SOURCE_TYPES if source is None else tuple(s for s in SOURCE_TYPES if s.value==source)
         self.picker_current=False
-        self.clear_context("Loading heroes")
+        self.clear_context("alpha.skin.loading_heroes")
         self.submit(ReadCommand(R.VIEW_LIST,query=Query("hero_list",self.language(),text=self.search.text(),page_request=PageRequest(24,cursor)),
             source_types=types),"list",self.conditions())
 
@@ -502,9 +502,9 @@ class HeroSkinPanel(QWidget):
 
     def open_exact(self,ref,revision,names=()):
         if not self.active or self.task_id is not None or not self.bridge.accepting or not isinstance(ref,RecordRef) or ref.entity_type!="hero_class" or ref.record_revision is None:return
-        self.clear_context("Checking exact hero")
+        self.clear_context("label.loading_exact_hero")
         if not self.pack_session.accept_revision(revision):
-            self.present_pack_heroes("Index revision changed; captured heroes cleared")
+            self.present_pack_heroes("alpha.skin.index_clear")
         self.hero_ref,self.index_revision=ref,revision
         self.hero_names=tuple(v for v in names if isinstance(v,str) and v.strip())
         self.hero_label.setText(f"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}")
@@ -514,11 +514,11 @@ class HeroSkinPanel(QWidget):
         if not self.active or self.task_id is not None or not self.bridge.accepting or self.hero_ref is None:return
         try:types,sid=self.scope()
         except ValueError:
-            self.invalidate("Source scope unavailable")
+            self.invalidate("alpha.skin.scope_unavailable")
             return
         item=self.candidates.currentItem()
         self.preferred=item.data(Qt.ItemDataRole.UserRole).candidate_id if item is not None else None
-        self.clear_report("Loading")
+        self.clear_report("status.loading")
         self.expected=(self.hero_ref,self.index_revision,types,sid)
         self.submit(ReadCommand(R.HERO_SKINS,record_ref=self.hero_ref,expected_index_revision=self.index_revision,source_types=types,skin_source_id=sid),
             "scan",(self.conditions(),types,sid))
@@ -527,7 +527,7 @@ class HeroSkinPanel(QWidget):
         if event.task.operation_id!=self.task_id:
             # Conservative invalidation: unknown external work could change
             # source registration, index or game language; no stale display.
-            if self.page is not None or self.hero_ref is not None or self.pack_session.inputs:self.invalidate("Other task completed; reload heroes")
+            if self.page is not None or self.hero_ref is not None or self.pack_session.inputs:self.invalidate("alpha.skin.other_task_reload")
             return
         operation=self.operation
         self.task_id=None
@@ -541,12 +541,12 @@ class HeroSkinPanel(QWidget):
             self.update_buttons()
             return
         if not self.active or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
-            self.invalidate(result.errors[0].message_key if result.errors else "Cancelled / unavailable")
+            self.invalidate(result.errors[0].message_key if result.errors else "status.cancelled_unavailable")
             return
         if operation=="list" and self.requested==self.conditions() and isinstance(result.data,Page) and all(isinstance(r,HeroCandidateItem) for r in result.data.items):
             self.page=result.data
             if not self.pack_session.accept_revision(self.page.index_revision):
-                self.present_pack_heroes("Index revision changed; captured heroes cleared")
+                self.present_pack_heroes("alpha.skin.index_clear")
             self.heroes.clear()
             self.hero_name_catalog={}
             self.heroes.addItem(self.shell.ui("field.select_exact_hero"),None)
@@ -565,19 +565,19 @@ class HeroSkinPanel(QWidget):
                 and (result.data.hero_ref,result.data.index_revision)==(ref,revision)
                 and all(row.source.source_type in types and (sid is None or row.source.source_id==sid)
                     and all(c.target_hero==ref and c.source==row.source for c in row.candidates) for row in result.data.sources))
-            if not valid:self.invalidate("Unexpected or stale skin response")
+            if not valid:self.invalidate("alpha.skin.stale_response")
             else:self.present(result.data,types,sid)
-        else:self.invalidate("Unexpected response")
+        else:self.invalidate("label.unexpected_response")
         self.update_buttons()
 
     def present(self,report,types,sid):
         try:dropped=self.selection.accept(report)
         except (ValueError,TypeError):
-            self.invalidate("Ambiguous skin candidate identities")
+            self.invalidate("alpha.skin.ambiguous_candidates")
             return
         if dropped:self.selection_notice=("alpha.skin.changed_selection_removed",dropped)
         if not self.pack_session.accept_report(report):
-            self.present_pack_heroes("Hero or source observation changed; captured heroes cleared")
+            self.present_pack_heroes("alpha.skin.hero_source_clear")
         self.report=report
         self.fx.present(report)
         if types==SOURCE_TYPES and sid is None:
@@ -940,7 +940,7 @@ class HeroSkinPanel(QWidget):
         if not self.pack_add_hero.isEnabled():return
         try:self.pack_session.capture(self.merge_plan.inputs)
         except (ValueError,TypeError):
-            self.present_pack_heroes("Capture rejected; check exact hero, revision and selection")
+            self.present_pack_heroes("alpha.skin.capture_rejected")
             self.refresh_pack_preparation()
             return
         self.present_pack_heroes()
@@ -1121,19 +1121,19 @@ class HeroSkinPanel(QWidget):
             if candidate.portrait_ref is not None and candidate.portrait_ref in files:
                 self.preview_files.setCurrentIndex(files.index(candidate.portrait_ref)+1)
         self.preview_files.blockSignals(False)
-        self.clear_preview_result("No original image loaded" if candidate is not None and candidate.portrait_ref is not None else "Portrait not observed — no substitute image")
+        self.clear_preview_result("alpha.skin.no_original_loaded" if candidate is not None and candidate.portrait_ref is not None else "alpha.skin.no_portrait")
         self.update_buttons()
 
     def preview_file_changed(self,*_):
         self.preview_expected=None
-        self.clear_preview_result("Load selected original asset")
+        self.clear_preview_result("alpha.skin.load_selected_asset")
         self.update_buttons()
 
     def load_preview(self):
         if not self.preview_load.isEnabled():return
         candidate=self.preview_candidate
         file=self.preview_files.currentData()
-        self.clear_preview_result("Loading exact original asset")
+        self.clear_preview_result("alpha.skin.loading_preview")
         self.preview_expected=(self.hero_ref,self.index_revision,candidate.candidate_id,candidate.source,file)
         self.submit(ReadCommand(R.HERO_SKIN_IMAGE,record_ref=self.hero_ref,expected_index_revision=self.index_revision,
             source_types=(candidate.source.source_type,),skin_source_id=candidate.source.source_id,
@@ -1143,13 +1143,13 @@ class HeroSkinPanel(QWidget):
         expected=self.preview_expected
         self.preview_expected=None
         if not self.active or self.report is None or expected is None or self.preview_candidate is None or self.requested!=self.conditions():
-            self.clear_preview_result("Preview cancelled or context changed")
+            self.clear_preview_result("alpha.skin.preview_context_cancel")
             return
         if result.revision is not None and result.revision.index_revision!=self.index_revision:
-            self.invalidate("Preview index revision changed; reload")
+            self.invalidate("alpha.skin.preview_index_reload")
             return
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,SkinPreview):
-            reason=result.errors[0].message_key if result.errors else "Preview cancelled / unavailable"
+            reason=result.errors[0].message_key if result.errors else "alpha.skin.preview_unavailable"
             self.clear_preview_result(reason)
             self.set_message(self.status,reason)
             return
@@ -1158,7 +1158,7 @@ class HeroSkinPanel(QWidget):
             or self.preview_candidate.candidate_id!=p.candidate_id or self.preview_files.currentData()!=p.file
             or p.preview_kind!="ORIGINAL_CANDIDATE" or (p.image is not None and p.image.ref!=p.file)
             or (p.spine is not None and p.spine.skeleton!=p.file)):
-            self.clear_preview_result("Preview response mismatch")
+            self.clear_preview_result("alpha.skin.preview_mismatch")
             return
         self.preview_result=p
         pixmap=preview(p.image,480,300)
@@ -1270,11 +1270,11 @@ class HeroSkinPanel(QWidget):
             return
         self.config_view=view
         if not self.pack_session.accept_revision(view.index_revision):
-            self.present_pack_heroes("Index revision changed; captured heroes cleared")
+            self.present_pack_heroes("alpha.skin.index_clear")
             self.clear_pack_review()
         if self.index_revision is not None and self.index_revision!=view.index_revision:
             self.picker_current=False
-            self.clear_context("Index revision changed; reload hero editor")
+            self.clear_context("alpha.skin.editor_index_reload")
         previous_selected=self.config_targets.currentIndex()>=0
         previous=self.config_targets.currentData()
         self.config_targets.blockSignals(True)
@@ -1304,7 +1304,7 @@ class HeroSkinPanel(QWidget):
             if view.restored.draft is not None:
                 self.pack_session.inputs=tuple(h.inputs for h in view.restored.draft.heroes)
                 self.pack_name.setText(view.config.pack_name)
-                self.present_pack_heroes("Restored requests only; fresh validation required")
+                self.present_pack_heroes("alpha.skin.restored_requests_only")
                 self.refresh_pack_preparation()
             else:lines.append("Historical review only; current pack requests retained")
         if view.status=="VOLATILE_DRAFT_UPDATED" or (view.restored is not None and view.restored.draft is not None):

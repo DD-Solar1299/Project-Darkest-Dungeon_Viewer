@@ -83,7 +83,7 @@ class HeroListPanel(QWidget):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
         order_keys={"name":"label.name","data_id":"common.data_id","hp":"label.raw_hp","dmg":"label.raw_mean_dmg","protection":"label.raw_prot","dodge":"label.raw_dodge","crit":"label.raw_crit","spd":"label.spd_unknown","acc":"label.acc_unknown","virtue":"label.virtue_unknown","trinkets":"label.trinkets_unknown","buffs":"label.buffs_unknown","debuffs":"label.debuffs_unknown","dialogues":"label.dialogues_unknown","skins":"label.skins_unknown"}
-        for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((self.shell.ui({"BASE_GAME":"label.base_game","LOCAL_MOD":"label.local_mods","STEAM_MOD":"label.steam_workshop_mods","USER_CUSTOM":"label.user_custom_mods"}[s.value]),s) for s in SOURCE_TYPES)]),
+        for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((self.shell.ui({"base_game":"label.base_game","local_mod":"label.local_mods","steam_mod":"label.steam_workshop_mods","user_custom":"label.user_custom_mods"}[s.value]),s) for s in SOURCE_TYPES)]),
                               (self.order,[(self.shell.ui(order_keys[key])+arrow,prefix+key) for key,ko,en in (
                                   ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
                                   ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
