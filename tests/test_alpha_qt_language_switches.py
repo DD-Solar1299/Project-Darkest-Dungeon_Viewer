@@ -148,3 +148,73 @@ def test_alpha_dynamic_context_and_child_widgets_all_languages():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_shared_mechanic_report_all_languages():
+    from types import SimpleNamespace as N
+    from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
+    from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+
+    field=N(name="amount",values=(N(raw="12.50"),),line=42)
+    record=N(data_id="mode_fixture",record_id="record-mode-1")
+    report=N(discovery_status="PARTIAL",selected_mode=record,actual_state_status="UNKNOWN",
+        state_application_status="BLOCKED",resource_stage_status="UNKNOWN",
+        evidence=(N(kind="MODE",status="OBSERVED",file_ref=N(path="heroes/test.info.darkest"),
+            node=N(line=41,fields=(field,)),ref=record),),
+        mode_options=(N(ref=record,authored_raid_default=False),),
+        skill_conditions=(N(skill_id="skill_fixture",level=2,status="OBSERVED",
+            file_ref=N(path="heroes/test.info.darkest"),line=42,ref=record,fields=(field,)),))
+    for language in LANGUAGE_IDS:
+        ui=lambda key:ui_text(language,key)
+        lines=mechanic_lines(report,ui)
+        assert lines[0]==ui("label.discovery_value").format(report_discovery_status="PARTIAL")
+        assert lines[1]==ui("label.virtual_mode_value").format(selected_mode_data_id="mode_fixture")
+        assert lines[3]==ui("label.application_value").format(report_state_application_status="BLOCKED")
+        assert lines[5]==ui("label.no_verified_game_transitions_final_stat_calculation_or_combat_availabi")
+        assert "heroes/test.info.darkest:41" in lines[6] and "record-mode-1" in lines[6]
+        assert lines[7]==ui("label.value_value_line_value").format(field_name="amount",value_1="12.50",field_line=42)
+        assert "skill_fixture" in lines[9] and "heroes/test.info.darkest:42" in lines[9]
+        assert lines[10]==lines[7]
+    assert mechanic_lines(None)==["ANALYSIS_UNAVAILABLE"]
+
+
+def test_alpha_saved_build_report_relabels_without_rechecking_or_losing_evidence():
+    from types import SimpleNamespace as N
+    from dd_viewer.bootstrap import create_read_session,create_diagnostics,READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"favorites","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"))
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        library=window.hero_build_panel.library
+        ref=N(entity_type="hero",data_id="hero_fixture",source_id="source-1",record_id="record-1",record_revision=3)
+        issue=N(ref=ref,reason="EXACT_REF_MISSING")
+        selection=N(generation=7,resolve_level=2,direct_mode=False)
+        record=N(build_id="build-fixture",revision=4,storage_status="SESSION_ONLY",
+            draft=N(dependency_status="UNRESOLVED",selection=selection,observed_index_revision=5,
+                references=(ref,),issues=(issue,)))
+        check=N(index_revision=6,issues=(issue,))
+        library.library=N(records=(record,))
+        library.records.blockSignals(True)
+        library.records.addItem("fixture",record.build_id)
+        library.records.setCurrentIndex(library.records.findData(record.build_id))
+        library.records.blockSignals(False)
+        library.check_target=record
+        library.checked=check
+        for value,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(value))
+            app.processEvents()
+            # Initial selection can already match the requested language.
+            library.translate()
+            report=library.details.toPlainText()
+            assert ui_text(value,"field.build_value_revision_value_input_generation_value").format(record_build_id="build-fixture",record_revision=4,selection_generation=7).strip() in report
+            assert ui_text(value,"label.unresolved_all_saved_refs_retained") in report
+            assert "hero_fixture" in report and "record-1" in report and "EXACT_REF_MISSING" in report
+            assert library.checked is check and library.check_target is record
+            assert library.records.currentData()==record.build_id
+            assert window.applied_settings.game_language=="koreana"
+    finally:
+        window.close()
+        assert bridge.shutdown()
