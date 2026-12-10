@@ -248,10 +248,13 @@ class HeroCodexPanel(QWidget):
         self.update_buttons()
 
     def show_route(self,route):
+        was_active=self.active
         self.active=route=="hero.codex"
         self.setVisible(self.active)
         if not self.active and self.task_id is not None:self.bridge.cancel(self.task_id)
-        if self.active:
+        # Shell retranslation calls show_route for the already active route.
+        # Refresh on entry, not when only the UI language changes.
+        if self.active and not was_active:
             self.refresh_comic()
             self.refresh_registered()
         self.update_buttons()
