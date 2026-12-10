@@ -264,7 +264,7 @@ class HeroBuildPanel(QWidget):
         for widget,key in ((self.add_skill,"action.add_selected_skill"),(self.remove_skill,"action.remove_selected"),(self.additional_skills_label,"label.additional_skills"),(self.direct,"label.direct_input_mode_not_calculated"),(self.clear_direct,"action.clear_direct_inputs_normal_mode"),(self.mod_load,"action.load_candidates"),(self.mod_next,"action.next"),(self.mod_add,"action.select_for_preview"),(self.mod_remove,"action.remove_selected"),(self.mod_open,"action.inspect_exact_candidate_relation"),(self.upgrade_open,"action.read_exact_tree_requirement"),(self.description_hover,"label.hover_description"),(self.description_click,"label.detailed_description"),(self.description_pin,"label.pin_description"),(self.compare,"action.compare_current_definitions"),(self.send_viewer,"action.send_applied_snapshot_to_viewer")):
             widget.setText(ui(key))
         self.resolve_level.setPrefix(ui("label.resolve"))
-        for kind,key in (("trinket","menu.codex.trinket"),("quirk","menu.codex.quirk"),("disease","menu.codex.disease"),("effect","menu.codex.effect"),("buff","menu.codex.buff")):
+        for kind,key in (("trinket","menu.codex.trinket"),("trinket_set","alpha.report.trinket_set"),("quirk","menu.codex.quirk"),("disease","menu.codex.disease"),("effect","menu.codex.effect"),("buff","menu.codex.buff")):
             relabel_choice(self.mod_kind,kind,ui(key))
         key,values=self.compare_note_spec
         self.set_compare_note(key,**values)

@@ -54,7 +54,6 @@ class HeroSkinPanel(QWidget):
         self.integrity_inspection=None
         self.reference_inspection=None
         self.merge_intents=()
-        self.merge_notice=""
         self.source_catalog={}
         self.preferred=None
         self.hero_names=()
@@ -188,6 +187,7 @@ class HeroSkinPanel(QWidget):
         self.plan_info.setReadOnly(True)
         self.preview_tabs.addTab(self.plan_info,self.shell.ui("alpha.skin.tab_merge_plan"))
         self.config_view=None
+        self.config_report_context=None
         self.config_preview=None
         self.config_preview_binding=None
         self.config_request_binding=None
@@ -210,7 +210,7 @@ class HeroSkinPanel(QWidget):
         self.config_info.setReadOnly(True)
         config_layout.addWidget(self.config_info)
         self.preview_tabs.addTab(config_tab,self.shell.ui("alpha.skin.tab_configuration"))
-        self.config_info.setPlainText("Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.")
+        self.report_notice(self.config_info,"alpha.report.config_initial")
         self.config_list.clicked.connect(lambda:self.submit_config("LIST"))
         self.config_save.clicked.connect(lambda:self.submit_config("PREVIEW_SAVE"))
         self.config_apply.clicked.connect(lambda:self.submit_config("APPLY_SAVE"))
@@ -374,6 +374,7 @@ class HeroSkinPanel(QWidget):
         if self.merge_review is not None:self.render_merge_review()
         if all(x is not None for x in (self.merge_plan,self.destination_inspection,self.integrity_inspection,self.reference_inspection)):self.render_merge_plan()
         if self.preview_result is not None:self.render_original_preview(self.preview_result)
+        if self.config_report_context is not None:self.render_config_report(*self.config_report_context)
         if all(x is not None for x in (self.pack_preparation,self.file_plan_review,self.metadata_review,self.artifact_preview)):
             self.present_pack_review()
         for inp in self.pack_session.inputs:
@@ -458,7 +459,7 @@ class HeroSkinPanel(QWidget):
         self.reference_inspection=None
         self.clear_pack_review()
         self.clear_report_text(self.plan_info)
-        self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
+        self.merge_notice_spec=("alpha.report.review_cleared",{}) if self.merge_intents else None
         self.merge_intents=()
         self.clear_report_text(self.merge_review_info)
         self.force_ack.setChecked(False)
@@ -838,10 +839,10 @@ class HeroSkinPanel(QWidget):
             elif mode=="RESTORE":intent=None
             else:raise ValueError("unsupported request")
         except (ValueError,TypeError):
-            self.merge_notice="Request rejected; exact slot files and explicit risk confirmation required"
+            self.merge_notice_spec=("alpha.report.review_rejected",{})
         else:
             self.merge_intents=previous+((intent,) if intent is not None else ())
-            self.merge_notice="Session review intent recorded; no files or selection changed"
+            self.merge_notice_spec=("alpha.report.review_recorded",{})
         self.update_merge_review()
         self.update_buttons()
 
@@ -860,7 +861,7 @@ class HeroSkinPanel(QWidget):
         if self.report is None:return
         try:
             self.merge_intents,dropped=reconcile_intents(self.report,self.selection.selected_candidates,self.merge_intents)
-            if dropped:self.merge_notice=f"{len(dropped)} stale review request(s) cleared; reconfirm"
+            if dropped:self.merge_notice_spec=("alpha.report.review_stale",{"count":len(dropped)})
             result=review_merge(self.report,self.selection.selected_candidates,self.merge_intents,preview=self.preview_result)
         except (ValueError,TypeError):
             self.report_notice(self.merge_review_info,"alpha.report.review_unavailable")
@@ -873,7 +874,10 @@ class HeroSkinPanel(QWidget):
         result=self.merge_review
         ui=self.shell.ui
         lines=[ui("alpha.skin.selected")+f" {len(result.selected)} | "+ui("alpha.pack.considered")+f" {len(result.considered)} | "+ui("alpha.report.excluded")+f" {len(result.selected)-len(result.considered)}",
-            ui("alpha.report.session_review"),self.merge_notice]
+            ui("alpha.report.session_review")]
+        if self.merge_notice_spec is not None:
+            key,values=self.merge_notice_spec
+            lines.append(ui(key).format(**values))
         for r in result.rows[:200]:
             lines.append(f"{r.candidate.relative_folder} | {r.candidate.source.source_id} | {r.candidate.candidate_id} | {r.intent} | {r.classification} | {r.review_status} | {r.merge_status}")
             lines.append("  "+" / ".join(r.reasons))
@@ -1294,7 +1298,8 @@ class HeroSkinPanel(QWidget):
             elif op=="LOAD":intent=SkinPlanIntent(op,target=row,confirmed=True)
             else:intent=SkinPlanIntent(op)
         except (ValueError,TypeError):
-            self.config_info.setPlainText("Invalid configuration request; no change")
+            self.config_report_context=None
+            self.report_notice(self.config_info,"alpha.report.config_invalid")
             return
         self.config_request_binding=self.config_binding()
         self.config_preview=None
@@ -1309,13 +1314,15 @@ class HeroSkinPanel(QWidget):
         self.config_preview_binding=None
         if not self.active or binding is None or binding!=self.config_binding():
             self.config_view=None
-            self.config_info.setPlainText("Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.")
+            self.config_report_context=None
+            self.report_notice(self.config_info,"alpha.report.config_changed")
             return
         if result.status is not ResultStatus.OK or not isinstance(result.data,SkinPlanView):
             self.config_view=None
             # Only use structured diagnostic keys, never paths or raw exceptions.
             keys=", ".join(e.message_key for e in result.errors)
-            self.config_info.setPlainText(f"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.")
+            self.config_report_context=None
+            self.report_notice(self.config_info,"alpha.report.config_response",status=result.status.value,keys=keys or "UNAVAILABLE")
             return
         view=result.data
         request=self.requested
@@ -1324,7 +1331,8 @@ class HeroSkinPanel(QWidget):
                 or (request.operation=="APPLY_SAVE" and (view.status!="VOLATILE_DRAFT_UPDATED" or view.selected not in view.rows))
                 or (request.operation=="LOAD" and (view.selected!=request.target or view.restored is None))):
             self.config_view=None
-            self.config_info.setPlainText("Unexpected configuration result; list and review again.")
+            self.config_report_context=None
+            self.report_notice(self.config_info,"alpha.report.config_unexpected")
             return
         self.config_view=view
         if not self.pack_session.accept_revision(view.index_revision):
@@ -1350,29 +1358,33 @@ class HeroSkinPanel(QWidget):
         self.config_targets.blockSignals(False)
         self.config_preview=view.preview_id
         self.config_preview_binding=self.config_binding() if view.preview_id is not None and idx>=0 else None
-        lines=[view.status,"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.",
-            f"Configuration format: v{view.config.schema_version}" if view.config else "Configuration format: v1"]
-        if view.config is not None:
-            lines.append(f"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes")
-            if view.status=="SAVE_PREVIEW_ONLY" and isinstance(request.target,SkinPlanWorkspaceRow):
-                lines.append(f"Attach configuration to {request.target.workspace_id} | g{request.target.generation} | {request.target.original_copy_count} existing original copies preserved")
-        if view.restored is not None:
-            lines.extend(f"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}" for f in view.restored.review.findings)
-            lines.extend(view.restored.blockers)
-            if view.restored.draft is not None:
-                self.pack_session.inputs=tuple(h.inputs for h in view.restored.draft.heroes)
-                self.pack_name.setText(view.config.pack_name)
-                self.present_pack_heroes("alpha.skin.restored_requests_only")
-                self.refresh_pack_preparation()
-            else:lines.append("Historical review only; current pack requests retained")
+        if view.restored is not None and view.restored.draft is not None:
+            self.pack_session.inputs=tuple(h.inputs for h in view.restored.draft.heroes)
+            self.pack_name.setText(view.config.pack_name)
+            self.present_pack_heroes("alpha.skin.restored_requests_only")
+            self.refresh_pack_preparation()
         if view.status=="VOLATILE_DRAFT_UPDATED" or (view.restored is not None and view.restored.draft is not None):
             self.config_baseline=view.config
             self.config_baseline_row=view.selected
-        if idx<0:lines.append("Previous target changed or disappeared; explicitly select a current row.")
-        if self.file_plan_review is not None and self.file_plan_review.decisions:
-            lines.append("File operation requests are session-only and not included in configuration v1.")
-        self.config_info.setPlainText("\n".join(lines))
+        self.config_report_context=(view,request,idx<0,bool(self.file_plan_review is not None and self.file_plan_review.decisions))
+        self.render_config_report(*self.config_report_context)
         self.update_config_buttons()
+
+    def render_config_report(self,view,request,target_missing,has_decisions):
+        ui=self.shell.ui
+        lines=[view.status,ui("alpha.report.config_volatile"),
+            ui("alpha.report.config_format").format(version=view.config.schema_version if view.config else 1)]
+        if view.config is not None:
+            lines.append(ui("alpha.report.config_plan").format(id=view.config.plan_id,name=view.config.pack_name,count=len(view.config.heroes)))
+            if view.status=="SAVE_PREVIEW_ONLY" and isinstance(request.target,SkinPlanWorkspaceRow):
+                lines.append(ui("alpha.report.config_attach").format(workspace_id=request.target.workspace_id,generation=request.target.generation,count=request.target.original_copy_count))
+        if view.restored is not None:
+            lines.extend(f"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}" for f in view.restored.review.findings)
+            lines.extend(view.restored.blockers)
+            if view.restored.draft is None:lines.append(ui("alpha.report.config_historical"))
+        if target_missing:lines.append(ui("alpha.report.config_target_missing"))
+        if has_decisions:lines.append(ui("alpha.report.config_session_requests"))
+        self.report_text(self.config_info,lines)
 
     def update_buttons(self,*_):
         ready=self.active and self.task_id is None and self.bridge.accepting

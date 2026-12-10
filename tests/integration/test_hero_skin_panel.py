@@ -114,8 +114,8 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert shell.ui("alpha.pack.manifest_preview")+" | UNAVAILABLE" in panel.pack_info.toPlainText()
         assert shell.ui("alpha.pack.prior_comparison") in panel.pack_info.toPlainText()
         assert shell.ui("alpha.pack.actual_operations") in panel.pack_info.toPlainText()
-        assert panel.config_info.isReadOnly() and "Save / Restore unavailable" in panel.config_info.toPlainText()
-        assert "verified Workspace receipt and pointer" in panel.config_info.toPlainText()
+        assert panel.config_info.isReadOnly() and shell.ui("alpha.report.config_initial") in panel.config_info.toPlainText()
+        assert not panel.build_pack.isEnabled()
         assert panel.merge_plan.review.selected==() and len(panel.merge_plan.fx.priority_result.selection.enabled)==1
         assert not panel.merge_plan.staging_allowed
         assert panel.destination_inspection is not None and not panel.destination_inspection.export_allowed
@@ -165,6 +165,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
             assert all(a is b for a,b in zip(merge_state,(panel.merge_plan,panel.destination_inspection,panel.integrity_inspection,panel.reference_inspection,panel.merge_review,panel.resource_inspection)))
             assert shell.ui("alpha.report.no_live_probe") in panel.plan_info.toPlainText()
             assert shell.ui("alpha.report.potential_only") in panel.resource_info.toPlainText()
+            assert shell.ui("alpha.report.config_initial") in panel.config_info.toPlainText()
             assert "WORKSPACE_CONFIGURATION_UNBOUND" in panel.pack_info.toPlainText()
             assert not fx.runtime.isEnabled() and not panel.palette.assign.isEnabled() and not panel.merge.isEnabled()
         shell.lang.setCurrentIndex(shell.lang.findData(language))
