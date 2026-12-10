@@ -240,3 +240,24 @@ def test_alpha_declaration_report_all_languages():
         assert ui("alpha.declaration.json_spelling") in text
         assert all(raw in text for raw in ("effect_fixture","record-1","effects/test.effects.darkest","abc123","12.50","RAW_OBSERVED","buff_fixture","RESOLVED"))
     assert declaration_text(N(description=None))==""
+
+
+def test_alpha_state_label_retranslation_preserves_observed_state():
+    from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay
+    from dd_viewer.shared.contracts.result import ResultStatus
+    from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+    app=QApplication.instance() or QApplication([])
+    current=["en"]
+    ui=lambda key:ui_text(current[0],key)
+    label=ViewStateLabel(ui=ui)
+    state=Presentation(DataState.PARTIAL,permission=PermissionDisplay.READ_ONLY,result_status=ResultStatus.PARTIAL,index_revision=7)
+    label.present(state,lambda ko,en:en,detail="exact_record_id")
+    for language in LANGUAGE_IDS:
+        current[0]=language
+        label.translate_current()
+        assert label.presentation is state
+        assert ui("display.state.partial") in label.text()
+        assert ui("label.permission")+": READ ONLY" in label.text()
+        assert ui("field.index_revision_value").format(presentation_index_revision=7) in label.text()
+        assert "exact_record_id" in label.text()
+    label.close()

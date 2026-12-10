@@ -91,7 +91,7 @@ class HeroSkinPanel(QWidget):
         row=QHBoxLayout()
         self.scan_scope=QComboBox()
         self.scan_scope.addItem(self.shell.ui("alpha.skin.all_registered_sources"),("all",None))
-        for kind in SOURCE_TYPES:self.scan_scope.addItem(kind.value,("type",kind.value))
+        for kind in SOURCE_TYPES:self.scan_scope.addItem(self.source_type_text(kind.value),("type",kind.value))
         self.scan=QPushButton()
         self.cancel=QPushButton()
         for w in (self.scan_scope,self.scan,self.cancel):row.addWidget(w)
@@ -349,6 +349,9 @@ class HeroSkinPanel(QWidget):
         self._report_messages.pop(widget,None)
         widget.clear()
 
+    def source_type_text(self,value):
+        return self.shell.ui({"base_game":"label.base_game","local_mod":"label.local_mods","steam_mod":"label.steam_workshop_mods","user_custom":"label.user_custom_mods"}.get(value,value))
+
     def source_row_text(self,source):
         return f"{source.source_type.value} | {source.mod_id or self.shell.ui('alpha.skin.id_unavailable')} | {source.source_id}"
 
@@ -379,16 +382,22 @@ class HeroSkinPanel(QWidget):
             self.present_pack_review()
         for inp in self.pack_session.inputs:
             relabel_choice(self.pack_heroes,inp.report.hero_ref.record_id,self.pack_row_text(inp))
-        for combo in (self.config_targets,self.filter_source):
+        for kind in SOURCE_TYPES:relabel_choice(self.hero_source,kind.value,self.source_type_text(kind.value))
+        for combo in (self.config_targets,self.filter_source,self.scan_scope):
             previous=combo.blockSignals(True)
             try:
                 for i in range(combo.count()):
                     row=combo.itemData(i)
                     if combo is self.config_targets and isinstance(row,(SkinPlanRow,SkinPlanWorkspaceRow)):
                         combo.setItemText(i,self.config_row_text(row))
-                    elif combo is self.filter_source and isinstance(row,str) and row.startswith("source:"):
-                        source=self.source_catalog.get(row[7:])
-                        if source is not None:combo.setItemText(i,self.source_row_text(source))
+                    elif combo is self.filter_source and isinstance(row,str):
+                        if row.startswith("type:"):combo.setItemText(i,self.source_type_text(row[5:]))
+                        elif row.startswith("source:"):
+                            source=next((r.source for r in self.report.sources if str(r.source.source_id)==row[7:]),None) if self.report is not None else None
+                            if source is not None:combo.setItemText(i,self.source_row_text(source))
+                    elif combo is self.scan_scope and isinstance(row,(tuple,list)) and len(row)==2:
+                        if row[0]=="type":combo.setItemText(i,self.source_type_text(row[1]))
+                        elif row[0]=="source" and row[1] in self.source_catalog:combo.setItemText(i,self.source_row_text(self.source_catalog[row[1]]))
             finally:combo.blockSignals(previous)
         for widget,(key,values) in tuple(self._localized_messages.items()):
             self.set_message(widget,key,**values)
@@ -423,6 +432,7 @@ class HeroSkinPanel(QWidget):
         self.select_visible.setText(self.shell.ui("alpha.skin.select_results"))
         self.deselect_visible.setText(self.shell.ui("alpha.skin.deselect_results"))
         self.clear_selection.setText(self.shell.ui("alpha.skin.clear_selection"))
+        self.render_source_status()
         self.update_counts()
         if self.observed_language!=self.language():
             self.observed_language=self.language()
@@ -614,18 +624,16 @@ class HeroSkinPanel(QWidget):
             for row in report.sources:
                 source=row.source
                 self.source_catalog[str(source.source_id)]=source
-                label=f"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}"
+                label=self.source_row_text(source)
                 self.scan_scope.addItem(label,("source",str(source.source_id)))
             self.scan_scope.blockSignals(False)
         self.set_message(self.status,"alpha.skin.scan_summary",count=len(report.candidates),coverage=report.coverage,default_id=report.default_skin_id or "UNKNOWN",reason=report.default_reason)
-        self.source_status.setPlainText("\n".join(
-            f"{row.source.source_type.value} | {row.source.mod_id or 'ID unavailable'} | {row.source.source_id} | r{row.source.source_revision} | {row.inventory_status} | {len(row.candidates)} candidates\n"
-            +" / ".join(row.diagnostics) for row in report.sources))
+        self.render_source_status()
         previous=self.filter_source.currentData()
         self.filter_source.blockSignals(True)
         self.filter_source.clear()
         self.filter_source.addItem(self.shell.ui("alpha.skin.all_scanned_sources"),"")
-        for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,"type:"+kind.value)
+        for kind in SOURCE_TYPES:self.filter_source.addItem(self.source_type_text(kind.value),"type:"+kind.value)
         for row in report.sources:
             source=row.source
             self.filter_source.addItem(self.source_row_text(source),"source:"+str(source.source_id))
@@ -633,6 +641,11 @@ class HeroSkinPanel(QWidget):
         self.filter_source.setCurrentIndex(max(0,idx))
         self.filter_source.blockSignals(False)
         self.render_candidates()
+
+    def render_source_status(self):
+        if self.report is None:return
+        ui=self.shell.ui
+        self.source_status.setPlainText("\n".join(self.source_row_text(row.source)+f" | r{row.source.source_revision} | {row.inventory_status} | "+ui("label.candidates")+str(len(row.candidates))+"\n"+" / ".join(row.diagnostics) for row in self.report.sources))
 
     def list_filters(self):
         source=self.filter_source.currentData() or ""
