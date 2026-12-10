@@ -87,7 +87,16 @@
       "alpha.skin.claim_rejected": "Request rejected: current claim or reason is not eligible. Previous review retained.",
       "alpha.skin.review_updated": "Review request updated; no files changed.",
       "alpha.skin.png_decode_rejected": "PNG decode rejected",
-      "alpha.skin.preview_status": "Original asset preview | {status}"
+      "alpha.skin.preview_status": "Original asset preview | {status}",
+      "alpha.skin.id_unavailable": "ID unavailable",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | skins {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Captured heroes: {count}; to include current editor changes, use Add / update.",
+      "alpha.skin.config_dirty_summary": "Changes since volatile configuration: {dirty} | Durable save: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "file operation requests are not included in v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schema {schema} | {status}",
+      "alpha.skin.attach_workspace": "Attach to existing Workspace | {workspace_id} | g{generation} | original copies: {count}",
+      "alpha.skin.previous_selection_cleared": "Previous selections cleared: {count}; hero or inventory context invalidated.",
+      "alpha.skin.changed_selection_removed": "Changed or missing selections removed: {count}; review required."
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -174,7 +183,16 @@
       "alpha.skin.claim_rejected": "요청 거부: 현재 주장 또는 사유가 조건을 충족하지 않음. 이전 검토 유지.",
       "alpha.skin.review_updated": "검토 요청 갱신됨 · 변경된 파일 없음.",
       "alpha.skin.png_decode_rejected": "PNG 디코딩 거부됨",
-      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}"
+      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}",
+      "alpha.skin.id_unavailable": "ID 확인 불가",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | 스킨 {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "수집된 영웅: {count}명. 현재 편집 내용을 포함하려면 추가 / 갱신을 실행하세요.",
+      "alpha.skin.config_dirty_summary": "메모리 구성 이후 변경 여부: {dirty} | 영속 저장: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "파일 작업 요청은 v1에 포함되지 않음",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 스키마 {schema} | {status}",
+      "alpha.skin.attach_workspace": "기존 작업 공간에 연결 | {workspace_id} | g{generation} | 원본 복사본: {count}개",
+      "alpha.skin.previous_selection_cleared": "이전 선택 {count}개 해제: 영웅 또는 인벤토리 컨텍스트가 무효화됨.",
+      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요."
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -261,7 +279,16 @@
       "alpha.skin.claim_rejected": "要求を拒否: 現在の主張または理由が条件を満たさない。前回の確認結果を保持。",
       "alpha.skin.review_updated": "確認要求を更新済み。ファイルの変更なし。",
       "alpha.skin.png_decode_rejected": "PNGのデコードを拒否",
-      "alpha.skin.preview_status": "元リソースのプレビュー | {status}"
+      "alpha.skin.preview_status": "元リソースのプレビュー | {status}",
+      "alpha.skin.id_unavailable": "ID 取得不可",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | スキン {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "収集済みヒーロー: {count} 人。現在の編集内容を含めるには追加 / 更新を実行してください。",
+      "alpha.skin.config_dirty_summary": "一時構成からの変更: {dirty} | 永続保存: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "ファイル操作リクエストは v1 に含まれません",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | スキーマ {schema} | {status}",
+      "alpha.skin.attach_workspace": "既存のワークスペースに関連付け | {workspace_id} | g{generation} | 元データのコピー: {count}",
+      "alpha.skin.previous_selection_cleared": "以前の選択 {count} 件を解除: ヒーローまたはインベントリのコンテキストが無効になりました。",
+      "alpha.skin.changed_selection_removed": "変更または欠落した選択 {count} 件を削除: 確認が必要です。"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -348,7 +375,16 @@
       "alpha.skin.claim_rejected": "请求被拒绝：当前声明或原因不符合条件。保留上次审查。",
       "alpha.skin.review_updated": "审查请求已更新，未更改任何文件。",
       "alpha.skin.png_decode_rejected": "PNG 解码被拒绝",
-      "alpha.skin.preview_status": "原始资源预览 | {status}"
+      "alpha.skin.preview_status": "原始资源预览 | {status}",
+      "alpha.skin.id_unavailable": "ID 不可用",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | 皮肤 {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "已收集英雄：{count}；要纳入当前编辑内容，请使用添加 / 更新。",
+      "alpha.skin.config_dirty_summary": "临时配置后的更改：{dirty} | 持久保存：NOT_RUN",
+      "alpha.skin.config_requests_not_included": "v1 不包含文件操作请求",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 架构 {schema} | {status}",
+      "alpha.skin.attach_workspace": "关联到现有工作区 | {workspace_id} | g{generation} | 原始副本：{count}",
+      "alpha.skin.previous_selection_cleared": "已清除之前的选择：{count}；英雄或资源清单上下文已失效。",
+      "alpha.skin.changed_selection_removed": "已移除发生更改或缺失的选择：{count}；需要复核。"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -435,7 +471,16 @@
       "alpha.skin.claim_rejected": "請求遭拒：目前聲明或原因不符合條件。保留先前審查。",
       "alpha.skin.review_updated": "審查請求已更新，未變更任何檔案。",
       "alpha.skin.png_decode_rejected": "PNG 解碼遭拒",
-      "alpha.skin.preview_status": "原始資源預覽 | {status}"
+      "alpha.skin.preview_status": "原始資源預覽 | {status}",
+      "alpha.skin.id_unavailable": "ID 無法取得",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | 造型 {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "已收集英雄：{count}；若要納入目前編輯內容，請使用新增 / 更新。",
+      "alpha.skin.config_dirty_summary": "暫存設定後的變更：{dirty} | 持久儲存：NOT_RUN",
+      "alpha.skin.config_requests_not_included": "v1 不包含檔案操作請求",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 結構描述 {schema} | {status}",
+      "alpha.skin.attach_workspace": "連結至現有工作區 | {workspace_id} | g{generation} | 原始副本：{count}",
+      "alpha.skin.previous_selection_cleared": "已清除先前的選擇：{count}；英雄或資源清單情境已失效。",
+      "alpha.skin.changed_selection_removed": "已移除變更或缺失的選擇：{count}；需要複核。"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -522,7 +567,16 @@
       "alpha.skin.claim_rejected": "Demande refusée : déclaration ou motif non admissible. Examen précédent conservé.",
       "alpha.skin.review_updated": "Demande d’examen actualisée ; aucun fichier modifié.",
       "alpha.skin.png_decode_rejected": "Décodage PNG refusé",
-      "alpha.skin.preview_status": "Aperçu de la ressource d’origine | {status}"
+      "alpha.skin.preview_status": "Aperçu de la ressource d’origine | {status}",
+      "alpha.skin.id_unavailable": "ID indisponible",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | apparences {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Héros collectés : {count} ; pour inclure les modifications actuelles, utiliser Ajouter / actualiser.",
+      "alpha.skin.config_dirty_summary": "Modifications depuis la configuration temporaire : {dirty} | Enregistrement durable : NOT_RUN",
+      "alpha.skin.config_requests_not_included": "les demandes d’opérations sur les fichiers ne sont pas incluses dans v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schéma {schema} | {status}",
+      "alpha.skin.attach_workspace": "Associer à l’espace de travail existant | {workspace_id} | g{generation} | copies originales : {count}",
+      "alpha.skin.previous_selection_cleared": "Sélections précédentes effacées : {count} ; contexte du héros ou de l’inventaire invalidé.",
+      "alpha.skin.changed_selection_removed": "Sélections modifiées ou manquantes supprimées : {count} ; vérification requise."
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -609,7 +663,16 @@
       "alpha.skin.claim_rejected": "Anforderung abgelehnt: aktuelle Aussage oder Begründung unzulässig. Vorherige Prüfung beibehalten.",
       "alpha.skin.review_updated": "Prüfanforderung aktualisiert; keine Dateien geändert.",
       "alpha.skin.png_decode_rejected": "PNG-Dekodierung abgelehnt",
-      "alpha.skin.preview_status": "Originalressourcenvorschau | {status}"
+      "alpha.skin.preview_status": "Originalressourcenvorschau | {status}",
+      "alpha.skin.id_unavailable": "ID nicht verfügbar",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | Skins {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Erfasste Helden: {count}; aktuelle Änderungen über Hinzufügen / Aktualisieren übernehmen.",
+      "alpha.skin.config_dirty_summary": "Änderungen seit temporärer Konfiguration: {dirty} | Dauerhaftes Speichern: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "Dateioperationsanfragen sind in v1 nicht enthalten",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | Schema {schema} | {status}",
+      "alpha.skin.attach_workspace": "Mit bestehendem Arbeitsbereich verknüpfen | {workspace_id} | g{generation} | Originalkopien: {count}",
+      "alpha.skin.previous_selection_cleared": "Frühere Auswahlen gelöscht: {count}; Helden- oder Inventarkontext ungültig.",
+      "alpha.skin.changed_selection_removed": "Geänderte oder fehlende Auswahlen entfernt: {count}; Prüfung erforderlich."
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -696,7 +759,16 @@
       "alpha.skin.claim_rejected": "Solicitud rechazada: declaración o motivo no admisible. Se conserva la revisión anterior.",
       "alpha.skin.review_updated": "Solicitud de revisión actualizada; no se modificaron archivos.",
       "alpha.skin.png_decode_rejected": "Decodificación PNG rechazada",
-      "alpha.skin.preview_status": "Vista previa del recurso original | {status}"
+      "alpha.skin.preview_status": "Vista previa del recurso original | {status}",
+      "alpha.skin.id_unavailable": "ID no disponible",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | aspectos {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Héroes recopilados: {count}; para incluir los cambios actuales, use Añadir / actualizar.",
+      "alpha.skin.config_dirty_summary": "Cambios desde la configuración temporal: {dirty} | Guardado persistente: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "v1 no incluye solicitudes de operaciones de archivos",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | esquema {schema} | {status}",
+      "alpha.skin.attach_workspace": "Vincular al espacio de trabajo existente | {workspace_id} | g{generation} | copias originales: {count}",
+      "alpha.skin.previous_selection_cleared": "Selecciones anteriores eliminadas: {count}; contexto del héroe o inventario invalidado.",
+      "alpha.skin.changed_selection_removed": "Selecciones modificadas o ausentes eliminadas: {count}; se requiere revisión."
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -783,7 +855,16 @@
       "alpha.skin.claim_rejected": "Richiesta respinta: dichiarazione o motivo non idoneo. Revisione precedente mantenuta.",
       "alpha.skin.review_updated": "Richiesta di revisione aggiornata; nessun file modificato.",
       "alpha.skin.png_decode_rejected": "Decodifica PNG respinta",
-      "alpha.skin.preview_status": "Anteprima risorsa originale | {status}"
+      "alpha.skin.preview_status": "Anteprima risorsa originale | {status}",
+      "alpha.skin.id_unavailable": "ID non disponibile",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | skin {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Eroi raccolti: {count}; per includere le modifiche attuali, usa Aggiungi / aggiorna.",
+      "alpha.skin.config_dirty_summary": "Modifiche dalla configurazione temporanea: {dirty} | Salvataggio persistente: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "le richieste di operazioni sui file non sono incluse in v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schema {schema} | {status}",
+      "alpha.skin.attach_workspace": "Collega all’area di lavoro esistente | {workspace_id} | g{generation} | copie originali: {count}",
+      "alpha.skin.previous_selection_cleared": "Selezioni precedenti rimosse: {count}; contesto eroe o inventario invalidato.",
+      "alpha.skin.changed_selection_removed": "Selezioni modificate o mancanti rimosse: {count}; revisione necessaria."
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -870,7 +951,16 @@
       "alpha.skin.claim_rejected": "Запрос отклонён: текущее заявление или причина не соответствует условиям. Предыдущая проверка сохранена.",
       "alpha.skin.review_updated": "Запрос проверки обновлён; файлы не изменены.",
       "alpha.skin.png_decode_rejected": "Декодирование PNG отклонено",
-      "alpha.skin.preview_status": "Предпросмотр исходного ресурса | {status}"
+      "alpha.skin.preview_status": "Предпросмотр исходного ресурса | {status}",
+      "alpha.skin.id_unavailable": "ID недоступен",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | облики {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Собрано героев: {count}; чтобы включить текущие изменения, используйте добавление / обновление.",
+      "alpha.skin.config_dirty_summary": "Изменения после временной конфигурации: {dirty} | Постоянное сохранение: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "запросы файловых операций не включены в v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | схема {schema} | {status}",
+      "alpha.skin.attach_workspace": "Привязать к существующей рабочей области | {workspace_id} | g{generation} | исходные копии: {count}",
+      "alpha.skin.previous_selection_cleared": "Предыдущий выбор очищен: {count}; контекст героя или инвентаря недействителен.",
+      "alpha.skin.changed_selection_removed": "Изменённые или отсутствующие элементы выбора удалены: {count}; требуется проверка."
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -957,7 +1047,16 @@
       "alpha.skin.claim_rejected": "Żądanie odrzucone: bieżące wskazanie lub uzasadnienie nie spełnia warunków. Poprzedni przegląd zachowano.",
       "alpha.skin.review_updated": "Żądanie przeglądu zaktualizowane; pliki bez zmian.",
       "alpha.skin.png_decode_rejected": "Dekodowanie PNG odrzucone",
-      "alpha.skin.preview_status": "Podgląd oryginalnego zasobu | {status}"
+      "alpha.skin.preview_status": "Podgląd oryginalnego zasobu | {status}",
+      "alpha.skin.id_unavailable": "ID niedostępny",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | skórki {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Zebrani bohaterowie: {count}; aby uwzględnić bieżące zmiany, użyj dodawania / aktualizacji.",
+      "alpha.skin.config_dirty_summary": "Zmiany od konfiguracji tymczasowej: {dirty} | Trwały zapis: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "żądania operacji na plikach nie są uwzględnione w v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schemat {schema} | {status}",
+      "alpha.skin.attach_workspace": "Powiąż z istniejącym obszarem roboczym | {workspace_id} | g{generation} | kopie oryginałów: {count}",
+      "alpha.skin.previous_selection_cleared": "Usunięto poprzednie wybory: {count}; kontekst bohatera lub inwentarza utracił ważność.",
+      "alpha.skin.changed_selection_removed": "Usunięto zmienione lub brakujące wybory: {count}; wymagana weryfikacja."
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -1044,7 +1143,16 @@
       "alpha.skin.claim_rejected": "Požadavek zamítnut: aktuální tvrzení nebo důvod nesplňuje podmínky. Předchozí kontrola zachována.",
       "alpha.skin.review_updated": "Požadavek kontroly aktualizován; soubory beze změn.",
       "alpha.skin.png_decode_rejected": "Dekódování PNG zamítnuto",
-      "alpha.skin.preview_status": "Náhled původního zdroje | {status}"
+      "alpha.skin.preview_status": "Náhled původního zdroje | {status}",
+      "alpha.skin.id_unavailable": "ID není dostupné",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | vzhledy {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Zachycení hrdinové: {count}; aktuální úpravy zahrňte pomocí přidání / aktualizace.",
+      "alpha.skin.config_dirty_summary": "Změny od dočasné konfigurace: {dirty} | Trvalé uložení: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "požadavky na souborové operace nejsou součástí v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schéma {schema} | {status}",
+      "alpha.skin.attach_workspace": "Připojit k existujícímu pracovnímu prostoru | {workspace_id} | g{generation} | kopie originálů: {count}",
+      "alpha.skin.previous_selection_cleared": "Předchozí výběry zrušeny: {count}; kontext hrdiny či inventáře je neplatný.",
+      "alpha.skin.changed_selection_removed": "Změněné či chybějící výběry odstraněny: {count}; nutná kontrola."
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -1131,7 +1239,16 @@
       "alpha.skin.claim_rejected": "Solicitação rejeitada: declaração ou motivo atual não elegível. Revisão anterior preservada.",
       "alpha.skin.review_updated": "Solicitação de revisão atualizada; nenhum arquivo alterado.",
       "alpha.skin.png_decode_rejected": "Decodificação PNG rejeitada",
-      "alpha.skin.preview_status": "Prévia do recurso original | {status}"
+      "alpha.skin.preview_status": "Prévia do recurso original | {status}",
+      "alpha.skin.id_unavailable": "ID indisponível",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | visuais {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "Heróis coletados: {count}; para incluir as alterações atuais, use Adicionar / atualizar.",
+      "alpha.skin.config_dirty_summary": "Alterações desde a configuração temporária: {dirty} | Salvamento persistente: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "solicitações de operações de arquivos não estão incluídas na v1",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | esquema {schema} | {status}",
+      "alpha.skin.attach_workspace": "Vincular à área de trabalho existente | {workspace_id} | g{generation} | cópias originais: {count}",
+      "alpha.skin.previous_selection_cleared": "Seleções anteriores limpas: {count}; contexto do herói ou inventário invalidado.",
+      "alpha.skin.changed_selection_removed": "Seleções alteradas ou ausentes removidas: {count}; revisão necessária."
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -1218,7 +1335,16 @@
       "alpha.skin.claim_rejected": "요청 거부: 현재 주장 또는 사유가 조건을 충족하지 않음. 이전 검토 유지.",
       "alpha.skin.review_updated": "검토 요청 갱신됨 · 변경된 파일 없음.",
       "alpha.skin.png_decode_rejected": "PNG 디코딩 거부됨",
-      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}"
+      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}",
+      "alpha.skin.id_unavailable": "ID 확인 불가",
+      "alpha.skin.pack_hero_row": "{data_id} | {source_id} | {record_id} | 스킨 {skins} | FX {fx}",
+      "alpha.skin.captured_heroes": "수집된 영웅: {count}명. 현재 편집 내용을 포함하려면 추가 / 갱신을 실행하세요.",
+      "alpha.skin.config_dirty_summary": "메모리 구성 이후 변경 여부: {dirty} | 영속 저장: NOT_RUN",
+      "alpha.skin.config_requests_not_included": "파일 작업 요청은 v1에 포함되지 않음",
+      "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 스키마 {schema} | {status}",
+      "alpha.skin.attach_workspace": "기존 Workspace에 연결 | {workspace_id} | g{generation} | 원본 복사본: {count}개",
+      "alpha.skin.previous_selection_cleared": "이전 선택 {count}개 해제: 영웅 또는 인벤토리 컨텍스트가 무효화됨.",
+      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요."
     }
   }
 }

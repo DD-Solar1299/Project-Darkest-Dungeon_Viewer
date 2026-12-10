@@ -232,7 +232,8 @@ class HeroSkinPanel(QWidget):
         self.pack_clear_heroes=QPushButton(self.shell.ui("alpha.skin.clear_heroes"))
         for w in (self.pack_add_hero,self.pack_remove_hero,self.pack_clear_heroes):hero_actions.addWidget(w)
         pack_layout.addLayout(hero_actions)
-        self.pack_hero_notice=QLabel(self.shell.ui("alpha.skin.no_captured_heroes"))
+        self.pack_hero_notice=QLabel()
+        self.set_message(self.pack_hero_notice,"alpha.skin.no_captured_heroes")
         self.pack_hero_notice.setWordWrap(True)
         pack_layout.addWidget(self.pack_hero_notice)
         self.pack_add_hero.clicked.connect(self.capture_pack_hero)
@@ -333,7 +334,34 @@ class HeroSkinPanel(QWidget):
         self._localized_messages.pop(widget,None)
         widget.clear()
 
+    def source_row_text(self,source):
+        return f"{source.source_type.value} | {source.mod_id or self.shell.ui('alpha.skin.id_unavailable')} | {source.source_id}"
+
+    def pack_row_text(self,inp):
+        ref=inp.report.hero_ref
+        return self.shell.ui("alpha.skin.pack_hero_row").format(data_id=ref.data_id,source_id=ref.source_id,record_id=ref.record_id,skins=len(inp.selected),fx=len(inp.fx_selection.enabled_ids))
+
+    def config_row_text(self,row):
+        if isinstance(row,SkinPlanRow):
+            return self.shell.ui("alpha.skin.config_row").format(name=row.name,workspace_id=row.workspace_id,generation=row.generation,schema=row.schema_version,status=row.read_status)
+        if isinstance(row,SkinPlanWorkspaceRow):
+            return self.shell.ui("alpha.skin.attach_workspace").format(workspace_id=row.workspace_id,generation=row.generation,count=row.original_copy_count)
+        return self.shell.ui("alpha.skin.new_volatile_configuration")
+
     def translate(self):
+        for inp in self.pack_session.inputs:
+            relabel_choice(self.pack_heroes,inp.report.hero_ref.record_id,self.pack_row_text(inp))
+        for combo in (self.config_targets,self.filter_source):
+            previous=combo.blockSignals(True)
+            try:
+                for i in range(combo.count()):
+                    row=combo.itemData(i)
+                    if combo is self.config_targets and isinstance(row,(SkinPlanRow,SkinPlanWorkspaceRow)):
+                        combo.setItemText(i,self.config_row_text(row))
+                    elif combo is self.filter_source and isinstance(row,str) and row.startswith("source:"):
+                        source=self.source_catalog.get(row[7:])
+                        if source is not None:combo.setItemText(i,self.source_row_text(source))
+            finally:combo.blockSignals(previous)
         for widget,(key,values) in tuple(self._localized_messages.items()):
             self.set_message(widget,key,**values)
         for widget,key in ((self.exclude_candidate,"alpha.skin.exclude_candidate"),(self.restore_candidate,"alpha.skin.restore_auto_review"),(self.force_candidate,"alpha.skin.request_slot_files"),(self.force_ack,"alpha.skin.slot_only_ack"),(self.config_list,"alpha.skin.list_configs"),(self.config_save,"alpha.skin.preview_config_save"),(self.config_apply,"alpha.skin.apply_memory_draft"),(self.config_load,"alpha.skin.load_recheck_config"),(self.config_confirm,"alpha.skin.confirm_draft_update"),(self.pack_add_hero,"alpha.skin.add_update_hero"),(self.pack_remove_hero,"alpha.skin.remove_hero"),(self.pack_clear_heroes,"alpha.skin.clear_heroes"),(self.pack_copy,"alpha.skin.request_unchanged_copy"),(self.pack_omit,"alpha.skin.request_omission"),(self.pack_reset,"alpha.skin.clear_selected_request"),(self.build_pack,"alpha.skin.build_pack_gated"),(self.pack_name_label,"alpha.skin.pack_name_local"),(self.pack_heroes_label,"alpha.skin.included_heroes"),(self.pack_requests_label,"alpha.skin.file_requests_review")):
@@ -431,7 +459,7 @@ class HeroSkinPanel(QWidget):
         self.hero_names=()
         discarded=len(self.selection.selected_ids)
         self.selection.clear()
-        self.selection_notice=f"{discarded} previous selection(s) cleared: hero or inventory context invalidated" if discarded else ""
+        self.selection_notice=("alpha.skin.previous_selection_cleared",discarded) if discarded else ""
         self.hero_label.clear()
         self.reset_catalog()
         self.clear_report(message)
@@ -547,7 +575,7 @@ class HeroSkinPanel(QWidget):
         except (ValueError,TypeError):
             self.invalidate("Ambiguous skin candidate identities")
             return
-        if dropped:self.selection_notice=f"{dropped} changed or missing selection(s) removed; review required"
+        if dropped:self.selection_notice=("alpha.skin.changed_selection_removed",dropped)
         if not self.pack_session.accept_report(report):
             self.present_pack_heroes("Hero or source observation changed; captured heroes cleared")
         self.report=report
@@ -572,7 +600,7 @@ class HeroSkinPanel(QWidget):
         for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,"type:"+kind.value)
         for row in report.sources:
             source=row.source
-            self.filter_source.addItem(f"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}","source:"+str(source.source_id))
+            self.filter_source.addItem(self.source_row_text(source),"source:"+str(source.source_id))
         idx=self.filter_source.findData(previous)
         self.filter_source.setCurrentIndex(max(0,idx))
         self.filter_source.blockSignals(False)
@@ -620,7 +648,7 @@ class HeroSkinPanel(QWidget):
         ids=self.selection.selected_ids
         visible=sum(c.candidate_id in ids for c in self.visible_candidates)
         self.counts.setText(self.shell.ui("alpha.skin.selection_counts").format(total=total,results=len(self.visible_candidates),selected=len(ids),visible=visible)
-            +(" | "+self.selection_notice if self.selection_notice else ""))
+            +(" | "+self.shell.ui(self.selection_notice[0]).format(count=self.selection_notice[1]) if self.selection_notice else ""))
 
     def selection_ready(self):
         return self.active and self.task_id is None and self.bridge.accepting and self.report is not None and self.selection.report==self.report
@@ -886,12 +914,13 @@ class HeroSkinPanel(QWidget):
         self.pack_heroes.clear()
         for inp in self.pack_session.inputs:
             ref=inp.report.hero_ref
-            self.pack_heroes.addItem(f"{ref.data_id} | {ref.source_id} | {ref.record_id} | skins {len(inp.selected)} | FX {len(inp.fx_selection.enabled_ids)}",ref.record_id)
+            self.pack_heroes.addItem(self.pack_row_text(inp),ref.record_id)
         idx=self.pack_heroes.findData(previous)
         if idx>=0:self.pack_heroes.setCurrentIndex(idx)
         self.pack_heroes.blockSignals(False)
-        self.pack_hero_notice.setText(message or (f"{len(self.pack_session.inputs)} captured hero(s); current editor changes require Add / update."
-            if self.pack_session.inputs else "No captured heroes; current hero preview only."))
+        if message:self.set_message(self.pack_hero_notice,message)
+        elif self.pack_session.inputs:self.set_message(self.pack_hero_notice,"alpha.skin.captured_heroes",count=len(self.pack_session.inputs))
+        else:self.set_message(self.pack_hero_notice,"alpha.skin.no_captured_heroes")
         self.update_pack_hero_buttons()
 
     def update_pack_hero_buttons(self,*_):
@@ -1192,8 +1221,8 @@ class HeroSkinPanel(QWidget):
                 dirty="YES" if config_dirty(current,baseline) else "NO (volatile only)"
             except (ValueError,TypeError):dirty="YES / RECHECK"
         if self.file_plan_review is not None and self.file_plan_review.decisions:
-            dirty+="; file operation requests are not included in v1"
-        self.config_dirty_label.setText("Changes since volatile configuration: "+dirty+" | Durable save: NOT_RUN")
+            dirty+="; "+self.shell.ui("alpha.skin.config_requests_not_included")
+        self.config_dirty_label.setText(self.shell.ui("alpha.skin.config_dirty_summary").format(dirty=dirty))
         self.config_confirm.setToolTip(self.config_dirty_label.text())
 
     def submit_config(self,op):
@@ -1252,9 +1281,9 @@ class HeroSkinPanel(QWidget):
         self.config_targets.clear()
         self.config_targets.addItem(self.shell.ui("alpha.skin.new_volatile_configuration"),None)
         for row in view.rows:
-            self.config_targets.addItem(f"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}",row)
+            self.config_targets.addItem(self.config_row_text(row),row)
         for target in view.workspace_targets:
-            self.config_targets.addItem(f"Attach to existing Workspace | {target.workspace_id} | g{target.generation} | {target.original_copy_count} original copies",target)
+            self.config_targets.addItem(self.config_row_text(target),target)
         chosen=view.selected or previous
         # QVariant comparison of arbitrary Python dataclasses is not reliable.
         # Match the complete typed row in Python, never silently choose New.

@@ -386,7 +386,7 @@ class HeroBuildPanel(QWidget):
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
         self.note.setText(self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
-            (" | unapplied selection" if pending else "")+(" | "+self.message if self.message else ""))
+            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
