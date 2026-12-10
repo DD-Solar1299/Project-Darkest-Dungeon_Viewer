@@ -209,7 +209,7 @@ class ReadPanel(QWidget):
         return self.shell.tr_pair(ko,en)
 
     def label_type(self,kind):
-        return self.t(*TYPES[kind])
+        return self.shell.ui({SourceType.BASE_GAME:"menu.data.base",SourceType.LOCAL_MOD:"menu.data.local",SourceType.STEAM_MOD:"menu.data.steam",SourceType.USER_CUSTOM:"menu.data.custom"}[kind])
 
     def translate(self):
         t=self.t
@@ -491,7 +491,7 @@ class ReadPanel(QWidget):
     def task_event(self,event):
         self.last_state=event.task.state.value
         from dd_viewer.frontend.app.diagnostics_panel import STATE_LABELS
-        self.task_status.setText(self.t(*STATE_LABELS[self.last_state]))
+        self.task_status.setText(self.shell.ui("state.taskstate."+self.last_state.lower()))
 
     def composition_changed(self,active):
         self.search_changed()
@@ -586,7 +586,7 @@ class ReadPanel(QWidget):
             self.rows=data.rows
             self.rows_observed=True
             self.render_sources()
-            self.task_status.setText(data.message_key+" · "+event.task.state.value)
+            self.task_status.setText(self.shell.ui(data.message_key)+" · "+self.shell.ui("state.taskstate."+event.task.state.value.lower()))
             if data.refresh_ref is not None and command.operation is ReadOperation.REGISTER:
                 self.submit_refresh(data.refresh_ref)
                 return
@@ -633,7 +633,7 @@ class ReadPanel(QWidget):
                 self.show_hit(self.results.currentRow())
                 total="—" if data.total is None else str(data.total)
                 self.search_status.present(from_result(result,known_total=data.total,stale=any(hit.stale for hit in data.items)),self.t,
-                    detail=f"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
+                    detail=self.shell.ui("alpha.common.page_total").format(page=len(data.items),total=total)
                     + (" · "+self.shell.ui("status.no_selected_available_sources_or_no_matches") if not data.items and result.status is ResultStatus.OK else "")
                     + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""))
                 self.shell.labels[2].setText(self.shell.ui("label.records_value").format(total=total))
@@ -642,7 +642,7 @@ class ReadPanel(QWidget):
                 if self.shell.settings_service is not None and command.query.page_request.cursor is None:
                     history_result=self.shell.settings_service.remember_search(command.query.text)
                     if history_result.status is not ResultStatus.OK:
-                        self.task_status.setText(history_result.errors[0].message_key)
+                        self.task_status.setText(self.shell.ui(history_result.errors[0].message_key))
             elif result.status is ResultStatus.ERROR:
                 self._restore=None
                 self.cursor=None
@@ -656,7 +656,7 @@ class ReadPanel(QWidget):
                 self.search_status.present(from_result(result),self.t,
                     detail=self.shell.ui("label.previous_page_may_remain_visible") if self.current_page is not None else "")
         elif result.status is ResultStatus.ERROR and result.errors:
-            self.task_status.setText(result.errors[0].message_key)
+            self.task_status.setText(self.shell.ui(result.errors[0].message_key))
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
             # A committed or failed refresh changes the coverage; discard old cursors/results.
             self.search_changed()

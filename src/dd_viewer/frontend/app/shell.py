@@ -293,7 +293,7 @@ class AppShell(QMainWindow):
         return ui_text(self.language,key)
 
     def tr_pair(self,ko,en):
-        return ko if self.language in ("koreana","ko-x-project") else en
+        return ko if self.language in ("ko","koreana","ko-x-project") else en
 
     def reason(self,support):
         return self.ui("label.v2_unsupported_in_v1") if support is RouteSupport.DEFERRED else self.ui("label.implementation_pending")
@@ -494,7 +494,7 @@ class AppShell(QMainWindow):
         self.labels[0].setToolTip(self.ui("hint.program_information"))
         self.labels[0].setAccessibleName(self.ui("hint.program_information"))
         task=self.bridge.active
-        state=self.tr_pair(*STATE_LABELS[task.state.value]) if task is not None else self.ui("status.idle")
+        state=self.ui("state.taskstate."+task.state.value.lower()) if task is not None else self.ui("status.idle")
         self.task_button.setText(self.ui("label.task")+state)
         self.task_button.setAccessibleName(self.task_button.text())
         self.task_button.setToolTip(self.ui("hint.task_history_and_cancel"))

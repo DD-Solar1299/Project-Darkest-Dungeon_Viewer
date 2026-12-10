@@ -85,11 +85,11 @@ class DiagnosticsPanel(QWidget):
 
     def message(self,key):
         if key.startswith("task.") and key[5:].upper() in STATE_LABELS:
-            return self.t(*STATE_LABELS[key[5:].upper()])
-        return self.t(*KEY_LABELS[key]) if key in KEY_LABELS else key
+            return self.shell.ui("state.taskstate."+key[5:].lower())
+        return self.shell.ui(key)
 
     def op(self,value):
-        return self.t(*OP_LABELS[value.value]) if value is not None else "—"
+        return self.shell.ui({"LIST":"label.list","PREVIEW":"action.preview","REGISTER":"label.register","REFRESH":"label.refresh","REMOVE":"action.remove_registration","SEARCH":"common.search","VIEW_LIST":"label.data_list","DETAIL":"label.record_detail","LOC_FILES":"alpha.diagnostics.localization_files","LOC_DIAGNOSE":"alpha.diagnostics.localization_diagnosis","WORKSPACE":"label.workspace_task"}.get(value.value,value.value)) if value is not None else "—"
 
     def translate(self):
         for i,key in enumerate(("tab.information","status.unresolved","tab.logs","tab.tasks")):
@@ -99,6 +99,8 @@ class DiagnosticsPanel(QWidget):
         self.level.setAccessibleName(self.shell.ui("hint.log_level"))
         self.items.setAccessibleName(self.shell.ui("hint.diagnostic_items"))
         self.level.setItemText(0,self.shell.ui("label.all_levels"))
+        for i in range(1,self.level.count()):
+            self.level.setItemText(i,self.shell.ui("severity."+str(self.level.itemData(i)).lower()))
         for w,key in ((self.copy,"action.copy"),(self.delete,"action.delete_selected"),
             (self.clear,"action.clear_logs"),(self.recheck,"action.recheck_source"),(self.cancel,"action.cancel_task")):
             w.setText(self.shell.ui(key));w.setAccessibleName(self.shell.ui(key))
@@ -133,13 +135,13 @@ class DiagnosticsPanel(QWidget):
             needle=self.filter.text().strip().casefold()
             for obj in rows:
                 if tab==1:
-                    label=f"{obj.code.value} | {self.message(obj.message_key)} | {self.t('반복','Count')} {obj.occurrences} | {str(obj.source_id)[:8] if obj.source_id else '—'}"
+                    label=f"{obj.code.value} | {self.message(obj.message_key)} | {self.shell.ui('alpha.diagnostics.occurrences').format(count=obj.occurrences)} | {str(obj.source_id)[:8] if obj.source_id else '—'}"
                 elif tab==2:
                     if self.level.currentData()!="ALL" and obj.severity.value!=self.level.currentData():
                         continue
                     label=f"{obj.timestamp} | {obj.severity.value} | {self.op(obj.operation)} | {self.message(obj.message_key)}"
                 else:
-                    label=f"{self.op(obj.operation)} | {self.t(*STATE_LABELS[obj.task.state.value])} | {str(obj.task.operation_id)[:8]}"
+                    label=f"{self.op(obj.operation)} | {self.shell.ui('state.taskstate.'+obj.task.state.value.lower())} | {str(obj.task.operation_id)[:8]}"
                 if needle and needle not in label.casefold():
                     continue
                 projected.append((label,obj))
@@ -176,7 +178,7 @@ class DiagnosticsPanel(QWidget):
         elif tab==2:
             self.detail.setText(self.shell.ui("label.value_value_value_value_value_sourceid_value_operationid_value.b34f5833").format(obj_timestamp=obj.timestamp,severity_value=obj.severity.value,code_value=obj.code.value if obj.code else "—",category_value=obj.category.value if obj.category else "—",value_1=self.message(obj.message_key),value_2=obj.source_id or "—",value_3=obj.operation_id or "—"))
         else:
-            self.detail.setText(self.shell.ui("status.value_value_operationid_value_generation_value_sourceid_value_value").format(value_1=self.op(obj.operation),localized_label=self.t(*STATE_LABELS[obj.task.state.value]),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or "—",obj_updated_at=obj.updated_at))
+            self.detail.setText(self.shell.ui("status.value_value_operationid_value_generation_value_sourceid_value_value").format(value_1=self.op(obj.operation),localized_label=self.shell.ui('state.taskstate.'+obj.task.state.value.lower()),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or "—",obj_updated_at=obj.updated_at))
 
     def source_row(self,issue):
         panel=self.shell.read_panel

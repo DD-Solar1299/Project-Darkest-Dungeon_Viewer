@@ -46,7 +46,16 @@
       "alpha.skin.tab_configuration": "Configuration",
       "alpha.skin.request_reason": "Explicit request reason",
       "alpha.skin.tab_pack_preparation": "Pack preparation",
-      "alpha.skin.select_original_asset": "Select original PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "Select original PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "Effect / Buff · read-only",
+      "alpha.viewer.effect_buff_references": "Effect / Buff references",
+      "alpha.viewer.effect_ref": "Effect: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Buff: {data_id} | {resolution}",
+      "alpha.common.integer": "Integer",
+      "alpha.common.page_total": "Current page: {page} · Total matches: {total}",
+      "alpha.diagnostics.occurrences": "Occurrences: {count}",
+      "alpha.diagnostics.localization_files": "Localization files",
+      "alpha.diagnostics.localization_diagnosis": "Localization diagnosis"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -92,7 +101,16 @@
       "alpha.skin.tab_configuration": "구성",
       "alpha.skin.request_reason": "명시적 요청 사유",
       "alpha.skin.tab_pack_preparation": "패키지 준비",
-      "alpha.skin.select_original_asset": "원본 PNG / Atlas / Skeleton 선택"
+      "alpha.skin.select_original_asset": "원본 PNG / Atlas / Skeleton 선택",
+      "alpha.viewer.effect_buff_read_only": "효과 / 강화 효과 · 읽기 전용",
+      "alpha.viewer.effect_buff_references": "효과 / 강화 효과 참조",
+      "alpha.viewer.effect_ref": "효과: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "강화 효과: {data_id} | {resolution}",
+      "alpha.common.integer": "정수",
+      "alpha.common.page_total": "현재 페이지: {page} · 전체 일치: {total}",
+      "alpha.diagnostics.occurrences": "발생 횟수: {count}",
+      "alpha.diagnostics.localization_files": "번역 파일 목록",
+      "alpha.diagnostics.localization_diagnosis": "번역 진단"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -138,7 +156,16 @@
       "alpha.skin.tab_configuration": "構成",
       "alpha.skin.request_reason": "明示的な要求理由",
       "alpha.skin.tab_pack_preparation": "パックの準備",
-      "alpha.skin.select_original_asset": "元の PNG / Atlas / Skeleton を選択"
+      "alpha.skin.select_original_asset": "元の PNG / Atlas / Skeleton を選択",
+      "alpha.viewer.effect_buff_read_only": "効果 / 強化 · 読み取り専用",
+      "alpha.viewer.effect_buff_references": "効果 / 強化の参照",
+      "alpha.viewer.effect_ref": "効果: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "強化: {data_id} | {resolution}",
+      "alpha.common.integer": "整数",
+      "alpha.common.page_total": "現在のページ: {page} · 一致総数: {total}",
+      "alpha.diagnostics.occurrences": "発生回数: {count}",
+      "alpha.diagnostics.localization_files": "翻訳ファイル一覧",
+      "alpha.diagnostics.localization_diagnosis": "翻訳診断"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -184,7 +211,16 @@
       "alpha.skin.tab_configuration": "配置",
       "alpha.skin.request_reason": "明确的请求原因",
       "alpha.skin.tab_pack_preparation": "包准备",
-      "alpha.skin.select_original_asset": "选择原始 PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "选择原始 PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "效果 / 增益 · 只读",
+      "alpha.viewer.effect_buff_references": "效果 / 增益引用",
+      "alpha.viewer.effect_ref": "效果：{data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "增益：{data_id} | {resolution}",
+      "alpha.common.integer": "整数",
+      "alpha.common.page_total": "当前页：{page} · 匹配总数：{total}",
+      "alpha.diagnostics.occurrences": "出现次数：{count}",
+      "alpha.diagnostics.localization_files": "翻译文件列表",
+      "alpha.diagnostics.localization_diagnosis": "翻译诊断"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -230,7 +266,16 @@
       "alpha.skin.tab_configuration": "配置",
       "alpha.skin.request_reason": "明確的請求原因",
       "alpha.skin.tab_pack_preparation": "套件準備",
-      "alpha.skin.select_original_asset": "選取原始 PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "選取原始 PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "效果 / 增益 · 唯讀",
+      "alpha.viewer.effect_buff_references": "效果 / 增益參照",
+      "alpha.viewer.effect_ref": "效果：{data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "增益：{data_id} | {resolution}",
+      "alpha.common.integer": "整數",
+      "alpha.common.page_total": "目前頁面：{page} · 相符總數：{total}",
+      "alpha.diagnostics.occurrences": "發生次數：{count}",
+      "alpha.diagnostics.localization_files": "翻譯檔案清單",
+      "alpha.diagnostics.localization_diagnosis": "翻譯診斷"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -276,7 +321,16 @@
       "alpha.skin.tab_configuration": "Configuration",
       "alpha.skin.request_reason": "Motif explicite de la demande",
       "alpha.skin.tab_pack_preparation": "Préparation du pack",
-      "alpha.skin.select_original_asset": "Sélectionner le PNG / Atlas / Skeleton d’origine"
+      "alpha.skin.select_original_asset": "Sélectionner le PNG / Atlas / Skeleton d’origine",
+      "alpha.viewer.effect_buff_read_only": "Effet / Bonus · lecture seule",
+      "alpha.viewer.effect_buff_references": "Références d’effets / bonus",
+      "alpha.viewer.effect_ref": "Effet : {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Bonus : {data_id} | {resolution}",
+      "alpha.common.integer": "Entier",
+      "alpha.common.page_total": "Page actuelle : {page} · Total des correspondances : {total}",
+      "alpha.diagnostics.occurrences": "Occurrences : {count}",
+      "alpha.diagnostics.localization_files": "Fichiers de traduction",
+      "alpha.diagnostics.localization_diagnosis": "Diagnostic de traduction"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -322,7 +376,16 @@
       "alpha.skin.tab_configuration": "Konfiguration",
       "alpha.skin.request_reason": "Ausdrücklicher Antragsgrund",
       "alpha.skin.tab_pack_preparation": "Paketvorbereitung",
-      "alpha.skin.select_original_asset": "Original-PNG / Atlas / Skeleton auswählen"
+      "alpha.skin.select_original_asset": "Original-PNG / Atlas / Skeleton auswählen",
+      "alpha.viewer.effect_buff_read_only": "Effekt / Verstärkung · schreibgeschützt",
+      "alpha.viewer.effect_buff_references": "Effekt- / Verstärkungsreferenzen",
+      "alpha.viewer.effect_ref": "Effekt: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Verstärkung: {data_id} | {resolution}",
+      "alpha.common.integer": "Ganzzahl",
+      "alpha.common.page_total": "Aktuelle Seite: {page} · Treffer gesamt: {total}",
+      "alpha.diagnostics.occurrences": "Vorkommen: {count}",
+      "alpha.diagnostics.localization_files": "Übersetzungsdateien",
+      "alpha.diagnostics.localization_diagnosis": "Übersetzungsdiagnose"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -368,7 +431,16 @@
       "alpha.skin.tab_configuration": "Configuración",
       "alpha.skin.request_reason": "Motivo explícito de la solicitud",
       "alpha.skin.tab_pack_preparation": "Preparación del paquete",
-      "alpha.skin.select_original_asset": "Seleccionar PNG / Atlas / Skeleton original"
+      "alpha.skin.select_original_asset": "Seleccionar PNG / Atlas / Skeleton original",
+      "alpha.viewer.effect_buff_read_only": "Efecto / Potenciador · solo lectura",
+      "alpha.viewer.effect_buff_references": "Referencias de efectos / potenciadores",
+      "alpha.viewer.effect_ref": "Efecto: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Potenciador: {data_id} | {resolution}",
+      "alpha.common.integer": "Entero",
+      "alpha.common.page_total": "Página actual: {page} · Coincidencias totales: {total}",
+      "alpha.diagnostics.occurrences": "Ocurrencias: {count}",
+      "alpha.diagnostics.localization_files": "Archivos de traducción",
+      "alpha.diagnostics.localization_diagnosis": "Diagnóstico de traducción"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -414,7 +486,16 @@
       "alpha.skin.tab_configuration": "Configurazione",
       "alpha.skin.request_reason": "Motivo esplicito della richiesta",
       "alpha.skin.tab_pack_preparation": "Preparazione del pacchetto",
-      "alpha.skin.select_original_asset": "Seleziona PNG / Atlas / Skeleton originale"
+      "alpha.skin.select_original_asset": "Seleziona PNG / Atlas / Skeleton originale",
+      "alpha.viewer.effect_buff_read_only": "Effetto / Potenziamento · sola lettura",
+      "alpha.viewer.effect_buff_references": "Riferimenti a effetti / potenziamenti",
+      "alpha.viewer.effect_ref": "Effetto: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Potenziamento: {data_id} | {resolution}",
+      "alpha.common.integer": "Intero",
+      "alpha.common.page_total": "Pagina corrente: {page} · Corrispondenze totali: {total}",
+      "alpha.diagnostics.occurrences": "Occorrenze: {count}",
+      "alpha.diagnostics.localization_files": "File di traduzione",
+      "alpha.diagnostics.localization_diagnosis": "Diagnostica di traduzione"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -460,7 +541,16 @@
       "alpha.skin.tab_configuration": "Конфигурация",
       "alpha.skin.request_reason": "Явная причина запроса",
       "alpha.skin.tab_pack_preparation": "Подготовка пакета",
-      "alpha.skin.select_original_asset": "Выбрать оригинальный PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "Выбрать оригинальный PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "Эффект / усиление · только чтение",
+      "alpha.viewer.effect_buff_references": "Ссылки на эффекты / усиления",
+      "alpha.viewer.effect_ref": "Эффект: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Усиление: {data_id} | {resolution}",
+      "alpha.common.integer": "Целое число",
+      "alpha.common.page_total": "Текущая страница: {page} · Всего совпадений: {total}",
+      "alpha.diagnostics.occurrences": "Число случаев: {count}",
+      "alpha.diagnostics.localization_files": "Файлы перевода",
+      "alpha.diagnostics.localization_diagnosis": "Диагностика перевода"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -506,7 +596,16 @@
       "alpha.skin.tab_configuration": "Konfiguracja",
       "alpha.skin.request_reason": "Wyraźne uzasadnienie żądania",
       "alpha.skin.tab_pack_preparation": "Przygotowanie pakietu",
-      "alpha.skin.select_original_asset": "Wybierz oryginalny PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "Wybierz oryginalny PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "Efekt / wzmocnienie · tylko odczyt",
+      "alpha.viewer.effect_buff_references": "Odwołania do efektów / wzmocnień",
+      "alpha.viewer.effect_ref": "Efekt: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Wzmocnienie: {data_id} | {resolution}",
+      "alpha.common.integer": "Liczba całkowita",
+      "alpha.common.page_total": "Bieżąca strona: {page} · Łącznie dopasowań: {total}",
+      "alpha.diagnostics.occurrences": "Wystąpienia: {count}",
+      "alpha.diagnostics.localization_files": "Pliki tłumaczenia",
+      "alpha.diagnostics.localization_diagnosis": "Diagnostyka tłumaczenia"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -552,7 +651,16 @@
       "alpha.skin.tab_configuration": "Konfigurace",
       "alpha.skin.request_reason": "Výslovný důvod požadavku",
       "alpha.skin.tab_pack_preparation": "Příprava balíčku",
-      "alpha.skin.select_original_asset": "Vybrat původní PNG / Atlas / Skeleton"
+      "alpha.skin.select_original_asset": "Vybrat původní PNG / Atlas / Skeleton",
+      "alpha.viewer.effect_buff_read_only": "Efekt / posílení · pouze pro čtení",
+      "alpha.viewer.effect_buff_references": "Odkazy na efekty / posílení",
+      "alpha.viewer.effect_ref": "Efekt: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Posílení: {data_id} | {resolution}",
+      "alpha.common.integer": "Celé číslo",
+      "alpha.common.page_total": "Aktuální stránka: {page} · Shod celkem: {total}",
+      "alpha.diagnostics.occurrences": "Výskytů: {count}",
+      "alpha.diagnostics.localization_files": "Soubory překladu",
+      "alpha.diagnostics.localization_diagnosis": "Diagnostika překladu"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -598,7 +706,16 @@
       "alpha.skin.tab_configuration": "Configuração",
       "alpha.skin.request_reason": "Motivo explícito da solicitação",
       "alpha.skin.tab_pack_preparation": "Preparação do pacote",
-      "alpha.skin.select_original_asset": "Selecionar PNG / Atlas / Skeleton original"
+      "alpha.skin.select_original_asset": "Selecionar PNG / Atlas / Skeleton original",
+      "alpha.viewer.effect_buff_read_only": "Efeito / bônus · somente leitura",
+      "alpha.viewer.effect_buff_references": "Referências de efeitos / bônus",
+      "alpha.viewer.effect_ref": "Efeito: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "Bônus: {data_id} | {resolution}",
+      "alpha.common.integer": "Inteiro",
+      "alpha.common.page_total": "Página atual: {page} · Total de correspondências: {total}",
+      "alpha.diagnostics.occurrences": "Ocorrências: {count}",
+      "alpha.diagnostics.localization_files": "Arquivos de tradução",
+      "alpha.diagnostics.localization_diagnosis": "Diagnóstico de tradução"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -644,7 +761,16 @@
       "alpha.skin.tab_configuration": "구성",
       "alpha.skin.request_reason": "명시적 요청 사유",
       "alpha.skin.tab_pack_preparation": "패키지 준비",
-      "alpha.skin.select_original_asset": "원본 PNG / Atlas / Skeleton 선택"
+      "alpha.skin.select_original_asset": "원본 PNG / Atlas / Skeleton 선택",
+      "alpha.viewer.effect_buff_read_only": "효과 / 버프 · 읽기 전용",
+      "alpha.viewer.effect_buff_references": "효과 / 버프 참조",
+      "alpha.viewer.effect_ref": "효과: {data_id} | {resolution}",
+      "alpha.viewer.buff_ref": "버프: {data_id} | {resolution}",
+      "alpha.common.integer": "정수",
+      "alpha.common.page_total": "현재 페이지: {page} · 전체 일치: {total}",
+      "alpha.diagnostics.occurrences": "발생 횟수: {count}",
+      "alpha.diagnostics.localization_files": "번역 파일 목록",
+      "alpha.diagnostics.localization_diagnosis": "번역 진단"
     }
   }
 }

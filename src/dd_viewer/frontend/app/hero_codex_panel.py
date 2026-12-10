@@ -64,8 +64,8 @@ class HeroCodexPanel(QWidget):
         self.text_search.setMaxLength(256)
         self.text_search.setPlaceholderText(self.shell.ui("hint.filter_observed_key_or_text"))
         self.category=QComboBox()
-        for label,value in (("All",""),("Combat candidate","COMBAT_KEY_CANDIDATE"),("Camping candidate","CAMPING_KEY_CANDIDATE"),("Mode bark ID","MODE_BARK_ID"),("Unclassified bark","BARK_UNCLASSIFIED"),("Journal candidate","JOURNAL_KEY_CANDIDATE"),("Unclassified","UNCLASSIFIED")):
-            self.category.addItem(label,value)
+        for key,value in (("field.all",""),("label.combat_candidate","COMBAT_KEY_CANDIDATE"),("label.camping_candidate","CAMPING_KEY_CANDIDATE"),("label.mode_bark_id","MODE_BARK_ID"),("label.unclassified_bark","BARK_UNCLASSIFIED"),("label.journal_candidate","JOURNAL_KEY_CANDIDATE"),("label.unclassified","UNCLASSIFIED")):
+            self.category.addItem(self.shell.ui(key),value)
         col.addWidget(self.category)
         col.addWidget(self.text_search)
         self.text_list=QListWidget()
@@ -105,9 +105,8 @@ class HeroCodexPanel(QWidget):
         self.related_category=QComboBox()
         self.related_category.addItem(self.shell.ui("field.all_types"),None)
         self.related_class=QComboBox()
-        for label,value in (("All declarations",None),("Exclusive declaration","EXCLUSIVE_DECLARATION"),
-                ("Related declaration","RELATED_DECLARATION"),("Unresolved reference","UNRESOLVED_REFERENCE")):
-            self.related_class.addItem(label,value)
+        for key,value in (("label.all_declarations",None),("label.exclusive_declaration","EXCLUSIVE_DECLARATION"),("label.related_declaration","RELATED_DECLARATION"),("label.unresolved_reference","UNRESOLVED_REFERENCE")):
+            self.related_class.addItem(self.shell.ui(key),value)
         self.related_search=QLineEdit()
         self.related_search.setMaxLength(256)
         self.related_search.setPlaceholderText(self.shell.ui("hint.filter_id_summary"))
@@ -205,6 +204,8 @@ class HeroCodexPanel(QWidget):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
 
     def translate(self):
+        for combo,pairs in ((self.category,(("field.all",""),("label.combat_candidate","COMBAT_KEY_CANDIDATE"),("label.camping_candidate","CAMPING_KEY_CANDIDATE"),("label.mode_bark_id","MODE_BARK_ID"),("label.unclassified_bark","BARK_UNCLASSIFIED"),("label.journal_candidate","JOURNAL_KEY_CANDIDATE"),("label.unclassified","UNCLASSIFIED"))),(self.related_class,(("label.all_declarations",None),("label.exclusive_declaration","EXCLUSIVE_DECLARATION"),("label.related_declaration","RELATED_DECLARATION"),("label.unresolved_reference","UNRESOLVED_REFERENCE")))):
+            for key,value in pairs:relabel_choice(combo,value,self.shell.ui(key))
         relabel_choice(self.source,None,self.shell.ui("field.all_sources"))
         self.text_search.setPlaceholderText(self.shell.ui("hint.filter_observed_key_or_text"))
         relabel_choice(self.related_category,None,self.shell.ui("field.all_types"))

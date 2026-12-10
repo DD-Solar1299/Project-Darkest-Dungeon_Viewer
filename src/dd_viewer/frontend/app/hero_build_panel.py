@@ -57,7 +57,7 @@ class HeroBuildPanel(QWidget):
         self.mode=QComboBox()
         self.mode.addItem(self.shell.ui("field.base"),"BASE")
         self.mode.addItem(self.shell.ui("field.user_preview"),"USER_PREVIEW")
-        self.mode.addItem("Save — BLOCKED_A06","SAVE")
+        self.mode.addItem(self.shell.ui("field.save_blocked_a06"),"SAVE")
         self.mode.model().item(2).setEnabled(False)
         self.resolve_level=QSpinBox()
         self.resolve_level.setRange(-1,999999)
@@ -106,7 +106,7 @@ class HeroBuildPanel(QWidget):
                 self.stat_table.setItem(row,column,item)
             field=QLineEdit()
             field.setMaxLength(49 if unit=="range" else 24)
-            field.setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else "integer"))
+            field.setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else self.shell.ui("alpha.common.integer")))
             self.stat_table.setCellWidget(row,4,field)
             self.override_inputs[name]=field
         self.tabs.insertTab(0,self.stat_table,"Stats / Resistances 8+8")
@@ -117,7 +117,7 @@ class HeroBuildPanel(QWidget):
         for kind in ("trinket","trinket_set","quirk","disease","effect","buff"):self.mod_kind.addItem(kind,kind)
         self.mod_search=QLineEdit()
         self.mod_search.setMaxLength(256)
-        self.mod_search.setPlaceholderText("DataID search — all registered source types")
+        self.mod_search.setPlaceholderText(self.shell.ui("hint.data_id_search_all_registered_source_types"))
         self.mod_load=QPushButton("Load candidates")
         self.mod_next=QPushButton("Next")
         self.mod_choices=QComboBox()
@@ -253,10 +253,12 @@ class HeroBuildPanel(QWidget):
     def translate(self):
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
+        relabel_choice(self.mode,"SAVE",self.shell.ui("field.save_blocked_a06"))
+        self.mod_search.setPlaceholderText(self.shell.ui("hint.data_id_search_all_registered_source_types"))
         self.resolve_level.setToolTip(self.shell.ui("hint.virtual_input_only_no_xp_or_automatic_rank_assignment"))
         self.stat_table.setHorizontalHeaderLabels([self.shell.ui("field.stat_unit"),self.shell.ui("field.base_raw"),self.shell.ui("field.selected_equipment_raw"),self.shell.ui("field.normal_calculated"),self.shell.ui("field.direct_input")])
         for stat_name,unit in STAT_SLOTS:
-            self.override_inputs[stat_name].setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else "integer"))
+            self.override_inputs[stat_name].setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else self.shell.ui("alpha.common.integer")))
         relabel_choice(self.mechanic_mode,None,self.shell.ui("field.no_virtual_mode_selected"))
         self.compare_table.setHorizontalHeaderLabels([self.shell.ui("field.category"),self.shell.ui("field.field_ref"),self.shell.ui("field.left"),self.shell.ui("field.right"),self.shell.ui("field.difference")])
         for w in self.pending_buttons:
@@ -646,7 +648,7 @@ class HeroBuildPanel(QWidget):
         self.loaded_language=self.language()
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
             if op=="compare" and self.snapshot is not None and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision:
-                self.compare_note.setText(result.errors[0].message_key if result.errors else result.status.value)
+                self.compare_note.setText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("state.resultstatus."+result.status.value.lower()))
                 self.update_buttons()
                 return
             self.invalidate(result.errors[0].message_key if result.errors else result.status.value)
@@ -757,7 +759,7 @@ class HeroBuildPanel(QWidget):
         for skill in v.skills:
             for level in skill.levels:
                 if level.record_ref is not None:
-                    self.skill.addItem(f"{skill.kind} | {skill.data_id} | level {level.level}",level.record_ref)
+                    self.skill.addItem(self.shell.ui("field.value_value_level_value").format(skill_kind=skill.kind,skill_data_id=skill.data_id,level_level=level.level),level.record_ref)
         for w,ref in ((self.weapon,v.selection.weapon),(self.armour,v.selection.armour),(self.skill,v.selection.skill)):
             w.setCurrentIndex(self.ref_index(w,ref))
         self.extra_skills.clear()

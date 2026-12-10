@@ -194,7 +194,9 @@ class HeroViewerPanel(QWidget):
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))
         self.extended.setText(self.shell.ui("label.extended_mode_pending"))
-        self.update_buttons()
+        self.open_file.setText(self.shell.ui("action.read_committed_file"))
+        self.import_file.setText(self.shell.ui("action.import_selected_workspace"))
+        self.render_skill()
 
     def show_route(self,route):
         self.active=route=="hero.viewer"
@@ -311,7 +313,7 @@ class HeroViewerPanel(QWidget):
                 self.file_preview.setPlainText(f"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}"+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else "Text unavailable; metadata only"))
             elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
                 dialog=QDialog(self)
-                dialog.setWindowTitle("Effect / Buff · read-only")
+                dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
                 layout=QVBoxLayout(dialog)
                 raw=QPlainTextEdit()
                 raw.setReadOnly(True)
@@ -548,15 +550,15 @@ class HeroViewerPanel(QWidget):
         prior=self.effects.currentData()
         self.effects.blockSignals(True)
         self.effects.clear()
-        self.effects.addItem("Effect / Buff references",None)
+        self.effects.addItem(self.shell.ui("alpha.viewer.effect_buff_references"),None)
         if value is not None:
             for related in value.effects:
                 edge=related.edge
-                self.effects.addItem(f"Effect: {edge.target_data_id} | {edge.resolution.value}",related.other_ref)
+                self.effects.addItem(self.shell.ui("alpha.viewer.effect_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value),related.other_ref)
             for path in value.effect_buffs:
                 for buff in path.buffs:
                     edge=buff.edge
-                    self.effects.addItem(f"Buff: {edge.target_data_id} | {edge.resolution.value}",buff.other_ref)
+                    self.effects.addItem(self.shell.ui("alpha.viewer.buff_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value),buff.other_ref)
         pos=self.effects.findData(prior)
         self.effects.setCurrentIndex(max(0,pos))
         self.effects.blockSignals(False)

@@ -78,6 +78,9 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
             assert skin.preview_tabs.tabText(8)==ui_text(value,"alpha.skin.tab_pack_preparation")
             assert skin.filter_source.itemText(0)==ui_text(value,"alpha.skin.all_scanned_sources")
             assert build.mode.itemText(build.mode.findData("BASE"))==ui_text(value,"field.base")
+            assert build.mode.itemText(build.mode.findData("SAVE"))==ui_text(value,"field.save_blocked_a06")
+            assert not build.mode.model().item(build.mode.findData("SAVE")).isEnabled()
+            assert build.mod_search.placeholderText()==ui_text(value,"hint.data_id_search_all_registered_source_types")
             assert codex.tabs.tabText(0)==ui_text(value,"tab.hero_background")
             assert not skin.merge.isEnabled()
             assert window.applied_settings.game_language=="koreana"
