@@ -106,16 +106,17 @@ class HeroCardDialog(QDialog):
         self.path=plain(c.info_ref.path+"\n"+str(c.info_ref.source_id)+"\nSHA-256: "+c.info_ref.fingerprint.digest)
         self.path.setObjectName("hero_card_path")
         content.addWidget(self.path)
-        identity=[c.info_ref.source.value,item.identity_status,f"Source revision: {c.source_revision}",
-                  f"Index revision: {context.index_revision}",f"Localization: {item.localization_status}"]
+        ui=self.shell.ui
+        identity=[c.info_ref.source.value,item.identity_status,ui("field.source_revision_value").format(c_source_revision=c.source_revision),
+                  ui("field.index_revision_value.4392014a").format(context_index_revision=context.index_revision),ui("label.localization_value").format(item_localization_status=item.localization_status)]
         if item.record_ref is not None:
-            identity.extend((f"DataID: {item.record_ref.data_id}",f"RecordID: {item.record_ref.record_id}",
-                f"Record revision: {item.record_ref.record_revision}",f"id_index: {item.id_index}"))
+            identity.extend((f"DataID: {item.record_ref.data_id}",ui("label.recordid_value").format(record_ref_record_id=item.record_ref.record_id),
+                ui("field.record_revision_value").format(record_ref_record_revision=item.record_ref.record_revision),ui("label.id_index_value").format(item_id_index=item.id_index)))
         if item.localized is not None:
-            identity.append(f"Language: {item.localized.language} / fallback: {item.localized.fallback_step}")
+            identity.append(ui("label.language_value_fallback_value").format(localized_language=item.localized.language,localized_fallback_step=item.localized.fallback_step))
         content.addWidget(plain(" | ".join(identity)))
         if assets is not None:
-            content.addWidget(plain(f"Standing: {assets.standing.status} · {assets.render_status} | Guild: {assets.guild_header.status} | Roster: {len(assets.roster)} (metadata / Dropdown only)"))
+            content.addWidget(plain(ui("label.standing_value_value_guild_value_roster_value_metadata_dropdown_only").format(standing_status=assets.standing.status,assets_render_status=assets.render_status,guild_header_status=assets.guild_header.status,assets_roster_count=len(assets.roster))))
         content.addWidget(plain(self.shell.ui("label.base_stats_8_rank_zero_raw_equipment_fields")))
         self.stats={}
         self.resistances={}
