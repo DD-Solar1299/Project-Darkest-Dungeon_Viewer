@@ -3,7 +3,7 @@
   "revision": "057f2b1295a71ac3981d9a11ede4438685cf76b6",
   "tree_truncated": false,
   "total_files": 40,
-  "files_scanned": 8,
+  "files_scanned": 16,
   "files": [
     {
       "path": "src/dd_viewer/frontend/__init__.py",
@@ -536,6 +536,693 @@
           "disposition": "unclassified_display_candidate"
         }
       ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_copy.py",
+      "blob": "dd01768e5464ea5b889abad7f5e4bcdc3199197d",
+      "line_count": 168,
+      "candidates": [
+        {
+          "line": 152,
+          "source": "lines.extend(f\"{r.status} | {r.path} | {r.reason}\" for r in v.results)",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_file_copy.py",
+      "blob": "295ca4303f063c2a96a67a572708057d2015b288",
+      "line_count": 28,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+      "blob": "cd25d77c08c47dc481e35dcf89e014d55aa4151f",
+      "line_count": 59,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "blob": "f342d07712a9c5fe420f27500cafe6fa8f5313c5",
+      "line_count": 413,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+      "blob": "e9dd7c3c797d59f4fd07aff029f1dc7998e1b106",
+      "line_count": 23,
+      "candidates": [
+        {
+          "line": 15,
+          "source": "lines.append(f\"{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else 'raw node only'}\")",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "blob": "2d96e7a7eae4511148ce955df66c29e5393efc1e",
+      "line_count": 1354,
+      "candidates": [
+        {
+          "line": 151,
+          "source": "self.preview_load=QPushButton(\"Inspect exact PNG / Atlas / Skeleton\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 211,
+          "source": "self.config_info.setPlainText(\"Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 338,
+          "source": "return f\"{source.source_type.value} | {source.mod_id or self.shell.ui('alpha.skin.id_unavailable')} | {source.source_id}\"",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 512,
+          "source": "self.hero_label.setText(f\"{self.hero_names[0] if self.hero_names else ref.data_id} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 558,
+          "source": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 602,
+          "source": "for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,\"type:\"+kind.value)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 605,
+          "source": "self.filter_source.addItem(self.source_row_text(source),\"source:\"+str(source.source_id))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 632,
+          "source": "item=QListWidgetItem(f\"{folder_name(candidate)} | {candidate.original_slot} | {candidate.source.source_type.value} | {candidate.source.mod_id or candidate.source.source_id} | {candidate.classification} | {issue_status(candidate,sources[candidate.source.source_id])}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 699,
+          "source": "lines=[f\"Candidate: {candidate.candidate_id}\",f\"Hero: {candidate.target_hero.data_id} | {candidate.target_hero.record_id}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 708,
+          "source": "lines.append(f\"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 709,
+          "source": "lines.append(\"Shared source observations (not assigned to this candidate)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 711,
+          "source": "lines.append(f\"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 712,
+          "source": "lines.append(\"Spine inventory comparison — observed paths only; not live bytes or effective manifest\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 717,
+          "source": "lines.append(\"Comparison unavailable: exact inventory mismatch\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 722,
+          "source": "lines.extend((f\"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 731,
+          "source": "lines.append(f\"{change.scope} | {change.path} | {change.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 735,
+          "source": "lines.append(f\"  {label}: {ref.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 736,
+          "source": "if len(resources)>4:lines.append(f\"  {label}: additional ambiguous refs not displayed\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 737,
+          "source": "if len(comparison.rows)>200:lines.append(f\"Showing first 200 of {len(comparison.rows)} comparison paths\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 766,
+          "source": "self.resource_info.setPlainText(\"Inspection unavailable: exact evidence mismatch; merge BLOCKED\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 767,
+          "source": "self.merge_review_info.setPlainText(\"Review unavailable; Merge / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 770,
+          "source": "lines=[f\"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 774,
+          "source": "lines.append(f\"{row.status} | {row.path}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 777,
+          "source": "lines.append(f\"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 779,
+          "source": "if len(report.collisions)>200:lines.append(f\"Showing first 200 of {len(report.collisions)} paths\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 780,
+          "source": "lines.append(f\"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 782,
+          "source": "lines.append(f\"{d.kind} | {d.origin.path} -> {d.target.path if d.target else 'UNKNOWN'} | {d.declaration} | {d.status} | {d.details}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 783,
+          "source": "lines.append(\"Unverified: \"+\" / \".join(report.unverified_checks))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 828,
+          "source": "self.merge_review_info.setPlainText(\"Review unavailable: exact evidence mismatch; Merge / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 831,
+          "source": "lines=[f\"Selected {len(result.selected)} | considered {len(result.considered)} | manually excluded {len(result.selected)-len(result.considered)}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 834,
+          "source": "lines.append(f\"{r.candidate.relative_folder} | {r.candidate.source.source_id} | {r.candidate.candidate_id} | {r.intent} | {r.classification} | {r.review_status} | {r.merge_status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 836,
+          "source": "for f in r.requested_files[:200]:lines.append(f\"  Requested: {f.path} | SHA-256 {f.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 838,
+          "source": "if len(result.rows)>200:lines.append(f\"Showing first 200 of {len(result.rows)} review rows\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 859,
+          "source": "self.plan_info.setPlainText(\"Merge draft unavailable: current context mismatch; Staging / Export BLOCKED\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 865,
+          "source": "lines=[f\"{plan.hero_ref.data_id} | {plan.hero_ref.record_id} | index r{plan.index_revision} | {plan.status}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 870,
+          "source": "lines.append(f\"Skin | {r.candidate.source.source_id} | {r.candidate.relative_folder} | original {r.original_slot} | requested {r.requested_slot or 'UNKNOWN'} | locally checked {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 874,
+          "source": "lines.append(f\"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 875,
+          "source": "if len(plan.candidates)>200 or len(plan.observations)>200:lines.append(\"Additional rows retained in current draft\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 876,
+          "source": "lines.append(f\"FX original-path projection | {plan.fx.status} | {len(plan.fx.priority_result.paths)} paths\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 878,
+          "source": "lines.append(f\"FX | {row.path} | {row.status} | destination UNKNOWN\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 879,
+          "source": "if len(plan.fx.priority_result.paths)>200:lines.append(\"Additional FX rows retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 880,
+          "source": "lines.extend((\"\",f\"Destination inspection | {destinations.status} | mapped {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | collisions {len(destinations.collisions)}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 885,
+          "source": "lines.append(f\"Destination | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 887,
+          "source": "lines.append(f\"{collision.status} | {' / '.join(collision.paths)}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 889,
+          "source": "lines.append(f\"{ref.status} | {ref.file.path} -> {ref.destination}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 890,
+          "source": "lines.extend((\"\",f\"Reference change inspection | {references.status} | supplied edges {len(references.impacts)} | unexamined files {len(references.unexamined_files)}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 895,
+          "source": "lines.append(f\"Reference | {ev.origin.source.source_id} | {ev.origin.file.path} -> {ev.target.source.source_id} | {ev.target.file.path} | {impact.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 896,
+          "source": "lines.append(f\"  Owner destination {impact.owner_destination or 'UNKNOWN'} | Target destination {impact.target_destination or 'UNKNOWN'} | Existing declaration resolves to {impact.unchanged_resolution or 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 897,
+          "source": "if len(references.impacts)>200:lines.append(\"Additional reference impacts retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 898,
+          "source": "lines.extend((\"\",f\"Integrity inspection | {integrity.status} | {len(integrity.rows)} source observations\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 904,
+          "source": "lines.append(f\"Integrity finding | {finding.severity} | {finding.code}\"+(f\" | {target.source.source_id} | {target.file.path}\" if target else \"\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 905,
+          "source": "if len(integrity.findings)>200:lines.append(\"Additional integrity findings retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 908,
+          "source": "lines.append(f\"Integrity | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 909,
+          "source": "if len(integrity.rows)>200:lines.append(\"Additional integrity observations retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1035,
+          "source": "self.pack_info.setPlainText(\"Pack preparation unavailable: current context mismatch\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1044,
+          "source": "self.pack_claims.addItem(f\"{claim.hero_id} | {row.scope} | {row.resource.ref.path} | {row.source.source_id} -> {row.path or 'UNKNOWN'}\",claim)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1056,
+          "source": "lines=[f\"Pack name | {pack.name.status}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1062,
+          "source": "lines.append(f\"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1064,
+          "source": "lines.append(f\"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1065,
+          "source": "if len(draft.candidates)>200:lines.append(\"Additional candidates retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1067,
+          "source": "lines.append(f\"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1068,
+          "source": "if len(pack.sources)>200:lines.append(\"Additional sources retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1071,
+          "source": "lines.append(f\"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1072,
+          "source": "if len(pack.claims)>200:lines.append(\"Additional claims retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1073,
+          "source": "lines.extend((\"\",f\"File operation review | {file_plan.status} | {len(file_plan.rows)} observations\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1077,
+          "source": "lines.append(f\"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1078,
+          "source": "if len(file_plan.rows)>200:lines.append(\"Additional file decisions retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1079,
+          "source": "lines.append(\"Required resource coverage | supplied targets only; final required set UNVERIFIED\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1081,
+          "source": "lines.append(f\"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1082,
+          "source": "if len(file_plan.required_coverage)>200:lines.append(\"Additional required coverage retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1084,
+          "source": "lines.append(f\"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1087,
+          "source": "lines.append(f\"Validation finding | {finding.severity} | {finding.code} | {path}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1088,
+          "source": "if len(hero.integrity.findings)>200:lines.append(\"Additional validation findings retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1090,
+          "source": "lines.append(f\"Destination collision | {collision.status} | {' / '.join(collision.paths)}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1091,
+          "source": "if len(hero.integrity.request.destinations.collisions)>200:lines.append(\"Additional destination collisions retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1093,
+          "source": "lines.append(f\"Cross-hero collision | {conflict.code} | {conflict.path}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1094,
+          "source": "if len(pack.cross_hero_conflicts)>200:lines.append(\"Additional cross-hero collisions retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1095,
+          "source": "lines.append(f\"Metadata generation | {metadata.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1097,
+          "source": "lines.append(f\"{item.filename} | {item.purpose} | {item.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1098,
+          "source": "lines.append(\"Reference output formats (not materialized): \"+\", \".join(pack.reference_formats))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1099,
+          "source": "lines.extend((\"\",f\"Artifact review preview | {artifacts.status}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1170,
+          "source": "lines=[f\"Original candidate | {p.source.source_type.value} | {p.source.source_id}\",p.file.path,",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1172,
+          "source": "if p.image is not None and p.image.dimensions:lines.append(f\"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1173,
+          "source": "for name,size,status in p.atlas_pages:lines.append(f\"Declared page {name} | {size[0]} × {size[1]} | {status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1176,
+          "source": "lines.extend((f\"Spine header: {inspection.version or 'UNKNOWN'}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1180,
+          "source": "lines.append(f\"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1241,
+          "source": "self.config_info.setPlainText(\"Invalid configuration request; no change\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1256,
+          "source": "self.config_info.setPlainText(\"Configuration context changed; durable save NOT_RUN. List to reconcile any memory draft.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1262,
+          "source": "self.config_info.setPlainText(f\"Configuration response {result.status.value}: {keys or 'unavailable'}; durable save NOT_RUN. List to reconcile any memory draft.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1271,
+          "source": "self.config_info.setPlainText(\"Unexpected configuration result; list and review again.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1297,
+          "source": "lines=[view.status,\"Volatile Workspace draft only; durable save / registry / staging / Export NOT_RUN.\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1300,
+          "source": "lines.append(f\"Plan {view.config.plan_id} | {view.config.pack_name} | {len(view.config.heroes)} heroes\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1302,
+          "source": "lines.append(f\"Attach configuration to {request.target.workspace_id} | g{request.target.generation} | {request.target.original_copy_count} existing original copies preserved\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1304,
+          "source": "lines.extend(f\"{f.hero_id} | {f.kind} | {f.item_id} | {f.status}\" for f in view.restored.review.findings)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1311,
+          "source": "else:lines.append(\"Historical review only; current pack requests retained\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1315,
+          "source": "if idx<0:lines.append(\"Previous target changed or disappeared; explicitly select a current row.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 1317,
+          "source": "lines.append(\"File operation requests are session-only and not included in configuration v1.\")",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "blob": "655d902fd437a69f28b3774b719cfcdadf1bcf98",
+      "line_count": 605,
+      "candidates": [
+        {
+          "line": 60,
+          "source": "self.preview_row.addWidget(QLabel(\"Static preview / BLOCKED_A03\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 83,
+          "source": "self.open_file=QPushButton(\"Read committed file\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 84,
+          "source": "self.import_file=QPushButton(\"Import selected → Workspace\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 125,
+          "source": "self.hover=QCheckBox(\"Hover description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 127,
+          "source": "self.description=QPushButton(\"Description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 128,
+          "source": "self.pin_description=QCheckBox(\"Pin description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 132,
+          "source": "self.effect_detail=QPushButton('Open resolved effect / buff')",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 318,
+          "source": "self.file_preview.setPlainText(f\"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}\"+(\" | TRUNCATED\" if raw.truncated else \"\")+\"\\n\"+(raw.text if raw.text is not None else \"Text unavailable; metadata only\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 325,
+          "source": "raw.setPlainText(declaration_text(result.data)+\"\\n\\nOriginal file preview (bounded)\\n\"+\"\\n\".join(f\"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\\n{x.text if x.text is not None else 'UNAVAILABLE'}\" for x in result.data.raw_files))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 353,
+          "source": "self.choices.addItem(self.roster_icon(asset),f\"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 370,
+          "source": "return f\"{node.name} @ line {node.line}\\n\"+\"\\n\".join(f\"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]\" for f in node.fields)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 379,
+          "source": "self.panes[\"Basic\"].setPlainText(name+\"\\n\"+ref.data_id+\"\\n\"+v.art_status+\"\\n\"+\"\\n\".join(",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 381,
+          "source": "self.panes[\"Source\"].setPlainText(f\"{ref.source.value}\\n{ref.source_id}\\n{ref.record_id}\\nRecord revision: {ref.record_revision}\\nIndex revision: {self.expected[1]}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 383,
+          "source": "self.panes[\"Raw\"].setPlainText(\"\\n\\n\".join(f\"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes\"+(' | TRUNCATED' if raw.truncated else '')+f\"\\n{raw.text if raw.text is not None else 'UNAVAILABLE'}\" for raw in raws))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 384,
+          "source": "self.panes[\"Localization\"].setPlainText(f\"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\\n\"+\"\\n\".join(e.text for e in loc.entries))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 385,
+          "source": "self.panes[\"User Changes\"].setPlainText(self.shell.ui(\"label.original_read_only_workspace_overlay_unavailable\"))",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 386,
+          "source": "self.panes[\"Related\"].setPlainText(\"Same-context inventory (not dependency closure)\\n\"+(\"TRUNCATED\\n\" if not v.inventory_complete else \"\")+\"\\n\".join(",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 397,
+          "source": "self.skin.addItem(self.roster_icon(image),f\"{skin_id} | {image.status}\",skin_id)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 415,
+          "source": "self.skill.addItem(f\"{label} | {skill.data_id} | {skill.kind} | {skill.status}\",skill)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 417,
+          "source": "self.action.addItem(f\"{skill.data_id} | {skill.action.animation}\",skill.action)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 421,
+          "source": "self.panes[\"Basic\"].appendPlainText(self.shell.ui(\"label.equipment_raw_fields\")+\"\\n\".join(eq))",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 437,
+          "source": "lines.append(f\"  {ui(key)}: {obs.ranks} | {obs.faction} | {obs.selection} | {obs.status}\")",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 439,
+          "source": "if ref is not None:lines.append(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 563,
+          "source": "self.effects.addItem(self.shell.ui(\"alpha.viewer.effect_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value),related.other_ref)",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 567,
+          "source": "self.effects.addItem(self.shell.ui(\"alpha.viewer.buff_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value),buff.other_ref)",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 573,
+          "source": "lines.append(f\"{skill.kind}: {skill.data_id} | {skill.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 590,
+          "source": "lines.append(\"  \"+self.shell.ui(\"alpha.viewer.buff_ref\").format(data_id=edge.target_data_id,resolution=edge.resolution.value)+f\" | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}\")",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 592,
+          "source": "lines.append(f\"{self.shell.ui(key)}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}\")",
+          "disposition": "mixed_or_keyed_review"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/navigation_state.py",
+      "blob": "461125d69b49c6587da250c258d8d509abbd428a",
+      "line_count": 80,
+      "candidates": []
     }
   ]
 }
