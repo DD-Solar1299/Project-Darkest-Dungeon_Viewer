@@ -29,6 +29,7 @@ class RegisteredRelationEditor(QWidget):
         super().__init__()
         self.panel,self.service=panel,service
         self.lookup=self.target_ref=self.target_page=self.target_expected=self.requested=self.editing=None
+        self._lookup_status_text=None
         layout=QVBoxLayout(self)
         self.status=QLabel()
         self.status.setTextFormat(Qt.TextFormat.PlainText)
@@ -103,7 +104,7 @@ class RegisteredRelationEditor(QWidget):
         for i in range(1,self.kind.count()):self.kind.setItemText(i,self.kind.itemData(i)+ui("field.user_claim"))
         if self.records.count():self.records.setItemText(0,ui("field.new_relation"))
         if self.targets.count():self.targets.setItemText(0,ui("field.select_exact_other_hero"))
-        if self.lookup is not None:self.render_lookup_status()
+        if self.lookup is not None and self.status.text()==self._lookup_status_text:self.render_lookup_status()
 
     def clear(self):
         self.lookup=None
@@ -138,7 +139,8 @@ class RegisteredRelationEditor(QWidget):
         self.render_lookup_status()
 
     def render_lookup_status(self):
-        self.status.setText(self.panel.shell.ui("status.value_value_session_only_user_claims_are_not_verified_canon").format(value_1=ref_label(self.lookup.hero_ref),lookup_status=self.lookup.status))
+        self._lookup_status_text=self.panel.shell.ui("status.value_value_session_only_user_claims_are_not_verified_canon").format(value_1=ref_label(self.lookup.hero_ref),lookup_status=self.lookup.status)
+        self.status.setText(self._lookup_status_text)
 
     def new_record(self,*_):
         self.records.blockSignals(True)
