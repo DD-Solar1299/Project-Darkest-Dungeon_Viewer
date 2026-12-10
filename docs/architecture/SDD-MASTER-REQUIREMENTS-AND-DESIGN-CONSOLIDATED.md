@@ -875,3 +875,458 @@ R5 전체 부분 완료: 기능별 인계·검증 증거/위험·권리·UAT/출
 | 검증·위험·호환·개발 인계 | [설계 05](https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b): A01~06 계획/고정 증거, GR/생성 규격 실제 게임 시험, OSS/배포 권리, Tasks/CI/제품 UAT 경계. 최신 시험 원문 별도 조회. |
 
 W35~40은 부분 완료(언어 제작·정적 기준판 및 원문 연결 확인, 실제 제품 검증 잔여). W19/W26/W28~30은 검증/Tasks 근거 연결 보완, 실제 상태 유지. W15 사용자 UI/UX 보고서와 AI 상세 설계 분리. W33 단일 관리 구조. 기존 승인 ID·V1 Tasks·기술 게이트·코드/main·제품 시험 변경 없음. 이 개정은 문서 관리와 연구 참조 연결이며 개별 REQ/AC/TV 전수 통합, 실제 서비스 binding, 완결 QA/UAT 보고서 작성 완료가 아니다.
+
+
+## Historical exact Notion hub snapshots before AI optimization — 2026-12-10
+
+### 요구사항 통합 정의서 — AI 관리 허브 v0.2
+
+~~~~text
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2 as of 2026-12-09T10:25:03.975Z:
+<page url="https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2">
+<ancestor-path>
+<parent-data-source url="collection://419c68f5-db4c-806b-94fa-000b1e526cd7" name="문서 관리 데이터베이스 (Document Registry),b"/>
+<ancestor-2-database url="https://app.notion.com/p/419c68f5db4c80f889d1f3fc2d6c639d" title=""/>
+<ancestor-3-page url="https://app.notion.com/p/418c68f5db4c80329383d48c465b51e1" title="Darkest Dungeon Mod Tool — Project Home"/>
+<ancestor-4-page url="https://app.notion.com/p/418c68f5db4c8013ac81c32ea0174a41" title="‣ "/>
+<ancestor-5-page url="https://app.notion.com/p/40fc68f5db4c809d97a9efd3c3a6b20a" title="프로그램 제작 라운지"/>
+<ancestor-6-page url="https://app.notion.com/p/40fc68f5db4c80eba211d06c558e51c3" title="‣ "/>
+<ancestor-7-page url="https://app.notion.com/p/3d9c68f5db4c807dacdcfec42cefcfba" title="D"/>
+<ancestor-8-page url="https://app.notion.com/p/3d9c68f5db4c8072a804f2983506dd4b" title="
+‣  "/>
+<ancestor-9-page url="https://app.notion.com/p/3b3c68f5db4c8081ba28f33572521830" title="일기"/>
+<ancestor-10-page url="https://app.notion.com/p/3b3c68f5db4c806f86b9c1e0c0f4b834" title="‣ "/>
+<ancestor-11-page url="https://app.notion.com/p/2aec68f5db4c8079bf18f8789055349a" title="직장"/>
+</ancestor-path>
+<properties>
+{"url":"https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2","검증 상태":"부분 검증","목차":"00 프로젝트 운영","문서 ID":"REPORT-REQ-001","문서 상태":"Draft","문서 유형":"Requirement","버전":"v0.2","범주":"00.1 프로젝트 기준","설명":"AI 탐색 및 통합 관리 허브; 하위 페이지·접기·기존 연결 DB 뷰. 기존 승인 원문 보존, 정본 통합 R1\\~R6 미완.","이름":"요구사항 통합 정의서 — AI 관리 허브 v0.2","최종 수정":"2026-12-09T10:23:59.312Z"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+## 최종 관리 구조 — AI 요구사항 진입점
+
+[현행 GitHub SDD 통합본](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0bea99917376a5e64aac5ac9b8bed4886331f6c2/docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md) — R6 1차 통합 정합성 검수 및 종료 기록. commit 0bea99917376a5e64aac5ac9b8bed4886331f6c2 / blob 84cc10274353bc388a76737f4d4167cb86168ec3, 저장 후 원문 재조회 일치.
+
+기존 승인 요구사항/AC/TV·Revision과 예외 보존. R2/R6 구조 및 선정 원문 확인, 전체 개별 의미 추적 PARTIAL. <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention>와 <mention url="https://app.notion.com/p/431c68f5db4c818c8129e40ad5d21528">03. Master Inventory·수락 및 추적</mention>에서 필요한 절만 조회. 제품 수락 및 신규 승인 아님.
+
+기존 REQ/AC/TV·Revision 및 예외는 변경하지 않음. 실제 제품 수락·검증 근거의 인계는 <mention url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">05. 검증·위험·호환·개발 인계</mention> 참조. R2 구조 대조는 제품 PASS 아님.
+
+버전별 설계 적용·변경 책임은 <mention url="https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0">04. Version Plan·기능별 상세 설계</mention> 참조. 기존 요구사항/AC/TV/Revision 및 변경 승인 권위 유지. R4 분류는 신규 요구사항 등록이나 승인 변경 아님.
+
+R3 공통 설계의 조회 위치는 <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention>. R2 기존 요구사항/AC/TV·원문 및 예외 이력 유지. 설계 후보를 요구사항으로 추가하거나 승인 상태 변경하지 않음.
+
+사용자 채택 — <date start="2026-12-09" />: 제작자와 AI의 관리 진입점 분리. 제작자는 <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention>에서 출시 목표·작업 영역 상태·결과 보고·잔여 조건·승인/다음 판단을 확인한다. AI는 <mention url="https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2">요구사항 통합 정의서 — AI 관리 허브 v0.2</mention>와 <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention>를 먼저 조회한 후 필요한 하위 문서/원문/Revision만 선택적으로 확인한다. 상태 중복 관리, 새 세부 작업 ID/문서 남발 금지. 원문은 기존 Registry/Library/버전별 기준선·고정 GitHub 증거에 보존한다. 문서의 논리 연결과 실제 제품 검증을 구분. 기존 V1 동결·Tasks와 기술 검증 병행, V2/V3 전체 Tasks NO-GO 및 별도 제한 승인 유지.
+
+기능 요구사항, 적용 버전, 변경 이력, Master Inventory·수락 기준은 본 정의서에서 조회. UI 언어 정책/실제 기준 파일·기술 스택·GR/BM 연구는 <mention url="https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd">03. 프론트엔드·UI/UX·Route</mention> 및 <mention url="https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3">02. 공통 시스템·백엔드·데이터·서비스</mention> 참조. V4 THM 변경은 <mention url="https://app.notion.com/p/42ec68f5db4c819c86cdd03a9328f04c">CR-V4-THM-001 — 대형 오버홀·콘텐츠 확장 요구사항 변경 — v1.0</mention>와 해당 승인 기준선이 권위; 자료 분석만으로 신규 정식 요구사항/승인 생성 금지. 제작자용 현황은 WORK-AREA-001에 단일 관리.
+
+## AI 관리 진입점 — 요구사항 통합 정의서 v0.2
+
+역사 기록: 최초 Alpha 통합 v0.1 (4deb960) 당시 상태. 현행 판정 및 전체 고정본은 상단 R6 참조. 기존 승인 원문과 ID/AC/TV는 그대로 보존.
+
+<toggle heading="h2">
+현행 요구사항 — Alpha V1 승인 범위
+
+기준: <mention url="https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68">SDD-BASELINE-001 — SDD v1 요구사항 기준선 및 개발 인계 — v1.0</mention>, <mention url="https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d">PLAN-07 — 영웅 상세 설계 작업 계획</mention>, <mention url="https://app.notion.com/p/42ec68f5db4c81f194bbf180bc5ee91f">PLAN-08 — 도구 상세 설계 작업 계획</mention>. 범위/정책 승인과 실제 기능 검증 별개.
+
+| 기능 영역 | 적용 내용 |
+| --- | --- |
+| 공통 안전 | Base Game·Local Mods·Steam Workshop·User Custom Mods 및 Save 원본 읽기 전용. Workspace Copy 편집, 별도 승인 Export |
+| 프레임·UI·설정 | T-01\~11/S-01\~12/H-01\~09/B-01\~09, CFG-01\~09; 메뉴·검색·언어·설정·종료·복귀. UI 언어와 게임 언어 독립 |
+| 데이터 소스 | P-01\~32/SRC-001\~004 자동 탐색, 중복·위험 경로 차단, 출처 독립 오류·동일 ID 복수 출처 유지 |
+| 검색·즐겨찾기 | Q-01\~52 검색·강조·정확 RecordRef 이동, 등록/해제, 전체·메뉴·데이터 탭 및 Pin 독립 |
+| 영웅 | 목록/뷰어/구성/도감/스킨/설정 6개. 가상값과 실제 편집 분리, 스킬 launch/target 1\~4·조건·근거, 실제 계산/Spine 검증 전 확정 결과 표시 금지 |
+| 번역 | LOC-001\~027 중 LOC014 제외. 조회·생성·수정·검증·저장 P0, 기존 고급 우선순위, 내부 AI API 제외 |
+| 모드 관리 | MODMETA/MOD/ADV 목록·태그·Diff·충돌 후보·순서 계획, 실제 적용 분리. ADV004 제외 |
+| 모드 생성 | MB-01\~20, 명시 commit 등록, 병합·분리 별도 Workspace, 의존·검증·Export |
+| Workspace | W-01\~26/IMP-001\~007, 새 보관본과 편집 복사본 분리, 충돌 Skip 및 명시 승인, 복구 초안과 정상 저장 분리 |
+| 내보내기 | PPTX/XLSX/DOCX/TXT와 Custom Mod 출력 분리, 범위·템플릿·검증·실패 표시. PDF/MD 제외 |
+| MCP | MCP-001\~015/C01\~12/T01\~10, 기본 OFF, 외부 AI 동일 서비스·권한·명시 승인, 자체 채팅 제외 |
+
+V1 대분류 도감 및 몬스터/골동품/던전/마을 전문 상세는 제외(필수 참조와 메뉴 유지), 영웅 도감은 포함. 영웅 세부 원문 6개와 도구의 정확 ID/AC/TV는 고정본 및 기존 하위 페이지에서 확인. HD-U01은 제작사 배포 공식 만화 및 해당 영웅 모드 내 포함 만화만, 일반 사용자 창작 및 별도 만화 모드 제외. X01 승인: 게임 데이터 선택 언어→참조 언어→영어→data\_id; UI 선택→영어→내부 키. LOC002의 JSON UTF-8 Languages/ 계약이 과거 .txt보다 우선.
+</toggle>
+
+<toggle heading="h2">
+버전별 승인 범위와 변경만 관리
+
+| 버전 | 현행 적용·변경 |
+| --- | --- |
+| V1 Alpha | 기존 승인·FIX15/29 동결, 위 범위 유지 |
+| V2 중간 | MEDIA R002/RES R005/NAV A\~D/ERR, 전체 콘텐츠·도구·자원·Report/Save·매니저 조건부. 93 등록 부분집합, 상세 추적 잔여 |
+| V3 Beta | FIX30+승인 overlay+EXT R002+NAV A\~D+ERR; 265 REQ/365 AC/141 TV, 이전 259/359/136은 역사. PH-TV15 보류 |
+| V4 | THM/CM R002 및 AIC 오류 검증, 기존 96/96/40 스냅샷; 추가 요구사항 작업 진행 |
+| V5 | 기존 35/35/17, G14 OPEN, 실제 엔진 지원/실행 별도 |
+| V6 | 기존 24/24/14, D06/D18 OPEN, 외부 연동/전송/실행/비용 별도 |
+
+미착수 V2\~6 승인 개정 가능, 착수 범위 동결. 공통 계약에 영향이 있는 변경만 설계 통합 정의서에 연결. V4\~6은 알파/베타 직접 의존성 외 독립 관리. 정확한 메뉴·Route 미확정.
+</toggle>
+
+<toggle heading="h2">
+추적·수락 및 잔여 조건
+
+Master Inventory 기존 MP12 고정본 사용: V1 등록724/V2 등록93, 별도 V1 trace808 후보(805 활성/2 제외/1 번호 공백), 69 overlay. 역사503/Viewer33, E04 50 제한/4 유지, BL-R04/05·역사 82/16 및 FAV004/WORKS UNKNOWN 보존. 동일 ID와 후보·검증을 임의 병합하지 않는다. 기존 Inventory 원문과 추적표를 재생성하지 않으며 전체 ID 의미·AC/TV 수락 검증은 잔여. 사용 시 해당 ID 원문과 Revision, 실제 시험을 대조.
+
+<mention url="https://app.notion.com/p/431c68f5db4c818c8129e40ad5d21528">03. Master Inventory·수락 및 추적</mention> · <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention>. 기존 보고서 본문과 하위 페이지는 상세 탐색 및 근거로 유지. 위 내용은 새 승인 원문이 아닌 현행 승인 범위의 통합 조회본.
+</toggle>
+
+<toggle heading="h2">
+목차 및 직접 탐색
+
+- <mention url="https://app.notion.com/p/431c68f5db4c812b82cfdc849f4c2ad9">01. 공통·기능별 요구사항</mention> — SDD 원문 DB 연결 뷰, 기능/영역/버전/우선순위 필터.
+- <mention url="https://app.notion.com/p/431c68f5db4c81d6a3e6ef826f630943">02. 버전별 기준선·추가 및 변경</mention> — V1\~6 적용 범위 및 개정.
+- <mention url="https://app.notion.com/p/431c68f5db4c818c8129e40ad5d21528">03. Master Inventory·수락 및 추적</mention> — 기존 통합 인벤토리, AC/TV, GAP, 검토·검증 잔여 DB 뷰.
+- <mention url="https://app.notion.com/p/431c68f5db4c8101a572cec9e1571aac">04. 사용자 시나리오·Clarify·검증 경계</mention> — 목표·흐름, 사용자 결정, 비기능·기술 검증 연결.
+</toggle>
+
+<toggle heading="h2">
+AI 작업 규칙 — 필요한 부분만 읽기
+
+1. 요청의 대상 버전·REQ ID·기능·작업 단계 확인.
+2. 이 허브의 하위 페이지 또는 연결 DB 뷰에서 필요한 원문만 찾고, 적용 Revision/승인 및 대체 관계를 확인한다.
+3. 정확한 원문·Master 공통 계약·버전별 변경과 검증 근거를 대조한다. 미확인·충돌은 OPEN으로 기록하고 임의 확정 금지.
+4. 변경은 대상 버전 원문과 영향받는 공통 계약에만 반영한다. 기존 ID·승인 스냅샷·GitHub pin·시험 증거 보존. 문서 상태와 제품 실행 상태 구분.
+5. 작업 종료 시 현행 정본 색인, 관련 Revision, 근거, 잔여 조건 및 <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention> 갱신. 전체 과거 대화나 전체 자료를 매 작업마다 재조회하지 않는다.
+</toggle>
+
+<toggle heading="h2">
+연결 DB 및 연관 문서
+
+<mention url="https://app.notion.com/p/41cc68f5db4c81b1aef2ec7cd7ba6808" type="database">SDD 요구사항 정의서 — Darkest Dungeon Mod Tool</mention> — 등록된 행만 표시. V1\~6 전수 원문 또는 실제 적용 버전이 완전히 정리되었다는 의미 아님. 기존 '버전'은 텍스트 속성이므로 문서 Revision과 제품 적용 버전을 동일시하지 않는다.
+
+<mention url="https://app.notion.com/p/419c68f5db4c80f889d1f3fc2d6c639d" type="database">문서 관리 데이터베이스 (Document Registry)</mention> · <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention> · <mention url="https://app.notion.com/p/418c68f5db4c810dbca5c3b173f626c7">PROJ-001 — 프로젝트 기획 및 통합 로드맵 — v1.1</mention>
+
+기존 보고서 본문은 아래 보존. 현행 기준은 해당 버전 승인 원문과 확정된 개정이며 본 허브는 탐색 및 향후 정본 통합의 진입점이다.
+</toggle>
+
+## 하위 관리 페이지
+
+<page url="https://app.notion.com/p/431c68f5db4c812b82cfdc849f4c2ad9">
+01. 공통·기능별 요구사항
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c81d6a3e6ef826f630943">
+02. 버전별 기준선·추가 및 변경
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c818c8129e40ad5d21528">
+03. Master Inventory·수락 및 추적
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c8101a572cec9e1571aac">
+04. 사용자 시나리오·Clarify·검증 경계
+</page>
+
+## 01. 문서 개요
+
+2026-12-09 KST 조회 기준. 사용자용 결과 보고서이며 공식 승인·개발 계약을 대체하지 않는다. <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention>에서 접근한다. 최신화는 사용자 요청 시 원문 대조 후 수행한다.
+
+## 02. 전체 현황 및 버전별 범위
+
+| 버전 | 상태 | 주요 결과 | 원문 |
+| --- | --- | --- | --- |
+| V1 | 완료 | 공통 UI·데이터·검색·즐겨찾기·설정·MCP·영웅·도구; 영웅 도감 포함 | <mention url="https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68">SDD-BASELINE-001 — SDD v1 요구사항 기준선 및 개발 인계 — v1.0</mention> |
+| V2 | 완료 | 승인 기준선 및 MEDIA R002·RES R005·NAV19·ERR8 개정; 93 등록행은 전체 분모 아님 | <mention url="https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> |
+| V3 | 완료 | 분석·전투 시뮬레이션·오류 해결 및 NAV/EXT 개정; 265 REQ/365 AC/141 TV | <mention url="https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0">SDD-V3-BASELINE-001 — V3 요구사항 통합 기준선 — v1.0</mention> |
+| V4 | 진행 중 | 승인 기준선 96/96/40; 대형 콘텐츠 확장·시네마틱·AI 오류 검증; 8 REQ/AC R002 | <mention url="https://app.notion.com/p/42ec68f5db4c8130a0ead38b5901524c">SDD-V4-BASELINE-001 — V4 최종 요구사항 기준선 — v1.0</mention> |
+| V5 | 진행 중 | 연구·지원 분류 35/35/17, 6개 결정 승인 | <mention url="https://app.notion.com/p/42ec68f5db4c810987cee2117dcdb27b">SDD-V5-BASELINE-001 — V5 최종 요구사항 기준선 — v1.0</mention> |
+| V6 | 진행 중 | 외부 I/O 연구·지원 분류 24/24/14, 7개 결정 승인 | <mention url="https://app.notion.com/p/42ec68f5db4c818f8b91c0aefd37b154">SDD-V6-BASELINE-001 — V6 최종 요구사항 기준선 — v1.0</mention> |
+
+## 07. 주요 결정 사항
+
+원본 4개 출처와 Save 읽기 전용, Workspace 단일 편집, 별도 승인 Export. V1 및 구현 착수 범위 동결 유지. 미착수 V2\~V6는 승인 개정 가능, ID·이력·GitHub 동기화 유지. V4\~6 진행 중은 추가 작업 상태이며 기존 승인 기준선 철회가 아니다.
+
+## 08. 제한 사항 및 사용자 확인
+
+V1 대분류 도감 및 몬스터·골동품·던전·마을 전문 상세 제외. V5/V6 실제 엔진·외부 실행·비용·전송·배포 승인 아님. V4\~6 추가 작업 범위와 신규 개정은 별도 승인.
+
+## 10. 개발 시 적용할 문서
+
+해당 버전 기준선 및 승인 CR/Revision, <mention url="https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709">MASTER-PLAN-001 — V1~V6 통합 Audit 및 Master Plan — v0.1</mention>, 해당 상세 Plan. 보고서 요약을 개별 요구사항 대신 사용하지 않는다.
+
+## 11. 검증 기록과 잔여 조건
+
+V1 전체 원문 감사 잔여, V2 정식 추적 잔여, V3 PH-TV15 보류, V4 기술·권리, V5 G14, V6 D06/D18 OPEN. 제품 시험은 요구사항 승인과 별도.
+
+## 12. 상세 자료 및 버전 관리
+
+<mention url="https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68">SDD-BASELINE-001 — SDD v1 요구사항 기준선 및 개발 인계 — v1.0</mention> · <mention url="https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0">SDD-V3-BASELINE-001 — V3 요구사항 통합 기준선 — v1.0</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c8130a0ead38b5901524c">SDD-V4-BASELINE-001 — V4 최종 요구사항 기준선 — v1.0</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c810987cee2117dcdb27b">SDD-V5-BASELINE-001 — V5 최종 요구사항 기준선 — v1.0</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c818f8b91c0aefd37b154">SDD-V6-BASELINE-001 — V6 최종 요구사항 기준선 — v1.0</mention>
+
+[동결 철회 감사 v0.2](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c57b12e3f1a030ef015b7d05e2efd9509e2db8e5/docs/architecture/MP-CR-03-FREEZE-WITHDRAWAL-INTEGRATED-AUDIT_v0.2.md). [GitHub 프로젝트](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer). 보고서 v0.1 최초 등록; 원문 버전과 독립.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://419c68f5-db4c-806b-94fa-000b1e526cd7">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+Rows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.
+These columns are read-only, so don't set them: "최종 수정".
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://419c68f5-db4c-806b-94fa-000b1e526cd7" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"설명" TEXT,
+	"버전" TEXT,
+	"범주" TEXT, -- one of ["00.1 프로젝트 기준", "00.2 결정·변경", "10.1 공통 기능", "10.2 콘텐츠 Viewer", "10.3 제작·관리 도구", "20.1 데이터 모델", "20.2 관계·게임 규칙", "20.3 다국어 데이터", "30.1 공통 UI", "30.2 Hero UI", "30.3 기타 UI·시각", "40.1 시스템·데이터 처리", "40.2 서비스·렌더링", "50.1 서비스 계약", "50.2 데이터·작업 흐름", "60.1 구현 계획", "60.2 검증·이슈", "70.1 원본·이관", "70.2 AI 작업 기록"]
+	"검증 상태" TEXT, -- one of ["미검증", "검증 필요", "부분 검증", "검증 완료"]
+	"이전 버전" TEXT, -- JSON array of page URLs relating to collection://419c68f5-db4c-806b-94fa-000b1e526cd7 data source, you must "fetch" collection://419c68f5-db4c-806b-94fa-000b1e526cd7 to query this column
+	"문서 상태" TEXT, -- one of ["Draft", "Review", "Confirmed", "Deprecated"] Default: "Draft".
+	"문서 ID" TEXT,
+	"문서 유형" TEXT, -- one of ["Project", "Requirement", "Data Model", "Frontend", "Backend", "Interface", "Flow", "Plan", "Test", "Issue", "Decision", "Log", "Reference"]
+	"다음 버전" TEXT, -- JSON array of page URLs relating to collection://419c68f5-db4c-806b-94fa-000b1e526cd7 data source, you must "fetch" collection://419c68f5-db4c-806b-94fa-000b1e526cd7 to query this column
+	"목차" TEXT, -- one of ["00 프로젝트 운영", "10 기능 요구사항", "20 데이터·게임 규칙", "30 프론트엔드·UX", "40 백엔드·아키텍처", "50 인터페이스·흐름", "60 개발·검증", "70 출처·기록"]
+	"최종 수정" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was last edited.
+	"이름" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>
+~~~~
+
+### 설계 통합 정의서 — AI 관리 허브 v0.2
+
+~~~~text
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948 as of 2026-12-09T10:25:06.247Z:
+<page url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">
+<ancestor-path>
+<parent-data-source url="collection://419c68f5-db4c-806b-94fa-000b1e526cd7" name="문서 관리 데이터베이스 (Document Registry),b"/>
+<ancestor-2-database url="https://app.notion.com/p/419c68f5db4c80f889d1f3fc2d6c639d" title=""/>
+<ancestor-3-page url="https://app.notion.com/p/418c68f5db4c80329383d48c465b51e1" title="Darkest Dungeon Mod Tool — Project Home"/>
+<ancestor-4-page url="https://app.notion.com/p/418c68f5db4c8013ac81c32ea0174a41" title="‣ "/>
+<ancestor-5-page url="https://app.notion.com/p/40fc68f5db4c809d97a9efd3c3a6b20a" title="프로그램 제작 라운지"/>
+<ancestor-6-page url="https://app.notion.com/p/40fc68f5db4c80eba211d06c558e51c3" title="‣ "/>
+<ancestor-7-page url="https://app.notion.com/p/3d9c68f5db4c807dacdcfec42cefcfba" title="D"/>
+<ancestor-8-page url="https://app.notion.com/p/3d9c68f5db4c8072a804f2983506dd4b" title="
+‣  "/>
+<ancestor-9-page url="https://app.notion.com/p/3b3c68f5db4c8081ba28f33572521830" title="일기"/>
+<ancestor-10-page url="https://app.notion.com/p/3b3c68f5db4c806f86b9c1e0c0f4b834" title="‣ "/>
+<ancestor-11-page url="https://app.notion.com/p/2aec68f5db4c8079bf18f8789055349a" title="직장"/>
+</ancestor-path>
+<properties>
+{"url":"https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948","검증 상태":"부분 검증","목차":"00 프로젝트 운영","문서 ID":"REPORT-PLAN-001","문서 상태":"Draft","문서 유형":"Plan","버전":"v0.2","범주":"00.1 프로젝트 기준","설명":"AI 탐색 및 통합 관리 허브; 하위 페이지·접기·기존 연결 DB 뷰. 기존 승인 원문 보존, 정본 통합 R1\\~R6 미완.","이름":"설계 통합 정의서 — AI 관리 허브 v0.2","최종 수정":"2026-12-09T10:23:56.176Z"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+## 최종 관리 구조 — AI 설계 진입점
+
+[현행 GitHub SDD 통합본](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/0bea99917376a5e64aac5ac9b8bed4886331f6c2/docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md) — R6 1차 통합 정합성 검수 및 종료 기록. commit 0bea99917376a5e64aac5ac9b8bed4886331f6c2 / blob 84cc10274353bc388a76737f4d4167cb86168ec3, 저장 후 원문 재조회 일치.
+
+1차 통합 본문 작성 및 범위 정합성 검수 종료. 전체 Master Design/개별 의미·물리 계약/추적은 부분 완료. R1/R2 기존 부분 완료, R3\~5 1차 본문 통합, R6 범위 검수 수행. R5 고정본의 64개 GitHub commit/path를 22개 tree에서 확인(누락0), 제작자 관리표·Master·두 통합 정의서·하위9개 총13페이지 조회 및 기존4 연결 DB 확인. 핵심 계약 수치·명칭과 버전/COM-AC 역할 일치 확인. 원문 전체/모든 Notion 링크/Registry 행 전수 의미 검수 아님. 남은 개별 계약은 기존 H01\~34/B01\~09/기능 Plan·Tasks·Verify에서 처리하고 별도 R7·세분화 관리 행을 추가하지 않는다. W14/W43 부분 완료, W33 상시. V1 동결/개발·기술 검증 병행, V2/V3 FULL TASKS NO-GO/제한 별도 승인, V4\~6 독립 Plan·연구. 실제 시험/CI/권리/QA/UAT/출시 승인 없음; R5 최신 자동화 조회 실패 및 merge checkout tree 미확인 한계 유지.
+
+작업 시 아래 기존 하위 영역 중 필요한 것만 조회. 과거 R1\~R5 고정본은 해당 작성 시점의 근거.
+
+작성 시점 기록 — R5 1차 검증·개발 인계 본문 통합 / 전체 부분 완료. 기존 T01\~08 기능별 AC/TV·증거·A01\~06/7위험/RIGHTS·B01\~09/H01\~34 및 Alpha/Beta 실제 수락·배포 연결. <mention url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">05. 검증·위험·호환·개발 인계</mention>에서 선택 조회. main 81e21c0 PR76 병합, PR head와 main tree 일치, CI122 실제 로그450 PASS; 별도 main push CI 0 및 merge checkout tree 미확인. PR66 Draft 미병합, CI117 416 PASS(격리 후보). 기술 자동화 최신 실행 결과 조회 실패, 기존 위험/권리 OPEN 및 PH-TV15 보류 유지. 실제 독립 QA·UAT·릴리스/운영 및 개별 전수 수락 잔여. 신규 제품 시험/CI/코드/Tasks/승인/ID/DB 없음. V1 개발/검증 계속, V2/V3 전체 Tasks NO-GO 유지.
+
+작성 시점 기록 — R4 1차 본문 통합 완료 / 전체 부분 완료. V1 동결·Alpha 전체 승인 범위, V2 DP2-03\~09 7개 계약(93 등록 부분집합), V3 13 영역/265 REQ·365 AC·141 TV(1 보류) 및 P09 49/55 Route 증분·이관, V4\~6 승인 연구/Pre-Plan 경계를 <mention url="https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0">04. Version Plan·기능별 상세 설계</mention>에 반영. R3 공통 계약 재사용/확장/신규 분류, MP08/11 호환·확장 원칙, V7 이후 관리 방향 정리. 신규 DB/페이지/정식 ID/승인/Tasks/코드 없음. V4\~6 추가 요구사항 전수 대조·독립 상세 Plan, 개별 REQ/AC/TV·물리 binding·실제 선행 능력/B07\~09/기술·권리 및 당시 R5/R6 잔여(현행 결과는 상단 R6). V1 개발/기술 검증 계속, V2/V3 전체 Tasks NO-GO.
+
+작성 시점 기록 — R3 1차 통합 완료 / 전체 부분 완료. PLAN03/04/05/06, API-COM, D01\~08 및 B02\~05/P09를 공통 상세 책임별로 통합하고 승인 V1·실제 코드·후속 물리 후보를 분리했다. 논리 DTO15, 후속 nested16 및 120 unique API 후보, I05 11테이블+4후보, I08 commit/복구, I11 CAS/외부 adapter, I12 6테이블 후보/신뢰·진단, P09 Route·UI/언어. 신규 구현/승인/정식 ID/DB/서비스/edge 없음. 실제 binding·개별 AC/TV 의미 검수·owner 승인·Windows/DB/Save/LOC2/rights 및 B07\~09, 선행 소비 잔여. V1 개발 및 기술 검증 병행, V2/V3 전체 Tasks NO-GO 유지.
+
+공통 상세 계약 조회: <mention url="https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3">02. 공통 시스템·백엔드·데이터·서비스</mention> · <mention url="https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd">03. 프론트엔드·UI/UX·Route</mention> · <mention url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">05. 검증·위험·호환·개발 인계</mention>. 기존 01은 Master Plan/계약 색인, 04는 버전별 적용·변경 범위. 새 DB 및 페이지 없음.
+
+사용자 채택 — <date start="2026-12-09" />: 제작자와 AI의 관리 진입점 분리. 제작자는 <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention>에서 출시 목표·작업 영역 상태·결과 보고·잔여 조건·승인/다음 판단을 확인한다. AI는 <mention url="https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2">요구사항 통합 정의서 — AI 관리 허브 v0.2</mention>와 <mention url="https://app.notion.com/p/430c68f5db4c8192a9b6fa280deb5948">설계 통합 정의서 — AI 관리 허브 v0.2</mention>를 먼저 조회한 후 필요한 하위 문서/원문/Revision만 선택적으로 확인한다. 상태 중복 관리, 새 세부 작업 ID/문서 남발 금지. 원문은 기존 Registry/Library/버전별 기준선·고정 GitHub 증거에 보존한다. 문서의 논리 연결과 실제 제품 검증을 구분. 기존 V1 동결·Tasks와 기술 검증 병행, V2/V3 전체 Tasks NO-GO 및 별도 제한 승인 유지.
+
+| 상세 영역 | 현행 연결 |
+| --- | --- |
+| <mention url="https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3">02. 공통 시스템·백엔드·데이터·서비스</mention> | ENV-05/현재 GitHub 설정, 개발 언어·기술 스택, GR 사전·생성 규격·공식 모딩·OSS 연구 원문 |
+| <mention url="https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd">03. 프론트엔드·UI/UX·Route</mention> | UI/UX 통합 설계 및 제작자 보고서, Settings 언어 기준본·다국어 및 실제 UI 연계 |
+| <mention url="https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0">04. Version Plan·기능별 상세 설계</mention> | 도구/분석·연구 소분류별 규칙/규격/오버홀 연구 연결, V4-2와 THM R002 |
+| <mention url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">05. 검증·위험·호환·개발 인계</mention> | 기술·권리·배포 검증 근거, 보고서 및 실제 시험 경계 |
+
+원본 물리 이동 없이 기존 DB 등록 및 연결 뷰 유지. 전체 REQ/AC/TV·물리 binding·제품 검증은 이전 잔여 상태 유지.
+
+## AI 관리 진입점 — 설계 통합 정의서 v0.2
+
+역사 기록: 최초 Alpha 통합 v0.1 (4deb960) 당시 상태. 현행 판정 및 전체 고정본은 상단 R6 참조. 기존 승인 원문과 ID/AC/TV는 그대로 보존.
+
+<toggle heading="h2">
+공통 설계 — 실제 작업에서 우선 확인할 계약
+
+기준: <mention url="https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709">MASTER-PLAN-001 — V1~V6 통합 Audit 및 Master Plan — v0.1</mention> 및 <mention url="https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921">PLAN-001 — 개발 단계 및 우선순위 — v1.1</mention>. 40개 논리 모듈/97개 최대 직접 업무 호출 allowlist, 20개 서비스 유지. 아래는 기존 D01\~08 및 후속 D08-A/B 적용 내용의 통합 요약. 고정본에 D01\~08 원문, 40개 모듈의 책임/소유권 표, 영웅·도구 추적, Export/MCP 상세 본문 포함.
+
+| 공통 계약 | 현행 설계 및 책임 |
+| --- | --- |
+| D01/D04 조회·검색 | A05→A04-only; A07 조회와 편집 Protocol/권한 분리, A06·일반 I13에는 조회만. A03 parser, A04 snapshot/Index/LOC/Resource 조율. A05→A07 최대 허용표에 있어도 검색 실행 금지 |
+| D02 출처 갱신 | A01 등록 성공 후 검증 SourceRef·scope·revision 반환, 호출자가 명시 RefreshSource 제출. 고정 I12 handler→A04, stale/취소 폐기, 실패 시 이전 정상본 유지. 동적 이벤트/역호출 금지 |
+| D03 프로젝트 등록 | A13 명시 commit registry 권위, A16 읽기 projection; auto/recovery/staging 제외. A17 최초 Export 성공 이력과 현재 registry는 P02가 조합, 역호출 금지 |
+| D05 원본·Import | 내부 RO viewer 또는 OS 폴더 reveal; 편집기 실행은 Workspace Copy만. 최초 신규 User Custom 보관본만 분리 목적지에 생성 가능, 기존 원본 덮어쓰기 금지 |
+| D06 보호 | 각 owner 분리 쓰기, canonical root·identity·링크/alias·경로 교체·권한·승인 재검증. 실제 안전 입증 불가 fail closed; 원본/Workspace에 로그 출력 금지 |
+| D07 저장·작업 | 단일 writer·OS lock·immutable snapshot·durable journal·revision pointer·멱등 recovery. DB/파일 단일 원자 transaction 가정 금지. OK/PARTIAL/ERROR/CANCELLED와 Task 상태, 실제 commit 효과 구분 |
+| D08 이관 | 기존 모듈 경계·독립 구현; 외부 코드 직접 복사/권리 미확인 사용 금지. AST/DI/dispatch 실제 검사 별도 |
+| D08-A/B | A11/I11 앱 자료·내부 계획 저장과 Workspace 분리. I08 제한 serializer/이미지 변환/GIF PNG 추출, A13 승인·commit/A14 검증. 미검증 포맷·Atlas 임의 편집·원본 쓰기 금지 |
+
+PLAN03 Source→Scanner→Parser→Normalization→Index→LOC/Relation/Resource, SourceID/DataID/RecordID·Evidence·revision·stale 유지. PLAN04 DTO/Result/Page 및 P04-I01 CLOSED, I02\~08 OPEN. PLAN06 실제 물리 저장·복구·권한 조건 별도. B02\~05 물리 후보는 승인된 적용 버전/책임/권한/기술 검증 이후만 사용하며 V1 자동 소급 금지.
+</toggle>
+
+<toggle heading="h2">
+프론트엔드·기능별 상세 및 버전 Plan
+
+공통 AppShell/Toolbar/Sidebar/Home/검색/Favorite/Pin/설정/상태/반응형 재사용. V1 9/51, V2 9/49, V3 10/55 메뉴 구조, 실제 구현률 아님. 12-07 Figma 보류 결정이 기존 필수 인계 표현보다 우선. UX10 HOLD, 실제 Qt·시각/접근성/UAT 별도.
+
+| 설계 | 주요 범위 및 책임 |
+| --- | --- |
+| V1 영웅 | PLAN07 6화면, 목록·뷰어·구성·도감·스킨·설정. X01/HD-U01 최신 승인 우선; A11/I11 제한 Build/만화 등록, 실제 계산·Spine·Save 검증 별도 |
+| V1 도구 | PLAN08 65 문서 ID 색인(63 적용/2 제외, LOC014/ADV004 제외). A07 번역, A15 분석, A11/I11 내부 계획, A16 제작, A13/I08 저장, A14 검증 |
+| Custom Mod 출력 | PLAN09 A17→A14/I08/I09, committed revision, 필수 관계/파일·manifest 검증, 승인·staging·게시·receipt. 생성/게임 인식/활성/적용 구분 |
+| 문서 출력 | A18→A06/I10, frozen DocumentDataset, PPTX/XLSX/DOCX/TXT, source/revision/language/evidence 유지, 미검증 값 구분. PPT 예시 이미 제공, 추가 제출 불필요. V2 전용 템플릿/Report 소급 금지 |
+| MCP | I13 제한 allowlist, 기본 OFF, 실제 지원·권한 교집합만 노출, 원본/DB/셸 직접 접근 및 A09/A10/A11/P02 호출 금지, local approval/revision/scope 검증, 미구현 미노출 |
+| V2/V3 | V2 논리10/10·V3 13/13, 실제 물리 계약·선행 능력·B07\~09 검증 잔여. 고유 UI/기능 및 적용 공통 계약 분리 |
+| V4\~6 | 상위 연구/확장 경계만 유지, 상세 구현·메뉴/Route·권한 미확정. 현재 출시의 직접 의존성만 우선 |
+
+기존 <mention url="https://app.notion.com/p/431c68f5db4c8149b60bd490f1d9c111">01. Master Plan MP01~12·현행 계약 색인</mention> 및 하위 기능/컴포넌트·API·데이터·UI/UX 문서와 연결 DB 뷰 사용. 새 페이지·세부 작업 ID 생성하지 않는다.
+</toggle>
+
+<toggle heading="h2">
+검증 및 개발 인계 — 알파/베타 출시 차단 조건
+
+PLAN01\~10 조건부 승인 10/10, MP01\~12 상위 논리 설계12/12 유지. 7 위험 IDENTITY/RUNTIME/LOC2/WRITE/PACKAGE/LOADORDER/SAVE, RIGHTS, A01\~06, P04-I02\~08 및 H01\~34 원문 유지. 이전 NOT\_RUN/CI는 기록 시점의 증거이며 현재 제품 시험을 덮어쓰지 않는다. 실제 적용 기능별 안전/권리/정확한 AC/TV/Windows·게임/UIUX·회귀·UAT·배포 기준 준수. A01 안전 미확인 쓰기 차단, 독립 조회/개발은 기존 승인 범위 내 계속.
+
+<mention url="https://app.notion.com/p/42ec68f5db4c81b39cffe0071550cd8b">TASKS-001 — V1 구현 작업 분해 및 실행 인계 — v0.1</mention>에서 최신 실제 구현/CI/시험 확인. B06 이후 V2/V3 선행 실제 능력·binding·이관 및 B07\~09 검수 별도, 전체 Tasks NO-GO 유지. 전체 문서 정리가 출시 관련 독립 개발을 차단하지 않는다.
+
+남은 통합은 V1 개별 ID 의미/정본 DB 행·AC/TV 전수, V2/V3 증분·물리 설계·B07\~09, 이후 V4\~6·역사 보관. 기존 두 정의서와 동일 GitHub 통합본만 개정한다.
+</toggle>
+
+<toggle heading="h2">
+목차 및 직접 탐색
+
+- <mention url="https://app.notion.com/p/431c68f5db4c8149b60bd490f1d9c111">01. Master Plan MP01~12·현행 계약 색인</mention> — MP 전체 설계 근거와 최신 변경 연결.
+- <mention url="https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3">02. 공통 시스템·백엔드·데이터·서비스</mention> — 아키텍처, DB, API/DTO, Workspace, 권한, B02\~05 및 설계 Registry 연결 뷰.
+- <mention url="https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd">03. 프론트엔드·UI/UX·Route</mention> — 디자인 시스템, V1/V3 UI, P09 및 UI/UX 자료실 연결 뷰.
+- <mention url="https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0">04. Version Plan·기능별 상세 설계</mention> — V1\~6 고유·증분 범위, 개별 화면/도구.
+- <mention url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">05. 검증·위험·호환·개발 인계</mention> — 기술·권리·H01\~34·B06 및 Tasks.
+</toggle>
+
+<toggle heading="h2">
+AI 작업 규칙 — 필요한 부분만 읽기
+
+1. 요청의 대상 버전·REQ ID·기능·작업 단계 확인.
+2. 이 허브의 하위 페이지 또는 연결 DB 뷰에서 필요한 원문만 찾고, 적용 Revision/승인 및 대체 관계를 확인한다.
+3. 정확한 원문·Master 공통 계약·버전별 변경과 검증 근거를 대조한다. 미확인·충돌은 OPEN으로 기록하고 임의 확정 금지.
+4. 변경은 대상 버전 원문과 영향받는 공통 계약에만 반영한다. 기존 ID·승인 스냅샷·GitHub pin·시험 증거 보존. 문서 상태와 제품 실행 상태 구분.
+5. 작업 종료 시 현행 정본 색인, 관련 Revision, 근거, 잔여 조건 및 <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention> 갱신. 전체 과거 대화나 전체 자료를 매 작업마다 재조회하지 않는다.
+</toggle>
+
+<toggle heading="h2">
+연결 DB 및 연관 문서
+
+<mention url="https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709">MASTER-PLAN-001 — V1~V6 통합 Audit 및 Master Plan — v0.1</mention> — 기존 공통 설계와 후속 변경 원문. 이 허브의 MP 목차가 원문 복제 또는 승인 대체를 의미하지 않는다.
+
+<mention url="https://app.notion.com/p/419c68f5db4c80f889d1f3fc2d6c639d" type="database">문서 관리 데이터베이스 (Document Registry)</mention> · <mention url="https://app.notion.com/p/41ac68f5db4c8123be55f7c91432f5b1" type="database">프로젝트 설계 자료실 (Design & Development Library)</mention> · <mention url="https://app.notion.com/p/430c68f5db4c81e09590d863c53212b2">요구사항 통합 정의서 — AI 관리 허브 v0.2</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c81b39cffe0071550cd8b">TASKS-001 — V1 구현 작업 분해 및 실행 인계 — v0.1</mention>
+
+AI는 문서 상태와 실제 적용 계약·제품 검증 상태를 분리해 읽는다. 기존 보고서 및 B01\~06 기록은 아래 보존. R1\~R6에서 현행 정본을 확인하고 색인을 갱신한다.
+</toggle>
+
+## 하위 관리 페이지
+
+<page url="https://app.notion.com/p/431c68f5db4c8149b60bd490f1d9c111">
+01. Master Plan MP01\~12·현행 계약 색인
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c81778404edba9c9250d3">
+02. 공통 시스템·백엔드·데이터·서비스
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c8157b5aaee0a1f52b5fd">
+03. 프론트엔드·UI/UX·Route
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c810b85a1c172cafa5ac0">
+04. Version Plan·기능별 상세 설계
+</page>
+
+<page url="https://app.notion.com/p/431c68f5db4c815fb97fe20b57f0793b">
+05. 검증·위험·호환·개발 인계
+</page>
+
+## SDD 통합 구조 및 버전별 변경관리 — <date start="2026-12-09" />
+
+사용자 채택: 기존 SDD 산출물을 먼저 통합 정리하고, 이후 신규·변경 요구는 적용 버전별로 관리한다. 공통 계약에 영향을 주는 변경만 Master Plan의 현행 정본에 반영하고 관련 버전에서 참조한다. 이미 승인된 V1 스냅샷 및 구현 착수 범위는 동결·변경 승인 원칙 유지. 기존 문서 원문, ID, Revision, 변경 이력, 검증 증거는 보존한다.
+
+| 논리 관리 영역 | 역할 |
+| --- | --- |
+| 프로젝트 기획·로드맵 | Alpha V1, V2 중간, Beta V3, V4\~6 후속 |
+| Requirements | 승인 원문, 버전별 신규·변경, Clarify |
+| Master Inventory | 요구사항·출처·중복/누락·REQ/AC/TV 추적 |
+| Master Plan | MP01\~12 공통 설계·계약·의존성 |
+| Version Plan | 버전별 고유·증분 구현 범위 및 적용 계약 참조 |
+| 기술 검증·품질 | 위험·기술·권리·수락·UAT 증거 |
+| Tasks/Implement | 구현·PR·CI 및 실제 기능 검증 |
+| 문서 관리·자료실 | 기존 Registry/Library, 정본·과거 이력·근거 |
+
+초기 운영 계획 기록(당시 미착수): [산출물 사전 조사](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7e6d15a8122a2c15eb47c2f77eda62a89acc03bb/docs/architecture/MASTER-PLAN-ARTIFACT-OWNERSHIP-AUDIT_v0.1.json) 완료, [출시 우선 R1\~R6 운영 계획](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/552b5f7f18d383fc882a11b2b0076e7093ce1d57/docs/architecture/MASTER-PLAN-RELEASE-FIRST-CONSOLIDATION_v0.1.md) 채택, 실제 정본 통합 R1\~R6 미착수. <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention> W14 Master Plan 부분 완료(상위 논리 설계 완료 보존), W43 Master Inventory/추적 통합 부분 완료, V1 Plan 기존 완료 유지. 기존 V1 Tasks 및 기술 검증은 병행 유지, V2/V3 전체 Tasks NO-GO 및 기능별 승인 조건 유지. 별도 공개 V2 미정. 문서 물리 이동, 원문 재작성, 신규 요구사항, 코드/main 및 Tasks 변경 없음. 현행 통합 및 종료 판단은 상단 R6 참조.
+
+## B06 — Plan 보완 현황 — <date start="2026-12-09" />
+
+[B06 — 실제 선행 능력 검수 등록부](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/33cdc10793d6c0e86dc44fcc45ece67078321ae1/docs/architecture/B06-V2-V3-ACTUAL-PREDECESSOR-CAPABILITY-AUDIT_v0.1.json) · commit 33cdc10793d6c0e86dc44fcc45ece67078321ae1, blob f32c2aeef05f8bcd9294a5f8b2cd26faffdc0929 재조회 일치. main e9852893a250fd8237a044a68aca328052c17550, PR65 병합(03:08:37 KST), exact CI116 head e7a071a 및 tree 18d06d06c890798b896761c655dc576ea889324c 일치; 별도 main push CI 0. [CI116](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/48124900871) 실제 Windows job147685176802 408 PASS 27.75초. [PR66](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/pull/66) Draft head8b315da, [CI117](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/actions/runs/48127271694) job147693573088 416 PASS 28.57초, 미병합. CI113 PR64 398 PASS 36.19초, 세 job dependency/import/compile/Qt/wheel/install 성공. PR61\~65 병합, PR66/67 및 53/54/55 Draft. PR65 독립 NTFS 10시험만 병합, PR66 기존 경로 GENERIC\_READ handle guard 8 추가 시험 성공, write\_allowed=false, bootstrap/I08 실제 쓰기 미연결. A01 DEFERRED/RISK-WRITE OPEN, TV-W01\~16/SAFE-AC 실제 NOT\_RUN. T02/T03/T04 FOUNDATION 범위, T05-05 IMPLEMENTED\_PARTIAL, T06\~08 완료 근거 미확보. V1 17개 검수 묶음: 제한 환경 구현·검증1/기반12/제품 미구현3/검증 필요1(요구사항 진행률 아님). T02 과거 실제 [heroes.zip](http://heroes.zip) 30/30 Linux 제한 parser 관측 계승, 재실행 아님. 현재 SQLite \:memory\:, Workspace MemoryTransactionStore, I11 preferences/I12 diagnostics volatile, A07 XML 조회만, A17 preview만, A18/모드 도구/MCP 실제 활성 증거 없음. V1 51 소분류 중 bootstrap ready11, 35 deferred, 5 pending; hero.settings 정확 record route 미지원, 실제 UI 수락 아님. V2 논리10/10·49화면/784셀·등록93 부분집합 유지, DP2-03\~09 7계약별 V1 재사용/차단 조건 등록, 실제 V2 소비 능력 PASS0. P06 V3 13영역/265 REQ 중복 없이 동일 연결, 모든 실제 선행 능력 OPEN, 365 AC/141 TV/433 참조 및 PH-TV15 보류 유지. 기존 V3 제한 후보 COM01/02/04/07/12/13 및 NAV009/011/014(9개), V2 16그룹 후보는 별도 승인 전 미착수; 격리/읽기 전용/합성 범위만 검토 가능, 실제 효과 없음. A02\~06/RIGHTS 현행 추가 실증은 이번 재검사하지 않음(B08); 이전 게이트/7 risks 유지. 8 설계 pin·21 코드/검증 근거 pin(정적/발췌 포함), 새 제품 테스트·CI·정식 ID·모듈·간선·Tasks0. AI 검수 분류/의존성 매핑은 관리용이며 제품 수락/독립 리뷰/승인 아님. B06 정적·CI 증거 검수 완료, 실제 선행 능력 전체 부분 완료. V2/V3 전체 Tasks NO-GO. 다음 B07 실제 Route/UI 바인딩·Back/dirty/migration 검수, B08 기술 및 권리, B09 UAT/Release.
+
+## B05 — Plan 보완 현황 — <date start="2026-12-09" />
+
+[B05 — I12 신뢰 전달·Add-on·진단·로그 출력 책임 계약](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b3e42d4853e07b7be942940e524a4b65c581de16/docs/architecture/B05-V2-V3-I12-TRUST-ADDON-DIAGNOSTICS-AND-LOG-WRITER-CONTRACT_v0.1.json) · commit b3e42d4853e07b7be942940e524a4b65c581de16, blob 1b931c0959262fabad6dda417e38aed79ae1ec22 재조회 일치. P04/P05/P07/P08/B02/B03/B04/MP02 8개 pin 확인. main 87b3c575 정적 검토: Qt single-flight TaskBridge의 operation/generation/sequence 및 V1 메모리 진단 유지, TaskEvent.result\_ref는 operation UUID로 인증 참조가 아님. I12 내부 5개 논리 책임(Worker/Trusted Registry/Add-on Broker/Diagnostics/Log Writer), 신규 모듈0. P04 기존 9 producer 그룹 유지, P05 3 결과 종류 후보 별도 승인 전 unbound. 세션·정확 ref·schema·digest·scope·dependency·권한·만료 재확인, pin은 eviction만 방지, 역사 관측은 명시적 읽기 전용; raw Save/외부 설정/결과 handle·grant 외부 노출·영속 저장 금지. P07 A0\~A2 제한 조회/가상/제안, A3\~A5는 독립 UI 승인 후 기존 owner만 효과 수행, I11 등록과 I12 실행/I13 MCP 분리, 실제 broker 호출 경로 unbound 및 OS 격리/SDK/IPC/권리 OPEN. B03 6테이블 DDL 변경 없음, 이벤트 dedup/watermark·정확 재검사 CAS·동일 snapshot·ERROR와 WARNING 분리·미완전 null; 취소·로그 삭제·격리로 오류 해결 금지, owner receipt와 진단 실패 독립. LG-01\~22 및 P08 8 Home 유형·기존 trace 유지. LG16\~20 로그 TXT/CSV/JSON UTF8 수동 출력은 A19 정책/preview 및 I12 제한 writer 후보 선택, CFG-02 Export 경로의 안전한 별도 대상, redaction 기본·원문/비밀 제외·명시 승인/백업/재읽기·제3자 변경 보호. I10 문서 형식 확장이나 A19→I10 신규 간선 없음. LG14/18 회전 파일·Logs/는 SQLite 권위 DB의 제한 redacted projection 후보, 물리 회전/용량/동기화 미검증; 30일/7·30·90 및 10MB/100MB 초기 후보 유지. MP02 기존 40/97, 관련 17쌍 허용표 검수, 신규 간선0; broker 허가 의미 아님. 합성 JS predicate 94/94(8 묶음), 제품 시험/실제 Add-on 실행/로그 파일 생성 0. AI 선택: I12 제한 로그 writer 및 P05 결과 discriminator·회전 projection 후보; 상위 권한 승인/실제 binding/Windows/보안/권리 검증은 OPEN. B05 설계 검토 완료, 전체 부분 완료; B01/B02/B03/B04 잔여 유지, V2/V3 전체 Tasks NO-GO. 다음 B06 실제 V1/V2 선행 기능·CI·제품 증거 검수.
+
+## B04 — Plan 보완 현황 — <date start="2026-12-09" />
+
+[B04 — I11 외부 Adapter·프로필/프리셋 교환 책임 계약](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/216ead418bd0027ae20e3f28c9e100121170ac20/docs/architecture/B04-V2-V3-I11-EXTERNAL-ADAPTER-AND-EXCHANGE-OWNERSHIP-CONTRACT_v0.1.json) · commit 216ead418bd0027ae20e3f28c9e100121170ac20, blob 400e1d78cfffc497034edec0916025aa6801b403 재조회 일치. main 87b3c575 정적 확인: I11 volatile registration/preferences, A11 bounded CAS, 실제 외부 연동 미검증. P05 15 ports/7 adapter ports/24 DTO/13 states 계승; B03 기존 7 collection 유지, P04 RPT26 및 P05 프로필 교환은 I11 제한 데이터 전용 Adapter 후보로 분리. A15 분석 전용, P02 독립 A11 요청 및 I12 신뢰 전달(B05); A13/I08·A17/I09·A18/I10 기존 책임 유지. MP02 기존 40/97, 관련 9 호출쌍 허용, 신규 간선0. MINT 11 조건부 승인 범위 유지, 정식 leaf AC/TV 추가 없음. 외부 UUID/경로/제목만으로 식별 금지, 미해결 Import는 초안 유지 및 명시 선택, CAS·정확 Revision, 교환과 외부 적용 분리. 외부 변경은 검증된 대상·스키마·백업·일회 승인·잠금/재확인·재읽기, 제3자 변경 시 복구 중지, 원본/Save RO. 합성 JS gate/outcome 검사 31/31 PASS, 실제 제품·매니저 실행·외부 쓰기 0. AI 선택: 제한 I11 소유권 및 교환 envelope 후보; Master app-only 기준을 실제 변경 승인한 것이 아님. OWNER\_OVERLAY/READ/WRITE/A01/A05/IDENTITY/RIGHTS/B03/B05 및 실제 binding OPEN. B04 설계 검토 완료, 전체 부분 완료, V2/V3 전체 Tasks NO-GO. 다음 B05 I12 신뢰 전달·Add-on·진단·외부 로그 writer 책임.
+
+## B03 — Plan 보완 현황 — <date start="2026-12-09" />
+
+[B03 — DB·영속 저장·트랜잭션·이관 계약](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/52f64e3dd43174aa33e48d22188f513ce8fe470a/docs/architecture/B03-V2-V3-PERSISTENCE-TRANSACTION-AND-MIGRATION-CONTRACT_v0.1.json) · commit 52f64e3dd43174aa33e48d22188f513ce8fe470a, blob c37e5f5d692742e1e6be597c0f68064da4e86415 재조회 확인. main b0f35999 정적 소스 확인(실제 V1 CI 신규 실행 없음): I05 11테이블 메모리 SQLite 및 checkpoint codec v1/v2, I08 volatile transaction/HS18 내부 구성 파일, I11 volatile registration/preferences, I12 memory diagnostics, 실제 영속 adapter 미구현. I05 11+4 수정 DDL 보존, known LOC mapping VERIFIED만·미확인 raw 별도, complete-only publish 및 source\_publication/index\_meta/identity atomic, partial/stale은 기존 정상본 유지, retire/clear 시 publication 제거·identity/tombstone 보존. I08 실제 기존 JournalState 8개에 checkpoint 대응, immutable revision/manifest/current pointer/journal/receipt 및 9 저장 항목, pointer·manifest·journal 일치 후 registry, INDEX\_PENDING 저장 성공과 파생 index 실패 구분, HS18 별도 DB 금지, autosave 5분·backup10 기본 및 보호 참조 유지. I11 기존 7 collection 보존+P04/P07/MTL/AL typed 후보, 기존 codec 호환·CAS·미해결 route/Favorite/Pin 유지, 외부 파일 교환/manager B04 승인 전 unbound. I12 단일 별도 SQLite 진단 후보 6테이블(메타/episode/accepted event/log/owner receipt projection/resolution receipt), 이벤트 watermark+dedup+CAS+원자 update, 로그 삭제/retention과 미해결 분리, 미완전 aggregate null, 레거시 warning 미분류 보존. P04 Save/ToolResultRef session only, P07 live grants/session volatile. 4 owner별 copy/validate/activate/복구·ledger 계약; 분산 transaction/자동 rollback/downgrade 금지. 기존 22 families/13 V3 영역/40모듈/97간선 유지. 새로운 합성 SQLite 3.46.1 임시 파일 18/18 PASS(DDL SHA256 953861cae536753ccf3ab08bd2cb2546fb7dddbdaaa444704c543510e01c6015 정확 일치), 정상 close/reopen 및 pre-commit 주입 롤백 확인, 실제 Windows/제품 DB·power loss·권한·이관 시험 아님. 기존 P03 9개 합성 검사는 역사 근거, 이번 미재실행. AI 선택: I12 SQLite 및 신규 물리 schema/경로·migration ledger는 계약 후보, 실제 저장 경로/codec/DDL binding/Windows A01 및 제품 AC/TV 미검증, B03 설계 범위 완료·실효 검증 포함 전체 PARTIAL, P03 PARTIAL. B01/B02 잔여 및 B04/I11 외부 adapter, B05/I12 trust/broker/외부 log writer 별도. V2/V3 전체 Tasks NO-GO, 신규 정식 ID/모듈/간선/실제 제품 코드/main/기술 게이트 해제 0.
+
+## 최종 통합 검수 결과 및 B01/B02 보완 — <date start="2026-12-09" />
+
+[최종 통합 검수 등록부](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7d635deaa7f7622707f0bf28f95de8ba922e0b95/docs/architecture/V2-V3-MASTER-FINAL-INTEGRATED-REVIEW_v0.1.json) · [B01 등록 개별 추적](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/048028818df79f28aa18ff707020c0a48657404b/docs/architecture/B01-V2-REGISTERED-LEAF-TRACE-AND-AC-ROLE-REVIEW_v0.1.json) · [B02 API·중첩 DTO 정합화](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/abff9d3d708924fde87b94c71c493483a7810318/docs/architecture/B02-V2-V3-PORT-AND-NESTED-DTO-CONSOLIDATION_v0.1.json) 저장 및 고정본 재조회 확인. 이전 A11→A19 검출은 P05 flows의 금지 설명을 정규식으로 추출한 오탐. 명시 pair 배열만 재검사 P03 66/P04 29/P05 17/P06 19/P07 31/P08 27/P09 32, 합집합 78/78 기존 허용 97 내, 신규 모듈/간선 0. 34 Master 인계 원문 유지, H22\~25 범위 외. 통합 검수 작업 자체 완료(제한 유지), P01\~P10 중 8 범위 완료/2 부분 완료 + 최종 감사 완료 = 9/11, 제품 진척률 아님. B01 현행 Notion 5페이지 93/93 요구 원문·수락 근거 문구 일치: 개별/inline 조건36, 그룹25, 별도 번호 AC 없는 원문 정책32. 기존 공통 AC는 참조 후보, TV는 선행 후보, 16 그룹 전수 개별 의미·E04 50 제한/역사 예외 유지, P02 PARTIAL. P04 RPT26 기존 등록 정확 일치·설계 우선 적용만. B02 기존 61 목표 계약+P04\~08 64 증분 원시 항목125/고유 후보 key120(실제 API 수 아님), 중복 이름5(A18.export\_document/preview\_report\_dataset, A19.list\_errors/record\_task/delete\_logs) 우선 적용/호환 규칙, 7 묶음 책임 정리, 중첩 DTO 후보16·순수 합성 검사24/24. 기존 V1 [SourceType.SAVE](http://SourceType.SAVE) 존재하나 일반 SourceScope/인덱스 편입 금지. A15 외부 매니저 generic 예약 held, I11 app-only 유지 및 외부 제한 adapter 별도 승인, I12 trust/broker/diagnostic 경계 분리, 로그 외부 writer 미지정. 실제 타입 구현/DI/AST/dispatch/DDL/Windows/권한/UI/선행 기능 미검증, P03 PARTIAL. B01/B02 보완 진행했으나 전체 완료 아님. B03\~05 물리 저장/owner 검토, B06\~09 구현/Route/기술·권리/UAT 별도 유지. 이전 감사 스냅샷 PR63 병합 CI112 396 PASS, PR64 당시 draft CI113 398 PASS, 본 작업에서 최신 PR 상태 재확인하지 않음. V2/V3 전체 Tasks NO-GO, 제한 후보 별도 승인. 공식 ID/제품 코드/main/실제 제품 시험/자동화 변경 없음.
+
+## 01. 문서 개요
+
+2026-12-09 KST 조회 기준. 사용자용 결과 보고서이며 공식 승인·개발 계약을 대체하지 않는다. <mention url="https://app.notion.com/p/430c68f5db4c810b903df98dcce3d0ac">작업 영역 통합 관리표 — 제작자용</mention>에서 접근한다. 최신화는 사용자 요청 시 원문 대조 후 수행한다.
+
+## 02. 전체 현황
+
+| 범위 | 상태 | 결과 및 제한 |
+| --- | --- | --- |
+| Master Plan | 완료 | 12/12 상위 논리 설계, 34 인계 그룹; 실제 구현·검증 제외 |
+| V1 | 완료 | PLAN01\~10 10/10 조건부 승인; 기능별 기술 게이트 유지 |
+| V2 | 부분 완료 | 논리 10/10 종료; P03 API/DB/DI, P04 Save·Report, P05 외부 매니저 설계 후보 확보; 최종 통합 및 실제 binding 미완 |
+| V3 | 부분 완료 | 논리 13/13 종료, 433 참조 처분; 물리 후보 정합화 및 선행 능력 미입증 |
+| V4\~V6 | 확인 필요 | 상위 논리 범위 존재, 독립 상세 Plan 미확인 |
+
+## 05. 주요 설계 결과
+
+40 모듈/97 최대 허용 간선/20 서비스 유지. 원본 보호, Workspace 단일 writer, 앱 전용 데이터 분리, 명시적 Export, 신뢰된 참조·권한·revision 검증. V2 외부 매니저 Adapter는 별도 승인 전 실제 효과 비활성. V3 전투 분석은 선행 기능 및 실제 규칙 검증 필요.
+
+## 08. 제한 사항 및 사용자 확인
+
+V2/V3 전체 Tasks NO-GO. 제한 후보도 별도 명시 승인 필요. V2 I11/I12 책임 overlay 및 물리 통합 승인 잔여. V1 조건부 설계 승인은 제품 검수 완료가 아니다.
+
+## 10. 개발 시 적용할 문서
+
+<mention url="https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709">MASTER-PLAN-001 — V1~V6 통합 Audit 및 Master Plan — v0.1</mention> · <mention url="https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921">PLAN-001 — 개발 단계 및 우선순위 — v1.1</mention> · <mention url="https://app.notion.com/p/42fc68f5db4c814aa60ad247386e85f1">V2-DETAIL-PLAN-001 — V2 상세 설계 작업 계획 — v0.1</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c815f98c8d7e0d23a7691">SDD-V3-PLAN-001 — V1~V3 기준선 동결 및 V3 논리 PLAN — v0.1</mention>. <mention url="https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68">SDD-BASELINE-001 — SDD v1 요구사항 기준선 및 개발 인계 — v1.0</mention> · <mention url="https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c81608d32f62b200981b0">SDD-V3-BASELINE-001 — V3 요구사항 통합 기준선 — v1.0</mention>. 승인된 개별 API/DTO 및 허용 간선 계약 우선.
+
+## 11. 검증 기록과 잔여 조건
+
+V2 P03 합성 SQL 9/9, P04 순수 설계 검사 31/31, P05 37/37; 제품 시험 아님. V2 정식 추적 16그룹, 실제 인터페이스/권한/통합 검토, V3 실제 선행 능력 및 물리 계약, A01\~06/권리/제품 검증 잔여.
+
+## 12. 상세 자료 및 버전 관리
+
+<mention url="https://app.notion.com/p/42ec68f5db4c81539054f0075a3a7709">MASTER-PLAN-001 — V1~V6 통합 Audit 및 Master Plan — v0.1</mention> · <mention url="https://app.notion.com/p/42bc68f5db4c812490dfef16ad798921">PLAN-001 — 개발 단계 및 우선순위 — v1.1</mention> · <mention url="https://app.notion.com/p/42fc68f5db4c814aa60ad247386e85f1">V2-DETAIL-PLAN-001 — V2 상세 설계 작업 계획 — v0.1</mention> · <mention url="https://app.notion.com/p/42ec68f5db4c815f98c8d7e0d23a7691">SDD-V3-PLAN-001 — V1~V3 기준선 동결 및 V3 논리 PLAN — v0.1</mention>. [V2 P05 계약](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/001ff064e9c9a68da7d75e5d5d6b2b6104f05e28/docs/architecture/P05-V2-EXTERNAL-MANAGER-ADAPTER-PHYSICAL-CONTRACT_v0.1.json) · [V3 통합 검토](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/410ee8153b05e511c153ed4f266eda35da7f1300/docs/architecture/V3-DETAIL-PHYSICAL-RECONCILIATION-AND-ENTRY-GATE_v0.1.json). 보고서 v0.1.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://419c68f5-db4c-806b-94fa-000b1e526cd7">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+Rows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.
+These columns are read-only, so don't set them: "최종 수정".
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://419c68f5-db4c-806b-94fa-000b1e526cd7" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"설명" TEXT,
+	"버전" TEXT,
+	"범주" TEXT, -- one of ["00.1 프로젝트 기준", "00.2 결정·변경", "10.1 공통 기능", "10.2 콘텐츠 Viewer", "10.3 제작·관리 도구", "20.1 데이터 모델", "20.2 관계·게임 규칙", "20.3 다국어 데이터", "30.1 공통 UI", "30.2 Hero UI", "30.3 기타 UI·시각", "40.1 시스템·데이터 처리", "40.2 서비스·렌더링", "50.1 서비스 계약", "50.2 데이터·작업 흐름", "60.1 구현 계획", "60.2 검증·이슈", "70.1 원본·이관", "70.2 AI 작업 기록"]
+	"검증 상태" TEXT, -- one of ["미검증", "검증 필요", "부분 검증", "검증 완료"]
+	"이전 버전" TEXT, -- JSON array of page URLs relating to collection://419c68f5-db4c-806b-94fa-000b1e526cd7 data source, you must "fetch" collection://419c68f5-db4c-806b-94fa-000b1e526cd7 to query this column
+	"문서 상태" TEXT, -- one of ["Draft", "Review", "Confirmed", "Deprecated"] Default: "Draft".
+	"문서 ID" TEXT,
+	"문서 유형" TEXT, -- one of ["Project", "Requirement", "Data Model", "Frontend", "Backend", "Interface", "Flow", "Plan", "Test", "Issue", "Decision", "Log", "Reference"]
+	"다음 버전" TEXT, -- JSON array of page URLs relating to collection://419c68f5-db4c-806b-94fa-000b1e526cd7 data source, you must "fetch" collection://419c68f5-db4c-806b-94fa-000b1e526cd7 to query this column
+	"목차" TEXT, -- one of ["00 프로젝트 운영", "10 기능 요구사항", "20 데이터·게임 규칙", "30 프론트엔드·UX", "40 백엔드·아키텍처", "50 인터페이스·흐름", "60 개발·검증", "70 출처·기록"]
+	"최종 수정" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was last edited.
+	"이름" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>
+~~~~
