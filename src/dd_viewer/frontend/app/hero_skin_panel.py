@@ -88,7 +88,7 @@ class HeroSkinPanel(QWidget):
         layout.addWidget(self.hero_label)
         row=QHBoxLayout()
         self.scan_scope=QComboBox()
-        self.scan_scope.addItem("All registered sources",("all",None))
+        self.scan_scope.addItem(self.shell.ui("alpha.skin.all_registered_sources"),("all",None))
         for kind in SOURCE_TYPES:self.scan_scope.addItem(kind.value,("type",kind.value))
         self.scan=QPushButton()
         self.cancel=QPushButton()
@@ -106,23 +106,23 @@ class HeroSkinPanel(QWidget):
         self.candidate_search=QLineEdit()
         self.candidate_search.setMaxLength(256)
         self.sort=QComboBox()
-        for label,key in (("Name","name"),("Hero","hero"),("Source","source"),("Original slot","slot"),("Compatibility","compatibility")):
-            self.sort.addItem(label,key)
+        for label_key,key in (("label.name","name"),("alpha.skin.sort_hero","hero"),("label.source","source"),("alpha.skin.sort_original_slot","slot"),("alpha.skin.sort_compatibility","compatibility")):
+            self.sort.addItem(self.shell.ui(label_key),key)
         self.direction=QComboBox()
-        self.direction.addItem("Ascending",False)
-        self.direction.addItem("Descending",True)
+        self.direction.addItem(self.shell.ui("alpha.skin.ascending"),False)
+        self.direction.addItem(self.shell.ui("alpha.skin.descending"),True)
         self.filter_source=QComboBox()
-        self.filter_source.addItem("All scanned sources","")
+        self.filter_source.addItem(self.shell.ui("alpha.skin.all_scanned_sources"),"")
         self.filter_compatibility=QComboBox()
-        self.filter_compatibility.addItem("All classifications","")
+        self.filter_compatibility.addItem(self.shell.ui("alpha.skin.all_classifications"),"")
         for value in CLASSIFICATIONS:self.filter_compatibility.addItem(value,value)
         for w in (self.candidate_search,self.sort,self.direction,self.filter_source,self.filter_compatibility):filters.addWidget(w)
         layout.addLayout(filters)
         row=QHBoxLayout()
         self.filter_selected=QComboBox()
-        for label,key in (("All selections",""),("Selected","selected"),("Unselected","unselected")):self.filter_selected.addItem(label,key)
+        for label_key,key in (("alpha.skin.all_selections",""),("alpha.skin.selected","selected"),("alpha.skin.unselected","unselected")):self.filter_selected.addItem(self.shell.ui(label_key),key)
         self.filter_issue=QComboBox()
-        self.filter_issue.addItem("All issues","")
+        self.filter_issue.addItem(self.shell.ui("alpha.skin.all_issues"),"")
         for value in ISSUES:self.filter_issue.addItem(value,value)
         self.reset_filters=QPushButton()
         self.select_visible=QPushButton()
@@ -143,7 +143,7 @@ class HeroSkinPanel(QWidget):
         self.preview_result=None
         self.preview_candidate=None
         self.preview_tabs=QTabWidget()
-        self.preview_tabs.addTab(self.details,"Details")
+        self.preview_tabs.addTab(self.details,self.shell.ui("alpha.skin.tab_details"))
         preview_page=QWidget()
         preview_layout=QVBoxLayout(preview_page)
         self.preview_files=QComboBox()
@@ -159,12 +159,12 @@ class HeroSkinPanel(QWidget):
         self.preview_info=QPlainTextEdit()
         self.preview_info.setReadOnly(True)
         preview_layout.addWidget(self.preview_info,1)
-        self.preview_tabs.addTab(preview_page,"Original preview")
+        self.preview_tabs.addTab(preview_page,self.shell.ui("alpha.skin.tab_original_preview"))
         self.palette=SkinPalettePanel()
-        self.preview_tabs.addTab(self.palette,"Palette")
+        self.preview_tabs.addTab(self.palette,self.shell.ui("alpha.skin.tab_palette"))
         self.resource_info=QPlainTextEdit()
         self.resource_info.setReadOnly(True)
-        self.preview_tabs.addTab(self.resource_info,"Resource conflicts")
+        self.preview_tabs.addTab(self.resource_info,self.shell.ui("alpha.skin.tab_resource_conflicts"))
         review_page=QWidget()
         review_layout=QVBoxLayout(review_page)
         self.merge_review_info=QPlainTextEdit()
@@ -178,12 +178,12 @@ class HeroSkinPanel(QWidget):
         review_layout.addLayout(actions)
         self.force_ack=QCheckBox("I acknowledge slot-only request; no shared overwrite or safety bypass")
         review_layout.addWidget(self.force_ack)
-        self.preview_tabs.addTab(review_page,"Merge review")
+        self.preview_tabs.addTab(review_page,self.shell.ui("alpha.skin.tab_merge_review"))
         self.fx=SkinFxPanel()
-        self.preview_tabs.addTab(self.fx,"FX providers")
+        self.preview_tabs.addTab(self.fx,self.shell.ui("alpha.skin.tab_fx_providers"))
         self.plan_info=QPlainTextEdit()
         self.plan_info.setReadOnly(True)
-        self.preview_tabs.addTab(self.plan_info,"Merge plan")
+        self.preview_tabs.addTab(self.plan_info,self.shell.ui("alpha.skin.tab_merge_plan"))
         self.config_view=None
         self.config_preview=None
         self.config_preview_binding=None
@@ -193,7 +193,7 @@ class HeroSkinPanel(QWidget):
         config_tab=QWidget()
         config_layout=QVBoxLayout(config_tab)
         self.config_targets=QComboBox()
-        self.config_targets.addItem("New volatile configuration draft",None)
+        self.config_targets.addItem(self.shell.ui("alpha.skin.new_volatile_configuration"),None)
         config_layout.addWidget(self.config_targets)
         self.config_list=QPushButton("List Workspace configurations")
         self.config_save=QPushButton("Preview configuration save")
@@ -206,7 +206,7 @@ class HeroSkinPanel(QWidget):
         self.config_info=QPlainTextEdit()
         self.config_info.setReadOnly(True)
         config_layout.addWidget(self.config_info)
-        self.preview_tabs.addTab(config_tab,"Configuration")
+        self.preview_tabs.addTab(config_tab,self.shell.ui("alpha.skin.tab_configuration"))
         self.config_info.setPlainText("Workspace configuration v1. Volatile draft only; durable Save / Restore unavailable. No materialized pack or registry entry. Durable save outcome requires verified Workspace receipt and pointer.")
         self.config_list.clicked.connect(lambda:self.submit_config("LIST"))
         self.config_save.clicked.connect(lambda:self.submit_config("PREVIEW_SAVE"))
@@ -240,7 +240,7 @@ class HeroSkinPanel(QWidget):
         self.pack_claims=QComboBox()
         pack_layout.addWidget(self.pack_claims)
         self.pack_reason=QLineEdit()
-        self.pack_reason.setPlaceholderText("Explicit request reason")
+        self.pack_reason.setPlaceholderText(self.shell.ui("alpha.skin.request_reason"))
         self.pack_reason.setMaxLength(512)
         pack_layout.addWidget(self.pack_reason)
         actions=QHBoxLayout()
@@ -263,7 +263,7 @@ class HeroSkinPanel(QWidget):
         self.build_pack=QPushButton("Build pack — validation required")
         self.build_pack.setEnabled(False)
         pack_layout.addWidget(self.build_pack)
-        self.preview_tabs.addTab(self.pack_tab,"Pack preparation")
+        self.preview_tabs.addTab(self.pack_tab,self.shell.ui("alpha.skin.tab_pack_preparation"))
         self.pack_name.textChanged.connect(self.refresh_pack_preparation)
         self.fx.projection_changed.connect(self.refresh_merge_plan)
         self.exclude_candidate.clicked.connect(lambda:self.edit_merge_intent("EXCLUDE"))
@@ -321,6 +321,19 @@ class HeroSkinPanel(QWidget):
         return (SOURCE_TYPES if kind=="all" else tuple(s for s in SOURCE_TYPES if s.value==choice)),None
 
     def translate(self):
+        self.scan_scope.setItemText(0,self.shell.ui("alpha.skin.all_registered_sources"))
+        for value,key in (("name","label.name"),("hero","alpha.skin.sort_hero"),("source","label.source"),("slot","alpha.skin.sort_original_slot"),("compatibility","alpha.skin.sort_compatibility")):
+            relabel_choice(self.sort,value,self.shell.ui(key))
+        for combo,value,key in ((self.direction,False,"alpha.skin.ascending"),(self.direction,True,"alpha.skin.descending"),
+                (self.filter_source,"","alpha.skin.all_scanned_sources"),(self.filter_compatibility,"","alpha.skin.all_classifications"),
+                (self.filter_selected,"","alpha.skin.all_selections"),(self.filter_selected,"selected","alpha.skin.selected"),
+                (self.filter_selected,"unselected","alpha.skin.unselected"),(self.filter_issue,"","alpha.skin.all_issues"),
+                (self.config_targets,None,"alpha.skin.new_volatile_configuration"),(self.preview_files,None,"alpha.skin.select_original_asset")):
+            relabel_choice(combo,value,self.shell.ui(key))
+        for index,key in enumerate(("alpha.skin.tab_details","alpha.skin.tab_original_preview","alpha.skin.tab_palette","alpha.skin.tab_resource_conflicts",
+                "alpha.skin.tab_merge_review","alpha.skin.tab_fx_providers","alpha.skin.tab_merge_plan","alpha.skin.tab_configuration","alpha.skin.tab_pack_preparation")):
+            self.preview_tabs.setTabText(index,self.shell.ui(key))
+        self.pack_reason.setPlaceholderText(self.shell.ui("alpha.skin.request_reason"))
         relabel_choice(self.hero_source,None,self.shell.ui("field.all_sources"))
         relabel_choice(self.heroes,None,self.shell.ui("field.select_exact_hero"))
         self.heading.setText(self.shell.ui("alpha.skin.inventory_notice"))
@@ -537,7 +550,7 @@ class HeroSkinPanel(QWidget):
         previous=self.filter_source.currentData()
         self.filter_source.blockSignals(True)
         self.filter_source.clear()
-        self.filter_source.addItem("All scanned sources","")
+        self.filter_source.addItem(self.shell.ui("alpha.skin.all_scanned_sources"),"")
         for kind in SOURCE_TYPES:self.filter_source.addItem(kind.value,"type:"+kind.value)
         for row in report.sources:
             source=row.source
@@ -1055,7 +1068,7 @@ class HeroSkinPanel(QWidget):
         self.preview_expected=None
         self.preview_files.blockSignals(True)
         self.preview_files.clear()
-        self.preview_files.addItem("Select original PNG / Atlas / Skeleton",None)
+        self.preview_files.addItem(self.shell.ui("alpha.skin.select_original_asset"),None)
         if candidate is not None:
             files=tuple(r.ref for r in candidate.files if r.role in ("PNG","FX_PNG","ATLAS","FX_ATLAS","SKEL","FX_SKEL"))
             for file in files:self.preview_files.addItem(file.path,file)
@@ -1220,7 +1233,7 @@ class HeroSkinPanel(QWidget):
         previous=self.config_targets.currentData()
         self.config_targets.blockSignals(True)
         self.config_targets.clear()
-        self.config_targets.addItem("New volatile configuration draft",None)
+        self.config_targets.addItem(self.shell.ui("alpha.skin.new_volatile_configuration"),None)
         for row in view.rows:
             self.config_targets.addItem(f"{row.name} | {row.workspace_id} | g{row.generation} | schema {row.schema_version} | {row.read_status}",row)
         for target in view.workspace_targets:

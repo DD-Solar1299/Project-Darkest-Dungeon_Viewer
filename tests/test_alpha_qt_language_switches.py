@@ -73,6 +73,10 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
             assert read.loc_files.accessibleName()==ui_text(value,"alpha.loc.file")
             assert read.loc_result.accessibleName()==ui_text(value,"alpha.loc.diagnostic_result")
             assert skin.direction.currentData()==selected
+            assert skin.direction.currentText()==ui_text(value,"alpha.skin.descending")
+            assert skin.preview_tabs.tabText(0)==ui_text(value,"alpha.skin.tab_details")
+            assert skin.preview_tabs.tabText(8)==ui_text(value,"alpha.skin.tab_pack_preparation")
+            assert skin.filter_source.itemText(0)==ui_text(value,"alpha.skin.all_scanned_sources")
             assert build.mode.itemText(build.mode.findData("BASE"))==ui_text(value,"field.base")
             assert codex.tabs.tabText(0)==ui_text(value,"tab.hero_background")
             assert not skin.merge.isEnabled()
