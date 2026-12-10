@@ -94,11 +94,11 @@ class DiagnosticsPanel(QWidget):
     def translate(self):
         for i,pair in enumerate((("프로그램 정보","Information"),("미해결 오류","Unresolved"),("로그","Logs"),("작업","Tasks"))):
             self.tabs.setTabText(i,self.t(*pair))
-        self.filter.setPlaceholderText(self.t("표시된 안전 진단 필터","Filter safe diagnostics"))
+        self.filter.setPlaceholderText(self.shell.ui("hint.filter_safe_diagnostics"))
         self.filter.setAccessibleName(self.shell.ui("hint.diagnostic_filter"))
         self.level.setAccessibleName(self.shell.ui("hint.log_level"))
         self.items.setAccessibleName(self.shell.ui("hint.diagnostic_items"))
-        self.level.setItemText(0,self.t("모든 수준","All levels"))
+        self.level.setItemText(0,self.shell.ui("label.all_levels"))
         for w,ko,en in ((self.copy,"복사","Copy"),(self.delete,"선택 로그 삭제","Delete selected"),
             (self.clear,"전체 로그 삭제","Clear logs"),(self.recheck,"출처 재검증","Recheck source"),(self.cancel,"작업 취소","Cancel task")):
             w.setText(self.t(ko,en));w.setAccessibleName(self.t(ko,en))
@@ -153,7 +153,7 @@ class DiagnosticsPanel(QWidget):
         self.items.replace_rows(projected,identity=identity,select_first=True)
         self.select()
         if snapshot is not None and tab==2 and snapshot.log_truncated:
-            self.detail.setText(self.detail.text()+"\n"+self.t("오래된 로그 일부는 메모리 한도에 따라 제거됨","Older logs removed by memory limit"))
+            self.detail.setText(self.detail.text()+"\n"+self.shell.ui("label.older_logs_removed_by_memory_limit"))
 
     def select(self,*_):
         obj=self.selected()
@@ -187,7 +187,7 @@ class DiagnosticsPanel(QWidget):
             r.ref.source_revision==issue.source_revision),None)
 
     def confirm(self,message):
-        return confirm_dialog(self,self.t("확인","Confirm"),message)
+        return confirm_dialog(self,self.shell.ui("common.confirm"),message)
 
     def copy_selected(self):
         if self.selected() is not None:
@@ -195,19 +195,19 @@ class DiagnosticsPanel(QWidget):
 
     def delete_selected(self):
         obj=self.selected()
-        if self.tabs.currentIndex()==2 and obj is not None and self.confirm(self.t("선택 로그만 삭제할까?","Delete selected log only?")):
+        if self.tabs.currentIndex()==2 and obj is not None and self.confirm(self.shell.ui("label.delete_selected_log_only")):
             self.bridge.diagnostics.delete_logs((obj.log_id,),confirmed=True)
             self.render()
 
     def clear_logs(self):
-        if self.confirm(self.t("전체 로그만 삭제할까? 미해결 오류는 유지돼.","Clear logs only? Unresolved issues remain.")):
+        if self.confirm(self.shell.ui("error.clear_logs_only_unresolved_issues_remain")):
             self.bridge.diagnostics.delete_logs(None,confirmed=True)
             self.render()
 
     def recheck_source(self):
         obj=self.selected()
         row=self.source_row(obj) if self.tabs.currentIndex()==1 and obj is not None else None
-        if row is not None and self.bridge.accepting and self.confirm(self.t("현재 등록 출처를 다시 검증할까?","Revalidate the currently registered source?")):
+        if row is not None and self.bridge.accepting and self.confirm(self.shell.ui("label.revalidate_the_currently_registered_source")):
             self.shell.read_panel.submit_refresh(row.ref)
 
     def cancel_selected(self):

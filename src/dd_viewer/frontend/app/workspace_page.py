@@ -62,8 +62,7 @@ class WorkspacePage(QWidget):
         return self.shell.tr_pair(ko,en)
 
     def translate(self):
-        self.note.setText(self.t("임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실",
-                                 "Volatile sample only · no real Workspace registration or save · lost on exit"))
+        self.note.setText(self.shell.ui("label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex"))
         self.input.setPlaceholderText(self.shell.ui("hint.change_sample_string"))
         self.input.setAccessibleName(self.input.placeholderText())
         labels = {Op.START:("임시 샘플 생성","Create temporary sample"),Op.STATUS:("상태 갱신","Refresh status"),
@@ -86,13 +85,13 @@ class WorkspacePage(QWidget):
     def render(self):
         v = self.view
         if v.state is None:
-            text = self.t("등록된 샘플 없음", "No sample created")
+            text = self.shell.ui("label.no_sample_created")
         else:
             text = self.shell.ui("label.current_sample_value") + v.value
             if v.proposed is not None:
                 text += "\n" + self.shell.ui("label.preview.ebcffb5") + v.value + " → " + v.proposed
         if self.needs_refresh:
-            text += "\n" + self.t("상태 재조회 필요 — 이전 결과만 표시", "Refresh required — historical results only")
+            text += "\n" + self.shell.ui("label.refresh_required_historical_results_only")
         self.current.setText(text)
         from dataclasses import replace
         state = v.state
@@ -146,7 +145,7 @@ class WorkspacePage(QWidget):
                 self.possibly_dirty = True
             self.message.setText(self.shell.ui("label.task_running"))
         except (ValueError,TypeError):
-            self.message.setText(self.t("요청 거부","Request rejected"))
+            self.message.setText(self.shell.ui("status.request_rejected"))
         self.update_buttons()
 
     def task_event(self,event):
@@ -168,12 +167,11 @@ class WorkspacePage(QWidget):
             self.message.setText(self.shell.ui("label.task_finished_volatile_memory_only"))
         else:
             self.needs_refresh = True
-            self.message.setText(self.t("작업 실패 — 상태 갱신 필요","Task failed — refresh required"))
+            self.message.setText(self.shell.ui("error.task_failed_refresh_required"))
         self.render()
 
     def can_close(self):
         if not self.possibly_dirty and not self.copy_panel.possibly_dirty:
             return True
-        return confirm(self,self.t("미저장 Workspace 초안","Unsaved Workspace drafts"),
-            self.t("실제 저장은 차단되어 있어. 임시 변경을 버리고 종료할까?",
-                   "Physical save is blocked. Discard temporary changes and exit?"))
+        return confirm(self,self.shell.ui("label.unsaved_workspace_drafts"),
+            self.shell.ui("status.physical_save_is_blocked_discard_temporary_changes_and_exit"))

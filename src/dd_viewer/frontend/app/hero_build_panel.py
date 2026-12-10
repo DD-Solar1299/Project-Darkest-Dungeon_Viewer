@@ -259,11 +259,11 @@ class HeroBuildPanel(QWidget):
         for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)
         self.source.setCurrentIndex(max(0,self.source.findData(old)))
         self.source.blockSignals(False)
-        self.load.setText(self.t("영웅 목록","Load heroes"))
-        self.next.setText(self.t("다음","Next"))
-        self.open.setText(self.t("선택 조회","Open selected"))
-        self.preview.setText(self.t("가상 선택 적용","Preview selection"))
-        self.reset.setText(self.t("기본값 복귀","Reset base"))
+        self.load.setText(self.shell.ui("action.load_heroes"))
+        self.next.setText(self.shell.ui("action.next"))
+        self.open.setText(self.shell.ui("action.open_selected"))
+        self.preview.setText(self.shell.ui("action.preview_selection"))
+        self.reset.setText(self.shell.ui("action.reset_base"))
         self.update_buttons()
 
     def show_route(self,route):
@@ -358,8 +358,7 @@ class HeroBuildPanel(QWidget):
         self.send_viewer.setEnabled(bool(valid and not pending and self.shell.hero_viewer_panel is not None))
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
-        self.note.setText(self.t("원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단",
-            "READ ONLY original · virtual preview · calculation/disk save blocked")+
+        self.note.setText(self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
             (" | unapplied selection" if pending else "")+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):

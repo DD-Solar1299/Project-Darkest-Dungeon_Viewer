@@ -213,14 +213,14 @@ class ReadPanel(QWidget):
 
     def translate(self):
         t=self.t
-        self.session_note.setText(t("세션 전용 등록 · 종료 시 소실 · 원본 읽기 전용","Session-only registration · cleared on exit · read-only originals"))
-        self.path.setPlaceholderText(t("선택한 출처의 절대 폴더 경로","Absolute path of selected source folder"))
+        self.session_note.setText(self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
+        self.path.setPlaceholderText(self.shell.ui("hint.absolute_path_of_selected_source_folder"))
         self.path.setAccessibleName(self.shell.ui("hint.source_path"))
         self.kind.setAccessibleName(self.shell.ui("hint.source_type"))
         self.field.setAccessibleName(self.shell.ui("hint.search_field"))
         self.match.setAccessibleName(self.shell.ui("hint.match_mode"))
         self.results.setAccessibleName(self.shell.ui("hint.search_results"))
-        self.source_list.setAccessibleName(t("등록 출처","Registered sources"))
+        self.source_list.setAccessibleName(self.shell.ui("hint.registered_sources"))
         for i,kind in enumerate(SOURCE_TYPES):
             self.kind.setItemText(i,self.label_type(kind))
         for i,pair in enumerate((("ID + 원문 토큰","ID + raw tokens"),("ID","ID"),("원문 토큰","Raw tokens"))):
@@ -302,13 +302,13 @@ class ReadPanel(QWidget):
         candidate=self.candidate
         if candidate is None or self.bridge.busy:
             return
-        if not self.confirm(self.t("현재 세션에만 등록하고 읽기 전용 검증 갱신을 실행할까?","Register for this session and run a read-only verification refresh?")):
+        if not self.confirm(self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")):
             return
         self.candidate=None
         self.submit(ReadCommand(ReadOperation.REGISTER,token=candidate.token,confirmed=True))
 
     def confirm(self,message):
-        return confirm_dialog(self,self.t("확인","Confirm"),message)
+        return confirm_dialog(self,self.shell.ui("common.confirm"),message)
 
     def selected_row(self):
         item=self.source_list.currentItem()
@@ -316,7 +316,7 @@ class ReadPanel(QWidget):
 
     def refresh_source(self):
         row=self.selected_row()
-        if row is not None and not self.bridge.busy and self.confirm(self.t("선택한 등록 출처를 전체 지문 검증할까?","Verify the selected registered source using full fingerprints?")):
+        if row is not None and not self.bridge.busy and self.confirm(self.shell.ui("label.verify_the_selected_registered_source_using_full_fingerprints")):
             self.submit_refresh(row.ref)
 
     def submit_refresh(self,ref):
@@ -324,14 +324,14 @@ class ReadPanel(QWidget):
 
     def remove_source(self):
         row=self.selected_row()
-        if row is not None and not self.bridge.busy and self.confirm(self.t("등록 정보만 제거할까? 원본 파일은 삭제하지 않아.","Remove registration only? Original files are not deleted.")):
+        if row is not None and not self.bridge.busy and self.confirm(self.shell.ui("label.remove_registration_only_original_files_are_not_deleted")):
             self.submit(ReadCommand(ReadOperation.REMOVE,source_id=row.ref.source_id,source_revision=row.ref.source_revision,confirmed=True))
 
     def choose_scope(self):
-        dialog=MultiSelectDialog(self,title=self.t("조회 출처 선택","Select search sources"),
+        dialog=MultiSelectDialog(self,title=self.shell.ui("label.select_search_sources"),
             options=tuple((kind,self.label_type(kind)) for kind in SOURCE_TYPES),selected=self.selected_types,
-            labels={"all":self.shell.ui("label.select_all"),"clear":self.t("전체 해제","Clear all"),
-                "apply":self.t("적용","Apply"),"cancel":self.t("취소","Cancel")})
+            labels={"all":self.shell.ui("label.select_all"),"clear":self.shell.ui("label.clear_all"),
+                "apply":self.shell.ui("common.apply"),"cancel":self.shell.ui("common.cancel")})
         selected=dialog.choose()
         if selected is not None and selected!=self.selected_types:
             self.selected_types=selected
@@ -345,7 +345,7 @@ class ReadPanel(QWidget):
             if self.route in ROUTES and row.ref.source_type!=ROUTES[self.route]:
                 continue
             count=count_text(row.committed_files)
-            included="" if row.ref.source_type in self.selected_types else " | "+self.t("공통 조회 제외","Excluded from common scope")
+            included="" if row.ref.source_type in self.selected_types else " | "+self.shell.ui("label.excluded_from_common_scope")
             rows.append((f"{self.label_type(row.ref.source_type)} | {row.observation.value} | {row.scan_state} | {count}{included}\n{row.path}",row))
         self.source_list.replace_rows(rows,identity=lambda row:row.ref.source_id,select_first=True)
         if hasattr(self.shell,"labels"):
@@ -486,7 +486,7 @@ class ReadPanel(QWidget):
         if self.bridge.active is not None and self.bridge.cancel(self.bridge.active.operation_id):
             self.pending_search=False
             self.timer.stop()
-            self.task_status.setText(self.t("취소 요청 — 안전한 경계까지 처리 중","Cancel requested — waiting for safe boundary"))
+            self.task_status.setText(self.shell.ui("status.cancel_requested_waiting_for_safe_boundary"))
 
     def task_event(self,event):
         self.last_state=event.task.state.value
@@ -512,7 +512,7 @@ class ReadPanel(QWidget):
         self.detail.clear()
         if hasattr(self.shell,"labels"):
             self.shell.labels[2].setText(self.shell.ui("label.records.ece84ae1"))
-            self.shell.labels[2].setToolTip(self.t("조회 범위 미확인","Query scope unknown"))
+            self.shell.labels[2].setToolTip(self.shell.ui("hint.query_scope_unknown"))
         text=self.shell.search.text().strip()
         self.search_box.setVisible(bool(text))
         if self.bridge.busy and self.command and self.command.operation in (ReadOperation.SEARCH,ReadOperation.DETAIL):
@@ -520,7 +520,7 @@ class ReadPanel(QWidget):
         if text and not self.shell.search.composing:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
             self.search_status.present(Presentation(DataState.INITIAL,permission=PermissionDisplay.READ_ONLY),self.t,
-                detail=self.shell.ui("label.search_pending") if auto else self.t("Enter로 검색","Press Enter to search"))
+                detail=self.shell.ui("label.search_pending") if auto else self.shell.ui("label.press_enter_to_search"))
             if auto:
                 self.timer.start()
         self.update_buttons()
@@ -634,8 +634,8 @@ class ReadPanel(QWidget):
                 total="—" if data.total is None else str(data.total)
                 self.search_status.present(from_result(result,known_total=data.total,stale=any(hit.stale for hit in data.items)),self.t,
                     detail=f"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
-                    + (" · "+self.t("조회 가능한 출처 없음 또는 일치 결과 없음","No selected available sources or no matches") if not data.items and result.status is ResultStatus.OK else "")
-                    + (" · "+self.t("이전 정확 참조를 첫 페이지에서 확인하지 못함","Previous exact reference not found on first page") if restore_missing else ""))
+                    + (" · "+self.shell.ui("status.no_selected_available_sources_or_no_matches") if not data.items and result.status is ResultStatus.OK else "")
+                    + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""))
                 self.shell.labels[2].setText(self.t(f"레코드: {total}/—",f"Records: {total}/—"))
                 self.shell.labels[2].setToolTip(self.t(f"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}",f"Matched: {total} · Scope total: unknown · Page: {len(data.items)}"))
                 self.menu_matches()
@@ -654,7 +654,7 @@ class ReadPanel(QWidget):
             else:
                 self._restore=None
                 self.search_status.present(from_result(result),self.t,
-                    detail=self.t("이전 페이지가 표시될 수 있음","Previous page may remain visible") if self.current_page is not None else "")
+                    detail=self.shell.ui("label.previous_page_may_remain_visible") if self.current_page is not None else "")
         elif result.status is ResultStatus.ERROR and result.errors:
             self.task_status.setText(result.errors[0].message_key)
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
@@ -694,7 +694,7 @@ class ReadPanel(QWidget):
             return
         target=self.record_target()
         self.record_favorite.setEnabled(self.shell.favorites is not None and target is not None and not self.bridge.busy)
-        self.record_favorite.setText(self.t("★ 데이터 즐겨찾기 해제","★ Remove record favorite") if self.shell.is_favorite(target) else self.t("☆ 데이터 즐겨찾기 등록","☆ Add record favorite"))
+        self.record_favorite.setText(self.shell.ui("label.remove_record_favorite") if self.shell.is_favorite(target) else self.shell.ui("label.add_record_favorite"))
 
     def toggle_record_favorite(self):
         if not self.bridge.busy:

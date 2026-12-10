@@ -82,7 +82,7 @@ class HeroListPanel(QWidget):
     def translate(self):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
-        for combo,options in ((self.source,[(self.t("전체","All"),None),*((s.value,s) for s in SOURCE_TYPES)]),
+        for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((s.value,s) for s in SOURCE_TYPES)]),
                               (self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in (
                                   ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
                                   ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
@@ -92,7 +92,7 @@ class HeroListPanel(QWidget):
                                   ("buffs","버프 (미확인)","Buffs (unknown)"),("debuffs","디버프 (미확인)","Debuffs (unknown)"),
                                   ("dialogues","대사 (미확인)","Dialogues (unknown)"),("skins","스킨 (미확인)","Skins (unknown)"))
                                   for arrow,prefix in ((" ↑",""),(" ↓","-"))]),
-                              (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
+                              (self.mode,[(self.shell.ui("label.grid"),"grid"),(self.shell.ui("label.horizontal"),"horizontal")]),
                               (self.reference,[(self.shell.ui("label.no_reference_language"),None),("English","english"),("한국어","koreana")])):
             old=combo.currentData()
             combo.blockSignals(True)
@@ -245,10 +245,9 @@ class HeroListPanel(QWidget):
             self.shell.toggle_favorite(self.target(item))
 
     def render(self):
-        msg=self.t("읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/Spine 미검증",
-                   "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/Spine unverified")
-        if self.task_id is not None: msg+=" | "+self.t("조회 중","Loading")
-        elif self.stale: msg+=" | "+self.t("조회 필요 / 이전 결과","Refresh required / historical results")
+        msg=self.shell.ui("status.read_only_class_definitions_unbound_candidates_raw_stats_game_calculat")
+        if self.task_id is not None: msg+=" | "+self.shell.ui("status.loading")
+        elif self.stale: msg+=" | "+self.shell.ui("label.refresh_required_historical_results")
         elif self.page is not None:
             msg+=f" | {len(self.page.items)} / "+(str(self.page.total) if self.page.total is not None else "?")
             msg+=f" | rev {self.page.index_revision}"

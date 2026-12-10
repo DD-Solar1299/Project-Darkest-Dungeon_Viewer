@@ -207,9 +207,9 @@ class HeroCodexPanel(QWidget):
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.invalidate()
         self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
-        self.load.setText(self.shell.tr_pair("목록 조회","Load heroes"))
-        self.next.setText(self.shell.tr_pair("다음","Next"))
-        self.select.setText(self.shell.tr_pair("선택 조회","Open selected"))
+        self.load.setText(self.shell.ui("action.load_heroes"))
+        self.next.setText(self.shell.ui("action.next"))
+        self.select.setText(self.shell.ui("action.open_selected"))
         self.update_buttons()
 
     def show_route(self,route):

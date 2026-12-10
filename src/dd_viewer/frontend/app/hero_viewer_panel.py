@@ -176,10 +176,10 @@ class HeroViewerPanel(QWidget):
         self.source.setCurrentIndex(max(0,self.source.findData(old)))
         self.source.blockSignals(False)
         self.search.setPlaceholderText(self.t("영웅 이름 / ID","Hero name / ID"))
-        self.load.setText(self.t("목록 조회","Load heroes"))
-        self.next.setText(self.t("다음","Next"))
-        self.select.setText(self.t("선택 조회","Open selected"))
-        self.extended.setText(self.t("확장 모드 (미지원)","Extended mode (pending)"))
+        self.load.setText(self.shell.ui("action.load_heroes"))
+        self.next.setText(self.shell.ui("action.next"))
+        self.select.setText(self.shell.ui("action.open_selected"))
+        self.extended.setText(self.shell.ui("label.extended_mode_pending"))
         self.update_buttons()
 
     def show_route(self,route):
@@ -242,7 +242,7 @@ class HeroViewerPanel(QWidget):
         self.description.setEnabled(current)
         if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
-        self.note.setText(self.t("읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원","READ ONLY · basic static viewer · Spine/combat calculation unavailable")
+        self.note.setText(self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
             +(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
@@ -323,7 +323,7 @@ class HeroViewerPanel(QWidget):
             if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
                 self.page=result.data
                 self.choices.clear()
-                self.choices.addItem(self.t("영웅 선택","Select hero"),None)
+                self.choices.addItem(self.shell.ui("action.select_hero"),None)
                 for item in self.page.items:
                     if item.record_ref is not None and not item.candidate.stale:
                         ref=item.record_ref
@@ -361,7 +361,7 @@ class HeroViewerPanel(QWidget):
         raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
         self.panes["Raw"].setPlainText("\n\n".join(f"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes"+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
         self.panes["Localization"].setPlainText(f"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\n"+"\n".join(e.text for e in loc.entries))
-        self.panes["User Changes"].setPlainText(self.t("원본 조회 전용 · Workspace 변경값 연동 미지원","Original read only · Workspace overlay unavailable"))
+        self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
         self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
             f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
         self.files.addItem("Select exact context file",None)

@@ -102,9 +102,7 @@ class HeroComicSettingsPanel(QWidget):
         return self.search.text(),self.source.currentData(),self.language()
 
     def translate(self):
-        self.heading.setText(self.shell.tr_pair(
-            "영웅 설정 — 배경 만화 및 사용자 등록 관계 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
-            "Hero Settings — background comic and registered relations (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated."))
+        self.heading.setText(self.shell.ui("label.hero_settings_background_comic_and_registered_relations_session_only_p"))
         self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
         self.update_buttons()
