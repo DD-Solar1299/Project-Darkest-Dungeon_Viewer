@@ -301,6 +301,7 @@ class HeroBuildPanel(QWidget):
         if self.snapshot is not None:
             self.translate_skill_choices()
             self.render_upgrade_evidence(self.snapshot)
+            self.mechanic_text.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         self.update_buttons()
 
     def show_route(self,route):
@@ -748,7 +749,7 @@ class HeroBuildPanel(QWidget):
                 self.mechanic_mode.addItem(f"{option.ref.data_id} | {option.ref.record_id}",option.ref)
             self.mechanic_mode.setCurrentIndex(self.ref_index(self.mechanic_mode,report.selected_mode))
         self.mechanic_mode.blockSignals(False)
-        self.mechanic_text.setPlainText("\n".join(mechanic_lines(report)))
+        self.mechanic_text.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
         visible=report is None or report.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),visible)
 
