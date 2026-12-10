@@ -150,7 +150,7 @@ def test_composed_source_search_favorite_back_recovery_and_read_only(tmp_path):
         window.go_back()
         wait_for(lambda:panel.current_page is not None and not bridge.busy)
         assert panel.current_page.total==1 and panel.record_target() is None
-        assert "이전 정확 참조" in panel.search_status.text()
+        assert window.ui("label.previous_exact_reference_not_found_on_first_page") in panel.search_status.text()
         assert window.favorites.list(FavoriteKind.RECORD).data[0].target==target
         window.open_route("favorites")
         prefs=window.preference_panel
