@@ -129,7 +129,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert "REFERENCE_EVIDENCE_PROVIDER_UNAVAILABLE" in panel.plan_info.toPlainText()
         assert panel.integrity_inspection.recheck_required and not panel.integrity_inspection.baseline_invalidated
         assert "Integrity finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.plan_info.toPlainText()
-        assert "Skill / Action: UNVERIFIED" in fx.details.toPlainText()
+        assert shell.ui("alpha.fx.binding")+": UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
         assert fx.set_inspection.status=="CONFLICT" and not fx.set_inspection.export_allowed
@@ -141,7 +141,24 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert hit.status=="PRIORITY_RESOLVED" and hit.winners[0].provider==fx.providers.item(1).data(256)
         assert fx.set_inspection.status=="UNVERIFIED" and fx.set_inspection.inspected_sets==0
         assert panel.merge_plan.fx.status=="UNVERIFIED"
-        assert fx.set_inspection.unchecked_paths and "FX set inspection: UNVERIFIED" in fx.priority_info.toPlainText()
+        assert fx.set_inspection.unchecked_paths and shell.ui("alpha.fx.set_inspection")+": UNVERIFIED" in fx.priority_info.toPlainText()
+        from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+        language=shell.language
+        fx_state=(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)
+        palette_state=(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)
+        for lang in LANGUAGE_IDS:
+            shell.lang.setCurrentIndex(shell.lang.findData(lang))
+            app.processEvents()
+            assert shell.language==lang
+            assert shell.ui("alpha.fx.original_paths_only") in fx.priority_info.toPlainText()
+            assert shell.ui("alpha.fx.binding")+": UNVERIFIED" in fx.details.toPlainText()
+            assert shell.ui("alpha.palette.not_engine_default") in panel.palette.status.text()
+            assert all(a is b for a,b in zip(fx_state,(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)))
+            assert all(a is b for a,b in zip(palette_state,(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)))
+            assert fx.priority_input.value()==1 and fx.providers.currentRow()==0
+            assert not fx.runtime.isEnabled() and not panel.palette.assign.isEnabled() and not panel.merge.isEnabled()
+        shell.lang.setCurrentIndex(shell.lang.findData(language))
+        app.processEvents()
         assert not panel.selection.selected_ids
         fx.providers.item(1).setCheckState(Qt.CheckState.Unchecked)
         assert len(fx.selection.enabled_ids)==1
