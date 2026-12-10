@@ -134,6 +134,15 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
         assert len(panel.view.drafts)==1 and not panel.view.registered
         assert project.view is not None and project.view.target.supported
         project.input.setText('"edited"')
+        if project.tokens.count()>1:project.tokens.setCurrentIndex(1)
+        token=project.tokens.currentData()
+        snapshot=project.view
+        project.translate()
+        assert project.tokens.currentData()==token and project.view is snapshot
+        assert project.input.text()=='"edited"'
+        # Restore the existing test's original edit target.
+        project.tokens.setCurrentIndex(0)
+
         project.buttons[P.PREVIEW].click()
         drain()
         assert project.view.proposed is not None

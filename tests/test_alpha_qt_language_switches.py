@@ -218,3 +218,25 @@ def test_alpha_saved_build_report_relabels_without_rechecking_or_losing_evidence
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_declaration_report_all_languages():
+    from types import SimpleNamespace as N
+    from dd_viewer.frontend.app.viewer_preview import declaration_text
+    from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+    ref=N(entity_type="effect",data_id="effect_fixture",source=N(value="base_game"),
+        source_id="source-1",record_id="record-1",record_revision=3)
+    evidence=N(file_ref=N(path="effects/test.effects.darkest"),span="42",fingerprint=N(digest="abc123"))
+    record=N(ref=ref,coverage="PARTIAL",evidence=(evidence,),value_form="RAW_OBSERVED",
+        fields=(N(name="amount",status="OBSERVED",values=("12.50",)),))
+    edge=N(target_data_id="buff_fixture",resolution=N(value="RESOLVED"),evidence=evidence)
+    relation=N(edge=edge,other_ref=ref)
+    detail=N(description=N(record=record,buff_coverage="PARTIAL",buffs=(N(relation=relation,declaration=None),)))
+    for language in LANGUAGE_IDS:
+        ui=lambda key:ui_text(language,key)
+        text=declaration_text(detail,ui)
+        assert text.startswith(ui("alpha.declaration.observed_only")+"\n"+ui("alpha.declaration.unverified"))
+        assert ui("alpha.declaration.target_unavailable") in text
+        assert ui("alpha.declaration.json_spelling") in text
+        assert all(raw in text for raw in ("effect_fixture","record-1","effects/test.effects.darkest","abc123","12.50","RAW_OBSERVED","buff_fixture","RESOLVED"))
+    assert declaration_text(N(description=None))==""
