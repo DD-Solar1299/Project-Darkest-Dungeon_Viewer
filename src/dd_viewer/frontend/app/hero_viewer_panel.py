@@ -269,14 +269,14 @@ class HeroViewerPanel(QWidget):
         if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
         self.note.setText(self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
-            +(" | "+self.message if self.message else ""))
+            +(" | "+(self.shell.ui(self.message[0]).format(**self.message[1]) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:
             self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.message="request rejected"
+            self.message="status.request_rejected"
             self.update_buttons()
             return
         self.operation=op
@@ -338,8 +338,8 @@ class HeroViewerPanel(QWidget):
                 if operation in (CopyOperation.APPLY,CopyOperation.CANCEL) and self.shell.workspace_page is not None:
                     self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
             else:
-                self.message=result.errors[0].message_key if result.errors else "selection unavailable"
-                if op=="file":self.file_preview.setPlainText(self.message)
+                self.message=result.errors[0].message_key if result.errors else "status.selection_unavailable"
+                if op=="file":self.file_preview.setPlainText(self.shell.ui(self.message))
                 if result.status is ResultStatus.ERROR:
                     self.stale=True
                     self.picker_stale=True
@@ -358,14 +358,14 @@ class HeroViewerPanel(QWidget):
                         self.choices.addItem(self.roster_icon(asset),f"{item.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
                 self.shown_conditions=self.requested_conditions
                 self.picker_stale=self.shown_conditions!=self.conditions()
-                self.message=f"Candidates: {len(self.page.items)} / {self.page.total if self.page.total is not None else '?'}"
+                self.message=("label.candidates_value_value",{"page_items_count":len(self.page.items),"page_total":self.page.total if self.page.total is not None else "?"})
             elif op=="detail" and isinstance(result.data,StaticHeroViewer) and result.revision is not None and (result.data.detail.record.ref,result.revision.index_revision)==self.expected and result.data.build_snapshot==self.expected_build:
                 self.snapshot=result.data
                 self.stale=False
-                self.message="PARTIAL / exact source snapshot"
+                self.message="field.partial_exact_source_snapshot"
                 self.present()
             else:
-                self.message="unexpected response"
+                self.message="label.unexpected_response"
         else:
             self.message=result.errors[0].message_key if result.errors else result.status.value
         self.update_buttons()

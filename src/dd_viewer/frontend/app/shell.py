@@ -398,10 +398,8 @@ class AppShell(QMainWindow):
         self.current.setToolTip(self.current.text())
         self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
         self.search.setAccessibleName(self.ui("hint.global_search"))
-        for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
-                       (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
-                       (self.back_button,"뒤로","Back")):
-            b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
+        for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
+            b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.lang.setAccessibleName(self.ui("language.program_language"))
         self.page_title.setText(label)
         self.home_card.setVisible(self.state.active_route=="home")
@@ -460,8 +458,7 @@ class AppShell(QMainWindow):
         else:
             ready=sum(row.scan_state=="READY" for row in panel.rows)
             selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
-            source=t(f"세션 등록 출처 {len(panel.rows)} · 검증 갱신 완료 {ready} · 선택 범위 {selected}",
-                f"Session sources {len(panel.rows)} · verified refresh ready {ready} · selected {selected}")
+            source=self.ui("label.session_sources_value_verified_refresh_ready_value_selected_value").format(panel_rows_count=len(panel.rows),ready=ready,selected=selected)
         self.summary.setText(self.ui("status.application_value_game_version_unknown_value_mod_workspace_completion_").format(self_version=self.version,source=source))
 
     def show_diagnostics_section(self):
@@ -486,7 +483,7 @@ class AppShell(QMainWindow):
         except Exception:
             snapshot=None
         count=count_text(None if snapshot is None else snapshot.issue_count)
-        label=self.tr_pair("미해결 오류: "+count,"Unresolved: "+count)
+        label=self.ui("label.unresolved")+count
         self.labels[4].setText(label)
         self.labels[4].setAccessibleName(label)
         self.labels[4].setToolTip(self.ui("hint.unresolved_issues"))

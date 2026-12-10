@@ -42,7 +42,7 @@ class ViewerPreview(QWidget):
         self.loading_ref=None
         root=QVBoxLayout(self)
         root.setContentsMargins(0,0,0,0)
-        self.heading=ViewStateLabel()
+        self.heading=ViewStateLabel(ui=panel.shell.ui)
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         self.heading.setWordWrap(True)
         root.addWidget(self.heading)
@@ -100,6 +100,7 @@ class ViewerPreview(QWidget):
             self.render_texts(self.result)
             self.render_relation_note(self.result.data)
             self.show_relation()
+        else:self.heading.translate_current()
         self.update_buttons()
 
     def clear(self):

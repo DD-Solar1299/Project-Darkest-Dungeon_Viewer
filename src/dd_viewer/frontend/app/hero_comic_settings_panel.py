@@ -16,9 +16,11 @@ from dd_viewer.shared.models.comic_library import ComicLookup
 def confirm(widget,message):
     return QMessageBox.question(widget,widget.shell.ui("label.session_comic"),widget.shell.ui(message))==QMessageBox.StandardButton.Yes
 
-def claim_label(origin):
-    return {"PUBLISHER_OFFICIAL":"Publisher-origin claim (unverified)",
-        "HERO_MOD_INCLUDED":"Hero-mod included claim (unverified)"}.get(origin.value,"Unsupported claim")
+def claim_label(origin,ui=None):
+    from dd_viewer.frontend.ui_language import ui_text
+    ui=ui or (lambda key:ui_text("en",key))
+    return ui({"PUBLISHER_OFFICIAL":"status.publisher_origin_claim_unverified",
+        "HERO_MOD_INCLUDED":"status.hero_mod_included_claim_unverified"}.get(origin.value,"status.unsupported_claim"))
 
 class HeroComicSettingsPanel(QWidget):
     def __init__(self,shell,bridge,service):
@@ -124,6 +126,12 @@ class HeroComicSettingsPanel(QWidget):
         self.heading.setText(self.shell.ui("label.hero_settings_background_comic_and_registered_relations_session_only_p"))
         self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
+        prior=self.records.blockSignals(True)
+        try:
+            for i in range(1,self.records.count()):
+                candidate=self.records.itemData(i)
+                self.records.setItemText(i,self.shell.ui("status.value_value_value_pages").format(value_1=claim_label(candidate.origin,self.shell.ui),candidate_status=candidate.status,candidate_page_count=candidate.page_count))
+        finally:self.records.blockSignals(prior)
         if self.records.currentData() is not None:
             row=self.pages.currentRow()
             self.show_record()
@@ -241,7 +249,7 @@ class HeroComicSettingsPanel(QWidget):
         self.records.addItem(self.shell.ui("field.select_staged_candidate"),None)
         selected=0
         for candidate in self.lookup.candidates:
-            self.records.addItem(self.shell.ui("status.value_value_value_pages").format(value_1=claim_label(candidate.origin),candidate_status=candidate.status,candidate_page_count=candidate.page_count),candidate)
+            self.records.addItem(self.shell.ui("status.value_value_value_pages").format(value_1=claim_label(candidate.origin,self.shell.ui),candidate_status=candidate.status,candidate_page_count=candidate.page_count),candidate)
             if candidate.comic_id==previous:selected=self.records.count()-1
         self.records.setCurrentIndex(selected)
         self.records.blockSignals(False)
@@ -256,7 +264,7 @@ class HeroComicSettingsPanel(QWidget):
         if record is not None:
             for i,digest in enumerate(record.page_digests):
                 self.pages.addItem(self.shell.ui("field.page_value_sha_256_value").format(page_number=i+1,digest=digest))
-            self.details.setPlainText(f"{claim_label(record.origin)}\n{record.status}\n"+self.shell.ui("label.record_value_rvalue").format(ref_record_id=record.comic_id,ref_record_revision=record.revision)+"\n"
+            self.details.setPlainText(f"{claim_label(record.origin,self.shell.ui)}\n{record.status}\n"+self.shell.ui("label.record_value_rvalue").format(ref_record_id=record.comic_id,ref_record_revision=record.revision)+"\n"
                 +(self.shell.ui("label.publisher_citation_not_verification")+record.publisher_url+"\n" if record.publisher_url else "")
                 +self.shell.ui("label.no_image_preview_until_provenance_and_decoder_gates_pass_no_persistent"))
         self.update_buttons()

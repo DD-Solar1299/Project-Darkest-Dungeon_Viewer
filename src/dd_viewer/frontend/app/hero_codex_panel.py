@@ -235,6 +235,7 @@ class HeroCodexPanel(QWidget):
         if self.snapshot is not None:
             self.render_overview(self.snapshot)
             self.render_coverage(self.snapshot)
+            self.render_content_report(self.snapshot)
             self.show_text(self.text_list.currentItem())
             self.render_related_evidence(self.related_list.currentItem())
             self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
@@ -268,7 +269,7 @@ class HeroCodexPanel(QWidget):
         self.picker_stale=True
         self.update_buttons()
 
-    def invalidate(self,reason="Reload required"):
+    def invalidate(self,reason="action.reload_required"):
         self.stale=True
         self.picker_stale=True
         self.snapshot=None
@@ -329,13 +330,13 @@ class HeroCodexPanel(QWidget):
         entry=selected.data(Qt.ItemDataRole.UserRole) if selected is not None else None
         self.related_open.setEnabled(related_ready and entry is not None and entry.ref is not None)
         self.related_close.setEnabled(self.task_id is None and not self.related_detail.isHidden())
-        self.note.setText(self.shell.ui("label.read_only_candidates_are_not_verified_dialogue_story_associations")+(" | "+self.message if self.message else ""))
+        self.note.setText(self.shell.ui("label.read_only_candidates_are_not_verified_dialogue_story_associations")+(" | "+("".join(self.shell.ui(k) for k in self.message) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.message="Request rejected"
+            self.message="status.request_rejected"
             self.update_buttons()
             return
         self.operation=op
@@ -355,7 +356,7 @@ class HeroCodexPanel(QWidget):
     def open_exact(self,ref,revision):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         picker_current=not self.picker_stale and self.page is not None and self.page.index_revision==revision
-        self.invalidate("Loading exact hero")
+        self.invalidate("label.loading_exact_hero")
         self.picker_stale=not picker_current
         self.expected=(ref,revision)
         self.submit(ReadCommand(R.HERO_CODEX,record_ref=ref,expected_index_revision=revision,
@@ -511,7 +512,7 @@ class HeroCodexPanel(QWidget):
         result=self.shell.settings_service.relation_lookup(self.snapshot.hero_ref)
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or result.data!=self.registered_lookup:
             self.refresh_registered()
-            self.message="Relation changed; reselect"
+            self.message="label.relation_changed_reselect"
             self.update_buttons()
             return
         self.registered_ref=entry.other_endpoint
@@ -526,17 +527,17 @@ class HeroCodexPanel(QWidget):
             if (settings is not None and event.task.operation_id==settings.task_id and self.snapshot is not None and
                 result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.revision is not None and
                 result.revision.index_revision==self.snapshot.index_revision):return
-            if self.page is not None or self.snapshot is not None:self.invalidate("Other task completed; reload")
+            if self.page is not None or self.snapshot is not None:self.invalidate("action.other_task_completed_reload")
             return
         op=self.operation
         self.task_id=None
         self.operation=None
         if op=="special":
             if not self.active or self.snapshot is None or self.stale or self.requested!=self.conditions():
-                self.invalidate("Special event request cancelled or stale; reload")
+                self.invalidate("status.special_event_request_cancelled_or_stale_reload")
                 return
             if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
-                self.invalidate("Special event index revision changed; reload")
+                self.invalidate("action.special_event_index_revision_changed_reload")
                 return
             valid=(result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,ViewerDetail)
                 and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
@@ -546,10 +547,10 @@ class HeroCodexPanel(QWidget):
                 ref=self.special_ref
                 self.special_panel.show_exact_detail(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\n"+
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
-                self.message="Exact event destination (read-only)"
+                self.message="label.exact_event_destination_read_only"
             else:
                 self.special_panel.show_exact_detail(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
-                self.message="Event detail unavailable; selection retained"
+                self.message="status.event_detail_unavailable_selection_retained"
             self.special_ref=None
             self.update_buttons()
             return
@@ -561,10 +562,10 @@ class HeroCodexPanel(QWidget):
                 from dd_viewer.frontend.app.registered_relation_editor import ref_label
                 self.registered_detail.setPlainText(ref_label(self.registered_ref)+"\n"+
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
-                self.message="Exact related hero (read-only)"
+                self.message="label.exact_related_hero_read_only"
             else:
                 self.registered_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
-                self.message="Registered relation destination unavailable; selection retained"
+                self.message="status.registered_relation_destination_unavailable_selection_retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True
                     self.picker_stale=True
@@ -577,18 +578,18 @@ class HeroCodexPanel(QWidget):
             if valid:
                 self.related_detail.setPlainText(f"{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\n"+
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
-                self.message="Exact committed content (read-only)"
+                self.message="label.exact_committed_content_read_only"
             else:
                 self.related_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
-                self.message="Related detail unavailable; selection retained"
+                self.message="status.related_detail_unavailable_selection_retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True
                     self.picker_stale=True
-                    self.message+=" | reload required"
+                    self.message=(self.message,"label.reload_required")
             self.update_buttons()
             return
         if (not self.active or self.requested!=self.conditions() or result.status not in (ResultStatus.OK,ResultStatus.PARTIAL)):
-            self.invalidate(result.errors[0].message_key if result.errors else "Cancelled / stale")
+            self.invalidate(result.errors[0].message_key if result.errors else "status.cancelled_stale")
             return
         self.loaded_language=self.language()
         if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
@@ -602,17 +603,17 @@ class HeroCodexPanel(QWidget):
                     self.choices.addItem(f"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
             self.choices.blockSignals(False)
             self.picker_stale=False
-            self.message="Select hero"
+            self.message="action.select_hero"
         elif op=="content" and isinstance(result.data,ViewerDetail) and self.snapshot is not None and not self.stale and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision and result.data.record.ref==self.content_ref and not result.data.record.metadata["stale"]:
             self.content_detail.setPlainText(f"{self.content_ref.data_id} | {self.content_ref.record_id}\n"+
                 "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
-            self.message="Exact committed content (read-only)"
+            self.message="label.exact_committed_content_read_only"
         elif op=="detail" and isinstance(result.data,HeroCodex) and (result.data.hero_ref,result.data.index_revision)==self.expected and result.revision is not None and result.revision.index_revision==self.expected[1]:
             self.snapshot=result.data
             self.stale=False
-            self.message="Static evidence only"
+            self.message="label.static_evidence_only"
             self.present()
-        else:self.invalidate("Unexpected response")
+        else:self.invalidate("label.unexpected_response")
         self.update_buttons()
 
     def refresh_comic(self):
@@ -673,37 +674,7 @@ class HeroCodexPanel(QWidget):
         self.render_coverage(v)
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics,self.shell.ui)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")
-        content=[]
-        self.content_choices.blockSignals(True)
-        self.content_choices.clear()
-        self.content_choices.addItem(self.shell.ui("field.select_exact_content_relation"),None)
-        self.content_detail.clear()
-        def link(ref):
-            if ref is not None and not any(self.content_choices.itemData(i)==ref for i in range(self.content_choices.count())):
-                self.content_choices.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
-        for heading,rows,state in (("Party definitions",v.parties,v.party_status),("Town recruitment declarations",v.town_events,v.town_event_status)):
-            if state=="NOT_OBSERVED_IN_SUPPORTED_FIELDS":continue
-            content.append(f"{heading} | {state}")
-            for row in rows:
-                link(row.ref)
-                content.append(f"{row.ref.data_id} | {row.ref.source_id} | {row.ref.record_id} | r{row.ref.record_revision} | localized name UNVERIFIED_MAPPING")
-                content.append(f"{row.file_ref.path}:{row.span} | SHA-256 {row.file_ref.fingerprint.digest}")
-                if row.members:content.append("Authored member order (rank mapping unverified): "+", ".join(row.members))
-                for member,kind,number,span in row.recruit_claims:
-                    content.append(f"{kind} | {member} | raw number {number!r} | {span}")
-                content.extend(f"  {key}: {value!r}" for key,value in row.definition)
-                for item in row.relations:
-                    edge=item.edge
-                    link(item.other_ref)
-                    content.append(f"  {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.span} | {item.other_ref.record_id if item.other_ref else 'UNRESOLVED'}")
-        content.append("Related building reference roles (same Build observations; not eligibility)")
-        for building in v.buildings:
-            content.append(f"{building.role} | {building.status}")
-            content.extend(f"  {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in building.tree_refs)
-            for ref in building.tree_refs:link(ref)
-        content.append("Special events are shown in their separate read-only tab; no inferred runtime events.")
-        self.content_choices.blockSignals(False)
-        self.content_pane.setPlainText("\n".join(content))
+        self.render_content_report(v,rebuild_links=True)
         report=v.related_content
         self.related_category.blockSignals(True)
         self.related_category.clear()
@@ -716,6 +687,41 @@ class HeroCodexPanel(QWidget):
         self.related_search.clear()
         self.filter_related()
         self.filter_text()
+
+    def render_content_report(self,v,rebuild_links=False):
+        ui=self.shell.ui
+        content=[]
+        if rebuild_links:
+            self.content_choices.blockSignals(True)
+            self.content_choices.clear()
+            self.content_choices.addItem(ui("field.select_exact_content_relation"),None)
+            self.content_detail.clear()
+        def link(ref):
+            if rebuild_links and ref is not None and not any(self.content_choices.itemData(i)==ref for i in range(self.content_choices.count())):
+                self.content_choices.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
+        for heading,rows,state in ((ui("label.party_definitions"),v.parties,v.party_status),(ui("label.town_recruitment_declarations"),v.town_events,v.town_event_status)):
+            if state=="NOT_OBSERVED_IN_SUPPORTED_FIELDS":continue
+            content.append(f"{heading} | {state}")
+            for row in rows:
+                link(row.ref)
+                content.append(ui("label.value_value_value_rvalue_localized_name_unverified_mapping").format(ref_data_id=row.ref.data_id,ref_source_id=row.ref.source_id,ref_record_id=row.ref.record_id,ref_record_revision=row.ref.record_revision))
+                content.append(f"{row.file_ref.path}:{row.span} | SHA-256 {row.file_ref.fingerprint.digest}")
+                if row.members:content.append(ui("status.authored_member_order_rank_mapping_unverified")+", ".join(row.members))
+                for member,kind,number,span in row.recruit_claims:
+                    content.append(ui("label.value_value_raw_number_value_value").format(kind=kind,member=member,value_1=repr(number),span=span))
+                content.extend(f"  {key}: {value!r}" for key,value in row.definition)
+                for item in row.relations:
+                    edge=item.edge
+                    link(item.other_ref)
+                    content.append(f"  {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.span} | {item.other_ref.record_id if item.other_ref else 'UNRESOLVED'}")
+        content.append(ui("label.related_building_reference_roles_same_build_observations_not_eligibili"))
+        for building in v.buildings:
+            content.append(f"{building.role} | {building.status}")
+            content.extend(f"  {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in building.tree_refs)
+            for ref in building.tree_refs:link(ref)
+        content.append(ui("label.special_events_are_shown_in_their_separate_read_only_tab_no_inferred_r"))
+        if rebuild_links:self.content_choices.blockSignals(False)
+        self.content_pane.setPlainText("\n".join(content))
 
     def filter_text(self,*_):
         self.text_list.clear()

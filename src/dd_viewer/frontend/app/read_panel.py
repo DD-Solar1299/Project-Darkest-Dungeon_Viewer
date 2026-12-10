@@ -162,7 +162,7 @@ class ReadPanel(QWidget):
         for w in (self.field,self.match,self.search_cancel):
             options.addWidget(w)
         search_layout.addLayout(options)
-        self.search_status=ViewStateLabel()
+        self.search_status=ViewStateLabel(ui=shell.ui)
         self.search_status.setWordWrap(True)
         self.search_status.setTextFormat(Qt.TextFormat.PlainText)
         self.menu_results=ProjectionList()
@@ -266,6 +266,7 @@ class ReadPanel(QWidget):
         self.render_sources()
         self.update_buttons()
         self.update_record_favorite()
+        self.search_status.translate_current()
         self.viewer_preview.translate()
 
     def show_route(self,route):
