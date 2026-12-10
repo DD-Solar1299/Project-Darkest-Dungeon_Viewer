@@ -65,6 +65,7 @@ class HeroSkinPanel(QWidget):
         self.rendering=False
         self.message=""
         self.observed_language=self.language()
+        self._localized_messages={}
         layout=QVBoxLayout(self)
         self.heading=QLabel()
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
@@ -323,7 +324,18 @@ class HeroSkinPanel(QWidget):
             return (source.source_type,),source.source_id
         return (SOURCE_TYPES if kind=="all" else tuple(s for s in SOURCE_TYPES if s.value==choice)),None
 
+    def set_message(self,widget,key,**values):
+        self._localized_messages[widget]=(key,values)
+        text=self.shell.ui(key)
+        widget.setText(text.format(**values) if values else text)
+
+    def clear_message(self,widget):
+        self._localized_messages.pop(widget,None)
+        widget.clear()
+
     def translate(self):
+        for widget,(key,values) in tuple(self._localized_messages.items()):
+            self.set_message(widget,key,**values)
         for widget,key in ((self.exclude_candidate,"alpha.skin.exclude_candidate"),(self.restore_candidate,"alpha.skin.restore_auto_review"),(self.force_candidate,"alpha.skin.request_slot_files"),(self.force_ack,"alpha.skin.slot_only_ack"),(self.config_list,"alpha.skin.list_configs"),(self.config_save,"alpha.skin.preview_config_save"),(self.config_apply,"alpha.skin.apply_memory_draft"),(self.config_load,"alpha.skin.load_recheck_config"),(self.config_confirm,"alpha.skin.confirm_draft_update"),(self.pack_add_hero,"alpha.skin.add_update_hero"),(self.pack_remove_hero,"alpha.skin.remove_hero"),(self.pack_clear_heroes,"alpha.skin.clear_heroes"),(self.pack_copy,"alpha.skin.request_unchanged_copy"),(self.pack_omit,"alpha.skin.request_omission"),(self.pack_reset,"alpha.skin.clear_selected_request"),(self.build_pack,"alpha.skin.build_pack_gated"),(self.pack_name_label,"alpha.skin.pack_name_local"),(self.pack_heroes_label,"alpha.skin.included_heroes"),(self.pack_requests_label,"alpha.skin.file_requests_review")):
             widget.setText(self.shell.ui(key))
         self.scan_scope.setItemText(0,self.shell.ui("alpha.skin.all_registered_sources"))
@@ -404,7 +416,7 @@ class HeroSkinPanel(QWidget):
         self.details.clear()
         self.update_counts()
         self.source_status.clear()
-        self.status.setText(message)
+        self.set_message(self.status,message)
 
     def reset_catalog(self):
         self.source_catalog={}
@@ -443,7 +455,7 @@ class HeroSkinPanel(QWidget):
             return
         self.operation=operation
         self.requested=requested
-        self.status.setText("Loading committed inventory" if operation=="scan" else "Loading exact original preview" if operation=="preview" else "Loading hero choices")
+        self.set_message(self.status,"alpha.skin.loading_inventory" if operation=="scan" else "alpha.skin.loading_preview" if operation=="preview" else "alpha.skin.loading_heroes")
         self.update_buttons()
 
     def load_choices(self,cursor):
@@ -516,7 +528,8 @@ class HeroSkinPanel(QWidget):
                     self.heroes.addItem(f"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}",ref)
                     self.hero_name_catalog[ref]=tuple(v for v in (row.display_name,*row.search_names,*row.registered_names) if isinstance(v,str) and v)
             self.picker_current=True
-            self.status.setText("Select exact hero | "+("partial hero coverage" if self.page.total is None else f"{self.page.total} hero candidates"))
+            if self.page.total is None:self.set_message(self.status,"alpha.skin.partial_hero_coverage")
+            else:self.set_message(self.status,"alpha.skin.hero_candidates",count=self.page.total)
         elif operation=="scan" and self.expected is not None and isinstance(result.data,SkinScanResult):
             ref,revision,types,sid=self.expected
             valid=(self.requested==(self.conditions(),types,sid) and self.scope()==(types,sid)
@@ -548,7 +561,7 @@ class HeroSkinPanel(QWidget):
                 label=f"{source.source_type.value} | {source.mod_id or 'ID unavailable'} | {source.source_id}"
                 self.scan_scope.addItem(label,("source",str(source.source_id)))
             self.scan_scope.blockSignals(False)
-        self.status.setText(f"{len(report.candidates)} candidate(s) | {report.coverage} | observed default: {report.default_skin_id or 'UNKNOWN'} | {report.default_reason}")
+        self.set_message(self.status,"alpha.skin.scan_summary",count=len(report.candidates),coverage=report.coverage,default_id=report.default_skin_id or "UNKNOWN",reason=report.default_reason)
         self.source_status.setPlainText("\n".join(
             f"{row.source.source_type.value} | {row.source.mod_id or 'ID unavailable'} | {row.source.source_id} | r{row.source.source_revision} | {row.inventory_status} | {len(row.candidates)} candidates\n"
             +" / ".join(row.diagnostics) for row in report.sources))
@@ -606,8 +619,7 @@ class HeroSkinPanel(QWidget):
         total=len(self.report.candidates) if self.report else 0
         ids=self.selection.selected_ids
         visible=sum(c.candidate_id in ids for c in self.visible_candidates)
-        self.counts.setText(self.t(f"전체 {total} · 검색 결과 {len(self.visible_candidates)} · 선택 {len(ids)} (표시 중 {visible})",
-            f"Total {total} | Results {len(self.visible_candidates)} | Selected {len(ids)} (visible {visible})")
+        self.counts.setText(self.shell.ui("alpha.skin.selection_counts").format(total=total,results=len(self.visible_candidates),selected=len(ids),visible=visible)
             +(" | "+self.selection_notice if self.selection_notice else ""))
 
     def selection_ready(self):
@@ -932,7 +944,7 @@ class HeroSkinPanel(QWidget):
         self.pack_claims.clear()
         self.pack_claims.blockSignals(False)
         self.pack_reason.clear()
-        self.pack_decision_notice.clear()
+        self.clear_message(self.pack_decision_notice)
         self.update_pack_request_buttons()
         self.update_pack_hero_buttons()
         self.update_config_buttons()
@@ -965,7 +977,7 @@ class HeroSkinPanel(QWidget):
             metadata=review_metadata_generation(file_plan)
             artifacts=prepare_artifact_preview(metadata)
         except (ValueError,TypeError):
-            self.pack_decision_notice.setText("Request rejected: current claim or reason is not eligible. Previous review retained.")
+            self.set_message(self.pack_decision_notice,"alpha.skin.claim_rejected")
             return
         self.file_plan_review=file_plan
         self.metadata_review=metadata
@@ -973,7 +985,7 @@ class HeroSkinPanel(QWidget):
         self.config_preview=None
         self.config_preview_binding=None
         self.config_confirm.setChecked(False)
-        self.pack_decision_notice.setText("Review request updated; no files changed.")
+        self.set_message(self.pack_decision_notice,"alpha.skin.review_updated")
         self.present_pack_review()
         self.update_pack_request_buttons()
         self.update_config_buttons()
@@ -1063,8 +1075,8 @@ class HeroSkinPanel(QWidget):
 
     def clear_preview_result(self,message):
         self.preview_result=None
-        self.preview_label.clear()
-        self.preview_label.setText(message)
+        self.clear_message(self.preview_label)
+        self.set_message(self.preview_label,message)
         self.preview_info.clear()
         self.update_resource_inspection()
 
@@ -1110,7 +1122,7 @@ class HeroSkinPanel(QWidget):
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,SkinPreview):
             reason=result.errors[0].message_key if result.errors else "Preview cancelled / unavailable"
             self.clear_preview_result(reason)
-            self.status.setText(reason)
+            self.set_message(self.status,reason)
             return
         p=result.data
         if (result.revision is None or (p.hero_ref,p.index_revision,p.candidate_id,p.source,p.file)!=expected
@@ -1121,9 +1133,9 @@ class HeroSkinPanel(QWidget):
             return
         self.preview_result=p
         pixmap=preview(p.image,480,300)
-        self.preview_label.clear()
+        self.clear_message(self.preview_label)
         if pixmap is not None:self.preview_label.setPixmap(pixmap)
-        else:self.preview_label.setText("PNG decode rejected" if p.status=="PNG_READY" else p.status)
+        else:self.set_message(self.preview_label,"alpha.skin.png_decode_rejected" if p.status=="PNG_READY" else p.status)
         lines=[f"Original candidate | {p.source.source_type.value} | {p.source.source_id}",p.file.path,
             "SHA-256 "+p.file.fingerprint.digest,p.status,p.reason,"Raw asset, not assembled Spine image; merge remains blocked."]
         if p.image is not None and p.image.dimensions:lines.append(f"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}")
@@ -1138,7 +1150,7 @@ class HeroSkinPanel(QWidget):
             lines.extend(inspection.diagnostics)
         self.preview_info.setPlainText("\n".join(lines))
         self.update_resource_inspection()
-        self.status.setText("Original asset preview | "+p.status)
+        self.set_message(self.status,"alpha.skin.preview_status",status=p.status)
 
     def config_target_changed(self,*_):
         self.config_preview=None

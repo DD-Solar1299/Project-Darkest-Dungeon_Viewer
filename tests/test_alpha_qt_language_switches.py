@@ -86,6 +86,7 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
             assert not skin.build_pack.isEnabled()
             assert skin.build_pack.text()==ui_text(value,"alpha.skin.build_pack_gated")
             assert skin.force_ack.text()==ui_text(value,"alpha.skin.slot_only_ack")
+            assert skin.counts.text()==ui_text(value,"alpha.skin.selection_counts").format(total=0,results=0,selected=0,visible=0)
             assert window.applied_settings.game_language=="koreana"
     finally:
         window.close()

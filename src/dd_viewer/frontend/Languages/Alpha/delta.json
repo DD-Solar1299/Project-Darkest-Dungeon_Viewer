@@ -76,7 +76,18 @@
       "alpha.skin.request_unchanged_copy": "Request unchanged copy",
       "alpha.skin.request_omission": "Request omission",
       "alpha.skin.clear_selected_request": "Clear selected request",
-      "alpha.skin.build_pack_gated": "Build pack — validation required"
+      "alpha.skin.build_pack_gated": "Build pack — validation required",
+      "alpha.skin.loading_inventory": "Loading committed inventory",
+      "alpha.skin.loading_preview": "Loading exact original preview",
+      "alpha.skin.loading_heroes": "Loading hero choices",
+      "alpha.skin.partial_hero_coverage": "Select exact hero | partial hero coverage",
+      "alpha.skin.hero_candidates": "Select exact hero | {count} hero candidates",
+      "alpha.skin.scan_summary": "Candidates: {count} | {coverage} | observed default: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Total {total} | Results {results} | Selected {selected} (visible {visible})",
+      "alpha.skin.claim_rejected": "Request rejected: current claim or reason is not eligible. Previous review retained.",
+      "alpha.skin.review_updated": "Review request updated; no files changed.",
+      "alpha.skin.png_decode_rejected": "PNG decode rejected",
+      "alpha.skin.preview_status": "Original asset preview | {status}"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -152,7 +163,18 @@
       "alpha.skin.request_unchanged_copy": "변경 없는 복사 요청",
       "alpha.skin.request_omission": "제외 요청",
       "alpha.skin.clear_selected_request": "선택한 요청 해제",
-      "alpha.skin.build_pack_gated": "패키지 생성 — 검증 필요"
+      "alpha.skin.build_pack_gated": "패키지 생성 — 검증 필요",
+      "alpha.skin.loading_inventory": "확정된 인벤토리 조회 중",
+      "alpha.skin.loading_preview": "정확한 원본 미리보기 조회 중",
+      "alpha.skin.loading_heroes": "영웅 선택 후보 조회 중",
+      "alpha.skin.partial_hero_coverage": "정확한 영웅 선택 | 영웅 조회 범위 일부",
+      "alpha.skin.hero_candidates": "정확한 영웅 선택 | 영웅 후보 {count}개",
+      "alpha.skin.scan_summary": "후보: {count}개 | {coverage} | 확인된 기본값: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "전체 {total} · 검색 결과 {results} · 선택 {selected} (표시 중 {visible})",
+      "alpha.skin.claim_rejected": "요청 거부: 현재 주장 또는 사유가 조건을 충족하지 않음. 이전 검토 유지.",
+      "alpha.skin.review_updated": "검토 요청 갱신됨 · 변경된 파일 없음.",
+      "alpha.skin.png_decode_rejected": "PNG 디코딩 거부됨",
+      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -228,7 +250,18 @@
       "alpha.skin.request_unchanged_copy": "変更なしのコピーを要求",
       "alpha.skin.request_omission": "除外を要求",
       "alpha.skin.clear_selected_request": "選択した要求を取り消す",
-      "alpha.skin.build_pack_gated": "パック作成 — 検証が必要"
+      "alpha.skin.build_pack_gated": "パック作成 — 検証が必要",
+      "alpha.skin.loading_inventory": "確定済みインベントリを読み込み中",
+      "alpha.skin.loading_preview": "指定された元データのプレビューを読み込み中",
+      "alpha.skin.loading_heroes": "ヒーロー選択候補を読み込み中",
+      "alpha.skin.partial_hero_coverage": "対象ヒーローを選択 | ヒーローの取得範囲は一部",
+      "alpha.skin.hero_candidates": "対象ヒーローを選択 | ヒーロー候補 {count} 件",
+      "alpha.skin.scan_summary": "候補: {count} 件 | {coverage} | 確認された既定値: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "全体 {total} | 検索結果 {results} | 選択 {selected}（表示中 {visible}）",
+      "alpha.skin.claim_rejected": "要求を拒否: 現在の主張または理由が条件を満たさない。前回の確認結果を保持。",
+      "alpha.skin.review_updated": "確認要求を更新済み。ファイルの変更なし。",
+      "alpha.skin.png_decode_rejected": "PNGのデコードを拒否",
+      "alpha.skin.preview_status": "元リソースのプレビュー | {status}"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -304,7 +337,18 @@
       "alpha.skin.request_unchanged_copy": "请求原样复制",
       "alpha.skin.request_omission": "请求省略",
       "alpha.skin.clear_selected_request": "清除所选请求",
-      "alpha.skin.build_pack_gated": "构建包 — 需要验证"
+      "alpha.skin.build_pack_gated": "构建包 — 需要验证",
+      "alpha.skin.loading_inventory": "正在加载已提交清单",
+      "alpha.skin.loading_preview": "正在加载精确原始资源预览",
+      "alpha.skin.loading_heroes": "正在加载英雄选项",
+      "alpha.skin.partial_hero_coverage": "选择确切英雄 | 英雄覆盖范围不完整",
+      "alpha.skin.hero_candidates": "选择确切英雄 | {count} 个英雄候选项",
+      "alpha.skin.scan_summary": "候选项：{count} | {coverage} | 观测到的默认值：{default_id} | {reason}",
+      "alpha.skin.selection_counts": "全部 {total} | 结果 {results} | 已选 {selected}（可见 {visible}）",
+      "alpha.skin.claim_rejected": "请求被拒绝：当前声明或原因不符合条件。保留上次审查。",
+      "alpha.skin.review_updated": "审查请求已更新，未更改任何文件。",
+      "alpha.skin.png_decode_rejected": "PNG 解码被拒绝",
+      "alpha.skin.preview_status": "原始资源预览 | {status}"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -380,7 +424,18 @@
       "alpha.skin.request_unchanged_copy": "請求原樣複製",
       "alpha.skin.request_omission": "請求排除",
       "alpha.skin.clear_selected_request": "清除選取的請求",
-      "alpha.skin.build_pack_gated": "建立套件 — 需要驗證"
+      "alpha.skin.build_pack_gated": "建立套件 — 需要驗證",
+      "alpha.skin.loading_inventory": "正在載入已提交清單",
+      "alpha.skin.loading_preview": "正在載入指定原始資源預覽",
+      "alpha.skin.loading_heroes": "正在載入英雄選項",
+      "alpha.skin.partial_hero_coverage": "選取確切英雄 | 英雄涵蓋範圍不完整",
+      "alpha.skin.hero_candidates": "選取確切英雄 | {count} 個英雄候選項目",
+      "alpha.skin.scan_summary": "候選項目：{count} | {coverage} | 觀測到的預設值：{default_id} | {reason}",
+      "alpha.skin.selection_counts": "全部 {total} | 結果 {results} | 已選 {selected}（可見 {visible}）",
+      "alpha.skin.claim_rejected": "請求遭拒：目前聲明或原因不符合條件。保留先前審查。",
+      "alpha.skin.review_updated": "審查請求已更新，未變更任何檔案。",
+      "alpha.skin.png_decode_rejected": "PNG 解碼遭拒",
+      "alpha.skin.preview_status": "原始資源預覽 | {status}"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -456,7 +511,18 @@
       "alpha.skin.request_unchanged_copy": "Demander une copie inchangée",
       "alpha.skin.request_omission": "Demander l’omission",
       "alpha.skin.clear_selected_request": "Effacer la demande sélectionnée",
-      "alpha.skin.build_pack_gated": "Créer le pack — validation requise"
+      "alpha.skin.build_pack_gated": "Créer le pack — validation requise",
+      "alpha.skin.loading_inventory": "Chargement de l’inventaire validé",
+      "alpha.skin.loading_preview": "Chargement de l’aperçu exact de l’original",
+      "alpha.skin.loading_heroes": "Chargement des choix de héros",
+      "alpha.skin.partial_hero_coverage": "Sélectionner le héros exact | couverture partielle des héros",
+      "alpha.skin.hero_candidates": "Sélectionner le héros exact | {count} héros candidats",
+      "alpha.skin.scan_summary": "Candidats : {count} | {coverage} | valeur par défaut observée : {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Total {total} | Résultats {results} | Sélectionnés {selected} (visibles {visible})",
+      "alpha.skin.claim_rejected": "Demande refusée : déclaration ou motif non admissible. Examen précédent conservé.",
+      "alpha.skin.review_updated": "Demande d’examen actualisée ; aucun fichier modifié.",
+      "alpha.skin.png_decode_rejected": "Décodage PNG refusé",
+      "alpha.skin.preview_status": "Aperçu de la ressource d’origine | {status}"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -532,7 +598,18 @@
       "alpha.skin.request_unchanged_copy": "Unveränderte Kopie anfordern",
       "alpha.skin.request_omission": "Auslassen anfordern",
       "alpha.skin.clear_selected_request": "Ausgewählte Anforderung löschen",
-      "alpha.skin.build_pack_gated": "Paket erstellen — Validierung erforderlich"
+      "alpha.skin.build_pack_gated": "Paket erstellen — Validierung erforderlich",
+      "alpha.skin.loading_inventory": "Übernommenes Inventar wird geladen",
+      "alpha.skin.loading_preview": "Exakte Originalvorschau wird geladen",
+      "alpha.skin.loading_heroes": "Heldenauswahl wird geladen",
+      "alpha.skin.partial_hero_coverage": "Exakten Helden auswählen | Heldenabdeckung unvollständig",
+      "alpha.skin.hero_candidates": "Exakten Helden auswählen | {count} Heldenkandidaten",
+      "alpha.skin.scan_summary": "Kandidaten: {count} | {coverage} | beobachteter Standard: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Gesamt {total} | Ergebnisse {results} | Ausgewählt {selected} (sichtbar {visible})",
+      "alpha.skin.claim_rejected": "Anforderung abgelehnt: aktuelle Aussage oder Begründung unzulässig. Vorherige Prüfung beibehalten.",
+      "alpha.skin.review_updated": "Prüfanforderung aktualisiert; keine Dateien geändert.",
+      "alpha.skin.png_decode_rejected": "PNG-Dekodierung abgelehnt",
+      "alpha.skin.preview_status": "Originalressourcenvorschau | {status}"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -608,7 +685,18 @@
       "alpha.skin.request_unchanged_copy": "Solicitar copia sin cambios",
       "alpha.skin.request_omission": "Solicitar omisión",
       "alpha.skin.clear_selected_request": "Borrar solicitud seleccionada",
-      "alpha.skin.build_pack_gated": "Construir paquete — se requiere validación"
+      "alpha.skin.build_pack_gated": "Construir paquete — se requiere validación",
+      "alpha.skin.loading_inventory": "Cargando inventario confirmado",
+      "alpha.skin.loading_preview": "Cargando vista previa exacta del original",
+      "alpha.skin.loading_heroes": "Cargando opciones de héroes",
+      "alpha.skin.partial_hero_coverage": "Seleccionar héroe exacto | cobertura parcial de héroes",
+      "alpha.skin.hero_candidates": "Seleccionar héroe exacto | {count} candidatos",
+      "alpha.skin.scan_summary": "Candidatos: {count} | {coverage} | valor predeterminado observado: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Total {total} | Resultados {results} | Seleccionados {selected} (visibles {visible})",
+      "alpha.skin.claim_rejected": "Solicitud rechazada: declaración o motivo no admisible. Se conserva la revisión anterior.",
+      "alpha.skin.review_updated": "Solicitud de revisión actualizada; no se modificaron archivos.",
+      "alpha.skin.png_decode_rejected": "Decodificación PNG rechazada",
+      "alpha.skin.preview_status": "Vista previa del recurso original | {status}"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -684,7 +772,18 @@
       "alpha.skin.request_unchanged_copy": "Richiedi copia invariata",
       "alpha.skin.request_omission": "Richiedi omissione",
       "alpha.skin.clear_selected_request": "Cancella richiesta selezionata",
-      "alpha.skin.build_pack_gated": "Crea pacchetto — verifica necessaria"
+      "alpha.skin.build_pack_gated": "Crea pacchetto — verifica necessaria",
+      "alpha.skin.loading_inventory": "Caricamento inventario confermato",
+      "alpha.skin.loading_preview": "Caricamento anteprima esatta dell’originale",
+      "alpha.skin.loading_heroes": "Caricamento scelte degli eroi",
+      "alpha.skin.partial_hero_coverage": "Seleziona eroe esatto | copertura parziale degli eroi",
+      "alpha.skin.hero_candidates": "Seleziona eroe esatto | {count} candidati",
+      "alpha.skin.scan_summary": "Candidati: {count} | {coverage} | valore predefinito osservato: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Totale {total} | Risultati {results} | Selezionati {selected} (visibili {visible})",
+      "alpha.skin.claim_rejected": "Richiesta respinta: dichiarazione o motivo non idoneo. Revisione precedente mantenuta.",
+      "alpha.skin.review_updated": "Richiesta di revisione aggiornata; nessun file modificato.",
+      "alpha.skin.png_decode_rejected": "Decodifica PNG respinta",
+      "alpha.skin.preview_status": "Anteprima risorsa originale | {status}"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -760,7 +859,18 @@
       "alpha.skin.request_unchanged_copy": "Запросить копию без изменений",
       "alpha.skin.request_omission": "Запросить исключение",
       "alpha.skin.clear_selected_request": "Очистить выбранный запрос",
-      "alpha.skin.build_pack_gated": "Создать пакет — требуется проверка"
+      "alpha.skin.build_pack_gated": "Создать пакет — требуется проверка",
+      "alpha.skin.loading_inventory": "Загрузка зафиксированного инвентаря",
+      "alpha.skin.loading_preview": "Загрузка точного предпросмотра оригинала",
+      "alpha.skin.loading_heroes": "Загрузка вариантов выбора героя",
+      "alpha.skin.partial_hero_coverage": "Выбрать точного героя | охват героев неполный",
+      "alpha.skin.hero_candidates": "Выбрать точного героя | кандидаты: {count}",
+      "alpha.skin.scan_summary": "Кандидаты: {count} | {coverage} | обнаруженное значение по умолчанию: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Всего {total} | Результаты {results} | Выбрано {selected} (видно {visible})",
+      "alpha.skin.claim_rejected": "Запрос отклонён: текущее заявление или причина не соответствует условиям. Предыдущая проверка сохранена.",
+      "alpha.skin.review_updated": "Запрос проверки обновлён; файлы не изменены.",
+      "alpha.skin.png_decode_rejected": "Декодирование PNG отклонено",
+      "alpha.skin.preview_status": "Предпросмотр исходного ресурса | {status}"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -836,7 +946,18 @@
       "alpha.skin.request_unchanged_copy": "Zażądaj niezmienionej kopii",
       "alpha.skin.request_omission": "Zażądaj pominięcia",
       "alpha.skin.clear_selected_request": "Wyczyść wybrane żądanie",
-      "alpha.skin.build_pack_gated": "Zbuduj pakiet — wymagana weryfikacja"
+      "alpha.skin.build_pack_gated": "Zbuduj pakiet — wymagana weryfikacja",
+      "alpha.skin.loading_inventory": "Wczytywanie zatwierdzonego inwentarza",
+      "alpha.skin.loading_preview": "Wczytywanie dokładnego podglądu oryginału",
+      "alpha.skin.loading_heroes": "Wczytywanie kandydatów bohaterów",
+      "alpha.skin.partial_hero_coverage": "Wybierz dokładnego bohatera | częściowy zakres bohaterów",
+      "alpha.skin.hero_candidates": "Wybierz dokładnego bohatera | kandydaci: {count}",
+      "alpha.skin.scan_summary": "Kandydaci: {count} | {coverage} | zaobserwowana wartość domyślna: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Łącznie {total} | Wyniki {results} | Zaznaczone {selected} (widoczne {visible})",
+      "alpha.skin.claim_rejected": "Żądanie odrzucone: bieżące wskazanie lub uzasadnienie nie spełnia warunków. Poprzedni przegląd zachowano.",
+      "alpha.skin.review_updated": "Żądanie przeglądu zaktualizowane; pliki bez zmian.",
+      "alpha.skin.png_decode_rejected": "Dekodowanie PNG odrzucone",
+      "alpha.skin.preview_status": "Podgląd oryginalnego zasobu | {status}"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -912,7 +1033,18 @@
       "alpha.skin.request_unchanged_copy": "Vyžádat nezměněnou kopii",
       "alpha.skin.request_omission": "Vyžádat vynechání",
       "alpha.skin.clear_selected_request": "Zrušit vybraný požadavek",
-      "alpha.skin.build_pack_gated": "Sestavit balíček — vyžaduje ověření"
+      "alpha.skin.build_pack_gated": "Sestavit balíček — vyžaduje ověření",
+      "alpha.skin.loading_inventory": "Načítání potvrzeného inventáře",
+      "alpha.skin.loading_preview": "Načítání přesného náhledu originálu",
+      "alpha.skin.loading_heroes": "Načítání možností výběru hrdiny",
+      "alpha.skin.partial_hero_coverage": "Vybrat přesného hrdinu | částečné pokrytí hrdinů",
+      "alpha.skin.hero_candidates": "Vybrat přesného hrdinu | kandidáti: {count}",
+      "alpha.skin.scan_summary": "Kandidáti: {count} | {coverage} | zjištěná výchozí hodnota: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Celkem {total} | Výsledky {results} | Vybrané {selected} (viditelné {visible})",
+      "alpha.skin.claim_rejected": "Požadavek zamítnut: aktuální tvrzení nebo důvod nesplňuje podmínky. Předchozí kontrola zachována.",
+      "alpha.skin.review_updated": "Požadavek kontroly aktualizován; soubory beze změn.",
+      "alpha.skin.png_decode_rejected": "Dekódování PNG zamítnuto",
+      "alpha.skin.preview_status": "Náhled původního zdroje | {status}"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -988,7 +1120,18 @@
       "alpha.skin.request_unchanged_copy": "Solicitar cópia sem alterações",
       "alpha.skin.request_omission": "Solicitar omissão",
       "alpha.skin.clear_selected_request": "Limpar solicitação selecionada",
-      "alpha.skin.build_pack_gated": "Criar pacote — validação necessária"
+      "alpha.skin.build_pack_gated": "Criar pacote — validação necessária",
+      "alpha.skin.loading_inventory": "Carregando inventário confirmado",
+      "alpha.skin.loading_preview": "Carregando prévia exata do original",
+      "alpha.skin.loading_heroes": "Carregando opções de heróis",
+      "alpha.skin.partial_hero_coverage": "Selecionar herói exato | cobertura parcial de heróis",
+      "alpha.skin.hero_candidates": "Selecionar herói exato | {count} candidatos",
+      "alpha.skin.scan_summary": "Candidatos: {count} | {coverage} | padrão observado: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "Total {total} | Resultados {results} | Selecionados {selected} (visíveis {visible})",
+      "alpha.skin.claim_rejected": "Solicitação rejeitada: declaração ou motivo atual não elegível. Revisão anterior preservada.",
+      "alpha.skin.review_updated": "Solicitação de revisão atualizada; nenhum arquivo alterado.",
+      "alpha.skin.png_decode_rejected": "Decodificação PNG rejeitada",
+      "alpha.skin.preview_status": "Prévia do recurso original | {status}"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -1064,7 +1207,18 @@
       "alpha.skin.request_unchanged_copy": "변경 없는 복사 요청",
       "alpha.skin.request_omission": "제외 요청",
       "alpha.skin.clear_selected_request": "선택한 요청 해제",
-      "alpha.skin.build_pack_gated": "패키지 생성 — 검증 필요"
+      "alpha.skin.build_pack_gated": "패키지 생성 — 검증 필요",
+      "alpha.skin.loading_inventory": "확정된 인벤토리 조회 중",
+      "alpha.skin.loading_preview": "정확한 원본 미리보기 조회 중",
+      "alpha.skin.loading_heroes": "영웅 선택 후보 조회 중",
+      "alpha.skin.partial_hero_coverage": "정확한 영웅 선택 | 영웅 조회 범위 일부",
+      "alpha.skin.hero_candidates": "정확한 영웅 선택 | 영웅 후보 {count}개",
+      "alpha.skin.scan_summary": "후보: {count}개 | {coverage} | 확인된 기본값: {default_id} | {reason}",
+      "alpha.skin.selection_counts": "전체 {total} · 검색 결과 {results} · 선택 {selected} (표시 중 {visible})",
+      "alpha.skin.claim_rejected": "요청 거부: 현재 주장 또는 사유가 조건을 충족하지 않음. 이전 검토 유지.",
+      "alpha.skin.review_updated": "검토 요청 갱신됨 · 변경된 파일 없음.",
+      "alpha.skin.png_decode_rejected": "PNG 디코딩 거부됨",
+      "alpha.skin.preview_status": "원본 리소스 미리보기 | {status}"
     }
   }
 }
