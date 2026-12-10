@@ -134,9 +134,9 @@ class PreferencesPanel(QWidget):
         for i,pair in enumerate((("전체","All"),("메뉴·화면","Menus"),("개별 데이터","Records"))):
             self.tabs.setTabText(i,t(*pair))
         self.filter.setPlaceholderText(t("즐겨찾기 목록 필터","Filter favorites"))
-        self.filter.setAccessibleName(t("즐겨찾기 필터","Favorites filter"))
-        self.favorite_list.setAccessibleName(t("즐겨찾기 목록","Favorites list"))
-        self.sections.setAccessibleName(t("설정 분류","Settings section"))
+        self.filter.setAccessibleName(self.shell.ui("hint.favorites_filter"))
+        self.favorite_list.setAccessibleName(self.shell.ui("hint.favorites_list"))
+        self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
         self.volatile_note.setText(t("세션 설정 · 종료 시 소실 · 지원 항목만 적용","Session preferences · cleared on exit · supported fields only"))
         for i,(key,ko,en) in enumerate(SETTINGS_SECTIONS):
             self.sections.setItemText(i,key+" "+t(ko,en))
@@ -147,7 +147,7 @@ class PreferencesPanel(QWidget):
             self.field_labels[field].setText(t(*pair))
             self.field_labels[field].setBuddy(self.controls[field])
             self.controls[field].setAccessibleName(t(*pair))
-        self.controls["history_enabled"].setText(t("기록 사용 (최대 20개)","Enable history (max 20)"))
+        self.controls["history_enabled"].setText(self.shell.ui("label.enable_history_max_20"))
         for field,options in self.field_options.items():
             for i,(_,ko,en) in enumerate(options):
                 self.controls[field].setItemText(i,t(ko,en))
@@ -238,7 +238,7 @@ class PreferencesPanel(QWidget):
     def can_leave(self):
         if not self.patch().changes:
             return True
-        choice=question(self,self.t("미적용 설정","Unapplied settings"),
+        choice=question(self,self.shell.ui("label.unapplied_settings"),
             self.t("변경을 적용할까?","Apply pending changes?"),allow_discard=True)
         if choice==QMessageBox.StandardButton.Yes:
             return self.apply_draft()
@@ -258,7 +258,7 @@ class PreferencesPanel(QWidget):
         result=self.settings.reset(section,expected_revision=self.active.revision,confirmed=True)
         if result.status is ResultStatus.OK:
             self.shell.install_settings(result.data)
-            self.status.setText(self.t("기본값 적용됨","Defaults applied"))
+            self.status.setText(self.shell.ui("status.defaults_applied"))
         else:
             self.status.setText(result.errors[0].message_key)
 
@@ -298,7 +298,7 @@ class PreferencesPanel(QWidget):
         if panel is not None:
             row=next((r for r in panel.rows if r.ref.source_id==ref.source_id),None)
             if row is None or row.scan_state=="UNAVAILABLE":
-                state=self.t("출처 사용 불가","Source unavailable")
+                state=self.shell.ui("label.source_unavailable")
             elif any(h.record_ref==ref and not h.stale for h in panel.hit_items):
                 state=self.t("현재 검색에서 확인 · 상세 대기","Seen in current search · detail pending")
         return f"{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}"
@@ -319,7 +319,7 @@ class PreferencesPanel(QWidget):
         target=self.selected_favorite()
         self.open_button.setEnabled(target is not None)
         self.remove_button.setEnabled(target is not None)
-        self.favorite_note.setText(self.favorite_label(target) if target else self.t("즐겨찾기 없음","No favorites"))
+        self.favorite_note.setText(self.favorite_label(target) if target else self.shell.ui("label.no_favorites"))
 
     def open_favorite(self):
         target=self.selected_favorite()

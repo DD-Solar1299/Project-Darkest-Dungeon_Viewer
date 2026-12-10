@@ -289,6 +289,9 @@ class AppShell(QMainWindow):
     def route_label(self,route):
         return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
 
+    def ui(self,key):
+        return ui_text(self.language,key)
+
     def tr_pair(self,ko,en):
         return ko if self.language in ("koreana","ko-x-project") else en
 
@@ -378,7 +381,7 @@ class AppShell(QMainWindow):
             action=menu.addAction(text)
             action.triggered.connect(lambda checked=False,value=text:self.use_history(value))
         if not menu.actions():
-            menu.addAction(self.tr_pair("최근 검색 없음","No recent searches")).setEnabled(False)
+            menu.addAction(self.ui("label.no_recent_searches")).setEnabled(False)
         menu.exec(self.history_button.mapToGlobal(self.history_button.rect().bottomLeft()))
 
     def use_history(self,text):
@@ -404,22 +407,22 @@ class AppShell(QMainWindow):
         self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
         self.summary.setVisible(self.state.active_route=="home")
-        self.camp.setText(t("야영지 이미지 미제공","Camp image not supplied"))
+        self.camp.setText(self.ui("label.camp_image_not_supplied"))
         self.update_home_sources()
         self.notice.clear()
-        values=(self.version,t("출처: 미조회","Sources: unknown"),t("레코드: —","Records: —"),
-                t("읽기 전용","READ ONLY"),t("진단: —","Diagnostics: —"))
+        values=(self.version,t("출처: 미조회","Sources: unknown"),self.ui("label.records.ece84ae1"),
+                t("읽기 전용","READ ONLY"),self.ui("label.diagnostics"))
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.back_button.setEnabled(bool(self.state.history))
         if self.preference_panel is not None:
             self.preference_panel.translate()
             self.preference_panel.show_route(self.state.active_route)
-            self.history_button.setToolTip(t("최근 검색 (세션)","Recent searches (session)"))
+            self.history_button.setToolTip(self.ui("hint.recent_searches_session"))
             self.history_button.setAccessibleName(t("최근 검색","Recent searches"))
         if self.read_panel is not None:
-            self.scope_button.setToolTip(t("출처 선택","Select sources"))
-            self.scope_button.setAccessibleName(t("출처 선택","Select sources"))
+            self.scope_button.setToolTip(self.ui("hint.select_sources"))
+            self.scope_button.setAccessibleName(self.ui("hint.select_sources"))
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
         if self.workspace_page is not None:
@@ -453,7 +456,7 @@ class AppShell(QMainWindow):
         t=self.tr_pair
         panel=self.read_panel
         if panel is None or not panel.rows_observed:
-            source=t("출처 미조회","Sources not queried")
+            source=self.ui("label.sources_not_queried")
         else:
             ready=sum(row.scan_state=="READY" for row in panel.rows)
             selected=sum(row.ref.source_type in panel.selected_types for row in panel.rows)
@@ -488,13 +491,13 @@ class AppShell(QMainWindow):
         self.labels[4].setText(label)
         self.labels[4].setAccessibleName(label)
         self.labels[4].setToolTip(self.tr_pair("미해결 오류 목록","Unresolved issues"))
-        self.labels[0].setToolTip(self.tr_pair("프로그램 정보","Program information"))
-        self.labels[0].setAccessibleName(self.tr_pair("프로그램 정보","Program information"))
+        self.labels[0].setToolTip(self.ui("hint.program_information"))
+        self.labels[0].setAccessibleName(self.ui("hint.program_information"))
         task=self.bridge.active
-        state=self.tr_pair(*STATE_LABELS[task.state.value]) if task is not None else self.tr_pair("대기","Idle")
-        self.task_button.setText(self.tr_pair("작업: ","Task: ")+state)
+        state=self.tr_pair(*STATE_LABELS[task.state.value]) if task is not None else self.ui("status.idle")
+        self.task_button.setText(self.ui("label.task")+state)
         self.task_button.setAccessibleName(self.task_button.text())
-        self.task_button.setToolTip(self.tr_pair("작업 이력 및 취소","Task history and cancel"))
+        self.task_button.setToolTip(self.ui("hint.task_history_and_cancel"))
 
     def update_sidebar(self):
         self.sidebar.setFixedWidth(56 if self.state.collapsed else 240)
@@ -621,7 +624,7 @@ class AppShell(QMainWindow):
         else:
             route=self.state.service.route(key)
             self.notice.setText((self.route_label(route)+": "+self.reason(route.support)) if route else
-                self.tr_pair("알 수 없는 메뉴","Unknown menu"))
+                self.ui("label.unknown_menu"))
         self.back_button.setEnabled(bool(self.state.history))
         return result
 
