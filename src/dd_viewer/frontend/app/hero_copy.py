@@ -131,6 +131,7 @@ class HeroCopyPanel(QWidget):
 
     def render(self):
         v=self.view
+        ui=self.card.shell.ui
         self.note.setText(self.card.shell.ui("status.volatile_draft_only_save_export_blocked_conflicts_skipped_by_default")
                           + (" | "+self.card.shell.ui(self.error) if self.error else ""))
         old=self.target.currentData()
@@ -139,19 +140,19 @@ class HeroCopyPanel(QWidget):
         self.target.addItem(self.card.shell.ui("field.new_unregistered_draft"),None)
         if v:
             for draft in v.drafts:
-                self.target.addItem(f"{draft.workspace_id} / generation {draft.generation}",(draft.workspace_id,draft.generation))
+                self.target.addItem(ui("field.value_generation_value").format(draft_workspace_id=draft.workspace_id,draft_generation=draft.generation),(draft.workspace_id,draft.generation))
         self.target.setCurrentIndex(max(0,self.target.findData(old)))
         self.target.blockSignals(False)
         lines=[]
         if v:
-            lines=[v.outcome,f"Source: {v.hero_ref.source_id} | {v.hero_scope}",*v.scope_notes]
-            lines.extend(f"{s.path} | {s.size} bytes | SHA-256 {s.fingerprint.digest}" for s in v.sources)
+            lines=[v.outcome,ui("field.source_value_value.3e058d84").format(hero_ref_source_id=v.hero_ref.source_id,v_hero_scope=v.hero_scope),*v.scope_notes]
+            lines.extend(ui("field.value_value_bytes_sha_256_value").format(s_path=s.path,s_size=s.size,fingerprint_digest=s.fingerprint.digest) for s in v.sources)
             if v.preview_target_id is not None:
-                lines.append(f"Preview target: {v.preview_target_id} / generation {v.preview_target_generation}")
+                lines.append(ui("field.preview_target_value_generation_value").format(v_preview_target_id=v.preview_target_id,v_preview_target_generation=v.preview_target_generation))
             lines.extend(f"{r.status} | {r.path} | {r.reason}" for r in v.results)
             if v.outcome in ("STAGED","PARTIAL"):
                 lines.append(self.card.shell.ui("status.hero_settings_unavailable_result_retained_workspace_draft_list_is_avai"))
-                lines.extend(f"Workspace {t.workspace_id} | {t.path} | {t.reason}" for t in v.targets)
+                lines.extend(ui("label.workspace_value_value_value").format(t_workspace_id=t.workspace_id,t_path=t.path,t_reason=t.reason) for t in v.targets)
         self.details.setPlainText("\n".join(lines))
         ready=not self.busy and self.card.bridge.accepting
         valid=ready and not self.card.invalid and not self.card.panel.stale
