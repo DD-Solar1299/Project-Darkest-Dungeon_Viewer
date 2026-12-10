@@ -211,7 +211,31 @@ class ReadPanel(QWidget):
     def label_type(self,kind):
         return self.shell.ui({SourceType.BASE_GAME:"menu.data.base",SourceType.LOCAL_MOD:"menu.data.local",SourceType.STEAM_MOD:"menu.data.steam",SourceType.USER_CUSTOM:"menu.data.custom"}[kind])
 
+    def render_candidate(self):
+        data=self.candidate
+        if data is None:return
+        ui=self.shell.ui
+        status=data.status.value
+        status_keys={"EMPTY":"status.empty","MISSING":"language.missing",
+            **{code:"alpha.source."+code.lower() for code in ("CANDIDATE","VALID","INVALID","INACCESSIBLE","UNREGISTERED","CONFLICT")}}
+        reason_keys={"empty":"status.empty","missing":"language.missing","inaccessible":"alpha.source.inaccessible",
+            "missing game structure":"alpha.source.missing_structure","unsafe or unreadable structure":"alpha.source.unsafe_structure",
+            "unrecognized structure":"alpha.source.unrecognized_structure","project.xml invalid or unsupported":"alpha.source.project_invalid",
+            "PublishedFileId differs from folder":"alpha.source.published_folder_diff"}
+        reasons=[]
+        for reason in data.reasons:
+            if reason in reason_keys:
+                reasons.append(ui(reason_keys[reason]))
+            elif reason.startswith(("structure:","binary_candidate:")):
+                kind,raw=reason.split(":",1)
+                reasons.append(ui("alpha.source."+kind).format(value=raw or "—"))
+            elif reason in ("Title missing or ambiguous","PublishedFileId missing or ambiguous"):
+                reasons.append(ui("alpha.source.metadata_missing_ambiguous").format(field=reason.split(" ",1)[0]))
+            else:reasons.append(reason)  # Raw marker names and unknown evidence are never rewritten.
+        self.preview_note.setText(status+" · "+ui(status_keys.get(status,status))+" · "+", ".join(reasons))
+
     def translate(self):
+        self.render_candidate()
         t=self.t
         self.session_note.setText(self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
         self.path.setPlaceholderText(self.shell.ui("hint.absolute_path_of_selected_source_folder"))
@@ -603,7 +627,7 @@ class ReadPanel(QWidget):
         elif isinstance(data,CandidateView):
             if self.route=="settings" and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
                 self.candidate=data
-                self.preview_note.setText(data.status.value+" · "+", ".join(data.reasons))
+                self.render_candidate()
             else:
                 self.invalidate_candidate()
         if command.operation is ReadOperation.SEARCH and self.submitted_epoch==self.query_epoch:
