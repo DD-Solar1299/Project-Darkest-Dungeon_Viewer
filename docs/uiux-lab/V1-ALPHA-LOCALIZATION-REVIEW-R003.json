@@ -4299,5 +4299,759 @@
     },
     "decision": "Comparison only. No synchronization, no custom correction, no implication that every difference is an error."
   },
-  "acceptance": "PARTIAL_REVIEW_NATIVE_UI_AND_FULL_INDIVIDUAL_SEMANTICS_OPEN"
+  "acceptance": "PARTIAL_REVIEW_NATIVE_UI_AND_FULL_INDIVIDUAL_SEMANTICS_OPEN",
+  "post_review_binding": {
+    "code_commit": "0f5debf369db8985ba22e2f8a4a828ac27ee73c0",
+    "prior_open_rows": 92,
+    "counts": {
+      "DISPLAY_KEY_BOUND": 67,
+      "PARTIAL_CONTEXT_OPEN": 16,
+      "RAW_EVIDENCE_PRESERVED": 7,
+      "VERIFY_CURRENT_BINDING": 2
+    },
+    "delta_keys_per_language": 94,
+    "new_keys_after_initial_20": 74,
+    "new_custom_values": "Draft only for newly introduced keys; original 1189 custom values and original 20 custom delta values unchanged.",
+    "scope_limit": "The 92-row historical residual list is not exhaustive of the product. Raw evidence remains separate from display labels; mixed producer messages and child panel strings require further context review.",
+    "rows": [
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 86,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.raw_mean_dmg"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 100,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Source enum presentation remains raw; sort and filter headings use keys."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+        "original_line": 259,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Composed count/revision line retains raw rev marker."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 76,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.basic"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 300,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_buff_read_only"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 537,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_buff_references"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 541,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.effect_ref"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 545,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.viewer.buff_ref"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+        "original_line": 581,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Tooltip consumes mixed evidence and unkeyed report headings; review producer, not escaped markup."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 59,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "field.save_blocked_a06"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 96,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "setTabText"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 119,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "data_id"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 309,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Raw UNKNOWN sentinel; preserve its evidence meaning."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 361,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Main notice and unapplied selection keyed; message producer still includes literal reasons."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 411,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Tooltip consumes mixed upgrade evidence/report headings."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 412,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 413,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 414,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Same producer as line 411."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 470,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "RecordRef entity/source/data/record identifiers."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 501,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "List copies selected skill label; existing items need context-safe language refresh."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 625,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.resultstatus."
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 736,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "field.value_value_level_value"
+      },
+      {
+        "group": "HERO-CORE",
+        "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+        "original_line": 743,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "List copies selected skill label; verify refresh and selection retention."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 67,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "category"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 109,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "related_class"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 381,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Raw evidence category, ID, classification."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 458,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "User-provided draft name, kind code and endpoint identifiers."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+        "original_line": 670,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "File key, evidence status and category."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 90,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_registered_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 109,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.sort_hero"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 111,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.ascending"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 112,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.descending"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 114,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_scanned_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 116,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_classifications"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 122,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_selections"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 124,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_issues"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 145,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_details"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 161,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_original_preview"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 163,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_palette"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 166,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_resource_conflicts"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 180,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_merge_review"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 182,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_fx_providers"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 185,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_merge_plan"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 195,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.new_volatile_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 208,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 242,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.request_reason"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 265,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.tab_pack_preparation"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 386,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve, literal message producers remain; review lifecycle reasons."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 425,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.loading_inventory"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 498,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.partial_hero_coverage"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 530,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.scan_summary"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 537,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.all_scanned_sources"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 541,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.id_unavailable"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 572,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Candidate folder, slot, source IDs, compatibility/issue codes preserved."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 588,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.selection_counts"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 856,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.pack_hero_row"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 860,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Default/summary keyed; explicit lifecycle message arguments remain."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 947,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.claim_rejected"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 955,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.review_updated"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 980,
+        "prior_status": "OPEN",
+        "status": "RAW_EVIDENCE_PRESERVED",
+        "evidence": "Claim hero ID, scope, file paths and source ID; UNKNOWN sentinel preserved."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1046,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve; literal preview reason producers remain."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1055,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.select_original_asset"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1092,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Known keys resolve; literal preview fallback remains."
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1105,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.png_decode_rejected"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1120,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.preview_status"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1163,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.config_dirty_summary"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1164,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.config_confirm.setToolTip(self.config_dirty_label.text())"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1220,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.new_volatile_configuration"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1222,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.config_row"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+        "original_line": 1224,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.skin.attach_workspace"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 105,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.hero_settings_background_comic"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 108,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "hint.hero_name_or_id"
+      },
+      {
+        "group": "HERO-SPECIALIST",
+        "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+        "original_line": 132,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Status reason producer includes literal reasons; review context."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 212,
+        "prior_status": "OPEN",
+        "status": "VERIFY_CURRENT_BINDING",
+        "evidence": "state.sourcetype",
+        "reason": "Expected marker needs explicit verification"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 494,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 573,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.menu"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 589,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(data.message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 606,
+        "prior_status": "OPEN",
+        "status": "PARTIAL_CONTEXT_OPEN",
+        "evidence": "Raw preview status and reasons are evidence; classify reasons individually before localizing display."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 636,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.common.page_total"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 645,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(history_result.errors[0].message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/read_panel.py",
+        "original_line": 659,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(result.errors[0].message_key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 65,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.volatile_sample_only"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 67,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "hint.change_sample_string"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/workspace_page.py",
+        "original_line": 96,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label.current_sample_value"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 41,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "tab.information"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 49,
+        "prior_status": "OPEN",
+        "status": "VERIFY_CURRENT_BINDING",
+        "evidence": "field.all",
+        "reason": "Expected marker needs explicit verification"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 88,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 89,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "self.shell.ui(key)"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 92,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.diagnostics.localization_files"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 128,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "status.dd_viewer_value_game_version_unknown_diagnostics_are_session_memory_on"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 137,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "alpha.diagnostics.occurrences"
+      },
+      {
+        "group": "COMMON",
+        "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+        "original_line": 143,
+        "prior_status": "OPEN",
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "state.taskstate."
+      }
+    ]
+  }
 }
