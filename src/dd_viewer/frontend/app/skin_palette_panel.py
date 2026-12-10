@@ -55,6 +55,7 @@ class SkinPalettePanel(QWidget):
         for widget,key in ((self.portrait,"alpha.palette.open_portrait"),(self.assign,"alpha.palette.assign"),(self.swap,"alpha.palette.swap"),(self.auto,"alpha.palette.auto"),(self.lock,"alpha.palette.lock_slot"),(self.unlock,"alpha.palette.unlock_slot"),(self.reset_one,"alpha.palette.reset_selected"),(self.reset_all,"alpha.palette.reset_hero")):
             widget.setText(self.ui(key))
         if self._status_key is not None:self.status.setText(self.ui(self._status_key))
+        elif self.draft is not None:self.render_report()
 
     def present(self,report,selected,visible):
         old=self.selected_id()
@@ -80,9 +81,23 @@ class SkinPalettePanel(QWidget):
         self.allocation=allocate_slots(d)
         self.manual=start_manual(d,self.allocation.intents)
         self.inspection=inspect_manual(self.manual)
+        self.render_report(old)
+        self.update_buttons()
+
+    def render_report(self,old=None):
+        if old is None:old=self.selected_id()
+        d=self.draft
+        ui=self.ui
         usage=self.inspection.usage
         by_id={r.candidate.candidate_id:r for r in self.inspection.rows}
-        self.status.setText(f"{d.hero_ref.data_id} | {d.hero_ref.source_id} | r{d.index_revision} | policy UNKNOWN | observed default: {d.observed_default or 'UNKNOWN'} ({d.default_reason}; not engine default) | selected {usage.selected} | unassigned {usage.unassigned_selected} | unresolved {usage.unresolved_selected} | locked selected {usage.locked_selected}, unselected {usage.locked_unselected} | capacity / used / remaining UNKNOWN | check {self.inspection.status} | auto {self.allocation.status} | manual {self.manual.gate} | export BLOCKED")
+        self.status.setText(" | ".join((str(d.hero_ref.data_id),str(d.hero_ref.source_id),f"r{d.index_revision}",
+            ui("alpha.palette.policy")+": UNKNOWN",
+            ui("alpha.palette.default_observation")+f": {d.observed_default or 'UNKNOWN'} ({d.default_reason}; "+ui("alpha.palette.not_engine_default")+")",
+            ui("alpha.skin.selected")+f": {usage.selected}",ui("alpha.palette.unassigned")+f": {usage.unassigned_selected}",
+            ui("status.unresolved")+f": {usage.unresolved_selected}",ui("alpha.palette.locked_selected")+f": {usage.locked_selected}",
+            ui("alpha.palette.locked_unselected")+f": {usage.locked_unselected}",ui("alpha.palette.capacity")+": UNKNOWN",
+            ui("alpha.palette.check")+f": {self.inspection.status}",ui("alpha.palette.automatic")+f": {self.allocation.status}",
+            ui("alpha.palette.manual")+f": {self.manual.gate}",ui("common.export")+" BLOCKED")))
         self.table.setRowCount(len(d.rows))
         for i,row in enumerate(d.rows):
             c=row.candidate
