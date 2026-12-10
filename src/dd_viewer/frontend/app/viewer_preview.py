@@ -159,14 +159,15 @@ class ViewerPreview(QWidget):
         self.heading.present(from_result(result,stale=stale),self.t,
             detail=self.panel.shell.ui("label.common_read_only_inspector")+" · "+ref.data_id)
         fields=d.record.parsed_data
-        self.texts[0].setPlainText(f"DataID: {ref.data_id}\nType: {ref.entity_type}\nRecordID: {ref.record_id}\n"
-            f"Record revision: {ref.record_revision}\nIndex revision: {rev}\n\n"+(declaration_text(d) if d.description is not None else str(dict(fields))))
-        self.texts[1].setPlainText(f"Source: {ref.source.value}\nSourceID: {ref.source_id}\nMod ID: {ref.source_mod_id or '—'}\n"
+        ui=self.panel.shell.ui
+        self.texts[0].setPlainText(ui("label.dataid_value_type_value_recordid_value").format(ref_data_id=ref.data_id,ref_entity_type=ref.entity_type,ref_record_id=ref.record_id)
+            +ui("field.record_revision_value_index_revision_value").format(ref_record_revision=ref.record_revision,rev=rev)+(declaration_text(d) if d.description is not None else str(dict(fields))))
+        self.texts[1].setPlainText(ui("label.source_value_sourceid_value_mod_id_value").format(source_value=ref.source.value,ref_source_id=ref.source_id,value_1=ref.source_mod_id or "—")
             +"\n".join(f"{f.path}\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}" for f in d.record.related_files))
         self.texts[2].setPlainText(self.panel.shell.ui("label.record_raw_fields")+"\n"+str(dict(d.record.raw_data))+"\n\n"+
-            "\n\n".join(f"{f.file_ref.path} | {f.parse_status.value if f.parse_status else 'UNKNOWN'} | bytes={f.byte_count}\n"
+            "\n\n".join(ui("status.value_value_bytes_value").format(file_ref_path=f.file_ref.path,parse_status_value=f.parse_status.value if f.parse_status else "UNKNOWN",f_byte_count=f.byte_count)
                 +(self.panel.shell.ui("label.truncated_preview")+"\n" if f.truncated else "")+(f.text if f.text is not None else self.panel.shell.ui("label.raw_unsupported_or_unknown")) for f in d.raw_files))
-        self.texts[3].setPlainText(f"{d.localization.status.value}\nDataID fallback: {ref.data_id}\n"+
+        self.texts[3].setPlainText(ui("status.value_dataid_fallback_value").format(status_value=d.localization.status.value,ref_data_id=ref.data_id)+"\n"+
             self.panel.shell.ui("label.localization_binding_unverified_not_an_actual_translation"))
         self.texts[4].setPlainText(self.panel.shell.ui("label.original_read_only_workspace_user_changes_unavailable"))
 
@@ -183,9 +184,10 @@ class ViewerPreview(QWidget):
         item=self.selected_relation()
         if item:
             e=item.edge
+            ui=self.panel.shell.ui
             self.evidence.setPlainText(f"{e.resolution.value}\n{e.evidence.evidence_type.value} · {e.evidence.file_ref.path} · {e.evidence.span}\n"
-                f"Raw: {e.evidence.raw_value}\nSHA-256: {e.evidence.fingerprint.digest if e.evidence.fingerprint else '—'}\n"
-                +"\n".join(f"Candidate: {c.data_id} / {c.record_id} / rev {c.record_revision}" for c in e.candidates[:100])
+                +ui("label.raw_value_sha_256_value").format(evidence_raw_value=e.evidence.raw_value,fingerprint_digest=e.evidence.fingerprint.digest if e.evidence.fingerprint else "—")
+                +"\n".join(ui("label.candidate_value_value_rev_value").format(c_data_id=c.data_id,c_record_id=c.record_id,c_record_revision=c.record_revision) for c in e.candidates[:100])
                 +("\n"+self.panel.shell.ui("label.candidate_display_limited") if len(e.candidates)>100 else ""))
         else:
             self.evidence.clear()
