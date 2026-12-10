@@ -45,7 +45,7 @@ class WorkspacePage(QWidget):
         self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.message.setWordWrap(True)
         layout.addWidget(self.message)
-        self.panel = WorkspaceStatusPanel()
+        self.panel = WorkspaceStatusPanel(ui=shell.ui)
         layout.addWidget(self.panel)
         self.copy_panel=WorkspaceCopyPanel(shell,bridge)
         layout.insertWidget(0,self.copy_panel)

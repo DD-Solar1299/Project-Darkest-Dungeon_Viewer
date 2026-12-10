@@ -69,7 +69,7 @@ class WorkspaceCopyPanel(QWidget):
         if self.stale:
             msg+="\n"+self.t("목록 갱신 필요","Refresh required")
         if v is not None:
-            msg+=f"\nRegistered: {len(v.registered)} | Drafts: {len(v.drafts)} | Index: {v.index_revision}"
+            msg+=self.shell.ui("field.registered_value_drafts_value_index_value").format(v_registered_count=len(v.registered),v_drafts_count=len(v.drafts),v_index_revision=v.index_revision)
             if v.truncated:
                 msg+=" | "+self.t("일부 목록(250개 한도)","Partial list (250 limit)")
         self.heading.setText(msg)
@@ -84,15 +84,15 @@ class WorkspaceCopyPanel(QWidget):
                       "External import: A01 unverified — archive creation / RO registration blocked")]
         if v is not None:
             for d in v.drafts:
-                self.projects.addItem(f"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files",(d.workspace_id,d.generation))
+                self.projects.addItem(self.shell.ui("field.value_draft_value_dirty_value_files").format(d_workspace_id=d.workspace_id,d_generation=d.generation,d_files_count=len(d.files)),(d.workspace_id,d.generation))
                 if d.editing_opened:
-                    lines.append(f"{d.workspace_id} | editor opened — cancel edit preview before append")
-                lines.append(f"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}")
-                lines.extend(f"  {f.path} ← "+(f"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}" if f.source else "Internal configuration")+f" [{f.fingerprint.digest}]" for f in d.files)
+                    lines.append(self.shell.ui("label.value_editor_opened_cancel_edit_preview_before_append").format(d_workspace_id=d.workspace_id))
+                lines.append(self.shell.ui("field.unregistered_draft_value_generation_value").format(d_workspace_id=d.workspace_id,d_generation=d.generation))
+                lines.extend(f"  {f.path} ← "+(f"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}" if f.source else self.shell.ui("alpha.workspace.internal_config"))+f" [{f.fingerprint.digest}]" for f in d.files)
             for ref in v.registered:
-                lines.append(f"REGISTERED {ref.workspace_id} / revision {ref.revision}")
+                lines.append(self.shell.ui("field.registered_value_revision_value").format(ref_workspace_id=ref.workspace_id,ref_revision=ref.revision))
             for source in v.sources:
-                item=QListWidgetItem(f"{source.source.source_type.value} | {source.source.source_id} | {source.path} | {source.size} bytes")
+                item=QListWidgetItem(self.shell.ui("label.value_value_value_value_bytes").format(source_type_value=source.source.source_type.value,source_source_id=source.source.source_id,source_path=source.path,source_size=source.size))
                 item.setData(Qt.ItemDataRole.UserRole,source.selection_id)
                 self.sources.addItem(item)
                 item.setSelected(source.selection_id in selected)

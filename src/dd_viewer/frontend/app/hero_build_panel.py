@@ -699,8 +699,8 @@ class HeroBuildPanel(QWidget):
                 self.invalidate("label.modifier_detail_no_longer_current")
                 return
             target=self.upgrade_detail if op=="upgrade_detail" else self.mod_detail
-            summary=declaration_text(result.data)
-            target.setPlainText((summary+"\n\nOriginal file preview (bounded)\n" if summary else f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n")+
+            summary=declaration_text(result.data,self.shell.ui)
+            target.setPlainText((summary+"\n\n"+self.shell.ui("alpha.declaration.original_preview")+"\n" if summary else f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n")+
                 "\n".join(f"{raw.file_ref.path} | {'TRUNCATED' if raw.truncated else 'FULL'}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
             if op=='upgrade_detail':self.upgrade_detail.show()
         elif op=="compare" and isinstance(result.data,BuildComparison):

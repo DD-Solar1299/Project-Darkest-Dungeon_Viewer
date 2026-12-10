@@ -23,7 +23,7 @@ class WorkspaceProjectPanel(QWidget):
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
-        self.state=WorkspaceStatusPanel()
+        self.state=WorkspaceStatusPanel(ui=shell.ui)
         layout=QVBoxLayout(self)
         for w in (self.note,self.targets,self.tokens,self.input):
             layout.addWidget(w)
@@ -106,11 +106,15 @@ class WorkspaceProjectPanel(QWidget):
             if v.proposed is not None:
                 text+="\n"+v.proposed[0]+" → "+v.proposed[1]
         self.note.setText(text)
+        previous_token=self.tokens.currentData()
         self.tokens.blockSignals(True)
         self.tokens.clear()
         if v is not None:
             for token in v.tokens:
                 self.tokens.addItem(f"{token.start}:{token.end} | {token.raw}",token)
+        if previous_token is not None:
+            index=next((i for i in range(self.tokens.count()) if self.tokens.itemData(i)==previous_token),-1)
+            if index>=0:self.tokens.setCurrentIndex(index)
         self.tokens.blockSignals(False)
         state=v.state if v else None
         if self.stale and state is not None:

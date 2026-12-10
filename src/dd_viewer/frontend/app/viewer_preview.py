@@ -5,30 +5,31 @@ from dd_viewer.frontend.components.primitives import ActionButton,DetailTabs,Rea
 from dd_viewer.frontend.components.collection import ProjectionList
 from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,DataState,PermissionDisplay,from_result
 from dd_viewer.shared.models.related import RelationStatus
+from dd_viewer.frontend.ui_language import ui_text
 
 
-def declaration_text(detail):
+def declaration_text(detail,ui=None):
     """Plain text only; consume A06 projection without interpreting game data."""
     description=detail.description
     if description is None:return ""
-    lines=["READ ONLY · observed declarations, not applied effects",
-           "Units / localization binding / actual activation: UNVERIFIED"]
+    ui=ui or (lambda key:ui_text("en",key))
+    lines=[ui("alpha.declaration.observed_only"),ui("alpha.declaration.unverified")]
     def append(record):
         ref=record.ref
         lines.append(f"{ref.entity_type}: {ref.data_id} | {record.coverage}")
-        lines.append(f"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}")
+        lines.append(ui("field.source_value_value").format(source_value=ref.source.value,ref_source_id=ref.source_id)+" | "+ui("label.recordid_value").format(record_ref_record_id=ref.record_id)+" | "+ui("field.record_revision_value").format(record_ref_record_revision=ref.record_revision))
         for e in record.evidence[:8]:
-            lines.append(f"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}")
-        lines.append("Value form: "+record.value_form+" (JSON values are not original number spellings)")
+            lines.append(ui("alpha.declaration.evidence")+f": {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}")
+        lines.append(ui("alpha.declaration.value_form")+": "+record.value_form+" ("+ui("alpha.declaration.json_spelling")+")")
         for field in record.fields:
             lines.append(f"{field.name}: {field.status}"+(" | "+" | ".join(field.values) if field.values else ""))
     append(description.record)
-    lines.append("Buff relations: "+description.buff_coverage)
+    lines.append(ui("alpha.declaration.buff_relations")+": "+description.buff_coverage)
     for link in description.buffs:
         e=link.relation.edge
-        lines.append(f"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}")
+        lines.append(ui("alpha.declaration.buff_reference")+f": {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}")
         if link.declaration is not None:append(link.declaration)
-        elif link.relation.other_ref is not None:lines.append("Target declaration: UNAVAILABLE")
+        elif link.relation.other_ref is not None:lines.append(ui("alpha.declaration.target_unavailable"))
     return "\n".join(lines)
 
 
@@ -161,7 +162,7 @@ class ViewerPreview(QWidget):
         fields=d.record.parsed_data
         ui=self.panel.shell.ui
         self.texts[0].setPlainText(ui("label.dataid_value_type_value_recordid_value").format(ref_data_id=ref.data_id,ref_entity_type=ref.entity_type,ref_record_id=ref.record_id)
-            +ui("field.record_revision_value_index_revision_value").format(ref_record_revision=ref.record_revision,rev=rev)+(declaration_text(d) if d.description is not None else str(dict(fields))))
+            +ui("field.record_revision_value_index_revision_value").format(ref_record_revision=ref.record_revision,rev=rev)+(declaration_text(d,ui) if d.description is not None else str(dict(fields))))
         self.texts[1].setPlainText(ui("label.source_value_sourceid_value_mod_id_value").format(source_value=ref.source.value,ref_source_id=ref.source_id,value_1=ref.source_mod_id or "—")
             +"\n".join(f"{f.path}\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}" for f in d.record.related_files))
         self.texts[2].setPlainText(self.panel.shell.ui("label.record_raw_fields")+"\n"+str(dict(d.record.raw_data))+"\n\n"+

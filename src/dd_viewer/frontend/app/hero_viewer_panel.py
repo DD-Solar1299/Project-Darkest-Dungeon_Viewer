@@ -326,7 +326,7 @@ class HeroViewerPanel(QWidget):
                 layout=QVBoxLayout(dialog)
                 raw=QPlainTextEdit()
                 raw.setReadOnly(True)
-                raw.setPlainText(declaration_text(result.data)+"\n\nOriginal file preview (bounded)\n"+"\n".join(f"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
+                raw.setPlainText(declaration_text(result.data,self.shell.ui)+"\n\n"+self.shell.ui("alpha.declaration.original_preview")+"\n"+"\n".join(f"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
                 layout.addWidget(raw)
                 dialog.resize(700,480)
                 dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
