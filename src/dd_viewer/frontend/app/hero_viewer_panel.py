@@ -562,33 +562,33 @@ class HeroViewerPanel(QWidget):
         pos=self.effects.findData(prior)
         self.effects.setCurrentIndex(max(0,pos))
         self.effects.blockSignals(False)
-        lines=["Static documented syntax only; no combat availability or calculated effect."]
+        lines=[self.shell.ui("label.static_documented_syntax_only_no_combat_availability_or_calculated_eff")]
         if skill is not None:
             lines.append(f"{skill.kind}: {skill.data_id} | {skill.status}")
             loc=skill.localized_name
             if loc is not None:
-                lines.append(f"Name XML candidate: {skill.localization_key} | {loc.status.value} | {loc.language} | fallback {loc.fallback_step}")
+                lines.append(self.shell.ui("label.name_xml_candidate_value_value_value_fallback_value").format(skill_localization_key=skill.localization_key,status_value=loc.status.value,loc_language=loc.language,loc_fallback_step=loc.fallback_step))
                 lines.extend(e.text for e in loc.entries)
             if value is not None:
-                lines.append(f"{value.info_ref.path} | level {value.level} | {value.level_status}")
+                lines.append(self.shell.ui("field.value_level_value_value.e0a8b946").format(info_ref_path=value.info_ref.path,value_level=value.level,value_level_status=value.level_status))
                 lines.append(self.fields(value.node))
-                lines.append(f"Skill RecordRef: {value.record_ref.record_id if value.record_ref else 'UNBOUND'} | {value.binding_status}")
-                lines.append(f"Effects coverage: {'complete direct claims' if value.effects_complete else 'UNKNOWN/PARTIAL'}")
+                lines.append(self.shell.ui("label.skill_recordref_value_value").format(record_ref_record_id=value.record_ref.record_id if value.record_ref else 'UNBOUND',value_binding_status=value.binding_status))
+                lines.append(self.shell.ui("status.effects_coverage_value").format(value_1=self.shell.ui('alpha.viewer.complete_direct_claims') if value.effects_complete else 'UNKNOWN/PARTIAL'))
                 for related in value.effects:
                     edge=related.edge
-                    lines.append(f"Effect {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
+                    lines.append(self.shell.ui("label.effect_value_value_value_value").format(edge_target_data_id=edge.target_data_id,resolution_value=edge.resolution.value,evidence_span=edge.evidence.span,target_ref_record_id=edge.target_ref.record_id if edge.target_ref else '—'))
                 for path in value.effect_buffs:
-                    lines.append(f"Effect → Buff: {path.effect.edge.target_data_id} | {path.coverage}")
+                    lines.append(self.shell.ui("alpha.viewer.effect_buff_path").format(data_id=path.effect.edge.target_data_id,coverage=path.coverage))
                     for buff in path.buffs:
                         edge=buff.edge
-                        lines.append(f"  Buff {edge.target_data_id}: {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
-                for key,obs in (("Launch",value.launch),("Target",value.target)):
-                    lines.append(f"{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
-            if skill.action is None:lines.append("Action/FX link unavailable or ambiguous")
+                        lines.append("  "+self.shell.ui("alpha.viewer.buff_ref").format(data_id=edge.target_data_id,resolution=edge.resolution.value)+f" | {edge.evidence.file_ref.path}:{edge.evidence.span} | {edge.target_ref.record_id if edge.target_ref else '—'}")
+                for key,obs in (("label.launch",value.launch),("label.target",value.target)):
+                    lines.append(f"{self.shell.ui(key)}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection} | {obs.rule}")
+            if skill.action is None:lines.append(self.shell.ui("status.action_fx_link_unavailable_or_ambiguous"))
         if action is not None:
-            lines.append(f"Selected art action: {action.animation} | {action.art_ref.path} | not verified playback")
+            lines.append(self.shell.ui("label.selected_art_action_value_value_not_verified_playback").format(action_animation=action.animation,art_ref_path=action.art_ref.path))
             lines.append(self.fields(action.node))
-        lines.append("Skill description translation / engine effect semantics / domain routes unverified.")
+        lines.append(self.shell.ui("status.skill_description_translation_engine_effect_semantics_domain_routes_un"))
         text="\n\n".join(lines)
         self.skill_text.setPlainText(text)
         # Escape markup from data before displaying Qt's potentially rich tooltip.

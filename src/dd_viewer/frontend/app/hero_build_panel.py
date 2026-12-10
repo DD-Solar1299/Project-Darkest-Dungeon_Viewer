@@ -250,6 +250,12 @@ class HeroBuildPanel(QWidget):
     def language(self):return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
     def conditions(self):return self.search.text(),self.source.currentData(),self.language()
 
+    def display_message(self):
+        if isinstance(self.message,tuple):
+            key,values=self.message
+            return self.shell.ui(key).format(**values)
+        return self.shell.ui(self.message)
+
     def translate(self):
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
@@ -278,7 +284,7 @@ class HeroBuildPanel(QWidget):
         self.tabs.setTabText(9,self.shell.ui("tab.roles_tags_session_builds"))
         self.tabs.setTabText(10,self.shell.ui("tab.compare_builds"))
         if self.loaded_language is not None and self.loaded_language!=self.language():
-            self.invalidate("Language changed; reload exact class")
+            self.invalidate("action.language_changed_reload_exact_class")
         old=self.source.currentData()
         self.source.blockSignals(True)
         self.source.clear()
@@ -291,6 +297,9 @@ class HeroBuildPanel(QWidget):
         self.open.setText(self.shell.ui("action.open_selected"))
         self.preview.setText(self.shell.ui("action.preview_selection"))
         self.reset.setText(self.shell.ui("action.reset_base"))
+        if self.snapshot is not None:
+            self.translate_skill_choices()
+            self.render_upgrade_evidence(self.snapshot)
         self.update_buttons()
 
     def show_route(self,route):
@@ -307,7 +316,7 @@ class HeroBuildPanel(QWidget):
         self.update_buttons()
 
     def source_changed(self,*_):
-        self.invalidate("Source changed; reload exact class")
+        self.invalidate("action.source_changed_reload_exact_class")
 
     def invalidate(self,reason):
         self.stale=self.picker_stale=True
@@ -386,13 +395,13 @@ class HeroBuildPanel(QWidget):
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
         self.note.setText(self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
-            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.message if self.message else ""))
+            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.display_message() if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
         try:self.task_id=self.bridge.submit(command).operation_id
         except (ValueError,TypeError):
-            self.message="request rejected"
+            self.message="status.request_rejected"
             self.update_buttons()
             return
         self.operation=op
@@ -412,9 +421,9 @@ class HeroBuildPanel(QWidget):
     def open_exact(self,ref,revision,selection=None):
         if not self.active or not self.bridge.accepting or self.task_id is not None:return
         if self.snapshot is not None and self.snapshot.hero_ref!=ref:
-            self.invalidate('Loading different exact class')
+            self.invalidate("label.loading_different_exact_class")
         self.expected=(ref,revision,selection)
-        self.message='Loading exact Build snapshot'
+        self.message="label.loading_exact_build_snapshot"
         self.stale=True
         self.refresh_description_hover()
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=ref,expected_index_revision=revision,
@@ -519,7 +528,7 @@ class HeroBuildPanel(QWidget):
         ref=self.skill.currentData()
         if not self.add_skill.isEnabled() or ref is None:return
         if any((r.entity_type,r.data_id)==(ref.entity_type,ref.data_id) for r in self.extra_refs()):
-            self.message="One selected level per skill identity"
+            self.message="field.one_selected_level_per_skill_identity"
             self.update_buttons()
             return
         item=QListWidgetItem(self.skill.currentText())
@@ -638,12 +647,12 @@ class HeroBuildPanel(QWidget):
                 and result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and result.data.build_snapshot==self.snapshot
                 and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision):
                 return
-            if self.page is not None or self.snapshot is not None:self.invalidate("Other task completed; reload")
+            if self.page is not None or self.snapshot is not None:self.invalidate("action.other_task_completed_reload")
             return
         self.task_id=None
         op,self.operation=self.operation,None
         if not self.active or self.request_conditions[2]!=self.language():
-            self.invalidate("Selection no longer current")
+            self.invalidate("label.selection_no_longer_current")
             return
         self.loaded_language=self.language()
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL):
@@ -655,7 +664,7 @@ class HeroBuildPanel(QWidget):
             return
         if op=="list" and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
             if self.snapshot is not None and self.snapshot.index_revision!=result.data.index_revision:
-                self.invalidate('Index changed; reload exact class')
+                self.invalidate("action.index_changed_reload_exact_class")
             self.page=result.data
             self.heroes.clear()
             self.heroes.addItem(self.shell.ui("field.select_hero"),None)
@@ -663,10 +672,10 @@ class HeroBuildPanel(QWidget):
                 if item.record_ref is not None and not item.candidate.stale:
                     self.heroes.addItem(f"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}",item.record_ref)
             self.picker_stale=self.request_conditions!=self.conditions()
-            self.message="Candidates: "+str(len(self.page.items))
+            self.message=("label.candidates_value_value",{"page_items_count":len(self.page.items),"page_total":self.page.total if self.page.total is not None else "?"})
         elif op=="modifiers" and isinstance(result.data,Page) and all(isinstance(x,RecordSnapshot) for x in result.data.items):
             if self.snapshot is None or result.data.index_revision!=self.snapshot.index_revision or self.mod_conditions!=self.mod_query():
-                self.invalidate("Modifier page no longer current")
+                self.invalidate("label.modifier_page_no_longer_current")
                 return
             self.mod_page=result.data
             self.mod_choices.clear()
@@ -675,11 +684,11 @@ class HeroBuildPanel(QWidget):
                 if not row.metadata["stale"]:
                     ref=row.ref
                     self.mod_choices.addItem(f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}",ref)
-            self.message=f"Modifier page: {len(self.mod_page.items)} / {self.mod_page.total if self.mod_page.total is not None else '?'}"
+            self.message=("label.modifier_page_value_value",{"mod_page_items_count":len(self.mod_page.items),"mod_page_total":self.mod_page.total if self.mod_page.total is not None else "?"})
         elif op in ("modifier_detail","upgrade_detail") and isinstance(result.data,ViewerDetail):
             if (self.snapshot is None or result.data.record.ref!=self.mod_detail_ref or result.revision is None
                 or result.revision.index_revision!=self.snapshot.index_revision or result.data.record.metadata["stale"]):
-                self.invalidate("Modifier detail no longer current")
+                self.invalidate("label.modifier_detail_no_longer_current")
                 return
             target=self.upgrade_detail if op=="upgrade_detail" else self.mod_detail
             summary=declaration_text(result.data)
@@ -690,7 +699,7 @@ class HeroBuildPanel(QWidget):
             v=result.data
             if (self.snapshot is None or v.hero_ref!=self.snapshot.hero_ref or v.index_revision!=self.snapshot.index_revision
                 or v.request!=self.compare_request or v.request!=self.comparison_request()):
-                self.invalidate("Mismatched comparison")
+                self.invalidate("label.mismatched_comparison")
                 return
             self.present_comparison(v)
         elif op=="restore_build" and isinstance(result.data,BuildReferenceCheck):
@@ -698,35 +707,35 @@ class HeroBuildPanel(QWidget):
             record=self.library.check_target
             if (record is None or check.hero_ref!=record.draft.hero_ref or check.selection!=record.draft.selection
                 or result.revision is None or check.index_revision!=result.revision.index_revision):
-                self.invalidate("Mismatched saved build response")
+                self.invalidate("label.mismatched_saved_build_response")
                 return
             self.library.present_check(record,check)
             if check.snapshot is not None and not check.issues:
                 v=check.snapshot
                 if v.hero_ref!=check.hero_ref or v.selection!=check.selection or v.index_revision!=check.index_revision:
-                    self.invalidate("Mismatched restored build snapshot")
+                    self.invalidate("label.mismatched_restored_build_snapshot")
                     return
                 self.snapshot=v
                 self.expected=(v.hero_ref,v.index_revision,v.selection)
                 self.stale=False
                 self.generation=max(self.generation,v.selection.generation)
-                self.message="Restored session build — rules remain unverified"
+                self.message="status.restored_session_build_rules_remain_unverified"
                 self.present()
             else:
-                self.message="Saved build unresolved; original saved inputs retained"
+                self.message="label.saved_build_unresolved_original_saved_inputs_retained"
         elif op=="build" and isinstance(result.data,BuildSnapshot):
             v=result.data
             ref,revision,selection=self.expected
             if (v.hero_ref,v.index_revision)!=(ref,revision) or (selection is not None and v.selection!=selection):
-                self.invalidate("Mismatched build snapshot")
+                self.invalidate("label.mismatched_build_snapshot")
                 return
             self.snapshot=v
             self.stale=False
             loc=v.localization
             name=loc.entries[0].text if loc.status.value=='OK' and len(loc.entries)==1 else ref.data_id
-            self.message=f"{v.mode} | {name} | {ref.data_id} | {ref.source_id} | index {revision}"
+            self.message=("field.value_value_value_value_index_value",{"v_mode":v.mode,"name":name,"ref_data_id":ref.data_id,"ref_source_id":ref.source_id,"revision":revision})
             self.present()
-        else:self.invalidate("Unexpected response")
+        else:self.invalidate("label.unexpected_response")
         self.update_buttons()
 
     def present_mechanics(self,report):
@@ -741,6 +750,33 @@ class HeroBuildPanel(QWidget):
         self.mechanic_text.setPlainText("\n".join(mechanic_lines(report)))
         visible=report is None or report.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS"
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),visible)
+
+    def translate_skill_choices(self):
+        for skill in self.snapshot.skills:
+            for level in skill.levels:
+                if level.record_ref is None:continue
+                label=self.shell.ui("field.value_value_level_value").format(skill_kind=skill.kind,skill_data_id=skill.data_id,level_level=level.level)
+                index=self.ref_index(self.skill,level.record_ref)
+                if index>0:self.skill.setItemText(index,label)
+                for i in range(self.extra_skills.count()):
+                    item=self.extra_skills.item(i)
+                    if item.data(Qt.ItemDataRole.UserRole)==level.record_ref:item.setText(label)
+
+    def render_upgrade_evidence(self,v):
+        lines=[self.shell.ui("status.virtual_resolve_level_value").format(selection_resolve_level=v.selection.resolve_level if v.selection.resolve_level is not None else 'UNKNOWN'),
+            self.shell.ui("label.authored_conditions_only_not_unlock_eligibility_effective_cost_or_purc")]
+        for obs in v.upgrade_observations:
+            lines.append(self.shell.ui("label.value_value_value_value_code_value").format(component_data_id=obs.component.data_id,component_record_id=obs.component.record_id,info_ref_path=obs.info_ref.path,obs_line=obs.line,value_1=repr(obs.code)))
+            lines.append(f"{obs.tree_id} | {obs.status}")
+            for req in obs.requirements:
+                lines.append(self.shell.ui("status.value_authored_gold_value_prerequisite_resolve_value_value").format(ref_data_id=req.ref.data_id,req_gold=req.gold if req.gold is not None else 'UNKNOWN',req_minimum_resolve=req.minimum_resolve if req.minimum_resolve is not None else 'UNKNOWN',req_level_status=req.level_status))
+                lines.append(f"  {req.file_ref.path}:{req.span} | {req.ref.record_id}")
+                lines.extend(f"  {key}: {value!r}" for key,value in req.definition)
+        for building in v.buildings:
+            lines.append(self.shell.ui("status.value_value_cost_recovery_unlock_unknown_value").format(building_role=building.role,building_status=building.status,building_evidence_url=building.evidence_url))
+        self.upgrade_info.setPlainText("\n".join(lines))
+        if self.description_pin.isChecked():self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
+        self.refresh_description_hover()
 
     def present(self):
         v=self.snapshot
@@ -799,22 +835,13 @@ class HeroBuildPanel(QWidget):
         def upgrade_link(ref):
             if ref is not None and not any(self.upgrade_links.itemData(i)==ref for i in range(self.upgrade_links.count())):
                 self.upgrade_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
-        lines=[f"Virtual Resolve level: {v.selection.resolve_level if v.selection.resolve_level is not None else 'UNKNOWN'}",
-            "Authored conditions only — not unlock eligibility, effective cost or purchased rank"]
         for obs in v.upgrade_observations:
-            lines.append(f"{obs.component.data_id} | {obs.component.record_id} | {obs.info_ref.path}:{obs.line} | code {obs.code!r}")
-            lines.append(f"{obs.tree_id} | {obs.status}")
             upgrade_link(obs.tree)
-            for req in obs.requirements:
-                lines.append(f"  {req.ref.data_id} | authored gold {req.gold if req.gold is not None else 'UNKNOWN'} | prerequisite Resolve {req.minimum_resolve if req.minimum_resolve is not None else 'UNKNOWN'} | {req.level_status}")
-                lines.append(f"  {req.file_ref.path}:{req.span} | {req.ref.record_id}")
-                lines.extend(f"  {key}: {value!r}" for key,value in req.definition)
-                upgrade_link(req.ref)
+            for req in obs.requirements:upgrade_link(req.ref)
         for building in v.buildings:
-            lines.append(f"{building.role} | {building.status} | cost/recovery/unlock UNKNOWN | {building.evidence_url}")
             for ref in building.tree_refs:upgrade_link(ref)
         self.upgrade_links.blockSignals(False)
-        self.upgrade_info.setPlainText("\n".join(lines))
+        self.render_upgrade_evidence(v)
         self.refresh_description_hover()
         if pinned:
             self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())

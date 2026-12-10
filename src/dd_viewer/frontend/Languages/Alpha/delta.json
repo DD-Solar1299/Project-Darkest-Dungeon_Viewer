@@ -96,7 +96,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schema {schema} | {status}",
       "alpha.skin.attach_workspace": "Attach to existing Workspace | {workspace_id} | g{generation} | original copies: {count}",
       "alpha.skin.previous_selection_cleared": "Previous selections cleared: {count}; hero or inventory context invalidated.",
-      "alpha.skin.changed_selection_removed": "Changed or missing selections removed: {count}; review required."
+      "alpha.skin.changed_selection_removed": "Changed or missing selections removed: {count}; review required.",
+      "alpha.viewer.complete_direct_claims": "Complete direct claims",
+      "alpha.viewer.effect_buff_path": "Effect → Buff: {data_id} | {coverage}"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -192,7 +194,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 스키마 {schema} | {status}",
       "alpha.skin.attach_workspace": "기존 작업 공간에 연결 | {workspace_id} | g{generation} | 원본 복사본: {count}개",
       "alpha.skin.previous_selection_cleared": "이전 선택 {count}개 해제: 영웅 또는 인벤토리 컨텍스트가 무효화됨.",
-      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요."
+      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요.",
+      "alpha.viewer.complete_direct_claims": "직접 참조 근거 전체",
+      "alpha.viewer.effect_buff_path": "효과 → 강화 효과: {data_id} | {coverage}"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -288,7 +292,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | スキーマ {schema} | {status}",
       "alpha.skin.attach_workspace": "既存のワークスペースに関連付け | {workspace_id} | g{generation} | 元データのコピー: {count}",
       "alpha.skin.previous_selection_cleared": "以前の選択 {count} 件を解除: ヒーローまたはインベントリのコンテキストが無効になりました。",
-      "alpha.skin.changed_selection_removed": "変更または欠落した選択 {count} 件を削除: 確認が必要です。"
+      "alpha.skin.changed_selection_removed": "変更または欠落した選択 {count} 件を削除: 確認が必要です。",
+      "alpha.viewer.complete_direct_claims": "直接参照の根拠をすべて取得",
+      "alpha.viewer.effect_buff_path": "効果 → 強化: {data_id} | {coverage}"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -384,7 +390,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 架构 {schema} | {status}",
       "alpha.skin.attach_workspace": "关联到现有工作区 | {workspace_id} | g{generation} | 原始副本：{count}",
       "alpha.skin.previous_selection_cleared": "已清除之前的选择：{count}；英雄或资源清单上下文已失效。",
-      "alpha.skin.changed_selection_removed": "已移除发生更改或缺失的选择：{count}；需要复核。"
+      "alpha.skin.changed_selection_removed": "已移除发生更改或缺失的选择：{count}；需要复核。",
+      "alpha.viewer.complete_direct_claims": "完整的直接引用声明",
+      "alpha.viewer.effect_buff_path": "效果 → 增益：{data_id} | {coverage}"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -480,7 +488,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 結構描述 {schema} | {status}",
       "alpha.skin.attach_workspace": "連結至現有工作區 | {workspace_id} | g{generation} | 原始副本：{count}",
       "alpha.skin.previous_selection_cleared": "已清除先前的選擇：{count}；英雄或資源清單情境已失效。",
-      "alpha.skin.changed_selection_removed": "已移除變更或缺失的選擇：{count}；需要複核。"
+      "alpha.skin.changed_selection_removed": "已移除變更或缺失的選擇：{count}；需要複核。",
+      "alpha.viewer.complete_direct_claims": "完整的直接引用聲明",
+      "alpha.viewer.effect_buff_path": "效果 → 增益：{data_id} | {coverage}"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -576,7 +586,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schéma {schema} | {status}",
       "alpha.skin.attach_workspace": "Associer à l’espace de travail existant | {workspace_id} | g{generation} | copies originales : {count}",
       "alpha.skin.previous_selection_cleared": "Sélections précédentes effacées : {count} ; contexte du héros ou de l’inventaire invalidé.",
-      "alpha.skin.changed_selection_removed": "Sélections modifiées ou manquantes supprimées : {count} ; vérification requise."
+      "alpha.skin.changed_selection_removed": "Sélections modifiées ou manquantes supprimées : {count} ; vérification requise.",
+      "alpha.viewer.complete_direct_claims": "Déclarations directes complètes",
+      "alpha.viewer.effect_buff_path": "Effet → Bonus : {data_id} | {coverage}"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -672,7 +684,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | Schema {schema} | {status}",
       "alpha.skin.attach_workspace": "Mit bestehendem Arbeitsbereich verknüpfen | {workspace_id} | g{generation} | Originalkopien: {count}",
       "alpha.skin.previous_selection_cleared": "Frühere Auswahlen gelöscht: {count}; Helden- oder Inventarkontext ungültig.",
-      "alpha.skin.changed_selection_removed": "Geänderte oder fehlende Auswahlen entfernt: {count}; Prüfung erforderlich."
+      "alpha.skin.changed_selection_removed": "Geänderte oder fehlende Auswahlen entfernt: {count}; Prüfung erforderlich.",
+      "alpha.viewer.complete_direct_claims": "Vollständige direkte Angaben",
+      "alpha.viewer.effect_buff_path": "Effekt → Verstärkung: {data_id} | {coverage}"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -768,7 +782,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | esquema {schema} | {status}",
       "alpha.skin.attach_workspace": "Vincular al espacio de trabajo existente | {workspace_id} | g{generation} | copias originales: {count}",
       "alpha.skin.previous_selection_cleared": "Selecciones anteriores eliminadas: {count}; contexto del héroe o inventario invalidado.",
-      "alpha.skin.changed_selection_removed": "Selecciones modificadas o ausentes eliminadas: {count}; se requiere revisión."
+      "alpha.skin.changed_selection_removed": "Selecciones modificadas o ausentes eliminadas: {count}; se requiere revisión.",
+      "alpha.viewer.complete_direct_claims": "Declaraciones directas completas",
+      "alpha.viewer.effect_buff_path": "Efecto → Potenciador: {data_id} | {coverage}"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -864,7 +880,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schema {schema} | {status}",
       "alpha.skin.attach_workspace": "Collega all’area di lavoro esistente | {workspace_id} | g{generation} | copie originali: {count}",
       "alpha.skin.previous_selection_cleared": "Selezioni precedenti rimosse: {count}; contesto eroe o inventario invalidato.",
-      "alpha.skin.changed_selection_removed": "Selezioni modificate o mancanti rimosse: {count}; revisione necessaria."
+      "alpha.skin.changed_selection_removed": "Selezioni modificate o mancanti rimosse: {count}; revisione necessaria.",
+      "alpha.viewer.complete_direct_claims": "Dichiarazioni dirette complete",
+      "alpha.viewer.effect_buff_path": "Effetto → Potenziamento: {data_id} | {coverage}"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -960,7 +978,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | схема {schema} | {status}",
       "alpha.skin.attach_workspace": "Привязать к существующей рабочей области | {workspace_id} | g{generation} | исходные копии: {count}",
       "alpha.skin.previous_selection_cleared": "Предыдущий выбор очищен: {count}; контекст героя или инвентаря недействителен.",
-      "alpha.skin.changed_selection_removed": "Изменённые или отсутствующие элементы выбора удалены: {count}; требуется проверка."
+      "alpha.skin.changed_selection_removed": "Изменённые или отсутствующие элементы выбора удалены: {count}; требуется проверка.",
+      "alpha.viewer.complete_direct_claims": "Полный набор прямых утверждений",
+      "alpha.viewer.effect_buff_path": "Эффект → усиление: {data_id} | {coverage}"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -1056,7 +1076,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schemat {schema} | {status}",
       "alpha.skin.attach_workspace": "Powiąż z istniejącym obszarem roboczym | {workspace_id} | g{generation} | kopie oryginałów: {count}",
       "alpha.skin.previous_selection_cleared": "Usunięto poprzednie wybory: {count}; kontekst bohatera lub inwentarza utracił ważność.",
-      "alpha.skin.changed_selection_removed": "Usunięto zmienione lub brakujące wybory: {count}; wymagana weryfikacja."
+      "alpha.skin.changed_selection_removed": "Usunięto zmienione lub brakujące wybory: {count}; wymagana weryfikacja.",
+      "alpha.viewer.complete_direct_claims": "Kompletne deklaracje bezpośrednie",
+      "alpha.viewer.effect_buff_path": "Efekt → wzmocnienie: {data_id} | {coverage}"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -1152,7 +1174,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | schéma {schema} | {status}",
       "alpha.skin.attach_workspace": "Připojit k existujícímu pracovnímu prostoru | {workspace_id} | g{generation} | kopie originálů: {count}",
       "alpha.skin.previous_selection_cleared": "Předchozí výběry zrušeny: {count}; kontext hrdiny či inventáře je neplatný.",
-      "alpha.skin.changed_selection_removed": "Změněné či chybějící výběry odstraněny: {count}; nutná kontrola."
+      "alpha.skin.changed_selection_removed": "Změněné či chybějící výběry odstraněny: {count}; nutná kontrola.",
+      "alpha.viewer.complete_direct_claims": "Úplné přímé deklarace",
+      "alpha.viewer.effect_buff_path": "Efekt → posílení: {data_id} | {coverage}"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -1248,7 +1272,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | esquema {schema} | {status}",
       "alpha.skin.attach_workspace": "Vincular à área de trabalho existente | {workspace_id} | g{generation} | cópias originais: {count}",
       "alpha.skin.previous_selection_cleared": "Seleções anteriores limpas: {count}; contexto do herói ou inventário invalidado.",
-      "alpha.skin.changed_selection_removed": "Seleções alteradas ou ausentes removidas: {count}; revisão necessária."
+      "alpha.skin.changed_selection_removed": "Seleções alteradas ou ausentes removidas: {count}; revisão necessária.",
+      "alpha.viewer.complete_direct_claims": "Declarações diretas completas",
+      "alpha.viewer.effect_buff_path": "Efeito → bônus: {data_id} | {coverage}"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -1344,7 +1370,9 @@
       "alpha.skin.config_row": "{name} | {workspace_id} | g{generation} | 스키마 {schema} | {status}",
       "alpha.skin.attach_workspace": "기존 Workspace에 연결 | {workspace_id} | g{generation} | 원본 복사본: {count}개",
       "alpha.skin.previous_selection_cleared": "이전 선택 {count}개 해제: 영웅 또는 인벤토리 컨텍스트가 무효화됨.",
-      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요."
+      "alpha.skin.changed_selection_removed": "변경되었거나 누락된 선택 {count}개 제거: 검토 필요.",
+      "alpha.viewer.complete_direct_claims": "직접 참조 근거 전체",
+      "alpha.viewer.effect_buff_path": "효과 → 버프: {data_id} | {coverage}"
     }
   }
 }
