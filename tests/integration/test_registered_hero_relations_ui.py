@@ -107,14 +107,16 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         codex.registered_list.setCurrentRow(0)
         assert "USER_REGISTERED_UNVERIFIED" in codex.registered_evidence.toPlainText()
         assert "Updated description" in codex.registered_evidence.toPlainText()
-        from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+        from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
         from dd_viewer.frontend.app.registered_relation_editor import relation_text
         from PySide6.QtCore import Qt
         language=shell.language
         lookup=codex.registered_lookup
         entry=codex.registered_list.currentItem().data(Qt.ItemDataRole.UserRole)
-        for lang in LANGUAGE_IDS:
-            shell.lang.setCurrentIndex(shell.lang.findData(lang))
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            index=shell.lang.findData(lang)
+            assert index>=0
+            shell.lang.setCurrentIndex(index)
             app.processEvents()
             assert shell.language==lang and codex.registered_lookup is lookup
             assert codex.registered_list.currentRow()==0

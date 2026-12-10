@@ -142,12 +142,14 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert fx.set_inspection.status=="UNVERIFIED" and fx.set_inspection.inspected_sets==0
         assert panel.merge_plan.fx.status=="UNVERIFIED"
         assert fx.set_inspection.unchecked_paths and shell.ui("alpha.fx.set_inspection")+": UNVERIFIED" in fx.priority_info.toPlainText()
-        from dd_viewer.frontend.ui_language import LANGUAGE_IDS
+        from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
         language=shell.language
         fx_state=(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)
         palette_state=(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)
-        for lang in LANGUAGE_IDS:
-            shell.lang.setCurrentIndex(shell.lang.findData(lang))
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            index=shell.lang.findData(lang)
+            assert index>=0
+            shell.lang.setCurrentIndex(index)
             app.processEvents()
             assert shell.language==lang
             assert shell.ui("alpha.fx.original_paths_only") in fx.priority_info.toPlainText()
