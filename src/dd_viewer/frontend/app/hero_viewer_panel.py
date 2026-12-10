@@ -1,4 +1,5 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
+from dd_viewer.frontend.ui_language import relabel_choice
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
@@ -60,7 +61,7 @@ class HeroViewerPanel(QWidget):
         self.skin=QComboBox()
         self.skin.setIconSize(QSize(40,40))
         self.roster=QLabel()
-        self.roster.setToolTip('Roster portrait only')
+        self.roster.setToolTip(self.shell.ui("hint.roster_portrait_only"))
         self.preview_row.addWidget(self.roster)
         self.preview_row.addWidget(self.skin)
         self.extended=QPushButton()
@@ -85,7 +86,7 @@ class HeroViewerPanel(QWidget):
         self.file_preview=QPlainTextEdit()
         self.file_preview.setReadOnly(True)
         related_layout.addWidget(self.file_preview)
-        self.tabs.addTab(related_page,"Related")
+        self.tabs.addTab(related_page,self.shell.ui("tab.related"))
         self.build_pane=QPlainTextEdit()
         self.build_pane.setReadOnly(True)
         self.tabs.insertTab(1,self.build_pane,"Build preview")
@@ -164,6 +165,19 @@ class HeroViewerPanel(QWidget):
     def language(self):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
     def translate(self):
+        relabel_choice(self.files,None,self.shell.ui("field.select_exact_context_file"))
+        relabel_choice(self.skin,None,self.shell.ui("field.skin_unknown"))
+        relabel_choice(self.skill,None,self.shell.ui("field.select_skill"))
+        relabel_choice(self.action,None,self.shell.ui("field.select_art_action_field"))
+        relabel_choice(self.level,None,self.shell.ui("field.select_level"))
+        self.tabs.setTabText(0,self.shell.ui("label.basic"))
+        self.tabs.setTabText(1,self.shell.ui("tab.build_preview"))
+        self.tabs.setTabText(2,self.shell.ui("tab.special_mechanisms"))
+        self.tabs.setTabText(3,self.shell.ui("label.source"))
+        self.tabs.setTabText(4,self.shell.ui("label.raw"))
+        self.tabs.setTabText(5,self.shell.ui("label.localization"))
+        self.tabs.setTabText(6,self.shell.ui("label.user_changes"))
+        self.tabs.setTabText(7,self.shell.ui("tab.related"))
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.stale=True
             self.picker_stale=True
@@ -364,12 +378,12 @@ class HeroViewerPanel(QWidget):
         self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
         self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
             f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
-        self.files.addItem("Select exact context file",None)
+        self.files.addItem(self.shell.ui("field.select_exact_context_file"),None)
         for file in v.context_files:self.files.addItem(file.path,file)
         self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")
         self.preview_row.insertWidget(0,self.image)
         self.skin.blockSignals(True)
-        self.skin.addItem("Skin / unknown",None)
+        self.skin.addItem(self.shell.ui("field.skin_unknown"),None)
         if v.images:
             for image in v.images.roster:
                 skin_id=ref.data_id+"_"+image.palette
@@ -379,8 +393,8 @@ class HeroViewerPanel(QWidget):
             self.skin.setCurrentIndex(chosen if chosen>=0 else max(0,self.skin.findData(v.images.default_skin_id)))
         self.skin.blockSignals(False)
         self.skin_changed(remember=False)
-        self.skill.addItem("Select skill",None)
-        self.action.addItem("Select art action field",None)
+        self.skill.addItem(self.shell.ui("field.select_skill"),None)
+        self.action.addItem(self.shell.ui("field.select_art_action_field"),None)
         build=v.build_snapshot
         selected=set(build.selection.skill_refs) if build is not None else None
         mechanics=build.mechanics if build is not None else v.mechanics
@@ -480,7 +494,7 @@ class HeroViewerPanel(QWidget):
         asset=next((x for x in images.roster if ref.data_id+"_"+x.palette==key),None) if images else None
         pix=preview(asset,85,85)
         self.roster.setPixmap(pix if pix is not None else self.style().standardIcon(QStyle.StandardPixmap.SP_FileIcon).pixmap(48,48))
-        self.roster.setToolTip(f"Roster only | {key or 'UNKNOWN'} | {asset.status if asset else 'UNKNOWN'} | default {images.default_skin_id if images else None}")
+        self.roster.setToolTip(self.shell.ui("hint.roster_only_value_value_default_value").format(value_1=key or "UNKNOWN",asset_status=asset.status if asset else "UNKNOWN",images_default_skin_id=images.default_skin_id if images else None))
         # Never change skill or action when the portrait changes.
 
     def toggle_description(self):
@@ -501,10 +515,10 @@ class HeroViewerPanel(QWidget):
         self.level.blockSignals(True)
         self.level.clear()
         if skill is not None:
-            self.level.addItem("Select level",None)
+            self.level.addItem(self.shell.ui("field.select_level"),None)
             for value in skill.levels:
                 if self.snapshot is not None and self.snapshot.build_snapshot is not None and value.record_ref not in self.snapshot.build_snapshot.selection.skill_refs:continue
-                self.level.addItem(f"{value.level if value.level is not None else '—'} | {value.level_status} | line {value.node.line}",value)
+                self.level.addItem(self.shell.ui("status.value_value_line_value").format(value_level=value.level if value.level is not None else "—",value_level_status=value.level_status,node_line=value.node.line),value)
             if self.level.count()>1:self.level.setCurrentIndex(1)
         self.level.blockSignals(False)
         self.level_changed()
@@ -524,7 +538,7 @@ class HeroViewerPanel(QWidget):
                 label.setText(str(i) if known else "?")
                 label.setStyleSheet("font-weight:bold; border:2px solid palette(highlight);" if active else "border:1px solid palette(mid);")
                 label.setToolTip(obs.status if obs else "UNKNOWN")
-        self.range_note.setText(f"{value.target.faction} / {value.target.selection} · static only" if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
+        self.range_note.setText(self.shell.ui("status.value_value_static_only").format(target_faction=value.target.faction,target_selection=value.target.selection) if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
 
     def render_skill(self,*_):
         skill=self.skill.currentData()

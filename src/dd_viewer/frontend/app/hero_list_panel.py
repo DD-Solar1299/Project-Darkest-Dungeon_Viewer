@@ -82,8 +82,9 @@ class HeroListPanel(QWidget):
     def translate(self):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
+        order_keys={"name":"label.name","data_id":"common.data_id","hp":"label.raw_hp","protection":"label.raw_prot","dodge":"label.raw_dodge","crit":"label.raw_crit","spd":"label.spd_unknown","acc":"label.acc_unknown","virtue":"label.virtue_unknown","trinkets":"label.trinkets_unknown","buffs":"label.buffs_unknown","debuffs":"label.debuffs_unknown","dialogues":"label.dialogues_unknown","skins":"label.skins_unknown"}
         for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((s.value,s) for s in SOURCE_TYPES)]),
-                              (self.order,[(self.t(ko,en)+arrow,prefix+key) for key,ko,en in (
+                              (self.order,[((self.shell.ui(order_keys[key]) if key in order_keys else self.t(ko,en))+arrow,prefix+key) for key,ko,en in (
                                   ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
                                   ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
                                   ("dodge","원문 DODGE","Raw DODGE"),("crit","원문 CRIT","Raw CRIT"),
@@ -254,7 +255,7 @@ class HeroListPanel(QWidget):
         if self.error_key:
             msg+=' | '+self.error_key
         if self.page is not None and not self.stale and self.page.total==0:
-            msg+=' | '+self.t('해당 파일 후보 없음','No matching file candidates')
+            msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
         self.note.setText(msg)
         self.render_items()
 
@@ -275,7 +276,7 @@ class HeroListPanel(QWidget):
             asset=item.images.standing if item.images else None
             available=set_standing(button,asset,stale=self.stale)
             status=asset.status if asset else 'UNKNOWN'
-            button.setToolTip(c.info_ref.path+' | Standing: '+status+('' if available else ' | Placeholder / Spine blocked'))
+            button.setToolTip(c.info_ref.path+self.shell.ui("hint.standing")+status+('' if available else self.shell.ui("hint.placeholder_spine_blocked")))
             button.clicked.connect(lambda checked=False,row=item:self.open_card(row))
             card=QWidget()
             layout=QVBoxLayout(card)

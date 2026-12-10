@@ -1,4 +1,5 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
+from dd_viewer.frontend.ui_language import relabel_choice
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
 import html
@@ -54,8 +55,8 @@ class HeroBuildPanel(QWidget):
         layout.addWidget(self.note)
         row=QHBoxLayout()
         self.mode=QComboBox()
-        self.mode.addItem("Base","BASE")
-        self.mode.addItem("User preview","USER_PREVIEW")
+        self.mode.addItem(self.shell.ui("field.base"),"BASE")
+        self.mode.addItem(self.shell.ui("field.user_preview"),"USER_PREVIEW")
         self.mode.addItem("Save — BLOCKED_A06","SAVE")
         self.mode.model().item(2).setEnabled(False)
         self.resolve_level=QSpinBox()
@@ -63,7 +64,7 @@ class HeroBuildPanel(QWidget):
         self.resolve_level.setSpecialValueText("Resolve unknown")
         self.resolve_level.setPrefix("Resolve: ")
         self.resolve_level.setValue(-1)
-        self.resolve_level.setToolTip("Virtual input only; no XP or automatic rank assignment")
+        self.resolve_level.setToolTip(self.shell.ui("hint.virtual_input_only_no_xp_or_automatic_rank_assignment"))
         self.weapon=QComboBox()
         self.armour=QComboBox()
         self.skill=QComboBox()
@@ -95,7 +96,7 @@ class HeroBuildPanel(QWidget):
             self.panes[name]=w
             self.tabs.addTab(w,name)
         self.stat_table=QTableWidget(len(STAT_SLOTS),5)
-        self.stat_table.setHorizontalHeaderLabels(["Stat / unit","Base raw","Selected equipment raw","Normal calculated","Direct input"])
+        self.stat_table.setHorizontalHeaderLabels([self.shell.ui("field.stat_unit"),self.shell.ui("field.base_raw"),self.shell.ui("field.selected_equipment_raw"),self.shell.ui("field.normal_calculated"),self.shell.ui("field.direct_input")])
         self.stat_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.override_inputs={}
         for row,(name,unit) in enumerate(STAT_SLOTS):
@@ -105,7 +106,7 @@ class HeroBuildPanel(QWidget):
                 self.stat_table.setItem(row,column,item)
             field=QLineEdit()
             field.setMaxLength(49 if unit=="range" else 24)
-            field.setPlaceholderText("min max" if unit=="range" else ("percentage points" if unit=="percent" else "integer"))
+            field.setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else "integer"))
             self.stat_table.setCellWidget(row,4,field)
             self.override_inputs[name]=field
         self.tabs.insertTab(0,self.stat_table,"Stats / Resistances 8+8")
@@ -140,7 +141,7 @@ class HeroBuildPanel(QWidget):
         self.mod_detail=QPlainTextEdit()
         self.mod_detail.setReadOnly(True)
         mod_layout.addWidget(self.mod_detail,1)
-        self.tabs.addTab(modifiers,"Trinkets / Sets / Quirks / Effects")
+        self.tabs.addTab(modifiers,self.shell.ui("tab.trinkets_sets_quirks_effects"))
         upgrades=QWidget()
         upgrade_layout=QVBoxLayout(upgrades)
         self.upgrade_info=QPlainTextEdit()
@@ -159,19 +160,19 @@ class HeroBuildPanel(QWidget):
         self.upgrade_detail.setReadOnly(True)
         self.upgrade_detail.hide()
         upgrade_layout.addWidget(self.upgrade_detail,1)
-        self.tabs.addTab(upgrades,"Upgrade / Buildings")
+        self.tabs.addTab(upgrades,self.shell.ui("tab.upgrade_buildings"))
         self.mechanic_page=QWidget()
         mech_layout=QVBoxLayout(self.mechanic_page)
         self.mechanic_mode=QComboBox()
-        self.mechanic_mode.addItem("No virtual mode selected",None)
+        self.mechanic_mode.addItem(self.shell.ui("field.no_virtual_mode_selected"),None)
         mech_layout.addWidget(self.mechanic_mode)
         self.mechanic_text=QPlainTextEdit()
         self.mechanic_text.setReadOnly(True)
         mech_layout.addWidget(self.mechanic_text,1)
-        self.tabs.addTab(self.mechanic_page,"Special mechanisms")
+        self.tabs.addTab(self.mechanic_page,self.shell.ui("tab.special_mechanisms"))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_page),False)
         self.library=BuildLibraryPanel(self,shell.settings_service)
-        self.tabs.addTab(self.library,"Roles / Tags / Session Builds")
+        self.tabs.addTab(self.library,self.shell.ui("tab.roles_tags_session_builds"))
         compare_page=QWidget()
         compare_layout=QVBoxLayout(compare_page)
         compare_row=QHBoxLayout()
@@ -184,17 +185,17 @@ class HeroBuildPanel(QWidget):
         self.compare_note.setWordWrap(True)
         compare_layout.addWidget(self.compare_note)
         self.compare_table=QTableWidget(0,5)
-        self.compare_table.setHorizontalHeaderLabels(["Category","Field / ref","Left","Right","Difference"])
+        self.compare_table.setHorizontalHeaderLabels([self.shell.ui("field.category"),self.shell.ui("field.field_ref"),self.shell.ui("field.left"),self.shell.ui("field.right"),self.shell.ui("field.difference")])
         self.compare_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         compare_layout.addWidget(self.compare_table,1)
-        self.tabs.addTab(compare_page,"Compare builds")
+        self.tabs.addTab(compare_page,self.shell.ui("tab.compare_builds"))
         layout.addWidget(self.tabs)
         row=QHBoxLayout()
         self.pending_buttons=[]
         for name in ("Share file — BLOCKED_A01",):
             w=QPushButton(name)
             w.setEnabled(False)
-            w.setToolTip("Pending verified rules or app Build persistence contract")
+            w.setToolTip(self.shell.ui("hint.pending_verified_rules_or_app_build_persistence_contract"))
             self.pending_buttons.append(w)
             row.addWidget(w)
         self.send_viewer=QPushButton("Send applied snapshot to Viewer")
@@ -250,6 +251,30 @@ class HeroBuildPanel(QWidget):
     def conditions(self):return self.search.text(),self.source.currentData(),self.language()
 
     def translate(self):
+        relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
+        relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
+        self.resolve_level.setToolTip(self.shell.ui("hint.virtual_input_only_no_xp_or_automatic_rank_assignment"))
+        self.stat_table.setHorizontalHeaderLabels([self.shell.ui("field.stat_unit"),self.shell.ui("field.base_raw"),self.shell.ui("field.selected_equipment_raw"),self.shell.ui("field.normal_calculated"),self.shell.ui("field.direct_input")])
+        for stat_name,unit in STAT_SLOTS:
+            self.override_inputs[stat_name].setPlaceholderText(self.shell.ui("hint.min_max") if unit=="range" else (self.shell.ui("hint.percentage_points") if unit=="percent" else "integer"))
+        relabel_choice(self.mechanic_mode,None,self.shell.ui("field.no_virtual_mode_selected"))
+        self.compare_table.setHorizontalHeaderLabels([self.shell.ui("field.category"),self.shell.ui("field.field_ref"),self.shell.ui("field.left"),self.shell.ui("field.right"),self.shell.ui("field.difference")])
+        for w in self.pending_buttons:
+            w.setToolTip(self.shell.ui("hint.pending_verified_rules_or_app_build_persistence_contract"))
+        relabel_choice(self.heroes,None,self.shell.ui("field.select_hero"))
+        relabel_choice(self.mod_choices,None,self.shell.ui("field.select_exact_definition"))
+        relabel_choice(self.mod_links,None,self.shell.ui("field.candidate_or_select_related_record"))
+        relabel_choice(self.upgrade_links,None,self.shell.ui("field.select_exact_record"))
+        self.tabs.setTabText(1,self.shell.ui("label.base_stats"))
+        self.tabs.setTabText(2,self.shell.ui("label.selected_equipment"))
+        self.tabs.setTabText(3,self.shell.ui("label.skill"))
+        self.tabs.setTabText(4,self.shell.ui("label.effects"))
+        self.tabs.setTabText(5,self.shell.ui("label.final_validation"))
+        self.tabs.setTabText(6,self.shell.ui("tab.trinkets_sets_quirks_effects"))
+        self.tabs.setTabText(7,self.shell.ui("tab.upgrade_buildings"))
+        self.tabs.setTabText(8,self.shell.ui("tab.special_mechanisms"))
+        self.tabs.setTabText(9,self.shell.ui("tab.roles_tags_session_builds"))
+        self.tabs.setTabText(10,self.shell.ui("tab.compare_builds"))
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.invalidate("Language changed; reload exact class")
         old=self.source.currentData()
@@ -532,8 +557,8 @@ class HeroBuildPanel(QWidget):
             old=combo.currentData()
             combo.blockSignals(True)
             combo.clear()
-            combo.addItem("Base (current index)","BASE")
-            combo.addItem("Current applied configuration","CURRENT")
+            combo.addItem(self.shell.ui("field.base_current_index"),"BASE")
+            combo.addItem(self.shell.ui("field.current_applied_configuration"),"CURRENT")
             if self.snapshot is not None and self.library.library is not None:
                 for record in self.library.library.records:
                     if record.draft.hero_ref==self.snapshot.hero_ref:
@@ -546,7 +571,7 @@ class HeroBuildPanel(QWidget):
     def clear_comparison(self,*_):
         self.comparison=None
         self.compare_table.setRowCount(0)
-        self.compare_note.setText("Exact same hero and current index only; unknown final values are not equal.")
+        self.compare_note.setText(self.shell.ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"))
         self.update_buttons()
 
     def comparison_request(self):
@@ -566,7 +591,7 @@ class HeroBuildPanel(QWidget):
         if request is None:return
         self.comparison=None
         self.compare_table.setRowCount(0)
-        self.compare_note.setText('Checking current definitions for both selections')
+        self.compare_note.setText(self.shell.ui("label.checking_current_definitions_for_both_selections"))
         self.compare_request=request
         v=self.snapshot
         self.submit(ReadCommand(R.HERO_BUILD,record_ref=v.hero_ref,expected_index_revision=v.index_revision,
@@ -584,7 +609,7 @@ class HeroBuildPanel(QWidget):
         self.compare_table.resizeRowsToContents()
         changed=sum(row.status=="CHANGED" for row in result.rows)
         unknown=sum(row.status=="UNKNOWN" for row in result.rows)
-        self.compare_note.setText(f"Index {result.index_revision} | {changed} changed evidence/input rows | {unknown} unknown | Execution BLOCKED")
+        self.compare_note.setText(self.shell.ui("label.index_value_value_changed_evidence_input_rows_value_unknown_execution_").format(result_index_revision=result.index_revision,changed=changed,unknown=unknown))
 
     def handoff(self):
         if self.send_viewer.isEnabled():self.shell.open_build_viewer(self.snapshot)
@@ -593,7 +618,7 @@ class HeroBuildPanel(QWidget):
         if not self.active or not self.bridge.accepting or self.task_id is not None:return
         revision=self.snapshot.index_revision if self.snapshot is not None and not self.stale else (self.page.index_revision if self.page is not None and not self.picker_stale else None)
         if revision is None:
-            self.library.message.setText("Load a current hero list or exact class first")
+            self.library.message.setText(self.shell.ui("label.load_a_current_hero_list_or_exact_class_first"))
             return
         self.library.check_target=record
         self.library.checked=None
@@ -631,7 +656,7 @@ class HeroBuildPanel(QWidget):
                 self.invalidate('Index changed; reload exact class')
             self.page=result.data
             self.heroes.clear()
-            self.heroes.addItem("Select hero",None)
+            self.heroes.addItem(self.shell.ui("field.select_hero"),None)
             for item in self.page.items:
                 if item.record_ref is not None and not item.candidate.stale:
                     self.heroes.addItem(f"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}",item.record_ref)
@@ -643,7 +668,7 @@ class HeroBuildPanel(QWidget):
                 return
             self.mod_page=result.data
             self.mod_choices.clear()
-            self.mod_choices.addItem("Select exact definition",None)
+            self.mod_choices.addItem(self.shell.ui("field.select_exact_definition"),None)
             for row in self.mod_page.items:
                 if not row.metadata["stale"]:
                     ref=row.ref
@@ -705,7 +730,7 @@ class HeroBuildPanel(QWidget):
     def present_mechanics(self,report):
         self.mechanic_mode.blockSignals(True)
         self.mechanic_mode.clear()
-        self.mechanic_mode.addItem("No virtual mode selected",None)
+        self.mechanic_mode.addItem(self.shell.ui("field.no_virtual_mode_selected"),None)
         if report is not None and report.mode_selection_supported:
             for option in report.mode_options:
                 self.mechanic_mode.addItem(f"{option.ref.data_id} | {option.ref.record_id}",option.ref)
@@ -725,10 +750,10 @@ class HeroBuildPanel(QWidget):
         self.resolve_level.setValue(-1 if v.selection.resolve_level is None else v.selection.resolve_level)
         for w in (self.weapon,self.armour,self.skill):
             w.clear()
-            w.addItem("Unknown / not selected",None)
+            w.addItem(self.shell.ui("field.unknown_not_selected"),None)
         for opt in v.equipment:
             w=self.weapon if opt.ref.entity_type=="weapon" else self.armour
-            w.addItem(f"{opt.ref.data_id} | name suffix {opt.name_suffix if opt.name_suffix is not None else '?'}",opt.ref)
+            w.addItem(self.shell.ui("field.value_name_suffix_value").format(ref_data_id=opt.ref.data_id,opt_name_suffix=opt.name_suffix if opt.name_suffix is not None else "?"),opt.ref)
         for skill in v.skills:
             for level in skill.levels:
                 if level.record_ref is not None:
@@ -743,7 +768,7 @@ class HeroBuildPanel(QWidget):
         self.mod_selected.clear()
         for ref in v.selection.modifiers:self.append_modifier(ref)
         self.mod_links.clear()
-        self.mod_links.addItem("Candidate or select related record",None)
+        self.mod_links.addItem(self.shell.ui("field.candidate_or_select_related_record"),None)
         self.mod_detail.clear()
         lines=["Virtual selections only — actual active effects UNKNOWN"]
         def link(ref):
@@ -768,7 +793,7 @@ class HeroBuildPanel(QWidget):
         pinned=self.description_pin.isChecked()
         self.upgrade_links.blockSignals(True)
         self.upgrade_links.clear()
-        self.upgrade_links.addItem("Select exact record",None)
+        self.upgrade_links.addItem(self.shell.ui("field.select_exact_record"),None)
         def upgrade_link(ref):
             if ref is not None and not any(self.upgrade_links.itemData(i)==ref for i in range(self.upgrade_links.count())):
                 self.upgrade_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)

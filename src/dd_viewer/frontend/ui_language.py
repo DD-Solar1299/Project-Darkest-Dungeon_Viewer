@@ -38,3 +38,15 @@ def ui_text(language,key):
         return value
     value=_catalog("en").get(key) or _delta("en").get(key)
     return value if isinstance(value,str) and value else key
+
+
+def relabel_choice(combo,data,text):
+    """Change displayed text only, preserving data, selection and signal state."""
+    index=combo.findData(data)
+    if index<0:
+        return
+    prior=combo.blockSignals(True)
+    try:
+        combo.setItemText(index,text)
+    finally:
+        combo.blockSignals(prior)
