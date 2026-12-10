@@ -3,7 +3,7 @@
   "language_id": "en",
   "display_name": "English",
   "native_name": "English",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DD Viewer project",
   "keys": {
     "action.add_selected_skill": "Add selected skill",
@@ -84,7 +84,7 @@
     "action.update_selected": "Update selected",
     "action.validate_exact_hero": "Validate exact hero",
     "action.verify_refresh": "Verify refresh",
-    "action.workspace_copy": "Workspace copy",
+    "action.workspace_copy": "Copy to Workspace",
     "brand.dd_viewer": "DD Viewer",
     "build.calculation_unverified": "Build calculations have not been verified.",
     "build.compare_context": "Invalid build comparison context.",

@@ -3,7 +3,7 @@
   "language_id": "it",
   "display_name": "Italiano",
   "native_name": "Italiano",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DD Viewer project",
   "keys": {
     "action.add_selected_skill": "Aggiungi abilità selezionata",
@@ -84,7 +84,7 @@
     "action.update_selected": "Aggiorna selezione",
     "action.validate_exact_hero": "Convalida eroe esatto",
     "action.verify_refresh": "Verifica aggiornamento",
-    "action.workspace_copy": "Copia dell'area di lavoro",
+    "action.workspace_copy": "Copia nell’area di lavoro",
     "brand.dd_viewer": "DD Viewer",
     "build.calculation_unverified": "I calcoli della configurazione non sono stati verificati.",
     "build.compare_context": "Contesto di confronto delle configurazioni non valido.",

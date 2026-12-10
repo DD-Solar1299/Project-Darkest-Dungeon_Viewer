@@ -29,3 +29,20 @@ def test_alpha_delta_is_separate_complete_and_resolvable():
             assert ui_text(language,key)!=key
     assert ui_text("unknown","alpha.skin.merge_gated")==_delta("en")["alpha.skin.merge_gated"]
     assert ui_text("ko-x-project","alpha.loc.not_approval")=="읽기 전용 · 번역 승인 아님"
+
+
+def test_standard_catalog_placeholder_contract():
+    import re
+    from dd_viewer.frontend.ui_language import _delta
+    tokens=lambda value: sorted(re.findall(r"\{([^{}]+)\}",value))
+    for language in LANGUAGE_IDS:
+        if language=="ko-x-project":
+            continue
+        for catalog,reference in ((_catalog(language),_catalog("en")),(_delta(language),_delta("en"))):
+            assert set(catalog)==set(reference)
+            for key,value in catalog.items():
+                assert isinstance(value,str) and value.strip(),(language,key)
+                assert tokens(value)==tokens(reference[key]),(language,key)
+    assert ui_text("ko","action.request_cancel")!=ui_text("ko","state.taskstate.cancel_requested")
+    assert ui_text("ko","action.reset_base")!=ui_text("ko","common.reset_to_default")
+    assert ui_text("en","action.workspace_copy")!=ui_text("en","common.workspace_copy")

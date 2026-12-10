@@ -8,3 +8,6 @@ Base main 81e21c07e6b7ed2a9e4f441281ff7e138d186443. First actual product slice: 
 - Preserve all 14 fixed catalogs (1,189 keys each). Reuse existing keys only when meaning and context match; stage new keys in a separate Alpha delta with project Korean terminology, general Korean and remaining language review before integration. Do not treat an unreviewed translation as accepted.
 - Observed Korean comparison: 1,152 identical values, 37 differing values. Both catalogs use the same exact-reference recovery wording; the old test substring did not match either. CI run 48475591346 succeeded at a8cea77ecb2739b5f17648f0abb4ac5694fb3cba. Full design-original equivalence remains unverified.
 - Next: review 20 unmatched specialist calls, then classify 311 additional candidate lines; do not mark FA01/02 complete until coverage and acceptance evidence are reviewed. No release scope or gate change.
+
+## Localization review — 2026-12-10 user-directed follow-up
+Review/correct standard language values, preserving the pinned original and the 1,189-key namespace. Project Korean is excluded from semantic edits; compare the revised general Korean against the untouched custom catalog afterwards. Alpha delta remains separate. Structural scan and AI terminology review are not native-language approval or visual UAT. No requirements, routes or gates changed.

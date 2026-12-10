@@ -3,7 +3,7 @@
   "language_id": "cs",
   "display_name": "Čeština",
   "native_name": "Čeština",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DD Viewer project",
   "keys": {
     "action.add_selected_skill": "Přidat vybranou dovednost",
@@ -84,7 +84,7 @@
     "action.update_selected": "Aktualizovat vybrané",
     "action.validate_exact_hero": "Validovat hrdinu podle přesného odkazu",
     "action.verify_refresh": "Ověřit obnovení",
-    "action.workspace_copy": "Kopie pracovního prostoru",
+    "action.workspace_copy": "Kopírovat do pracovního prostoru",
     "brand.dd_viewer": "DD Viewer",
     "build.calculation_unverified": "Výpočty konfigurace nebyly ověřeny.",
     "build.compare_context": "Neplatný kontext porovnání konfigurací.",

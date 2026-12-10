@@ -3,7 +3,7 @@
   "language_id": "zh-TW",
   "display_name": "繁體中文（台灣）",
   "native_name": "繁體中文（台灣）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DD Viewer project",
   "keys": {
     "action.add_selected_skill": "新增選取的技能",
@@ -662,7 +662,7 @@
     "label.raw_dodge": "原始閃避",
     "label.raw_hp": "原始生命值",
     "label.raw_mean_dmg": "原始平均傷害",
-    "label.raw_prot": "原始防禦",
+    "label.raw_prot": "原始防護值",
     "label.raw_tokens": "原始詞元",
     "label.raw_unsupported_or_unknown": "原始資料不受支援或未知",
     "label.raw_value_sha_256_value": "原始資料: {evidence_raw_value}\nSHA-256: {fingerprint_digest}\n",
