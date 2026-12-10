@@ -3,7 +3,7 @@
   "revision": "057f2b1295a71ac3981d9a11ede4438685cf76b6",
   "tree_truncated": false,
   "total_files": 40,
-  "files_scanned": 24,
+  "files_scanned": 32,
   "files": [
     {
       "path": "src/dd_viewer/frontend/__init__.py",
@@ -1421,6 +1421,289 @@
       "blob": "57f8e042c5d0e7a5647b2051af99f15fdee2b737",
       "line_count": 110,
       "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_pack_session.py",
+      "blob": "4d1c63df6a85d905a605e214e332512c6843fafa",
+      "line_count": 48,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+      "blob": "e502d47923e092cc2959e7c605dfea0a333f8ba0",
+      "line_count": 138,
+      "candidates": [
+        {
+          "line": 28,
+          "source": "self.table.setHorizontalHeaderLabels((\"Original\",\"Planned\",\"Candidate / source\",\"Selected\",\"Default observation\",\"Protection\",\"State\",\"Lock\",\"Conflicts\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 35,
+          "source": "self.portrait=QPushButton(\"Open original portrait\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 36,
+          "source": "self.assign=QPushButton(\"Assign slot — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 37,
+          "source": "self.swap=QPushButton(\"Exchange slots — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 38,
+          "source": "self.auto=QPushButton(\"Auto assign — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 42,
+          "source": "self.lock=QPushButton(\"Lock slot — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 43,
+          "source": "self.unlock=QPushButton(\"Unlock slot — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 44,
+          "source": "self.reset_one=QPushButton(\"Reset selected — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 45,
+          "source": "self.reset_all=QPushButton(\"Reset hero — policy required\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 93,
+          "source": "self.status.setText(\" | \".join((str(d.hero_ref.data_id),str(d.hero_ref.source_id),f\"r{d.index_revision}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 111,
+          "source": "item.setToolTip(f\"{c.relative_folder} | {c.source.source_id}\")",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/special_event_panel.py",
+      "blob": "f7c4501a457e0cc8399dd495f4b0e3bbad7caf66",
+      "line_count": 132,
+      "candidates": [
+        {
+          "line": 30,
+          "source": "self.inspect=QPushButton(\"Inspect exact related record\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 32,
+          "source": "self.close_detail=QPushButton(\"Close exact detail\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 96,
+          "source": "self.links.addItem(f\"{edge.target_type} | {edge.target_data_id} | {edge.resolution.value}\",link.other_ref)",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/task_bridge.py",
+      "blob": "1c0328e757b6f6d0ca5e761be16d3a471b39411c",
+      "line_count": 199,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/viewer_preview.py",
+      "blob": "0c0574e56f6b637cf234449ed5d42ab3fbd3920c",
+      "line_count": 222,
+      "candidates": [
+        {
+          "line": 14,
+          "source": "lines=[\"READ ONLY · observed declarations, not applied effects\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 18,
+          "source": "lines.append(f\"{ref.entity_type}: {ref.data_id} | {record.coverage}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 19,
+          "source": "lines.append(f\"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 21,
+          "source": "lines.append(f\"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 22,
+          "source": "lines.append(\"Value form: \"+record.value_form+\" (JSON values are not original number spellings)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 24,
+          "source": "lines.append(f\"{field.name}: {field.status}\"+(\" | \"+\" | \".join(field.values) if field.values else \"\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 26,
+          "source": "lines.append(\"Buff relations: \"+description.buff_coverage)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 29,
+          "source": "lines.append(f\"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 31,
+          "source": "elif link.relation.other_ref is not None:lines.append(\"Target declaration: UNAVAILABLE\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 188,
+          "source": "self.evidence.setPlainText(f\"{e.resolution.value}\\n{e.evidence.evidence_type.value} · {e.evidence.file_ref.path} · {e.evidence.span}\\n\"",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_copy_panel.py",
+      "blob": "9ebaa7c0cac4d15d7c35ebe136c6d00de7e6414b",
+      "line_count": 178,
+      "candidates": [
+        {
+          "line": 57,
+          "source": "self.projects.setAccessibleName(self.t(\"대상 Workspace 초안\",\"Target Workspace draft\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 58,
+          "source": "self.sources.setAccessibleName(self.t(\"등록 출처의 인덱스 텍스트 파일\",\"Indexed text files from registered sources\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 81,
+          "source": "self.projects.addItem(self.t(\"새 미등록 초안\",\"New unregistered draft\"),None)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 87,
+          "source": "self.projects.addItem(f\"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files\",(d.workspace_id,d.generation))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 89,
+          "source": "lines.append(f\"{d.workspace_id} | editor opened — cancel edit preview before append\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 90,
+          "source": "lines.append(f\"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 91,
+          "source": "lines.extend(f\"  {f.path} ← \"+(f\"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}\" if f.source else \"Internal configuration\")+f\" [{f.fingerprint.digest}]\" for f in d.files)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 93,
+          "source": "lines.append(f\"REGISTERED {ref.workspace_id} / revision {ref.revision}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 95,
+          "source": "item=QListWidgetItem(f\"{source.source.source_type.value} | {source.source.source_id} | {source.path} | {source.size} bytes\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 100,
+          "source": "lines.extend(f\"{r.status} | {r.source_id} | {r.path} | {r.reason}\" for r in v.results)",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "blob": "ae0d092ac83358b5b295742fd49eeee29dd32d81",
+      "line_count": 178,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_panel.py",
+      "blob": "3d529f869ac5a95beb041cd2c148c77cad7c02c4",
+      "line_count": 57,
+      "candidates": [
+        {
+          "line": 17,
+          "source": "self.save_button = QPushButton(\"Save / 저장\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 18,
+          "source": "self.export_button = QPushButton(\"Export / 내보내기\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 19,
+          "source": "self.restore_button = QPushButton(\"Restore / 복구\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 22,
+          "source": "button.setToolTip(\"A01 / physical safety not verified\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 28,
+          "source": "self.summary.setText(\"Workspace: NOT_RUN | READ ONLY\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 35,
+          "source": "self.summary.setText(f\"Workspace {state.workspace_id} | Revision {base} | Draft {state.generation}\\n\"",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 42,
+          "source": "lines.append(\"Change preview (approval must be rechecked)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 43,
+          "source": "lines.extend(f\"{c.operation.value} {c.path}: {c.before_size} → {c.after_size} bytes\" for c in state.preview.changes)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 46,
+          "source": "lines.append(\"Validation: NOT_RUN\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 48,
+          "source": "lines.append(\"Validation: STALE (historical only)\" if state.validation_stale else \"Validation: candidate report\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 49,
+          "source": "lines.append(f\"Generation: {report.context.draft_generation} | Index revision: {report.context.index_revision}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 54,
+          "source": "lines.append(f\"{row.verification.value} | {row.spec.policy.value} | {row.spec.rule_id} | \"",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
     }
   ]
 }
