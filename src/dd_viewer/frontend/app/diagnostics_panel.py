@@ -92,16 +92,16 @@ class DiagnosticsPanel(QWidget):
         return self.t(*OP_LABELS[value.value]) if value is not None else "—"
 
     def translate(self):
-        for i,pair in enumerate((("프로그램 정보","Information"),("미해결 오류","Unresolved"),("로그","Logs"),("작업","Tasks"))):
-            self.tabs.setTabText(i,self.t(*pair))
+        for i,key in enumerate(("tab.information","status.unresolved","tab.logs","tab.tasks")):
+            self.tabs.setTabText(i,self.shell.ui(key))
         self.filter.setPlaceholderText(self.shell.ui("hint.filter_safe_diagnostics"))
         self.filter.setAccessibleName(self.shell.ui("hint.diagnostic_filter"))
         self.level.setAccessibleName(self.shell.ui("hint.log_level"))
         self.items.setAccessibleName(self.shell.ui("hint.diagnostic_items"))
         self.level.setItemText(0,self.shell.ui("label.all_levels"))
-        for w,ko,en in ((self.copy,"복사","Copy"),(self.delete,"선택 로그 삭제","Delete selected"),
-            (self.clear,"전체 로그 삭제","Clear logs"),(self.recheck,"출처 재검증","Recheck source"),(self.cancel,"작업 취소","Cancel task")):
-            w.setText(self.t(ko,en));w.setAccessibleName(self.t(ko,en))
+        for w,key in ((self.copy,"action.copy"),(self.delete,"action.delete_selected"),
+            (self.clear,"action.clear_logs"),(self.recheck,"action.recheck_source"),(self.cancel,"action.cancel_task")):
+            w.setText(self.shell.ui(key));w.setAccessibleName(self.shell.ui(key))
         self.render()
 
     def selected(self):
@@ -125,8 +125,7 @@ class DiagnosticsPanel(QWidget):
             snapshot=None
             self.bridge.diagnostics_available=False
         known=self.bridge.diagnostics_available and snapshot is not None
-        self.info.setText(self.t(f"DD Viewer {self.shell.version}\n게임 버전: 미확인\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.",
-            f"DD Viewer {self.shell.version}\nGame version: unknown\nDiagnostics are session-memory only. Persistent logs and file export unavailable."))
+        self.info.setText(self.shell.ui("status.dd_viewer_value_game_version_unknown_diagnostics_are_session_memory_on").format(shell_version=self.shell.version))
         if not known:
             self.info.setText(self.info.text()+"\n"+self.shell.ui("label.diagnostic_recording_incomplete"))
         if snapshot is not None and tab!=0:
@@ -173,11 +172,11 @@ class DiagnosticsPanel(QWidget):
         if obj is None:
             self.detail.setText(self.shell.ui("label.no_displayed_items"))
         elif tab==1:
-            self.detail.setText(f"{obj.code.value} / {obj.category.value}\n{self.message(obj.message_key)}\n{obj.first_at} → {obj.last_at}\nSourceID: {obj.source_id or '—'}\nOperationID: {obj.last_operation_id or '—'}")
+            self.detail.setText(self.shell.ui("label.value_value_value_value_value_sourceid_value_operationid_value").format(code_value=obj.code.value,category_value=obj.category.value,value_1=self.message(obj.message_key),obj_first_at=obj.first_at,obj_last_at=obj.last_at,value_2=obj.source_id or "—",value_3=obj.last_operation_id or "—"))
         elif tab==2:
-            self.detail.setText(f"{obj.timestamp} / {obj.severity.value}\n{obj.code.value if obj.code else '—'} / {obj.category.value if obj.category else '—'}\n{self.message(obj.message_key)}\nSourceID: {obj.source_id or '—'}\nOperationID: {obj.operation_id or '—'}")
+            self.detail.setText(self.shell.ui("label.value_value_value_value_value_sourceid_value_operationid_value.b34f5833").format(obj_timestamp=obj.timestamp,severity_value=obj.severity.value,code_value=obj.code.value if obj.code else "—",category_value=obj.category.value if obj.category else "—",value_1=self.message(obj.message_key),value_2=obj.source_id or "—",value_3=obj.operation_id or "—"))
         else:
-            self.detail.setText(f"{self.op(obj.operation)} / {self.t(*STATE_LABELS[obj.task.state.value])}\nOperationID: {obj.task.operation_id}\nGeneration: {obj.task.generation}\nSourceID: {obj.source_id or '—'}\n{obj.updated_at}")
+            self.detail.setText(self.shell.ui("status.value_value_operationid_value_generation_value_sourceid_value_value").format(value_1=self.op(obj.operation),localized_label=self.t(*STATE_LABELS[obj.task.state.value]),task_operation_id=obj.task.operation_id,task_generation=obj.task.generation,value_2=obj.source_id or "—",obj_updated_at=obj.updated_at))
 
     def source_row(self,issue):
         panel=self.shell.read_panel

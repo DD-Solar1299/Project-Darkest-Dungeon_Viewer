@@ -65,12 +65,12 @@ class WorkspacePage(QWidget):
         self.note.setText(self.shell.ui("label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex"))
         self.input.setPlaceholderText(self.shell.ui("hint.change_sample_string"))
         self.input.setAccessibleName(self.input.placeholderText())
-        labels = {Op.START:("임시 샘플 생성","Create temporary sample"),Op.STATUS:("상태 갱신","Refresh status"),
-                  Op.VALIDATE:("검증","Validate"),Op.PREVIEW:("변경 미리보기","Preview"),
-                  Op.APPLY:("승인 및 적용","Approve and apply"),Op.CANCEL:("미리보기 취소","Cancel preview"),
-                  Op.UNDO:("실행 취소","Undo"),Op.REDO:("다시 실행","Redo")}
+        labels = {Op.START:"status.create_temporary_sample",Op.STATUS:"status.refresh_status",
+                  Op.VALIDATE:"common.validate",Op.PREVIEW:"action.preview",
+                  Op.APPLY:"label.approve_and_apply",Op.CANCEL:"label.cancel_preview",
+                  Op.UNDO:"common.undo",Op.REDO:"common.redo"}
         for op,b in self.buttons.items():
-            b.setText(self.t(*labels[op]))
+            b.setText(self.shell.ui(labels[op]))
         self.copy_panel.translate()
         self.project_panel.translate()
         self.render()

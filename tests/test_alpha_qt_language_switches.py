@@ -38,3 +38,45 @@ def test_alpha_qt_all_language_switches():
         assert window.applied_settings.game_language=="koreana"
     finally:
         window.close()
+
+
+def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
+    from dd_viewer.bootstrap import create_read_session,create_diagnostics,READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"favorites","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"))
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        skin=window.hero_skin_panel
+        read=window.read_panel
+        build=window.hero_build_panel
+        codex=window.hero_codex_panel
+        assert skin is not None and build is not None and codex is not None
+        skin.direction.setCurrentIndex(skin.direction.findData(True))
+        selected=skin.direction.currentData()
+        for value,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(value))
+            app.processEvents()
+            assert window.language==value
+            for widget,key in ((skin.heading,"alpha.skin.inventory_notice"),(skin.select,"alpha.skin.select_and_scan"),
+                               (skin.scan,"alpha.skin.reload_candidates"),(skin.merge,"alpha.skin.merge_gated"),
+                               (skin.preview_load,"alpha.skin.inspect_assets"),(skin.reset_filters,"alpha.skin.reset_filters"),
+                               (skin.select_visible,"alpha.skin.select_results"),(skin.deselect_visible,"alpha.skin.deselect_results"),
+                               (skin.clear_selection,"alpha.skin.clear_selection"),(read.loc_load,"alpha.loc.diagnostics_files"),
+                               (read.loc_run,"alpha.loc.read_only_check")):
+                assert widget.text()==ui_text(value,key)
+            assert skin.candidate_search.placeholderText()==ui_text(value,"alpha.skin.search_ids")
+            assert read.loc_source.placeholderText()==ui_text(value,"alpha.loc.source_language_id")
+            assert read.loc_target.placeholderText()==ui_text(value,"alpha.loc.target_language_id")
+            assert read.loc_files.accessibleName()==ui_text(value,"alpha.loc.file")
+            assert read.loc_result.accessibleName()==ui_text(value,"alpha.loc.diagnostic_result")
+            assert skin.direction.currentData()==selected
+            assert build.mode.itemText(build.mode.findData("BASE"))==ui_text(value,"field.base")
+            assert codex.tabs.tabText(0)==ui_text(value,"tab.hero_background")
+            assert not skin.merge.isEnabled()
+            assert window.applied_settings.game_language=="koreana"
+    finally:
+        window.close()
+        assert bridge.shutdown()

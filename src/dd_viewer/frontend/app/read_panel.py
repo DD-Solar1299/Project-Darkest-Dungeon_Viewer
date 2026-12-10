@@ -223,16 +223,16 @@ class ReadPanel(QWidget):
         self.source_list.setAccessibleName(self.shell.ui("hint.registered_sources"))
         for i,kind in enumerate(SOURCE_TYPES):
             self.kind.setItemText(i,self.label_type(kind))
-        for i,pair in enumerate((("ID + 원문 토큰","ID + raw tokens"),("ID","ID"),("원문 토큰","Raw tokens"))):
-            self.field.setItemText(i,t(*pair))
-        for i,pair in enumerate((("부분 일치","Contains"),("시작 일치","Prefix"),("정확 일치","Exact"))):
-            self.match.setItemText(i,t(*pair))
-        for widget,ko,en in ((self.browse,"폴더 선택","Browse"),(self.preview,"경로 검사","Preview"),
-            (self.register,"세션 등록 및 갱신","Register and refresh"),(self.refresh,"검증 갱신","Verify refresh"),
-            (self.remove,"등록 해제","Remove registration"),(self.settings_link,"경로 설정","Path settings"),
-            (self.cancel,"취소 요청","Request cancel"),(self.search_cancel,"검색 취소","Cancel search"),(self.next,"다음 페이지","Next page"),(self.open_record,"공통 상세 조회","Inspect record")):
-            widget.setText(t(ko,en))
-            widget.setAccessibleName(t(ko,en))
+        for i,key in enumerate(("label.id_raw_tokens",None,"label.raw_tokens")):
+            self.field.setItemText(i,self.shell.ui(key) if key else "ID")
+        for i,key in enumerate(("label.contains","label.prefix","label.exact")):
+            self.match.setItemText(i,self.shell.ui(key))
+        for widget,key in ((self.browse,"action.browse"),(self.preview,"action.preview"),
+            (self.register,"action.register_and_refresh"),(self.refresh,"action.verify_refresh"),
+            (self.remove,"action.remove_registration"),(self.settings_link,"label.path_settings"),
+            (self.cancel,"action.request_cancel"),(self.search_cancel,"action.cancel_search"),(self.next,"action.next_page"),(self.open_record,"action.inspect_record")):
+            widget.setText(self.shell.ui(key))
+            widget.setAccessibleName(self.shell.ui(key))
         self.loc_load.setText(self.shell.ui("alpha.loc.diagnostics_files"))
         self.loc_run.setText(self.shell.ui("alpha.loc.read_only_check"))
         self.loc_files.setAccessibleName(self.shell.ui("alpha.loc.file"))
@@ -352,7 +352,7 @@ class ReadPanel(QWidget):
             selected=sum(row.ref.source_type in self.selected_types for row in self.rows)
             registered=count_text(len(self.rows) if self.rows_observed else None)
             selected_text=count_text(selected if self.rows_observed else None)
-            self.shell.labels[1].setText(self.t(f"출처: {selected_text}/{registered}",f"Sources: {selected_text}/{registered}"))
+            self.shell.labels[1].setText(self.shell.ui("label.sources_value_value").format(selected_text=selected_text,registered=registered))
             self.shell.update_home_sources()
 
     def update_buttons(self):
@@ -466,14 +466,14 @@ class ReadPanel(QWidget):
 
     def submit(self,command):
         if not self.bridge.accepting:
-            self.task_status.setText(self.t('작업 처리기 사용 불가 또는 진행 중','Worker unavailable or busy'))
+            self.task_status.setText(self.shell.ui("status.worker_unavailable_or_busy"))
             return False
         self.command=command
         try:
             self.bridge.submit(command)
         except ValueError:
             self.command=None
-            self.task_status.setText(self.t('작업 요청 거부','Task request rejected'))
+            self.task_status.setText(self.shell.ui("status.task_request_rejected"))
             self.update_buttons()
             return False
         if command.operation in (ReadOperation.REGISTER,ReadOperation.REFRESH,ReadOperation.REMOVE):
@@ -636,8 +636,8 @@ class ReadPanel(QWidget):
                     detail=f"{self.t('현재 페이지','Page')}: {len(data.items)} · {self.t('전체 일치','Total')}: {total}"
                     + (" · "+self.shell.ui("status.no_selected_available_sources_or_no_matches") if not data.items and result.status is ResultStatus.OK else "")
                     + (" · "+self.shell.ui("label.previous_exact_reference_not_found_on_first_page") if restore_missing else ""))
-                self.shell.labels[2].setText(self.t(f"레코드: {total}/—",f"Records: {total}/—"))
-                self.shell.labels[2].setToolTip(self.t(f"일치: {total} · 전체 범위: 미확인 · 페이지: {len(data.items)}",f"Matched: {total} · Scope total: unknown · Page: {len(data.items)}"))
+                self.shell.labels[2].setText(self.shell.ui("label.records_value").format(total=total))
+                self.shell.labels[2].setToolTip(self.shell.ui("hint.matched_value_scope_total_unknown_page_value").format(total=total,data_items_count=len(data.items)))
                 self.menu_matches()
                 if self.shell.settings_service is not None and command.query.page_request.cursor is None:
                     history_result=self.shell.settings_service.remember_search(command.query.text)
