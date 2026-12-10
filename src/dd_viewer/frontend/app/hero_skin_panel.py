@@ -321,7 +321,7 @@ class HeroSkinPanel(QWidget):
 
     def translate(self):
         self.heading.setText(self.t("영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.","Hero Skins — READ ONLY · committed inventory candidates only. Refresh changed sources in Data Files, then reload heroes."))
-        self.search.setPlaceholderText(self.t("영웅 이름 / ID","Hero name / ID"))
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.t("영웅 선택 및 탐색","Select hero and scan"))

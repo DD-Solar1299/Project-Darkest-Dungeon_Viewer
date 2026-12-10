@@ -206,7 +206,7 @@ class HeroCodexPanel(QWidget):
     def translate(self):
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.invalidate()
-        self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))

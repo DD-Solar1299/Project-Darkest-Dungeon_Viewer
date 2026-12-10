@@ -175,7 +175,7 @@ class HeroViewerPanel(QWidget):
         for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)
         self.source.setCurrentIndex(max(0,self.source.findData(old)))
         self.source.blockSignals(False)
-        self.search.setPlaceholderText(self.t("영웅 이름 / ID","Hero name / ID"))
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))

@@ -103,7 +103,7 @@ class HeroComicSettingsPanel(QWidget):
 
     def translate(self):
         self.heading.setText(self.shell.ui("label.hero_settings_background_comic_and_registered_relations_session_only_p"))
-        self.search.setPlaceholderText(self.shell.tr_pair("영웅 이름 / ID","Hero name / ID"))
+        self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
         self.update_buttons()
 

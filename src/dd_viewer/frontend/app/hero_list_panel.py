@@ -100,7 +100,7 @@ class HeroListPanel(QWidget):
             for text,value in options: combo.addItem(text,value)
             combo.setCurrentIndex(max(0,combo.findData(old)))
             combo.blockSignals(False)
-        self.search.setPlaceholderText(self.t("영웅 이름 / ID 검색","Search hero name / ID"))
+        self.search.setPlaceholderText(self.shell.ui("hint.search_hero_name_or_id"))
         self.refresh.setText(self.shell.ui("action.load_list"))
         self.next.setText(self.shell.ui("action.next_page"))
         self.render()
