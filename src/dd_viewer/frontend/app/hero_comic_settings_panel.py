@@ -124,6 +124,10 @@ class HeroComicSettingsPanel(QWidget):
         self.heading.setText(self.shell.ui("label.hero_settings_background_comic_and_registered_relations_session_only_p"))
         self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         if self.page is not None and self.requested!=self.conditions():self.page_current=False
+        if self.records.currentData() is not None:
+            row=self.pages.currentRow()
+            self.show_record()
+            if row>=0 and row<self.pages.count():self.pages.setCurrentRow(row)
         self.update_buttons()
 
     def show_route(self,route):
@@ -252,9 +256,9 @@ class HeroComicSettingsPanel(QWidget):
         if record is not None:
             for i,digest in enumerate(record.page_digests):
                 self.pages.addItem(self.shell.ui("field.page_value_sha_256_value").format(page_number=i+1,digest=digest))
-            self.details.setPlainText(f"{claim_label(record.origin)}\n{record.status}\nRecord: {record.comic_id} | r{record.revision}\n"
-                +("Publisher citation (not verification): "+record.publisher_url+"\n" if record.publisher_url else "")
-                +"No image preview until provenance and decoder gates pass. No persistent copy.")
+            self.details.setPlainText(f"{claim_label(record.origin)}\n{record.status}\n"+self.shell.ui("label.record_value_rvalue").format(ref_record_id=record.comic_id,ref_record_revision=record.revision)+"\n"
+                +(self.shell.ui("label.publisher_citation_not_verification")+record.publisher_url+"\n" if record.publisher_url else "")
+                +self.shell.ui("label.no_image_preview_until_provenance_and_decoder_gates_pass_no_persistent"))
         self.update_buttons()
 
     def update_buttons(self,*_):

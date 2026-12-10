@@ -263,6 +263,10 @@ class HeroBuildPanel(QWidget):
         for widget,key in ((self.add_skill,"action.add_selected_skill"),(self.remove_skill,"action.remove_selected"),(self.additional_skills_label,"label.additional_skills"),(self.direct,"label.direct_input_mode_not_calculated"),(self.clear_direct,"action.clear_direct_inputs_normal_mode"),(self.mod_load,"action.load_candidates"),(self.mod_next,"action.next"),(self.mod_add,"action.select_for_preview"),(self.mod_remove,"action.remove_selected"),(self.mod_open,"action.inspect_exact_candidate_relation"),(self.upgrade_open,"action.read_exact_tree_requirement"),(self.description_hover,"label.hover_description"),(self.description_click,"label.detailed_description"),(self.description_pin,"label.pin_description"),(self.compare,"action.compare_current_definitions"),(self.send_viewer,"action.send_applied_snapshot_to_viewer")):
             widget.setText(ui(key))
         self.resolve_level.setPrefix(ui("label.resolve"))
+        for kind,key in (("trinket","menu.codex.trinket"),("quirk","menu.codex.quirk"),("disease","menu.codex.disease"),("effect","menu.codex.effect"),("buff","menu.codex.buff")):
+            relabel_choice(self.mod_kind,kind,ui(key))
+        if self.compare_table.rowCount()==0 and self.compare_note.text() in (ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"),"Exact same hero and current index only; unknown final values are not equal."):
+            self.compare_note.setText(ui("label.exact_same_hero_and_current_index_only_unknown_final_values_are_not_eq"))
         for w in self.pending_buttons:w.setText(ui("label.share_file_blocked_a01"))
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
@@ -306,6 +310,8 @@ class HeroBuildPanel(QWidget):
         self.reset.setText(self.shell.ui("action.reset_base"))
         if self.snapshot is not None:
             self.translate_skill_choices()
+            self.render_modifier_report(self.snapshot)
+            self.render_stat_reports(self.snapshot)
             self.render_upgrade_evidence(self.snapshot)
             self.mechanic_text.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         self.update_buttons()
@@ -816,26 +822,7 @@ class HeroBuildPanel(QWidget):
         self.mod_links.clear()
         self.mod_links.addItem(self.shell.ui("field.candidate_or_select_related_record"),None)
         self.mod_detail.clear()
-        lines=[self.shell.ui("status.virtual_selections_only_actual_active_effects_unknown")]
-        def link(ref):
-            if ref is not None and not any(self.mod_links.itemData(i)==ref for i in range(self.mod_links.count())):
-                self.mod_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
-        def describe_edges(edges):
-            for rel in edges:
-                edge=rel.edge
-                lines.append(f"  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}")
-                link(rel.other_ref)
-        for obs in v.modifier_observations:
-            lines.append(f"{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}")
-            lines.append(f"{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}")
-            lines.extend(obs.conditions)
-            link(obs.ref)
-            describe_edges(obs.relations)
-        for observed in v.set_observations:
-            lines.append(self.shell.ui("label.set_value_value_value_value_selected_refs").format(observed_data_id=observed.data_id,observed_source_id=observed.source_id,observed_status=observed.status,observed_members_count=len(observed.members)))
-            link(observed.ref)
-            describe_edges(observed.relations)
-        self.mod_info.setPlainText("\n".join(lines))
+        self.render_modifier_report(v,rebuild_links=True)
         pinned=self.description_pin.isChecked()
         self.upgrade_links.blockSignals(True)
         self.upgrade_links.clear()
@@ -866,30 +853,56 @@ class HeroBuildPanel(QWidget):
             self.override_inputs[stat.name].setText(' '.join(stat.direct_values or ()))
         self.stat_table.resizeRowsToContents()
         for w in (self.mode,self.weapon,self.armour,self.skill):w.blockSignals(False)
-        rows=["Rank-zero source observations (not final stats)"]
+        self.render_stat_reports(v)
+
+    def render_modifier_report(self,v,rebuild_links=False):
+        lines=[self.shell.ui("status.virtual_selections_only_actual_active_effects_unknown")]
+        def link(ref):
+            if rebuild_links and ref is not None and not any(self.mod_links.itemData(i)==ref for i in range(self.mod_links.count())):
+                self.mod_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
+        def describe_edges(edges):
+            for rel in edges:
+                edge=rel.edge
+                lines.append(f"  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}")
+                link(rel.other_ref)
+        for obs in v.modifier_observations:
+            lines.append(f"{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}")
+            lines.append(f"{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}")
+            lines.extend(obs.conditions)
+            link(obs.ref)
+            describe_edges(obs.relations)
+        for observed in v.set_observations:
+            lines.append(self.shell.ui("label.set_value_value_value_value_selected_refs").format(observed_data_id=observed.data_id,observed_source_id=observed.source_id,observed_status=observed.status,observed_members_count=len(observed.members)))
+            link(observed.ref)
+            describe_edges(observed.relations)
+        self.mod_info.setPlainText("\n".join(lines))
+
+    def render_stat_reports(self,v):
+        ui=self.shell.ui
+        rows=[ui("field.rank_zero_source_observations_not_final_stats")]
         rows.extend(f"{label}: {' / '.join(vals) or 'UNKNOWN'} | {field} | {unit} | {status}" for label,field,vals,unit,status in v.base_stat_fields)
         self.panes["Base stats"].setPlainText("\n".join(rows))
-        rows=["Selected raw equipment; not applied to final values"]
+        rows=[ui("status.selected_raw_equipment_not_applied_to_final_values")]
         for opt in v.equipment:
             if opt.ref not in (v.selection.weapon,v.selection.armour):continue
             rows.append(f"{opt.ref.data_id} | {opt.ref.record_id} | {opt.file_ref.path}:{opt.line}")
             rows.extend(f".{value.name}: {' / '.join(t.raw for field in value.fields for t in field.values) or '—'} | {value.status}" for value in opt.values)
         self.panes["Selected equipment"].setPlainText("\n".join(rows))
-        rows=["Selected skill references, not a validated equipped loadout; conditions are raw evidence"]
+        rows=[ui("label.selected_skill_references_not_a_validated_equipped_loadout_conditions_")]
         for skill in v.skills:
             for level in skill.levels:
                 if level.record_ref is None or level.record_ref not in v.selection.skill_refs:continue
-                rows.append(f"{skill.data_id} | level {level.level} | {level.record_ref.record_id}")
-                for key,obs in (('Launch',level.launch),('Target',level.target)):
+                rows.append(ui("field.value_level_value_value").format(skill_data_id=skill.data_id,level_level=level.level,record_ref_record_id=level.record_ref.record_id))
+                for key,obs in ((ui('label.launch'),level.launch),(ui('label.target'),level.target)):
                     rows.append(f'{key}: {obs.status} | {obs.ranks} | {obs.faction} | {obs.selection}')
                 rows.extend(f".{field.name} {' '.join(t.raw for t in field.values)} | {level.info_ref.path}:{field.line}:{field.column}" for field in level.node.fields)
                 rows.extend(f"{e.edge.target_data_id}: {e.edge.resolution.value}" for e in level.effects)
         self.panes["Skill"].setPlainText("\n".join(rows))
-        effects=["Active effects: "+v.active_effects_status,"Potential references: "+v.effect_coverage]
+        effects=[ui("label.active_effects")+v.active_effects_status,ui("label.potential_references")+v.effect_coverage]
         for item in v.potential_effects:
             edge=item.relation.edge
             effects.append(f"{item.skill_ref.data_id} | {item.skill_ref.record_id} → {edge.target_data_id} | {edge.resolution.value} | {item.application_status} | {edge.evidence.file_ref.path}:{edge.evidence.span}")
         self.panes["Effects"].setPlainText("\n".join(effects))
-        final=["Final stats: UNKNOWN","Execution: BLOCKED","Calculation mode: "+("DIRECT_INPUT" if v.selection.direct_mode else "NORMAL")]
-        final.extend(f"{stat.name}: normal UNKNOWN | direct {' / '.join(stat.direct_values) if stat.direct_values is not None else '—'}" for stat in v.stats)
+        final=[ui("status.final_stats_unknown"),ui("status.execution_blocked"),ui("label.calculation_mode")+("DIRECT_INPUT" if v.selection.direct_mode else "NORMAL")]
+        final.extend(ui("status.value_normal_unknown_direct_value").format(stat_name=stat.name,value_1=' / '.join(stat.direct_values) if stat.direct_values is not None else '—') for stat in v.stats)
         self.panes["Final / validation"].setPlainText("\n".join((*final,*v.blockers)))

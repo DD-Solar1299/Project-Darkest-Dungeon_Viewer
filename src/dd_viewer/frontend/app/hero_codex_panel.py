@@ -235,6 +235,8 @@ class HeroCodexPanel(QWidget):
         if self.snapshot is not None:
             self.render_overview(self.snapshot)
             self.render_coverage(self.snapshot)
+            self.show_text(self.text_list.currentItem())
+            self.show_related(self.related_list.currentItem())
             self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         if self.registered_lookup is not None:
             self.registered_graph.present(self.registered_lookup)

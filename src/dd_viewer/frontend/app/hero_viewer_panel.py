@@ -202,6 +202,7 @@ class HeroViewerPanel(QWidget):
         self.import_file.setText(self.shell.ui("action.import_selected_workspace"))
         self.render_skill()
         if self.snapshot is not None:
+            self.render_context_reports(self.snapshot)
             build=self.snapshot.build_snapshot
             report=build.mechanics if build is not None else self.snapshot.mechanics
             self.mechanic_pane.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
@@ -319,7 +320,7 @@ class HeroViewerPanel(QWidget):
         if op in ("file","effect","copy"):
             if op=="file" and isinstance(result.data,RawPreview) and result.data.file_ref==self.expected_file and result.revision is not None and result.revision.index_revision==self.expected[1]:
                 raw=result.data
-                self.file_preview.setPlainText(f"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}"+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else "Text unavailable; metadata only"))
+                self.file_preview.setPlainText(self.shell.ui("status.value_committed_snapshot_value_bytes_value").format(file_ref_path=raw.file_ref.path,raw_byte_count=raw.byte_count,raw_parse_status=raw.parse_status)+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else self.shell.ui("status.text_unavailable_metadata_only")))
             elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
                 dialog=QDialog(self)
                 dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
@@ -373,6 +374,18 @@ class HeroViewerPanel(QWidget):
     def fields(node):
         return f"{node.name} @ line {node.line}\n"+"\n".join(f"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]" for f in node.fields)
 
+    def render_context_reports(self,v):
+        ui=self.shell.ui
+        ref=v.detail.record.ref
+        loc=v.detail.localization
+        self.panes["Source"].setPlainText(ui("label.value_value_value_record_revision_value_index_revision_value").format(source_value=ref.source.value,ref_source_id=ref.source_id,ref_record_id=ref.record_id,ref_record_revision=ref.record_revision,value_1=self.expected[1]))
+        raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
+        self.panes["Raw"].setPlainText("\n\n".join(ui("status.value_value_value_bytes").format(file_ref_path=raw.file_ref.path,raw_parse_status=raw.parse_status,raw_byte_count=raw.byte_count)+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
+        self.panes["Localization"].setPlainText(ui("status.value_value_fallback_value").format(status_value=loc.status.value,loc_language=loc.language,loc_fallback_step=loc.fallback_step)+"\n"+"\n".join(e.text for e in loc.entries))
+        self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
+        self.panes["Related"].setPlainText(ui("label.same_context_inventory_not_dependency_closure")+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
+            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
+
     def present(self):
         v=self.snapshot
         record=v.detail.record
@@ -382,13 +395,7 @@ class HeroViewerPanel(QWidget):
         stats=record.parsed_data.get("stat_fields",())
         self.panes["Basic"].setPlainText(name+"\n"+ref.data_id+"\n"+v.art_status+"\n"+"\n".join(
             f"{label}: {' / '.join(values) or '—'} [{field}; {unit}; {status}]" for label,field,values,unit,status in stats))
-        self.panes["Source"].setPlainText(f"{ref.source.value}\n{ref.source_id}\n{ref.record_id}\nRecord revision: {ref.record_revision}\nIndex revision: {self.expected[1]}")
-        raws=(*v.detail.raw_files,*((v.art_raw,) if v.art_raw else ()))
-        self.panes["Raw"].setPlainText("\n\n".join(f"{raw.file_ref.path} | {raw.parse_status} | {raw.byte_count} bytes"+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
-        self.panes["Localization"].setPlainText(f"{loc.status.value} | {loc.language} | fallback {loc.fallback_step}\n"+"\n".join(e.text for e in loc.entries))
-        self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
-        self.panes["Related"].setPlainText("Same-context inventory (not dependency closure)\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
-            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
+        self.render_context_reports(v)
         self.files.addItem(self.shell.ui("field.select_exact_context_file"),None)
         for file in v.context_files:self.files.addItem(file.path,file)
         self.image=standing_label(v.images.standing if v.images else None,"BLOCKED_A03")

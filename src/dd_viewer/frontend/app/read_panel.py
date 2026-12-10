@@ -463,7 +463,7 @@ class ReadPanel(QWidget):
             self.loc_files.clear()
             for choice in data.items:self.loc_files.addItem(choice.file_ref.path+" | "+choice.status.value,choice)
             self.loc_files.blockSignals(False)
-            self.loc_summary.setText(self.shell.ui("alpha.loc.files_read_only")+f" | revision {data.index_revision} | {len(data.items)}"
+            self.loc_summary.setText(self.shell.ui("alpha.loc.files_read_only")+" | "+self.shell.ui("field.index_revision_value.4392014a").format(context_index_revision=data.index_revision)+f" | {len(data.items)}"
                 +(" | STALE" if data.stale else "")+(" | TRUNCATED" if data.truncated else "")
                 +(" | SOURCE COVERAGE INCOMPLETE" if not data.coverage_complete else ""))
             self.loc_choice_changed()

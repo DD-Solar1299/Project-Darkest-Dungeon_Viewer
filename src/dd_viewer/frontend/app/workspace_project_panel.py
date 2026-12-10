@@ -79,7 +79,7 @@ class WorkspaceProjectPanel(QWidget):
                 if (d.workspace_id,f.file_id) not in keys:
                     targets.append(ProjectTarget(d.workspace_id,d.generation,f.file_id,f.path,True,"inspect_exact_file"))
         for t in targets:
-            self.targets.addItem(f"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}",t)
+            self.targets.addItem(self.shell.ui("field.value_generation_value").format(draft_workspace_id=t.workspace_id,draft_generation=t.generation)+f" / {t.path} / {t.reason}",t)
         idx=next((i for i in range(1,self.targets.count()) if prev is not None and
             (self.targets.itemData(i).workspace_id,self.targets.itemData(i).file_id)==(prev.workspace_id,prev.file_id)),0)
         self.targets.setCurrentIndex(idx)
