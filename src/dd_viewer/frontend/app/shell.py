@@ -296,7 +296,7 @@ class AppShell(QMainWindow):
         return ko if self.language in ("koreana","ko-x-project") else en
 
     def reason(self,support):
-        return self.tr_pair("V2 예정 — 현재 미지원","V2 — unsupported in V1") if support is RouteSupport.DEFERRED else self.tr_pair("기능 구현 대기","Implementation pending")
+        return self.ui("label.v2_unsupported_in_v1") if support is RouteSupport.DEFERRED else self.ui("label.implementation_pending")
 
     def change_language(self,*_):
         language=self.lang.currentData()
@@ -393,16 +393,16 @@ class AppShell(QMainWindow):
         t=self.tr_pair
         route=self.state.service.route(self.state.active_route)
         group=self.state.service.route(route.group_id) if route and route.group_id else None
-        label=self.route_label(route) if route else t("홈","Home")
+        label=self.route_label(route) if route else self.ui("menu.home")
         self.current.setText(self.route_label(group)+" : "+label if group else label)
         self.current.setToolTip(self.current.text())
-        self.search.setPlaceholderText(t("통합검색","Global search") if self.bridge is not None else t("통합검색 — 연결 대기","Global search — pending"))
-        self.search.setAccessibleName(t("통합검색","Global search"))
+        self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
+        self.search.setAccessibleName(self.ui("hint.global_search"))
         for b,ko,en in ((self.logo,"홈","Home"),(self.favorite,"페이지 즐겨찾기","Page favorite"),
                        (self.settings,"설정","Settings"),(self.exit,"종료","Exit"),(self.hamburger,"사이드바 접기/펼치기","Toggle sidebar"),
                        (self.back_button,"뒤로","Back")):
             b.setToolTip(t(ko,en));b.setAccessibleName(t(ko,en))
-        self.lang.setAccessibleName(t("UI 언어","UI language"))
+        self.lang.setAccessibleName(self.ui("language.program_language"))
         self.page_title.setText(label)
         self.home_card.setVisible(self.state.active_route=="home")
         self.camp.setVisible(self.state.active_route=="home")
@@ -410,8 +410,8 @@ class AppShell(QMainWindow):
         self.camp.setText(self.ui("label.camp_image_not_supplied"))
         self.update_home_sources()
         self.notice.clear()
-        values=(self.version,t("출처: 미조회","Sources: unknown"),self.ui("label.records.ece84ae1"),
-                t("읽기 전용","READ ONLY"),self.ui("label.diagnostics"))
+        values=(self.version,self.ui("label.sources_unknown"),self.ui("label.records.ece84ae1"),
+                self.ui("common.read_only"),self.ui("label.diagnostics"))
         for label,value in zip(self.labels,values):
             label.setText(value)
         self.back_button.setEnabled(bool(self.state.history))
@@ -419,7 +419,7 @@ class AppShell(QMainWindow):
             self.preference_panel.translate()
             self.preference_panel.show_route(self.state.active_route)
             self.history_button.setToolTip(self.ui("hint.recent_searches_session"))
-            self.history_button.setAccessibleName(t("최근 검색","Recent searches"))
+            self.history_button.setAccessibleName(self.ui("hint.recent_searches"))
         if self.read_panel is not None:
             self.scope_button.setToolTip(self.ui("hint.select_sources"))
             self.scope_button.setAccessibleName(self.ui("hint.select_sources"))
@@ -490,7 +490,7 @@ class AppShell(QMainWindow):
         label=self.tr_pair("미해결 오류: "+count,"Unresolved: "+count)
         self.labels[4].setText(label)
         self.labels[4].setAccessibleName(label)
-        self.labels[4].setToolTip(self.tr_pair("미해결 오류 목록","Unresolved issues"))
+        self.labels[4].setToolTip(self.ui("hint.unresolved_issues"))
         self.labels[0].setToolTip(self.ui("hint.program_information"))
         self.labels[0].setAccessibleName(self.ui("hint.program_information"))
         task=self.bridge.active
@@ -659,7 +659,7 @@ class AppShell(QMainWindow):
             self.read_panel.timer.stop()
             self.read_panel.pending_search=False
         if self.bridge is not None and not self.bridge.shutdown():
-            self.notice.setText(self.tr_pair("작업 진행 중 — 완료 또는 취소 후 종료","Task running — finish or cancel before closing"))
+            self.notice.setText(self.ui("label.task_running_finish_or_cancel_before_closing"))
             event.ignore()
             return
         super().closeEvent(event)

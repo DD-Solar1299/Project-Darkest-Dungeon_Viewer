@@ -133,11 +133,11 @@ class PreferencesPanel(QWidget):
         t=self.t
         for i,pair in enumerate((("전체","All"),("메뉴·화면","Menus"),("개별 데이터","Records"))):
             self.tabs.setTabText(i,t(*pair))
-        self.filter.setPlaceholderText(t("즐겨찾기 목록 필터","Filter favorites"))
+        self.filter.setPlaceholderText(self.shell.ui("hint.filter_favorites"))
         self.filter.setAccessibleName(self.shell.ui("hint.favorites_filter"))
         self.favorite_list.setAccessibleName(self.shell.ui("hint.favorites_list"))
         self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
-        self.volatile_note.setText(t("세션 설정 · 종료 시 소실 · 지원 항목만 적용","Session preferences · cleared on exit · supported fields only"))
+        self.volatile_note.setText(self.shell.ui("label.session_preferences_cleared_on_exit_supported_fields_only"))
         for i,(key,ko,en) in enumerate(SETTINGS_SECTIONS):
             self.sections.setItemText(i,key+" "+t(ko,en))
         labels={"theme":("테마 (즉시 미리보기)","Theme (live preview)"),
@@ -181,13 +181,13 @@ class PreferencesPanel(QWidget):
             message=self.t("경로 등록은 아래 별도 확인 절차로 처리돼. 설정 초기화로 원본/등록 정보를 삭제하지 않아.",
                 "Paths use separate confirmation below. Settings reset never removes originals or registrations.")
         elif self.section_id=="CFG-07" and self.shell.diagnostic_panel is not None:
-            message=self.t("세션 진단 · 영속 로그 및 파일 내보내기 미지원","Session diagnostics · persistent logs and file export unavailable")
+            message=self.shell.ui("label.session_diagnostics_persistent_logs_and_file_export_unavailable")
         elif self.section_id=="CFG-09":
-            message=self.t("MCP: OFF · 연결 기능 검증 대기","MCP: OFF · connection verification pending")
+            message=self.shell.ui("status.mcp_off_connection_verification_pending")
         elif self.section_id in self.forms:
-            message=self.t("이 분류의 나머지 설정은 구현 대기","Other fields in this section are pending")
+            message=self.shell.ui("label.other_fields_in_this_section_are_pending")
         else:
-            message=self.t("이 분류는 구현 및 기술 검증 대기","This section awaits implementation and verification")
+            message=self.shell.ui("status.this_section_awaits_implementation_and_verification")
         self.pending.setText(message)
         self.reset_button.setEnabled(self.section_id in SETTINGS_FIELDS)
         self.update_draft_buttons()
@@ -227,19 +227,19 @@ class PreferencesPanel(QWidget):
             self.status.setText(result.errors[0].message_key)
             return False
         self.shell.install_settings(result.data)
-        self.status.setText(self.t("세션에 적용됨","Applied for this session"))
+        self.status.setText(self.shell.ui("status.applied_for_this_session"))
         return True
 
     def discard_draft(self):
         self.load_settings(self.settings.get().data)
         self.shell.preview_theme(self.active.theme)
-        self.status.setText(self.t("변경 취소","Changes discarded"))
+        self.status.setText(self.shell.ui("status.changes_discarded"))
 
     def can_leave(self):
         if not self.patch().changes:
             return True
         choice=question(self,self.shell.ui("label.unapplied_settings"),
-            self.t("변경을 적용할까?","Apply pending changes?"),allow_discard=True)
+            self.shell.ui("label.apply_pending_changes"),allow_discard=True)
         if choice==QMessageBox.StandardButton.Yes:
             return self.apply_draft()
         if choice==QMessageBox.StandardButton.No:
@@ -248,10 +248,10 @@ class PreferencesPanel(QWidget):
         return False
 
     def confirm(self,message):
-        return confirm_dialog(self,self.t("확인","Confirm"),message)
+        return confirm_dialog(self,self.shell.ui("common.confirm"),message)
 
     def reset(self,section):
-        if not self.confirm(self.t("지원 설정을 기본값으로 되돌릴까? 등록과 즐겨찾기는 유지돼.","Reset supported settings? Registrations and favorites are retained.")):
+        if not self.confirm(self.shell.ui("label.reset_supported_settings_registrations_and_favorites_are_retained")):
             return
         if self.patch().changes and not self.can_leave():
             return
@@ -275,7 +275,7 @@ class PreferencesPanel(QWidget):
             self.render_history()
 
     def clear_history(self):
-        if self.confirm(self.t("최근 검색 기록만 삭제할까?","Clear recent searches only?")):
+        if self.confirm(self.shell.ui("label.clear_recent_searches_only")):
             result=self.settings.clear_history(confirmed=True)
             if result.status is not ResultStatus.OK:
                 self.status.setText(result.errors[0].message_key)
@@ -290,17 +290,17 @@ class PreferencesPanel(QWidget):
             route=self.shell.state.service.route(target.route_id)
             label=self.shell.route_label(route) if route else target.route_id
             if route is None or route.support is not RouteSupport.READY:
-                label+=" · "+self.t("사용 불가","Unavailable")
+                label+=" · "+self.shell.ui("common.unavailable")
             return label
         ref=target.record_ref
         panel=self.shell.read_panel
-        state=self.t("현재 참조 미확인","Current reference unverified")
+        state=self.shell.ui("label.current_reference_unverified")
         if panel is not None:
             row=next((r for r in panel.rows if r.ref.source_id==ref.source_id),None)
             if row is None or row.scan_state=="UNAVAILABLE":
                 state=self.shell.ui("label.source_unavailable")
             elif any(h.record_ref==ref and not h.stale for h in panel.hit_items):
-                state=self.t("현재 검색에서 확인 · 상세 대기","Seen in current search · detail pending")
+                state=self.shell.ui("label.seen_in_current_search_detail_pending")
         return f"{ref.data_id} | {ref.entity_type} | {ref.source.value} | {str(ref.source_id)[:8]} · {state}"
 
     def render_favorites(self,*_):
@@ -332,7 +332,7 @@ class PreferencesPanel(QWidget):
         if panel is not None:
             panel.viewer_preview.clear()
             if panel.request_detail(target.record_ref):
-                self.favorite_note.setText(self.favorite_label(target)+"\n"+self.t("정확한 참조로 공통 상세 조회","Inspecting exact reference"))
+                self.favorite_note.setText(self.favorite_label(target)+"\n"+self.shell.ui("label.inspecting_exact_reference"))
         else:
             self.favorite_note.setText(self.favorite_label(target))
 
