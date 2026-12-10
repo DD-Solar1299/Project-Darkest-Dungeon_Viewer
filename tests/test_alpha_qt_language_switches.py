@@ -119,6 +119,7 @@ def test_alpha_dynamic_context_and_child_widgets_all_languages():
         read.render_candidate()
         skin.set_message(skin.status,"alpha.skin.hero_candidates",count=7)
         build.message=("label.modifier_page_value_value",{"mod_page_items_count":4,"mod_page_total":12})
+        build.update_buttons()  # Render the fixture before the first (possibly unchanged) language selection.
         comic.set_status("action.index_revision_changed_reload_exact_hero")
         for value,_ in UI_LANGUAGE_OPTIONS:
             window.lang.setCurrentIndex(window.lang.findData(value))
