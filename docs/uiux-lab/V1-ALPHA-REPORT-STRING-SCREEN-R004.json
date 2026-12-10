@@ -1,0 +1,541 @@
+{
+  "scope": "Line-based lexical screening of tracked Python frontend files, not AST or runtime proof. Includes false positives, raw codes, already keyed and inactive code. Multiline/indirect generation may be missed.",
+  "revision": "057f2b1295a71ac3981d9a11ede4438685cf76b6",
+  "tree_truncated": false,
+  "total_files": 40,
+  "files_scanned": 8,
+  "files": [
+    {
+      "path": "src/dd_viewer/frontend/__init__.py",
+      "blob": "3ddf31277635ea842ac26ab53745607b24090735",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/__init__.py",
+      "blob": "a4607aa1729dc12dbbc561cc87da7c0053f1eb96",
+      "line_count": 2,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/build_library_panel.py",
+      "blob": "f63fcc94207642c0ecd603f81b9239a5be8e4b03",
+      "line_count": 297,
+      "candidates": [
+        {
+          "line": 39,
+          "source": "for label,value in ((\"—\",\"\"),(\"Primary\",\"PRIMARY\"),(\"Secondary\",\"SECONDARY\")):combo.addItem(label,value)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 53,
+          "source": "self.tags.setPlaceholderText(\"User tags: one per line\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 60,
+          "source": "self.save_meta=QPushButton(\"Save user roles / tags (session)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 68,
+          "source": "self.name.setPlaceholderText(\"Build name\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 73,
+          "source": "self.save_new=QPushButton(\"Save new\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 74,
+          "source": "self.update_saved=QPushButton(\"Update selected\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 75,
+          "source": "self.load_saved=QPushButton(\"Load / recheck\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 76,
+          "source": "self.copy_saved=QPushButton(\"Duplicate\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 77,
+          "source": "self.delete_saved=QPushButton(\"Delete\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 78,
+          "source": "self.save_partial=QPushButton(\"Save checked partial copy\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 137,
+          "source": "self.records.addItem(f\"{d.name} | {d.hero_ref.data_id} | {record.build_id} | r{record.revision} | {d.dependency_status}\",record.build_id)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 275,
+          "source": "for issue in check.issues:self.details.appendPlainText(f\"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}\")",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "blob": "de48f0f9b2a66c7b00304e9a38c0af9d0ed0653c",
+      "line_count": 218,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "blob": "9386c42620b2171baa67d756921cf932b1acb9f9",
+      "line_count": 890,
+      "candidates": [
+        {
+          "line": 76,
+          "source": "self.add_skill=QPushButton(\"Add selected skill\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 77,
+          "source": "self.remove_skill=QPushButton(\"Remove selected\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 80,
+          "source": "extra.addWidget(QLabel(\"Additional skills\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 85,
+          "source": "self.direct=QCheckBox(\"Direct input mode (not calculated)\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 86,
+          "source": "self.clear_direct=QPushButton(\"Clear direct inputs / normal mode\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 117,
+          "source": "for kind in (\"trinket\",\"trinket_set\",\"quirk\",\"disease\",\"effect\",\"buff\"):self.mod_kind.addItem(kind,kind)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 121,
+          "source": "self.mod_load=QPushButton(\"Load candidates\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 122,
+          "source": "self.mod_next=QPushButton(\"Next\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 124,
+          "source": "self.mod_add=QPushButton(\"Select for preview\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 130,
+          "source": "self.mod_remove=QPushButton(\"Remove selected\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 137,
+          "source": "self.mod_open=QPushButton(\"Inspect exact candidate / relation\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 152,
+          "source": "self.upgrade_open=QPushButton(\"Read exact tree / requirement\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 153,
+          "source": "self.description_hover=QCheckBox(\"Hover description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 155,
+          "source": "self.description_click=QPushButton(\"Detailed description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 156,
+          "source": "self.description_pin=QCheckBox(\"Pin description\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 181,
+          "source": "self.compare=QPushButton(\"Compare current definitions\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 184,
+          "source": "self.compare_note=QLabel(\"Exact same hero and current index only; unknown final values are not equal.\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 188,
+          "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 201,
+          "source": "self.send_viewer=QPushButton(\"Send applied snapshot to Viewer\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 270,
+          "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
+          "disposition": "mixed_or_keyed_review"
+        },
+        {
+          "line": 505,
+          "source": "item=QListWidgetItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 578,
+          "source": "combo.addItem(f\"{record.draft.name} | {record.build_id} | r{record.revision}\",record)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 675,
+          "source": "self.heroes.addItem(f\"{item.display_name or item.record_ref.data_id} | {item.record_ref.source_id}\",item.record_ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 688,
+          "source": "self.mod_choices.addItem(f\"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 697,
+          "source": "target.setPlainText((summary+\"\\n\\nOriginal file preview (bounded)\\n\" if summary else f\"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\\n\")+",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 749,
+          "source": "self.mechanic_mode.addItem(f\"{option.ref.data_id} | {option.ref.record_id}\",option.ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 772,
+          "source": "lines.append(f\"{obs.tree_id} | {obs.status}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 775,
+          "source": "lines.append(f\"  {req.file_ref.path}:{req.span} | {req.ref.record_id}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 776,
+          "source": "lines.extend(f\"  {key}: {value!r}\" for key,value in req.definition)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 813,
+          "source": "lines=[\"Virtual selections only — actual active effects UNKNOWN\"]",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 816,
+          "source": "self.mod_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 820,
+          "source": "lines.append(f\"  {edge.target_type} | {edge.target_data_id} | {edge.resolution.value} | {edge.evidence.file_ref.path}:{edge.evidence.span}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 823,
+          "source": "lines.append(f\"{obs.ref.entity_type} | {obs.ref.data_id} | {obs.ref.source_id} | {obs.ref.record_id}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 824,
+          "source": "lines.append(f\"{obs.status} | {obs.file_ref.path}:{obs.span} | {obs.relation_coverage}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 829,
+          "source": "lines.append(f\"Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 839,
+          "source": "self.upgrade_links.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 865,
+          "source": "self.panes[\"Base stats\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 871,
+          "source": "self.panes[\"Selected equipment\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 881,
+          "source": "self.panes[\"Skill\"].setPlainText(\"\\n\".join(rows))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 886,
+          "source": "self.panes[\"Effects\"].setPlainText(\"\\n\".join(effects))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 889,
+          "source": "self.panes[\"Final / validation\"].setPlainText(\"\\n\".join((*final,*v.blockers)))",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_card.py",
+      "blob": "13cc6ab2fa2f462038bac555b23727744b85085b",
+      "line_count": 354,
+      "candidates": []
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "blob": "ab95c9ef74574d3f1909bc98b53d088c3deb3f5a",
+      "line_count": 711,
+      "candidates": [
+        {
+          "line": 57,
+          "source": "self.comic_manage=QPushButton(\"Open Hero Settings — comic management\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 88,
+          "source": "self.content_open=QPushButton(\"Inspect exact record\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 125,
+          "source": "self.related_open=QPushButton(\"Inspect exact record\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 126,
+          "source": "self.related_close=QPushButton(\"Close detail\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 151,
+          "source": "self.registered_open=QPushButton(\"Inspect exact related hero\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 152,
+          "source": "self.registered_close=QPushButton(\"Close detail\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 165,
+          "source": "self.registered_manage=QPushButton(\"Open Hero Settings — registered relations\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 408,
+          "source": "item=QListWidgetItem(f\"{entry.category} | {entry.data_id} | {entry.classification}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 419,
+          "source": "lines=[f\"{entry.category} | {entry.data_id}\",entry.classification,entry.summary,entry.resolution,",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 421,
+          "source": "lines.extend(f\"Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}\" for ref in entry.path)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 423,
+          "source": "lines.append(f\"{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 424,
+          "source": "if entry.ref is None:lines.append(\"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 432,
+          "source": "self.related_detail.setPlainText(\"Loading exact record\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 485,
+          "source": "item=QListWidgetItem(f\"{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 504,
+          "source": "self.registered_detail.setPlainText(\"Checking exact related hero\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 552,
+          "source": "self.registered_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 564,
+          "source": "self.related_detail.setPlainText(f\"{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\\n\"+",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 568,
+          "source": "self.related_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 588,
+          "source": "self.choices.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 593,
+          "source": "self.content_detail.setPlainText(f\"{self.content_ref.data_id} | {self.content_ref.record_id}\\n\"+",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 624,
+          "source": "lines=[f\"Class ID: {ref.data_id}\",f\"Source: {ref.source.value} | {ref.source_id}\",f\"Record: {ref.record_id} | r{ref.record_revision}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 626,
+          "source": "lines.extend(f\"{e.text} | {e.file_ref.path}:{e.span}\" for e in loc.entries)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 629,
+          "source": "lines.extend((f\"User-registered class: {ko} / {en}\",f\"User-registered default name: {name_ko} / {name_en} (not a game/Save name)\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 630,
+          "source": "else:lines.append(\"User-registered default name: UNBOUND\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 631,
+          "source": "lines.extend((\"Background: \"+v.background_status,\"Journal: \"+v.journal_status,\"No generated lore or default hero relationship.\"))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 636,
+          "source": "self.coverage.setPlainText(\"\\n\".join((f\"Text: {v.text_status} | truncated {v.truncated}\",",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 649,
+          "source": "self.content_choices.addItem(f\"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 680,
+          "source": "self.coverage.appendPlainText(\"Related native mappings unverified: \"+\", \".join(report.unsupported_categories))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 681,
+          "source": "self.coverage.appendPlainText(\"Related limits: \"+\", \".join(report.limitations))",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 697,
+          "source": "item=QListWidgetItem(f\"{row.key} | {row.value.status.value} | {row.category}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 705,
+          "source": "lines=[row.key,row.association,row.category,row.trigger_status,f\"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}\"]",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 707,
+          "source": "lines.append(f\"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 709,
+          "source": "lines.extend((f\"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}\",entry.text))",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "blob": "86ca02de57e95cb796853181f73ae594746f0128",
+      "line_count": 297,
+      "candidates": [
+        {
+          "line": 49,
+          "source": "self.load=QPushButton(\"Load heroes\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 50,
+          "source": "self.next=QPushButton(\"Next\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 52,
+          "source": "self.select=QPushButton(\"Open exact hero\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 67,
+          "source": "self.add=QPushButton(\"Import / register\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 68,
+          "source": "self.replace=QPushButton(\"Replace\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 69,
+          "source": "self.up=QPushButton(\"Move page up\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 70,
+          "source": "self.down=QPushButton(\"Move page down\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 71,
+          "source": "self.delete=QPushButton(\"Delete staged copy\")",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 211,
+          "source": "self.heroes.addItem(f\"{row.display_name or ref.data_id} | {ref.source.value} | {ref.source_id}\",ref)",
+          "disposition": "unclassified_display_candidate"
+        },
+        {
+          "line": 253,
+          "source": "self.details.setPlainText(f\"{claim_label(record.origin)}\\n{record.status}\\nRecord: {record.comic_id} | r{record.revision}\\n\"",
+          "disposition": "unclassified_display_candidate"
+        }
+      ]
+    }
+  ]
+}
