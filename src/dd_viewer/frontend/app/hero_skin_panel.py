@@ -1,4 +1,5 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
+from dd_viewer.frontend.ui_language import relabel_choice
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget,QCheckBox)
@@ -73,7 +74,7 @@ class HeroSkinPanel(QWidget):
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.hero_source=QComboBox()
-        self.hero_source.addItem("All sources",None)
+        self.hero_source.addItem(self.shell.ui("field.all_sources"),None)
         for kind in SOURCE_TYPES:self.hero_source.addItem(kind.value,kind.value)
         self.load=QPushButton()
         self.next=QPushButton()
@@ -320,6 +321,8 @@ class HeroSkinPanel(QWidget):
         return (SOURCE_TYPES if kind=="all" else tuple(s for s in SOURCE_TYPES if s.value==choice)),None
 
     def translate(self):
+        relabel_choice(self.hero_source,None,self.shell.ui("field.all_sources"))
+        relabel_choice(self.heroes,None,self.shell.ui("field.select_exact_hero"))
         self.heading.setText(self.shell.ui("alpha.skin.inventory_notice"))
         self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
         self.load.setText(self.shell.ui("action.load_heroes"))
@@ -488,7 +491,7 @@ class HeroSkinPanel(QWidget):
                 self.present_pack_heroes("Index revision changed; captured heroes cleared")
             self.heroes.clear()
             self.hero_name_catalog={}
-            self.heroes.addItem("Select exact hero",None)
+            self.heroes.addItem(self.shell.ui("field.select_exact_hero"),None)
             for row in self.page.items:
                 if row.record_ref is not None and not row.candidate.stale:
                     ref=row.record_ref

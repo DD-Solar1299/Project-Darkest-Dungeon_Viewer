@@ -1,4 +1,5 @@
 """P02 static read-only Codex; no filesystem, parser, generated lore or edit actions."""
+from dd_viewer.frontend.ui_language import relabel_choice
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem,QStackedWidget
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
@@ -31,7 +32,7 @@ class HeroCodexPanel(QWidget):
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
-        self.source.addItem("All sources",None)
+        self.source.addItem(self.shell.ui("field.all_sources"),None)
         for source in SOURCE_TYPES:self.source.addItem(source.value,source.value)
         self.load=QPushButton()
         self.next=QPushButton()
@@ -56,12 +57,12 @@ class HeroCodexPanel(QWidget):
         self.comic_manage=QPushButton("Open Hero Settings — comic management")
         self.comic_manage.clicked.connect(lambda:self.shell.open_comic_settings())
         background_layout.addWidget(self.comic_manage)
-        self.tabs.addTab(self.background_page,"Hero / Background")
+        self.tabs.addTab(self.background_page,self.shell.ui("tab.hero_background"))
         text_page=QWidget()
         col=QVBoxLayout(text_page)
         self.text_search=QLineEdit()
         self.text_search.setMaxLength(256)
-        self.text_search.setPlaceholderText("Filter observed key or text")
+        self.text_search.setPlaceholderText(self.shell.ui("hint.filter_observed_key_or_text"))
         self.category=QComboBox()
         for label,value in (("All",""),("Combat candidate","COMBAT_KEY_CANDIDATE"),("Camping candidate","CAMPING_KEY_CANDIDATE"),("Mode bark ID","MODE_BARK_ID"),("Unclassified bark","BARK_UNCLASSIFIED"),("Journal candidate","JOURNAL_KEY_CANDIDATE"),("Unclassified","UNCLASSIFIED")):
             self.category.addItem(label,value)
@@ -72,10 +73,10 @@ class HeroCodexPanel(QWidget):
         self.text_detail=QPlainTextEdit()
         self.text_detail.setReadOnly(True)
         col.addWidget(self.text_detail,1)
-        self.tabs.addTab(text_page,"Dialogue / journal evidence")
+        self.tabs.addTab(text_page,self.shell.ui("tab.dialogue_journal_evidence"))
         self.mechanic=QPlainTextEdit()
         self.mechanic.setReadOnly(True)
-        self.tabs.addTab(self.mechanic,"Shared mechanic evidence")
+        self.tabs.addTab(self.mechanic,self.shell.ui("tab.shared_mechanic_evidence"))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),False)
         self.content_pane=QPlainTextEdit()
         self.content_pane.setReadOnly(True)
@@ -91,25 +92,25 @@ class HeroCodexPanel(QWidget):
         self.content_detail=QPlainTextEdit()
         self.content_detail.setReadOnly(True)
         content_layout.addWidget(self.content_detail,1)
-        self.tabs.addTab(content_page,"Party / Town / Buildings")
+        self.tabs.addTab(content_page,self.shell.ui("tab.party_town_buildings"))
         from dd_viewer.frontend.app.special_event_panel import SpecialEventPanel
         self.special_panel=SpecialEventPanel()
         self.special_ref=None
-        self.tabs.addTab(self.special_panel,"Special events")
+        self.tabs.addTab(self.special_panel,self.shell.ui("tab.special_events"))
         self.tabs.setTabVisible(self.tabs.indexOf(self.special_panel),False)
         self.special_panel.inspect_requested.connect(self.inspect_special_event)
         self.related_page=QWidget()
         related_layout=QVBoxLayout(self.related_page)
         filters=QHBoxLayout()
         self.related_category=QComboBox()
-        self.related_category.addItem("All types",None)
+        self.related_category.addItem(self.shell.ui("field.all_types"),None)
         self.related_class=QComboBox()
         for label,value in (("All declarations",None),("Exclusive declaration","EXCLUSIVE_DECLARATION"),
                 ("Related declaration","RELATED_DECLARATION"),("Unresolved reference","UNRESOLVED_REFERENCE")):
             self.related_class.addItem(label,value)
         self.related_search=QLineEdit()
         self.related_search.setMaxLength(256)
-        self.related_search.setPlaceholderText("Filter ID / summary")
+        self.related_search.setPlaceholderText(self.shell.ui("hint.filter_id_summary"))
         for widget in (self.related_category,self.related_class,self.related_search):filters.addWidget(widget)
         related_layout.addLayout(filters)
         self.related_note=QLabel()
@@ -131,12 +132,12 @@ class HeroCodexPanel(QWidget):
         self.related_detail.setReadOnly(True)
         self.related_detail.hide()
         related_layout.addWidget(self.related_detail,1)
-        self.tabs.addTab(self.related_page,"Related content / More")
+        self.tabs.addTab(self.related_page,self.shell.ui("tab.related_content_more"))
         self.registered_page=QWidget()
         registered_layout=QVBoxLayout(self.registered_page)
         self.registered_mode=QComboBox()
-        self.registered_mode.addItem("List","list")
-        self.registered_mode.addItem("Graph","graph")
+        self.registered_mode.addItem(self.shell.ui("field.list"),"list")
+        self.registered_mode.addItem(self.shell.ui("field.graph"),"graph")
         registered_layout.addWidget(self.registered_mode)
         self.registered_list=QListWidget()
         from dd_viewer.frontend.app.registered_relation_graph import RegisteredRelationGraph
@@ -158,7 +159,7 @@ class HeroCodexPanel(QWidget):
         self.registered_detail.setReadOnly(True)
         self.registered_detail.hide()
         registered_layout.addWidget(self.registered_detail,1)
-        self.tabs.addTab(self.registered_page,"Registered relations")
+        self.tabs.addTab(self.registered_page,self.shell.ui("tab.registered_relations"))
         self.tabs.setTabVisible(self.tabs.indexOf(self.registered_page),False)
         self.registered_ref=None
         self.registered_lookup=None
@@ -170,7 +171,7 @@ class HeroCodexPanel(QWidget):
         background_layout.addWidget(self.registered_note)
         self.coverage=QPlainTextEdit()
         self.coverage.setReadOnly(True)
-        self.tabs.addTab(self.coverage,"Coverage / limitations")
+        self.tabs.addTab(self.coverage,self.shell.ui("tab.coverage_limitations"))
         layout.addWidget(self.tabs,1)
         self.load.clicked.connect(lambda:self.load_choices(None))
         self.next.clicked.connect(lambda:self.load_choices(self.page.next_cursor if self.page else None))
@@ -204,6 +205,22 @@ class HeroCodexPanel(QWidget):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
 
     def translate(self):
+        relabel_choice(self.source,None,self.shell.ui("field.all_sources"))
+        self.text_search.setPlaceholderText(self.shell.ui("hint.filter_observed_key_or_text"))
+        relabel_choice(self.related_category,None,self.shell.ui("field.all_types"))
+        self.related_search.setPlaceholderText(self.shell.ui("hint.filter_id_summary"))
+        relabel_choice(self.registered_mode,"list",self.shell.ui("field.list"))
+        relabel_choice(self.registered_mode,"graph",self.shell.ui("field.graph"))
+        relabel_choice(self.choices,None,self.shell.ui("field.select_exact_hero"))
+        relabel_choice(self.content_choices,None,self.shell.ui("field.select_exact_content_relation"))
+        self.tabs.setTabText(0,self.shell.ui("tab.hero_background"))
+        self.tabs.setTabText(1,self.shell.ui("tab.dialogue_journal_evidence"))
+        self.tabs.setTabText(2,self.shell.ui("tab.shared_mechanic_evidence"))
+        self.tabs.setTabText(3,self.shell.ui("tab.party_town_buildings"))
+        self.tabs.setTabText(4,self.shell.ui("tab.special_events"))
+        self.tabs.setTabText(5,self.shell.ui("tab.related_content_more"))
+        self.tabs.setTabText(6,self.shell.ui("tab.registered_relations"))
+        self.tabs.setTabText(7,self.shell.ui("tab.coverage_limitations"))
         if self.loaded_language is not None and self.loaded_language!=self.language():
             self.invalidate()
         self.search.setPlaceholderText(self.shell.ui("hint.hero_name_or_id"))
@@ -289,7 +306,7 @@ class HeroCodexPanel(QWidget):
         entry=selected.data(Qt.ItemDataRole.UserRole) if selected is not None else None
         self.related_open.setEnabled(related_ready and entry is not None and entry.ref is not None)
         self.related_close.setEnabled(self.task_id is None and not self.related_detail.isHidden())
-        self.note.setText("READ ONLY · candidates are not verified dialogue/story associations"+(" | "+self.message if self.message else ""))
+        self.note.setText(self.shell.ui("label.read_only_candidates_are_not_verified_dialogue_story_associations")+(" | "+self.message if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
@@ -379,7 +396,7 @@ class HeroCodexPanel(QWidget):
             item=QListWidgetItem(f"{entry.category} | {entry.data_id} | {entry.classification}")
             item.setData(Qt.ItemDataRole.UserRole,entry)
             self.related_list.addItem(item)
-        self.related_note.setText(f"{report.coverage} | {self.related_list.count()} shown / {len(report.entries)} evidence entries | Name: Data ID fallback")
+        self.related_note.setText(self.shell.ui("label.value_value_shown_value_evidence_entries_name_data_id_fallback").format(report_coverage=report.coverage,value_1=self.related_list.count(),report_entries_count=len(report.entries)))
         self.update_buttons()
 
     def show_related(self,item,*_):
@@ -443,15 +460,15 @@ class HeroCodexPanel(QWidget):
         if self.snapshot is None or self.stale:return
         service=self.shell.settings_service
         if service is None or not hasattr(service,"relation_lookup"):
-            self.registered_note.setText("Registered relation lookup unavailable")
+            self.registered_note.setText(self.shell.ui("label.registered_relation_lookup_unavailable"))
             return
         result=service.relation_lookup(self.snapshot.hero_ref)
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,RegisteredRelationLookup) or result.data.hero_ref!=self.snapshot.hero_ref:
-            self.registered_note.setText("Registered relation lookup failed")
+            self.registered_note.setText(self.shell.ui("error.registered_relation_lookup_failed"))
             return
         self.registered_lookup=result.data
         self.registered_graph.present(result.data)
-        self.registered_note.setText(f"Registered relation status: {result.data.status} | session only")
+        self.registered_note.setText(self.shell.ui("status.registered_relation_status_value_session_only").format(data_status=result.data.status))
         for entry in result.data.items:
             item=QListWidgetItem(f"{entry.record.draft.name} | {entry.record.draft.kind.value} | {entry.other_endpoint.data_id} | {entry.other_endpoint.source_id}")
             item.setData(Qt.ItemDataRole.UserRole,entry)
@@ -552,7 +569,7 @@ class HeroCodexPanel(QWidget):
             self.page=result.data
             self.choices.blockSignals(True)
             self.choices.clear()
-            self.choices.addItem("Select exact hero",None)
+            self.choices.addItem(self.shell.ui("field.select_exact_hero"),None)
             for row in self.page.items:
                 if row.record_ref is not None and not row.candidate.stale:
                     ref=row.record_ref
@@ -577,16 +594,16 @@ class HeroCodexPanel(QWidget):
         if self.snapshot is None or self.stale:return
         service=self.shell.settings_service
         if service is None or not hasattr(service,"comic_lookup"):
-            self.comic_note.setText("App comic lookup unavailable")
+            self.comic_note.setText(self.shell.ui("label.app_comic_lookup_unavailable"))
             return
         from dd_viewer.shared.models.comic_library import ComicLookup
         result=service.comic_lookup(self.snapshot.hero_ref)
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,ComicLookup) or result.data.hero_ref!=self.snapshot.hero_ref:
-            self.comic_note.setText("App comic lookup unavailable")
+            self.comic_note.setText(self.shell.ui("label.app_comic_lookup_unavailable"))
             return
         lookup=result.data
         # No candidate is presented as an official or viewable comic.
-        self.comic_note.setText(f"Background comic — {lookup.status} | staged candidates {len(lookup.candidates)} | images unavailable until provenance and format verification")
+        self.comic_note.setText(self.shell.ui("status.background_comic_value_staged_candidates_value_images_unavailable_unti").format(lookup_status=lookup.status,lookup_candidates_count=len(lookup.candidates)))
 
     def present(self):
         v=self.snapshot
@@ -613,7 +630,7 @@ class HeroCodexPanel(QWidget):
         content=[]
         self.content_choices.blockSignals(True)
         self.content_choices.clear()
-        self.content_choices.addItem("Select exact content / relation",None)
+        self.content_choices.addItem(self.shell.ui("field.select_exact_content_relation"),None)
         self.content_detail.clear()
         def link(ref):
             if ref is not None and not any(self.content_choices.itemData(i)==ref for i in range(self.content_choices.count())):
@@ -644,7 +661,7 @@ class HeroCodexPanel(QWidget):
         report=v.related_content
         self.related_category.blockSignals(True)
         self.related_category.clear()
-        self.related_category.addItem("All types",None)
+        self.related_category.addItem(self.shell.ui("field.all_types"),None)
         if report is not None:
             for kind in sorted(set(report.unsupported_categories)|{entry.category for entry in report.entries}):
                 self.related_category.addItem(kind,kind)
