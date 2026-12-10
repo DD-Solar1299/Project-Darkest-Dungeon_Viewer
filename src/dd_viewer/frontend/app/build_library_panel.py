@@ -107,6 +107,9 @@ class BuildLibraryPanel(QWidget):
         if self.records.count():self.records.setItemText(0,ui("field.select_saved_build"))
         self.render_recommendation()
         self.render_message()
+        self.show_record(self.selected())
+        if self.checked is not None and self.check_target is not None:
+            self.render_check(self.checked)
 
     def render_message(self):
         self.message.setText(self.panel.shell.ui(self._message_key)+(self.panel.shell.ui("label.session_only") if self._message_suffix else ""))
@@ -189,13 +192,14 @@ class BuildLibraryPanel(QWidget):
     def show_record(self,record):
         if record is None:self.details.clear();return
         d=record.draft
-        self.details.setPlainText(f"Session only | {record.storage_status} | {d.dependency_status}\n"
-            f"Build {record.build_id} | revision {record.revision} | input generation {d.selection.generation}\n"
-            f"Observed index revision {d.observed_index_revision} (must recheck)\n"
-            f"Virtual Resolve {d.selection.resolve_level} | direct {d.selection.direct_mode}\n"
+        ui=self.panel.shell.ui
+        self.details.setPlainText(ui("status.session_only_value_value").format(record_storage_status=record.storage_status,d_dependency_status=d.dependency_status)
+            +ui("field.build_value_revision_value_input_generation_value").format(record_build_id=record.build_id,record_revision=record.revision,selection_generation=d.selection.generation)
+            +ui("field.observed_index_revision_value_must_recheck").format(d_observed_index_revision=d.observed_index_revision)
+            +ui("label.virtual_resolve_value_direct_value").format(selection_resolve_level=d.selection.resolve_level,direct_mode=d.selection.direct_mode,selection_direct_mode=d.selection.direct_mode)
             +"\n".join(f"{r.entity_type} | {r.data_id} | {r.source_id} | {r.record_id} | r{r.record_revision}" for r in d.references)
-            +"\n"+"\n".join(f"UNRESOLVED {i.ref.data_id}: {i.reason}" for i in d.issues)
-            +"\nExecution BLOCKED; no calculated values stored.")
+            +"\n"+"\n".join(ui("label.unresolved_value_value").format(ref_data_id=i.ref.data_id,i_reason=i.reason) for i in d.issues)
+            +ui("status.execution_blocked_no_calculated_values_stored"))
 
     def update_buttons(self,*,valid,pending,ready):
         self.valid,self.pending,self.ready=valid,pending,ready
@@ -261,10 +265,14 @@ class BuildLibraryPanel(QWidget):
         self.check_target=record
         self.checked=check
         self.show_record(record)
-        self.details.appendPlainText("\nCurrent check r"+str(check.index_revision)+": "+
-            ("UNRESOLVED — all saved refs retained" if check.issues else "Exact refs observed; game rules still unverified"))
-        for issue in check.issues:self.details.appendPlainText(f"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}")
+        self.render_check(check)
         self.refresh_buttons()
+
+    def render_check(self,check):
+        ui=self.panel.shell.ui
+        self.details.appendPlainText(ui("label.current_check_r")+str(check.index_revision)+": "+
+            ui("label.unresolved_all_saved_refs_retained" if check.issues else "status.exact_refs_observed_game_rules_still_unverified"))
+        for issue in check.issues:self.details.appendPlainText(f"{issue.ref.entity_type} | {issue.ref.data_id} | {issue.ref.record_id}: {issue.reason}")
 
     def commit_partial(self):
         if not self.save_partial.isEnabled():return
