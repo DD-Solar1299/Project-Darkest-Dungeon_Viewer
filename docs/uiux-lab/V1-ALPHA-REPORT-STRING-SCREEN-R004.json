@@ -330,9 +330,9 @@
           "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "linked",
+            "reason": "Current header already uses catalog keys.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -350,9 +350,9 @@
           "source": "self.compare_table.setHorizontalHeaderLabels([self.shell.ui(\"field.category\"),self.shell.ui(\"field.field_ref\"),self.shell.ui(\"field.left\"),self.shell.ui(\"field.right\"),self.shell.ui(\"field.difference\")])",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "linked",
+            "reason": "Current header already uses catalog keys.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -400,9 +400,9 @@
           "source": "target.setPlainText((summary+\"\\n\\nOriginal file preview (bounded)\\n\" if summary else f\"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\\n\")+",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -883,9 +883,9 @@
           "source": "lines=[row.key,row.association,row.category,row.trigger_status,f\"{row.value.status.value} | language {row.value.language} | fallback {row.value.fallback_step}\"]",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -893,9 +893,9 @@
           "source": "lines.append(f\"Declared .{claim.field} {claim.raw} | {claim.origin_ref.record_id} | {claim.file_ref.path}:{claim.line} | SHA-256 {claim.file_ref.fingerprint.digest}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -903,9 +903,9 @@
           "source": "lines.extend((f\"{entry.file_ref.path}:{entry.span} | occurrence {entry.occurrence} | SHA-256 {entry.fingerprint.digest}\",entry.text))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         }
       ]
@@ -1619,9 +1619,9 @@
           "source": "self.pack_info.setPlainText(\"Pack preparation unavailable: current context mismatch\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1639,9 +1639,9 @@
           "source": "lines=[f\"Pack name | {pack.name.status}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1649,9 +1649,9 @@
           "source": "lines.append(f\"Hero {draft.hero_ref.data_id} | {draft.hero_ref.source_id} | {draft.hero_ref.record_id} | selected {len(draft.review.selected)} | considered {len(draft.review.considered)} | enabled FX requests {len(draft.inputs.fx_selection.enabled)}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1659,9 +1659,9 @@
           "source": "lines.append(f\"Skin {row.candidate.relative_folder} | requested {row.requested_slot or 'UNKNOWN'} | locally checked {row.checked_slot or 'UNKNOWN'} | {row.review_status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1669,9 +1669,9 @@
           "source": "if len(draft.candidates)>200:lines.append(\"Additional candidates retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1679,9 +1679,9 @@
           "source": "lines.append(f\"Source {source.source.source_id} | {source.source.source_type.value} | Mod ID {source.source.mod_id or 'UNKNOWN'} | {source.dependency_status} | {' / '.join(source.uses)}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1689,9 +1689,9 @@
           "source": "if len(pack.sources)>200:lines.append(\"Additional sources retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1699,9 +1699,9 @@
           "source": "lines.append(f\"Observed claim | {row.scope} | {row.resource.role} | {row.source.source_id} | {row.resource.ref.path} -> {row.path or 'UNKNOWN'} | {row.status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1709,9 +1709,9 @@
           "source": "if len(pack.claims)>200:lines.append(\"Additional claims retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1719,9 +1719,9 @@
           "source": "lines.extend((\"\",f\"File operation review | {file_plan.status} | {len(file_plan.rows)} observations\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1729,9 +1729,9 @@
           "source": "lines.append(f\"File decision | {row.claim.observation.resource.ref.path} | {row.decision} | {row.status} | {row.reason}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1739,9 +1739,9 @@
           "source": "if len(file_plan.rows)>200:lines.append(\"Additional file decisions retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1749,9 +1749,9 @@
           "source": "lines.append(\"Required resource coverage | supplied targets only; final required set UNVERIFIED\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1759,9 +1759,9 @@
           "source": "lines.append(f\"Required coverage | {row.hero_id} | {row.target.file.path} | {row.status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1769,9 +1769,9 @@
           "source": "if len(file_plan.required_coverage)>200:lines.append(\"Additional required coverage retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1779,9 +1779,9 @@
           "source": "lines.append(f\"Validation detail | {hero.draft.hero_ref.data_id} | independent A14 NOT_RUN\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1789,9 +1789,9 @@
           "source": "lines.append(f\"Validation finding | {finding.severity} | {finding.code} | {path}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1799,9 +1799,9 @@
           "source": "if len(hero.integrity.findings)>200:lines.append(\"Additional validation findings retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1809,9 +1809,9 @@
           "source": "lines.append(f\"Destination collision | {collision.status} | {' / '.join(collision.paths)}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "raw",
-            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1819,9 +1819,9 @@
           "source": "if len(hero.integrity.request.destinations.collisions)>200:lines.append(\"Additional destination collisions retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1829,9 +1829,9 @@
           "source": "lines.append(f\"Cross-hero collision | {conflict.code} | {conflict.path}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "raw",
-            "reason": "Candidate predominantly contains exact IDs, paths, raw user/game values, acronyms, machine states or evidence; preserve values. Any incidental human-readable decoration and indirect generation require separate checking.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1839,9 +1839,9 @@
           "source": "if len(pack.cross_hero_conflicts)>200:lines.append(\"Additional cross-hero collisions retained\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1849,9 +1849,9 @@
           "source": "lines.append(f\"Metadata generation | {metadata.status}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1869,9 +1869,9 @@
           "source": "lines.append(\"Reference output formats (not materialized): \"+\", \".join(pack.reference_formats))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1879,9 +1879,9 @@
           "source": "lines.extend((\"\",f\"Artifact review preview | {artifacts.status}\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -1899,9 +1899,9 @@
           "source": "if p.image is not None and p.image.dimensions:lines.append(f\"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "raw",
+            "reason": "Exact technical identifiers, raw evidence or PNG dimensions; preserve.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2136,9 +2136,9 @@
           "source": "raw.setPlainText(declaration_text(result.data)+\"\\n\\nOriginal file preview (bounded)\\n\"+\"\\n\".join(f\"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\\n{x.text if x.text is not None else 'UNAVAILABLE'}\" for x in result.data.raw_files))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "generation",
+            "reason": "Generation-time translated template linked; retained detail refresh not fully verified.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2572,9 +2572,9 @@
           "source": "self.summary.setText(t(f\"프로그램 {self.version} · 게임 버전 미확인\\n{source}\\n모드/Workspace 완료 집계 미확인\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         }
       ]
@@ -2858,9 +2858,9 @@
           "source": "lines=[\"READ ONLY · observed declarations, not applied effects\",",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2878,9 +2878,9 @@
           "source": "lines.append(f\"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2888,9 +2888,9 @@
           "source": "lines.append(f\"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2898,9 +2898,9 @@
           "source": "lines.append(\"Value form: \"+record.value_form+\" (JSON values are not original number spellings)\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2918,9 +2918,9 @@
           "source": "lines.append(\"Buff relations: \"+description.buff_coverage)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2928,9 +2928,9 @@
           "source": "lines.append(f\"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2938,9 +2938,9 @@
           "source": "elif link.relation.other_ref is not None:lines.append(\"Target declaration: UNAVAILABLE\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2965,9 +2965,9 @@
           "source": "self.projects.setAccessibleName(self.t(\"대상 Workspace 초안\",\"Target Workspace draft\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2975,9 +2975,9 @@
           "source": "self.sources.setAccessibleName(self.t(\"등록 출처의 인덱스 텍스트 파일\",\"Indexed text files from registered sources\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2985,9 +2985,9 @@
           "source": "self.projects.addItem(self.t(\"새 미등록 초안\",\"New unregistered draft\"),None)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -2995,9 +2995,9 @@
           "source": "self.projects.addItem(f\"{d.workspace_id} | Draft {d.generation} | DIRTY | {len(d.files)} files\",(d.workspace_id,d.generation))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3005,9 +3005,9 @@
           "source": "lines.append(f\"{d.workspace_id} | editor opened — cancel edit preview before append\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3015,9 +3015,9 @@
           "source": "lines.append(f\"UNREGISTERED DRAFT {d.workspace_id} / generation {d.generation}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3025,9 +3025,9 @@
           "source": "lines.extend(f\"  {f.path} ← \"+(f\"{f.source.source_type.value}/{f.source.source_id}/{f.source_path}\" if f.source else \"Internal configuration\")+f\" [{f.fingerprint.digest}]\" for f in d.files)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3035,9 +3035,9 @@
           "source": "lines.append(f\"REGISTERED {ref.workspace_id} / revision {ref.revision}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3045,9 +3045,9 @@
           "source": "item=QListWidgetItem(f\"{source.source.source_type.value} | {source.source.source_id} | {source.path} | {source.size} bytes\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3078,9 +3078,9 @@
           "source": "self.save_button = QPushButton(\"Save / 저장\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3088,9 +3088,9 @@
           "source": "self.export_button = QPushButton(\"Export / 내보내기\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3098,9 +3098,9 @@
           "source": "self.restore_button = QPushButton(\"Restore / 복구\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3108,9 +3108,9 @@
           "source": "button.setToolTip(\"A01 / physical safety not verified\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3118,9 +3118,9 @@
           "source": "self.summary.setText(\"Workspace: NOT_RUN | READ ONLY\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3128,9 +3128,9 @@
           "source": "self.summary.setText(f\"Workspace {state.workspace_id} | Revision {base} | Draft {state.generation}\\n\"",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3138,9 +3138,9 @@
           "source": "lines.append(\"Change preview (approval must be rechecked)\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3148,9 +3148,9 @@
           "source": "lines.extend(f\"{c.operation.value} {c.path}: {c.before_size} → {c.after_size} bytes\" for c in state.preview.changes)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3158,9 +3158,9 @@
           "source": "lines.append(\"Validation: NOT_RUN\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3168,9 +3168,9 @@
           "source": "lines.append(\"Validation: STALE (historical only)\" if state.validation_stale else \"Validation: candidate report\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3178,9 +3178,9 @@
           "source": "lines.append(f\"Generation: {report.context.draft_generation} | Index revision: {report.context.index_revision}\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3188,9 +3188,9 @@
           "source": "lines.append(f\"{row.verification.value} | {row.spec.policy.value} | {row.spec.rule_id} | \"",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "raw",
+            "reason": "Exact technical identifiers, raw evidence or PNG dimensions; preserve.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         }
       ]
@@ -3205,9 +3205,9 @@
           "source": "self.input.setPlaceholderText(self.t(\"정확한 토큰 원문 (JSON 문자열은 따옴표 포함)\",\"Exact raw token (JSON strings include quotes)\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3215,9 +3215,9 @@
           "source": "self.targets.setAccessibleName(self.t(\"프로젝트 복사 파일\",\"Project copied file\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3225,9 +3225,9 @@
           "source": "self.tokens.setAccessibleName(self.t(\"편집 가능한 값 토큰\",\"Editable value token\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3235,9 +3235,9 @@
           "source": "self.targets.addItem(self.t(\"프로젝트 파일 선택\",\"Select project file\"),None)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Human-readable or mixed/indirect candidate; inspect context, map key, and check retained display behavior.",
-            "review_revision": "1738877a191f262738f46b56fbd1dd36821c3b19"
+            "state": "fixed",
+            "reason": "Current code connects this candidate to translated vocabulary/retained report; latest CI pending. Related unlisted lines and runtime paths may still need review.",
+            "review_revision": "ddede736e503de3f428f40a4866348069d9447f1"
           }
         },
         {
@@ -3309,25 +3309,26 @@
   "candidates": 304,
   "unclassified": 288,
   "review": {
-    "revision": "1738877a191f262738f46b56fbd1dd36821c3b19",
+    "revision": "ddede736e503de3f428f40a4866348069d9447f1",
     "method": "Manual line-level preliminary disposition against the R004 captured source and relevant current generators/translate methods; not a complete AST traversal, all paths runtime coverage, or per-string translation acceptance. raw classification preserves original evidence; mixed decoration/indirect producers may still require analysis. Pending and generation are actionable; fixed requires current CI.",
     "counts": {
-      "linked": 55,
+      "linked": 57,
       "raw": 71,
-      "fixed": 38,
-      "pending": 127,
-      "generation": 8,
+      "fixed": 95,
+      "pending": 63,
+      "generation": 13,
       "sink": 5
     },
     "initial_unclassified_counts": {
       "linked": 43,
       "raw": 71,
-      "fixed": 38,
-      "pending": 123,
-      "generation": 8,
+      "fixed": 95,
+      "pending": 61,
+      "generation": 13,
       "sink": 5
     },
-    "remaining_actionable": 140,
-    "ci": "CI186 458 pass/2 fail; CI187 459 pass/1 fail; latest implementation CI pending"
+    "remaining_actionable": 81,
+    "ci": "CI190 SUCCESS 460 PASS (37.16s). New report changes and targeted tests await latest CI.",
+    "limitations": "Historical lexical inventory of 057f2b1, not a new complete static/runtime screen. Some mixed lines are raw plus UI text; classification is provisional. Declaration helper and retained common inspector, pack and Workspace reports connected, but specialist detail refresh, skin merge plan, configuration and resource reports, indirect producers, semantic/UI visual review remain."
   }
 }
