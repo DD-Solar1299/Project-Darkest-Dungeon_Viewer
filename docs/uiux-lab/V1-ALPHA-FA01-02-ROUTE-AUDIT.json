@@ -303,6 +303,28 @@
               "excerpt": "| IMP-001 | P1-TV-WRITE, P1-TV-PATH | V1_PLAN | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_GROUP_LINK",
+            "source": {
+              "page": "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2",
+              "row": "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "role": "GROUP_ONLY_NO_INDIVIDUAL_STAGE_ASSIGNMENT"
+            },
+            "ac": {
+              "ref": "AC-GROUP-IMP-FLOW",
+              "file": "docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md",
+              "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+              "additional": "IMP-001~005 grouped AC in PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md L39; COM-AC06; no new individual ID"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-WRITE",
+                "P1-TV-PATH"
+              ],
+              "design": "D05/D06 and PLAN06; isolated User Custom acquisition then Workspace Copy; successful registration/physical write not assumed"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -337,6 +359,28 @@
               "excerpt": "| IMP-002 | P1-TV-WRITE, P1-TV-PATH | V1_PLAN | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_GROUP_LINK",
+            "source": {
+              "page": "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2",
+              "row": "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "role": "GROUP_ONLY_NO_INDIVIDUAL_STAGE_ASSIGNMENT"
+            },
+            "ac": {
+              "ref": "AC-GROUP-IMP-FLOW",
+              "file": "docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md",
+              "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+              "additional": "IMP-001~005 grouped AC in PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md L39; COM-AC06; no new individual ID"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-WRITE",
+                "P1-TV-PATH"
+              ],
+              "design": "D05/D06 and PLAN06; isolated User Custom acquisition then Workspace Copy; successful registration/physical write not assumed"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -366,6 +410,28 @@
               "excerpt": "| IMP-003 | P1-TV-WRITE, P1-TV-PATH | V1_PLAN | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_GROUP_LINK",
+            "source": {
+              "page": "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2",
+              "row": "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "role": "GROUP_ONLY_NO_INDIVIDUAL_STAGE_ASSIGNMENT"
+            },
+            "ac": {
+              "ref": "AC-GROUP-IMP-FLOW",
+              "file": "docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md",
+              "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+              "additional": "IMP-001~005 grouped AC in PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md L39; COM-AC06; no new individual ID"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-WRITE",
+                "P1-TV-PATH"
+              ],
+              "design": "D05/D06 and PLAN06; isolated User Custom acquisition then Workspace Copy; successful registration/physical write not assumed"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -395,6 +461,28 @@
               "excerpt": "| IMP-004 | P1-TV-WRITE, P1-TV-PATH | V1_PLAN | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_GROUP_LINK",
+            "source": {
+              "page": "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2",
+              "row": "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "role": "GROUP_ONLY_NO_INDIVIDUAL_STAGE_ASSIGNMENT"
+            },
+            "ac": {
+              "ref": "AC-GROUP-IMP-FLOW",
+              "file": "docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md",
+              "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+              "additional": "IMP-001~005 grouped AC in PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md L39; COM-AC06; no new individual ID"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-WRITE",
+                "P1-TV-PATH"
+              ],
+              "design": "D05/D06 and PLAN06; isolated User Custom acquisition then Workspace Copy; successful registration/physical write not assumed"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -424,6 +512,28 @@
               "excerpt": "| IMP-005 | P1-TV-WRITE, P1-TV-PATH | V1_PLAN | [EDIT](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2): - IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동. |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_GROUP_LINK",
+            "source": {
+              "page": "https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2",
+              "row": "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "role": "GROUP_ONLY_NO_INDIVIDUAL_STAGE_ASSIGNMENT"
+            },
+            "ac": {
+              "ref": "AC-GROUP-IMP-FLOW",
+              "file": "docs/architecture/PLAN-01-GROUPED-SEVEN-AC.md",
+              "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+              "additional": "IMP-001~005 grouped AC in PLAN-01-RESIDUAL-WORKSPACE-MCP-AC.md L39; COM-AC06; no new individual ID"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-WRITE",
+                "P1-TV-PATH"
+              ],
+              "design": "D05/D06 and PLAN06; isolated User Custom acquisition then Workspace Copy; successful registration/physical write not assumed"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -1014,6 +1124,61 @@
           "anchor_crosscheck": {
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_LEGACY_TRACKING_SET",
+            "source": {
+              "historical": "https://app.notion.com/p/40fc68f5db4c81b682c8f0b55012fd0d",
+              "current": "https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926",
+              "revision_pin": {
+                "commit": "57411a87890df607212f2b7db2d0a0a5c2c7abec",
+                "file": "docs/architecture/INV-FIX-21_V1_E03-1_Hero_Viewer_Approved_Clause_Pins.json",
+                "record": {
+                  "id": "REQ-HERO-020",
+                  "source": {
+                    "file": "INV-FIX-15_V1_V2_E03_Direct_Source_Revision_Evidence.json",
+                    "commit": "2df45291be84bacd459c8c1fc263c5805b65dd4d",
+                    "blob": "27f9478d5d8c99fa698eba0a531aa67a1fbc2a28",
+                    "pointer": "/sources/4/records/6"
+                  },
+                  "source_document_version": "historical Phase 1 (no explicit version)",
+                  "source_document_status": "HISTORICAL_CONFIRMED_PHASE1",
+                  "product_version": "V1",
+                  "formal_revision": "R001",
+                  "priority": "P0_PHASE1_GROUP_POLICY_RETAINED",
+                  "kind": "HISTORICAL_PHASE1_CLAUSE",
+                  "execution": "NOT_RUN"
+                }
+              },
+              "role": "HISTORICAL_PHASE1_CLAUSE_R001_NOT_808_LEAF"
+            },
+            "design": {
+              "page": "https://app.notion.com/p/418c68f5db4c8190b777d2c58e739f6b",
+              "component": "기본 상세 Basic/Source/Raw/Localization/User Changes/Related; RO"
+            },
+            "ac": {
+              "legacy_anchor": {
+                "commit": "77cd3048e7cd77cf22e1633544d97a18d6489515",
+                "file": "docs/architecture/PLAN-01-LEGACY-VIEWER-33-CLAUSES.md",
+                "line": 15
+              },
+              "ref": "legacy condition REQ-HERO-020 (REQ, not independent AC); HV-NFR-002/007 (NFR, not AC)",
+              "supporting_existing_ac": [
+                "HV-AC-005~011",
+                "HV-AC-018~020",
+                "HV-AC-032~034",
+                "HV-AC-035~036"
+              ],
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "condition": "Inspect all nine field groups and six current detail tabs with present/absent evidence and exact source identity. Existing related AC are supporting, not an invented new AC or proof of full coverage."
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-GAME"
+              ],
+              "related": "Existing relevant source/resource/localization/runtime gates remain; actual rules unverified"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -1134,6 +1299,32 @@
               "excerpt": "| HV-PARTY-001 | P1-TV-GAME, P1-TV-LOC2 | V1_PLAN | [VIEWER](https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926):  /  HV-PARTY-001  /  확장  /  원본 규칙 일치 시 파티 이름 표시  /  기존  /  |"
             },
             "tv": "EXACT_GATE_TOKEN_MATCH"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_EXISTING_EXACT_AC",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926",
+              "revision": "R001",
+              "condition": "원본 규칙 일치 시 파티 이름 표시"
+            },
+            "design": {
+              "page": "https://app.notion.com/p/418c68f5db4c8190b777d2c58e739f6b",
+              "component": "PartyName"
+            },
+            "ac": {
+              "ref": "HV-AC-027",
+              "page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "row": "| HV-AC-027 | 실제 파티 이름 규칙·배치/순서/중복 대조, 일치 이름·불일치 없음·미확인 별도. |"
+            },
+            "tv": {
+              "refs": [
+                "P1-TV-GAME",
+                "P1-TV-LOC2",
+                "HV-TECH-007"
+              ],
+              "preserve": "Actual party matching rules unverified; no invented party name"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2606,6 +2797,39 @@
               "excerpt": "| HS-11-01 | 검색 / 영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-01 | 검색 | 영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 14,
+                "excerpt": "| HS-11-01 | 검색 / 영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명 | HS-AC-04 | 각 검색 필드별 일치 표본 | 해당 후보 반환 | 불일치 빈 결과 | Workshop ID 문자열 유지 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 16,
+                "excerpt": "| HS-11-01 | 검색 / 영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2634,6 +2858,39 @@
               "excerpt": "| HS-11-02 | 정렬 / 이름, 영웅, 출처, 원본 슬롯, 호환성 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-05 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-02 | 정렬 | 이름, 영웅, 출처, 원본 슬롯, 호환성 |"
+            },
+            "ac": {
+              "ref": "HS-AC-05",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 15,
+                "excerpt": "| HS-11-02 | 정렬 / 이름, 영웅, 출처, 원본 슬롯, 호환성 | HS-AC-05 | 각 정렬 키 전환 | 키별 순서 반영 | 선택 소실 금지 | 동률 순서 정책 미확정 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 17,
+                "excerpt": "| HS-11-02 | 정렬 / 이름, 영웅, 출처, 원본 슬롯, 호환성 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-05 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2662,6 +2919,39 @@
               "excerpt": "| HS-11-03 | 영웅 필터 / 전체·특정 영웅 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-03 | 영웅 필터 | 전체·특정 영웅 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 16,
+                "excerpt": "| HS-11-03 | 영웅 필터 / 전체·특정 영웅 | HS-AC-04 | 영웅 A 필터 | A만 표시 | B 혼입 금지 | 전체 복귀 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 18,
+                "excerpt": "| HS-11-03 | 영웅 필터 / 전체·특정 영웅 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2690,6 +2980,39 @@
               "excerpt": "| HS-11-04 | 출처 필터 / 데이터 소스 및 모드 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-04 | 출처 필터 | 데이터 소스 및 모드 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 17,
+                "excerpt": "| HS-11-04 | 출처 필터 / 데이터 소스 및 모드 | HS-AC-04 | 모드 B 필터 | B만 표시 | 다른 출처 혼입 금지 | 복수 출처 동일 ID | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 19,
+                "excerpt": "| HS-11-04 | 출처 필터 / 데이터 소스 및 모드 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2718,6 +3041,39 @@
               "excerpt": "| HS-11-05 | 호환성 필터 / 호환성 분류별 조회 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-05 | 호환성 필터 | 호환성 분류별 조회 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 18,
+                "excerpt": "| HS-11-05 | 호환성 필터 / 호환성 분류별 조회 | HS-AC-04 | 호환 분류 필터 | 해당 분류만 표시 | UNKNOWN 정상 혼입 금지 | 분류 체계 확인 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 20,
+                "excerpt": "| HS-11-05 | 호환성 필터 / 호환성 분류별 조회 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2746,6 +3102,39 @@
               "excerpt": "| HS-11-06 | 선택 필터 / 전체·선택·미선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-06 | 선택 필터 | 전체·선택·미선택 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 19,
+                "excerpt": "| HS-11-06 | 선택 필터 / 전체·선택·미선택 | HS-AC-04 | 선택/미선택 필터 | 각 상태 일치 | 필터로 선택 변경 금지 | 전체 복귀 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 21,
+                "excerpt": "| HS-11-06 | 선택 필터 / 전체·선택·미선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2774,6 +3163,39 @@
               "excerpt": "| HS-11-07 | 오류 필터 / 정상·경고·오류·미확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-07 | 오류 필터 | 정상·경고·오류·미확인 |"
+            },
+            "ac": {
+              "ref": "HS-AC-04",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 20,
+                "excerpt": "| HS-11-07 | 오류 필터 / 정상·경고·오류·미확인 | HS-AC-04 | 오류 상태별 필터 | 해당 상태 표시 | 미확인 정상 혼입 금지 | 복수 상태 정책 확인 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 22,
+                "excerpt": "| HS-11-07 | 오류 필터 / 정상·경고·오류·미확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-04 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2802,6 +3224,39 @@
               "excerpt": "| HS-11-08 | 조건 초기화 / 검색·필터 초기화 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-004 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-08 | 조건 초기화 | 검색·필터 초기화 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-004",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 166,
+                "excerpt": "| HS-11-08 | 조건 초기화 / 검색·필터 초기화 | NEW HS-AC-CAND-004 | 검색과 필터 적용 후 초기화 | 조건 초기화 | 선택까지 삭제 금지 | 빈 결과에서도 초기화 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 168,
+                "excerpt": "| HS-11-08 | 조건 초기화 / 검색·필터 초기화 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-004 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2830,6 +3285,39 @@
               "excerpt": "| HS-11-09 | 결과 수 / 전체·검색 결과·선택 수 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-005 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-09 | 결과 수 | 전체·검색 결과·선택 수 표시 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-005",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 167,
+                "excerpt": "| HS-11-09 | 결과 수 / 전체·검색 결과·선택 수 표시 | NEW HS-AC-CAND-005 | 전체 5, 결과 2, 선택 3 | 각 수 구분 | 숨은 선택 누락 금지 | 0건 표시 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 169,
+                "excerpt": "| HS-11-09 | 결과 수 / 전체·검색 결과·선택 수 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-005 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-01 검색; HS-11-02 정렬; HS-11-03 영웅 필터; HS-11-04 출처 필터; HS-11-05 호환성 필터; HS-11-06 선택 필터; HS-11-07 오류 필터; HS-11-08 조건 초기화; HS-11-09 결과 수 | 검색/정렬/필터/수 | 04,05 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2858,6 +3346,39 @@
               "excerpt": "| HS-11-10 | 개별 선택 / 스킨 병합 대상 포함·제외 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-006 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-10 | 개별 선택 | 스킨 병합 대상 포함·제외 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-006",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 168,
+                "excerpt": "| HS-11-10 | 개별 선택 / 스킨 병합 대상 포함·제외 | NEW HS-AC-CAND-006 | 후보 포함 후 제외 | 선택 상태 반영 | 없는 후보 선택 금지 | 동일 팔레트 별도 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 170,
+                "excerpt": "| HS-11-10 | 개별 선택 / 스킨 병합 대상 포함·제외 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-006 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-10 개별 선택; HS-11-11 다중 선택; HS-11-12 일괄 선택; HS-11-13 선택 해제; HS-11-14 선택 유지 | 선택 및 유지 | 05,06 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2886,6 +3407,39 @@
               "excerpt": "| HS-11-11 | 다중 선택 / 복수 스킨 선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-007 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-11 | 다중 선택 | 복수 스킨 선택 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-007",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 169,
+                "excerpt": "| HS-11-11 | 다중 선택 / 복수 스킨 선택 | NEW HS-AC-CAND-007 | 두 후보 선택 | 두 선택 유지 | 한 후보로 덮어쓰기 금지 | 복수 출처 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 171,
+                "excerpt": "| HS-11-11 | 다중 선택 / 복수 스킨 선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-007 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-10 개별 선택; HS-11-11 다중 선택; HS-11-12 일괄 선택; HS-11-13 선택 해제; HS-11-14 선택 유지 | 선택 및 유지 | 05,06 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2914,6 +3468,39 @@
               "excerpt": "| HS-11-12 | 일괄 선택 / 현재 검색·필터 결과 전체 선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-008 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-12 | 일괄 선택 | 현재 검색·필터 결과 전체 선택 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-008",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 170,
+                "excerpt": "| HS-11-12 | 일괄 선택 / 현재 검색·필터 결과 전체 선택 | NEW HS-AC-CAND-008 | 필터 결과 2개 일괄 선택 | 두 결과 포함 | 숨은 미선택 후보 추가 금지 | 기존 숨은 선택 유지 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 172,
+                "excerpt": "| HS-11-12 | 일괄 선택 / 현재 검색·필터 결과 전체 선택 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-008 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-10 개별 선택; HS-11-11 다중 선택; HS-11-12 일괄 선택; HS-11-13 선택 해제; HS-11-14 선택 유지 | 선택 및 유지 | 05,06 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2942,6 +3529,39 @@
               "excerpt": "| HS-11-13 | 선택 해제 / 개별·일괄 선택 해제 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-009 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-13 | 선택 해제 | 개별·일괄 선택 해제 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-009",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 171,
+                "excerpt": "| HS-11-13 | 선택 해제 / 개별·일괄 선택 해제 | NEW HS-AC-CAND-009 | 개별 및 일괄 해제 | 대상 선택 해제 | 다른 범위 임의 해제 금지 | 일괄 범위 정책 확인 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 173,
+                "excerpt": "| HS-11-13 | 선택 해제 / 개별·일괄 선택 해제 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-009 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-10 개별 선택; HS-11-11 다중 선택; HS-11-12 일괄 선택; HS-11-13 선택 해제; HS-11-14 선택 유지 | 선택 및 유지 | 05,06 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2970,6 +3590,39 @@
               "excerpt": "| HS-11-14 | 선택 유지 / 검색·필터·정렬 변경 시 선택 상태 유지 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-05 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-14 | 선택 유지 | 검색·필터·정렬 변경 시 선택 상태 유지 |"
+            },
+            "ac": {
+              "ref": "HS-AC-05",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 21,
+                "excerpt": "| HS-11-14 | 선택 유지 / 검색·필터·정렬 변경 시 선택 상태 유지 | HS-AC-05 | 선택 후 검색·정렬 변경 | 선택 유지 | 숨은 선택 삭제 금지 | 삭제 후보 재검증 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 23,
+                "excerpt": "| HS-11-14 | 선택 유지 / 검색·필터·정렬 변경 시 선택 상태 유지 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-05 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-10 개별 선택; HS-11-11 다중 선택; HS-11-12 일괄 선택; HS-11-13 선택 해제; HS-11-14 선택 유지 | 선택 및 유지 | 05,06 | 05,08 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -2998,6 +3651,39 @@
               "excerpt": "| HS-11-15 | 상세 정보 / 선택한 스킨의 정보 및 리소스 확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-06 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-11-15 | 상세 정보 | 선택한 스킨의 정보 및 리소스 확인 |"
+            },
+            "ac": {
+              "ref": "HS-AC-06",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 22,
+                "excerpt": "| HS-11-15 | 상세 정보 / 선택한 스킨의 정보 및 리소스 확인 | HS-AC-06 | 후보 상세 열기 | 해당 정보·리소스 표시 | 다른 후보 정보 금지 | 미선택 후보 조회 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 24,
+                "excerpt": "| HS-11-15 | 상세 정보 / 선택한 스킨의 정보 및 리소스 확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-06 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-11-15 상세 정보; HS-11-16 경로 열기; HS-11-17 미리보기 연동 | 상세/경로/Preview | 06,10,11,22 | 03,07,09\\~12 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -3334,6 +4020,39 @@
               "excerpt": "| HS-03-01 | Portrait / 선택한 스킨의 실제 초상화 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-11 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-01 | Portrait | 선택한 스킨의 실제 초상화 표시 |"
+            },
+            "ac": {
+              "ref": "HS-AC-11",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 29,
+                "excerpt": "| HS-03-01 | Portrait / 선택한 스킨의 실제 초상화 표시 | HS-AC-11 | 후보별 Portrait 조회 | 해당 초상화 표시 | 누락 시 다른 초상화 오인 금지 | 대체 표시 정책 확인 | HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 31,
+                "excerpt": "| HS-03-01 | Portrait / 선택한 스킨의 실제 초상화 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-11 |"
+              },
+              "section_gate_history": "HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-01 Portrait; HS-03-02 기본 이미지; HS-03-03 이미지 선택; HS-03-04 원본 Texture; HS-03-05 스킨 변경; HS-03-06 리소스 정보 | 이미지/Texture/정보 | 11,19,20,23 | 10,13,18 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -3362,6 +4081,39 @@
               "excerpt": "| HS-03-02 | 기본 이미지 / 실제 스킨의 기본 이미지 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-11 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-02 | 기본 이미지 | 실제 스킨의 기본 이미지 표시 |"
+            },
+            "ac": {
+              "ref": "HS-AC-11",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 30,
+                "excerpt": "| HS-03-02 | 기본 이미지 / 실제 스킨의 기본 이미지 표시 | HS-AC-11 | 후보 기본 이미지 조회 | 실제 기본 이미지 표시 | 손상 이미지 오류 | 기본 규칙 미확인 | HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 32,
+                "excerpt": "| HS-03-02 | 기본 이미지 / 실제 스킨의 기본 이미지 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-11 |"
+              },
+              "section_gate_history": "HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-01 Portrait; HS-03-02 기본 이미지; HS-03-03 이미지 선택; HS-03-04 원본 Texture; HS-03-05 스킨 변경; HS-03-06 리소스 정보 | 이미지/Texture/정보 | 11,19,20,23 | 10,13,18 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -3390,6 +4142,39 @@
               "excerpt": "| HS-03-03 | 이미지 선택 / 스킨에 존재하는 이미지 목록 및 개별 조회 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-015 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-03 | 이미지 선택 | 스킨에 존재하는 이미지 목록 및 개별 조회 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-015",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 177,
+                "excerpt": "| HS-03-03 | 이미지 선택 / 스킨에 존재하는 이미지 목록 및 개별 조회 | NEW HS-AC-CAND-015 | 이미지 두 개 선택 전환 | 선택 이미지 표시 | 삭제 이미지 오류 | 동명 출처 분리 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 179,
+                "excerpt": "| HS-03-03 | 이미지 선택 / 스킨에 존재하는 이미지 목록 및 개별 조회 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-015 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-01 Portrait; HS-03-02 기본 이미지; HS-03-03 이미지 선택; HS-03-04 원본 Texture; HS-03-05 스킨 변경; HS-03-06 리소스 정보 | 이미지/Texture/정보 | 11,19,20,23 | 10,13,18 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -3474,6 +4259,39 @@
               "excerpt": "| HS-03-06 | 리소스 정보 / 이미지 출처, 파일명, 경로 확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-017 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-06 | 리소스 정보 | 이미지 출처, 파일명, 경로 확인 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-017",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 179,
+                "excerpt": "| HS-03-06 | 리소스 정보 / 이미지 출처, 파일명, 경로 확인 | NEW HS-AC-CAND-017 | 동명 이미지 두 출처 | 파일명·경로·출처 표시 | 잘못된 출처 금지 | 누락 경로 표시 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 181,
+                "excerpt": "| HS-03-06 | 리소스 정보 / 이미지 출처, 파일명, 경로 확인 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-017 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-01 Portrait; HS-03-02 기본 이미지; HS-03-03 이미지 선택; HS-03-04 원본 Texture; HS-03-05 스킨 변경; HS-03-06 리소스 정보 | 이미지/Texture/정보 | 11,19,20,23 | 10,13,18 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4286,6 +5104,39 @@
               "excerpt": "| HS-03-35 | Zoom / 확대·축소 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-35 | Zoom | 확대·축소 |"
+            },
+            "ac": {
+              "ref": "HS-AC-17",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 54,
+                "excerpt": "| HS-03-35 | Zoom / 확대·축소 | HS-AC-17 | 확대·축소 입력 | 화면 배율 변경 | 리소스 수정 금지 | 한계값 확인 | HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 56,
+                "excerpt": "| HS-03-35 | Zoom / 확대·축소 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
+              },
+              "section_gate_history": "HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4314,6 +5165,39 @@
               "excerpt": "| HS-03-36 | Pan / 미리보기 화면 이동 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-36 | Pan | 미리보기 화면 이동 |"
+            },
+            "ac": {
+              "ref": "HS-AC-17",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 55,
+                "excerpt": "| HS-03-36 | Pan / 미리보기 화면 이동 | HS-AC-17 | Pan 입력 | 화면 위치 변경 | 스킨 배정 변경 금지 | 빈 화면 | HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 57,
+                "excerpt": "| HS-03-36 | Pan / 미리보기 화면 이동 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
+              },
+              "section_gate_history": "HS-TV-10, HS-TV-12, HS-TV-15, HS-TV-16, HS-TV-17, HS-TV-18, HS-TV-19, HS-TV-20",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4426,6 +5310,39 @@
               "excerpt": "| HS-03-40 | Background / 미리보기 배경 변경 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-025 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-40 | Background | 미리보기 배경 변경 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-025",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 187,
+                "excerpt": "| HS-03-40 | Background / 미리보기 배경 변경 | NEW HS-AC-CAND-025 | 배경 변경 | 배경만 변경 | 리소스 재배정 금지 | 기본 배경 복귀 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 189,
+                "excerpt": "| HS-03-40 | Background / 미리보기 배경 변경 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-025 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4454,6 +5371,39 @@
               "excerpt": "| HS-03-41 | View Reset / 확대·이동 등 화면 상태 초기화 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-026 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-41 | View Reset | 확대·이동 등 화면 상태 초기화 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-026",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 188,
+                "excerpt": "| HS-03-41 | View Reset / 확대·이동 등 화면 상태 초기화 | NEW HS-AC-CAND-026 | Zoom/Pan 후 Reset | 화면 상태 초기화 | 스킨 선택 변경 금지 | 재생 상태 정책 보류 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 190,
+                "excerpt": "| HS-03-41 | View Reset / 확대·이동 등 화면 상태 초기화 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-026 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4482,6 +5432,39 @@
               "excerpt": "| HS-03-42 | Mouse Control / 마우스를 통한 화면 조작 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-42 | Mouse Control | 마우스를 통한 화면 조작 |"
+            },
+            "ac": {
+              "ref": "HS-AC-17",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 189,
+                "excerpt": "| HS-03-42 | Mouse Control / 마우스를 통한 화면 조작 | HS-AC-17 | 마우스로 확대·이동 | 화면 조작 반영 | 리소스 없는 상태 안전 | 경계 입력 | — |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 191,
+                "excerpt": "| HS-03-42 | Mouse Control / 마우스를 통한 화면 조작 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-17 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4510,6 +5493,39 @@
               "excerpt": "| HS-03-43 | Keyboard Control / 키보드 조작 및 Focus 이동 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-028 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-03-43 | Keyboard Control | 키보드 조작 및 Focus 이동 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-028",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 190,
+                "excerpt": "| HS-03-43 | Keyboard Control / 키보드 조작 및 Focus 이동 | NEW HS-AC-CAND-028 | 키보드 조작 및 Focus 이동 | 지정 동작 수행 | 입력 필드에서 오작동 금지 | 단축키 미확정 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 192,
+                "excerpt": "| HS-03-43 | Keyboard Control / 키보드 조작 및 Focus 이동 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-028 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-03-35 Zoom; HS-03-36 Pan; HS-03-37 Focus / Fit; HS-03-38 Flip; HS-03-39 Bone; HS-03-40 Background; HS-03-41 View Reset; HS-03-42 Mouse Control; HS-03-43 Keyboard Control | 화면 조작/Bone | 17,18 | 18,20 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -4790,6 +5806,39 @@
               "excerpt": "| HS-06-04 | 팔레트 이미지 / 슬롯별 스킨 Portrait 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-033 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-06-04 | 팔레트 이미지 | 슬롯별 스킨 Portrait 표시 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-033",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 195,
+                "excerpt": "| HS-06-04 | 팔레트 이미지 / 슬롯별 스킨 Portrait 표시 | NEW HS-AC-CAND-033 | 두 슬롯 Portrait 조회 | 각 후보 이미지 표시 | 누락 이미지 오인 금지 | 빈 슬롯 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 197,
+                "excerpt": "| HS-06-04 | 팔레트 이미지 / 슬롯별 스킨 Portrait 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-033 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-06-01 영웅별 배열; HS-06-02 원본 슬롯; HS-06-03 배정 슬롯; HS-06-04 팔레트 이미지 | 영웅별 슬롯/표시 | 24,25 | 22\\~27 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -5294,6 +6343,39 @@
               "excerpt": "| HS-08-12 | 자동 배정 결과 / 배정·유지·변경·미배정 결과 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-040 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-08-12 | 자동 배정 결과 | 배정·유지·변경·미배정 결과 표시 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-040",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 202,
+                "excerpt": "| HS-08-12 | 자동 배정 결과 / 배정·유지·변경·미배정 결과 표시 | NEW HS-AC-CAND-040 | 유지·변경·미배정 혼합 | 각 상태 표시 | 미배정 성공 표시 금지 | 0건 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 204,
+                "excerpt": "| HS-08-12 | 자동 배정 결과 / 배정·유지·변경·미배정 결과 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-040 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-08-07 일관된 배정; HS-08-08 미선택 스킨; HS-08-09 배정 갱신; HS-08-10 영웅별 독립 배정; HS-08-11 슬롯 부족; HS-08-12 자동 배정 결과 | 결정성/임시/부족/결과 | 24,29,34,37 | 27\\~32 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -5574,6 +6656,39 @@
               "excerpt": "| HS-09-10 | 변경 취소 / 적용 전 수동 배정 변경 취소 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-047 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-09-10 | 변경 취소 | 적용 전 수동 배정 변경 취소 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-047",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 209,
+                "excerpt": "| HS-09-10 | 변경 취소 / 적용 전 수동 배정 변경 취소 | NEW HS-AC-CAND-047 | 수동 배정 편집 취소 | 적용 전 값 유지 | 부분 적용 금지 | 다른 변경 유지 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 211,
+                "excerpt": "| HS-09-10 | 변경 취소 / 적용 전 수동 배정 변경 취소 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-047 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-09-06 개별 초기화; HS-09-07 일괄 초기화; HS-09-08 초기화 확인; HS-09-09 수동 변경 확인; HS-09-10 변경 취소; HS-09-11 배정 상태 보존 | 초기화/확인/취소/복원 | 27,30,33,36 | 30,31,55 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -7450,6 +8565,39 @@
               "excerpt": "| HS-13-18 | 수동 제외 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-54 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-13-18 | 수동 제외 |"
+            },
+            "ac": {
+              "ref": "HS-AC-54",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 113,
+                "excerpt": "| HS-13-18 | 수동 제외 | HS-AC-54 | 후보 수동 제외 | 예정 구성 제외 | 실제 파일 삭제 금지 | 필수 의존 재검사 | HS-TV-37, HS-TV-38, HS-TV-42, HS-TV-43, HS-TV-45, HS-TV-47 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 115,
+                "excerpt": "| HS-13-18 | 수동 제외 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-54 |"
+              },
+              "section_gate_history": "HS-TV-37, HS-TV-38, HS-TV-42, HS-TV-43, HS-TV-45, HS-TV-47",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-13-16 자동 병합 후보 식별; HS-13-17 미확인·충돌 자동 제외; HS-13-18 수동 제외; HS-13-19 슬롯 파일 강제 포함 요청; HS-13-20 공용 Spine 덮어쓰기 금지; HS-13-21 위험 확인; HS-13-22 필수 참조·경로 오류 우회 금지; HS-13-23 허용·경고·차단·미확인 표시; HS-13-24 미해결 필수 오류 Export 차단; HS-13-25 검사 및 선택 기록 | 허용·제외·강제 제한 | 49,54\\~58 | 45\\~47 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -8850,6 +9998,39 @@
               "excerpt": "| HS-16-12 | 오류·경고·미확인 근거 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-099 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-16-12 | 오류·경고·미확인 근거 표시 |"
+            },
+            "ac": {
+              "ref": "NEW HS-AC-CAND-099",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 261,
+                "excerpt": "| HS-16-12 | 오류·경고·미확인 근거 표시 | NEW HS-AC-CAND-099 | 오류·경고·미확인 표본 | 근거와 상태 표시 | 미확인 정상 금지 | 복수 원인 | — |"
+              },
+              "role": "EXISTING_PROPOSED_REFINEMENT_NOT_PROMOTED"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 263,
+                "excerpt": "| HS-16-12 | 오류·경고·미확인 근거 표시 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; NEW HS-AC-CAND-099 |"
+              },
+              "section_gate_history": "—",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-16-10 원본 변경 시 검증 무효화; HS-16-11 출력 직전 재검사; HS-16-12 오류·경고·미확인 근거 표시; HS-16-13 강제 포함으로 안전 검사 우회 금지 | 무효화/재검사/차단 | 67,73,56 | 52\\~54 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -9270,6 +10451,39 @@
               "excerpt": "| HS-19-02 | 영웅별 포함 스킨 요약 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-71 |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_TV_MARKER_EQUIVALENCE",
+            "source": {
+              "page": "https://app.notion.com/p/42ac68f5db4c816b8767deef19534586",
+              "version": "v1.0",
+              "row": "| HS-19-02 | 영웅별 포함 스킨 요약 |"
+            },
+            "ac": {
+              "ref": "HS-AC-71",
+              "anchor": {
+                "file": "PLAN-01-AC-HERO-SKIN-UNIFIED.md",
+                "line": 149,
+                "excerpt": "| HS-19-02 | 영웅별 포함 스킨 요약 | HS-AC-71 | 두 영웅 선택 구성 | 영웅별 요약 | 타 영웅 혼입 금지 | 미배정 표시 | HS-TV-57, HS-TV-58 |"
+              },
+              "role": "EXISTING_AC_REFERENCE"
+            },
+            "tv": {
+              "direct_class": "UI_OR_RESOURCE_ACCEPTANCE",
+              "registry_text": "UI/이미지 수락 검사",
+              "evidence": {
+                "file": "PLAN-01-SKIN-TV-SEMANTIC-REVIEW.md",
+                "line": 151,
+                "excerpt": "| HS-19-02 | 영웅별 포함 스킨 요약 | UI_OR_RESOURCE_ACCEPTANCE | 새 DD1 엔진 규칙 게이트 해당 없음. UI 상태/이미지 입력/표시 fixture로 개별 수락 검사; HS-AC-71 |"
+              },
+              "section_gate_history": "HS-TV-57, HS-TV-58",
+              "grouped_design_reference": {
+                "page": "https://app.notion.com/p/42ac68f5db4c8108b5e4d7f6963d03bf",
+                "row": "| HS-19-01 팩 이름 입력 및 검증; HS-19-02 영웅별 포함 스킨 요약; HS-19-03 최종 팔레트·FX·공용 리소스 목록; HS-19-04 필요 모드 의존성 표시; HS-19-05 파일 작업 계획 확인; HS-19-06 검증 결과 표시 | 이름·목록·의존·검증 | 71,72 | 57,58 |"
+              },
+              "interpretation": "No new direct engine-rule TV assigned by the semantic review. UI/resource fixture acceptance mandatory; retain broader grouped TV, provenance, format, runtime, dependency, original protection, NFR and TV61 where applicable. Neither N/A for all testing nor permission to execute physical operations."
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -11183,6 +12397,24 @@
               "excerpt": "| LOC-014 | 게이트 제외 | V1_EXCLUDED | [LOC](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8): LOC-014 내부 AI API는 과거 P3 제안이며 SDD v1 제외. LOC-008 외부 AI 프롬프트 및 결과 가져오기 유지. MCP는 전역 SDD-MCP-001 권한 및 승인 정책 재사용. 번역 후보는 사용자 검수 후 Workspace 반영. 기존 LOC ID 및 우선순위 보존. ;  /  LOC-014  /  내부 AI API  /  모델·키·프롬프트  /  자동 요청·응답  /  번역 후보  /  P3, 제안  /  |"
             },
             "tv": "ROW_FOUND_REVIEW_TOKENS"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_V1_EXCLUSION",
+            "source": {
+              "page": "https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8",
+              "row": "LOC-014 내부 AI API는 과거 P3 제안이며 SDD v1 제외. LOC-008 외부 AI 프롬프트 및 결과 가져오기 유지. MCP는 전역 SDD-MCP-001 권한 및 승인 정책 재사용. 번역 후보는 사용자 검수 후 Workspace 반영. 기존 LOC ID 및 우선순위 보존."
+            },
+            "ac": {
+              "role": "NO_V1_POSITIVE_FEATURE_AC; VERIFY_EXCLUDED_SCOPE",
+              "existing_contract": "LOC-008 external AI prompts/import and SDD-MCP-001 remain separate; verify internal API not exposed."
+            },
+            "tv": {
+              "direct_class": "V1_EXCLUDED",
+              "registry_text": "V1_EXCLUDED",
+              "semantic_marker": "게이트 제외",
+              "retain": "V2 HOLD; no promotion"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12382,6 +13614,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522",
+              "title": "SDD-DOC-001 — 설명집 생성 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-03T00:54:30.318Z",
+              "requirement": "- Viewer 및 Data Index에서 선택한 게임 데이터로 설명집을 생성한다.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 단일·선택·전체 범위 지원. 원본 데이터 수정 금지.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-001](https://app.notion.com/p/41cc68f5db4c8148ad70e91576253522) | 설명집 생성 | 08-08 | 원문 AC: 정확 선택/전체 범위, 원본 불변 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12396,6 +13671,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374",
+              "title": "SDD-DOC-002 — 데이터 추출 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-03T00:54:34.710Z",
+              "requirement": "- 데이터 ID·Localization·Source·이미지·상호작용·결과·조건·확률을 실제 파서 및 인덱스에서 가져온다.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 파일에 없는 값은 미확인으로 표시. 원본 경로/필드 근거 보존.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-002](https://app.notion.com/p/41cc68f5db4c817d8ad3e324ddd44374) | 데이터 추출 | 08-08 | 원문 AC: 실제 파서·인덱스, 없는 값 미확인, 경로·필드 근거 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12410,6 +13728,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad",
+              "title": "SDD-DOC-003 — 해석 및 설명 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-03T00:54:43.791Z",
+              "requirement": "- 데이터 필드를 사람이 읽기 쉬운 설명으로 변환하고 원본값과 해석값을 분리한다.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 확률 원본값·조건부 확률·계산값을 구분하며 추정 수치 금지.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-003](https://app.notion.com/p/41cc68f5db4c817a9975daf9183246ad) | 해석 및 설명 | 08-08 | 원문 AC: raw/해석/조건부·계산 확률 구분, 추정 수치 금지 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12424,6 +13785,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043",
+              "title": "SDD-DOC-004 — 다중 형식 Export — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-05T05:47:14.506Z",
+              "requirement": "- 동일한 문서 데이터 모델에서 PPTX·XLSX·DOCX·TXT로 출력한다. PDF 제외, MD는 현행 확정 범위 아님.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 형식별 내용 일관성, UTF-8 한글, 누락 필드 처리 검증.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-004](https://app.notion.com/p/41cc68f5db4c8106bb3eef466c99a043) | 다중 형식 | 08-08 | 원문 AC: PPTX/XLSX/DOCX/TXT 내용 일관성, 한글, 누락값, COM-AC11 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12438,6 +13842,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829",
+              "title": "SDD-DOC-005 — 출력 범위 선택 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-03T00:54:51.647Z",
+              "requirement": "- 단일 항목·복수 선택·필터 결과·전체 항목 중 출력 범위를 선택한다.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 출력 목록과 선택 범위 일치. 대량 출력 분할 정책은 검토.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-005](https://app.notion.com/p/41cc68f5db4c8106b3e3cdd6c725f829) | 출력 범위 | 08-08 | 원문 AC: 단일/복수/필터 전체/전체 일치, 분할 정책 후보 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12452,6 +13899,50 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c",
+              "title": "SDD-DOC-006 — 템플릿 기반 레이아웃 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-06T08:20:04.175Z",
+              "requirement": "— 기존 제공 PPT 및 전용 출력 승인 정정 (현행)\n\nPPT 예시는 이미 사용자 제공 완료: Library의 골동품 공략(1).pptx(2026-11-26), 골동품 공략(2).pptx(2026-11-27), 골동품 공략.pdf(2026-11-26) 재검색 확인. <mention url=\"https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2\">REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0</mention> 및 <mention url=\"https://app.notion.com/p/418c68f5db4c81bfbdc3d9ca36b50a1c\">REQ-CUR-001 — Curio·Quirk Viewer 요구사항 — v1.0</mention>의 기존 출력 기준/골동품 공략형 템플릿을 사용. 2026-12-05 V2 CL-04/07 승인 및 <mention url=\"https://app.notion.com/p/42dc68f5db4c81b7b706c6093105d2db\">SDD-V2-BASELINE-001 — V2 요구사항 통합 기준선 — v1.5</mention>의 전용 템플릿: <mention url=\"https://app.notion.com/p/42dc68f5db4c81b3a187ce361faff101\">EXP-HERO-001 — 영웅 문서 출력 및 전용 템플릿 — v1.0</mention> 기본 3p, <mention url=\"https://app.notion.com/p/42dc68f5db4c816d8605e7e77286899e\">EXP-MON-001 — 몬스터 문서 출력 및 전용 템플릿 — v1.0</mention> 2p, 골동품 2카드/페이지·긴 카드 분할, <mention url=\"https://app.notion.com/p/42dc68f5db4c81a394f8f7ebbfcf9fde\">EXP-DUN-001 — 던전 전용 문서 템플릿 — v1.0</mention> 3p, <mention url=\"https://app.notion.com/p/42dc68f5db4c81afb6e6f5174b56d2bf\">EXP-HAM-001 — 마을 전용 문서 템플릿 — v1.0</mention> 3p 및 개별 시설, <mention url=\"https://app.notion.com/p/42dc68f5db4c81a0a97dca474ddbdab3\">EXP-CDX-001 — 도감 전용 문서 템플릿 — v1.0</mention> 유형별 가변 배치. 공략/상세/비교/검증형, 페이지형 기준·자동 확장, 공통 DocumentExportService, 직접 Viewer 출력 유지. 요구사항·출력 방향 확정과 실제 템플릿 파일/renderer 구현 및 레이아웃 검증은 별개. V1 공통 출력 범위 및 V2 확장 구분 유지. PPTX/XLSX/DOCX/TXT 출력, PDF는 참고 자료만. PPT 재제공 요청 삭제. 실제 PPT 개체 속성/정밀 치수 및 게임 데이터의 정확성은 이번 확인 범위가 아니며 구현/검증에서 확인.\n\n이전 '추후 제공', 'PPT 수령 전', 'PPT 예시 미확보' 문구는 과거 이력/잘못된 잔여 분류. 기존 DOC006 기능 방향 승인 유지. 남은 것은 실제 template/renderer 구현, 지원 형식별 레이아웃·이미지/확률 근거 및 출력 수락 시험. 제품 NOT\\_RUN.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] PPT 수령 전 템플릿 사양과 디자인은 미확정.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-006](https://app.notion.com/p/41cc68f5db4c81cc9414c3c67cb63b7c) | 템플릿 | 08-08 | 원문 AC: PPT 예시 제공 전 실제 템플릿 디자인 미확정 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS",
+              "current_overlay": "2026-12-06: PPT examples already supplied; no new request. Actual template/renderer/layout/format and evidence verification still pending; V2 templates stay V2."
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         },
         {
@@ -12466,6 +13957,49 @@
             "range_status": "OWNER_RANGE_ONLY",
             "ac": "REGISTRY_ID_NOT_FOUND",
             "tv": "REGISTRY_ID_NOT_FOUND"
+          },
+          "exception_resolution": {
+            "disposition": "RESOLVED_DOCUMENT_CONTRACT_REFERENCE",
+            "source": {
+              "page": "https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b",
+              "title": "SDD-DOC-007 — 근거 및 오류 표시 — v1.0",
+              "version": "v1.0",
+              "status": "Confirmed",
+              "last_edit": "2026-12-03T00:55:00.799Z",
+              "requirement": "- 각 항목의 Source·파일 경로·데이터 ID·계산 근거·누락값·오류를 구분해 기록한다.",
+              "revision_pin": {
+                "commit": "99b213ee6caa347a9b7b4d74c7df89bcfcc118c6",
+                "file": "docs/architecture/INV-FIX-26_V2_E04_54_Reference_Resolution.json",
+                "role": "APPROVED_DOCUMENT_REFERENCE_PINNED",
+                "formal_revision": null
+              }
+            },
+            "design": {
+              "master_commit": "d307abdc42019e037bb1295d273548be7e20b1b5",
+              "file": "docs/architecture/SDD-MASTER-REQUIREMENTS-AND-DESIGN-CONSOLIDATED.md",
+              "refs": [
+                "PLAN08-08",
+                "PLAN09-03",
+                "A18→A06/I10"
+              ],
+              "scope": "V1 common document export; V2 Report and dedicated templates not retroactive; Custom Mod A17 separate"
+            },
+            "ac": {
+              "source_criteria": "- [ ] 미확인 수치 임의 생성 금지. 모드 충돌과 데이터 출처 식별.\n- [ ] 원본 게임·모드 파일을 수정하지 않는다.",
+              "test_page": "https://app.notion.com/p/418c68f5db4c818c9ab2de5773027a13",
+              "existing_test_index": "| [DOC-007](https://app.notion.com/p/41cc68f5db4c81dbbc2de80cf578bf3b) | 근거 및 오류 | 08-08 | 원문 AC: Source/경로/ID/계산 근거/누락/충돌, 미확인 생성 금지 | PLAN09/10 실제 출력 검증 |",
+              "shared_refs": [
+                "AC-G13",
+                "COM-AC11"
+              ],
+              "role": "Approved document direction; source AC draft and shared test references, no new numbered leaf or product PASS"
+            },
+            "tv": {
+              "existing": "PLAN09/10 실제 출력 검증",
+              "candidate": "TV-P15 (existing candidate only)",
+              "role": "Output tests and source protection; no game-ready package inference"
+            },
+            "execution": "NOT_RUN"
           }
         }
       ]
@@ -12547,6 +14081,23 @@
         "owner_range_only": 11
       },
       "limitations": "Exact ID and TV token crosscheck only; AC meaning and executed TV/UAT not asserted; groups/ranges are not independent ID definitions."
+    },
+    "exception_reconciliation": {
+      "date": "2026-12-10",
+      "previous_snapshot": "3f679a3e2460b35263dba5944477acc60234abc1",
+      "dispositions": {
+        "legacy_req": 1,
+        "document_contract_refs": 7,
+        "ui_resource_marker_equivalent": 31,
+        "v1_exclusion": 1,
+        "group_import_refs": 5,
+        "party_ac_ref": 1
+      },
+      "unique_ids_reviewed": 46,
+      "unclassified_in_this_exception_set": 0,
+      "status": "EXCEPTION_RELATION_RECONCILED_NOT_PRODUCT_ACCEPTANCE",
+      "guard": "Preserve existing 808 rows, prior counts and exact-token matches, requirements, revisions, AC draft status, grouped and runtime gates. No new requirements, no new approval, no changes to language or app code. Only targeted exception set audited; full 398 clause semantic and product validation not claimed.",
+      "remaining": "Existing grouped and source AC candidate approval/implementation checks, real runtime/resource/output/write gates, and complete range expansion are separate."
     }
   }
 }
