@@ -3980,6 +3980,324 @@
       ]
     }
   ],
-  "custom_korean_comparison": "PENDING_SECOND_PHASE_AFTER_CORRECTED_KOREAN_COMMIT",
+  "custom_korean_comparison": {
+    "compared_after_commit": "6d40cfd9526359bd94f8003991b7bc56e934e9ac",
+    "standard_blob": "e754bc6068cc2d13b061aafffa731c657f8be506",
+    "custom_blob": "043a3a020a9b9b5b6341e25d35e27918acd659ff",
+    "custom_unchanged": true,
+    "base": {
+      "same": 1145,
+      "different": 44,
+      "differences": [
+        {
+          "key": "action.import_selected_workspace",
+          "standard": "선택 항목 → 작업 공간으로 가져오기",
+          "custom": "선택 항목 → Workspace로 가져오기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "action.reset_base",
+          "standard": "기본 구성으로 복원",
+          "custom": "기본값 복원",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "action.workspace_copy",
+          "standard": "작업 공간으로 복사",
+          "custom": "Workspace 복사",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "common.workspace",
+          "standard": "작업 공간",
+          "custom": "Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "common.workspace_copy",
+          "standard": "작업 공간 복사본",
+          "custom": "Workspace Copy",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "diagnostic.category.workspace",
+          "standard": "작업 공간",
+          "custom": "Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "display.state.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "hint.global_search",
+          "standard": "통합 검색",
+          "custom": "통합검색",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "hint.global_search_pending",
+          "standard": "통합 검색 — 대기",
+          "custom": "통합검색 — 대기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "hint.target_workspace_draft",
+          "standard": "대상 작업 공간 초안",
+          "custom": "대상 Workspace 초안",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.buffs_unknown",
+          "standard": "강화 효과 (알 수 없음)",
+          "custom": "버프 (알 수 없음)",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.debuff",
+          "standard": "약화 효과",
+          "custom": "디버프",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.debuffs_unknown",
+          "standard": "약화 효과 (알 수 없음)",
+          "custom": "디버프 (알 수 없음)",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.import_registered_file_isolated_workspace",
+          "standard": "등록된 파일 가져오기 — 격리된 작업 공간",
+          "custom": "등록된 파일 가져오기 — 격리된 Workspace",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.original_read_only_workspace_overlay_unavailable",
+          "standard": "원본 읽기 전용 · 작업 공간 오버레이 사용 불가",
+          "custom": "원본 읽기 전용 · Workspace 오버레이 사용 불가",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.original_read_only_workspace_user_changes_unavailable",
+          "standard": "원본 읽기 전용 · 작업 공간 사용자 변경사항 사용 불가",
+          "custom": "원본 읽기 전용 · Workspace 사용자 변경사항 사용 불가",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.previous_exact_reference_not_found_on_first_page",
+          "standard": "이전과 동일한 레코드 참조를 첫 페이지에서 찾지 못함",
+          "custom": "이전 정확한 참조를 첫 페이지에서 찾지 못함",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.raw_crit",
+          "standard": "원본 치명타 확률",
+          "custom": "원본 치명타",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "label.static_hero_viewer_build_common_detail_and_isolated_workspace_copy_oth",
+          "standard": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 작업 공간 복사. 기타 대상은 대기 중.",
+          "custom": "정적 영웅 뷰어 / 구성, 공통 상세 및 격리된 Workspace 복사. 기타 대상은 대기 중.",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.steam_workshop_mods",
+          "standard": "Steam 창작마당 모드",
+          "custom": "Steam Workshop Mods",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.unsaved_workspace_drafts",
+          "standard": "미저장 작업 공간 초안",
+          "custom": "미저장 Workspace 초안",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.view_workspace_result",
+          "standard": "작업 공간 결과 보기",
+          "custom": "Workspace 결과 보기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.volatile_sample_only_no_real_workspace_registration_or_save_lost_on_ex",
+          "standard": "임시 샘플만 · 실제 작업 공간 등록 또는 저장 없음 · 종료 시 소실",
+          "custom": "임시 샘플만 · 실제 Workspace 등록 또는 저장 없음 · 종료 시 소실",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_not_run_read_only",
+          "standard": "작업 공간: NOT_RUN | 읽기 전용",
+          "custom": "Workspace: NOT_RUN | 읽기 전용",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_task",
+          "standard": "작업 공간 작업",
+          "custom": "Workspace 작업",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_value_revision_value_draft_value",
+          "standard": "작업 공간 {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+          "custom": "Workspace {state_workspace_id} | 리비전 {base} | 초안 {state_generation}\n",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "label.workspace_value_value_value",
+          "standard": "작업 공간 {t_workspace_id} | {t_path} | {t_reason}",
+          "custom": "Workspace {t_workspace_id} | {t_path} | {t_reason}",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.affliction",
+          "standard": "영웅의 기상 / 붕괴",
+          "custom": "영웅의 기상 / 절망",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.buff",
+          "standard": "강화 / 약화 효과",
+          "custom": "버프 / 디버프",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.media",
+          "standard": "음성 / 영상",
+          "custom": "사운드 / 영상",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.codex.narration",
+          "standard": "내레이션",
+          "custom": "나레이션",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.data.steam",
+          "standard": "Steam 창작마당 모드",
+          "custom": "Steam Workshop Mods",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.data.workspace",
+          "standard": "작업 공간 복사본",
+          "custom": "Workspace Copy",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.design.effects_effect_finder",
+          "standard": "효과 / 효과 검색기",
+          "custom": "효과 / 효과검색기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.design.reports",
+          "standard": "보고서",
+          "custom": "리포트",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.hamlet.list",
+          "standard": "마을 개요",
+          "custom": "마을 모습",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "menu.tools.document_export",
+          "standard": "문서 내보내기",
+          "custom": "내보내기",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "resistance.debuff",
+          "standard": "약화 저항력",
+          "custom": "디버프 저항력",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "state.taskstate.cancel_requested",
+          "standard": "취소 요청됨",
+          "custom": "취소 요청",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "status.application_value_game_version_unknown_value_mod_workspace_completion_",
+          "standard": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/작업 공간 완료 수 알 수 없음",
+          "custom": "프로그램 {self_version} · 게임 버전 알 수 없음\n{source}\n모드/Workspace 완료 수 알 수 없음",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "status.hero_settings_unavailable_result_retained_workspace_draft_list_is_avai",
+          "standard": "영웅 설정 사용 불가. 결과 유지됨. 작업 공간 초안 목록 사용 가능.",
+          "custom": "영웅 설정 사용 불가. 결과 유지됨. Workspace 초안 목록 사용 가능.",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "status.idle",
+          "standard": "유휴 상태",
+          "custom": "대기",
+          "classification": "STANDARD_REVIEW_CORRECTION_DIFFERENCE"
+        },
+        {
+          "key": "status.workspace_internal_edit_viewer_domain_viewer_unavailable_original_and_",
+          "standard": "작업 공간 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+          "custom": "Workspace 내부 편집 뷰어 · 전용 뷰어 사용 불가 · 원본 및 실제 저장 차단",
+          "classification": "PREEXISTING_CUSTOM_TERMINOLOGY"
+        }
+      ]
+    },
+    "delta": {
+      "same": 14,
+      "different": 6,
+      "differences": [
+        {
+          "key": "alpha.skin.inventory_notice",
+          "standard": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
+          "custom": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.select_and_scan",
+          "standard": "영웅 선택 후 탐색",
+          "custom": "영웅 선택 및 탐색",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.reset_filters",
+          "standard": "검색·필터 초기화",
+          "custom": "조건 초기화",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.select_results",
+          "standard": "현재 검색 결과 선택",
+          "custom": "검색 결과 선택",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.skin.deselect_results",
+          "standard": "현재 검색 결과 선택 해제",
+          "custom": "검색 결과 해제",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        },
+        {
+          "key": "alpha.loc.observed_languages",
+          "standard": "확인된 언어 (최대 128개): ",
+          "custom": "관측된 언어 (최대 128개): ",
+          "classification": "STANDARD_REVIEW_DIFFERENCE_OR_CUSTOM_TERMINOLOGY"
+        }
+      ]
+    },
+    "decision": "Comparison only. No synchronization, no custom correction, no implication that every difference is an error."
+  },
   "acceptance": "PARTIAL_REVIEW_NATIVE_UI_AND_FULL_INDIVIDUAL_SEMANTICS_OPEN"
 }
