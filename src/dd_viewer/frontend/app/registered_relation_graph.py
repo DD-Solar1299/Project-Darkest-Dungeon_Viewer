@@ -7,12 +7,14 @@ from PySide6.QtCore import Qt,Signal,QRectF
 from PySide6.QtGui import QPen,QBrush,QColor,QFontMetrics,QPainter
 from PySide6.QtWidgets import QGraphicsView,QGraphicsScene,QGraphicsItem
 from dd_viewer.frontend.app.registered_relation_editor import ref_label,relation_text
+from dd_viewer.frontend.ui_language import ui_text
 
 class RegisteredRelationGraph(QGraphicsView):
     relation_selected=Signal(object)
 
-    def __init__(self):
+    def __init__(self,ui=None):
         super().__init__()
+        self.ui=ui or (lambda key:ui_text('en',key))
         self._scene=QGraphicsScene(self)
         self.setScene(self._scene)
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -77,7 +79,7 @@ class RegisteredRelationGraph(QGraphicsView):
             for item in lookup.items:
                 groups.setdefault(item.other_endpoint,[]).append(item)
             self._targets=tuple(groups)
-            self._box(10,10,190,52,lookup.hero_ref.data_id,"Selected hero | "+lookup.hero_ref.source.value,
+            self._box(10,10,190,52,lookup.hero_ref.data_id,self.ui("label.selected_hero")+lookup.hero_ref.source.value,
                 ref_label(lookup.hero_ref))
             pen=QPen(self.palette().color(self.palette().ColorRole.Mid),1.5)
             # Shared vertical trunk is layout only; each horizontal branch
@@ -94,8 +96,8 @@ class RegisteredRelationGraph(QGraphicsView):
                     if stale:line.setStyle(Qt.PenStyle.DashLine)
                     self._scene.addLine(220,cy,730,cy,line)
                     label=self._box(250,y,340,52,row.draft.name,
-                        row.draft.kind.value+" | "+("revision mismatch" if stale else "user-registered, unverified"),
-                        relation_text(item),rid=row.relation_id,stale=stale)
+                        row.draft.kind.value+" | "+self.ui("status.revision_mismatch" if stale else "status.user_registered_unverified"),
+                        relation_text(item,self.ui),rid=row.relation_id,stale=stale)
                     self._labels[row.relation_id]=label
                     end_y=cy
                     y+=62
