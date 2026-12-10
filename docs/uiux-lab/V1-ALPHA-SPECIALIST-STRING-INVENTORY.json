@@ -1,0 +1,643 @@
+{
+  "scope": "Nine known product panels, static literal bilingual call sites only",
+  "rows": [
+    {
+      "path": "src/dd_viewer/frontend/app/hero_list_panel.py",
+      "blob": "0c33aa4ad7aa49dfd2912ac1e0ce3cbfc3823d31",
+      "static_pairs": [
+        {
+          "line": 85,
+          "ko": "전체",
+          "en": "All"
+        },
+        {
+          "line": 95,
+          "ko": "그리드",
+          "en": "Grid"
+        },
+        {
+          "line": 95,
+          "ko": "횡스크롤",
+          "en": "Horizontal"
+        },
+        {
+          "line": 96,
+          "ko": "참조 언어 없음",
+          "en": "No reference language"
+        },
+        {
+          "line": 103,
+          "ko": "영웅 이름 / ID 검색",
+          "en": "Search hero name / ID"
+        },
+        {
+          "line": 104,
+          "ko": "목록 조회",
+          "en": "Load list"
+        },
+        {
+          "line": 105,
+          "ko": "다음 페이지",
+          "en": "Next page"
+        },
+        {
+          "line": 248,
+          "ko": "읽기 전용 · 클래스 정의/미확인 후보 · 원문 스탯 · 게임 계산/Spine 미검증",
+          "en": "READ ONLY · class definitions/unbound candidates · raw stats · game calculations/Spine unverified"
+        },
+        {
+          "line": 250,
+          "ko": "조회 중",
+          "en": "Loading"
+        },
+        {
+          "line": 251,
+          "ko": "조회 필요 / 이전 결과",
+          "en": "Refresh required / historical results"
+        },
+        {
+          "line": 286,
+          "ko": "고정 해제",
+          "en": "Unpin"
+        },
+        {
+          "line": 286,
+          "ko": "고정",
+          "en": "Pin"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+      "blob": "5d8fe713179161730dbc5702e119cce532a7f8ee",
+      "static_pairs": [
+        {
+          "line": 174,
+          "ko": "전체 출처",
+          "en": "All sources"
+        },
+        {
+          "line": 178,
+          "ko": "영웅 이름 / ID",
+          "en": "Hero name / ID"
+        },
+        {
+          "line": 179,
+          "ko": "목록 조회",
+          "en": "Load heroes"
+        },
+        {
+          "line": 180,
+          "ko": "다음",
+          "en": "Next"
+        },
+        {
+          "line": 181,
+          "ko": "선택 조회",
+          "en": "Open selected"
+        },
+        {
+          "line": 182,
+          "ko": "확장 모드 (미지원)",
+          "en": "Extended mode (pending)"
+        },
+        {
+          "line": 245,
+          "ko": "읽기 전용 · 기본 정적 뷰어 · Spine/전투 계산 미지원",
+          "en": "READ ONLY · basic static viewer · Spine/combat calculation unavailable"
+        },
+        {
+          "line": 326,
+          "ko": "영웅 선택",
+          "en": "Select hero"
+        },
+        {
+          "line": 364,
+          "ko": "원본 조회 전용 · Workspace 변경값 연동 미지원",
+          "en": "Original read only · Workspace overlay unavailable"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+      "blob": "46caabd65f5fecd6b8aa56de82c871d2a41e2daf",
+      "static_pairs": [
+        {
+          "line": 258,
+          "ko": "전체 출처",
+          "en": "All sources"
+        },
+        {
+          "line": 262,
+          "ko": "영웅 목록",
+          "en": "Load heroes"
+        },
+        {
+          "line": 263,
+          "ko": "다음",
+          "en": "Next"
+        },
+        {
+          "line": 264,
+          "ko": "선택 조회",
+          "en": "Open selected"
+        },
+        {
+          "line": 265,
+          "ko": "가상 선택 적용",
+          "en": "Preview selection"
+        },
+        {
+          "line": 266,
+          "ko": "기본값 복귀",
+          "en": "Reset base"
+        },
+        {
+          "line": 361,
+          "ko": "원본 읽기 전용 · 가상 선택 미리보기 · 실제 계산/디스크 저장/Save 차단",
+          "en": "READ ONLY original · virtual preview · calculation/disk save blocked"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+      "blob": "1a8767e3945544850e1110971022d72af660ce8b",
+      "static_pairs": [
+        {
+          "line": 209,
+          "ko": "영웅 이름 / ID",
+          "en": "Hero name / ID"
+        },
+        {
+          "line": 210,
+          "ko": "목록 조회",
+          "en": "Load heroes"
+        },
+        {
+          "line": 211,
+          "ko": "다음",
+          "en": "Next"
+        },
+        {
+          "line": 212,
+          "ko": "선택 조회",
+          "en": "Open selected"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+      "blob": "38a216fe170f4f39412f1f52cb7adb34a0b25ea9",
+      "static_pairs": [
+        {
+          "line": 323,
+          "ko": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
+          "en": "Hero Skins — READ ONLY · committed inventory candidates only. Refresh changed sources in Data Files, then reload heroes."
+        },
+        {
+          "line": 324,
+          "ko": "영웅 이름 / ID",
+          "en": "Hero name / ID"
+        },
+        {
+          "line": 325,
+          "ko": "영웅 조회",
+          "en": "Load heroes"
+        },
+        {
+          "line": 326,
+          "ko": "다음",
+          "en": "Next"
+        },
+        {
+          "line": 327,
+          "ko": "영웅 선택 및 탐색",
+          "en": "Select hero and scan"
+        },
+        {
+          "line": 328,
+          "ko": "후보 다시 조회",
+          "en": "Reload candidates"
+        },
+        {
+          "line": 329,
+          "ko": "취소",
+          "en": "Cancel"
+        },
+        {
+          "line": 330,
+          "ko": "병합 — 검증 전 비활성",
+          "en": "Merge — gated"
+        },
+        {
+          "line": 331,
+          "ko": "PNG / Atlas / Skeleton 조회",
+          "en": "Inspect exact PNG / Atlas / Skeleton"
+        },
+        {
+          "line": 332,
+          "ko": "스킨·영웅·출처 ID 검색",
+          "en": "Skin / hero / source ID"
+        },
+        {
+          "line": 333,
+          "ko": "조건 초기화",
+          "en": "Reset filters"
+        },
+        {
+          "line": 334,
+          "ko": "검색 결과 선택",
+          "en": "Select results"
+        },
+        {
+          "line": 335,
+          "ko": "검색 결과 해제",
+          "en": "Deselect results"
+        },
+        {
+          "line": 336,
+          "ko": "전체 선택 해제",
+          "en": "Clear all selections"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/hero_comic_settings_panel.py",
+      "blob": "487ea2b6f6f45168276b3f432930157d142af86a",
+      "static_pairs": [
+        {
+          "line": 105,
+          "ko": "영웅 설정 — 배경 만화 및 사용자 등록 관계 (세션 한정). 공식 배포 또는 해당 영웅 모드 포함만 허용. 독립 만화 모드와 팬 만화 제외. 파일 가져오기·표시·영구 저장은 검증 전 차단.",
+          "en": "Hero Settings — background comic and registered relations (session only). Publisher or selected hero mod only. Standalone/fan comics excluded. Import, display and persistence gated."
+        },
+        {
+          "line": 108,
+          "ko": "영웅 이름 / ID",
+          "en": "Hero name / ID"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/read_panel.py",
+      "blob": "96d85439dd7d7b34aed8959d4372f4ece47086da",
+      "static_pairs": [
+        {
+          "line": 216,
+          "ko": "세션 전용 등록 · 종료 시 소실 · 원본 읽기 전용",
+          "en": "Session-only registration · cleared on exit · read-only originals"
+        },
+        {
+          "line": 217,
+          "ko": "선택한 출처의 절대 폴더 경로",
+          "en": "Absolute path of selected source folder"
+        },
+        {
+          "line": 218,
+          "ko": "출처 경로",
+          "en": "Source path"
+        },
+        {
+          "line": 219,
+          "ko": "출처 유형",
+          "en": "Source type"
+        },
+        {
+          "line": 220,
+          "ko": "검색 필드",
+          "en": "Search field"
+        },
+        {
+          "line": 221,
+          "ko": "일치 방식",
+          "en": "Match mode"
+        },
+        {
+          "line": 222,
+          "ko": "검색 결과",
+          "en": "Search results"
+        },
+        {
+          "line": 223,
+          "ko": "등록 출처",
+          "en": "Registered sources"
+        },
+        {
+          "line": 236,
+          "ko": "번역 진단 · 파일 목록",
+          "en": "Translation diagnostics · files"
+        },
+        {
+          "line": 237,
+          "ko": "읽기 전용 검사",
+          "en": "Read-only check"
+        },
+        {
+          "line": 238,
+          "ko": "번역 파일",
+          "en": "Localization file"
+        },
+        {
+          "line": 239,
+          "ko": "원문 언어 ID (english)",
+          "en": "Source language ID (english)"
+        },
+        {
+          "line": 240,
+          "ko": "대상 언어 ID (koreana)",
+          "en": "Target language ID (koreana)"
+        },
+        {
+          "line": 241,
+          "ko": "번역 진단 결과",
+          "en": "Localization diagnostic result"
+        },
+        {
+          "line": 291,
+          "ko": "출처 폴더 선택",
+          "en": "Select source folder"
+        },
+        {
+          "line": 305,
+          "ko": "현재 세션에만 등록하고 읽기 전용 검증 갱신을 실행할까?",
+          "en": "Register for this session and run a read-only verification refresh?"
+        },
+        {
+          "line": 311,
+          "ko": "확인",
+          "en": "Confirm"
+        },
+        {
+          "line": 319,
+          "ko": "선택한 등록 출처를 전체 지문 검증할까?",
+          "en": "Verify the selected registered source using full fingerprints?"
+        },
+        {
+          "line": 327,
+          "ko": "등록 정보만 제거할까? 원본 파일은 삭제하지 않아.",
+          "en": "Remove registration only? Original files are not deleted."
+        },
+        {
+          "line": 331,
+          "ko": "조회 출처 선택",
+          "en": "Select search sources"
+        },
+        {
+          "line": 333,
+          "ko": "전체 선택",
+          "en": "Select all"
+        },
+        {
+          "line": 333,
+          "ko": "전체 해제",
+          "en": "Clear all"
+        },
+        {
+          "line": 334,
+          "ko": "적용",
+          "en": "Apply"
+        },
+        {
+          "line": 334,
+          "ko": "취소",
+          "en": "Cancel"
+        },
+        {
+          "line": 348,
+          "ko": "공통 조회 제외",
+          "en": "Excluded from common scope"
+        },
+        {
+          "line": 406,
+          "ko": "관측된 언어 (최대 128개): ",
+          "en": "Observed languages (up to 128): "
+        },
+        {
+          "line": 442,
+          "ko": "파일 목록 · 읽기 전용",
+          "en": "File list · READ ONLY"
+        },
+        {
+          "line": 451,
+          "ko": "파일 목록 다시 조회",
+          "en": "Reload file list"
+        },
+        {
+          "line": 454,
+          "ko": "읽기 전용 · 번역 승인 아님",
+          "en": "READ ONLY · not translation approval"
+        },
+        {
+          "line": 489,
+          "ko": "취소 요청 — 안전한 경계까지 처리 중",
+          "en": "Cancel requested — waiting for safe boundary"
+        },
+        {
+          "line": 514,
+          "ko": "레코드: —",
+          "en": "Records: —"
+        },
+        {
+          "line": 515,
+          "ko": "조회 범위 미확인",
+          "en": "Query scope unknown"
+        },
+        {
+          "line": 523,
+          "ko": "검색 대기",
+          "en": "Search pending"
+        },
+        {
+          "line": 523,
+          "ko": "Enter로 검색",
+          "en": "Press Enter to search"
+        },
+        {
+          "line": 571,
+          "ko": "메뉴: ",
+          "en": "Menu: "
+        },
+        {
+          "line": 637,
+          "ko": "조회 가능한 출처 없음 또는 일치 결과 없음",
+          "en": "No selected available sources or no matches"
+        },
+        {
+          "line": 638,
+          "ko": "이전 정확 참조를 첫 페이지에서 확인하지 못함",
+          "en": "Previous exact reference not found on first page"
+        },
+        {
+          "line": 657,
+          "ko": "이전 페이지가 표시될 수 있음",
+          "en": "Previous page may remain visible"
+        },
+        {
+          "line": 697,
+          "ko": "★ 데이터 즐겨찾기 해제",
+          "en": "★ Remove record favorite"
+        },
+        {
+          "line": 697,
+          "ko": "☆ 데이터 즐겨찾기 등록",
+          "en": "☆ Add record favorite"
+        },
+        {
+          "line": 710,
+          "ko": "작업 진행 중",
+          "en": "Task busy"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/workspace_page.py",
+      "blob": "a4034eb755c652f7173052300feeba85c4cbb9f0",
+      "static_pairs": [
+        {
+          "line": 65,
+          "ko": "임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실",
+          "en": "Volatile sample only · no real Workspace registration or save · lost on exit"
+        },
+        {
+          "line": 67,
+          "ko": "샘플 문자열 변경",
+          "en": "Change sample string"
+        },
+        {
+          "line": 89,
+          "ko": "등록된 샘플 없음",
+          "en": "No sample created"
+        },
+        {
+          "line": 91,
+          "ko": "현재 샘플 값: ",
+          "en": "Current sample value: "
+        },
+        {
+          "line": 93,
+          "ko": "미리보기: ",
+          "en": "Preview: "
+        },
+        {
+          "line": 95,
+          "ko": "상태 재조회 필요 — 이전 결과만 표시",
+          "en": "Refresh required — historical results only"
+        },
+        {
+          "line": 133,
+          "ko": "임시 샘플에만 적용할까?\\n",
+          "en": "Apply to temporary sample only?\\n"
+        },
+        {
+          "line": 135,
+          "ko": "변경 승인",
+          "en": "Approve change"
+        },
+        {
+          "line": 147,
+          "ko": "작업 진행 중",
+          "en": "Task running"
+        },
+        {
+          "line": 149,
+          "ko": "요청 거부",
+          "en": "Request rejected"
+        },
+        {
+          "line": 168,
+          "ko": "작업 완료 — 임시 메모리만",
+          "en": "Task finished — volatile memory only"
+        },
+        {
+          "line": 171,
+          "ko": "작업 실패 — 상태 갱신 필요",
+          "en": "Task failed — refresh required"
+        },
+        {
+          "line": 177,
+          "ko": "미저장 Workspace 초안",
+          "en": "Unsaved Workspace drafts"
+        },
+        {
+          "line": 178,
+          "ko": "실제 저장은 차단되어 있어. 임시 변경을 버리고 종료할까?",
+          "en": "Physical save is blocked. Discard temporary changes and exit?"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    },
+    {
+      "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
+      "blob": "39315e5aba8e3ef4d224ed6c7844695020f2bc77",
+      "static_pairs": [
+        {
+          "line": 97,
+          "ko": "표시된 안전 진단 필터",
+          "en": "Filter safe diagnostics"
+        },
+        {
+          "line": 98,
+          "ko": "진단 필터",
+          "en": "Diagnostic filter"
+        },
+        {
+          "line": 99,
+          "ko": "로그 수준",
+          "en": "Log level"
+        },
+        {
+          "line": 100,
+          "ko": "진단 항목",
+          "en": "Diagnostic items"
+        },
+        {
+          "line": 101,
+          "ko": "모든 수준",
+          "en": "All levels"
+        },
+        {
+          "line": 131,
+          "ko": "진단 기록 불완전",
+          "en": "Diagnostic recording incomplete"
+        },
+        {
+          "line": 156,
+          "ko": "오래된 로그 일부는 메모리 한도에 따라 제거됨",
+          "en": "Older logs removed by memory limit"
+        },
+        {
+          "line": 174,
+          "ko": "표시할 항목 없음",
+          "en": "No displayed items"
+        },
+        {
+          "line": 190,
+          "ko": "확인",
+          "en": "Confirm"
+        },
+        {
+          "line": 198,
+          "ko": "선택 로그만 삭제할까?",
+          "en": "Delete selected log only?"
+        },
+        {
+          "line": 203,
+          "ko": "전체 로그만 삭제할까? 미해결 오류는 유지돼.",
+          "en": "Clear logs only? Unresolved issues remain."
+        },
+        {
+          "line": 210,
+          "ko": "현재 등록 출처를 다시 검증할까?",
+          "en": "Revalidate the currently registered source?"
+        }
+      ],
+      "limits": "Dynamic, tuple, multiline, other widget literals and semantic matching not covered"
+    }
+  ]
+}
