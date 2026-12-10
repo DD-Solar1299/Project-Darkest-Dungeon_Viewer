@@ -4304,10 +4304,9 @@
     "code_commit": "0f5debf369db8985ba22e2f8a4a828ac27ee73c0",
     "prior_open_rows": 92,
     "counts": {
-      "DISPLAY_KEY_BOUND": 67,
+      "DISPLAY_KEY_BOUND": 69,
       "PARTIAL_CONTEXT_OPEN": 16,
-      "RAW_EVIDENCE_PRESERVED": 7,
-      "VERIFY_CURRENT_BINDING": 2
+      "RAW_EVIDENCE_PRESERVED": 7
     },
     "delta_keys_per_language": 94,
     "new_keys_after_initial_20": 74,
@@ -4903,9 +4902,8 @@
         "path": "src/dd_viewer/frontend/app/read_panel.py",
         "original_line": 212,
         "prior_status": "OPEN",
-        "status": "VERIFY_CURRENT_BINDING",
-        "evidence": "state.sourcetype",
-        "reason": "Expected marker needs explicit verification"
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "label_type: menu.data.base/local/steam/custom"
       },
       {
         "group": "COMMON",
@@ -5000,9 +4998,8 @@
         "path": "src/dd_viewer/frontend/app/diagnostics_panel.py",
         "original_line": 49,
         "prior_status": "OPEN",
-        "status": "VERIFY_CURRENT_BINDING",
-        "evidence": "field.all",
-        "reason": "Expected marker needs explicit verification"
+        "status": "DISPLAY_KEY_BOUND",
+        "evidence": "translate: label.all_levels"
       },
       {
         "group": "COMMON",
