@@ -83,6 +83,9 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
             assert build.mod_search.placeholderText()==ui_text(value,"hint.data_id_search_all_registered_source_types")
             assert codex.tabs.tabText(0)==ui_text(value,"tab.hero_background")
             assert not skin.merge.isEnabled()
+            assert not skin.build_pack.isEnabled()
+            assert skin.build_pack.text()==ui_text(value,"alpha.skin.build_pack_gated")
+            assert skin.force_ack.text()==ui_text(value,"alpha.skin.slot_only_ack")
             assert window.applied_settings.game_language=="koreana"
     finally:
         window.close()
