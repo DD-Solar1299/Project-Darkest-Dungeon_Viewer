@@ -171,7 +171,7 @@ class HeroViewerPanel(QWidget):
         old=self.source.currentData()
         self.source.blockSignals(True)
         self.source.clear()
-        self.source.addItem(self.t("전체 출처","All sources"),None)
+        self.source.addItem(self.shell.ui("field.all_sources"),None)
         for s in SOURCE_TYPES:self.source.addItem(s.value,s.value)
         self.source.setCurrentIndex(max(0,self.source.findData(old)))
         self.source.blockSignals(False)

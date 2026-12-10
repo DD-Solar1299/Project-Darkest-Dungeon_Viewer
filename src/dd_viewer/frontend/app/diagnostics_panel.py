@@ -95,9 +95,9 @@ class DiagnosticsPanel(QWidget):
         for i,pair in enumerate((("프로그램 정보","Information"),("미해결 오류","Unresolved"),("로그","Logs"),("작업","Tasks"))):
             self.tabs.setTabText(i,self.t(*pair))
         self.filter.setPlaceholderText(self.t("표시된 안전 진단 필터","Filter safe diagnostics"))
-        self.filter.setAccessibleName(self.t("진단 필터","Diagnostic filter"))
-        self.level.setAccessibleName(self.t("로그 수준","Log level"))
-        self.items.setAccessibleName(self.t("진단 항목","Diagnostic items"))
+        self.filter.setAccessibleName(self.shell.ui("hint.diagnostic_filter"))
+        self.level.setAccessibleName(self.shell.ui("hint.log_level"))
+        self.items.setAccessibleName(self.shell.ui("hint.diagnostic_items"))
         self.level.setItemText(0,self.t("모든 수준","All levels"))
         for w,ko,en in ((self.copy,"복사","Copy"),(self.delete,"선택 로그 삭제","Delete selected"),
             (self.clear,"전체 로그 삭제","Clear logs"),(self.recheck,"출처 재검증","Recheck source"),(self.cancel,"작업 취소","Cancel task")):
@@ -128,7 +128,7 @@ class DiagnosticsPanel(QWidget):
         self.info.setText(self.t(f"DD Viewer {self.shell.version}\n게임 버전: 미확인\n진단은 세션 메모리에만 보관. 파일 내보내기 및 영속 로그 미지원.",
             f"DD Viewer {self.shell.version}\nGame version: unknown\nDiagnostics are session-memory only. Persistent logs and file export unavailable."))
         if not known:
-            self.info.setText(self.info.text()+"\n"+self.t("진단 기록 불완전","Diagnostic recording incomplete"))
+            self.info.setText(self.info.text()+"\n"+self.shell.ui("label.diagnostic_recording_incomplete"))
         if snapshot is not None and tab!=0:
             rows=(tuple(i for i in snapshot.issues if i.resolved_at is None),snapshot.logs,snapshot.tasks)[tab-1]
             needle=self.filter.text().strip().casefold()
@@ -171,7 +171,7 @@ class DiagnosticsPanel(QWidget):
         self.cancel.setEnabled(tab==3 and obj is not None and self.bridge.cancellable
             and self.bridge.active.operation_id==obj.task.operation_id)
         if obj is None:
-            self.detail.setText(self.t("표시할 항목 없음","No displayed items"))
+            self.detail.setText(self.shell.ui("label.no_displayed_items"))
         elif tab==1:
             self.detail.setText(f"{obj.code.value} / {obj.category.value}\n{self.message(obj.message_key)}\n{obj.first_at} → {obj.last_at}\nSourceID: {obj.source_id or '—'}\nOperationID: {obj.last_operation_id or '—'}")
         elif tab==2:

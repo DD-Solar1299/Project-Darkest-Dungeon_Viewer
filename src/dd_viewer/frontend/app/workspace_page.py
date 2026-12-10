@@ -64,7 +64,7 @@ class WorkspacePage(QWidget):
     def translate(self):
         self.note.setText(self.t("임시 샘플 전용 · 실제 Workspace 등록/저장 없음 · 종료 시 소실",
                                  "Volatile sample only · no real Workspace registration or save · lost on exit"))
-        self.input.setPlaceholderText(self.t("샘플 문자열 변경", "Change sample string"))
+        self.input.setPlaceholderText(self.shell.ui("hint.change_sample_string"))
         self.input.setAccessibleName(self.input.placeholderText())
         labels = {Op.START:("임시 샘플 생성","Create temporary sample"),Op.STATUS:("상태 갱신","Refresh status"),
                   Op.VALIDATE:("검증","Validate"),Op.PREVIEW:("변경 미리보기","Preview"),
@@ -88,9 +88,9 @@ class WorkspacePage(QWidget):
         if v.state is None:
             text = self.t("등록된 샘플 없음", "No sample created")
         else:
-            text = self.t("현재 샘플 값: ", "Current sample value: ") + v.value
+            text = self.shell.ui("label.current_sample_value") + v.value
             if v.proposed is not None:
-                text += "\n" + self.t("미리보기: ", "Preview: ") + v.value + " → " + v.proposed
+                text += "\n" + self.shell.ui("label.preview.ebcffb5") + v.value + " → " + v.proposed
         if self.needs_refresh:
             text += "\n" + self.t("상태 재조회 필요 — 이전 결과만 표시", "Refresh required — historical results only")
         self.current.setText(text)
@@ -130,9 +130,9 @@ class WorkspacePage(QWidget):
         if op in (Op.APPLY,Op.CANCEL):
             kwargs["preview_id"] = s.preview.preview_id
         if op is Op.APPLY:
-            message = self.t("임시 샘플에만 적용할까?\n","Apply to temporary sample only?\n")
+            message = self.shell.ui("label.apply_to_temporary_sample_only")
             message += self.view.value + " → " + self.view.proposed
-            if not confirm(self,self.t("변경 승인","Approve change"),message):
+            if not confirm(self,self.shell.ui("label.approve_change"),message):
                 return
             kwargs["confirmed"] = True
             # Modal may have processed events; exact worker checks are still required.
@@ -144,7 +144,7 @@ class WorkspacePage(QWidget):
             self.task_id = task.operation_id
             if op is Op.START:
                 self.possibly_dirty = True
-            self.message.setText(self.t("작업 진행 중","Task running"))
+            self.message.setText(self.shell.ui("label.task_running"))
         except (ValueError,TypeError):
             self.message.setText(self.t("요청 거부","Request rejected"))
         self.update_buttons()
@@ -165,7 +165,7 @@ class WorkspacePage(QWidget):
             self.view = result.data
             self.possibly_dirty = self.view.state is not None and self.view.state.dirty
             self.needs_refresh = False
-            self.message.setText(self.t("작업 완료 — 임시 메모리만","Task finished — volatile memory only"))
+            self.message.setText(self.shell.ui("label.task_finished_volatile_memory_only"))
         else:
             self.needs_refresh = True
             self.message.setText(self.t("작업 실패 — 상태 갱신 필요","Task failed — refresh required"))

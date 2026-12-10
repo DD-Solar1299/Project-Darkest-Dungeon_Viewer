@@ -215,11 +215,11 @@ class ReadPanel(QWidget):
         t=self.t
         self.session_note.setText(t("세션 전용 등록 · 종료 시 소실 · 원본 읽기 전용","Session-only registration · cleared on exit · read-only originals"))
         self.path.setPlaceholderText(t("선택한 출처의 절대 폴더 경로","Absolute path of selected source folder"))
-        self.path.setAccessibleName(t("출처 경로","Source path"))
-        self.kind.setAccessibleName(t("출처 유형","Source type"))
-        self.field.setAccessibleName(t("검색 필드","Search field"))
-        self.match.setAccessibleName(t("일치 방식","Match mode"))
-        self.results.setAccessibleName(t("검색 결과","Search results"))
+        self.path.setAccessibleName(self.shell.ui("hint.source_path"))
+        self.kind.setAccessibleName(self.shell.ui("hint.source_type"))
+        self.field.setAccessibleName(self.shell.ui("hint.search_field"))
+        self.match.setAccessibleName(self.shell.ui("hint.match_mode"))
+        self.results.setAccessibleName(self.shell.ui("hint.search_results"))
         self.source_list.setAccessibleName(t("등록 출처","Registered sources"))
         for i,kind in enumerate(SOURCE_TYPES):
             self.kind.setItemText(i,self.label_type(kind))
@@ -288,7 +288,7 @@ class ReadPanel(QWidget):
         self.update_buttons()
 
     def browse_folder(self):
-        path=QFileDialog.getExistingDirectory(self,self.t("출처 폴더 선택","Select source folder"))
+        path=QFileDialog.getExistingDirectory(self,self.shell.ui("label.select_source_folder"))
         if path:
             self.path.setText(path)
 
@@ -330,7 +330,7 @@ class ReadPanel(QWidget):
     def choose_scope(self):
         dialog=MultiSelectDialog(self,title=self.t("조회 출처 선택","Select search sources"),
             options=tuple((kind,self.label_type(kind)) for kind in SOURCE_TYPES),selected=self.selected_types,
-            labels={"all":self.t("전체 선택","Select all"),"clear":self.t("전체 해제","Clear all"),
+            labels={"all":self.shell.ui("label.select_all"),"clear":self.t("전체 해제","Clear all"),
                 "apply":self.t("적용","Apply"),"cancel":self.t("취소","Cancel")})
         selected=dialog.choose()
         if selected is not None and selected!=self.selected_types:
@@ -511,7 +511,7 @@ class ReadPanel(QWidget):
         self.hit_items=[]
         self.detail.clear()
         if hasattr(self.shell,"labels"):
-            self.shell.labels[2].setText(self.t("레코드: —","Records: —"))
+            self.shell.labels[2].setText(self.shell.ui("label.records.ece84ae1"))
             self.shell.labels[2].setToolTip(self.t("조회 범위 미확인","Query scope unknown"))
         text=self.shell.search.text().strip()
         self.search_box.setVisible(bool(text))
@@ -520,7 +520,7 @@ class ReadPanel(QWidget):
         if text and not self.shell.search.composing:
             auto=self.shell.applied_settings is None or self.shell.applied_settings.search_mode=="auto"
             self.search_status.present(Presentation(DataState.INITIAL,permission=PermissionDisplay.READ_ONLY),self.t,
-                detail=self.t("검색 대기","Search pending") if auto else self.t("Enter로 검색","Press Enter to search"))
+                detail=self.shell.ui("label.search_pending") if auto else self.t("Enter로 검색","Press Enter to search"))
             if auto:
                 self.timer.start()
         self.update_buttons()
@@ -568,7 +568,7 @@ class ReadPanel(QWidget):
                 label=route.label(self.shell.language)
                 if route.support is not RouteSupport.READY:
                     label+=" — "+self.shell.reason(route.support)
-                item=QListWidgetItem(self.t("메뉴: ","Menu: ")+label)
+                item=QListWidgetItem(self.shell.ui("label.menu")+label)
                 item.setData(Qt.ItemDataRole.UserRole,key)
                 self.menu_results.addItem(item)
 
@@ -707,7 +707,7 @@ class ReadPanel(QWidget):
 
     def request_detail(self,ref,index_revision=None):
         if not self.bridge.accepting:
-            self.task_status.setText(self.t("작업 진행 중","Task busy"))
+            self.task_status.setText(self.shell.ui("status.task_busy"))
             return False
         self.timer.stop()
         self.pending_search=False

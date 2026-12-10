@@ -93,7 +93,7 @@ class HeroListPanel(QWidget):
                                   ("dialogues","대사 (미확인)","Dialogues (unknown)"),("skins","스킨 (미확인)","Skins (unknown)"))
                                   for arrow,prefix in ((" ↑",""),(" ↓","-"))]),
                               (self.mode,[(self.t("그리드","Grid"),"grid"),(self.t("횡스크롤","Horizontal"),"horizontal")]),
-                              (self.reference,[(self.t("참조 언어 없음","No reference language"),None),("English","english"),("한국어","koreana")])):
+                              (self.reference,[(self.shell.ui("label.no_reference_language"),None),("English","english"),("한국어","koreana")])):
             old=combo.currentData()
             combo.blockSignals(True)
             combo.clear()
@@ -101,8 +101,8 @@ class HeroListPanel(QWidget):
             combo.setCurrentIndex(max(0,combo.findData(old)))
             combo.blockSignals(False)
         self.search.setPlaceholderText(self.t("영웅 이름 / ID 검색","Search hero name / ID"))
-        self.refresh.setText(self.t("목록 조회","Load list"))
-        self.next.setText(self.t("다음 페이지","Next page"))
+        self.refresh.setText(self.shell.ui("action.load_list"))
+        self.next.setText(self.shell.ui("action.next_page"))
         self.render()
 
     def show_route(self,route):
@@ -283,7 +283,7 @@ class HeroListPanel(QWidget):
             layout.setContentsMargins(0,0,0,0)
             layout.addWidget(button)
             actions=QHBoxLayout()
-            pin=QPushButton(self.t("고정 해제","Unpin") if item.pinned else self.t("고정","Pin"))
+            pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
             favorite=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
             pin.setObjectName("hero_pin")
             favorite.setObjectName("hero_favorite")
