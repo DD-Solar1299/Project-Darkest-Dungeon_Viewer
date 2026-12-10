@@ -1,5 +1,6 @@
 """P02 user relation editor. Existing A11 and exact read-worker requests only."""
 from PySide6.QtCore import Qt
+from dd_viewer.frontend.ui_language import ui_text
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QPlainTextEdit,QComboBox,QPushButton,QMessageBox
 from dd_viewer.shared.models.registered_hero_relations import RegisteredRelationDraft,RegisteredRelationKind,RegisteredRelationLookup
 from dd_viewer.shared.models.build_library import hero_key
@@ -15,12 +16,13 @@ def confirm(widget,message):
 def ref_label(ref):
     return f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}"
 
-def relation_text(item):
+def relation_text(item,ui=None):
+    ui=ui or (lambda key:ui_text("en",key))
     r=item.record
     d=r.draft
-    return (f"{d.name} | {d.kind.value} | {r.authority}\nRelation: {r.relation_id} | r{r.revision}\n"
-        f"First: {ref_label(d.first)}\nSecond: {ref_label(d.second)}\n"
-        f"{item.selected_revision_status} | {item.destination_status}\nDescription: {d.description}\nEvidence: {d.evidence}")
+    return (ui("field.value_value_value_relation_value_rvalue").format(d_name=d.name,kind_value=d.kind.value,r_authority=r.authority,r_relation_id=r.relation_id,r_revision=r.revision)
+        +ui("label.first_value_second_value").format(value_1=ref_label(d.first),value_2=ref_label(d.second))
+        +ui("label.value_value_description_value_evidence_value").format(item_selected_revision_status=item.selected_revision_status,item_destination_status=item.destination_status,d_description=d.description,d_evidence=d.evidence))
 
 class RegisteredRelationEditor(QWidget):
     def __init__(self,panel,service):
@@ -101,6 +103,7 @@ class RegisteredRelationEditor(QWidget):
         for i in range(1,self.kind.count()):self.kind.setItemText(i,self.kind.itemData(i)+ui("field.user_claim"))
         if self.records.count():self.records.setItemText(0,ui("field.new_relation"))
         if self.targets.count():self.targets.setItemText(0,ui("field.select_exact_other_hero"))
+        if self.lookup is not None:self.render_lookup_status()
 
     def clear(self):
         self.lookup=None
@@ -132,7 +135,10 @@ class RegisteredRelationEditor(QWidget):
         self.records.setCurrentIndex(selected)
         self.records.blockSignals(False)
         self.select_record()
-        self.status.setText(f"{ref_label(ref)} | {self.lookup.status} | Session only; user claims are not verified canon")
+        self.render_lookup_status()
+
+    def render_lookup_status(self):
+        self.status.setText(self.panel.shell.ui("status.value_value_session_only_user_claims_are_not_verified_canon").format(value_1=ref_label(self.lookup.hero_ref),lookup_status=self.lookup.status))
 
     def new_record(self,*_):
         self.records.blockSignals(True)
