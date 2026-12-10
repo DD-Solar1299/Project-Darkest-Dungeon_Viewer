@@ -95,6 +95,10 @@ class ViewerPreview(QWidget):
             widget.setAccessibleName(widget.text())
         self.relation_list.setAccessibleName(self.panel.shell.ui("hint.related_data"))
         self.evidence.setAccessibleName(self.panel.shell.ui("hint.relation_evidence"))
+        if self.result is not None:
+            self.render_texts(self.result)
+            self.render_relation_note(self.result.data)
+            self.show_relation()
         self.update_buttons()
 
     def clear(self):
@@ -133,6 +137,25 @@ class ViewerPreview(QWidget):
         ref=d.record.ref
         rev=result.revision.index_revision
         stale=d.record.metadata["stale"]
+        self.render_texts(result)
+        rows=[]
+        for item in d.related.items:
+            edge=item.edge
+            other=item.other_ref
+            label=f"{item.direction.value} | {edge.resolution.value} | {other.entity_type if other else edge.target_type} | {other.data_id if other else edge.target_data_id}"
+            rows.append((label,item))
+        self.relation_list.replace_rows(rows)
+        self.show_relation()
+        self.render_relation_note(d)
+        self.tabs.show()
+        self.show()
+        self.update_buttons()
+
+    def render_texts(self,result):
+        d=result.data
+        ref=d.record.ref
+        rev=result.revision.index_revision
+        stale=d.record.metadata["stale"]
         self.heading.present(from_result(result,stale=stale),self.t,
             detail=self.panel.shell.ui("label.common_read_only_inspector")+" · "+ref.data_id)
         fields=d.record.parsed_data
@@ -146,20 +169,11 @@ class ViewerPreview(QWidget):
         self.texts[3].setPlainText(f"{d.localization.status.value}\nDataID fallback: {ref.data_id}\n"+
             self.panel.shell.ui("label.localization_binding_unverified_not_an_actual_translation"))
         self.texts[4].setPlainText(self.panel.shell.ui("label.original_read_only_workspace_user_changes_unavailable"))
-        rows=[]
-        for item in d.related.items:
-            edge=item.edge
-            other=item.other_ref
-            label=f"{item.direction.value} | {edge.resolution.value} | {other.entity_type if other else edge.target_type} | {other.data_id if other else edge.target_data_id}"
-            rows.append((label,item))
-        self.relation_list.replace_rows(rows)
-        self.show_relation()
+
+    def render_relation_note(self,d):
         total="—" if d.related.total is None else str(d.related.total)
         self.relation_note.setText(self.panel.shell.ui("label.evidence_based_relations_not_a_domain_viewer_route")
             +f" | {len(d.related.items)} / {total}"+(" · "+self.panel.shell.ui("label.first_page_only") if d.related.next_cursor else ""))
-        self.tabs.show()
-        self.show()
-        self.update_buttons()
 
     def selected_relation(self):
         item=self.relation_list.currentItem()

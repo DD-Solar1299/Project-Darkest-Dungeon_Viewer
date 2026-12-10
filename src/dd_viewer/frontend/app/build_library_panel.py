@@ -166,8 +166,8 @@ class BuildLibraryPanel(QWidget):
             self.recommendation.setText(self.panel.shell.ui("label.no_current_exact_hero"))
             return
         rec=snapshot.initial_recommendation
-        label="User-provided initial recommendation (not official): "+(" | ".join(rec) if rec else "NO BOUND ROW")
-        self.recommendation.setText(label+"\nOriginal game tags: "+snapshot.original_tags_status+" | Analysis: "+snapshot.analysis_tags_status)
+        label=self.panel.shell.ui("label.user_provided_initial_recommendation_not_official")+(" | ".join(rec) if rec else "NO BOUND ROW")
+        self.recommendation.setText(label+self.panel.shell.ui("status.original_game_tags")+snapshot.original_tags_status+self.panel.shell.ui("status.analysis")+snapshot.analysis_tags_status)
 
     def load_meta_fields(self,value):
         for role,combo in self.roles.items():

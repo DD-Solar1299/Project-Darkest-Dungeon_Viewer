@@ -51,7 +51,7 @@ class SkinPalettePanel(QWidget):
         self.translate()
 
     def translate(self):
-        self.table.setHorizontalHeaderLabels(tuple(self.ui(key) for key in ("alpha.palette.original","alpha.palette.planned","alpha.palette.candidate_source","alpha.skin.selected","alpha.palette.default_observation","label.protection","alpha.palette.state","alpha.palette.lock","alpha.palette.conflicts")))
+        self.table.setHorizontalHeaderLabels(tuple(self.ui(key) for key in ("alpha.palette.original","alpha.palette.planned","alpha.palette.candidate_source","alpha.skin.selected","alpha.palette.default_observation","alpha.palette.protection","alpha.palette.state","alpha.palette.lock","alpha.palette.conflicts")))
         for widget,key in ((self.portrait,"alpha.palette.open_portrait"),(self.assign,"alpha.palette.assign"),(self.swap,"alpha.palette.swap"),(self.auto,"alpha.palette.auto"),(self.lock,"alpha.palette.lock_slot"),(self.unlock,"alpha.palette.unlock_slot"),(self.reset_one,"alpha.palette.reset_selected"),(self.reset_all,"alpha.palette.reset_hero")):
             widget.setText(self.ui(key))
         if self._status_key is not None:self.status.setText(self.ui(self._status_key))

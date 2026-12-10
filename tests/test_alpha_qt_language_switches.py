@@ -91,3 +91,59 @@ def test_alpha_specialist_delta_controls_and_stable_choices_all_languages():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_dynamic_context_and_child_widgets_all_languages():
+    from uuid import uuid4
+    from dd_viewer.bootstrap import create_read_session,create_diagnostics,READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.shared.contracts.read_session import CandidateView
+    from dd_viewer.shared.models.identity import SourceType,SourceStatus
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"favorites","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"))
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        window.resize(1440,900)
+        window.show()
+        skin=window.hero_skin_panel
+        build=window.hero_build_panel
+        read=window.read_panel
+        comic=window.hero_comic_settings_panel
+        assert window.open_route("hero.skin").supported
+        skin.direction.setCurrentIndex(skin.direction.findData(True))
+        candidate=CandidateView(uuid4(),SourceType.BASE_GAME,"fixture",SourceStatus.CANDIDATE,
+            ("structure:heroes,effects,shared","binary_candidate:_windows/Darkest.exe","Title missing or ambiguous","project.xml"))
+        read.candidate=candidate
+        read.render_candidate()
+        skin.set_message(skin.status,"alpha.skin.hero_candidates",count=7)
+        build.message=("label.modifier_page_value_value",{"mod_page_items_count":4,"mod_page_total":12})
+        comic.set_status("action.index_revision_changed_reload_exact_hero")
+        for value,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(value))
+            app.processEvents()
+            assert window.applied_settings.game_language=="koreana"
+            assert skin.direction.currentData() is True
+            assert skin.status.text()==ui_text(value,"alpha.skin.hero_candidates").format(count=7)
+            assert ui_text(value,"label.modifier_page_value_value").format(mod_page_items_count=4,mod_page_total=12) in build.note.text()
+            assert comic.status.text()==ui_text(value,"action.index_revision_changed_reload_exact_hero")
+            assert read.candidate is candidate
+            assert ui_text(value,"alpha.source.candidate") in read.preview_note.text()
+            assert ui_text(value,"alpha.source.structure").format(value="heroes,effects,shared") in read.preview_note.text()
+            assert "_windows/Darkest.exe" in read.preview_note.text() and "project.xml" in read.preview_note.text()
+            assert skin.palette.table.horizontalHeaderItem(5).text()==ui_text(value,"alpha.palette.protection")
+            assert skin.palette.assign.text()==ui_text(value,"alpha.palette.assign")
+            assert skin.fx.runtime.text()==ui_text(value,"alpha.fx.runtime_gated")
+            assert not skin.palette.assign.isEnabled() and not skin.fx.runtime.isEnabled() and not skin.merge.isEnabled()
+            assert build.library.save_meta.text()==ui_text(value,"action.save_user_roles_tags_session")
+            assert comic.relation_editor.save.text()==ui_text(value,"action.save_relation")
+            assert window.hero_codex_panel.special_panel.inspect.text()==ui_text(value,"action.inspect_exact_related_record")
+            # Real Qt paint via the offscreen platform; does not prove a native
+            # Windows monitor, font fallback, wrapping or user visual acceptance.
+            assert skin.isVisible()
+            image=window.grab()
+            assert not image.isNull() and image.width()>0 and image.height()>0
+    finally:
+        window.close()
+        assert bridge.shutdown()

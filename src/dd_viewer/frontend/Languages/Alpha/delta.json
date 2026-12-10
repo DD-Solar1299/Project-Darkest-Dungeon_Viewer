@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_status": "Standard review + new context-specific entries, including new project Korean drafts; original custom values unchanged. Native/visible UI acceptance pending.",
+  "review_status": "2026-12-10 machine-assisted standard language review and context-specific additions; existing custom values preserved; native semantic and visible Windows acceptance pending.",
   "languages": {
     "en": {
       "alpha.skin.inventory_notice": "Hero Skins — READ ONLY · only candidates from the committed index. In Data Files, refresh changed sources, then reload heroes.",
@@ -157,7 +157,8 @@
       "alpha.fx.no_context": "No current FX context",
       "alpha.fx.priority_unavailable": "Priority unavailable; Export BLOCKED",
       "alpha.fx.requests_cleared": "Previous FX requests cleared; reconfirm after scan",
-      "alpha.fx.inventory_mismatch": "FX inventory mismatch; reload"
+      "alpha.fx.inventory_mismatch": "FX inventory mismatch; reload",
+      "alpha.palette.protection": "Slot protection"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -314,7 +315,8 @@
       "alpha.fx.no_context": "현재 FX 문맥 없음",
       "alpha.fx.priority_unavailable": "우선순위 사용 불가 · Export 차단",
       "alpha.fx.requests_cleared": "이전 FX 요청 해제됨 · 탐색 후 재확인",
-      "alpha.fx.inventory_mismatch": "FX 인벤토리 불일치 · 다시 조회"
+      "alpha.fx.inventory_mismatch": "FX 인벤토리 불일치 · 다시 조회",
+      "alpha.palette.protection": "슬롯 보호"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -471,7 +473,8 @@
       "alpha.fx.no_context": "現在のFXコンテキストなし",
       "alpha.fx.priority_unavailable": "優先度利用不可・Exportはブロック",
       "alpha.fx.requests_cleared": "以前のFX要求を解除・探索後に再確認",
-      "alpha.fx.inventory_mismatch": "FXインベントリ不一致・再取得"
+      "alpha.fx.inventory_mismatch": "FXインベントリ不一致・再取得",
+      "alpha.palette.protection": "スロット保護"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -628,7 +631,8 @@
       "alpha.fx.no_context": "无当前 FX 上下文",
       "alpha.fx.priority_unavailable": "优先级不可用，导出已阻止",
       "alpha.fx.requests_cleared": "先前 FX 请求已清除，请扫描后重新确认",
-      "alpha.fx.inventory_mismatch": "FX 清单不匹配，请重新加载"
+      "alpha.fx.inventory_mismatch": "FX 清单不匹配，请重新加载",
+      "alpha.palette.protection": "槽位保护"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -785,7 +789,8 @@
       "alpha.fx.no_context": "無目前 FX 情境",
       "alpha.fx.priority_unavailable": "優先順序無法使用，匯出已封鎖",
       "alpha.fx.requests_cleared": "先前 FX 請求已清除，請掃描後重新確認",
-      "alpha.fx.inventory_mismatch": "FX 清單不符，請重新載入"
+      "alpha.fx.inventory_mismatch": "FX 清單不符，請重新載入",
+      "alpha.palette.protection": "欄位保護"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -942,7 +947,8 @@
       "alpha.fx.no_context": "Aucun contexte FX actuel",
       "alpha.fx.priority_unavailable": "Priorité indisponible ; export bloqué",
       "alpha.fx.requests_cleared": "Demandes FX précédentes effacées ; reconfirmer après analyse",
-      "alpha.fx.inventory_mismatch": "Inventaire FX incohérent ; recharger"
+      "alpha.fx.inventory_mismatch": "Inventaire FX incohérent ; recharger",
+      "alpha.palette.protection": "Protection d’emplacement"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -1099,7 +1105,8 @@
       "alpha.fx.no_context": "Kein aktueller FX-Kontext",
       "alpha.fx.priority_unavailable": "Priorität nicht verfügbar; Export blockiert",
       "alpha.fx.requests_cleared": "Vorherige FX-Anfragen gelöscht; nach Scan erneut bestätigen",
-      "alpha.fx.inventory_mismatch": "FX-Inventar stimmt nicht überein; neu laden"
+      "alpha.fx.inventory_mismatch": "FX-Inventar stimmt nicht überein; neu laden",
+      "alpha.palette.protection": "Slot-Schutz"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -1256,7 +1263,8 @@
       "alpha.fx.no_context": "Sin contexto FX actual",
       "alpha.fx.priority_unavailable": "Prioridad no disponible; exportación bloqueada",
       "alpha.fx.requests_cleared": "Solicitudes FX anteriores borradas; reconfirmar tras explorar",
-      "alpha.fx.inventory_mismatch": "Inventario FX no coincide; recargar"
+      "alpha.fx.inventory_mismatch": "Inventario FX no coincide; recargar",
+      "alpha.palette.protection": "Protección de ranura"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -1413,7 +1421,8 @@
       "alpha.fx.no_context": "Nessun contesto FX corrente",
       "alpha.fx.priority_unavailable": "Priorità non disponibile; esportazione bloccata",
       "alpha.fx.requests_cleared": "Richieste FX precedenti cancellate; riconfermare dopo scansione",
-      "alpha.fx.inventory_mismatch": "Inventario FX non corrisponde; ricaricare"
+      "alpha.fx.inventory_mismatch": "Inventario FX non corrisponde; ricaricare",
+      "alpha.palette.protection": "Protezione slot"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -1570,7 +1579,8 @@
       "alpha.fx.no_context": "Нет текущего контекста FX",
       "alpha.fx.priority_unavailable": "Приоритет недоступен; экспорт заблокирован",
       "alpha.fx.requests_cleared": "Предыдущие запросы FX очищены; подтвердите после сканирования",
-      "alpha.fx.inventory_mismatch": "Несоответствие инвентаря FX; загрузите заново"
+      "alpha.fx.inventory_mismatch": "Несоответствие инвентаря FX; загрузите заново",
+      "alpha.palette.protection": "Защита слота"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -1727,7 +1737,8 @@
       "alpha.fx.no_context": "Brak bieżącego kontekstu FX",
       "alpha.fx.priority_unavailable": "Priorytet niedostępny; eksport zablokowany",
       "alpha.fx.requests_cleared": "Poprzednie żądania FX wyczyszczone; potwierdź po skanowaniu",
-      "alpha.fx.inventory_mismatch": "Niezgodność inwentarza FX; wczytaj ponownie"
+      "alpha.fx.inventory_mismatch": "Niezgodność inwentarza FX; wczytaj ponownie",
+      "alpha.palette.protection": "Ochrona slotu"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -1884,7 +1895,8 @@
       "alpha.fx.no_context": "Žádný aktuální kontext FX",
       "alpha.fx.priority_unavailable": "Priorita nedostupná; export blokován",
       "alpha.fx.requests_cleared": "Předchozí požadavky FX zrušeny; potvrďte po prohledání",
-      "alpha.fx.inventory_mismatch": "Neshoda inventáře FX; znovu načtěte"
+      "alpha.fx.inventory_mismatch": "Neshoda inventáře FX; znovu načtěte",
+      "alpha.palette.protection": "Ochrana slotu"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -2041,7 +2053,8 @@
       "alpha.fx.no_context": "Sem contexto FX atual",
       "alpha.fx.priority_unavailable": "Prioridade indisponível; exportação bloqueada",
       "alpha.fx.requests_cleared": "Solicitações FX anteriores limpas; reconfirmar após análise",
-      "alpha.fx.inventory_mismatch": "Inventário FX divergente; recarregue"
+      "alpha.fx.inventory_mismatch": "Inventário FX divergente; recarregue",
+      "alpha.palette.protection": "Proteção do slot"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -2198,7 +2211,8 @@
       "alpha.fx.no_context": "현재 FX 문맥 없음",
       "alpha.fx.priority_unavailable": "우선순위 사용 불가 · Export 차단",
       "alpha.fx.requests_cleared": "이전 FX 요청 해제됨 · 탐색 후 재확인",
-      "alpha.fx.inventory_mismatch": "FX 인벤토리 불일치 · 다시 조회"
+      "alpha.fx.inventory_mismatch": "FX 인벤토리 불일치 · 다시 조회",
+      "alpha.palette.protection": "슬롯 보호"
     }
   }
 }
