@@ -22,4 +22,4 @@ pythonpath = ["src", "."]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-"dd_viewer.frontend" = ["Languages/Default/*.json", "Languages/User/*.json"]
+"dd_viewer.frontend" = ["Languages/Default/*.json", "Languages/User/*.json", "Languages/Alpha/*.json"]

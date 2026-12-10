@@ -16,9 +16,25 @@ def _catalog(language):
         return data["keys"]
     except (OSError,ValueError,KeyError,TypeError):
         return {}
+@lru_cache(maxsize=14)
+def _delta(language):
+    if language not in LANGUAGE_IDS:
+        return {}
+    try:
+        data=json.loads(files("dd_viewer.frontend").joinpath("Languages","Alpha","delta.json").read_text(encoding="utf-8"))
+        if data["schema_version"]!=1:
+            return {}
+        entries=data["languages"][language]
+        if not isinstance(entries,dict) or any(not k.startswith("alpha.") or k in _catalog(language) or not isinstance(v,str) or not v for k,v in entries.items()):
+            return {}
+        return entries
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        return {}
+
 def ui_text(language,key):
-    value=_catalog(ALIASES.get(language,language)).get(key)
+    language=ALIASES.get(language,language)
+    value=_catalog(language).get(key) or _delta(language).get(key)
     if isinstance(value,str) and value:
         return value
-    value=_catalog("en").get(key)
+    value=_catalog("en").get(key) or _delta("en").get(key)
     return value if isinstance(value,str) and value else key

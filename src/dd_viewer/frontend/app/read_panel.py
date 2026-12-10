@@ -233,12 +233,12 @@ class ReadPanel(QWidget):
             (self.cancel,"취소 요청","Request cancel"),(self.search_cancel,"검색 취소","Cancel search"),(self.next,"다음 페이지","Next page"),(self.open_record,"공통 상세 조회","Inspect record")):
             widget.setText(t(ko,en))
             widget.setAccessibleName(t(ko,en))
-        self.loc_load.setText(t("번역 진단 · 파일 목록","Translation diagnostics · files"))
-        self.loc_run.setText(t("읽기 전용 검사","Read-only check"))
-        self.loc_files.setAccessibleName(t("번역 파일","Localization file"))
-        self.loc_source.setPlaceholderText(t("원문 언어 ID (english)","Source language ID (english)"))
-        self.loc_target.setPlaceholderText(t("대상 언어 ID (koreana)","Target language ID (koreana)"))
-        self.loc_result.setAccessibleName(t("번역 진단 결과","Localization diagnostic result"))
+        self.loc_load.setText(self.shell.ui("alpha.loc.diagnostics_files"))
+        self.loc_run.setText(self.shell.ui("alpha.loc.read_only_check"))
+        self.loc_files.setAccessibleName(self.shell.ui("alpha.loc.file"))
+        self.loc_source.setPlaceholderText(self.shell.ui("alpha.loc.source_language_id"))
+        self.loc_target.setPlaceholderText(self.shell.ui("alpha.loc.target_language_id"))
+        self.loc_result.setAccessibleName(self.shell.ui("alpha.loc.diagnostic_result"))
         self.render_sources()
         self.update_buttons()
         self.update_record_favorite()
@@ -403,7 +403,7 @@ class ReadPanel(QWidget):
         choice=self.loc_files.currentData()
         if choice is not None:
             self.loc_result.setPlainText(choice.file_ref.path+" | "+choice.status.value
-                +"\n"+self.t("관측된 언어 (최대 128개): ","Observed languages (up to 128): ")
+                +"\n"+self.shell.ui("alpha.loc.observed_languages")
                 +", ".join(choice.observed_languages))
 
     def load_loc_files(self):
@@ -439,7 +439,7 @@ class ReadPanel(QWidget):
             self.loc_files.clear()
             for choice in data.items:self.loc_files.addItem(choice.file_ref.path+" | "+choice.status.value,choice)
             self.loc_files.blockSignals(False)
-            self.loc_summary.setText(self.t("파일 목록 · 읽기 전용","File list · READ ONLY")+f" | revision {data.index_revision} | {len(data.items)}"
+            self.loc_summary.setText(self.shell.ui("alpha.loc.files_read_only")+f" | revision {data.index_revision} | {len(data.items)}"
                 +(" | STALE" if data.stale else "")+(" | TRUNCATED" if data.truncated else "")
                 +(" | SOURCE COVERAGE INCOMPLETE" if not data.coverage_complete else ""))
             self.loc_choice_changed()
@@ -448,10 +448,10 @@ class ReadPanel(QWidget):
             and data.source_language==command.loc_source_language.casefold() and data.target_language==command.loc_target_language.casefold()):
             if data.status=="STALE" or data.index_revision!=self.loc_list.index_revision:
                 self.invalidate_loc()
-                self.loc_summary.setText("STALE — "+self.t("파일 목록 다시 조회","Reload file list"))
+                self.loc_summary.setText("STALE — "+self.shell.ui("alpha.loc.reload_files"))
                 return
             def value(n):return "—" if n is None else str(n)
-            lines=[self.t("읽기 전용 · 번역 승인 아님","READ ONLY · not translation approval"),data.file_ref.path,
+            lines=[self.shell.ui("alpha.loc.not_approval"),data.file_ref.path,
                 f"SourceID: {data.file_ref.source_id} | SHA256: {data.file_ref.fingerprint.digest} | revision {data.index_revision}",
                 f"{data.source_language} → {data.target_language} | {data.status}",
                 f"Entries: {value(data.source_entries)} / {value(data.target_entries)} | Compared: {data.compared_unique_keys}",
