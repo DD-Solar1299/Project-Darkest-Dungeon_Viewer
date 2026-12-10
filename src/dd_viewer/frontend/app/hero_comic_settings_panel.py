@@ -109,6 +109,8 @@ class HeroComicSettingsPanel(QWidget):
 
     def translate(self):
         self.relation_editor.translate()
+        for widget,key in ((self.load,"action.load_heroes"),(self.next,"action.next"),(self.select,"action.open_exact_hero")):
+            widget.setText(self.shell.ui(key))
         if self._status_spec is not None:
             key,values=self._status_spec
             self.set_status(key,**values)

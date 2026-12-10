@@ -205,6 +205,9 @@ class HeroCodexPanel(QWidget):
 
     def translate(self):
         self.special_panel.translate()
+        ui=self.shell.ui
+        for widget,key in ((self.comic_manage,"action.open_hero_settings_comic_management"),(self.content_open,"action.inspect_exact_record"),(self.related_open,"action.inspect_exact_record"),(self.related_close,"action.close_details"),(self.registered_open,"action.inspect_exact_related_hero"),(self.registered_close,"action.close_details"),(self.registered_manage,"action.open_hero_settings_registered_relations")):
+            widget.setText(ui(key))
         for combo,pairs in ((self.category,(("field.all",""),("label.combat_candidate","COMBAT_KEY_CANDIDATE"),("label.camping_candidate","CAMPING_KEY_CANDIDATE"),("label.mode_bark_id","MODE_BARK_ID"),("label.unclassified_bark","BARK_UNCLASSIFIED"),("label.journal_candidate","JOURNAL_KEY_CANDIDATE"),("label.unclassified","UNCLASSIFIED"))),(self.related_class,(("label.all_declarations",None),("label.exclusive_declaration","EXCLUSIVE_DECLARATION"),("label.related_declaration","RELATED_DECLARATION"),("label.unresolved_reference","UNRESOLVED_REFERENCE")))):
             for key,value in pairs:relabel_choice(combo,value,self.shell.ui(key))
         relabel_choice(self.source,None,self.shell.ui("field.all_sources"))
@@ -229,7 +232,10 @@ class HeroCodexPanel(QWidget):
         self.load.setText(self.shell.ui("action.load_heroes"))
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))
-        if self.snapshot is not None:self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
+        if self.snapshot is not None:
+            self.render_overview(self.snapshot)
+            self.render_coverage(self.snapshot)
+            self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         if self.registered_lookup is not None:
             self.registered_graph.present(self.registered_lookup)
             item=self.registered_list.currentItem()
@@ -418,10 +424,10 @@ class HeroCodexPanel(QWidget):
         entry=item.data(Qt.ItemDataRole.UserRole)
         lines=[f"{entry.category} | {entry.data_id}",entry.classification,entry.summary,entry.resolution,
             "Native localized name / description: UNVERIFIED_MAPPING"]
-        lines.extend(f"Path: {ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}" for ref in entry.path)
+        lines.extend(self.shell.ui("label.path_value_value_value_value_rvalue").format(ref_entity_type=ref.entity_type,ref_data_id=ref.data_id,ref_source_id=ref.source_id,ref_record_id=ref.record_id,ref_record_revision=ref.record_revision) for ref in entry.path)
         for evidence in entry.evidence:
             lines.append(f"{evidence.evidence_type.value} | {evidence.verification.value} | {evidence.file_ref.path}:{evidence.span} | SHA-256 {evidence.file_ref.fingerprint.digest if evidence.file_ref.fingerprint else 'UNKNOWN'} | {evidence.raw_value!r}")
-        if entry.ref is None:lines.append("Exact destination unavailable")
+        if entry.ref is None:lines.append(self.shell.ui("status.exact_destination_unavailable"))
         self.related_evidence.setPlainText("\n".join(lines))
         self.update_buttons()
 
@@ -429,7 +435,7 @@ class HeroCodexPanel(QWidget):
         if not self.related_open.isEnabled():return
         entry=self.related_list.currentItem().data(Qt.ItemDataRole.UserRole)
         self.related_ref=entry.ref
-        self.related_detail.setPlainText("Loading exact record")
+        self.related_detail.setPlainText(self.shell.ui("label.loading_exact_record"))
         self.related_detail.show()
         self.submit(ReadCommand(R.DETAIL,record_ref=entry.ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(entry.ref.source,)),"related")
@@ -501,7 +507,7 @@ class HeroCodexPanel(QWidget):
             self.update_buttons()
             return
         self.registered_ref=entry.other_endpoint
-        self.registered_detail.setPlainText("Checking exact related hero")
+        self.registered_detail.setPlainText(self.shell.ui("label.checking_exact_related_hero"))
         self.registered_detail.show()
         self.submit(ReadCommand(R.DETAIL,record_ref=self.registered_ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(self.registered_ref.source,)),"registered")
@@ -534,7 +540,7 @@ class HeroCodexPanel(QWidget):
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="Exact event destination (read-only)"
             else:
-                self.special_panel.show_exact_detail(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.special_panel.show_exact_detail(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
                 self.message="Event detail unavailable; selection retained"
             self.special_ref=None
             self.update_buttons()
@@ -549,7 +555,7 @@ class HeroCodexPanel(QWidget):
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="Exact related hero (read-only)"
             else:
-                self.registered_detail.setPlainText(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.registered_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
                 self.message="Registered relation destination unavailable; selection retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True
@@ -565,7 +571,7 @@ class HeroCodexPanel(QWidget):
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="Exact committed content (read-only)"
             else:
-                self.related_detail.setPlainText(result.errors[0].message_key if result.errors else "Exact destination unavailable")
+                self.related_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
                 self.message="Related detail unavailable; selection retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True
@@ -617,26 +623,46 @@ class HeroCodexPanel(QWidget):
         # No candidate is presented as an official or viewable comic.
         self.comic_note.setText(self.shell.ui("status.background_comic_value_staged_candidates_value_images_unavailable_unti").format(lookup_status=lookup.status,lookup_candidates_count=len(lookup.candidates)))
 
-    def present(self):
-        v=self.snapshot
+    def render_overview(self,v):
+        ui=self.shell.ui
         ref=v.hero_ref
         loc=v.detail.localization
-        lines=[f"Class ID: {ref.data_id}",f"Source: {ref.source.value} | {ref.source_id}",f"Record: {ref.record_id} | r{ref.record_revision}",
-            f"Index revision: {v.index_revision}",f"Class localization: {loc.status.value} | {loc.language}"]
+        lines=[ui("field.class_id_value").format(ref_data_id=ref.data_id),
+            ui("field.source_value_value").format(source_value=ref.source.value,ref_source_id=ref.source_id),
+            ui("label.record_value_rvalue").format(ref_record_id=ref.record_id,ref_record_revision=ref.record_revision),
+            ui("field.index_revision_value.a26896af").format(v_index_revision=v.index_revision),
+            ui("label.class_localization_value_value").format(status_value=loc.status.value,loc_language=loc.language)]
         lines.extend(f"{e.text} | {e.file_ref.path}:{e.span}" for e in loc.entries)
         if v.registered_names:
             ko,en,name_ko,name_en=v.registered_names
-            lines.extend((f"User-registered class: {ko} / {en}",f"User-registered default name: {name_ko} / {name_en} (not a game/Save name)"))
-        else:lines.append("User-registered default name: UNBOUND")
-        lines.extend(("Background: "+v.background_status,"Journal: "+v.journal_status,"No generated lore or default hero relationship."))
+            lines.extend((ui("label.user_registered_class_value_value").format(ko=ko,en=en),
+                ui("label.user_registered_default_name_value_value_not_a_game_save_name").format(name_ko=name_ko,name_en=name_en)))
+        else:lines.append(ui("label.user_registered_default_name_unbound"))
+        lines.extend((ui("label.background.d72d9bf")+v.background_status,ui("label.journal")+v.journal_status,ui("label.no_generated_lore_or_default_hero_relationship")))
         self.overview.setPlainText("\n".join(lines))
+
+    def render_coverage(self,v):
+        ui=self.shell.ui
+        lines=[ui("status.text_value_truncated_value").format(v_text_status=v.text_status,v_truncated=v.truncated),
+            ui("label.dialogue_categories_key_candidates_only_runtime_trigger_unverified_map"),ui("label.party")+v.party_status,
+            ui("label.town_event")+v.town_event_status,ui("label.special_event")+v.special_event_status,
+            ui("label.related_content")+v.related_content_status,ui("label.native_comic_mapping")+v.comic_status,
+            ui("label.native_relationship_mapping")+v.relationship_status,
+            ui("status.unavailable_is_not_proof_of_absence_editing_belongs_to_hero_settings")]
+        report=v.related_content
+        if report is not None:
+            lines.extend((ui("status.related_native_mappings_unverified")+", ".join(report.unsupported_categories),
+                ui("label.related_limits")+", ".join(report.limitations)))
+        self.coverage.setPlainText("\n".join(lines))
+
+    def present(self):
+        v=self.snapshot
+        ref=v.hero_ref
+        self.render_overview(v)
         self.refresh_comic()
         self.refresh_registered()
         self.present_special_events()
-        self.coverage.setPlainText("\n".join((f"Text: {v.text_status} | truncated {v.truncated}",
-            "Dialogue categories: KEY_CANDIDATES_ONLY | Runtime trigger: UNVERIFIED_MAPPING","Party: "+v.party_status,"Town event: "+v.town_event_status,
-            "Special event: "+v.special_event_status,"Related content: "+v.related_content_status,"Native comic mapping: "+v.comic_status,
-            "Native relationship mapping: "+v.relationship_status,"Unavailable is not proof of absence; editing belongs to Hero Settings.")))
+        self.render_coverage(v)
         self.mechanic.setPlainText("\n".join(mechanic_lines(v.mechanics,self.shell.ui)))
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic),v.mechanics is None or v.mechanics.discovery_status!="NOT_OBSERVED_IN_SUPPORTED_FIELDS")
         content=[]
@@ -677,8 +703,6 @@ class HeroCodexPanel(QWidget):
         if report is not None:
             for kind in sorted(set(report.unsupported_categories)|{entry.category for entry in report.entries}):
                 self.related_category.addItem(kind,kind)
-            self.coverage.appendPlainText("Related native mappings unverified: "+", ".join(report.unsupported_categories))
-            self.coverage.appendPlainText("Related limits: "+", ".join(report.limitations))
         self.related_category.blockSignals(False)
         self.related_class.setCurrentIndex(0)
         self.related_search.clear()

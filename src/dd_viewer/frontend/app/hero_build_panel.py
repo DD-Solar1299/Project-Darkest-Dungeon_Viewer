@@ -77,7 +77,8 @@ class HeroBuildPanel(QWidget):
         self.remove_skill=QPushButton("Remove selected")
         self.extra_skills=QListWidget()
         self.extra_skills.setMaximumHeight(95)
-        extra.addWidget(QLabel("Additional skills"))
+        self.additional_skills_label=QLabel()
+        extra.addWidget(self.additional_skills_label)
         extra.addWidget(self.extra_skills,1)
         extra.addWidget(self.add_skill)
         extra.addWidget(self.remove_skill)
@@ -258,6 +259,11 @@ class HeroBuildPanel(QWidget):
 
     def translate(self):
         self.library.translate()
+        ui=self.shell.ui
+        for widget,key in ((self.add_skill,"action.add_selected_skill"),(self.remove_skill,"action.remove_selected"),(self.additional_skills_label,"label.additional_skills"),(self.direct,"label.direct_input_mode_not_calculated"),(self.clear_direct,"action.clear_direct_inputs_normal_mode"),(self.mod_load,"action.load_candidates"),(self.mod_next,"action.next"),(self.mod_add,"action.select_for_preview"),(self.mod_remove,"action.remove_selected"),(self.mod_open,"action.inspect_exact_candidate_relation"),(self.upgrade_open,"action.read_exact_tree_requirement"),(self.description_hover,"label.hover_description"),(self.description_click,"label.detailed_description"),(self.description_pin,"label.pin_description"),(self.compare,"action.compare_current_definitions"),(self.send_viewer,"action.send_applied_snapshot_to_viewer")):
+            widget.setText(ui(key))
+        self.resolve_level.setPrefix(ui("label.resolve"))
+        for w in self.pending_buttons:w.setText(ui("label.share_file_blocked_a01"))
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
         relabel_choice(self.mode,"SAVE",self.shell.ui("field.save_blocked_a06"))
@@ -810,7 +816,7 @@ class HeroBuildPanel(QWidget):
         self.mod_links.clear()
         self.mod_links.addItem(self.shell.ui("field.candidate_or_select_related_record"),None)
         self.mod_detail.clear()
-        lines=["Virtual selections only — actual active effects UNKNOWN"]
+        lines=[self.shell.ui("status.virtual_selections_only_actual_active_effects_unknown")]
         def link(ref):
             if ref is not None and not any(self.mod_links.itemData(i)==ref for i in range(self.mod_links.count())):
                 self.mod_links.addItem(f"{ref.entity_type} | {ref.data_id} | {ref.source_id} | {ref.record_id}",ref)
@@ -826,7 +832,7 @@ class HeroBuildPanel(QWidget):
             link(obs.ref)
             describe_edges(obs.relations)
         for observed in v.set_observations:
-            lines.append(f"Set {observed.data_id} | {observed.source_id} | {observed.status} | {len(observed.members)} selected refs")
+            lines.append(self.shell.ui("label.set_value_value_value_value_selected_refs").format(observed_data_id=observed.data_id,observed_source_id=observed.source_id,observed_status=observed.status,observed_members_count=len(observed.members)))
             link(observed.ref)
             describe_edges(observed.relations)
         self.mod_info.setPlainText("\n".join(lines))
