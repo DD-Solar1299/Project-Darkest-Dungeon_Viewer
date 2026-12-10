@@ -108,6 +108,7 @@ class HeroComicSettingsPanel(QWidget):
         self.status.setText(self.shell.ui(key).format(**values) if values else self.shell.ui(key))
 
     def translate(self):
+        self.relation_editor.translate()
         if self._status_spec is not None:
             key,values=self._status_spec
             self.set_status(key,**values)

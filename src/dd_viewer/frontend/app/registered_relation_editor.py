@@ -10,7 +10,7 @@ from dd_viewer.shared.contracts.query import Query,PageRequest,Page
 from dd_viewer.shared.contracts.result import ResultStatus
 
 def confirm(widget,message):
-    return QMessageBox.question(widget,"Registered relation",message)==QMessageBox.StandardButton.Yes
+    return QMessageBox.question(widget,widget.panel.shell.ui("label.registered_relation"),widget.panel.shell.ui(message))==QMessageBox.StandardButton.Yes
 
 def ref_label(ref):
     return f"{ref.data_id} | {ref.source.value} | {ref.source_id} | {ref.record_id} | r{ref.record_revision}"
@@ -83,6 +83,24 @@ class RegisteredRelationEditor(QWidget):
         self.save.clicked.connect(self.save_record)
         self.delete.clicked.connect(self.delete_record)
         self.update_buttons()
+        self.translate()
+
+    def translate(self):
+        ui=self.panel.shell.ui
+        self.target_search.setPlaceholderText(ui("hint.other_hero_name_or_id"))
+        self.name.setPlaceholderText(ui("hint.relation_name"))
+        self.description.setPlaceholderText(ui("hint.description_max_2048"))
+        self.evidence.setPlaceholderText(ui("hint.evidence_source_explanation_max_2048"))
+        for widget,key in ((self.target_load,"action.find_other_hero"),(self.target_next,"action.next"),(self.target_check,"action.validate_exact_hero"),(self.new,"action.new"),(self.save,"action.save_relation"),(self.delete,"action.delete_selected")):
+            widget.setText(ui(key))
+        self.target_source.setItemText(0,ui("field.all_sources"))
+        for i in range(1,self.target_source.count()):
+            value=self.target_source.itemData(i)
+            self.target_source.setItemText(i,ui({"base_game":"label.base_game","local_mod":"label.local_mods","steam_mod":"label.steam_workshop_mods","user_custom":"label.user_custom_mods"}.get(value,value)))
+        self.kind.setItemText(0,ui("field.select_classification"))
+        for i in range(1,self.kind.count()):self.kind.setItemText(i,self.kind.itemData(i)+ui("field.user_claim"))
+        if self.records.count():self.records.setItemText(0,ui("field.new_relation"))
+        if self.targets.count():self.targets.setItemText(0,ui("field.select_exact_other_hero"))
 
     def clear(self):
         self.lookup=None
@@ -90,7 +108,7 @@ class RegisteredRelationEditor(QWidget):
         self.records.clear()
         self.records.blockSignals(False)
         self.new_record()
-        self.status.setText("Select a current exact hero")
+        self.status.setText(self.panel.shell.ui("status.select_a_current_exact_hero"))
 
     def refresh(self,preferred=None):
         ref=self.panel.hero_ref
@@ -100,12 +118,12 @@ class RegisteredRelationEditor(QWidget):
         result=self.service.relation_lookup(ref)
         if result.status not in (ResultStatus.OK,ResultStatus.PARTIAL) or not isinstance(result.data,RegisteredRelationLookup) or result.data.hero_ref!=ref:
             self.clear()
-            self.status.setText("Relation lookup failed")
+            self.status.setText(self.panel.shell.ui("error.relation_lookup_failed"))
             return
         self.lookup=result.data
         self.records.blockSignals(True)
         self.records.clear()
-        self.records.addItem("New relation",None)
+        self.records.addItem(self.panel.shell.ui("field.new_relation"),None)
         selected=0
         for item in self.lookup.items:
             r=item.record
@@ -140,7 +158,7 @@ class RegisteredRelationEditor(QWidget):
         self.name.setText(d.name)
         self.description.setPlainText(d.description)
         self.evidence.setPlainText(d.evidence)
-        self.target_note.setText("Stored endpoint: "+ref_label(item.other_endpoint)+" | Recheck before saving")
+        self.target_note.setText(self.panel.shell.ui("label.stored_endpoint")+ref_label(item.other_endpoint)+self.panel.shell.ui("label.recheck_before_saving"))
         self.update_buttons()
 
     def invalidate_target(self,*_):
@@ -178,20 +196,20 @@ class RegisteredRelationEditor(QWidget):
             self.target_page=None
             if valid and self.requested==self.conditions() and isinstance(result.data,Page) and result.data.index_revision==self.panel.index_revision and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
                 self.target_page=result.data
-                self.targets.addItem("Select exact other hero",None)
+                self.targets.addItem(self.panel.shell.ui("field.select_exact_other_hero"),None)
                 for row in result.data.items:
                     ref=row.record_ref
                     if ref is not None and not row.candidate.stale and hero_key(ref)!=hero_key(self.panel.hero_ref):
                         if self.editing is None or ref==self.editing.other_endpoint:self.targets.addItem(ref_label(ref),ref)
-                self.target_note.setText("Select and validate an exact other hero")
-            else:self.target_note.setText("Other hero search failed or revision changed")
+                self.target_note.setText(self.panel.shell.ui("label.select_and_validate_an_exact_other_hero"))
+            else:self.target_note.setText(self.panel.shell.ui("error.other_hero_search_failed_or_revision_changed"))
         elif operation=="relation_check":
             self.target_ref=None
             if valid and isinstance(result.data,ViewerDetail) and result.revision is not None and (
                 result.data.record.ref,result.revision.index_revision)==self.target_expected and not result.data.record.metadata["stale"]:
                 self.target_ref=result.data.record.ref
-                self.target_note.setText("Exact current endpoint: "+ref_label(self.target_ref))
-            else:self.target_note.setText("Other endpoint unavailable; no fallback")
+                self.target_note.setText(self.panel.shell.ui("label.exact_current_endpoint")+ref_label(self.target_ref))
+            else:self.target_note.setText(self.panel.shell.ui("label.other_endpoint_unavailable_no_fallback"))
         self.update_buttons()
 
     def update_buttons(self,*_):
@@ -210,21 +228,21 @@ class RegisteredRelationEditor(QWidget):
             first,second=(self.panel.hero_ref,self.target_ref) if self.editing is None else self.editing.record.draft.endpoints
             draft=RegisteredRelationDraft(first,second,RegisteredRelationKind(self.kind.currentData()),self.name.text().strip(),self.description.toPlainText().strip(),self.evidence.toPlainText().strip())
         except (ValueError,TypeError):
-            self.status.setText("Valid classification, name, description and evidence required")
+            self.status.setText(self.panel.shell.ui("status.valid_classification_name_description_and_evidence_required"))
             return
-        if not confirm(self,"Save this user-registered relation in the current app session?"):return
+        if not confirm(self,"label.save_this_user_registered_relation_in_the_current_app_session"):return
         old=self.editing.record if self.editing else None
         result=self.service.save_relation(self.panel.hero_ref,draft,expected_revision=self.lookup.library_revision,confirmed=True,
             relation_id=old.relation_id if old else None,expected_relation_revision=old.revision if old else None)
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):
             chosen=next((item.record.relation_id for item in result.data.items if item.record.draft==draft),None)
             self.refresh(chosen)
-        else:self.status.setText(result.errors[0].message_key if result.errors else "Save failed; reload required")
+        else:self.status.setText(self.panel.shell.ui(result.errors[0].message_key) if result.errors else self.panel.shell.ui("error.save_failed_reload_required"))
 
     def delete_record(self):
-        if not self.delete.isEnabled() or not confirm(self,"Delete this user-registered relation? Original game data is unchanged."):return
+        if not self.delete.isEnabled() or not confirm(self,"label.delete_this_user_registered_relation_original_game_data_is_unchanged"):return
         old=self.editing.record
         result=self.service.delete_relation(self.panel.hero_ref,old.relation_id,expected_revision=self.lookup.library_revision,
             expected_relation_revision=old.revision,confirmed=True)
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL):self.refresh()
-        else:self.status.setText(result.errors[0].message_key if result.errors else "Delete failed; reload required")
+        else:self.status.setText(self.panel.shell.ui(result.errors[0].message_key) if result.errors else self.panel.shell.ui("error.delete_failed_reload_required"))

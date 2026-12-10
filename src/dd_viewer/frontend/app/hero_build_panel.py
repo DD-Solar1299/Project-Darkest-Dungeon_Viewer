@@ -257,6 +257,7 @@ class HeroBuildPanel(QWidget):
         return self.shell.ui(self.message)
 
     def translate(self):
+        self.library.translate()
         relabel_choice(self.mode,"BASE",self.shell.ui("field.base"))
         relabel_choice(self.mode,"USER_PREVIEW",self.shell.ui("field.user_preview"))
         relabel_choice(self.mode,"SAVE",self.shell.ui("field.save_blocked_a06"))
