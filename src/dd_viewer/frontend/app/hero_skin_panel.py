@@ -66,6 +66,8 @@ class HeroSkinPanel(QWidget):
         self.message=""
         self.observed_language=self.language()
         self._localized_messages={}
+        self._report_messages={}
+        self.merge_notice_spec=None
         layout=QVBoxLayout(self)
         self.heading=QLabel()
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
@@ -334,6 +336,19 @@ class HeroSkinPanel(QWidget):
         self._localized_messages.pop(widget,None)
         widget.clear()
 
+    def report_notice(self,widget,key,**values):
+        self._report_messages[widget]=(key,values)
+        text=self.shell.ui(key)
+        widget.setPlainText(text.format(**values) if values else text)
+
+    def report_text(self,widget,lines):
+        self._report_messages.pop(widget,None)
+        widget.setPlainText("\n".join(lines))
+
+    def clear_report_text(self,widget):
+        self._report_messages.pop(widget,None)
+        widget.clear()
+
     def source_row_text(self,source):
         return f"{source.source_type.value} | {source.mod_id or self.shell.ui('alpha.skin.id_unavailable')} | {source.source_id}"
 
@@ -351,6 +366,14 @@ class HeroSkinPanel(QWidget):
     def translate(self):
         self.palette.translate()
         self.fx.translate()
+        for widget,(key,values) in tuple(self._report_messages.items()):self.report_notice(widget,key,**values)
+        item=self.candidates.currentItem()
+        candidate=item.data(Qt.ItemDataRole.UserRole) if item is not None else None
+        if self.report is not None and candidate in self.report.candidates:self.render_candidate_report(candidate)
+        if self.resource_inspection is not None:self.render_resource_report()
+        if self.merge_review is not None:self.render_merge_review()
+        if all(x is not None for x in (self.merge_plan,self.destination_inspection,self.integrity_inspection,self.reference_inspection)):self.render_merge_plan()
+        if self.preview_result is not None:self.render_original_preview(self.preview_result)
         if all(x is not None for x in (self.pack_preparation,self.file_plan_review,self.metadata_review,self.artifact_preview)):
             self.present_pack_review()
         for inp in self.pack_session.inputs:
@@ -427,17 +450,17 @@ class HeroSkinPanel(QWidget):
         self.comparison=None
         self.compatibility_assessment=None
         self.resource_inspection=None
-        self.resource_info.clear()
+        self.clear_report_text(self.resource_info)
         self.merge_review=None
         self.merge_plan=None
         self.destination_inspection=None
         self.integrity_inspection=None
         self.reference_inspection=None
         self.clear_pack_review()
-        self.plan_info.clear()
+        self.clear_report_text(self.plan_info)
         self.merge_notice="Previous review requests cleared; reconfirm after scan" if self.merge_intents else ""
         self.merge_intents=()
-        self.merge_review_info.clear()
+        self.clear_report_text(self.merge_review_info)
         self.force_ack.setChecked(False)
         self.selection.suspend()
         self.visible_candidates=()
@@ -445,7 +468,7 @@ class HeroSkinPanel(QWidget):
         self.fx.present(None)
         self.reset_preview(None)
         self.candidates.clear()
-        self.details.clear()
+        self.clear_report_text(self.details)
         self.update_counts()
         self.source_status.clear()
         self.set_message(self.status,message)
@@ -689,7 +712,7 @@ class HeroSkinPanel(QWidget):
         self.render_candidates()
 
     def show_candidate(self,item,*_):
-        self.details.clear()
+        self.clear_report_text(self.details)
         self.comparison=None
         self.compatibility_assessment=None
         candidate=item.data(Qt.ItemDataRole.UserRole) if item is not None and self.report is not None else None
@@ -697,47 +720,55 @@ class HeroSkinPanel(QWidget):
             self.reset_preview(None)
             return
         if self.preview_candidate!=candidate:self.reset_preview(candidate)
-        row=next(s for s in self.report.sources if s.source==candidate.source)
-        lines=[f"Candidate: {candidate.candidate_id}",f"Hero: {candidate.target_hero.data_id} | {candidate.target_hero.record_id}",
-            f"Source: {candidate.source.source_type.value} | {candidate.source.source_id} | {candidate.source.mod_id or 'ID unavailable'}",
-            f"Folder: {candidate.relative_folder}",f"Original slot: {candidate.original_slot} | prefix: {candidate.prefix}",
-            f"Association: {candidate.association}",f"Portrait: {candidate.portrait_status} (preview not loaded)",
-            f"Observed Viewer default: {candidate.observed_default}",f"Classification: {candidate.classification}",
-            f"Effective files: {candidate.effective_files_status}",f"Runtime: {candidate.runtime_status}",
-            f"Inventory issues: {issue_status(candidate,row)}",f"Selection intent: {'SELECTED' if candidate.candidate_id in self.selection.selected_ids else 'UNSELECTED'} (session only)",
-            "Merge: BLOCKED — validation required","Candidate files (observations, not verified effective set)"]
-        for resource in candidate.files:
-            lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
-        lines.append("Shared source observations (not assigned to this candidate)")
-        for resource in row.shared_resources:
-            lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
-        lines.append("Spine inventory comparison — observed paths only; not live bytes or effective manifest")
         try:
             assessment=assess_compatibility(self.report,candidate)
-            comparison=assessment.comparison
         except (ValueError,TypeError):
-            lines.append("Comparison unavailable: exact inventory mismatch")
+            pass
         else:
-            self.comparison=comparison
+            self.comparison=assessment.comparison
             self.compatibility_assessment=assessment
+        self.render_candidate_report(candidate)
+
+    def render_candidate_report(self,candidate):
+        ui=self.shell.ui
+        row=next(s for s in self.report.sources if s.source==candidate.source)
+        lines=[ui("alpha.source.candidate")+f": {candidate.candidate_id}",ui("alpha.skin.sort_hero")+f": {candidate.target_hero.data_id} | {candidate.target_hero.record_id}",
+            ui("label.source")+f": {candidate.source.source_type.value} | {candidate.source.source_id} | "+str(candidate.source.mod_id or ui("alpha.skin.id_unavailable")),
+            ui("alpha.report.folder")+f": {candidate.relative_folder}",ui("alpha.palette.original")+f": {candidate.original_slot} | "+ui("label.prefix")+f": {candidate.prefix}",
+            ui("alpha.report.association")+f": {candidate.association}",ui("alpha.report.portrait")+f": {candidate.portrait_status} ("+ui("alpha.report.preview_not_loaded")+")",
+            ui("alpha.palette.default_observation")+f": {candidate.observed_default}",ui("alpha.report.classification")+f": {candidate.classification}",
+            ui("alpha.fx.effective_files")+f": {candidate.effective_files_status}",ui("alpha.fx.runtime")+f": {candidate.runtime_status}",
+            ui("alpha.report.inventory_issues")+f": {issue_status(candidate,row)}",ui("alpha.report.selection_intent")+f": {'SELECTED' if candidate.candidate_id in self.selection.selected_ids else 'UNSELECTED'}"+ui("label.session_only"),
+            ui("alpha.skin.merge_gated")+" | BLOCKED",ui("alpha.report.candidate_files")]
+        for resource in candidate.files:
+            lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
+        lines.append(ui("alpha.report.shared"))
+        for resource in row.shared_resources:
+            lines.append(f"{resource.role} | {resource.ref.path} | SHA-256 {resource.ref.fingerprint.digest}")
+        lines.append(ui("alpha.report.spine_comparison"))
+        comparison=self.comparison
+        assessment=self.compatibility_assessment
+        if comparison is None or assessment is None:
+            lines.append(ui("alpha.report.comparison_mismatch"))
+        else:
             baseline=comparison.baseline_source
-            lines.extend((f"Baseline: {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}",
-                f"Baseline folder: {comparison.baseline_folder or 'UNKNOWN'}",
-                f"Observed pattern: {comparison.observed_pattern}",
-                f"Classification: {comparison.classification} | Runtime: {comparison.runtime_status} | Merge: BLOCKED",
+            lines.extend((ui("alpha.report.baseline")+f": {comparison.baseline_status} | {baseline.source_type.value if baseline else 'UNKNOWN'} | {baseline.source_id if baseline else 'UNKNOWN'}",
+                ui("alpha.report.baseline_folder")+f": {comparison.baseline_folder or 'UNKNOWN'}",
+                ui("alpha.report.pattern")+f": {comparison.observed_pattern}",
+                ui("alpha.report.classification")+f": {comparison.classification} | "+ui("alpha.fx.runtime")+f": {comparison.runtime_status} | "+ui("alpha.skin.merge_gated")+" | BLOCKED",
                 " / ".join(comparison.reasons),
-                f"Effective scope: {assessment.scope_status} | Structure: {assessment.structure_status} | Visual: {assessment.visual_correctness}",
+                ui("alpha.report.scope")+f": {assessment.scope_status} | "+ui("alpha.report.structure")+f": {assessment.structure_status} | "+ui("alpha.report.visual")+f": {assessment.visual_correctness}",
                 " / ".join(assessment.reasons)))
             # Bound UI text; the full comparison remains in the current DTO.
             for change in comparison.rows[:200]:
                 lines.append(f"{change.scope} | {change.path} | {change.status}")
-                for label,resources in (("Baseline",change.baseline),("Observed",change.observed)):
+                for label,resources in ((ui("alpha.report.baseline"),change.baseline),(ui("alpha.pack.observations"),change.observed)):
                     for resource in resources[:4]:
                         ref=resource.ref
                         lines.append(f"  {label}: {ref.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'}")
-                    if len(resources)>4:lines.append(f"  {label}: additional ambiguous refs not displayed")
-            if len(comparison.rows)>200:lines.append(f"Showing first 200 of {len(comparison.rows)} comparison paths")
-        self.details.setPlainText("\n".join(lines))
+                    if len(resources)>4:lines.append(f"  {label}: "+ui("alpha.report.ambiguous_refs"))
+            if len(comparison.rows)>200:lines.append(ui("alpha.fx.first_paths").format(count=len(comparison.rows)))
+        self.report_text(self.details,lines)
 
     def open_palette_portrait(self,candidate):
         if not self.selection_ready() or candidate not in self.visible_candidates or candidate.portrait_ref is None:return
@@ -756,35 +787,40 @@ class HeroSkinPanel(QWidget):
         self.integrity_inspection=None
         self.reference_inspection=None
         self.clear_pack_review()
-        self.plan_info.clear()
+        self.clear_report_text(self.plan_info)
         self.resource_inspection=None
-        self.resource_info.clear()
+        self.clear_report_text(self.resource_info)
         self.merge_review=None
-        self.merge_review_info.clear()
+        self.clear_report_text(self.merge_review_info)
         if self.report is None:return
         try:
             report=inspect_skin_resources(self.report,self.selection.selected_candidates,preview=self.preview_result)
         except (ValueError,TypeError):
-            self.resource_info.setPlainText("Inspection unavailable: exact evidence mismatch; merge BLOCKED")
-            self.merge_review_info.setPlainText("Review unavailable; Merge / Export BLOCKED")
+            self.report_notice(self.resource_info,"alpha.report.review_unavailable")
+            self.report_notice(self.merge_review_info,"alpha.report.review_unavailable")
             return
         self.resource_inspection=report
-        lines=[f"Original path observations | selected {len(report.selected)} | outside current scan {len(report.out_of_scope)}",
-            "Potential conflicts only; no output path, effective membership or precedence inferred.",
-            "Merge / Export: BLOCKED", " / ".join(report.blockers)]
+        self.render_resource_report()
+        self.update_merge_review()
+
+    def render_resource_report(self):
+        report=self.resource_inspection
+        ui=self.shell.ui
+        lines=[ui("alpha.fx.original_paths_only")+f" | "+ui("alpha.skin.selected")+f" {len(report.selected)} | "+ui("alpha.report.outside_scan")+f" {len(report.out_of_scope)}",
+            ui("alpha.report.potential_only"),
+            ui("alpha.fx.merge_export_blocked"), " / ".join(report.blockers)]
         for row in report.collisions[:200]:
             lines.append(f"{row.status} | {row.path}")
             for claim in row.claims[:4]:
                 ref=claim.resource.ref
-                lines.append(f"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} candidate(s)")
-            if len(row.claims)>4:lines.append("  Additional claims retained in current report")
-        if len(report.collisions)>200:lines.append(f"Showing first 200 of {len(report.collisions)} paths")
-        lines.append(f"Detail preview dependency evidence | {report.preview_candidate_id or 'NONE'} | {report.preview_status}")
+                lines.append(f"  {claim.scope} | {claim.resource.role} | {claim.source.source_id} | {ref.path} | SHA-256 {ref.fingerprint.digest if ref.fingerprint else 'UNKNOWN'} | {len(claim.candidates)} "+ui("alpha.source.candidate"))
+            if len(row.claims)>4:lines.append("  "+ui("alpha.fx.additional_claims"))
+        if len(report.collisions)>200:lines.append(ui("alpha.fx.first_paths").format(count=len(report.collisions)))
+        lines.append(ui("alpha.report.dependency")+f" | {report.preview_candidate_id or 'NONE'} | {report.preview_status}")
         for d in report.dependencies:
             lines.append(f"{d.kind} | {d.origin.path} -> {d.target.path if d.target else 'UNKNOWN'} | {d.declaration} | {d.status} | {d.details}")
-        lines.append("Unverified: "+" / ".join(report.unverified_checks))
-        self.resource_info.setPlainText("\n".join(lines))
-        self.update_merge_review()
+        lines.append(ui("display.state.unverified")+": "+" / ".join(report.unverified_checks))
+        self.report_text(self.resource_info,lines)
 
     def current_review_candidate(self):
         item=self.candidates.currentItem()
@@ -815,9 +851,9 @@ class HeroSkinPanel(QWidget):
         self.integrity_inspection=None
         self.reference_inspection=None
         self.clear_pack_review()
-        self.plan_info.clear()
+        self.clear_report_text(self.plan_info)
         self.merge_review=None
-        self.merge_review_info.clear()
+        self.clear_report_text(self.merge_review_info)
         self.force_ack.blockSignals(True)
         self.force_ack.setChecked(False)
         self.force_ack.blockSignals(False)
@@ -827,19 +863,24 @@ class HeroSkinPanel(QWidget):
             if dropped:self.merge_notice=f"{len(dropped)} stale review request(s) cleared; reconfirm"
             result=review_merge(self.report,self.selection.selected_candidates,self.merge_intents,preview=self.preview_result)
         except (ValueError,TypeError):
-            self.merge_review_info.setPlainText("Review unavailable: exact evidence mismatch; Merge / Export BLOCKED")
+            self.report_notice(self.merge_review_info,"alpha.report.review_unavailable")
             return
         self.merge_review=result
-        lines=[f"Selected {len(result.selected)} | considered {len(result.considered)} | manually excluded {len(result.selected)-len(result.considered)}",
-            "Session requests only; all Merge / Export BLOCKED until independent validation.",self.merge_notice]
+        self.render_merge_review()
+        self.refresh_merge_plan()
+
+    def render_merge_review(self):
+        result=self.merge_review
+        ui=self.shell.ui
+        lines=[ui("alpha.skin.selected")+f" {len(result.selected)} | "+ui("alpha.pack.considered")+f" {len(result.considered)} | "+ui("alpha.report.excluded")+f" {len(result.selected)-len(result.considered)}",
+            ui("alpha.report.session_review"),self.merge_notice]
         for r in result.rows[:200]:
             lines.append(f"{r.candidate.relative_folder} | {r.candidate.source.source_id} | {r.candidate.candidate_id} | {r.intent} | {r.classification} | {r.review_status} | {r.merge_status}")
             lines.append("  "+" / ".join(r.reasons))
-            for f in r.requested_files[:200]:lines.append(f"  Requested: {f.path} | SHA-256 {f.fingerprint.digest}")
-            if len(r.requested_files)>200:lines.append("  Additional requested files retained in report")
-        if len(result.rows)>200:lines.append(f"Showing first 200 of {len(result.rows)} review rows")
-        self.merge_review_info.setPlainText("\n".join(lines))
-        self.refresh_merge_plan()
+            for f in r.requested_files[:200]:lines.append("  "+ui("alpha.pack.requested")+f": {f.path} | SHA-256 {f.fingerprint.digest}")
+            if len(r.requested_files)>200:lines.append("  "+ui("alpha.pack.additional_rows"))
+        if len(result.rows)>200:lines.append(ui("alpha.fx.first_observations").format(count=len(result.rows)))
+        self.report_text(self.merge_review_info,lines)
 
     def refresh_merge_plan(self):
         self.merge_plan=None
@@ -847,7 +888,7 @@ class HeroSkinPanel(QWidget):
         self.integrity_inspection=None
         self.reference_inspection=None
         self.clear_pack_review()
-        self.plan_info.clear()
+        self.clear_report_text(self.plan_info)
         if self.report is None or self.palette.manual is None or self.merge_review is None or self.fx.selection is None or self.fx.priority is None:
             return
         try:
@@ -858,59 +899,67 @@ class HeroSkinPanel(QWidget):
             integrity=inspect_integrity(request)
             references=inspect_reference_changes(request)
         except (ValueError,TypeError):
-            self.plan_info.setPlainText("Merge draft unavailable: current context mismatch; Staging / Export BLOCKED")
+            self.report_notice(self.plan_info,"alpha.report.merge_draft_unavailable")
             return
         self.merge_plan=plan
         self.destination_inspection=destinations
         self.integrity_inspection=integrity
         self.reference_inspection=references
-        lines=[f"{plan.hero_ref.data_id} | {plan.hero_ref.record_id} | index r{plan.index_revision} | {plan.status}",
-            f"Selected {len(plan.review.selected)} | considered {len(plan.review.considered)} | FX requests {len(plan.fx.priority_result.selection.enabled)}",
-            "Observation draft only; no destination, copy, or automatic skeleton conversion.",
-            "Staging / Merge / Export BLOCKED"," / ".join(plan.blockers)]
+        self.render_merge_plan()
+        self.refresh_pack_preparation()
+
+    def render_merge_plan(self):
+        plan=self.merge_plan
+        destinations=self.destination_inspection
+        integrity=self.integrity_inspection
+        references=self.reference_inspection
+        ui=self.shell.ui
+        lines=[f"{plan.hero_ref.data_id} | {plan.hero_ref.record_id} | "+ui("common.index_revision")+f" r{plan.index_revision} | {plan.status}",
+            ui("alpha.skin.selected")+f" {len(plan.review.selected)} | "+ui("alpha.pack.considered")+f" {len(plan.review.considered)} | FX "+ui("alpha.fx.enabled_requests")+f" {len(plan.fx.priority_result.selection.enabled)}",
+            ui("alpha.report.observation_draft"),
+            ui("alpha.pack.staging_blocked")+" | "+ui("alpha.fx.merge_export_blocked")," / ".join(plan.blockers)]
         for r in plan.candidates[:200]:
-            lines.append(f"Skin | {r.candidate.source.source_id} | {r.candidate.relative_folder} | original {r.original_slot} | requested {r.requested_slot or 'UNKNOWN'} | locally checked {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | destination UNKNOWN")
+            lines.append(f"{r.candidate.source.source_id} | {r.candidate.relative_folder} | "+ui("alpha.palette.original")+f" {r.original_slot} | "+ui("alpha.pack.requested")+f" {r.requested_slot or 'UNKNOWN'} | "+ui("alpha.pack.checked")+f" {r.checked_slot or 'UNKNOWN'} | {r.intent} | {r.review_status} | "+ui("alpha.report.destination_unknown"))
             lines.append("  "+" / ".join(r.slot_issues+r.review_reasons))
         for o in plan.observations[:200]:
             f=o.resource.ref
-            lines.append(f"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | destination UNKNOWN")
-        if len(plan.candidates)>200 or len(plan.observations)>200:lines.append("Additional rows retained in current draft")
-        lines.append(f"FX original-path projection | {plan.fx.status} | {len(plan.fx.priority_result.paths)} paths")
+            lines.append(f"{o.scope} | {o.source.source_id} | {f.path} | SHA-256 {f.fingerprint.digest if f.fingerprint else 'UNKNOWN'} | "+ui("alpha.report.destination_unknown"))
+        if len(plan.candidates)>200 or len(plan.observations)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.append("FX | "+ui("alpha.fx.original_paths_only")+f" | {plan.fx.status} | {len(plan.fx.priority_result.paths)}")
         for row in plan.fx.priority_result.paths[:200]:
-            lines.append(f"FX | {row.path} | {row.status} | destination UNKNOWN")
-        if len(plan.fx.priority_result.paths)>200:lines.append("Additional FX rows retained")
-        lines.extend(("",f"Destination inspection | {destinations.status} | mapped {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | collisions {len(destinations.collisions)}",
+            lines.append(f"FX | {row.path} | {row.status} | "+ui("alpha.report.destination_unknown"))
+        if len(plan.fx.priority_result.paths)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.extend(("",ui("alpha.report.destination_inspection")+f" | {destinations.status} | "+ui("alpha.report.mapped")+f" {sum(r.path is not None for r in destinations.rows)} / {len(destinations.rows)} | "+ui("alpha.report.collisions")+f" {len(destinations.collisions)}",
             " / ".join(destinations.blockers),
-            "No verified destination rule provider; unresolved paths are not collision-free.",
-            "Reference review requires actual graph; no automatic rename or Skeleton conversion."))
+            ui("alpha.report.no_rule"),
+            ui("alpha.report.graph_required")))
         for d in destinations.rows[:200]:
-            lines.append(f"Destination | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}")
+            lines.append(ui("alpha.report.destination")+f" | {d.source.source_id} | {d.resource.ref.path} -> {d.path or 'UNKNOWN'} | {d.status}")
         for collision in destinations.collisions[:200]:
             lines.append(f"{collision.status} | {' / '.join(collision.paths)}")
         for ref in destinations.references[:200]:
             lines.append(f"{ref.status} | {ref.file.path} -> {ref.destination}")
-        lines.extend(("",f"Reference change inspection | {references.status} | supplied edges {len(references.impacts)} | unexamined files {len(references.unexamined_files)}",
+        lines.extend(("",ui("alpha.report.reference_inspection")+f" | {references.status} | "+ui("alpha.report.supplied_edges")+f" {len(references.impacts)} | "+ui("alpha.report.unexamined")+f" {len(references.unexamined_files)}",
             " / ".join(references.blockers),
-            "No verified reference graph provider; moved files are review candidates, not edits."))
+            ui("alpha.report.no_graph")))
         for impact in references.impacts[:200]:
             ev=impact.evidence
-            lines.append(f"Reference | {ev.origin.source.source_id} | {ev.origin.file.path} -> {ev.target.source.source_id} | {ev.target.file.path} | {impact.status}")
-            lines.append(f"  Owner destination {impact.owner_destination or 'UNKNOWN'} | Target destination {impact.target_destination or 'UNKNOWN'} | Existing declaration resolves to {impact.unchanged_resolution or 'UNKNOWN'}")
-        if len(references.impacts)>200:lines.append("Additional reference impacts retained")
-        lines.extend(("",f"Integrity inspection | {integrity.status} | {len(integrity.rows)} source observations",
-            "No current live source-probe provider; recorded SHA-256 is not a fresh check.",
+            lines.append(ui("alpha.report.reference_inspection")+f" | {ev.origin.source.source_id} | {ev.origin.file.path} -> {ev.target.source.source_id} | {ev.target.file.path} | {impact.status}")
+            lines.append("  "+ui("alpha.report.owner_destination")+f" {impact.owner_destination or 'UNKNOWN'} | "+ui("alpha.report.target_destination")+f" {impact.target_destination or 'UNKNOWN'} | "+ui("alpha.report.resolves_to")+f" {impact.unchanged_resolution or 'UNKNOWN'}")
+        if len(references.impacts)>200:lines.append(ui("alpha.pack.additional_rows"))
+        lines.extend(("",ui("alpha.report.integrity")+f" | {integrity.status} | {len(integrity.rows)} "+ui("alpha.pack.observations"),
+            ui("alpha.report.no_live_probe"),
             " / ".join(integrity.blockers),
-            f"Baseline invalidated by current evidence: {integrity.baseline_invalidated} | Recheck required: {integrity.recheck_required}"))
+            ui("alpha.report.baseline_invalidated")+f": {integrity.baseline_invalidated} | "+ui("alpha.report.recheck")+f": {integrity.recheck_required}"))
         for finding in integrity.findings[:200]:
             target=finding.target
-            lines.append(f"Integrity finding | {finding.severity} | {finding.code}"+(f" | {target.source.source_id} | {target.file.path}" if target else ""))
-        if len(integrity.findings)>200:lines.append("Additional integrity findings retained")
+            lines.append(ui("alpha.report.integrity")+": "+ui("alpha.pack.validation_finding")+f" | {finding.severity} | {finding.code}"+(f" | {target.source.source_id} | {target.file.path}" if target else ""))
+        if len(integrity.findings)>200:lines.append(ui("alpha.pack.additional_rows"))
         for row in integrity.rows[:200]:
             t=row.target
-            lines.append(f"Integrity | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}")
-        if len(integrity.rows)>200:lines.append("Additional integrity observations retained")
-        self.plan_info.setPlainText("\n".join(lines))
-        self.refresh_pack_preparation()
+            lines.append(ui("alpha.report.integrity")+f" | {t.source.source_id} | {t.file.path} | {row.existence} | {row.readability} | {row.digest} | {row.path_safety}")
+        if len(integrity.rows)>200:lines.append(ui("alpha.pack.additional_rows"))
+        self.report_text(self.plan_info,lines)
 
     def present_pack_heroes(self,message=None):
         previous=self.pack_heroes.currentData()
@@ -972,7 +1021,7 @@ class HeroSkinPanel(QWidget):
         self.file_plan_review=None
         self.metadata_review=None
         self.artifact_preview=None
-        self.pack_info.clear()
+        self.clear_report_text(self.pack_info)
         self.pack_claims.blockSignals(True)
         self.pack_claims.clear()
         self.pack_claims.blockSignals(False)
@@ -1034,7 +1083,7 @@ class HeroSkinPanel(QWidget):
             metadata=review_metadata_generation(file_plan)
             artifacts=prepare_artifact_preview(metadata)
         except (ValueError,TypeError):
-            self.pack_info.setPlainText(self.shell.ui("alpha.pack.unavailable"))
+            self.report_notice(self.pack_info,"alpha.pack.unavailable")
             return
         self.pack_preparation=pack
         self.file_plan_review=file_plan
@@ -1105,13 +1154,13 @@ class HeroSkinPanel(QWidget):
             ui("alpha.pack.prior_comparison"),
             ui("alpha.pack.actual_operations"),
             " / ".join(artifacts.blockers)))
-        self.pack_info.setPlainText("\n".join(lines))
+        self.report_text(self.pack_info,lines)
 
     def clear_preview_result(self,message):
         self.preview_result=None
         self.clear_message(self.preview_label)
         self.set_message(self.preview_label,message)
-        self.preview_info.clear()
+        self.clear_report_text(self.preview_info)
         self.update_resource_inspection()
 
     def reset_preview(self,candidate):
@@ -1170,21 +1219,25 @@ class HeroSkinPanel(QWidget):
         self.clear_message(self.preview_label)
         if pixmap is not None:self.preview_label.setPixmap(pixmap)
         else:self.set_message(self.preview_label,"alpha.skin.png_decode_rejected" if p.status=="PNG_READY" else p.status)
-        lines=[f"Original candidate | {p.source.source_type.value} | {p.source.source_id}",p.file.path,
-            "SHA-256 "+p.file.fingerprint.digest,p.status,p.reason,"Raw asset, not assembled Spine image; merge remains blocked."]
-        if p.image is not None and p.image.dimensions:lines.append(f"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}")
-        for name,size,status in p.atlas_pages:lines.append(f"Declared page {name} | {size[0]} × {size[1]} | {status}")
-        if p.spine is not None:
-            inspection=p.spine
-            lines.extend((f"Spine header: {inspection.version or 'UNKNOWN'}",
-                f"Atlas: {inspection.atlas.path if inspection.atlas else 'NOT_OBSERVED'}",
-                "Playback: BLOCKED_A03 — no decoded animation or verified rendering"))
-            for check in inspection.textures:
-                lines.append(f"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | declared {check.declared_size} | actual {check.actual_size} | {check.status} | bounds in/out/unknown {check.region_counts}")
-            lines.extend(inspection.diagnostics)
-        self.preview_info.setPlainText("\n".join(lines))
+        self.render_original_preview(p)
         self.update_resource_inspection()
         self.set_message(self.status,"alpha.skin.preview_status",status=p.status)
+
+    def render_original_preview(self,p):
+        ui=self.shell.ui
+        lines=[ui("alpha.skin.tab_original_preview")+f" | {p.source.source_type.value} | {p.source.source_id}",p.file.path,
+            "SHA-256 "+p.file.fingerprint.digest,p.status,p.reason,ui("alpha.report.raw_asset")]
+        if p.image is not None and p.image.dimensions:lines.append(f"PNG: {p.image.dimensions[0]} × {p.image.dimensions[1]}")
+        for name,size,status in p.atlas_pages:lines.append(ui("alpha.report.declared_page")+f" {name} | {size[0]} × {size[1]} | {status}")
+        if p.spine is not None:
+            inspection=p.spine
+            lines.extend((ui("alpha.report.spine_header")+f": {inspection.version or 'UNKNOWN'}",
+                f"Atlas: {inspection.atlas.path if inspection.atlas else 'NOT_OBSERVED'}",
+                ui("alpha.report.playback_block")))
+            for check in inspection.textures:
+                lines.append(f"{check.page} | {check.file.path if check.file else 'NOT_OBSERVED'} | "+ui("alpha.report.declared")+f" {check.declared_size} | "+ui("alpha.report.actual")+f" {check.actual_size} | {check.status} | "+ui("alpha.report.bounds")+f" {check.region_counts}")
+            lines.extend(inspection.diagnostics)
+        self.report_text(self.preview_info,lines)
 
     def config_target_changed(self,*_):
         self.config_preview=None

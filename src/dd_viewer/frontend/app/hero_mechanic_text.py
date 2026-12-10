@@ -12,7 +12,7 @@ def mechanic_lines(report,ui=None):
         ui("label.resource_stage_value").format(report_resource_stage_status=report.resource_stage_status),
         ui("label.no_verified_game_transitions_final_stat_calculation_or_combat_availabi")]
     for row in report.evidence:
-        lines.append(f"{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else 'raw node only'}")
+        lines.append(f"{row.kind} | {row.status} | {row.file_ref.path}:{row.node.line} | {row.ref.record_id if row.ref else ui('alpha.report.raw_node')}")
         lines.extend(ui("label.value_value_line_value").format(field_name=field.name,value_1=" ".join(t.raw for t in field.values),field_line=field.line) for field in row.node.fields)
     for option in report.mode_options:
         lines.append(ui("label.mode_value_authored_raid_default_value_value").format(ref_data_id=option.ref.data_id,option_authored_raid_default=option.authored_raid_default,ref_record_id=option.ref.record_id))

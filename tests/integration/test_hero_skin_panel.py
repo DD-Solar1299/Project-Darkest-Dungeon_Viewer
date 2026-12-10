@@ -128,7 +128,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert not panel.reference_inspection.impacts and panel.reference_inspection.unexamined_files
         assert "REFERENCE_EVIDENCE_PROVIDER_UNAVAILABLE" in panel.plan_info.toPlainText()
         assert panel.integrity_inspection.recheck_required and not panel.integrity_inspection.baseline_invalidated
-        assert "Integrity finding | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.plan_info.toPlainText()
+        assert shell.ui("alpha.report.integrity")+": "+shell.ui("alpha.pack.validation_finding")+" | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.plan_info.toPlainText()
         assert shell.ui("alpha.fx.binding")+": UNVERIFIED" in fx.details.toPlainText()
         fx.providers.item(1).setCheckState(Qt.CheckState.Checked)
         assert any(r.status=="TIED_DIFFERENT_CONTENT" for r in fx.priority_result.paths)
@@ -146,6 +146,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         language=shell.language
         fx_state=(fx.selection,fx.priority,fx.priority_result,fx.set_inspection)
         pack_state=(panel.pack_preparation,panel.file_plan_review,panel.metadata_review,panel.artifact_preview)
+        merge_state=(panel.merge_plan,panel.destination_inspection,panel.integrity_inspection,panel.reference_inspection,panel.merge_review,panel.resource_inspection)
         palette_state=(panel.palette.draft,panel.palette.allocation,panel.palette.manual,panel.palette.inspection)
         for lang,_ in UI_LANGUAGE_OPTIONS:
             index=shell.lang.findData(lang)
@@ -161,6 +162,9 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
             assert fx.priority_input.value()==1 and fx.providers.currentRow()==0
             assert all(a is b for a,b in zip(pack_state,(panel.pack_preparation,panel.file_plan_review,panel.metadata_review,panel.artifact_preview)))
             assert shell.ui("alpha.pack.actual_operations") in panel.pack_info.toPlainText()
+            assert all(a is b for a,b in zip(merge_state,(panel.merge_plan,panel.destination_inspection,panel.integrity_inspection,panel.reference_inspection,panel.merge_review,panel.resource_inspection)))
+            assert shell.ui("alpha.report.no_live_probe") in panel.plan_info.toPlainText()
+            assert shell.ui("alpha.report.potential_only") in panel.resource_info.toPlainText()
             assert "WORKSPACE_CONFIGURATION_UNBOUND" in panel.pack_info.toPlainText()
             assert not fx.runtime.isEnabled() and not panel.palette.assign.isEnabled() and not panel.merge.isEnabled()
         shell.lang.setCurrentIndex(shell.lang.findData(language))
@@ -172,7 +176,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert "PARTIAL_INVENTORY" in panel.status.text()
         panel.candidates.setCurrentRow(1)
         assert "SHA-256" in panel.details.toPlainText() and panel.details.isReadOnly()
-        assert "Merge: BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
+        assert shell.ui("alpha.skin.merge_gated")+" | BLOCKED" in panel.details.toPlainText() and not panel.merge.isEnabled()
         other_row=next(i for i in range(panel.candidates.count()) if panel.candidates.item(i).data(256).source.source_id!=report.hero_ref.source_id)
         panel.candidates.setCurrentRow(other_row)
         assert panel.comparison.baseline_source.source_id==report.hero_ref.source_id
@@ -251,7 +255,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert len(fx.selection.enabled_ids)==1
         assert panel.merge_review.rows[0].review_status=="AUTO_EXCLUDED_UNKNOWN"
         assert panel.merge_plan.candidates[0].checked_slot is None and panel.merge_plan.candidates[0].destination_folder is None
-        assert panel.merge_plan.observations and "destination UNKNOWN" in panel.plan_info.toPlainText()
+        assert panel.merge_plan.observations and shell.ui("alpha.report.destination_unknown") in panel.plan_info.toPlainText()
         panel.candidates.setCurrentRow(0)
         panel.exclude_candidate.click()
         assert panel.merge_review.rows[0].review_status=="MANUAL_EXCLUDED"
