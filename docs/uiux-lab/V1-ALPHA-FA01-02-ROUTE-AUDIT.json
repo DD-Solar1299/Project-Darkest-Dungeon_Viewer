@@ -98,7 +98,25 @@
       "baseline_source": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
       "domain_source": "https://app.notion.com/p/42ac68f5db4c810bbbc1e2c39a0789c1",
       "domain_requirement_ranges": [],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_IDS_LINKED_PARTIAL_LATEST_REVISION_AND_AC_TV_OPEN",
+      "source_observed_requirement_ids": [
+        "HL-001",
+        "HL-002",
+        "HL-003",
+        "HL-004",
+        "HL-005",
+        "HL-006",
+        "HL-007",
+        "HL-008",
+        "HC-001",
+        "HC-002",
+        "HC-003",
+        "HC-004",
+        "HC-005",
+        "HC-006",
+        "HC-007"
+      ],
+      "evidence_note": "IDs directly observed in domain Notion source; not proof of current revision approval or implementation; viewer only selected explicit existing rows, recommended/future ranges not inferred."
     },
     {
       "route": "hero.viewer",
@@ -110,7 +128,17 @@
       "baseline_source": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
       "domain_source": "https://app.notion.com/p/42ac68f5db4c8136ae2ac5e04f173926",
       "domain_requirement_ranges": [],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_IDS_LINKED_PARTIAL_LATEST_REVISION_AND_AC_TV_OPEN",
+      "source_observed_requirement_ids": [
+        "REQ-HERO-020",
+        "HV-RANGE-001",
+        "HV-RANGE-002",
+        "HV-RANGE-003",
+        "HV-PARTY-001",
+        "HV-RESULT-001",
+        "HV-RESULT-002"
+      ],
+      "evidence_note": "IDs directly observed in domain Notion source; not proof of current revision approval or implementation; viewer only selected explicit existing rows, recommended/future ranges not inferred."
     },
     {
       "route": "hero.build",
@@ -122,7 +150,25 @@
       "baseline_source": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
       "domain_source": "https://app.notion.com/p/42ac68f5db4c810cb520f5f6ea9b738c",
       "domain_requirement_ranges": [],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_IDS_LINKED_PARTIAL_LATEST_REVISION_AND_AC_TV_OPEN",
+      "source_observed_requirement_ids": [
+        "HB-001",
+        "HB-002",
+        "HB-003",
+        "HB-004",
+        "HB-005",
+        "HB-006",
+        "HB-007",
+        "HB-008",
+        "HB-009",
+        "HB-010",
+        "HB-U01",
+        "HB-U02",
+        "HB-U03",
+        "HB-U04",
+        "HB-U05"
+      ],
+      "evidence_note": "IDs directly observed in domain Notion source; not proof of current revision approval or implementation; viewer only selected explicit existing rows, recommended/future ranges not inferred."
     },
     {
       "route": "hero.codex",
@@ -134,7 +180,21 @@
       "baseline_source": "https://app.notion.com/p/42bc68f5db4c81f6a45ce87311708a68",
       "domain_source": "https://app.notion.com/p/42ac68f5db4c818eb386e7b42c009ae7",
       "domain_requirement_ranges": [],
-      "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
+      "trace_status": "SOURCE_IDS_LINKED_PARTIAL_LATEST_REVISION_AND_AC_TV_OPEN",
+      "source_observed_requirement_ids": [
+        "HD-001",
+        "HD-002",
+        "HD-003",
+        "HD-004",
+        "HD-005",
+        "HD-006",
+        "HD-007",
+        "HD-U01",
+        "HD-U02",
+        "HD-U03",
+        "HD-U04"
+      ],
+      "evidence_note": "IDs directly observed in domain Notion source; not proof of current revision approval or implementation; viewer only selected explicit existing rows, recommended/future ranges not inferred."
     },
     {
       "route": "hero.skin",
@@ -636,5 +696,5 @@
       "trace_status": "DOMAIN_SOURCE_LINKED_INDIVIDUAL_OPEN"
     }
   ],
-  "limits": "Domain sources and ranges from confirmed SDD-BASELINE-001; ranges are domain scope, not per-route verified individual mappings. Individual REQ/AC/TV OPEN. READY menu access only."
+  "limits": "Domain source index; selected 48 directly observed IDs for four hero routes, revision overlays and full REQ/AC/TV reconciliation open. READY is menu access only."
 }
