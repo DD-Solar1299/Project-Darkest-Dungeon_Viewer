@@ -95,3 +95,39 @@ Research text and technical evidence retained in isolated GitHub branch; Notion 
 | V4-THM-012/AC12 | 기존 Workspace/Validation/Export로 통합 호환 패치 후보 연결 | 승인·권리·필수 검증, 원본/Save RO, 명시 Export 유지 |
 | V5-ENG-001~005/AC001~005 | V3/V4 정적 근거 재사용; DLL 간 엔진 기능 충돌 및 런타임 관측/수정/확장 연구 유지 | G14/RIGHTS/실행 승인 유지, 실제 빌드/조합별 시험 전 지원 확정 금지 |
 THM-002/003/005~008/010, SYS/ECO/DUN/STY, V3 MA/AMM/DRE/BAA/BA/CS/MTL 및 기존 Creator/Validation은 기존 범위 재사용. MCP 선택, 자체 AI 내장 제외(이 통합 기능 범위). V4 제품 목표 Content, System & Mod Integration; Beta 완료 후 구현, 연구 선행 병행. V3 기존 승인 기능 축소 없음. V5 실제 엔진 지원 미확정. V1/V2/V6 불변. 기존 V4/V5 병렬 요구사항 작업의 동일 경로·Revision 충돌을 피하기 위해 본 변경분을 담당자에게 인계한다. Main에서 기존 Master Inventory 경로 조회 404; 역사 고정본 29a63042470743e4c39cd681f4f7978046716c7c 조회 가능. 최신 담당 브랜치 확인·통합 Inventory/Change Set/AC/TV 추적 동기화 전 정식 개정 종료 선언 금지. 제품 시험 NOT_RUN.
+
+## 2026-12-11 — 1차 다중 모드 파일 비교 완료 (21쌍)
+기존 BM01/02/03/05/06/07 Review와 BM08 Full(별도 파서/원본 미포함) 실제 7 ZIP 다운로드. 전체 CRC 정상, 내부 manifest 442/442 크기/SHA256 일치. 원본 게임·모드 바이트/현행 설치 재해시 없음. BM01 previous6399, BM06 GRLAB 제외. 모드 행 16886, 정규화(NFC, slash, casefold) 중복키0. BM05 mod hash 미확인6은 공통 경로에 없음. 기존 Base 인벤토리 행/해시 불일치·제외 상태 유지; BM08 Base 없음. 파일 해시가 같아도 등록/실효 동작을 확정하지 않는다.
+[Drive 연구 산출물 r1](https://drive.google.com/file/d/1B0wCN947ZPcHxSQvE9ypUH9ksdSAwDHm/view) ZIP 60070 bytes SHA256 620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1; 로컬 CRC/내부 manifest 검증 및 Drive metadata 크기/해시/parent 일치. 원본 리소스 없음. Input Manifest, Pair Summary, Path Overlap Candidates(705행 full SHA), Binary Evidence(6행), Artifact Manifest, README.
+| 조합 | 공통 경로 | 양쪽 변경 | 동일 | 한쪽 변경 | Base 부족/부재 | 패키지 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM01×02 |13|5|1|1|4|2|
+| BM01×03 |19|2|6|0|9|2|
+| BM01×05 |241|155|10|22|52|2|
+| BM01×06 |9|1|0|0|6|2|
+| BM01×07 |22|9|6|5|0|2|
+| BM01×08 |4|0|0|0|2|2|
+| BM02×03 |14|0|10|0|1|3|
+| BM02×05 |29|13|5|8|0|3|
+| BM02×06 |5|1|0|0|1|3|
+| BM02×07 |10|4|0|1|2|3|
+| BM02×08 |6|0|0|0|3|3|
+| BM03×05 |10|4|3|0|0|3|
+| BM03×06 |4|0|0|0|1|3|
+| BM03×07 |10|2|2|1|2|3|
+| BM03×08 |4|0|0|0|1|3|
+| BM05×06 |272|6|177|5|81|3|
+| BM05×07 |14|3|0|1|7|3|
+| BM05×08 |5|0|0|0|2|3|
+| BM06×07 |4|0|0|0|1|3|
+| BM06×08 |5|0|0|0|2|3|
+| BM07×08 |5|0|0|0|2|3|
+| 총 |705|205|220|44|179|57|
+고유 경로563; Base 부족/부재179=역사 Base 경로 부재167+BM08 Base 미확보12. 패키지57은 modfiles.txt/project.xml/preview_icon.png 명시 제외(다른 비게임 파일/실제 등록 미확인). 비교 순서는 패키지→유효 mod hash→동일 hash→BM08 Base 미확보→Base 경로/유효 해시/동일 해시 조건→한쪽 또는 양쪽 변경. 205건의 폴더별 관측 monsters87/campaign46/dungeons34/heroes27/fx4/shared3/audio1/colours1/curios1/raid1. BM02×05 기존 29건 분류 재현(패키지3 분리). 실제 충돌/로드/게임 검증 NOT_RUN.
+### 통합 연구 우선 사례
+- campaign/quest/number.quest.generation.json: BM01/02/05/06/08 5개 상이 해시(79977d7707ee/2617896737ce/52f8be0f0573/195197f478bb/fd82f6b707f5). BM08 M07 관측 generation [5,9,11,12,14,15,17,20]; BM02 Review document-level Modified와 generation 필드만 확인, 다른 모드의 정확 배열 미확보. 배열 합치기/최댓값 자동 선택 금지. 주차/인덱스/게임 규칙·진행 영향 및 A05 실효 로드 검증 후 정책 후보.
+- campaign/town_events/town_events.quest_type_event_guarantees.json: BM01/02/05/07 4 상이 해시. BM08 M07 보고서 10개 selector 선언은 해당 파일 동일 경로 제공자로 단정하지 않음. 지역/퀘스트/이벤트 해금 기능 보존과 관계 추적 우선. BM08 M01/02 질병 진화·치료, M05/06 지역 및 7 plot chain, M11 보급/경제 연결을 기능 단위 시험 후보로 사용. 실제 의미/런타임 미확정.
+- campaign/town/quest_select/quest_select.background.png: BM01/02/05/07/08 5 상이 해시. 단일 슬롯/실효 승자 미확인; 테마 정책 선택 및 표시 확인, 이미지 자동 합성 금지.
+- DLL/엔진 근거는 동일 분석에 포함: BM01 localization/SDL2.dll, fmod.dll, fmodstudio.dll, glew32.dll, steam_api.dll 및 localization.exe 총6개, 기존 inventory PE partial/실행 금지. Base 동일 경로 없음. 경로/명칭상 번역 도구 관련 후보일 뿐 엔진 확장 여부 UNKNOWN; 나머지 6개 표본 inventory에서 .dll/.exe/.so/.asi/.dylib 0, 다른 형태 엔진 의존 배제 불가. 원시 바이너리 미확보, PE 상세 재검사/함수/호출/실행 없음; G14-05 별도 BLOCKED_INPUT 유지.
+### 다음 및 인계
+완료=7개 역사 inventory 21쌍 파일 경로 후보 비교, 기록/보존. 미완=전체 typed ID/필드/참조/기능·테마/문서 의미 및 패키지 등록·실효 로드, 실제 병합/게임/Save 호환. BM08 정적 분석 제한 유지, BM04 보류/BM09~12 후속 인계. 다음 작업은 위 quest generation / event guarantees 원본·모드별 전체 값 및 관련 지역/plot/loot/이벤트 관계 근거 확보 후 필드 비교 및 합성 정책 시험, 필요시 Full ZIP 선택 조회. 기존 MA/AMM/THM/ENG/G14 계약 및 A05/A06/RIGHTS 유지; 새 ID/요구사항/main/제품 코드/원본/Save 변경 없음.
