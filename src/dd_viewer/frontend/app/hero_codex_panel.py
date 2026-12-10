@@ -140,7 +140,7 @@ class HeroCodexPanel(QWidget):
         registered_layout.addWidget(self.registered_mode)
         self.registered_list=QListWidget()
         from dd_viewer.frontend.app.registered_relation_graph import RegisteredRelationGraph
-        self.registered_graph=RegisteredRelationGraph()
+        self.registered_graph=RegisteredRelationGraph(self.shell.ui)
         self.registered_views=QStackedWidget()
         self.registered_views.addWidget(self.registered_list)
         self.registered_views.addWidget(self.registered_graph)
@@ -230,6 +230,15 @@ class HeroCodexPanel(QWidget):
         self.next.setText(self.shell.ui("action.next"))
         self.select.setText(self.shell.ui("action.open_selected"))
         if self.snapshot is not None:self.mechanic.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
+        if self.registered_lookup is not None:
+            self.registered_graph.present(self.registered_lookup)
+            item=self.registered_list.currentItem()
+            if item is not None:
+                from dd_viewer.frontend.app.registered_relation_editor import relation_text
+                entry=item.data(Qt.ItemDataRole.UserRole)
+                self.registered_graph.select_id(entry.record.relation_id)
+                self.registered_evidence.setPlainText(relation_text(entry,self.shell.ui))
+            self.registered_note.setText(self.shell.ui("status.registered_relation_status_value_session_only").format(data_status=self.registered_lookup.status))
         self.update_buttons()
 
     def show_route(self,route):
@@ -446,7 +455,7 @@ class HeroCodexPanel(QWidget):
         self.registered_evidence.clear()
         if item is not None:
             from dd_viewer.frontend.app.registered_relation_editor import relation_text
-            self.registered_evidence.setPlainText(relation_text(item.data(Qt.ItemDataRole.UserRole)))
+            self.registered_evidence.setPlainText(relation_text(item.data(Qt.ItemDataRole.UserRole),self.shell.ui))
         self.update_buttons()
 
     def refresh_registered(self):
