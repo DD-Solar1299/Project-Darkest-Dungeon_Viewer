@@ -11,7 +11,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory, gettempdir
 from threading import Lock
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from dd_viewer.backend.workspace.durable_metadata import (
     MAX_ENVELOPE, encode_metadata, decode_metadata, inspect_restart,
@@ -24,6 +24,7 @@ from dd_viewer.shared.models.workspace import WorkspaceSnapshot
 
 _CONFIRMED = (S.COMMITTED, S.INDEX_PENDING, S.COMPLETED)
 _MAX_JOURNALS = 128
+_MAX_ARTIFACTS = 1024
 
 
 class IsolatedDiskStaging:
@@ -166,10 +167,21 @@ class IsolatedDiskStaging:
             raise ValueError("current revision not confirmed")
         return pointer, snap, journal
 
-    def _journals(self):
+    def _inventory(self):
         self._guard()
+        paths = []
+        for path in self._root.iterdir():
+            if len(paths) >= _MAX_ARTIFACTS:
+                raise ValueError("scratch artifact limit")
+            self._regular(path)
+            paths.append(path)
+        return tuple(sorted(paths, key=lambda p: p.name))
+
+    def _journals(self):
         rows = []
-        for path in self._root.glob("journal-*.json"):
+        for path in self._inventory():
+            if not path.name.startswith("journal-") or path.suffix != ".json":
+                continue
             if len(rows) >= _MAX_JOURNALS:
                 raise ValueError("scratch journal limit")
             row = self._read(path, JournalEntry)
@@ -177,6 +189,190 @@ class IsolatedDiskStaging:
                 raise ValueError("journal identity mismatch")
             rows.append(row)
         return tuple(rows)
+
+    def _snapshot_matches(self, snapshot, pointer):
+        return (snapshot.ref == pointer.ref
+                and snapshot.transaction_id == pointer.transaction_id
+                and snapshot.fingerprint == pointer.manifest_fingerprint)
+
+    def _artifact_bytes(self, path):
+        self._regular(path)
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_ENVELOPE + 1)
+        if not raw or len(raw) > MAX_ENVELOPE:
+            raise ValueError("invalid retained artifact size")
+        return raw
+
+    def _temporary_matches(self, raw, journal):
+        """Only canonical typed records bound to a known exact transaction.
+
+        A preserved temporary is evidence, not authority to publish its value.
+        A partial/corrupt/unknown record cannot be attributed by guessing.
+        """
+        for kind in (WorkspaceSnapshot, CurrentPointer, JournalEntry, CommitReceipt):
+            try:
+                value = decode_metadata(raw, kind)
+            except ValueError:
+                continue
+            if kind is WorkspaceSnapshot:
+                matches = self._snapshot_matches(value, journal.plan.proposed)
+            elif kind is CurrentPointer:
+                matches = value == journal.plan.proposed
+            else:
+                matches = value.plan == journal.plan
+                if kind is JournalEntry and journal.validation_report_id is not None:
+                    matches = matches and value.validation_report_id in (
+                        None, journal.validation_report_id)
+            if matches:
+                return
+            break
+        raise ValueError("unattributed or invalid temporary record")
+
+    def _retained_path(self, tx, token):
+        require_uuid(tx, "transaction")
+        require_uuid(token, "artifact token")
+        self._guard()
+        return self._root / f"retained-{tx}-{token}.json"
+
+    def _audit_retention(self, rows, current, workspace_id):
+        """Read-only full scratch ledger audit. Retain every terminal record.
+
+        Only a single contiguous committed chain is authoritative. ABORTED
+        attempts are non-authoritative, must have a matching receipt and a
+        base on that chain (or the initial empty base). Their verified stage
+        or promoted orphan is kept, never treated as a committed revision.
+        """
+        chain = {}
+        operations = set()
+        by_tx = {}
+        allowed = set()
+        if current is not None:
+            allowed.add(self._path("current"))
+        for row in rows:
+            plan = row.plan
+            tx = plan.transaction_id
+            if (plan.workspace_id != workspace_id or tx in by_tx
+                    or plan.operation_id in operations):
+                raise ValueError("duplicate or unrelated transaction history")
+            by_tx[tx] = row
+            operations.add(plan.operation_id)
+            receipt_path = self._path("receipt", tx)
+            receipt = self._read(receipt_path, CommitReceipt)
+            allowed.update((self._path("journal", tx), receipt_path))
+            if (receipt.plan != plan or receipt.state != row.state
+                    or receipt.reason != row.reason):
+                raise ValueError("unconfirmed history receipt")
+            stage_path = self._path("stage", tx)
+            snapshot_path = self._path("snapshot", tx)
+            stage = self._optional(stage_path, WorkspaceSnapshot)
+            snap = self._optional(snapshot_path, WorkspaceSnapshot)
+            if row.state in _CONFIRMED:
+                if (not receipt.saved or receipt.committed != plan.proposed
+                        or snap is None or not self._snapshot_matches(snap, plan.proposed)
+                        or stage is not None or plan.proposed.ref.revision in chain):
+                    raise ValueError("invalid committed history")
+                chain[plan.proposed.ref.revision] = row
+                allowed.add(snapshot_path)
+            elif row.state is S.ABORTED:
+                if receipt.saved or receipt.committed is not None or (
+                        stage is not None and snap is not None):
+                    raise ValueError("invalid aborted history")
+                for path, value in ((stage_path, stage), (snapshot_path, snap)):
+                    if value is not None:
+                        if not self._snapshot_matches(value, plan.proposed):
+                            raise ValueError("aborted artifact mismatch")
+                        allowed.add(path)
+            else:
+                raise ValueError("unresolved transaction history")
+        if current is None:
+            if chain:
+                raise ValueError("committed history without current pointer")
+        else:
+            if (len(chain) != current.ref.revision + 1
+                    or chain.get(current.ref.revision) is None
+                    or chain[current.ref.revision].plan.proposed != current):
+                raise ValueError("incomplete committed chain")
+        for row in rows:
+            old = row.plan.previous
+            if old is not None and (
+                    chain.get(old.ref.revision) is None
+                    or chain[old.ref.revision].plan.proposed != old):
+                raise ValueError("unknown prior revision")
+        for path in self._inventory():
+            if path in allowed:
+                continue
+            if path.name.startswith("retained-") and path.suffix == ".json":
+                try:
+                    tx = UUID(path.name[9:45])
+                    token = UUID(path.name[46:-5])
+                    row = by_tx[tx]
+                except (ValueError, KeyError) as exc:
+                    raise ValueError("unattributed retained record") from exc
+                if path != self._retained_path(tx, token):
+                    raise ValueError("noncanonical retained record")
+                self._temporary_matches(self._artifact_bytes(path), row)
+            else:
+                raise ValueError("unresolved scratch artifact")
+
+    def preserve_fixture_temporary(self, tx, *, confirm, checkpoint=lambda _: None):
+        """Explicitly retain complete, attributable unpublished temp bytes.
+
+        Never install them as authoritative records, delete evidence, or infer
+        a missing journal. Parent fixture guarantees exclusive process access.
+        Partial/corrupt/unattributable bytes remain in place and block writes.
+        """
+        require_uuid(tx, "transaction")
+        if not callable(confirm) or not callable(checkpoint):
+            raise TypeError("trusted fixture callbacks required")
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("scratch writer busy")
+        try:
+            observation = self._observe_recovery(tx)
+            journal, pointer, snapshot, previous, receipt = observation
+            prior = self._previous_evidence(journal.plan.previous)
+            state = self._inspect_observation(observation)
+            if state not in (*_CONFIRMED, S.ABORTED) and not (
+                    journal.state is S.PROMOTED and journal.validation_report_id is not None
+                    and pointer == journal.plan.proposed and snapshot is not None
+                    and self._snapshot_matches(snapshot, pointer) and receipt is None):
+                raise ValueError("temporary record recovery evidence insufficient")
+            records = []
+            for path in self._inventory():
+                if path.name.startswith("write-") and path.suffix == ".tmp":
+                    token = UUID(path.name[6:-4])
+                    if path.name != f"write-{token}.tmp":
+                        raise ValueError("noncanonical temporary name")
+                    raw = self._artifact_bytes(path)
+                    self._temporary_matches(raw, journal)
+                    dest = self._retained_path(tx, token)
+                    if dest.exists():
+                        raise ValueError("retention destination exists")
+                    records.append((path, dest, raw))
+            if not records:
+                return ()
+            if confirm(observation, tuple((p.name, raw) for p, _, raw in records)) is not True:
+                raise PermissionError("explicit retention confirmation required")
+            if (self._observe_recovery(tx) != observation
+                    or self._previous_evidence(journal.plan.previous) != prior):
+                raise ValueError("retention evidence changed")
+            if tuple(p for p in self._inventory()
+                     if p.name.startswith("write-") and p.suffix == ".tmp") != tuple(
+                         p for p, _, _ in records):
+                raise ValueError("temporary inventory changed")
+            for path, dest, raw in records:
+                if self._artifact_bytes(path) != raw or dest.exists():
+                    raise ValueError("temporary record changed")
+            for path, dest, raw in records:
+                checkpoint("retain:before_replace")
+                if self._artifact_bytes(path) != raw or dest.exists():
+                    raise ValueError("temporary record changed")
+                os.replace(path, dest)
+                checkpoint("retain:after_replace")
+                if self._artifact_bytes(dest) != raw:
+                    raise ValueError("retained record readback mismatch")
+            return tuple(dest.name for _, dest, _ in records)
+        finally:
+            self._lock.release()
 
     def _preflight(self, prepared, snapshot):
         if not isinstance(prepared, JournalEntry) or prepared.state is not S.PREPARED:
@@ -207,17 +403,11 @@ class IsolatedDiskStaging:
         rows = self._journals()
         if len(rows) >= _MAX_JOURNALS:
             raise ValueError("scratch journal limit")
-        # Never retry/overwrite an operation or silently bypass unresolved work.
+        self._audit_retention(rows, current, plan.workspace_id)
         for row in rows:
             if (row.plan.operation_id == plan.operation_id
                     or row.plan.transaction_id == plan.transaction_id):
                 raise ValueError("operation or transaction already recorded")
-            if (row.plan.workspace_id != plan.workspace_id
-                    or row.state not in _CONFIRMED or current is None
-                    or row.plan.proposed.ref.revision > current.ref.revision
-                    or (row.plan.proposed.ref.revision == current.ref.revision
-                        and row.plan.proposed != current)):
-                raise ValueError("unresolved or unrelated journal")
         for kind in ("stage", "snapshot", "receipt"):
             path = self._path(kind, plan.transaction_id)
             try:
