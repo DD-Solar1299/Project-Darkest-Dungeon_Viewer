@@ -154,7 +154,7 @@ def test_package_manifest_and_metadata_are_separate_from_output(scenario):
         staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
 
 
-@pytest.mark.parametrize("mode", ["missing", "invalid_xml", "dtd", "profile"])
+@pytest.mark.parametrize("mode", ["missing", "invalid_xml", "malformed_xml", "dtd", "profile"])
 def test_package_rejects_unverified_inputs(scenario, mode):
     from dd_viewer.backend.services.common.export_package import FIXTURE_PROFILE
     staging, stage, candidate = _package_preview(scenario)
@@ -163,6 +163,8 @@ def test_package_rejects_unverified_inputs(scenario, mode):
         paths = ("missing.txt",)
     elif mode == "invalid_xml":
         xml = b"<not_project/>"
+    elif mode == "malformed_xml":
+        xml = b"<project>"
     elif mode == "dtd":
         xml = b"<!DOCTYPE project [<!ENTITY x 'a'>]><project>&x;</project>"
     else:
@@ -188,3 +190,16 @@ def test_package_detects_changed_evidence_and_never_publishes(scenario, mode):
     with pytest.raises(ValueError):
         staging.materialize_package_fixture(candidate, confirm=lambda *_: True, checkpoint=fault)
     assert not (staging._root / staging.destination.folder).exists()
+
+def test_package_later_manifest_or_metadata_tamper_detected(scenario):
+    staging, stage, candidate = _package_preview(scenario)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    path = staging._root / result.location.folder / "modfiles.txt"
+    original = path.read_bytes()
+    path.write_bytes(b"changed")
+    assert not staging.verify_package_fixture(result).matches
+    path.write_bytes(original)
+    manifest = staging._root / f"manifest-{result.package_id}.json"
+    manifest.write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        staging.verify_package_fixture(result)

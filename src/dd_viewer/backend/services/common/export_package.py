@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 import json
 from uuid import UUID
+from xml.etree.ElementTree import ParseError
 
 from dd_viewer.backend.parser.formats import parse_xml
 from dd_viewer.shared.models.export import ExportDestinationCandidate, require_export_review
@@ -95,7 +96,10 @@ def build_package_candidate(stage, proposal, required_paths, project_xml, profil
         raise ValueError("explicit synthetic metadata profile required")
     if type(project_xml) is not bytes or not 0 < len(project_xml) <= _MAX_META:
         raise ValueError("bounded supplied XML bytes required")
-    parsed = parse_xml(project_xml.decode("utf-8", errors="strict"))
+    try:
+        parsed = parse_xml(project_xml.decode("utf-8", errors="strict"))
+    except (ParseError, RecursionError) as exc:
+        raise ValueError("invalid fixture project XML") from exc
     if parsed["tag"] != "project":
         raise ValueError("observed project root required")
     # Explicitly synthetic path + size encoding; never infer native schema.
