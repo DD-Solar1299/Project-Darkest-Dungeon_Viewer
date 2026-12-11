@@ -57,8 +57,11 @@ def test_alpha_direct_ui_keys_resolve_and_no_bilingual_display_calls():
         for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"),filename=str(path))):
             if not isinstance(node,ast.Call):continue
             name=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else ""
-            if name=="t" and len(node.args)==2:
-                issues.append((path.name,node.lineno,"legacy bilingual display"))
+            if name in ("t","tr_pair") and node.args:
+                # Retain the compatibility forwarding methods (ko, en) only.
+                # Any literal pair, unpacked pair or other actual use is actionable.
+                forwarded=(len(node.args)==2 and all(isinstance(a,ast.Name) and a.id==n for a,n in zip(node.args,("ko","en"))))
+                if not forwarded:issues.append((path.name,node.lineno,"legacy bilingual display"))
             if name not in ("ui","ui_text"):continue
             i=1 if name=="ui_text" else 0
             if len(node.args)<=i:continue
