@@ -127,15 +127,16 @@ def test_transaction_failure_and_clean_reopen_without_recursive_log(point):
         result = service.lifecycle_failure()
         assert result.status is ResultStatus.ERROR and result.data is None
         assert "private failure text" not in repr(result)
-        if point.endswith("after_commit"):
-            assert service.snapshot().status is ResultStatus.ERROR
-        else:
-            view = service.snapshot()
-            assert view.status is ResultStatus.PARTIAL and view.data.issue_count is None
+        assert service.snapshot().status is ResultStatus.ERROR
         with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
             committed = point.endswith("after_commit")
-            assert again.inspect_fixture()["revision"] == before + int(committed)
-            assert again.snapshot().data.issue_count == int(committed)
+            assert again.inspect_recovery_fixture()[0] == ("COMMITTED" if committed else "GAP")
+            with pytest.raises(PermissionError):
+                again.reconcile_fixture(confirm=lambda _:False)
+            receipt = again.reconcile_fixture(confirm=lambda _:True)
+            assert receipt.revision == before + int(committed)
+            assert again.snapshot().data.issue_count == (1 if committed else None)
+            assert again.inspect_fixture()["durable_gaps"] == int(not committed)
 
 
 @pytest.mark.parametrize("mode", ["missing","schema","envelope","sidecar"])
@@ -182,3 +183,91 @@ def test_capacity_refusal_marks_same_session_incomplete_without_dropping_live_ta
         assert service.inspect_fixture()["seen_operations"] == 1
         assert service.inspect_fixture()["session_incomplete"]
         assert _terminal(service,first,None,Result(ResultStatus.OK)).status is ResultStatus.PARTIAL
+
+def _crash_diagnostic(pipe,point):
+    import os
+    with IsolatedDiagnosticService() as service:
+        pipe.send(service._fixture_locator())
+        pipe.close()
+        def crash(label):
+            if label == point:
+                os._exit(79)
+        service._checkpoint = crash
+        service.lifecycle_failure()
+        os._exit(80)
+
+
+@pytest.mark.parametrize("point",["diagnostics:after_intent","diagnostics:before_commit","diagnostics:after_commit"])
+def test_process_exit_copy_preview_and_explicit_recovery(point):
+    import multiprocessing as mp
+    import shutil
+    ctx = mp.get_context("spawn")
+    parent,child = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_crash_diagnostic,args=(child,point))
+    locator = None
+    proc.start()
+    child.close()
+    try:
+        assert parent.poll(30)
+        locator = parent.recv()
+        proc.join(30)
+        assert proc.exitcode == 79
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            before = {p.name:p.read_bytes() for p in again._root.iterdir()}
+            assert again.snapshot().status is ResultStatus.ERROR
+            expected = "COMMITTED" if point.endswith("after_commit") else "GAP"
+            assert again.inspect_recovery_fixture()[0] == expected
+            assert {p.name:p.read_bytes() for p in again._root.iterdir()} == before
+            receipt = again.reconcile_fixture(confirm=lambda _:True)
+            assert receipt.outcome == expected
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            assert again.retained_receipts_fixture() == (receipt,)
+            assert again.snapshot().data.issue_count == (1 if expected=="COMMITTED" else None)
+    finally:
+        parent.close()
+        if proc.is_alive():
+            proc.kill()
+            proc.join(5)
+        proc.close()
+        if locator is not None:
+            shutil.rmtree(locator[0])
+
+
+def test_gap_receipt_survives_reopen_and_log_deletion():
+    with IsolatedDiagnosticService(task_limit=1) as service:
+        ref = _queued(service)
+        second = TaskRef(uuid4(),TaskState.QUEUED,0,RevisionContext())
+        assert service.record_task(TaskEvent(second,0,"task.queued"),ReadOperation.REFRESH,None).status is ResultStatus.ERROR
+        _terminal(service,ref,None,Result(ResultStatus.OK))
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
+            assert again.inspect_fixture()["durable_gaps"] == 1
+            assert again.delete_logs(None,confirmed=True).data.issue_count is None
+            assert again.inspect_fixture()["durable_gaps"] == 1
+            assert [r.outcome for r in again.retained_receipts_fixture()] == ["COMMITTED","GAP","COMMITTED","COMMITTED"]
+
+
+@pytest.mark.parametrize("mode",["missing","corrupt"])
+def test_journal_damage_blocks_normal_snapshot(mode):
+    with IsolatedDiagnosticService() as service:
+        service.lifecycle_failure()
+        path = next(service._root.glob("diagnostic-attempt-*-PREPARING.json"))
+        if mode == "missing":
+            path.unlink()
+        else:
+            path.write_bytes(b"corrupt")
+        assert service.snapshot().status is ResultStatus.ERROR
+
+
+def test_recovery_confirmation_detects_changed_evidence():
+    with IsolatedDiagnosticService() as service:
+        def fail(point):
+            if point=="diagnostics:after_intent":
+                raise OSError("interrupted")
+        service._checkpoint=fail
+        assert service.lifecycle_failure().status is ResultStatus.ERROR
+        def mutate(_):
+            next(service._root.glob("diagnostic-attempt-*-PREPARING.json")).write_bytes(b"corrupt")
+            return True
+        with pytest.raises(ValueError):
+            service.reconcile_fixture(confirm=mutate)
+        assert service.snapshot().status is ResultStatus.ERROR

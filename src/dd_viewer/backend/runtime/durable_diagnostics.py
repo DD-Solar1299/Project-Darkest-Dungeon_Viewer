@@ -1,10 +1,13 @@
 """I12 private SQLite snapshot candidate over existing A19 semantics.
 
-One trusted fixture owner at a time. No actual app path, native lock, hot
-journal recovery, external log export, product authority or implicit retry.
+One trusted fixture owner at a time. No actual app path, native lock,
+external log export, product authority or implicit retry.
 Logical log deletion is not a secure erase claim.
 """
 from dataclasses import replace
+import os
+import re
+from uuid import UUID
 from pathlib import Path
 import sqlite3
 import stat
@@ -14,13 +17,14 @@ from threading import Lock
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.runtime.diagnostic_codec import (
     MAX_BYTES, MAX_LOGS, MAX_TASKS, MAX_ISSUES, MAX_SEEN,
-    encode_diagnostics, decode_diagnostics,
+    encode_diagnostics, decode_diagnostics, digest, canonical,
 )
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService, rejected
 from dd_viewer.shared.contracts.task import TaskEvent, TaskState
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
-from dd_viewer.shared.models.identity import require_uuid
+from dd_viewer.shared.models.identity import require_uuid, Fingerprint
+from dd_viewer.backend.runtime.diagnostic_journal import DiagnosticJournal, MAX_RECORD_BYTES
 
 _APP_ID = 0x44443132
 _DB_LIMIT = 32 * 1024 * 1024
@@ -111,10 +115,10 @@ class IsolatedDiagnosticService:
         obj._root, obj._root_id, obj._db_id, obj._temporary = root, root_id, db_id, None
         obj._limits = cls._check_limits(*limits)
         obj._init_local()
-        obj._guard()
+        obj._guard(allow_hot=True)
         return obj
 
-    def _guard(self):
+    def _guard(self, *, allow_hot=False):
         if self._closed:
             raise RuntimeError("diagnostic fixture closed")
         root = self._root.lstat()
@@ -125,16 +129,60 @@ class IsolatedDiagnosticService:
                 or (st.st_dev,st.st_ino) != self._db_id or st.st_dev != root.st_dev
                 or getattr(st,"st_file_attributes",0) & 0x400 or st.st_size > _DB_LIMIT):
             raise ValueError("unsafe diagnostic fixture path")
-        # Hot journal or unexpected files: do not let SQLite implicitly recover
-        # or adopt a replacement in this first clean-reopen candidate.
-        if {p.name for p in self._root.iterdir()} != {self._path.name}:
-            raise ValueError("diagnostic recovery required")
+        for path in self._root.iterdir():
+            if path == self._path:
+                continue
+            journal = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-(PREPARING|COMMITTED|GAP)\\.json",path.name)
+            if not journal and not (allow_hot and path.name == self._path.name+"-journal"):
+                raise ValueError("diagnostic recovery required")
+            obs = path.lstat()
+            if (not stat.S_ISREG(obs.st_mode) or obs.st_nlink != 1 or obs.st_dev != root.st_dev
+                    or getattr(obs,"st_file_attributes",0) & 0x400
+                    or obs.st_size > (MAX_RECORD_BYTES if journal else _DB_LIMIT)):
+                raise ValueError("unsafe diagnostic evidence")
 
-    def _connect(self):
-        self._guard()
-        con = sqlite3.connect(self._path.as_uri()+"?mode=rw", uri=True,
-                              timeout=0, isolation_level=None)
-        return con
+    def _artifact(self,path,limit):
+        self._guard(allow_hot=True)
+        before = path.lstat()
+        if not 0 <= before.st_size <= limit or not stat.S_ISREG(before.st_mode):
+            raise ValueError("invalid diagnostic evidence size")
+        with path.open("rb") as stream:
+            observed = os.fstat(stream.fileno())
+            if (observed.st_dev,observed.st_ino,observed.st_size) != (before.st_dev,before.st_ino,before.st_size):
+                raise ValueError("diagnostic evidence identity changed")
+            raw = stream.read(limit+1)
+        after = path.lstat()
+        if len(raw) != before.st_size or (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns) != (
+                before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns):
+            raise ValueError("diagnostic evidence changed")
+        return raw
+
+    def _write_artifact(self,path,raw):
+        self._guard(allow_hot=True)
+        with path.open("xb") as stream:
+            if stream.write(raw) != len(raw):
+                raise OSError("short diagnostic evidence write")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def _journal(self):
+        initial = digest(encode_diagnostics(SessionDiagnosticStorage(),0,()))
+        return DiagnosticJournal(self,initial)
+
+    def _audit(self,observed):
+        pending,receipts,rev,current,*_ = self._journal().scan()
+        if pending is not None:
+            raise ValueError("diagnostic recovery required")
+        if (observed[1],digest(observed[3])) != (rev,current):
+            raise ValueError("diagnostic snapshot lineage changed")
+        if any(r.outcome == "GAP" for r in receipts):
+            self._incomplete = True
+        return receipts
+
+    def _connect(self, *, allow_hot=False):
+        self._guard(allow_hot=allow_hot)
+        return sqlite3.connect(self._path.as_uri()+"?mode=rw", uri=True,
+                               timeout=0,isolation_level=None)
 
     def _observe(self, con):
         if (con.execute("PRAGMA application_id").fetchone() != (_APP_ID,)
@@ -183,7 +231,7 @@ class IsolatedDiagnosticService:
         self._incomplete = True
         return _failure()
 
-    def _transaction(self, action, *, event=None):
+    def _transaction(self, action, *, event=None, kind):
         if not self._gate.acquire(blocking=False):
             return self._storage_failure()
         try:
@@ -196,12 +244,17 @@ class IsolatedDiagnosticService:
                 con.execute("PRAGMA secure_delete=ON")
                 con.execute("BEGIN IMMEDIATE")
                 state, rev, seen, raw = self._observe(con)
+                self._audit((state,rev,seen,raw))
+                journal = self._journal()
+                event_id = [str(event.task.operation_id),event.task.generation,event.sequence] if event is not None else None
                 if event is not None:
                     op = event.task.operation_id
                     if event.task.state is TaskState.QUEUED:
                         if op in seen:
                             return rejected()
                         if len(seen) >= MAX_SEEN:
+                            intent = journal.begin(kind,event_id,rev,digest(raw),digest(raw))
+                            journal.finish(intent,"GAP")
                             return self._storage_failure()
                     elif op not in self._live:
                         return rejected()
@@ -212,8 +265,12 @@ class IsolatedDiagnosticService:
                 if event is not None and event.task.state is TaskState.QUEUED:
                     seen = (*seen, op)
                 if len(state.tasks) > self._limits["task_limit"]:
+                    intent = journal.begin(kind,event_id,rev,digest(raw),digest(raw))
+                    journal.finish(intent,"GAP")
                     return self._storage_failure()
                 proposed = encode_diagnostics(state, rev+1, seen)
+                intent = journal.begin(kind,event_id,rev,digest(raw),digest(proposed))
+                self._checkpoint("diagnostics:after_intent")
                 if con.execute("UPDATE diagnostic_snapshot SET revision=?,envelope=? "
                                "WHERE singleton=1 AND revision=? AND envelope=?",
                                (rev+1, proposed, rev, raw)).rowcount != 1:
@@ -236,6 +293,8 @@ class IsolatedDiagnosticService:
                 confirmed = self._read()
                 if confirmed[3] != proposed:
                     raise ValueError("diagnostic commit readback changed")
+                journal.finish(intent,"COMMITTED")
+                self._audit(confirmed)
             except BaseException:
                 self._uncertain = True
                 raise
@@ -256,7 +315,11 @@ class IsolatedDiagnosticService:
         if not self._gate.acquire(blocking=False):
             return _failure()
         try:
-            return self._projection(self._read()[0]) if not self._uncertain else _failure()
+            if self._uncertain:
+                return _failure()
+            observed = self._read()
+            self._audit(observed)
+            return self._projection(observed[0])
         except (OSError, ValueError, TypeError, RuntimeError, sqlite3.Error):
             return _failure()
         finally:
@@ -275,25 +338,105 @@ class IsolatedDiagnosticService:
         if not isinstance(event, TaskEvent):
             return rejected()
         return self._transaction(lambda service: service.record_task(event,operation,source_id,result),
-                                 event=event)
+                                 event=event,kind="TASK")
 
     def lifecycle_failure(self):
-        return self._transaction(lambda service: service.lifecycle_failure())
+        return self._transaction(lambda service: service.lifecycle_failure(),kind="LIFECYCLE")
 
     def delete_logs(self, ids, *, confirmed):
-        return self._transaction(lambda service: service.delete_logs(ids,confirmed=confirmed))
+        return self._transaction(lambda service: service.delete_logs(ids,confirmed=confirmed),kind="DELETE_LOGS")
 
     def inspect_fixture(self):
         """Read-only observation, not authority or a recovery grant."""
         if not self._gate.acquire(blocking=False):
             raise RuntimeError("diagnostic fixture busy")
         try:
-            state, rev, seen, raw = self._read()
+            observed = self._read()
+            receipts = self._audit(observed)
+            state, rev, seen, raw = observed
             return {"revision":rev, "historical_active":tuple(row.task.operation_id
                      for row in state.tasks.values() if not row.task.state.terminal
                      and row.task.operation_id not in self._live),
                     "seen_operations":len(seen), "uncertain":self._uncertain,
-                    "session_incomplete":self._incomplete}
+                    "session_incomplete":self._incomplete,
+                    "durable_gaps":sum(r.outcome=="GAP" for r in receipts)}
+        finally:
+            self._gate.release()
+
+    def _recovery_evidence(self):
+        self._guard(allow_hot=True)
+        pending,_,rev,current,tip,_ = self._journal().scan()
+        if pending is None:
+            raise ValueError("no pending diagnostic attempt")
+        db = self._artifact(self._path,_DB_LIMIT)
+        sidecar = self._root / (self._path.name+"-journal")
+        hot = self._artifact(sidecar,_DB_LIMIT) if sidecar.exists() else None
+        # SQLite may recover the rollback journal in a disposable copy only.
+        # Do not keep raw historical logs in an additional durable backup.
+        with TemporaryDirectory(prefix="dd-i12-recovery-preview-") as tmp:
+            path = Path(tmp)/self._path.name
+            path.write_bytes(db)
+            if hot is not None:
+                (path.parent/sidecar.name).write_bytes(hot)
+            con = sqlite3.connect(path.as_uri()+"?mode=rw",uri=True,timeout=0,isolation_level=None)
+            try:
+                observed = self._observe(con)
+            finally:
+                con.close()
+        if self._artifact(self._path,_DB_LIMIT) != db or (
+                self._artifact(sidecar,_DB_LIMIT) if sidecar.exists() else None) != hot:
+            raise ValueError("diagnostic recovery evidence changed")
+        actual = (observed[1],digest(observed[3]))
+        if actual == (rev,current):
+            action = "GAP"
+        elif actual == (rev+1,pending["new"]) and pending["new"] != current:
+            action = "COMMITTED"
+        else:
+            raise ValueError("diagnostic recovery outcome unknown")
+        binding = Fingerprint(digest(canonical([tip,action,digest(db),
+                                                 digest(hot) if hot is not None else None])))
+        return (action,UUID(pending["attempt"]),binding),pending,actual
+
+    def inspect_recovery_fixture(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            return self._recovery_evidence()[0]
+        finally:
+            self._gate.release()
+
+    def reconcile_fixture(self, *, confirm):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            evidence = self._recovery_evidence()
+            observation,pending,actual = evidence
+            if confirm(observation) is not True:
+                raise PermissionError("explicit diagnostic recovery confirmation required")
+            if self._recovery_evidence() != evidence:
+                raise ValueError("diagnostic recovery evidence changed")
+            con = self._connect(allow_hot=True)
+            try:
+                # SQLite applies its own rollback protocol after explicit
+                # confirmation of the exact copy-derived observation.
+                state,rev,seen,raw = self._observe(con)
+                if (rev,digest(raw)) != actual:
+                    raise ValueError("diagnostic recovery readback changed")
+            finally:
+                con.close()
+            self._guard()
+            receipt = self._journal().finish(pending,observation[0])
+            self._uncertain = False
+            self._audit(self._read())
+            return receipt
+        finally:
+            self._gate.release()
+
+    def retained_receipts_fixture(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            return self._audit(self._read())
         finally:
             self._gate.release()
 
