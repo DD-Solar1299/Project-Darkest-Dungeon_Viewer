@@ -400,9 +400,11 @@
           "source": "target.setPlainText((summary+\"\\n\\nOriginal file preview (bounded)\\n\" if summary else f\"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\\n\")+",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Existing opened detail language refresh still requires verification.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained exact detail DTOs by operation; declaration_preview_text and translate rerender without new request; clear/invalidate removes retained detail.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -703,9 +705,11 @@
           "source": "self.related_detail.setPlainText(\"Loading exact record\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained loading/error detail does not have proven live language refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -723,9 +727,11 @@
           "source": "self.registered_detail.setPlainText(\"Checking exact related hero\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained loading/error detail does not have proven live language refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -733,9 +739,11 @@
           "source": "self.registered_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained loading/error detail does not have proven live language refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -753,9 +761,11 @@
           "source": "self.related_detail.setPlainText(result.errors[0].message_key if result.errors else \"Exact destination unavailable\")",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained loading/error detail does not have proven live language refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained loading/error keys and close/success cleanup; 14-language synthetic message and real registered relation regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -2126,9 +2136,11 @@
           "source": "self.file_preview.setPlainText(f\"{raw.file_ref.path} | committed snapshot | {raw.byte_count} bytes | {raw.parse_status}\"+(\" | TRUNCATED\" if raw.truncated else \"\")+\"\\n\"+(raw.text if raw.text is not None else \"Text unavailable; metadata only\"))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -2136,9 +2148,11 @@
           "source": "raw.setPlainText(declaration_text(result.data)+\"\\n\\nOriginal file preview (bounded)\\n\"+\"\\n\".join(f\"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\\n{x.text if x.text is not None else 'UNAVAILABLE'}\" for x in result.data.raw_files))",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -2156,9 +2170,11 @@
           "source": "return f\"{node.name} @ line {node.line}\\n\"+\"\\n\".join(f\"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]\" for f in node.fields)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "pending",
-            "reason": "Retained file preview/effect detail or field line decoration requires further mapping and refresh verification.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained file preview and effect dialog projection, localized field line decoration, identity/raw preservation and invalidation tests; direct rendering fixture, not every live path acceptance.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "pending",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -2372,9 +2388,11 @@
           "source": "self.loc_summary.setText(self.shell.ui(\"alpha.loc.files_read_only\")+f\" | revision {data.index_revision} | {len(data.items)}\"",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "generation",
-            "reason": "Localization diagnostic summary and retained report need semantic labels and live refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained LOC list/report/error and stale summary; real read-only worker 14-language test verifies exact DTO, epoch, choice, source hash and raw bytes.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -2382,9 +2400,11 @@
           "source": "self.loc_summary.setText(\"STALE — \"+self.shell.ui(\"alpha.loc.reload_files\"))",
           "disposition": "mixed_or_keyed_review",
           "review": {
-            "state": "generation",
-            "reason": "Localization diagnostic summary and retained report need semantic labels and live refresh.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Retained LOC list/report/error and stale summary; real read-only worker 14-language test verifies exact DTO, epoch, choice, source hash and raw bytes.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -3245,9 +3265,11 @@
           "source": "self.targets.addItem(f\"{t.workspace_id} / {t.path} / gen {t.generation} / {t.reason}\",t)",
           "disposition": "unclassified_display_candidate",
           "review": {
-            "state": "generation",
-            "reason": "Existing target list labels need full language refresh verification.",
-            "review_revision": "72b193a744b124e6b51a531219a4570c184a4665"
+            "state": "fixed",
+            "reason": "Relabel all existing target rows with signals blocked, preserve data/selection and token/draft; real worker regression.",
+            "review_revision": "d5edc4bff2322daa697cc9e8b8fe3d600ef67e1e",
+            "previous_state": "generation",
+            "ci": "CI210 464 PASS; regression scope limited."
           }
         },
         {
@@ -3309,26 +3331,21 @@
   "candidates": 304,
   "unclassified": 288,
   "review": {
-    "revision": "72b193a744b124e6b51a531219a4570c184a4665",
+    "revision": "ffdf04f762ab7e89af6e23eb0576069c0f605f60",
     "method": "Manual line-level preliminary disposition against the R004 captured source and relevant current generators/translate methods; not a complete AST traversal, all paths runtime coverage, or per-string translation acceptance. raw classification preserves original evidence; mixed decoration/indirect producers may still require analysis. Pending and generation are actionable; fixed requires current CI.",
     "counts": {
       "linked": 57,
       "raw": 71,
-      "fixed": 165,
-      "generation": 10,
-      "pending": 1
+      "fixed": 176
     },
     "initial_unclassified_counts": {
       "linked": 43,
       "raw": 71,
-      "fixed": 95,
-      "pending": 61,
-      "generation": 13,
-      "sink": 5
+      "fixed": 174
     },
-    "remaining_actionable": 11,
-    "ci": "CI196 failed (460/461); CI197 fixed. CI203 passed 461 tests. CI205 failed (461/462); CI206 passed all steps after localized count assertion fix.",
-    "limitations": "Historical candidate inventory only; fixed denotes code mapping, not native or visible UI acceptance. New lexical inventory R005 is wider; remaining live detail refresh and localization diagnostic labels require work. No release/write/Export gate change.",
-    "processed_in_this_pass": 70
+    "remaining_actionable": 0,
+    "ci": "CI210 d5edc4b 464 PASS in 39.99s. CI211 464 PASS/1 FAIL (new static test flagged compatibility forwarding); corrected. CI214 ffdf04f 465 PASS in 39.83s; all steps incl. Qt smoke/wheel build/install success.",
+    "limitations": "Historical candidate inventory complete at code disposition level. Direct rendering fixtures, real worker regression and lexical scan are not exhaustive product acceptance. R005 indirect review and semantic/visible desktop gates separate. No release/write/Export gate change.",
+    "processed_in_this_pass": 11
   }
 }
