@@ -9,7 +9,7 @@ from dd_viewer.shared.models.identity import Fingerprint, require_uuid
 MAX_RECORDS = 2048
 MAX_RECORD_BYTES = 4096
 _PHASES = ("PREPARING", "COMMITTED", "GAP")
-_KINDS = ("TASK", "LIFECYCLE", "DELETE_LOGS", "MIGRATION", "RETENTION")
+_KINDS = ("TASK", "LIFECYCLE", "DELETE_LOGS", "MIGRATION", "RETENTION", "BACKUP")
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +21,7 @@ class DiagnosticReceipt:
     fingerprint: Fingerprint
     event_identity: tuple | None
     recovery_fingerprint: Fingerprint | None = None
+    backup_fingerprint: Fingerprint | None = None
 
 
 def encode(row):
@@ -95,11 +96,13 @@ class DiagnosticJournal:
                     if key in accepted:
                         raise ValueError("duplicate accepted task event")
                     accepted.add(key)
-                rev += 1
-                current = row["new"]
+                if row["kind"] != "BACKUP":
+                    rev += 1
+                    current = row["new"]
             receipts.append(DiagnosticReceipt(UUID(row["attempt"]),row["kind"],row["phase"],
                 rev,Fingerprint(current),tuple(row["event"]) if row["event"] is not None else None,
-                Fingerprint(row["recovery"]) if row["recovery"] is not None else None))
+                Fingerprint(row["recovery"]) if row["recovery"] is not None else None,
+                Fingerprint(row["new"]) if row["kind"]=="BACKUP" and row["phase"]=="COMMITTED" else None))
             pending = None
         return pending, tuple(receipts), rev, current, previous, len(rows)
 

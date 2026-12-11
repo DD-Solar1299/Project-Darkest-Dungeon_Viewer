@@ -31,7 +31,7 @@ class DiagnosticBackupStore:
     def __init__(self,store):
         self.s = store
 
-    def scan(self):
+    def scan(self,*,allow_pending=False):
         rows = []
         for path in self.s._root.glob("diagnostic-backup-*.json"):
             if len(rows) >= MAX_BACKUPS:
@@ -64,6 +64,14 @@ class DiagnosticBackupStore:
             previous = checksum
             result.append(DiagnosticBackup(seq,row["revision"],Fingerprint(row["source"]),
                 Fingerprint(checksum),len(state.issues),len(state.tasks),len(seen)))
+        # Committed BACKUP receipts anchor the exact ordered backup chain.
+        # A valid shorter prefix is not a complete backup inventory.
+        expected = tuple(r.backup_fingerprint for r in receipts if r.backup_fingerprint is not None)
+        actual = tuple(item.fingerprint for item in result)
+        if actual != expected:
+            if not (allow_pending and pending is not None and pending["kind"]=="BACKUP"
+                    and actual == (*expected,Fingerprint(pending["new"]))):
+                raise ValueError("diagnostic backup receipt chain mismatch")
         return tuple(result)
 
     def prepare(self,observed):
@@ -94,7 +102,13 @@ class DiagnosticBackupStore:
         if self.prepare(fresh) != (preview,raw):
             raise ValueError("diagnostic backup evidence changed")
         path = self.s._root / f"diagnostic-backup-{preview.sequence:04d}-{preview.fingerprint.digest}.json"
+        journal = self.s._journal()
+        intent = journal.begin("BACKUP",None,preview.revision,
+                               preview.source_fingerprint.digest,preview.fingerprint.digest)
+        self.s._checkpoint("backup:after_intent")
         self.s._write_artifact(path,raw)
-        if self.s._artifact(path,MAX_BACKUP_BYTES) != raw or self.scan()[-1] != preview:
+        if self.s._artifact(path,MAX_BACKUP_BYTES) != raw or self.scan(allow_pending=True)[-1] != preview:
             raise ValueError("diagnostic backup readback mismatch")
+        journal.finish(intent,"COMMITTED")
+        self.s._audit(self.s._read())
         return preview
