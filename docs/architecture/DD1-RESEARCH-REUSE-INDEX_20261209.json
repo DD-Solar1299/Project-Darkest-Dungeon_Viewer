@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-12-r13",
+  "version": "2026-12-12-r14",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_EIGHT_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ff38c2e5916412213f5bf1f3fa734e36319285b4/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 8,
-    "provided_scope_static_complete": 8,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fb5de1b48e9788d314ed5f6bd0037e225608192/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 11,
+    "provided_scope_static_complete": 9,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,8 +618,8 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "2435263236; source access/version previously unresolved; input pending",
-    "handoff": "HOLD until extension scope and final gaps reviewed",
+    "next": "Finish Arduous full typed/resource verification and multi-parent patch semantic audit, then consolidated gaps review",
+    "handoff": "Independent Codex prompt prepared and shown; user delivery not observed. Consolidated handoff HOLD.",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
       "bm_r4_dlc_name_candidates": 191,
@@ -1152,6 +1152,58 @@
         "Raid/campaign bank scope, event:/ routing, effective precedence and playback not tested",
         "r8 plot_bozu1 duplicate remains; rights/full Rev4/runtime pending"
       ]
+    },
+    "partial": 2,
+    "ninth": {
+      "workshop_id": "2435263236",
+      "files": 72,
+      "encounter_declarations": 2047,
+      "actor_refs": 7734,
+      "actor_ids": 163,
+      "mixed_provider_membership": 1901,
+      "unresolved_actor_occurrences": 10,
+      "changed_hbm_info_paths": 11,
+      "selected_declaration_diffs": 46,
+      "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS"
+    },
+    "tenth": {
+      "workshop_id": "1443535842",
+      "declared_version": "0.0",
+      "description_version": "29.6d",
+      "files": 6849,
+      "manifest_matches": 6606,
+      "unlisted": 243,
+      "dsl": 495056,
+      "json": 163,
+      "monster_info": 762,
+      "effects": 4182,
+      "buffs": 5541,
+      "fire_edge_paths": 10,
+      "status": "PARTIAL_STATIC",
+      "remaining": "full typed refs, resource body, baseline/GR, Rev4/runtime/rights"
+    },
+    "eleventh": {
+      "workshop_id": "3176516267",
+      "files": 171,
+      "exact_parent_path_candidates": 69,
+      "identical_to_at_least_one": 16,
+      "different_from_all": 53,
+      "no_exact_parent": 98,
+      "dlc_relative_candidates": 8,
+      "hero_upgrade_paths": 93,
+      "empty_dsl_paths": 3,
+      "status": "PARTIAL_STATIC",
+      "remaining": "semantic provider/feature preservation audit and current parent version compatibility"
+    },
+    "latest_supplement": {
+      "url": "https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view",
+      "bytes": 612567,
+      "sha256": "a00311cca21fce2a385eb2d3681bb563158d2d1f87f564e4219ada1183fdc0c2",
+      "manifest": 17,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN",
+      "scope": "Derived inventory and selected comparisons; private Drive, no raw assets"
     }
   },
   "additional_spider_nests_2": {
