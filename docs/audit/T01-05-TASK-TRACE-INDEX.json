@@ -26664,7 +26664,7 @@
       "status": "LINKED",
       "source_line": 412,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 494,
       "primary": "A13",
@@ -26678,14 +26678,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-001 | 기본 정보 | Hero ID/클래스명/기본 이름/태그/역할군/설명/제작 메타데이터; 게임 태그와 프로그램 분류 구분 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-001 | ID 및 참조 검사, 클래스명, 기본 이름, 태그, 역할군(게임 태그와 프로그램 분류 구분), 설명, 제작용 메타데이터 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/normalization/hero_class.py",
+              "line": 26,
+              "symbol": "class_candidate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_class_binding.py",
+              "line": 8,
+              "symbol": "test_class_identity_stats_and_language"
+            }
+          ],
+          "remaining": "Exact read-only class identity/localized names; no domain edit of ID, game tag, role, description or metadata demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-002",
       "status": "LINKED",
       "source_line": 413,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 495,
       "primary": "A13",
@@ -26699,14 +26744,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-002 | 능력치 | HP/ACC/DMG 최소·최대/CRIT/DODGE/PROT/SPD, 기절·중독·출혈·이동·질병·약화·죽음의 일격·함정 저항, 성장 및 지원 특수 능력치; 실제 원본 필드와 계산값 구분 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-002 | HP, ACC, DMG 최소/최대, CRIT, DODGE, PROT, SPD, 저항력, 성장 및 지원되는 특수 능력치; 실제 발생 원본 필드 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/normalization/hero_class.py",
+              "line": 26,
+              "symbol": "class_candidate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 9,
+              "symbol": "stat_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_class_binding.py",
+              "line": 8,
+              "symbol": "test_class_identity_stats_and_language"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Observed stats and nonmutating preview/direct values; native field edit/serialization and growth/special stat validation pending.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-003",
       "status": "LINKED",
       "source_line": 414,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 496,
       "primary": "A13",
@@ -26720,14 +26822,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-003 | 전투 스킬 | ID/이름/설명/아이콘, 공격 유형, 사용 위치 1\\~4, 아군·적군·자신 및 단일/복수/무작위 대상, 명중/피해/치명타, 이동, 제한/조건, 효과, 강화, Animation/FX/Sound, 지원 특수 메커니즘 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-003 | 전투 스킬 ID/이름/설명/아이콘, 공격 유형, 사용 위치, 아군·적군·자신 대상 및 단일/복수/무작위 범위, 명중/피해/치명타, 이동, 사용 제한/조건, 효과, 강화 단계, Animation/FX/Sound, 지원되는 특수 메커니즘 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/normalization/hero_skill.py",
+              "line": 30,
+              "symbol": "project_skills"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_hero_skill_range.py",
+              "line": 4,
+              "symbol": "test_documented_rank_syntax_and_unsupported_tokens"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Read-only rank/target and effect observation, not combat skill creation/edit or animation/sound linkage.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-004",
       "status": "LINKED",
       "source_line": 415,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 497,
       "primary": "A13",
@@ -26741,14 +26894,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-004 | 야영 스킬 | ID/이름/설명/아이콘, 시간 비용, 대상, HP/스트레스 회복, 효과, 조건, 제한, 대사 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-004 | 야영 스킬 ID/이름/설명/아이콘, 시간 비용, 대상, 체력/스트레스 회복, 효과, 조건, 제한, 대사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Camping bark key candidate read only; camping skill cost/target/condition edit not evidenced.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-005",
       "status": "LINKED",
       "source_line": 416,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 498,
       "primary": "A13",
@@ -26762,14 +26960,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-005 | 효과 | Effect ID 생성/수정/참조, 발동 조건/대상/확률/지속/중첩, Buff/Debuff/상태 변화 및 관련 데이터 연결 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-005 | Effect ID 생성/수정/참조, 발동 조건, 대상, 확률, 지속, 중첩, Buff/Debuff, 상태 변화, 관련 데이터 연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 21,
+              "symbol": "effect_evidence"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Resolved/missing potential effect references, no active simulation or Effect CRUD.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-006",
       "status": "LINKED",
       "source_line": 417,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 499,
       "primary": "A13",
@@ -26783,14 +27026,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-006 | 장비 | 무기/방어구 이름·설명·이미지·수치, 강화 단계·비용·조건·리소스 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-006 | 무기/방어구 이름·설명·이미지·수치, 강화 단계·비용·조건 및 리소스 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 9,
+              "symbol": "stat_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Equipment and upgrade observations only; equipment field edit/serialization pending.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-007",
       "status": "LINKED",
       "source_line": 418,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 500,
       "primary": "A13",
@@ -26804,14 +27092,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-007 | 전용 콘텐츠 | 장신구/세트/기벽/질병/아이템, 마을/특수 이벤트, 몬스터/보스/인카운터/퀘스트, 특수 메커니즘 구성·연결 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-007 | 전용 장신구/세트/기벽/질병/아이템, 마을/특수 이벤트, 몬스터/보스/인카운터/퀘스트 및 특수 메커니즘 구성·연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+              "line": 50,
+              "symbol": "save_relation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/codex_special_events.py",
+              "line": 44,
+              "symbol": "inspect_special_events"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_registered_hero_relations_ui.py",
+              "line": 9,
+              "symbol": "test_registered_relation_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_codex_special_events.py",
+              "line": 45,
+              "symbol": "test_explicit_normalized_projection_and_coverage"
+            }
+          ],
+          "remaining": "User-registered relation CRUD exists with unverified status; native exclusive content creation and game references not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-008",
       "status": "LINKED",
       "source_line": 419,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 501,
       "primary": "A13",
@@ -26825,14 +27170,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-008 | 마을 건물 | 영웅별 이용 가능 여부/제한/비용/회복/효과/대사; 공용 건물 설정 구분 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-008 | 영웅별 건물 이용 가능 여부/제한/비용/회복/효과/대사; 공용 건물 설정과 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 9,
+              "symbol": "stat_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Building upgrade tree and declared requirements observed; hero-specific building use/cost/recovery editing not evidenced.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-009",
       "status": "LINKED",
       "source_line": 420,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 502,
       "primary": "A13",
@@ -26846,14 +27236,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-009 | 대사·스토리 | 전투/야영/탐험/마을/특수 대사, 만화 등록·교체·순서, 일지, 파티 이름·구성·배치, 번역 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-009 | 전투/야영/탐험/마을/특수 대사, 만화 등록·교체·순서, 일지, 파티 이름·구성·배치, 번역 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/comic_library.py",
+              "line": 40,
+              "symbol": "stage_comic"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_comic_library.py",
+              "line": 33,
+              "symbol": "test_comic_session_lifecycle_and_exact_scope"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Comic session registration/reorder/delete and text observations; native dialogue/journal/party/translation editing not evidenced.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-010",
       "status": "LINKED",
       "source_line": 421,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 503,
       "primary": "A13",
@@ -26867,14 +27314,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-010 | 리소스 | Skill/Action/Animation/Spine Skeleton·Atlas·Texture/FX/Icon/Portrait/Background/Sound 등록·참조·연결 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-010 | Skill/Action/Animation/Spine Skeleton·Atlas·Texture/FX/Icon/Portrait/Background/Sound 등록·참조·연결; 자동 리소스 제작 제외 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 9,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 14,
+              "symbol": "test_exact_hero_roles_and_stale_read"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Static resource read/inspection; registration, native Action/Spine/FX/Sound bindings pending.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-011",
       "status": "LINKED",
       "source_line": 422,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 504,
       "primary": "A07",
@@ -26889,14 +27393,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-011 | Localization | 문자열 ID, 언어별 편집, 누락 생성, 타 언어 참조, 검색, 중복 검사, 변경 비교, 지원 형식 출력용 데이터 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-011 | 문자열 ID, 언어별 편집, 누락 생성, 타 언어 참조, 검색, 중복 검사, 변경 비교, 지원 형식 출력용 데이터 구성 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 144,
+              "symbol": "diagnose_indexed"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Language fallback and read-only diagnostics; missing-key creation/edit and supported output not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-012",
       "status": "LINKED",
       "source_line": 423,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 505,
       "primary": "A13",
@@ -26910,14 +27465,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-012 | 변경 관리 | Raw Data/User Changes, 비교, 이력, Undo/Redo, Reset, 검증 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-012 | 영웅 Workspace의 Raw Data/User Changes, 비교, 이력, Undo/Redo, Reset, 검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/changes.py",
+              "line": 30,
+              "symbol": "project_changes"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_changes.py",
+              "line": 88,
+              "symbol": "test_undo_redo_group_generation_dirty_and_branch_discard"
+            }
+          ],
+          "remaining": "Common volatile editor, undo/redo and validation; full hero-scoped Raw/User Changes/reset and persistence pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-013",
       "status": "LINKED",
       "source_line": 424,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 506,
       "primary": "A13",
@@ -26931,14 +27543,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-013 | 파일 관리 | 전체/선택 복사, Import, Workspace 파일 생성/수정/삭제, 경로·의존성·충돌 검사 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-013 | 영웅 제작 범위 내 전체/선택 복사, Import, 파일 생성/수정/삭제, 경로·의존성·충돌 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_copy.py",
+              "line": 82,
+              "symbol": "preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_copy.py",
+              "line": 11,
+              "symbol": "test_hero_copy_scope_preview_cancel_stage_conflict_and_stale"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            }
+          ],
+          "remaining": "Hero whole/related copy and conflicts into volatile drafts; external import and full create/delete dependency coverage pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-014",
       "status": "LINKED",
       "source_line": 425,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 507,
       "primary": "A16",
@@ -26953,14 +27622,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-014 | 스킨 연동 | 등록/선택/팔레트/병합/기본 스킨/호환성/미리보기 공통 기능 재사용 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-014 | 영웅 스킨 등록/선택/팔레트/병합/기본 스킨/호환성/미리보기 기능 재사용 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/shell.py",
+              "line": 546,
+              "symbol": "open_hero_skin"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Shared skin route exists; HSET-to-skin authoring handoff and native merge/preview not directly verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-001",
       "status": "LINKED",
       "source_line": 426,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 508,
       "primary": "A13",
@@ -26974,14 +27688,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-001 | 기존 영웅 | 수정 | Workspace 변경 데이터 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-001 | 기존 영웅 | 수정 | Workspace 변경 데이터 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_copy.py",
+              "line": 82,
+              "symbol": "preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_copy.py",
+              "line": 11,
+              "symbol": "test_hero_copy_scope_preview_cancel_stage_conflict_and_stale"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Hero copy plus generic Workspace editor foundation; typed hero-domain edit integration not demonstrated.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-002",
       "status": "LINKED",
       "source_line": 427,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 509,
       "primary": "A13",
@@ -26995,14 +27766,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-002 | 신규 정보 | 생성 | 검증된 기본 구조·데이터·가이드 (SET-02) | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-002 | 신규 영웅 | 생성 | 검증된 기본 폴더·파일·디폴트 및 제작 가이드 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No verified new-hero template generation/default structure and creation guide execution found in inspected main scope.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-003",
       "status": "LINKED",
       "source_line": 428,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 510,
       "primary": "A13",
@@ -27016,14 +27818,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-003 | 문자열·리소스 | 번역·등록 | Localization 및 참조 구성 | P0/P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-003 | 문자열·리소스 | 번역·등록·연결 | Localization 및 참조 구성, 자동 Spine/스킨/사운드 제작 제외 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 9,
+              "symbol": "resolve"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 14,
+              "symbol": "test_exact_hero_roles_and_stale_read"
+            }
+          ],
+          "remaining": "Read-only strings/resources and preview; actual translation/registration/native reference construction unverified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-004",
       "status": "LINKED",
       "source_line": 429,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 511,
       "primary": "A13",
@@ -27037,14 +27896,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-004 | 전용 콘텐츠 | 생성·수정 | 마을/특수 이벤트 구분, 근거 있는 조건·결과·관계 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-004 | 전용 콘텐츠·이벤트 | 생성·수정 | 마을/특수 이벤트 구분, 근거 있는 조건·결과·관계 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/registered_hero_relations.py",
+              "line": 50,
+              "symbol": "save_relation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/codex_special_events.py",
+              "line": 44,
+              "symbol": "inspect_special_events"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_registered_hero_relations_ui.py",
+              "line": 9,
+              "symbol": "test_registered_relation_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_codex_special_events.py",
+              "line": 45,
+              "symbol": "test_explicit_normalized_projection_and_coverage"
+            }
+          ],
+          "remaining": "User relationship registration and event observations; native exclusive content/event create/update absent from evidence.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-005",
       "status": "LINKED",
       "source_line": 430,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 512,
       "primary": "A13",
@@ -27058,14 +27974,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-005 | 파티 이름·구성원 | 생성·수정 | 원본 ID/조합/배치/Localization 규칙 준용 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-005 | 파티 이름·구성원 | 생성·수정 | 원본 규칙 준용, Workspace 저장 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No direct party name/member/composition authoring with native IDs/placement/localization evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-006",
       "status": "LINKED",
       "source_line": 431,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 513,
       "primary": "A14",
@@ -27079,14 +28026,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-006 | 영웅 Workspace | 충돌 검사 | 영웅 단위 데이터·참조 충돌 결과 및 해결 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-006 | 영웅 Workspace | 데이터·참조 검증 | 영웅 단위 충돌 결과 표시; 모드 간 통합 충돌은 모드 생성 담당 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            }
+          ],
+          "remaining": "Common frozen syntax/logical checks, native game references UNKNOWN; hero-specific conflict resolution not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-007",
       "status": "LINKED",
       "source_line": 432,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 514,
       "primary": "P02",
@@ -27100,14 +28092,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-007 | UI 대상 | 공통 편집기 호출 | 지원 속성 편집 및 미리보기 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-007 | UI 편집 대상 | 공통 엔진 호출·조작 | 문자/이미지/변수/Tooltip 조정, 계층·선택·정렬·가시성·Undo/Redo·Edit/Preview 구분 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Generic token editor and undo/redo; shared layout/variable/tooltip visual edit/preview engine not evidenced.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-008",
       "status": "LINKED",
       "source_line": 433,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 515,
       "primary": "P02",
@@ -27121,14 +28158,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-008 | 이미지 대상 | 공통 편집기 호출 | 규격에 맞는 Workspace 결과, Atlas 보호 | P1 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-008 | 이미지·대상 규격 | 공통 이미지 편집 | Crop/Zoom/위치/비율/출력 크기/미리보기, Atlas 임의 변경 금지 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+              "line": 7,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 62,
+              "symbol": "test_qt_preview_and_placeholder"
+            }
+          ],
+          "remaining": "Static image preview only; Crop/Zoom/position/aspect/output-size editing and Atlas protection in editing flow not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HSET-CORE-009",
       "status": "LINKED",
       "source_line": 434,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 516,
       "primary": "P02",
@@ -27144,7 +28226,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-009 | 검증 Workspace | 제작 완료 | 기본 모드 내보내기 전달, 추가 통합 시 모드 생성 경유 | P0 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HSET-CORE-009 | 검증된 영웅 Workspace | 제작 완료 | 기본적으로 모드 내보내기에 전달; 추가 병합/관리 시 모드 생성 경유; 원본 불변 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            }
+          ],
+          "remaining": "Common isolated Export review; verified Hero Workspace handoff and actual Custom Mod export not demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HV-PARTY-001",
@@ -49235,5 +50362,28 @@
       "EVIDENCE_NOT_LOCATED": 4
     },
     "limitations": "Trace closure only, not feature completion or product acceptance. Individual approved revisions, test rerun, actual durable storage, native staging/metadata/Export, recovery and game recognition remain unverified. Existing gates and main unchanged."
+  },
+  "audit_t05_hero_settings_20261212": {
+    "scope": "23 remaining HSET/HSET-CORE rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "RELATED_ONLY": 15,
+      "PARTIAL_DIRECT_EVIDENCE": 6,
+      "EVIDENCE_NOT_LOCATED": 2
+    },
+    "groups": {
+      "HSET": {
+        "RELATED_ONLY": 10,
+        "PARTIAL_DIRECT_EVIDENCE": 4
+      },
+      "HSET-CORE": {
+        "PARTIAL_DIRECT_EVIDENCE": 2,
+        "EVIDENCE_NOT_LOCATED": 2,
+        "RELATED_ONLY": 5
+      }
+    },
+    "source_exact_table_rows": 23,
+    "ac_exact_rows": 23,
+    "limitations": "Read-only observations are RELATED_ONLY for authoring requirements; partial direct limited to existing user relationship/comic registration and common Workspace mechanisms. Native authoring, layout/image editors, durable write, game validation and export remain unverified. No test rerun or individual approved revision verification."
   }
 }
