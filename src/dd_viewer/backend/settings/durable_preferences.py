@@ -6,6 +6,7 @@ no implicit initialization, no uncertain retry. History remains session-only;
 comic bytes are unverified staged fixture data, not cleared from old backups.
 """
 import os
+from dataclasses import dataclass, replace
 from pathlib import Path
 import stat
 from tempfile import TemporaryDirectory, gettempdir
@@ -16,7 +17,7 @@ from dd_viewer.backend.settings.preferences_journal import PreferenceJournal, Pr
 
 from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
 from dd_viewer.backend.settings.preferences_codec import (
-    KINDS, MAX_BYTES, encode_preferences, decode_preferences,
+    KINDS, MAX_BYTES, encode_preferences, decode_preferences, preference_schema,
 )
 from dd_viewer.shared.models.preferences import SettingsSnapshot, FavoriteSnapshot
 from dd_viewer.shared.models.build_library import BuildLibrary
@@ -26,8 +27,20 @@ from dd_viewer.shared.models.registration import RegistrationSnapshot
 from dd_viewer.backend.settings.registration_fixture import (
     validate_fixture_registration, validate_registration_transition, fixture_registration_repository,
 )
+from dd_viewer.backend.settings.preferences_retention import PreferenceRetention
 
 _MAX_GENERATIONS = 128
+
+
+@dataclass(frozen=True, slots=True)
+class FixtureMigrationPreview:
+    owner: str
+    source_schema: int
+    target_schema: int
+    revision: int
+    source_fingerprint: Fingerprint
+    transformed_fingerprint: Fingerprint
+    activation_fingerprint: Fingerprint
 
 
 class IsolatedPreferencesStorage(SessionPreferencesStorage):
@@ -47,6 +60,7 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
             for kind, value in values.items():
                 raw = encode_preferences(kind, value)
                 self._write(self._current(kind), raw)
+                PreferenceRetention(self, kind).initialize()
         except BaseException:
             self._temporary.cleanup()
             raise
@@ -168,9 +182,12 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
             f"{kind}-{op}.tmp", f"{kind}-backup-{rev}.json",
             f"{kind}-aborted-{op}-stage.json", f"{kind}-aborted-{op}-backup.json"))
 
-    def _audit(self, kind):
+    def _audit(self, kind, *, retention_allowed=None):
+        retention = PreferenceRetention(self, kind)
+        floor = retention.verify(retention_allowed)
         journal = self._journal(kind)
         groups, count, chain, revision, expected = journal.scan()
+        retention.verify_chain(floor, groups, count, chain, revision, expected)
         known = {self._current(kind).name}
         pending = None
         receipts = []
@@ -224,40 +241,100 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
         if not self._gate.acquire(blocking=False):
             raise ValueError("preference fixture busy")
         try:
-            prior, raw = self._observed(kind)
-            if prior != expected or type(updated) is not KINDS[kind]:
-                raise ValueError("stale or invalid preference collection")
-            if updated.revision != prior.revision + 1 or updated.revision > _MAX_GENERATIONS:
-                raise ValueError("exact next revision required")
-            if kind == "registration":
-                validate_fixture_registration(updated, self._root)
-                validate_registration_transition(prior, updated)
-            proposed = encode_preferences(kind, updated)
-            journal = self._journal(kind)
-            journal.reserve()
-            op, old, new = uuid4(), digest(raw), digest(proposed)
-            row = journal.append(op, "PREPARING", prior.revision, old, new)
-            stage, backup, _, _ = self._paths(kind, row)
-            self._write(stage, proposed)
-            checkpoint("preferences:after_stage")
-            if self._read(self._current(kind)) != raw or self._read(stage) != proposed:
-                raise ValueError("preference stage context changed")
-            self._write(backup, raw)
-            checkpoint("preferences:after_backup")
-            if (self._read(self._current(kind)) != raw or self._read(backup) != raw
-                    or self._read(stage) != proposed):
-                raise ValueError("preference publication context changed")
-            journal.append(op, "PREPARED", prior.revision, old, new)
-            checkpoint("preferences:before_replace")
-            if self._inspect(kind)[0] != "ABORT_OLD_INTACT":
-                raise ValueError("preference switch context changed")
-            os.replace(stage, self._current(kind))
-            checkpoint("preferences:after_replace")
-            if self._inspect(kind)[0] != "CONFIRM_NEW":
-                raise ValueError("preference publication mismatch")
-            receipt = journal.append(op, "COMMITTED", prior.revision, old, new)
-            if self._observed(kind) != (updated, proposed):
-                raise ValueError("preference final readback mismatch")
+            self._replace_locked(kind, expected, updated, checkpoint)
+        finally:
+            self._gate.release()
+
+    def _replace_locked(self, kind, expected, updated, checkpoint, *, target_schema=None):
+        prior, raw = self._observed(kind)
+        if prior != expected or type(updated) is not KINDS[kind]:
+            raise ValueError("stale or invalid preference collection")
+        if updated.revision != prior.revision + 1 or updated.revision > _MAX_GENERATIONS:
+            raise ValueError("exact next revision required")
+        if kind == "registration":
+            validate_fixture_registration(updated, self._root)
+            validate_registration_transition(prior, updated)
+        schema = preference_schema(kind, raw) if target_schema is None else target_schema
+        proposed = encode_preferences(kind, updated, schema=schema)
+        journal = self._journal(kind)
+        journal.reserve()
+        op, old, new = uuid4(), digest(raw), digest(proposed)
+        row = journal.append(op, "PREPARING", prior.revision, old, new)
+        stage, backup, _, _ = self._paths(kind, row)
+        self._write(stage, proposed)
+        checkpoint("preferences:after_stage")
+        if self._read(self._current(kind)) != raw or self._read(stage) != proposed:
+            raise ValueError("preference stage context changed")
+        self._write(backup, raw)
+        checkpoint("preferences:after_backup")
+        if (self._read(self._current(kind)) != raw or self._read(backup) != raw
+                or self._read(stage) != proposed):
+            raise ValueError("preference publication context changed")
+        journal.append(op, "PREPARED", prior.revision, old, new)
+        checkpoint("preferences:before_replace")
+        if self._inspect(kind)[0] != "ABORT_OLD_INTACT":
+            raise ValueError("preference switch context changed")
+        os.replace(stage, self._current(kind))
+        checkpoint("preferences:after_replace")
+        if self._inspect(kind)[0] != "CONFIRM_NEW":
+            raise ValueError("preference publication mismatch")
+        receipt = journal.append(op, "COMMITTED", prior.revision, old, new)
+        if self._observed(kind) != (updated, proposed):
+            raise ValueError("preference final readback mismatch")
+
+    def _migration(self, kind, target_schema):
+        prior, raw = self._observed(kind)
+        source = preference_schema(kind, raw)
+        if source != 1 or type(target_schema) is not int or target_schema != 2:
+            raise ValueError("unsupported fixture migration")
+        transformed = encode_preferences(kind, prior, schema=2)
+        if decode_preferences(kind, transformed) != prior:
+            raise ValueError("migration changed typed data")
+        updated = replace(prior, revision=prior.revision+1)
+        activated = encode_preferences(kind, updated, schema=2)
+        if decode_preferences(kind, activated) != updated:
+            raise ValueError("migration activation readback changed")
+        return FixtureMigrationPreview(kind, source, 2, prior.revision,
+            Fingerprint(digest(raw)), Fingerprint(digest(transformed)),
+            Fingerprint(digest(activated))), prior, updated
+
+    def preview_migration_fixture(self, kind, *, target_schema=2):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return self._migration(kind, target_schema)[0]
+        finally:
+            self._gate.release()
+
+    def apply_migration_fixture(self, kind, preview, *, confirm, checkpoint=lambda _: None):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            exact, prior, updated = self._migration(kind, 2)
+            if type(preview) is not FixtureMigrationPreview or preview != exact:
+                raise ValueError("stale migration preview")
+            if confirm(exact) is not True:
+                raise PermissionError("explicit migration confirmation required")
+            if self._migration(kind, 2) != (exact, prior, updated):
+                raise ValueError("migration evidence changed")
+            self._replace_locked(kind, prior, updated, checkpoint, target_schema=2)
+            return self._audit(kind)[2][-1]
+        finally:
+            self._gate.release()
+
+    def retention_status_fixture(self, kind):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return PreferenceRetention(self, kind).status()
+        finally:
+            self._gate.release()
+
+    def checkpoint_retention_fixture(self, kind, policy, *, manual=(), confirm, checkpoint=lambda _: None):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return PreferenceRetention(self, kind).capture(policy, manual, confirm=confirm, checkpoint=checkpoint)
         finally:
             self._gate.release()
 

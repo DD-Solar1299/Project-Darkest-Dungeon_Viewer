@@ -157,7 +157,7 @@ def _validate(value):
             raise ValueError("invalid or duplicate build identities")
 
 
-def encode_preferences(kind, value):
+def encode_preferences(kind, value, *, schema=SCHEMA):
     if kind not in KINDS:
         raise ValueError("unsupported preference collection")
     if kind == "registration":
@@ -166,7 +166,11 @@ def encode_preferences(kind, value):
         body = encode_registration(value).raw.decode("utf-8")
     else:
         body = _transform(value, KINDS[kind], True, [MAX_NODES])
-    payload = [SCHEMA, kind, body]
+    if type(schema) is not int or schema not in (1, 2):
+        raise ValueError("unsupported fixture preference schema")
+    if schema == 2:
+        body = {"encoding": "typed-v1", "data": body}
+    payload = [schema, kind, body]
     raw = _json([payload, sha256(_json(payload)).hexdigest()])
     if len(raw) > MAX_BYTES:
         raise ValueError("preference envelope limit")
@@ -179,8 +183,13 @@ def decode_preferences(kind, raw):
     try:
         payload, digest = json.loads(raw)
         schema, owner, body = payload
-        if type(schema) is not int or schema != SCHEMA or owner != kind:
+        if type(schema) is not int or schema not in (1, 2) or owner != kind:
             raise ValueError("unsupported preference schema or owner")
+        if schema == 2:
+            if (type(body) is not dict or set(body) != {"encoding", "data"}
+                    or body["encoding"] != "typed-v1"):
+                raise ValueError("unsupported fixture payload encoding")
+            body = body["data"]
         if kind == "registration":
             if type(body) is not str or len(body) > MAX_REGISTRATION_BYTES:
                 raise ValueError("bounded registration bytes required")
@@ -188,8 +197,12 @@ def decode_preferences(kind, raw):
             result = decode_registration(RegistrationBytes(inner, Fingerprint(sha256(inner).hexdigest())))
         else:
             result = _transform(body, KINDS[kind], False, [MAX_NODES])
-        if encode_preferences(kind, result) != raw:
+        if encode_preferences(kind, result, schema=schema) != raw:
             raise ValueError("noncanonical or damaged preference envelope")
         return result
     except (TypeError, KeyError, AttributeError, RecursionError, OverflowError) as exc:
         raise ValueError("invalid preference envelope") from exc
+
+def preference_schema(kind, raw):
+    decode_preferences(kind, raw)
+    return json.loads(raw)[0][0]

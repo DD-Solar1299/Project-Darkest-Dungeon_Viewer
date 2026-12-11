@@ -147,6 +147,20 @@ class NativePreferencesCoordinator(SessionPreferencesStorage):
     def retained_receipts_fixture(self, kind):
         return self._invoke(kind, "retained_receipts_fixture", exclusive=False)
 
+    def preview_migration_fixture(self, kind, *, target_schema=2):
+        return self._invoke(kind, "preview_migration_fixture", target_schema=target_schema, exclusive=False)
+
+    def apply_migration_fixture(self, kind, preview, *, confirm, checkpoint=lambda _: None):
+        return self._invoke(kind, "apply_migration_fixture", preview, confirm=confirm,
+                            checkpoint=checkpoint, exclusive=True)
+
+    def retention_status_fixture(self, kind):
+        return self._invoke(kind, "retention_status_fixture", exclusive=False)
+
+    def checkpoint_retention_fixture(self, kind, policy, *, manual=(), confirm, checkpoint=lambda _: None):
+        return self._invoke(kind, "checkpoint_retention_fixture", policy, manual=manual,
+                            confirm=confirm, checkpoint=checkpoint, exclusive=True)
+
     def settings(self):
         return self._load("settings")
 

@@ -369,3 +369,108 @@ def test_comic_fixture_aggregate_limit_and_canonical_encoding():
     assert draft.byte_count > MAX_FIXTURE_COMIC_BYTES
     with pytest.raises(ValueError, match="fixture comic aggregate"):
         encode_preferences("comic_library", value)
+
+@pytest.mark.parametrize("kind", ["settings","favorites","build_library","registered_relations","comic_library","registration"])
+def test_schema_migration_preserves_typed_values_and_old_envelope(kind):
+    from dd_viewer.backend.settings.preferences_codec import preference_schema
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store._load(kind)
+        if kind == "registration":
+            store.registration_repository_fixture().replace((), (_scope(store),))
+            prior = store._load(kind)
+        elif kind == "comic_library":
+            SettingsService(store).stage_comic(_comic(hero()), expected_revision=0, confirmed=True)
+            prior = store._load(kind)
+        preview = store.preview_migration_fixture(kind)
+        assert preview.revision == prior.revision
+        with pytest.raises(PermissionError):
+            store.apply_migration_fixture(kind, preview, confirm=lambda _: False)
+        receipt = store.apply_migration_fixture(kind, preview, confirm=lambda _: True)
+        assert receipt.revision == prior.revision+1
+        assert receipt.fingerprint == preview.activation_fingerprint
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as again:
+            assert again._load(kind) == replace(prior, revision=prior.revision+1)
+            assert preference_schema(kind, again._current(kind).read_bytes()) == 2
+            old = (again._root / f"{kind}-backup-{prior.revision}.json").read_bytes()
+            assert preference_schema(kind, old) == 1 and decode_preferences(kind,old) == prior
+            newer = again._load(kind)
+            again.replace_fixture(kind,newer,replace(newer,revision=newer.revision+1))
+            assert preference_schema(kind,again._current(kind).read_bytes()) == 2
+
+
+@pytest.mark.parametrize("point", ["preferences:after_stage","preferences:after_replace"])
+def test_migration_failure_recovers_exact_schema(point):
+    from dd_viewer.backend.settings.preferences_codec import preference_schema
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        preview = store.preview_migration_fixture("settings")
+        def fail(label):
+            if label == point:
+                raise OSError("interrupted migration")
+        with pytest.raises(OSError):
+            store.apply_migration_fixture("settings",preview,confirm=lambda _:True,checkpoint=fail)
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as again:
+            receipt = again.reconcile_fixture("settings",confirm=lambda _:True)
+            committed = point.endswith("replace")
+            assert receipt.state == ("COMMITTED" if committed else "ABORTED")
+            assert preference_schema("settings",again._current("settings").read_bytes()) == (2 if committed else 1)
+            assert again.favorites().revision == 0
+
+
+def test_stale_or_unsupported_migration_preview_does_not_write():
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        with pytest.raises(ValueError):
+            store.preview_migration_fixture("settings",target_schema=3)
+        preview = store.preview_migration_fixture("settings")
+        prior = store.settings()
+        store.replace_settings(prior,replace(prior,revision=1,theme="light"))
+        with pytest.raises(ValueError,match="stale"):
+            store.apply_migration_fixture("settings",preview,confirm=lambda _:True)
+        assert store.settings().theme == "light"
+
+
+@pytest.mark.parametrize("count", [5,10,20])
+def test_preference_backup_selection_manual_pins(count):
+    from dd_viewer.backend.settings.preferences_retention import select_revisions
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    eligible = tuple(range(30))
+    assert select_revisions(eligible,(0,1),BackupPolicy(True,count)) == (0,1)+eligible[-count:]
+    assert select_revisions(eligible,(0,1),BackupPolicy(False,count)) == (0,1)
+
+
+def test_retention_checkpoint_preserves_aborted_evidence_and_never_deletes():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store.settings()
+        def fail(point):
+            if point == "preferences:after_backup":
+                raise OSError("interrupted")
+        with pytest.raises(OSError):
+            store.replace_fixture("settings",prior,replace(prior,revision=1,theme="light"),checkpoint=fail)
+        store.reconcile_fixture("settings",confirm=lambda _:True)
+        store.replace_settings(prior,replace(prior,revision=1,theme="light"))
+        saved = store.checkpoint_retention_fixture("settings",BackupPolicy(False,5),manual=(0,),confirm=lambda _:True)
+        assert saved["selected_revisions"] == (0,) and not saved["deletion_allowed"]
+        assert any("aborted-" in name for name in saved["protected_artifacts"])
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as again:
+            assert again.retention_status_fixture("settings") == saved
+            disabled = again.checkpoint_retention_fixture("settings",BackupPolicy(False,5),confirm=lambda _:True)
+            assert disabled["review_only_excess"] == (0,)
+            assert disabled["protected_artifacts"] == saved["protected_artifacts"]
+            (again._root / next(n for n in saved["protected_artifacts"] if "aborted-" in n)).unlink()
+            with pytest.raises((ValueError,OSError)):
+                again.settings()
+            assert again.favorites().revision == 0
+
+
+def test_interrupted_retention_checkpoint_blocks_only_owner():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        before = (store._root / "settings.retention.json").read_bytes()
+        def fail(point):
+            raise OSError("interrupted retention")
+        with pytest.raises(OSError):
+            store.checkpoint_retention_fixture("settings",BackupPolicy(),confirm=lambda _:True,checkpoint=fail)
+        assert (store._root / "settings.retention.json").read_bytes() == before
+        with pytest.raises(ValueError,match="unfinished"):
+            store.settings()
+        assert store.favorites().revision == 0

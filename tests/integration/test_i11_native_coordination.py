@@ -233,3 +233,27 @@ def test_new_owners_share_existing_native_protocol_without_cross_owner_block():
             assert coord.registration_repository_fixture().snapshot().scopes == (scope,)
             assert coord.comic_library().records[0].draft == draft
             assert coord.settings().revision == 0
+
+def test_migration_and_retention_use_same_owner_native_gate():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    from dd_viewer.backend.settings.preferences_codec import preference_schema
+    with NativePreferencesCoordinator(SettingsSnapshot()) as coord:
+        prior = coord.settings()
+        coord.replace_settings(prior, replace(prior,revision=1,theme="light"))
+        preview = coord.preview_migration_fixture("settings")
+        with NativePreferencesCoordinator._attach_fixture(coord._fixture_locator()) as attached:
+            with coord._native("settings",exclusive=False):
+                assert attached.preview_migration_fixture("settings") == preview
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    attached.apply_migration_fixture("settings",preview,confirm=lambda _:True)
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    attached.checkpoint_retention_fixture("settings",BackupPolicy(),confirm=lambda _:True)
+                fav = attached.favorites()
+                attached.replace_favorites(fav,replace(fav,revision=1))
+            assert attached.apply_migration_fixture("settings",preview,confirm=lambda _:True).revision == 2
+            status = attached.checkpoint_retention_fixture("settings",BackupPolicy(True,5),confirm=lambda _:True)
+            assert status["selected_revisions"] == (0,1) and not status["deletion_allowed"]
+        assert coord.settings().theme == "light"
+        assert coord.settings().revision == 2 and coord.favorites().revision == 1
+        assert coord.retention_status_fixture("settings") == status
+        assert preference_schema("settings",(coord._raw[0]/"settings.json").read_bytes()) == 2
