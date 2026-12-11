@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-11",
+  "status": "STATIC_DUPLICATE_AUDIT_PARTIAL_DOCUMENTARY",
+  "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+  "source": {
+    "notion": "https://app.notion.com/p/42fc68f5db4c81ec9a5fc73288685fb1",
+    "ai_document": "https://docs.google.com/document/d/1puhnowjg4tpFOz5Lrwn6vbZhnqZApYazqO1DLP0uTCI/edit",
+    "gr_archive": "https://drive.google.com/file/d/1gw32YjOMUKzTcg-rbk3BJfor2nPlLl8o/view",
+    "gr_archive_sha256": "a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6",
+    "gr_member": "GR-01_12_Dictionary_v1.0.zip/evidence/GR-02_08_v0.10.zip",
+    "bm_archive_index": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a27787d29d98374f4b65d4c5f3110dc5872b2189/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "bm_audit": "https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view",
+    "dlc_audit": "https://drive.google.com/file/d/195ZcfSKJxn0p8EfLy4zNBstaq5NfWrJe/view",
+    "dlc_catalog": "https://drive.google.com/file/d/176hwiiCEf0pRhVIk-nfwTZsUMajNl91k/view"
+  },
+  "method": "Exact AI desire type values only, brain path + field type + skill/target/bonus selection pointer; do not count asset filenames, duplicated review/full rows, arbitrary string occurrences or infer runtime probabilities. Older Full scalar index and newer technical field evidence index.",
+  "coverage": {
+    "gr_conditions": 950,
+    "gr_field_combinations": 196,
+    "gr_candidate_hits": 0,
+    "bm_review_sha_crc": "12/12",
+    "bm_full_sha_crc": "11/12",
+    "bm_full_type_rows": 4045,
+    "bm_type_rows_by_scope": {
+      "BM02": 303,
+      "BM03": 406,
+      "BM05": 1880,
+      "BM06": 10,
+      "BM07": 619,
+      "BM08": 141,
+      "BM09_2": 106,
+      "BM09_1": 158,
+      "BM10": 81,
+      "BM11": 341,
+      "BM12": 0
+    },
+    "bm04": "documentary only",
+    "bm01_full": "HTTP 413; 303947297 bytes exceeds 268435456 limit",
+    "dlc_inventory_paths": 5,
+    "dlc_nested_catalog_brain_paths": 3,
+    "dlc_nested_catalog_brain_field_rows": 117,
+    "dlc_literal_values": "not preserved in selected catalog; full type novelty cannot be concluded"
+  },
+  "match_counts": {
+    "actor_dot_target": 19,
+    "trinket": 17,
+    "performer_dot_skill": 13,
+    "ally_hp_ratio_skill": 9,
+    "guard_target": 6,
+    "performer_guard_skill": 5,
+    "trinket_target": 4,
+    "vampire_target": 4,
+    "actor_dot_count": 1
+  },
+  "matched_occurrences": 78,
+  "unresolved": [
+    "ally_controlled_skill",
+    "ally_last_targeted",
+    "controlled_target",
+    "uncontrolled_target"
+  ],
+  "representative_evidence": [
+    {
+      "type": "performer_guard_skill",
+      "archive": "BM03_KCC_Full_Analysis_20261209.zip",
+      "member": "analysis/json_scalar_index.jsonl",
+      "path": "raid/ai/koalapack.monster_brains.json",
+      "pointer": "/monster_brains/22/skill_selection_desires/2/type"
+    },
+    {
+      "type": "guard_target",
+      "archive": "BM07_Vermintide_Full_Analysis_20261209.zip",
+      "member": "analysis/json_scalar_index.jsonl",
+      "path": "raid/ai/vermintide.monster_brains.json",
+      "pointer": "/monster_brains/47/target_selection_desires/4/type"
+    },
+    {
+      "type": "actor_dot_target",
+      "archive": "BM09_Here_Be_Monsters_Full_Release_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/hbm.monster_brains.json",
+      "pointer": "/monster_brains/10/target_selection_desires/1/type"
+    },
+    {
+      "type": "vampire_target",
+      "archive": "BM09_2_New_Shadow_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/hbm2.monster_brains.json",
+      "pointer": "/monster_brains/1/target_selection_desires/1/type"
+    },
+    {
+      "type": "actor_dot_count",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/bonus_initiative_desires/0/type"
+    },
+    {
+      "type": "trinket_target",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/target_selection_desires/2/type"
+    },
+    {
+      "type": "trinket",
+      "archive": "BM11_Courtyard_Plus_Full_Analysis_20261211.zip",
+      "member": "30_Technical_Field_Evidence.jsonl",
+      "path": "raid/ai/crimson_court.monster_brains.json",
+      "pointer": "/monster_brains/37/bonus_initiative_desires/1/type"
+    }
+  ],
+  "mechanism_index": {
+    "source": "https://m.dcinside.com/board/darkest/216062",
+    "children": 11,
+    "direct_confirmed": [
+      "Vanilla Stat Averages",
+      "175483",
+      "203827",
+      "198373",
+      "172566",
+      "207873"
+    ],
+    "unavailable": [
+      "Namu dungeon",
+      "Namu affliction",
+      "210403",
+      "41477",
+      "195177"
+    ],
+    "alternate_boss": "https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=111590",
+    "stats_sheet": "https://docs.google.com/spreadsheets/d/1j6GDijS-SeIWxGZywO_msWR4h1jTL71MYU89Lbuhy7U/edit",
+    "damage_sheet": "https://docs.google.com/spreadsheets/d/18DcW0BJXVX3dOPXvuGpb_cnWNHwgJqOtN_i0wHTFuNQ/edit",
+    "damage_sheet_review": [
+      "main B8:D9 competing protection rounding expressions",
+      "main E8 caps upper bound but no explicit lower clamp",
+      "main B9 uses F40 where similar expressions use F15",
+      "main H8 tests English blight but E38 translates to Korean",
+      "helper uses IMPORTHTML from historical gamepedia URL"
+    ],
+    "disposition": "historical comparison only, do not import formula as authoritative engine rules"
+  },
+  "gameplay_delta": [
+    {
+      "source": "https://m.dcinside.com/board/darkest/202985",
+      "claim": "week advances after successful quest or stated retreat conditions; end-quest disease resistance may reflect active buffs",
+      "state": "documentary, verify boundary and probability formula"
+    },
+    {
+      "source": "https://m.dcinside.com/board/darkest/215100",
+      "claim": "secret room discovery by critical scouting versus curio scouting; shard powder resets skill use limit; difficulty trap-resistance and Shrieker/Farmstead edge cases",
+      "state": "documentary, do not promote. Critical effect modifier and base scouting constants already in GR rules.csv"
+    },
+    {
+      "source": "https://gall.dcinside.com/mgallery/board/view/?id=darkest&no=111590",
+      "claim": "boss room candidate graph distance then lower then rightmost",
+      "state": "alternate documentary; requested 195177 unavailable"
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "product_adoption": "NONE",
+  "rights": "source links and derived evidence only; no third-party source code or raw game/mod data copied"
+}
