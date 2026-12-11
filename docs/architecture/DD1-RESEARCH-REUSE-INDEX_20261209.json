@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r9",
+  "version": "2026-12-12-r10",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_FIVE_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_SIX_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/723bdc06bbcaa3fae1a5719761c83d78f633cb85/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 5,
-    "provided_scope_static_complete": 5,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7d357d8cd5a405bfba3db20dbf9e68ca3f1f2910/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 6,
+    "provided_scope_static_complete": 6,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "2115544857 Night Parade; source input pending",
+    "next": "3022161159 Sunward Isles Refreshed; source input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -910,6 +910,111 @@
         "Nine scoped unresolved references, 36 unclassified resource references, duplicate Effect ID and crit_2_effects occurrences preserved",
         "FMOD GUID header matches not effective load, mute bank not named in provided load list",
         "LOC2 and Spine runtime not tested; rights and full Rev4 remain"
+      ]
+    },
+    "sixth": {
+      "parents": [
+        "BM02",
+        "BM10"
+      ],
+      "workshop_id": "2115544857",
+      "version": "1.0 declared",
+      "source_bytes": 79194403,
+      "source_sha256": "05272eb8f3f1e8bef0dbe508f3c5411711d085d12d9b43cb72f33314c0a03657",
+      "files": 527,
+      "manifest_matches": 527,
+      "info": 47,
+      "families": 26,
+      "new_family_path_candidates": 16,
+      "skills": 113,
+      "ripostes": 46,
+      "effects": 120,
+      "buffs": 87,
+      "brains": 28,
+      "trinkets": 7,
+      "plot_quests": 4,
+      "goals": 4,
+      "town_events": 3,
+      "curio_prop_rows": 12,
+      "dsl_declarations": 8913,
+      "dsl_anomalies": 1,
+      "json_scalars_or_empty_arrays": 3466,
+      "encounter_declarations": 7767,
+      "ordinary_wave_mash": 4430,
+      "repeated_encounter_signatures": 511,
+      "actor_refs": {
+        "local": 21583,
+        "historical": 8131,
+        "unresolved": 2
+      },
+      "parent_encounter_delta": [
+        {
+          "level": 1,
+          "parent": 220,
+          "extension": 792,
+          "matching_order_chance": 156,
+          "matching_order_only": 64
+        },
+        {
+          "level": 3,
+          "parent": 290,
+          "extension": 1217,
+          "matching_order_chance": 290
+        },
+        {
+          "level": 5,
+          "parent": 338,
+          "extension": 1280,
+          "matching_order_chance": 338
+        }
+      ],
+      "parent_shared_paths": {
+        "same": 3,
+        "different": 6
+      },
+      "raid_torch": {
+        "same": 2,
+        "changed_transition": 4,
+        "absent_parent_keys": [
+          "umi_torch",
+          "raiju_torch"
+        ]
+      },
+      "ai_owner_refs": {
+        "all_local_owners_match": 119,
+        "no_local_owner": 10
+      },
+      "png_verified": 170,
+      "atlas_pages_present": 105,
+      "loc_entries": 2956,
+      "loc_languages": 14,
+      "audio": {
+        "banks": 2,
+        "events": 115,
+        "samples": 184,
+        "guid_refs": 172,
+        "local_candidates": 170,
+        "historical_parent_candidates": 2
+      },
+      "gr_effect_fields": {
+        "total": 1030,
+        "observed_name": 963,
+        "absent_selected_base": 67
+      },
+      "artifact": {
+        "url": "https://drive.google.com/file/d/14iuj9FBUKfOngjewiDEvVdobbHoCwVlY/view",
+        "bytes": 604191,
+        "sha256": "ea0fa383605695ebbae4a8d993cf1adf7f0370315ffc055cc0c8dfb0cb4cdfcf",
+        "manifest": 22,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Bounded DSL header/token research parser, not full Codex parser equivalence",
+        "Historical parent projections not latest raw parents",
+        "onamazu_B/C unresolved, 10 brain references without local owner; Hyakume_D quote anomaly",
+        "No active loader/engine/UI/audio/Spine/DM/LOC2 runtime validation; rights and full Rev4 remain"
       ]
     }
   }
