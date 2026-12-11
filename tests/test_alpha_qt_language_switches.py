@@ -330,3 +330,38 @@ def test_alpha_retained_specialist_detail_renderers():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_direct_stat_inline_validation_uses_existing_contract():
+    from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.build"))
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=window.hero_build_panel
+        fields=panel.override_inputs
+        fields["Protection"].setText("-2.50")
+        fields["Max HP"].setText("1.0")
+        fields["DMG"].setText("2 5")
+        assert panel.validate_direct_inputs(True)==()
+        fields["Protection"].setText("NaN")
+        fields["Max HP"].setText("1.5")
+        fields["DMG"].setText("5 2")
+        for language,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(language))
+            app.processEvents()
+            assert set(panel.validate_direct_inputs(True))=={"Protection","Max HP","DMG"}
+            assert ui_text(language,"error.code.invalid_input") in fields["Protection"].accessibleDescription()
+            assert fields["Protection"].text()=="NaN"
+        assert panel.validate_direct_inputs(False)==()
+        assert fields["Protection"].accessibleDescription()==fields["Protection"].placeholderText()
+        fields["Protection"].clear()
+        fields["Max HP"].clear()
+        fields["DMG"].clear()
+        assert panel.validate_direct_inputs(True)==()
+    finally:
+        window.close()
+        assert bridge.shutdown()
