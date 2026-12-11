@@ -49,6 +49,9 @@ def normalize_modifiers(result):
             if buff_ids is not None:
                 claims.extend(ReferenceClaim("buff",v,evidence(v,f"{span}.buffs[{j}]")) for j,v in enumerate(buff_ids))
             if set_id and set_id.strip():claims.append(ReferenceClaim("trinket_set",set_id,evidence(set_id,span+".set_id")))
+            if class_ids is not None:
+                claims.extend(ReferenceClaim("hero_class",v,evidence(v,f"{span}.hero_class_requirements[{j}]"))
+                    for j,v in enumerate(class_ids))
             parsed={"definition":project(row),"buff_ids":buff_ids,"class_ids":class_ids,"incompatible_ids":incompatible,
                 "set_id":set_id,"span":span,"is_positive":values.get("is_positive") if type(values.get("is_positive")) is bool else None}
             out.append(RecordCandidate(RecordKey(result.ref.source_id,entity,key,result.ref.path),result.ref,

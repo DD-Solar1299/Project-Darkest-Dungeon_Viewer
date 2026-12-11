@@ -106,6 +106,9 @@ def _validate(store):
                       "WHERE s.source_id IS NULL OR s.retired<>0 OR t.source_type NOT IN (?,?,?,?) LIMIT 1",
                       SOURCE_TYPES).fetchone():
             raise InvalidIndexBackup("invalid derived source scope")
+    # The reverse index is derived from claim occurrences in immutable payloads.
+    # A valid image/checkpoint digest and FK alone cannot detect missing or
+    # injected reverse targets. Compare the exact distinct target sets.
     for row in db.execute("SELECT r.*,i.source_id AS identity_source,i.data_type AS identity_type,"
                           "i.data_id AS identity_data,i.record_revision AS identity_revision,"
                           "i.last_payload_digest,i.tombstone FROM records r JOIN identity_map i USING(record_id)"):
@@ -113,6 +116,25 @@ def _validate(store):
                 or row["data_id"] != row["identity_data"] or row["record_revision"] != row["identity_revision"]
                 or row["tombstone"] or _fingerprint(row["payload"].encode("utf-8")).digest != row["last_payload_digest"]):
             raise InvalidIndexBackup("record/identity payload mismatch")
+        try:
+            payload = json.loads(row["payload"])
+            claims = payload["claims"]
+            if type(claims) is not list:
+                raise ValueError("claim list required")
+            wanted = set()
+            for claim in claims:
+                target_type, target_id = claim["target_type"], claim["target_data_id"]
+                if (type(target_type) is not str or not target_type.strip()
+                        or type(target_id) is not str or not target_id.strip()):
+                    raise ValueError("exact claim target required")
+                wanted.add((target_type, target_id))
+        except (ValueError, TypeError, KeyError, AttributeError) as exc:
+            raise InvalidIndexBackup("invalid record claim payload") from exc
+        actual = {tuple(target) for target in db.execute(
+            "SELECT target_type,target_data_id FROM claim_targets WHERE record_id=?",
+            (row["record_id"],))}
+        if actual != wanted:
+            raise InvalidIndexBackup("reverse claim index mismatch")
     for row in db.execute("SELECT fingerprint,parse_payload,raw FROM files"):
         if row["parse_payload"] is not None:
             parsed = json.loads(row["parse_payload"])
