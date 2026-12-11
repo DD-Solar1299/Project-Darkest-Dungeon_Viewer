@@ -918,6 +918,69 @@ class IndexStore:
         return FileSnapshot(entry, parsed, row["source_revision"], self.revision, bool(state["stale"]))
 
 
+    def audit_record_localization(self, origin, *, languages, expected_index_revision,
+                                  explicit_key=None, hero=None, limit=100):
+        """I06 exact source/key/language observations; not a public service.
+
+        Bound returned occurrences, not scan cost. Full counts describe only
+        observed entries; unsupported files make negative/unique results unknown.
+        """
+        from dd_viewer.backend.localization.key_lookup import (
+            RecordKeyAudit, LanguageKeyObservation, key_candidate,
+            requested_languages, observed_status,
+        )
+        require_revision(expected_index_revision, "expected_index_revision")
+        if expected_index_revision != self.revision:
+            raise StaleCursor("localization index revision changed")
+        if not isinstance(origin, RecordRef) or origin.record_revision is None:
+            raise ValueError("exact origin required")
+        languages = requested_languages(languages)
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("occurrence limit must be 1..100")
+        state, record = self.exact_record_state(origin)
+        def unavailable(status, key=None, association="UNVERIFIED"):
+            return RecordKeyAudit(origin, self.revision, key, association, False,
+                tuple(LanguageKeyObservation(lang, status, None, None, None, None) for lang in languages))
+        if state != "EXACT" or record.metadata["stale"]:
+            return unavailable("STALE" if state == "STALE_REVISION" or state == "EXACT" else "UNKNOWN")
+        hero_record = None
+        if hero is not None:
+            if not isinstance(hero, RecordRef) or hero.record_revision is None or hero.source_id != origin.source_id:
+                raise ValueError("exact same-source hero required")
+            hero_state, hero_record = self.exact_record_state(hero)
+            if hero_state != "EXACT" or hero_record.metadata["stale"]:
+                return unavailable("STALE")
+        key, association = key_candidate(record, hero=hero_record, explicit_key=explicit_key)
+        if key is None:
+            return unavailable("UNSUPPORTED", association=association)
+        sid = str(origin.source_id)
+        # Inventory coverage uses committed metadata only, not source paths or raw BLOBs.
+        expected = {e.ref.path for e in self.list_inventory(origin.source_id) if e.kind is FileKind.LOCALIZATION}
+        reports = {row["path"]: row["status"] for row in self._db.execute(
+            "SELECT path,status FROM localization_files WHERE source_id=?", (sid,))}
+        complete = expected == reports.keys() and all(v == LocalizationStatus.OK.value for v in reports.values())
+        results = []
+        for lang in languages:
+            observed = self._db.execute(
+                "SELECT 1 FROM localization_entries WHERE source_id=? AND language=? LIMIT 1", (sid, lang)).fetchone() is not None
+            rows = self._db.execute(
+                "SELECT e.language_raw,e.language,e.entry_key,e.occurrence,e.text,e.span,"
+                "f.source_id,f.path,f.source_type,f.fingerprint,f.entry_payload "
+                "FROM localization_entries e JOIN files f USING(source_id,path) "
+                "WHERE e.source_id=? AND e.language=? AND e.entry_key=? "
+                "ORDER BY e.path,e.occurrence LIMIT ?", (sid, lang, key, limit)).fetchall()
+            # Counts are exact for indexed observations, even when samples are truncated.
+            count, files = self._db.execute(
+                "SELECT count(*),count(DISTINCT path) FROM localization_entries "
+                "WHERE source_id=? AND language=? AND entry_key=?", (sid, lang, key)).fetchone()
+            empty = sum(not row[0].strip() for row in self._db.execute(
+                "SELECT text FROM localization_entries WHERE source_id=? AND language=? AND entry_key=?", (sid, lang, key)))
+            entries = tuple(LocalizationEntry(self._file_entry(row).ref,row["language_raw"],row["language"],
+                row["entry_key"],row["occurrence"],row["text"],row["span"],Fingerprint(row["fingerprint"])) for row in rows)
+            status = observed_status(count=count, files=files, empty=empty, complete=complete, language_observed=observed)
+            results.append(LanguageKeyObservation(lang,status,count,empty,files,observed,entries,count>limit))
+        return RecordKeyAudit(origin,self.revision,key,association,complete,tuple(results))
+
     def localization_snapshot(self, source_id):
         """Read exact committed localization revision, not a fresh filesystem lookup."""
         sid = str(source_id)

@@ -142,9 +142,25 @@ def _validate(store):
             if digest is not None and (digest != row["fingerprint"] or row["raw"] is None
                                       or _fingerprint(row["raw"]).digest != digest):
                 raise InvalidIndexBackup("cached parse digest mismatch")
-    for row in db.execute("SELECT f.fingerprint,l.raw FROM localization_files l JOIN files f USING(source_id,path)"):
-        if _fingerprint(row["raw"]).digest != row["fingerprint"]:
+    # Localization entries are derived from raw, not independent authority.
+    from dd_viewer.backend.localization.xml_entries import read_localization
+    from dd_viewer.shared.models.localization import LocalizationStatus
+    for row in db.execute("SELECT f.*,l.raw AS loc_raw,l.status AS loc_status,l.diagnostics AS loc_diagnostics "
+                          "FROM localization_files l JOIN files f USING(source_id,path)"):
+        if _fingerprint(row["loc_raw"]).digest != row["fingerprint"]:
             raise InvalidIndexBackup("localization digest mismatch")
+        ref = store._file_entry(row).ref
+        report = read_localization(ref,row["loc_raw"])
+        if (report.status not in (LocalizationStatus.OK, LocalizationStatus.UNSUPPORTED)
+                or report.status.value != row["loc_status"]
+                or tuple(json.loads(row["loc_diagnostics"])) != report.diagnostics):
+            raise InvalidIndexBackup("localization report mismatch")
+        wanted = tuple((e.language_raw,e.language,e.key,e.occurrence,e.text,e.span) for e in report.entries)
+        actual = tuple(tuple(e) for e in db.execute(
+            "SELECT language_raw,language,entry_key,occurrence,text,span FROM localization_entries "
+            "WHERE source_id=? AND path=? ORDER BY rowid",(row["source_id"],row["path"])))
+        if actual != wanted:
+            raise InvalidIndexBackup("localization occurrence mismatch")
     checkpoint = store.identity_checkpoint()
     counts = tuple((table, db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]) for table in TABLES)
     return checkpoint, counts
