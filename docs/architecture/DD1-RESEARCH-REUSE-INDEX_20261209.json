@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r18",
+  "version": "2026-12-12-r19",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -1546,5 +1546,72 @@
       "Lord of Flies and B&B KCC patch not supplied"
     ],
     "next": "Additional B&B addon and compatibility inputs if supplied; integration audit; Arduous remains Codex assigned"
+  },
+  "additional_bnb_dd2_patch": {
+    "workshop_id": "2972510681",
+    "version": "1.0 declared",
+    "source_bytes": 797404,
+    "source_sha256": "497e498dbd0410ce0d23d2a6c24305e452d6193d94b667bcbaeee9dce59cc6cc",
+    "files": 15,
+    "manifest_matches": 14,
+    "manifest_self_unlisted": true,
+    "dd2_resupply": {
+      "sha256": "c2cdeddf3387f1b4ada85c054338cc9659f35b9cff344757e6eb4015b9ecba47",
+      "original_sha256": "6b87f70ffd2bec3135fe0545d1ec83f8297beb805f19f8d26b8ec8c6e86f1007",
+      "member_matches": 133,
+      "r17_inventory_matches": 133,
+      "reused": true
+    },
+    "encounters": 158,
+    "mixed": 153,
+    "actor_refs": 501,
+    "actor_ids": 52,
+    "providers": {
+      "bnb": 215,
+      "dd2": 180,
+      "historical_base": 106,
+      "unresolved": 0
+    },
+    "chance_counts": {
+      "1": 145,
+      "0.4": 13
+    },
+    "deathknight_weight_point4": 11,
+    "duplicate_records": 1,
+    "parent_order_matches": {
+      "bnb": 0,
+      "dd2": 0,
+      "hbm_patch": 0
+    },
+    "fx": {
+      "new_paths": 9,
+      "distinct_payloads": 3,
+      "bb_equal": 6,
+      "hbm_patch_equal": 9,
+      "atlas_page_matches": 3,
+      "png_dimensions": [
+        187,
+        607
+      ]
+    },
+    "technique": "Additional deployment evidence of existing cross-mod bone_buff FX binding, not newly established engine feature; parent bone_cage→Effect→Buff→FX with no patch skill/effect/buff changes",
+    "rights": "RESEARCH_ONLY for B&B-derived content; other content REVIEW_REQUIRED",
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1_ohVkgAtnU5vjt6kAp_t4IU8dw7wb3rY/view",
+      "bytes": 12549,
+      "sha256": "8afce0385c0b358d5c1565adcc9d0bc115f9a3288b4d5c3bd1740fe86a471b32",
+      "manifest": 7,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "parent_members_verified": 5,
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "runtime": "NOT_RUN",
+    "limitations": [
+      "Historical base provider candidates, no actual active loader or game test",
+      "Same FX technique as 2973837331; no new engine semantics claimed",
+      "Rights and full Rev4 not certified"
+    ]
   }
 }
