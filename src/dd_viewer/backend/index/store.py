@@ -521,6 +521,26 @@ class IndexStore:
         return Resolution(ResolutionKind.AMBIGUOUS if len(refs) > 1 else
                           ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
 
+    def resolve_trinket_class(self, origin, class_id, *, expected_index_revision):
+        """Internal declared class candidate; preserve existing Codex classification.
+
+        hero_class_requirements are conditions, not generic outgoing edges.
+        The existing raw declaration and exact origin are the evidence.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("relation index revision changed")
+        if (not isinstance(origin, RecordRef) or origin.entity_type != "trinket"
+                or origin.record_revision is None or not isinstance(class_id, str) or not class_id.strip()):
+            raise ValueError("exact trinket and class ID required")
+        state, snapshot = self.exact_record_state(origin)
+        if state != "EXACT" or snapshot.metadata["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        declared = snapshot.parsed_data.get("class_ids")
+        if not isinstance(declared, tuple) or class_id not in declared:
+            return Resolution(ResolutionKind.UNKNOWN)
+        return self.resolve("hero_class", class_id, origin.source_id)
+
     def resolve_quirk_exclusion(self, origin, target_id, *, expected_index_revision):
         """Internal candidate lookup for the shared quirk/disease ID namespace.
 

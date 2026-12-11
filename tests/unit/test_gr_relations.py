@@ -119,10 +119,14 @@ def test_class_claim_and_polymorphic_exclusion_no_cross_source_guess(tmp_path):
         _refresh(store,other,0)
         relations = RelationService(store)
         trinket = _ref(store,scope,"trinket","t")
-        assert [(e.target_data_id,e.resolution) for e in relations.outgoing(trinket)] == [
-            ("alpha",RelationStatus.RESOLVED),("beta",RelationStatus.MISSING)]
         alpha = _ref(store,scope,"hero_class","alpha")
-        assert relations.incoming(alpha)[0].from_ref == trinket
+        def class_lookup(key):
+            return store.resolve_trinket_class(trinket,key,expected_index_revision=store.revision)
+        assert class_lookup("alpha").exact_ref == alpha
+        assert class_lookup("beta").kind is ResolutionKind.MISSING
+        assert class_lookup("unlisted").kind is ResolutionKind.UNKNOWN
+        # Class conditions remain separate from generic graph edges; Codex owns classification.
+        assert not relations.outgoing(trinket) and not relations.incoming(alpha)
         origin = _ref(store,scope,"quirk","origin")
         def lookup(target):
             return store.resolve_quirk_exclusion(origin,target,expected_index_revision=store.revision)
