@@ -368,7 +368,7 @@ def test_alpha_direct_stat_inline_validation_uses_existing_contract():
 
 
 def test_alpha_action_roles_confirmed_toggle_and_partial_empty_state():
-    from types import SimpleNamespace
+    from dd_viewer.shared.contracts.query import Page
     from PySide6.QtWidgets import QPushButton
     from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
     from dd_viewer.frontend.app.task_bridge import TaskBridge
@@ -400,11 +400,12 @@ def test_alpha_action_roles_confirmed_toggle_and_partial_empty_state():
         assert toggle.property("intentSelected")
         assert toggle.accessibleName()=="Remove record favorite"
         panel=window.hero_list_panel
-        panel.page=SimpleNamespace(items=(),total=0,index_revision=1,next_cursor=None)
+        panel.page=Page(items=(),total=0,index_revision=1,next_cursor=None)
         panel.stale=False
         for language,_ in UI_LANGUAGE_OPTIONS:
             window.lang.setCurrentIndex(window.lang.findData(language))
             app.processEvents()
+            panel.stale=False  # isolated presentation; locale changes may invalidate a real page
             panel._page_status=ResultStatus.PARTIAL
             panel.render()
             empty=ui_text(language,"label.no_matching_file_candidates")
