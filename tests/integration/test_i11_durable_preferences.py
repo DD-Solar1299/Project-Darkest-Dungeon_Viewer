@@ -474,3 +474,44 @@ def test_interrupted_retention_checkpoint_blocks_only_owner():
         with pytest.raises(ValueError,match="unfinished"):
             store.settings()
         assert store.favorites().revision == 0
+
+
+@pytest.mark.parametrize("phase,expected",[
+    ("PREPARING", "CURRENT"), ("PREPARED", "ABORT_OLD_INTACT"),
+    ("COMMITTED", "CONFIRM_NEW")])
+def test_unpublished_preference_journal_explicit_recovery(phase,expected):
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store.settings()
+        locator = store._fixture_locator()
+        def interrupt(label):
+            if label == "journal:partial:"+phase:
+                raise OSError("torn journal write")
+        store._journal_checkpoint = interrupt
+        with pytest.raises(OSError,match="torn journal"):
+            store.replace_fixture("settings",prior,replace(prior,revision=1,theme="light"))
+        stage = next(store._root.glob("settings-journal-*.json.pending"))
+        assert not stage.with_name(stage.name[:-8]).exists()
+        with IsolatedPreferencesStorage._attach_fixture(locator) as reopened:
+            with pytest.raises(ValueError,match="unpublished"):
+                reopened.settings()
+            assert reopened.favorites().revision == 0
+            evidence = reopened.inspect_journal_recovery_fixture("settings")
+            with pytest.raises(PermissionError):
+                reopened.reconcile_journal_fixture("settings",evidence,confirm=lambda _:False)
+            def mutate(_):
+                stage.write_bytes(b"changed")
+                return True
+            with pytest.raises(ValueError,match="changed"):
+                reopened.reconcile_journal_fixture("settings",evidence,confirm=mutate)
+            evidence = reopened.inspect_journal_recovery_fixture("settings")
+            reopened.reconcile_journal_fixture("settings",evidence,confirm=lambda _:True)
+            assert reopened.inspect_recovery_fixture("settings")[0] == expected
+            if expected != "CURRENT":
+                reopened.reconcile_fixture("settings",confirm=lambda _:True)
+            assert reopened.settings().revision == int(expected=="CONFIRM_NEW")
+        with IsolatedPreferencesStorage._attach_fixture(locator) as again:
+            assert again.settings().revision == int(expected=="CONFIRM_NEW")
+            abandoned = next(again._root.glob("settings-journal-*.abandoned-*"))
+            abandoned.write_bytes(b"corrupt")
+            with pytest.raises(ValueError,match="abandoned"):
+                again.settings()

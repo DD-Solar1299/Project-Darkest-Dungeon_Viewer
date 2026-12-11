@@ -122,12 +122,12 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
             raise ValueError("unknown preference owner")
         return self._root / f"{kind}.json"
 
-    def _read(self, path):
+    def _read(self, path, *, allow_empty=False):
         self._guard()
         before = path.lstat()
         if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
                 or getattr(before, "st_file_attributes", 0) & 0x400
-                or before.st_dev != self._identity[0] or not 0 < before.st_size <= MAX_BYTES):
+                or before.st_dev != self._identity[0] or not (0 if allow_empty else 1) <= before.st_size <= MAX_BYTES):
             raise ValueError("unsafe preference artifact")
         with path.open("rb") as stream:
             st = os.fstat(stream.fileno())
@@ -182,13 +182,64 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
             f"{kind}-{op}.tmp", f"{kind}-backup-{rev}.json",
             f"{kind}-aborted-{op}-stage.json", f"{kind}-aborted-{op}-backup.json"))
 
-    def _audit(self, kind, *, retention_allowed=None):
+    def _journal_checkpoint(self, point):
+        """Synthetic interruption hook; no production authority."""
+        pass
+
+    def _journal_recovery_evidence(self, kind):
+        journal = self._journal(kind)
+        stages = journal._stages()
+        if len(stages) != 1:
+            raise ValueError("no unique unpublished preference journal")
+        _, raw, _, chain = self._audit(kind, allow_stage=True)
+        stage = stages[0]
+        data = self._read(stage, allow_empty=True)
+        if len(data) > 4096:
+            raise ValueError("unpublished preference journal size")
+        return (stage.name,len(data),Fingerprint(digest(data)),chain,Fingerprint(digest(raw)))
+
+    def inspect_journal_recovery_fixture(self, kind):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return self._journal_recovery_evidence(kind)
+        finally:
+            self._gate.release()
+
+    def reconcile_journal_fixture(self, kind, preview, *, confirm):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            if self._journal_recovery_evidence(kind) != preview or confirm(preview) is not True:
+                raise PermissionError("exact preference journal confirmation required")
+            if self._journal_recovery_evidence(kind) != preview:
+                raise ValueError("preference journal evidence changed")
+            stage = self._root / preview[0]
+            dest = stage.with_name(stage.name[:-8]+".abandoned-"+preview[2].digest)
+            if dest.exists():
+                raise ValueError("abandoned preference journal exists")
+            if len(self._journal(kind).abandoned()) >= 512:
+                raise ValueError("abandoned preference journal capacity")
+            # Only preserve unpublished bytes. The existing recovery state
+            # machine still decides whether the old or new collection is valid.
+            os.replace(stage,dest)
+            if digest(self._read(dest,allow_empty=True)) != preview[2].digest:
+                raise ValueError("abandoned preference journal changed")
+            self._audit(kind)
+            return preview
+        finally:
+            self._gate.release()
+
+    def _audit(self, kind, *, retention_allowed=None, allow_stage=False):
         retention = PreferenceRetention(self, kind)
         floor = retention.verify(retention_allowed)
         journal = self._journal(kind)
-        groups, count, chain, revision, expected = journal.scan()
+        groups, count, chain, revision, expected = journal.scan(allow_pending=allow_stage)
         retention.verify_chain(floor, groups, count, chain, revision, expected)
         known = {self._current(kind).name}
+        known.update(p.name for p in journal.abandoned())
+        if allow_stage:
+            known.update(p.name for p in journal._stages())
         pending = None
         receipts = []
         for group in groups:

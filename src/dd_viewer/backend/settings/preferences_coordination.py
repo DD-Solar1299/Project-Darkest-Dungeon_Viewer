@@ -144,6 +144,13 @@ class NativePreferencesCoordinator(SessionPreferencesStorage):
         return self._invoke(kind, "reconcile_fixture", confirm=confirm,
                             checkpoint=checkpoint, exclusive=True)
 
+    def inspect_journal_recovery_fixture(self, kind):
+        return self._invoke(kind, "inspect_journal_recovery_fixture", exclusive=False)
+
+    def reconcile_journal_fixture(self, kind, preview, *, confirm):
+        return self._invoke(kind, "reconcile_journal_fixture", preview,
+                            confirm=confirm, exclusive=True)
+
     def retained_receipts_fixture(self, kind):
         return self._invoke(kind, "retained_receipts_fixture", exclusive=False)
 

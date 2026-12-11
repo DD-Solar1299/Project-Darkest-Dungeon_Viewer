@@ -257,3 +257,48 @@ def test_migration_and_retention_use_same_owner_native_gate():
         assert coord.settings().revision == 2 and coord.favorites().revision == 1
         assert coord.retention_status_fixture("settings") == status
         assert preference_schema("settings",(coord._raw[0]/"settings.json").read_bytes()) == 2
+
+
+def _journal_crash(locator,ready,release,phase):
+    from dd_viewer.backend.settings.durable_preferences import IsolatedPreferencesStorage
+    def interrupt(self, point):
+        if point == "journal:partial:"+phase:
+            ready.set()
+            if not release.wait(30):
+                raise RuntimeError("journal writer timeout")
+            os._exit(79)
+    IsolatedPreferencesStorage._journal_checkpoint = interrupt
+    with NativePreferencesCoordinator._attach_fixture(locator) as coord:
+        prior = coord.settings()
+        coord.replace_fixture("settings",prior,replace(prior,revision=1,theme="light"))
+    os._exit(80)
+
+
+@pytest.mark.parametrize("phase,expected",[("PREPARING","CURRENT"),("COMMITTED","CONFIRM_NEW")])
+def test_process_exit_during_preference_journal_stage(phase,expected):
+    with NativePreferencesCoordinator(SettingsSnapshot()) as coord:
+        locator = coord._fixture_locator()
+        ctx = mp.get_context("spawn")
+        ready,release = ctx.Event(),ctx.Event()
+        proc = ctx.Process(target=_journal_crash,args=(locator,ready,release,phase))
+        proc.start()
+        try:
+            assert ready.wait(30)
+            with NativePreferencesCoordinator._attach_fixture(locator) as again:
+                assert again.favorites().revision == 0
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.inspect_journal_recovery_fixture("settings")
+        finally:
+            _finish(proc,release,79)
+        with NativePreferencesCoordinator._attach_fixture(locator) as again:
+            evidence = again.inspect_journal_recovery_fixture("settings")
+            with coord._native("settings",exclusive=False):
+                assert again.inspect_journal_recovery_fixture("settings") == evidence
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.reconcile_journal_fixture("settings",evidence,confirm=lambda _:True)
+            again.reconcile_journal_fixture("settings",evidence,confirm=lambda _:True)
+            assert again.inspect_recovery_fixture("settings")[0] == expected
+            if expected != "CURRENT":
+                again.reconcile_fixture("settings",confirm=lambda _:True)
+            assert again.settings().revision == int(expected=="CONFIRM_NEW")
+        assert coord.settings().revision == int(expected=="CONFIRM_NEW")
