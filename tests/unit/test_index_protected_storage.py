@@ -192,3 +192,22 @@ def test_reject_lost_identity_and_overlapping_scratch(tmp_path):
             assert disk.inspect(first) == first
     finally:
         store.close()
+
+
+def test_missing_current_pointer_with_existing_generation_is_not_empty(tmp_path):
+    a = source(tmp_path / "source")
+    store = IndexStore()
+    try:
+        refresh(store, a, 0)
+        registration = RegistrationSnapshot(1, (a,))
+        with IsolatedIndexStorage() as disk:
+            first = disk.publish(store, registration, expected_current=None)
+            (disk._root / "current.json").unlink()
+            old_paths = {p.name: p.read_bytes() for p in disk._root.iterdir()}
+            with pytest.raises(StorageConflict, match="missing pointer"):
+                disk.publish(store, registration, expected_current=None)
+            with pytest.raises(StorageConflict, match="current receipt"):
+                disk.inspect(first)
+            assert {p.name: p.read_bytes() for p in disk._root.iterdir()} == old_paths
+    finally:
+        store.close()

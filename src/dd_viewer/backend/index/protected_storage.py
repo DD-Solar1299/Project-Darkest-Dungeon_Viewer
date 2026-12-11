@@ -257,6 +257,8 @@ class IsolatedIndexStorage:
             old = self._current()
             if old != expected_current:
                 raise StorageConflict("current receipt mismatch")
+            if old is None and any(self._root.iterdir()):
+                raise StorageConflict("missing pointer with existing storage evidence")
             reconcile_registration(store, registration)
             stamp = _registration_digest(registration)
             backup = capture_index_backup(store)
