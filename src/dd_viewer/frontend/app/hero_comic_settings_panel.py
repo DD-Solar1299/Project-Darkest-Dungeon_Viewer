@@ -3,7 +3,8 @@
 No native import, external path, rendering, persistent storage, or full editor.
 """
 from dd_viewer.frontend.ui_language import relabel_choice
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QPlainTextEdit,QListWidget,QMessageBox,QTabWidget)
@@ -43,7 +44,6 @@ class HeroComicSettingsPanel(QWidget):
         self.heading.setWordWrap(True)
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         layout.addWidget(self.heading)
-        picker=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
@@ -53,8 +53,7 @@ class HeroComicSettingsPanel(QWidget):
         self.next=QPushButton("Next")
         self.heroes=QComboBox()
         self.select=QPushButton("Open exact hero")
-        for w in (self.search,self.source,self.load,self.next,self.heroes,self.select):picker.addWidget(w)
-        layout.addLayout(picker)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.heroes,self.select)
         self.sections=QTabWidget()
         comic_page=QWidget()
         comic_layout=QVBoxLayout(comic_page)
@@ -62,6 +61,8 @@ class HeroComicSettingsPanel(QWidget):
         self.status.setWordWrap(True)
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         comic_layout.addWidget(self.status)
+        self.task_progress=TaskProgress()
+        comic_layout.addWidget(self.task_progress)
         self.records=QComboBox()
         comic_layout.addWidget(self.records)
         self.pages=QListWidget()
@@ -272,6 +273,7 @@ class HeroComicSettingsPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         present_status_badge(self.status,self.status.text(),state=DataState.LOADING if self.task_id is not None else None)
         ready=self.active and self.task_id is None and self.bridge.accepting
         for w in (self.search,self.source,self.heroes,self.load):w.setEnabled(ready)
