@@ -6,7 +6,7 @@ import sys
 import pytest
 
 from dd_viewer.backend.workspace.windows_path_guard import (
-    PathSafetyError, guard_existing, observe_root, _relative_parts,
+    PathSafetyError, guard_existing, hold_coordination, observe_root, _relative_parts,
 )
 
 WINDOWS = pytest.mark.skipif(sys.platform != "win32", reason="native Windows guard")
@@ -181,3 +181,149 @@ def test_guard_fails_closed_on_missing_path_and_changed_protected_root(roots):
             pytest.fail("changed protected root accepted")
     assert (managed / "middle" / "leaf.txt").read_bytes() == b"managed fixture"
     assert (protected.with_name("previous-protected") / "leaf.txt").read_bytes() == b"protected fixture"
+
+
+def test_coordination_rejects_missing_exact_observation_and_nonboolean_mode():
+    for exclusive, expected, reason in (
+        (True, None, "exact_coordination_observation_required"),
+        (1, None, "exact_coordination_mode_required"),
+        ("shared", None, "exact_coordination_mode_required"),
+    ):
+        with pytest.raises(PathSafetyError, match=reason):
+            with hold_coordination(None, "coordination.bin", protected=(),
+                                   expected=expected, exclusive=exclusive):
+                pytest.fail("invalid coordination request accepted")
+
+
+@pytest.fixture
+def coordination(roots):
+    managed, protected = roots
+    leaf = managed / "coordination.bin"
+    leaf.write_bytes(b"\x00")
+    root, source = observe_root(str(managed)), observe_root(str(protected))
+    with guard_existing(root, "coordination.bin", protected=(source,)) as held:
+        expected = held.observation
+    return managed, protected, root, source, expected
+
+
+_COORDINATION_CHILD = """
+import sys
+from dd_viewer.backend.workspace.windows_path_guard import (
+    PathSafetyError, guard_existing, hold_coordination, observe_root,
+)
+root, source = observe_root(sys.argv[1]), observe_root(sys.argv[2])
+with guard_existing(root, "coordination.bin", protected=(source,)) as held:
+    expected = held.observation
+try:
+    with hold_coordination(root, "coordination.bin", protected=(source,),
+                           expected=expected, exclusive=sys.argv[3] == "exclusive") as result:
+        assert not result.write_allowed
+        if len(sys.argv) == 5:
+            print("LOCKED", flush=True)
+            sys.stdin.buffer.read(1)
+except PathSafetyError as e:
+    if e.reason == "coordination_busy":
+        sys.exit(23)
+    raise
+"""
+
+
+def _coordination_args(managed, protected, exclusive):
+    return [sys.executable, "-c", _COORDINATION_CHILD, str(managed), str(protected),
+            "exclusive" if exclusive else "shared"]
+
+
+def _coordination_env():
+    # Preserve the test process import path in the separate Python process.
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
+
+
+def _attempt_coordination(managed, protected, exclusive):
+    result = subprocess.run(_coordination_args(managed, protected, exclusive),
+                            env=_coordination_env(), capture_output=True, timeout=20,
+                            check=False)
+    return result.returncode
+
+
+@WINDOWS
+def test_coordination_native_shared_and_exclusive_contention(coordination):
+    managed, protected, root, source, expected = coordination
+
+    def lock(exclusive):
+        return hold_coordination(root, "coordination.bin", protected=(source,),
+                                 expected=expected, exclusive=exclusive)
+
+    def attempt(exclusive):
+        return _attempt_coordination(managed, protected, exclusive)
+
+    with lock(False) as observed:
+        assert observed == expected and not observed.write_allowed
+        assert attempt(False) == 0
+        assert attempt(True) == 23
+        with lock(False):
+            assert attempt(True) == 23
+        assert attempt(True) == 23
+    assert attempt(True) == 0
+    with lock(True):
+        assert attempt(False) == 23
+        assert attempt(True) == 23
+    assert attempt(False) == 0
+    assert (managed / "coordination.bin").read_bytes() == b"\x00"
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
+
+
+@WINDOWS
+def test_coordination_releases_on_exception_and_rejects_replacement(coordination):
+    managed, protected, root, source, expected = coordination
+
+    with pytest.raises(RuntimeError, match="synthetic_failure"):
+        with hold_coordination(root, "coordination.bin", protected=(source,),
+                               expected=expected, exclusive=True):
+            raise RuntimeError("synthetic_failure")
+    assert _attempt_coordination(managed, protected, True) == 0
+
+    leaf = managed / "coordination.bin"
+    previous = managed / "previous-coordination.bin"
+    leaf.rename(previous)
+    leaf.write_bytes(b"\x00")
+    with pytest.raises(PathSafetyError, match="path_observation_changed"):
+        with hold_coordination(root, "coordination.bin", protected=(source,),
+                               expected=expected, exclusive=True):
+            pytest.fail("replaced coordination identity accepted")
+    assert leaf.read_bytes() == previous.read_bytes() == b"\x00"
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
+
+
+@WINDOWS
+def test_coordination_recovers_after_exact_child_termination(coordination):
+    import queue
+    import threading
+
+    managed, protected, root, source, expected = coordination
+    proc = subprocess.Popen(
+        _coordination_args(managed, protected, True) + ["hold"],
+        env=_coordination_env(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    ready = queue.Queue()
+    reader = threading.Thread(target=lambda: ready.put(proc.stdout.readline()), daemon=True)
+    reader.start()
+    try:
+        assert ready.get(timeout=20).rstrip(b"\r\n") == b"LOCKED"
+        assert _attempt_coordination(managed, protected, False) == 23
+        proc.kill()
+        proc.wait(timeout=20)
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait(timeout=20)
+        reader.join(timeout=20)
+        proc.stdin.close()
+        proc.stdout.close()
+        proc.stderr.close()
+    with hold_coordination(root, "coordination.bin", protected=(source,),
+                           expected=expected, exclusive=True) as observed:
+        assert not observed.write_allowed
+    assert (managed / "coordination.bin").read_bytes() == b"\x00"
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
+

@@ -1,6 +1,7 @@
 """I08 nonactivated Windows existing-path observation/guard candidate.
 
-No creation, writes, deletion, OS locks, storage authority or runtime wiring.
+No creation, writes, deletion, storage authority or runtime wiring.
+The optional coordination lock is isolated and grants no write permission.
 Only trusted internal callers in isolated tests; observations are not approvals.
 Full path and component handles are held and rechecked, not a proof that a
 future pathname-based mutation is safe. Never use this to authorize a write.
@@ -87,6 +88,13 @@ class _FileIdInfo(C.Structure):
     _fields_ = [("volume", C.c_uint64), ("file_id", C.c_ubyte * 16)]
 
 
+class _Overlapped(C.Structure):
+    _fields_ = [
+        ("internal", C.c_size_t), ("internal_high", C.c_size_t),
+        ("offset", W.DWORD), ("offset_high", W.DWORD), ("event", W.HANDLE),
+    ]
+
+
 class _Native:
     def __init__(self):
         if sys.platform != "win32":
@@ -109,6 +117,29 @@ class _Native:
         k.GetFinalPathNameByHandleW.restype = W.DWORD
         k.GetFileType.argtypes = [W.HANDLE]
         k.GetFileType.restype = W.DWORD
+        k.LockFileEx.argtypes = [W.HANDLE, W.DWORD, W.DWORD, W.DWORD, W.DWORD,
+                                 C.POINTER(_Overlapped)]
+        k.LockFileEx.restype = W.BOOL
+        k.UnlockFileEx.argtypes = [W.HANDLE, W.DWORD, W.DWORD, W.DWORD,
+                                   C.POINTER(_Overlapped)]
+        k.UnlockFileEx.restype = W.BOOL
+
+    @contextmanager
+    def coordination_lock(self, handle, *, exclusive):
+        # Fixed byte zero on a pre-existing coordination file.
+        # The synchronous GENERIC_READ handle supports either lock mode.
+        # Fail immediately: no hidden retry, lock-file replacement or deletion.
+        ov = _Overlapped()
+        if not self.k.LockFileEx(handle, 1 | (2 if exclusive else 0),
+                                 0, 1, 0, C.byref(ov)):
+            err = C.get_last_error()
+            raise PathSafetyError(
+                "coordination_busy" if err == 33 else "coordination_lock_failed", err)
+        try:
+            yield
+        finally:
+            if not self.k.UnlockFileEx(handle, 0, 1, 0, C.byref(ov)):
+                raise PathSafetyError("coordination_unlock_failed", C.get_last_error())
 
     def fixed_drive(self, path):
         if self.k.GetDriveTypeW(path) != 3:  # DRIVE_FIXED
@@ -270,3 +301,26 @@ def guard_existing(root, relative, *, protected, expected=None):
             held.verify()
         finally:
             held._chains = None
+
+
+@contextmanager
+def hold_coordination(root, relative, *, protected, expected, exclusive):
+    """Isolated coarse reader/writer coordination candidate, not a revision lease.
+
+    Caller must supply a previously captured exact identity of the dedicated
+    existing coordination file. No handle, capability, approval, pointer read,
+    content read, mutation, GC or durable-store integration is exposed.
+    """
+    if type(exclusive) is not bool:
+        raise PathSafetyError("exact_coordination_mode_required")
+    if type(expected) is not ExistingPathObservation:
+        raise PathSafetyError("exact_coordination_observation_required")
+    with guard_existing(root, relative, protected=protected, expected=expected) as held:
+        target = held._chains[0]
+        # Use the already-held, validated leaf handle, never reopen by pathname
+        # to lock a possibly different object.
+        with target.native.coordination_lock(target.handles[-1], exclusive=exclusive):
+            held.verify()
+            yield held.observation
+            held.verify()
+
