@@ -108,10 +108,12 @@ def present_status_badge(widget,text,*,state=None):
         raise ValueError("typed status required")
     widget.setText(text)
     widget.setAccessibleName(text)
-    widget.setProperty("statusBadge",True)
-    widget.setProperty("dataState",state.value if state is not None else "")
-    widget.style().unpolish(widget)
-    widget.style().polish(widget)
+    value=state.value if state is not None else ""
+    if widget.property("statusBadge") is not True or widget.property("dataState")!=value:
+        widget.setProperty("statusBadge",True)
+        widget.setProperty("dataState",value)
+        widget.style().unpolish(widget)
+        widget.style().polish(widget)
 
 
 class TaskProgress(QProgressBar):
