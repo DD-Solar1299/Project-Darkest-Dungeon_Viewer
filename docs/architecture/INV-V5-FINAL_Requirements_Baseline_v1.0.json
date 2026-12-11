@@ -2137,5 +2137,178 @@
     "All original source text and historical exceptions preserved",
     "G14 and rights/technical risks not closed"
   ],
-  "phase_i_handoff_verbatim": "## G14 — 기술 증거 부족의 Plan/Verify 인계\n\nG14는 사용자 선택으로 기술 완료되지 않는다. 결정안 채택 후에도 OPEN. 실제 자료 확보, 허용된 연구/실험 및 결과 검증은 별도 단계로 이관한다. 기존 A02\\~A06 별도 기술 검증 작업은 이 문서로 변경하지 않으며 실제 적용 가능 근거·동일 환경 확인 후만 재사용.\n\n| 인계 범위 | 기존 TV | 필요 증거/완료 조건 |\n| --- | --- | --- |\n| 공통 분류·권리·보호/복구 | V5-TV-01/02/03 | 기존 형식/기법과 엔진 의존 분리, 권리·승인/격리·원본 불변, 실패/비활성화/복구 증거 |\n| 엔진 접근/관측/환경 | V5-TV-04/05/06 | 허용 경로·build/ABI/API 근거, 기준 사건과 실제 관측, 실제 로드·환경별 호환성 |\n| 실시간 AI | V5-TV-07/08 | 실제 표시와 fixture/실제 연결 분리, 최소 문맥·외부 전송/비용·실패 보호 |\n| 상태/진행·저장 | V5-TV-09/10 | 정확한 개체 및 상태 수명주기, 정상 게임 생성 격리 Save의 읽기 관측 및 재로드/복구, 저장 방식 미승인 |\n| 경제 | V5-TV-11/12 | 실제 계산/주기·중복/부족·거래 차감/지급 및 부분 실패 일관성 |\n| 던전/난이도 | V5-TV-13/17, 공유 TV-10 | 실제 구조·실행 중 변경 및 안전 중단, 신규 난이도 실제 등록/해금/표시·출현·보상·재진입 |\n| GFX 및 리소스 | V5-TV-14/15/16 | 사용자 보고 DLL의 권한 있는 원본/버전·해시/빌드, 실제 표시/입력·FX/좌표·설정/프리셋·두 로드 순서 및 실제 BGM/재생/회귀 |\n| THM/CM R002 참조 | THM T01\\~10, CM CT01\\~07 | BM01\\~11 + BM12 실제 자료(12개)·동일 빌드 비교, normal/lore/cheat 구분, 실제 지원/권리·회귀. V4 시험 참조이며 V5 신규 TV 수에 미포함 |\n\n자료 미확보 BLOCKED\\_INPUT; 실제 시험 NOT\\_RUN. 모든 지원 주장에는 적용 조건·대상·build/Source·revision·권리 및 증거 수준, 예상/실제 결과·실패/복구·원본 불변·stale 여부 기록. 근거 없는 PASS 및 지원 조합 전이 금지. 7 위험 RISK-IDENTITY/LOC2/LOADORDER/RUNTIME/SAVE/WRITE/PACKAGE 및 RIGHTS OPEN. G14의 기술 종료는 승인된 실제 시험/근거 검토와 해당 위험의 별도 처분 이후만 가능. 연구/문서 완료는 제품 지원 완료가 아니다.\n\n"
+  "phase_i_handoff_verbatim": "## G14 — 기술 증거 부족의 Plan/Verify 인계\n\nG14는 사용자 선택으로 기술 완료되지 않는다. 결정안 채택 후에도 OPEN. 실제 자료 확보, 허용된 연구/실험 및 결과 검증은 별도 단계로 이관한다. 기존 A02\\~A06 별도 기술 검증 작업은 이 문서로 변경하지 않으며 실제 적용 가능 근거·동일 환경 확인 후만 재사용.\n\n| 인계 범위 | 기존 TV | 필요 증거/완료 조건 |\n| --- | --- | --- |\n| 공통 분류·권리·보호/복구 | V5-TV-01/02/03 | 기존 형식/기법과 엔진 의존 분리, 권리·승인/격리·원본 불변, 실패/비활성화/복구 증거 |\n| 엔진 접근/관측/환경 | V5-TV-04/05/06 | 허용 경로·build/ABI/API 근거, 기준 사건과 실제 관측, 실제 로드·환경별 호환성 |\n| 실시간 AI | V5-TV-07/08 | 실제 표시와 fixture/실제 연결 분리, 최소 문맥·외부 전송/비용·실패 보호 |\n| 상태/진행·저장 | V5-TV-09/10 | 정확한 개체 및 상태 수명주기, 정상 게임 생성 격리 Save의 읽기 관측 및 재로드/복구, 저장 방식 미승인 |\n| 경제 | V5-TV-11/12 | 실제 계산/주기·중복/부족·거래 차감/지급 및 부분 실패 일관성 |\n| 던전/난이도 | V5-TV-13/17, 공유 TV-10 | 실제 구조·실행 중 변경 및 안전 중단, 신규 난이도 실제 등록/해금/표시·출현·보상·재진입 |\n| GFX 및 리소스 | V5-TV-14/15/16 | 사용자 보고 DLL의 권한 있는 원본/버전·해시/빌드, 실제 표시/입력·FX/좌표·설정/프리셋·두 로드 순서 및 실제 BGM/재생/회귀 |\n| THM/CM R002 참조 | THM T01\\~10, CM CT01\\~07 | BM01\\~11 + BM12 실제 자료(12개)·동일 빌드 비교, normal/lore/cheat 구분, 실제 지원/권리·회귀. V4 시험 참조이며 V5 신규 TV 수에 미포함 |\n\n자료 미확보 BLOCKED\\_INPUT; 실제 시험 NOT\\_RUN. 모든 지원 주장에는 적용 조건·대상·build/Source·revision·권리 및 증거 수준, 예상/실제 결과·실패/복구·원본 불변·stale 여부 기록. 근거 없는 PASS 및 지원 조합 전이 금지. 7 위험 RISK-IDENTITY/LOC2/LOADORDER/RUNTIME/SAVE/WRITE/PACKAGE 및 RIGHTS OPEN. G14의 기술 종료는 승인된 실제 시험/근거 검토와 해당 위험의 별도 처분 이후만 가능. 연구/문서 완료는 제품 지원 완료가 아니다.\n\n",
+  "current_requirements_revision": {
+    "revision": "ENG-R002",
+    "date_kst": "2026-12-12",
+    "status": "REQUIREMENTS_REVISION_SCOPE_APPROVED",
+    "basis": "2026-12-11 user approved DLL version allocation; 2026-12-12 user directed formal ENG revision and requirements-only closeout. No additional implementation or execution approval.",
+    "source_approval": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ffcd4713fcec3c8877f58da60b3928d0b34d931a/docs/architecture/DD1-MOD-COMPATIBILITY-RESEARCH_20261211.md",
+    "notion": "https://app.notion.com/p/42ec68f5db4c818c83e6ef20a859470a",
+    "base_commit": "a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b",
+    "base_blob": "4c33de77077ecb8383b3c7e21cbdc984ba0fcdf4",
+    "requirements": [
+      {
+        "id": "V5-ENG-001",
+        "ac_id": "V5-ENG-AC001",
+        "priority": "P0",
+        "req_supplement": "V3/V4의 기존 정적 분석 및 DA-06 연구 근거를 우선 재사용한다. 실제 배포본과 소스/tag, 게임 빌드/플랫폼/ABI, 패키지·설정 revision 및 해시, 근거 종류·확인 범위·권리·한계를 분리하여 접근 후보를 판정한다.",
+        "ac_supplement": "기존 AC에 추가: 문서·정적 선택 검사·합성·직접 관측을 구분하고 정확한 빌드/표본/권리/근거 범위를 표시한다. 다른 빌드·플랫폼으로 지원을 전이하지 않으며 근거가 부족하면 UNKNOWN/BLOCKED로 유지한다.",
+        "relations": [
+          {
+            "tv": "V5-TV-04",
+            "role": "DIRECT",
+            "condition": "해당 AC 원문 직접 검증",
+            "execution_status": "NOT_RUN"
+          },
+          {
+            "tv": "V5-TV-01",
+            "role": "CONDITIONAL",
+            "condition": "접근 후보의 기존 형식/엔진 의존 범위 분류",
+            "execution_status": "NOT_RUN"
+          },
+          {
+            "tv": "V5-TV-02",
+            "role": "CONDITIONAL",
+            "condition": "권리·격리/실행 승인 확인 시",
+            "execution_status": "NOT_RUN"
+          }
+        ],
+        "execution_status": "NOT_RUN"
+      },
+      {
+        "id": "V5-ENG-002",
+        "ac_id": "V5-ENG-AC002",
+        "priority": "P0",
+        "req_supplement": "V3 기본 DLL 정보 및 V4 심층 정적 분석·데이터 통합 결과를 소비하고 중복 분석 기능을 추가하지 않는다. 기존 데이터 기법, 공식/권리상 허용 경로, DLL 및 엔진 수준의 확장·수정·충돌 해결 연구를 비교하되 실제 선택은 별도 승인한다.",
+        "ac_supplement": "기존 AC에 추가: 데이터로 가능한 기능은 기존 담당에 환원하고, 정적 충돌 후보/선택 검사 일치를 실제 엔진 동작·충돌 해결 또는 제품 채택으로 승격하지 않는다. 미확인 필수 엔진 의존 기능의 자동 통합은 차단한다.",
+        "relations": [
+          {
+            "tv": "V5-TV-04",
+            "role": "DIRECT",
+            "condition": "해당 AC 원문 직접 검증",
+            "execution_status": "NOT_RUN"
+          }
+        ],
+        "execution_status": "NOT_RUN"
+      },
+      {
+        "id": "V5-ENG-003",
+        "ac_id": "V5-ENG-AC003",
+        "priority": "P0",
+        "req_supplement": "승인된 실제 읽기 관측의 대상·사건·순서·환경·누락/중복 및 실패를 기록하고 DLL의 정적 추론·가상 결과·직접 관측을 구분한다. 표시/조회 결과와 실제 게임 상태 변경을 구분한다.",
+        "ac_supplement": "기존 AC에 추가: 같은 사건의 표시·조회 필터·실제 상태를 독립 대조하고 정적 분석만 있는 사례를 실제 관측 PASS로 표시하지 않는다. 관측과 쓰기/외부 전달 권한은 별개이며 실행 미승인 시 NOT_RUN/BLOCKED를 유지한다.",
+        "relations": [
+          {
+            "tv": "V5-TV-05",
+            "role": "DIRECT",
+            "condition": "해당 AC 원문 직접 검증",
+            "execution_status": "NOT_RUN"
+          },
+          {
+            "tv": "V5-TV-02",
+            "role": "CONDITIONAL",
+            "condition": "읽기 관측·전송/원본 보호",
+            "execution_status": "NOT_RUN"
+          }
+        ],
+        "execution_status": "NOT_RUN"
+      },
+      {
+        "id": "V5-ENG-004",
+        "ac_id": "V5-ENG-AC004",
+        "priority": "P0",
+        "req_supplement": "제품의 기본 OFF 정책과 제3자 배포본 기본 활성값을 구분한다. 정확한 지원 환경 및 독립 실행 승인·격리·복구 근거가 없는 후보는 실행 보류하며 초기화 일부 성공, 순차 적용 중 실패, 잔류 변경, 비활성화 후 복구를 독립 판정한다.",
+        "ac_supplement": "기존 AC에 추가: 지원 불일치·승인/권리/격리/복구 근거 부족을 차단하고 부분 적용/실패 후 기존 변경이 남을 가능성을 성공 또는 원복으로 표시하지 않는다. 추가 적용 중단 및 정상 기준과 비교한 실제 복구 증거가 필요하다.",
+        "relations": [
+          {
+            "tv": "V5-TV-03",
+            "role": "DIRECT",
+            "condition": "해당 AC 원문 직접 검증",
+            "execution_status": "NOT_RUN"
+          },
+          {
+            "tv": "V5-TV-02",
+            "role": "CONDITIONAL",
+            "condition": "실행 전 권한·보호 조건",
+            "execution_status": "NOT_RUN"
+          }
+        ],
+        "execution_status": "NOT_RUN"
+      },
+      {
+        "id": "V5-ENG-005",
+        "ac_id": "V5-ENG-AC005",
+        "priority": "P1",
+        "req_supplement": "동일 게임 빌드·플랫폼/ABI·DLC·ordered mod profile·DLL/loader/config revision 및 기능 단위로 정적 충돌 후보와 실제 호환/실패를 분리한다. 직접 변경 범위, 간접 상태/기능, 값·순서·worker 시점, 실험 기능의 영향 및 기존 기능 보존을 검토하며 DLL 내부/교차 엔진 연구는 전담 결과를 소비한다.",
+        "ac_supplement": "기존 AC에 추가: 정확한 조합·기능 범위의 증거와 확인 분모를 기록하고 직접 범위 비중첩/일부 예외 대응/정적 검사 일치를 전체 호환성으로 표시하지 않는다. 빌드·설정·revision·로드/실행 조건 변화의 영향 범위를 재평가하고 미확인 조합은 UNKNOWN/NOT_RUN으로 유지한다.",
+        "relations": [
+          {
+            "tv": "V5-TV-06",
+            "role": "DIRECT",
+            "condition": "해당 AC 원문 직접 검증",
+            "execution_status": "NOT_RUN"
+          },
+          {
+            "tv": "V5-TV-03",
+            "role": "REGRESSION",
+            "condition": "조합 변경/실패 시 중단·기존 동작 회귀",
+            "execution_status": "NOT_RUN"
+          }
+        ],
+        "execution_status": "NOT_RUN"
+      }
+    ],
+    "tv_supplements": [
+      {
+        "id": "V5-TV-04",
+        "condition": "ENG-AC001/002 직접: 기존 형식/허용 경로/엔진 후보와 정적·합성·실제 근거 수준, 정확 표본/빌드/플랫폼/권리·선택 검사 분모를 대조. 정적 일치만으로 지원/채택 판정 금지.",
+        "execution_status": "NOT_RUN",
+        "relation_change": false
+      },
+      {
+        "id": "V5-TV-05",
+        "condition": "ENG-AC003 직접: 승인된 실제 기준 사건과 관측·표시·실제 상태·순서·누락/중복 대조. 정적/합성만으로 실제 관측 PASS 금지.",
+        "execution_status": "NOT_RUN",
+        "relation_change": false
+      },
+      {
+        "id": "V5-TV-03",
+        "condition": "ENG-AC004 직접 및 ENG-AC005 기존 회귀: 미지원/미승인 거부, 일부 적용·실패·잔류 변경, 추가 적용 중지 및 실제 비활성화/복구 증거 구분. COM 공유 원문 및 다른 AC 관계 유지.",
+        "execution_status": "NOT_RUN",
+        "relation_change": false
+      },
+      {
+        "id": "V5-TV-06",
+        "condition": "ENG-AC005 직접: exact build/platform/ABI/DLC/ordered profile/DLL-loader-config revision 및 기능별 정적/실제 상태와 범위·간접 영향·순서/시점·기능 보존·회귀 대조. 미실증 조합 지원 금지; 변경 시 stale 검토.",
+        "execution_status": "NOT_RUN",
+        "relation_change": false
+      }
+    ],
+    "counts": {
+      "req": 35,
+      "ac": 35,
+      "tv": 17,
+      "cl": 6,
+      "relations": 115,
+      "req_revised": 5,
+      "ac_revised": 5,
+      "tv_conditions_revised": 4,
+      "new_ids": 0,
+      "deleted_ids": 0,
+      "relation_changes": 0
+    },
+    "research_reference": {
+      "commit": "8b2054ad6bde0f21e273e27651f385e86810e0f3",
+      "blob": "7b915b108d3fbe07a38cd22a76ae5975329b7f91",
+      "functional_dll_static_partial": "7/8",
+      "adoption": "NONE",
+      "runtime": "NOT_RUN",
+      "G14": "STATIC_PARTIAL",
+      "G14_tv": "31 NOT_RUN",
+      "rights": "OPEN"
+    },
+    "phase": "REQUIREMENTS_ONLY; PLAN_NOT_ENTERED; previous logical design candidate preserved, no further Plan",
+    "guards": "Existing approval, risk, rights, RO original/Save, Workspace/Export, V1–V4/V6 contracts and 115 relation roles unchanged."
+  }
 }
