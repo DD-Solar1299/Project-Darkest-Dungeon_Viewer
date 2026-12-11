@@ -135,7 +135,8 @@ class HeroCardDialog(QDialog):
                     icon.setPixmap(self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogInfoView).pixmap(16,16))
                     icon.setToolTip(self.shell.ui("hint.unverified_game_icon_placeholder"))
                     heading.addWidget(icon)
-                heading.addWidget(plain(label),1)
+                stat_keys={"Max HP":"stat.max_hp","DMG":"stat.damage","Protection":"stat.protection","DODGE":"stat.dodge","SPD":"stat.speed","ACC":"stat.accuracy","CRIT":"stat.critical","Virtue Chance":"stat.virtue_chance"}
+                heading.addWidget(plain(ui(stat_keys[label] if kind=="stat" else "resistance."+label.lower())),1)
                 column.addLayout(heading)
                 value,reason=stat_display(item,label,self.shell.ui("common.unknown"))
                 value_widget=plain(value)
@@ -169,7 +170,7 @@ class HeroCardDialog(QDialog):
             elif key=='hero.skin':
                 button.clicked.connect(self.open_hero_skin)
         layout.addLayout(nav)
-        layout.addWidget(plain(self.t("영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.","Static Hero Viewer / Build / Codex / Skins, common detail and isolated Workspace copy. Other destinations pending.")))
+        layout.addWidget(plain(ui("alpha.ui.hero_card_scope")))
         actions=QHBoxLayout()
         self.pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
         self.favorite=QPushButton("★" if self.shell.is_favorite(panel.target(item)) else "☆")

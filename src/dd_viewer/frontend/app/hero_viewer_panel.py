@@ -171,7 +171,7 @@ class HeroViewerPanel(QWidget):
         return self.shell.applied_settings.game_language if self.shell.applied_settings else self.shell.language
     def translate(self):
         ui=self.shell.ui
-        for widget,key in ((self.static_preview_label,"label.static_preview_blocked_a03"),(self.hover,"label.hover_description"),(self.description,"label.description"),(self.pin_description,"label.pin_description"),(self.effect_detail,"action.open_resolved_effect")):
+        for widget,key in ((self.static_preview_label,"label.static_preview_blocked_a03"),(self.hover,"label.hover_description"),(self.description,"label.description"),(self.pin_description,"label.pin_description"),(self.effect_detail,"alpha.ui.open_effect_buff")):
             widget.setText(ui(key))
         relabel_choice(self.files,None,self.shell.ui("field.select_exact_context_file"))
         relabel_choice(self.skin,None,self.shell.ui("field.skin_unknown"))

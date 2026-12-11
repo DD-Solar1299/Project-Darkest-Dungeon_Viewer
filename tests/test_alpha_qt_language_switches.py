@@ -22,6 +22,14 @@ def test_alpha_qt_all_language_switches():
             assert window.language==value
             assert window.applied_settings.game_language=="koreana"
             assert window.preference_panel.controls["ui_language"].currentData()==value
+            pref=window.preference_panel
+            assert pref.sections.itemText(0)=="CFG-01 "+ui_text(value,"alpha.ui.general")
+            assert pref.sections.itemText(1)=="CFG-02 "+ui_text(value,"alpha.ui.paths")
+            assert pref.field_labels["game_language"].text()==ui_text(value,"alpha.ui.game_query_language")
+            assert pref.controls["theme"].itemText(0)==ui_text(value,"label.dark")
+            assert pref.controls["search_mode"].itemText(1)==ui_text(value,"label.enter_only")
+            assert pref.reset_button.text()==ui_text(value,"label.reset_section")
+            assert pref.pending.text()==ui_text(value,"label.paths_use_separate_confirmation_below_settings_reset_never_removes_ori")
             assert window.page_title.text()==ui_text(value,"menu.home")
             for group in window.groups:
                 assert group.button.accessibleName()==ui_text(value,"menu."+group.group.group_id)

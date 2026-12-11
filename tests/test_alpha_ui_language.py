@@ -19,7 +19,7 @@ def test_alpha_catalogs_and_route_keys():
 def test_alpha_delta_is_separate_complete_and_resolvable():
     from dd_viewer.frontend.ui_language import _delta
     keys=set(_delta("en"))
-    assert len(keys)==315
+    assert len(keys)==324
     for language in LANGUAGE_IDS:
         assert set(_delta(language))==keys
         assert keys.isdisjoint(_catalog(language))
@@ -44,3 +44,25 @@ def test_standard_catalog_placeholder_contract():
     assert ui_text("ko","action.request_cancel")!=ui_text("ko","state.taskstate.cancel_requested")
     assert ui_text("ko","action.reset_base")!=ui_text("ko","common.reset_to_default")
     assert ui_text("en","action.workspace_copy")!=ui_text("en","common.workspace_copy")
+
+
+def test_alpha_direct_ui_keys_resolve_and_no_bilingual_display_calls():
+    import ast
+    from pathlib import Path
+    from dd_viewer.frontend.ui_language import _delta
+    root=Path(__file__).resolve().parents[1]/"src"/"dd_viewer"/"frontend"
+    available=set(_catalog("en"))|set(_delta("en"))
+    issues=[]
+    for path in root.rglob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"),filename=str(path))):
+            if not isinstance(node,ast.Call):continue
+            name=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else ""
+            if name=="t" and len(node.args)==2:
+                issues.append((path.name,node.lineno,"legacy bilingual display"))
+            if name not in ("ui","ui_text"):continue
+            i=1 if name=="ui_text" else 0
+            if len(node.args)<=i:continue
+            key=node.args[i]
+            if isinstance(key,ast.Constant) and isinstance(key.value,str) and key.value not in available:
+                issues.append((path.name,node.lineno,key.value))
+    assert not issues,issues

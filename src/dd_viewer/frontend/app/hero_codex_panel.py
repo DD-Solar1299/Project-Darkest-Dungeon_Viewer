@@ -397,12 +397,12 @@ class HeroCodexPanel(QWidget):
             or ref!=self.special_panel.selected_ref() or self.special_panel.report!=self.snapshot.special_events):
             return
         self.special_ref=ref
-        self.special_panel.show_exact_detail("Checking exact event destination")
+        self.special_panel.show_exact_message("label.checking_exact_event_destination")
         self.submit(ReadCommand(R.DETAIL,record_ref=ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(ref.source,)),"special")
         if self.task_id is None:
             self.special_ref=None
-            self.special_panel.show_exact_detail("Exact detail request rejected")
+            self.special_panel.show_exact_message("status.exact_detail_request_rejected")
 
     def close_related(self):
         self.detail_messages.pop(self.related_detail,None)
@@ -557,7 +557,7 @@ class HeroCodexPanel(QWidget):
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="label.exact_event_destination_read_only"
             else:
-                self.special_panel.show_exact_detail(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
+                self.special_panel.show_exact_message(result.errors[0].message_key if result.errors else "status.exact_destination_unavailable")
                 self.message="status.event_detail_unavailable_selection_retained"
             self.special_ref=None
             self.update_buttons()

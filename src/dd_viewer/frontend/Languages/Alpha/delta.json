@@ -317,7 +317,16 @@
       "alpha.loc.entries": "Entries: {source} / {target} | Compared unique keys: {compared}",
       "alpha.loc.counts": "Missing occurrences: {missing} | Extra occurrences: {extra} | Issues: {issues}",
       "alpha.loc.coverage_status": "Source coverage complete: {complete} | Truncated: {truncated}",
-      "alpha.loc.file_count": "Files: {count}"
+      "alpha.loc.file_count": "Files: {count}",
+      "alpha.ui.general": "General",
+      "alpha.ui.paths": "Paths",
+      "alpha.ui.shortcuts": "Shortcuts",
+      "alpha.ui.logs": "Logs and information",
+      "alpha.ui.external_links": "External links",
+      "alpha.ui.ai_integration": "AI integration",
+      "alpha.ui.game_query_language": "Game query language",
+      "alpha.ui.hero_card_scope": "Static Hero Viewer / Build / Codex / Skins, common detail and isolated Workspace copy. Other destinations pending.",
+      "alpha.ui.open_effect_buff": "Open resolved effect / buff"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -613,7 +622,7 @@
       "alpha.report.actual": "실제값",
       "alpha.report.bounds": "경계 내부/외부/미확인",
       "alpha.report.raw_node": "원시 노드만",
-      "alpha.report.config_initial": "Workspace 구성 v1. 휘발성 초안만 해당하며 영속 저장 / 복구 불가. 실제 팩 또는 등록 항목 없음. 영속 저장 결과에는 검증된 Workspace 영수증과 포인터가 필요함.",
+      "alpha.report.config_initial": "Workspace 구성 v1. 휘발성 초안만 해당하며 영속 저장 / 복구 불가. 실제 팩 또는 등록 항목 없음. 영속 저장 결과에는 검증된 Workspace 작업 확인서(Receipt)와 포인터가 필요함.",
       "alpha.report.config_invalid": "잘못된 구성 요청, 변경 없음.",
       "alpha.report.config_changed": "구성 문맥 변경. 영속 저장 NOT_RUN. 메모리 초안을 대조하려면 목록을 조회해야 함.",
       "alpha.report.config_response": "구성 응답 {status}: {keys}. 영속 저장 NOT_RUN. 메모리 초안을 대조하려면 목록을 조회해야 함.",
@@ -634,7 +643,16 @@
       "alpha.loc.entries": "항목: {source} / {target} | 비교한 고유 키: {compared}",
       "alpha.loc.counts": "누락 발생 수: {missing} | 추가 발생 수: {extra} | 문제: {issues}",
       "alpha.loc.coverage_status": "출처 조사 범위 완료: {complete} | 잘림: {truncated}",
-      "alpha.loc.file_count": "파일: {count}"
+      "alpha.loc.file_count": "파일: {count}",
+      "alpha.ui.general": "일반",
+      "alpha.ui.paths": "경로",
+      "alpha.ui.shortcuts": "단축키",
+      "alpha.ui.logs": "로그 및 정보",
+      "alpha.ui.external_links": "외부 링크",
+      "alpha.ui.ai_integration": "AI 연동",
+      "alpha.ui.game_query_language": "게임 데이터 조회 언어",
+      "alpha.ui.hero_card_scope": "영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.",
+      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -951,7 +969,16 @@
       "alpha.loc.entries": "項目: {source} / {target} | 比較した一意キー: {compared}",
       "alpha.loc.counts": "欠落出現数: {missing} | 追加出現数: {extra} | 問題: {issues}",
       "alpha.loc.coverage_status": "ソース調査範囲完了: {complete} | 省略: {truncated}",
-      "alpha.loc.file_count": "ファイル: {count}"
+      "alpha.loc.file_count": "ファイル: {count}",
+      "alpha.ui.general": "一般",
+      "alpha.ui.paths": "パス",
+      "alpha.ui.shortcuts": "ショートカット",
+      "alpha.ui.logs": "ログと情報",
+      "alpha.ui.external_links": "外部リンク",
+      "alpha.ui.ai_integration": "AI連携",
+      "alpha.ui.game_query_language": "ゲームデータ照会言語",
+      "alpha.ui.hero_card_scope": "英雄ビューアー・構成・図鑑・スキンの静的参照、共通詳細、隔離Workspaceコピー。他の専用画面は未実装。",
+      "alpha.ui.open_effect_buff": "解決済みの効果 / バフを開く"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -1268,7 +1295,16 @@
       "alpha.loc.entries": "条目: {source} / {target} | 已比较的唯一键: {compared}",
       "alpha.loc.counts": "缺失出现次数: {missing} | 额外出现次数: {extra} | 问题: {issues}",
       "alpha.loc.coverage_status": "源覆盖完整: {complete} | 截断: {truncated}",
-      "alpha.loc.file_count": "文件: {count}"
+      "alpha.loc.file_count": "文件: {count}",
+      "alpha.ui.general": "常规",
+      "alpha.ui.paths": "路径",
+      "alpha.ui.shortcuts": "快捷键",
+      "alpha.ui.logs": "日志与信息",
+      "alpha.ui.external_links": "外部链接",
+      "alpha.ui.ai_integration": "AI 集成",
+      "alpha.ui.game_query_language": "游戏数据查询语言",
+      "alpha.ui.hero_card_scope": "英雄查看器、构建、图鉴、皮肤的静态查询，以及通用详情和隔离 Workspace 复制。其他专用页面尚未实现。",
+      "alpha.ui.open_effect_buff": "打开已解析的效果 / 增益"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -1585,7 +1621,16 @@
       "alpha.loc.entries": "項目: {source} / {target} | 已比較的唯一鍵: {compared}",
       "alpha.loc.counts": "缺漏出現次數: {missing} | 額外出現次數: {extra} | 問題: {issues}",
       "alpha.loc.coverage_status": "來源涵蓋完整: {complete} | 截斷: {truncated}",
-      "alpha.loc.file_count": "檔案: {count}"
+      "alpha.loc.file_count": "檔案: {count}",
+      "alpha.ui.general": "一般",
+      "alpha.ui.paths": "路徑",
+      "alpha.ui.shortcuts": "快捷鍵",
+      "alpha.ui.logs": "記錄與資訊",
+      "alpha.ui.external_links": "外部連結",
+      "alpha.ui.ai_integration": "AI 整合",
+      "alpha.ui.game_query_language": "遊戲資料查詢語言",
+      "alpha.ui.hero_card_scope": "英雄檢視器、配置、圖鑑、造型的靜態查詢，以及共通詳細資料和隔離 Workspace 複製。其他專用頁面尚未實作。",
+      "alpha.ui.open_effect_buff": "開啟已解析的效果 / 增益"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -1902,7 +1947,16 @@
       "alpha.loc.entries": "Entrées : {source} / {target} | Clés uniques comparées : {compared}",
       "alpha.loc.counts": "Occurrences manquantes : {missing} | Occurrences supplémentaires : {extra} | Problèmes : {issues}",
       "alpha.loc.coverage_status": "Couverture des sources complète : {complete} | Tronqué : {truncated}",
-      "alpha.loc.file_count": "Fichiers : {count}"
+      "alpha.loc.file_count": "Fichiers : {count}",
+      "alpha.ui.general": "Général",
+      "alpha.ui.paths": "Chemins",
+      "alpha.ui.shortcuts": "Raccourcis",
+      "alpha.ui.logs": "Journaux et informations",
+      "alpha.ui.external_links": "Liens externes",
+      "alpha.ui.ai_integration": "Intégration IA",
+      "alpha.ui.game_query_language": "Langue de consultation des données du jeu",
+      "alpha.ui.hero_card_scope": "Consultation statique des héros (vue, configuration, codex, skins), détails communs et copie Workspace isolée. Autres écrans dédiés en attente.",
+      "alpha.ui.open_effect_buff": "Ouvrir l’effet / buff résolu"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -2219,7 +2273,16 @@
       "alpha.loc.entries": "Einträge: {source} / {target} | Verglichene eindeutige Schlüssel: {compared}",
       "alpha.loc.counts": "Fehlende Vorkommen: {missing} | Zusätzliche Vorkommen: {extra} | Probleme: {issues}",
       "alpha.loc.coverage_status": "Quellenabdeckung vollständig: {complete} | Gekürzt: {truncated}",
-      "alpha.loc.file_count": "Dateien: {count}"
+      "alpha.loc.file_count": "Dateien: {count}",
+      "alpha.ui.general": "Allgemein",
+      "alpha.ui.paths": "Pfade",
+      "alpha.ui.shortcuts": "Tastenkürzel",
+      "alpha.ui.logs": "Protokolle und Informationen",
+      "alpha.ui.external_links": "Externe Links",
+      "alpha.ui.ai_integration": "KI-Integration",
+      "alpha.ui.game_query_language": "Sprache der Spieldatenabfrage",
+      "alpha.ui.hero_card_scope": "Statische Heldenansicht, Zusammenstellung, Kodex und Skins, gemeinsame Details und isolierte Workspace-Kopie. Weitere Fachansichten ausstehend.",
+      "alpha.ui.open_effect_buff": "Aufgelösten Effekt / Buff öffnen"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -2536,7 +2599,16 @@
       "alpha.loc.entries": "Entradas: {source} / {target} | Claves únicas comparadas: {compared}",
       "alpha.loc.counts": "Apariciones faltantes: {missing} | Apariciones adicionales: {extra} | Problemas: {issues}",
       "alpha.loc.coverage_status": "Cobertura de origen completa: {complete} | Truncado: {truncated}",
-      "alpha.loc.file_count": "Archivos: {count}"
+      "alpha.loc.file_count": "Archivos: {count}",
+      "alpha.ui.general": "General",
+      "alpha.ui.paths": "Rutas",
+      "alpha.ui.shortcuts": "Atajos",
+      "alpha.ui.logs": "Registros e información",
+      "alpha.ui.external_links": "Enlaces externos",
+      "alpha.ui.ai_integration": "Integración de IA",
+      "alpha.ui.game_query_language": "Idioma de consulta de datos del juego",
+      "alpha.ui.hero_card_scope": "Consulta estática de héroes (visor, configuración, códice y apariencias), detalle común y copia aislada en Workspace. Otras pantallas específicas pendientes.",
+      "alpha.ui.open_effect_buff": "Abrir efecto / bonificación resueltos"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -2853,7 +2925,16 @@
       "alpha.loc.entries": "Voci: {source} / {target} | Chiavi univoche confrontate: {compared}",
       "alpha.loc.counts": "Occorrenze mancanti: {missing} | Occorrenze aggiuntive: {extra} | Problemi: {issues}",
       "alpha.loc.coverage_status": "Copertura delle fonti completa: {complete} | Troncato: {truncated}",
-      "alpha.loc.file_count": "File: {count}"
+      "alpha.loc.file_count": "File: {count}",
+      "alpha.ui.general": "Generale",
+      "alpha.ui.paths": "Percorsi",
+      "alpha.ui.shortcuts": "Scorciatoie",
+      "alpha.ui.logs": "Registri e informazioni",
+      "alpha.ui.external_links": "Collegamenti esterni",
+      "alpha.ui.ai_integration": "Integrazione IA",
+      "alpha.ui.game_query_language": "Lingua di consultazione dei dati di gioco",
+      "alpha.ui.hero_card_scope": "Consultazione statica degli eroi (visualizzatore, configurazione, codex e skin), dettagli comuni e copia Workspace isolata. Altre schermate dedicate in sospeso.",
+      "alpha.ui.open_effect_buff": "Apri effetto / buff risolto"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -3170,7 +3251,16 @@
       "alpha.loc.entries": "Записи: {source} / {target} | Сравнено уникальных ключей: {compared}",
       "alpha.loc.counts": "Отсутствующие вхождения: {missing} | Дополнительные вхождения: {extra} | Проблемы: {issues}",
       "alpha.loc.coverage_status": "Охват источников полный: {complete} | Усечено: {truncated}",
-      "alpha.loc.file_count": "Файлы: {count}"
+      "alpha.loc.file_count": "Файлы: {count}",
+      "alpha.ui.general": "Общие",
+      "alpha.ui.paths": "Пути",
+      "alpha.ui.shortcuts": "Горячие клавиши",
+      "alpha.ui.logs": "Журналы и информация",
+      "alpha.ui.external_links": "Внешние ссылки",
+      "alpha.ui.ai_integration": "Интеграция ИИ",
+      "alpha.ui.game_query_language": "Язык просмотра игровых данных",
+      "alpha.ui.hero_card_scope": "Статический просмотр героев, сборок, кодекса и обликов, общие сведения и изолированная копия Workspace. Остальные специализированные экраны не реализованы.",
+      "alpha.ui.open_effect_buff": "Открыть разрешённый эффект / бафф"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -3487,7 +3577,16 @@
       "alpha.loc.entries": "Wpisy: {source} / {target} | Porównane unikatowe klucze: {compared}",
       "alpha.loc.counts": "Brakujące wystąpienia: {missing} | Dodatkowe wystąpienia: {extra} | Problemy: {issues}",
       "alpha.loc.coverage_status": "Pełny zakres źródeł: {complete} | Obcięte: {truncated}",
-      "alpha.loc.file_count": "Pliki: {count}"
+      "alpha.loc.file_count": "Pliki: {count}",
+      "alpha.ui.general": "Ogólne",
+      "alpha.ui.paths": "Ścieżki",
+      "alpha.ui.shortcuts": "Skróty",
+      "alpha.ui.logs": "Dzienniki i informacje",
+      "alpha.ui.external_links": "Odnośniki zewnętrzne",
+      "alpha.ui.ai_integration": "Integracja AI",
+      "alpha.ui.game_query_language": "Język odczytu danych gry",
+      "alpha.ui.hero_card_scope": "Statyczny podgląd bohaterów, konfiguracji, kodeksu i skórek, wspólne szczegóły oraz izolowana kopia Workspace. Pozostałe widoki specjalistyczne oczekują na wdrożenie.",
+      "alpha.ui.open_effect_buff": "Otwórz rozpoznany efekt / wzmocnienie"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -3804,7 +3903,16 @@
       "alpha.loc.entries": "Položky: {source} / {target} | Porovnané jedinečné klíče: {compared}",
       "alpha.loc.counts": "Chybějící výskyty: {missing} | Nadbytečné výskyty: {extra} | Problémy: {issues}",
       "alpha.loc.coverage_status": "Úplné pokrytí zdrojů: {complete} | Zkráceno: {truncated}",
-      "alpha.loc.file_count": "Soubory: {count}"
+      "alpha.loc.file_count": "Soubory: {count}",
+      "alpha.ui.general": "Obecné",
+      "alpha.ui.paths": "Cesty",
+      "alpha.ui.shortcuts": "Klávesové zkratky",
+      "alpha.ui.logs": "Protokoly a informace",
+      "alpha.ui.external_links": "Externí odkazy",
+      "alpha.ui.ai_integration": "Integrace AI",
+      "alpha.ui.game_query_language": "Jazyk dotazování na herní data",
+      "alpha.ui.hero_card_scope": "Statické zobrazení hrdinů, sestav, kodexu a vzhledů, společné podrobnosti a izolovaná kopie Workspace. Ostatní specializované obrazovky čekají na implementaci.",
+      "alpha.ui.open_effect_buff": "Otevřít rozpoznaný efekt / buff"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -4121,7 +4229,16 @@
       "alpha.loc.entries": "Entradas: {source} / {target} | Chaves únicas comparadas: {compared}",
       "alpha.loc.counts": "Ocorrências ausentes: {missing} | Ocorrências extras: {extra} | Problemas: {issues}",
       "alpha.loc.coverage_status": "Cobertura das fontes completa: {complete} | Truncado: {truncated}",
-      "alpha.loc.file_count": "Arquivos: {count}"
+      "alpha.loc.file_count": "Arquivos: {count}",
+      "alpha.ui.general": "Geral",
+      "alpha.ui.paths": "Caminhos",
+      "alpha.ui.shortcuts": "Atalhos",
+      "alpha.ui.logs": "Logs e informações",
+      "alpha.ui.external_links": "Links externos",
+      "alpha.ui.ai_integration": "Integração de IA",
+      "alpha.ui.game_query_language": "Idioma de consulta dos dados do jogo",
+      "alpha.ui.hero_card_scope": "Consulta estática de heróis (visualizador, configuração, códice e skins), detalhes comuns e cópia isolada no Workspace. Outras telas específicas pendentes.",
+      "alpha.ui.open_effect_buff": "Abrir efeito / bônus resolvido"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -4417,7 +4534,7 @@
       "alpha.report.actual": "실제값",
       "alpha.report.bounds": "경계 내부/외부/미확인",
       "alpha.report.raw_node": "원시 노드만",
-      "alpha.report.config_initial": "Workspace 구성 v1. 휘발성 초안만 해당하며 영속 저장 / 복구 불가. 실제 팩 또는 등록 항목 없음. 영속 저장 결과에는 검증된 Workspace 영수증과 포인터가 필요함.",
+      "alpha.report.config_initial": "Workspace 구성 v1. 휘발성 초안만 해당하며 영속 저장 / 복구 불가. 실제 팩 또는 등록 항목 없음. 영속 저장 결과에는 검증된 Workspace 작업 확인서(Receipt)와 포인터가 필요함.",
       "alpha.report.config_invalid": "잘못된 구성 요청, 변경 없음.",
       "alpha.report.config_changed": "구성 문맥 변경. 영속 저장 NOT_RUN. 메모리 초안을 대조하려면 목록을 조회해야 함.",
       "alpha.report.config_response": "구성 응답 {status}: {keys}. 영속 저장 NOT_RUN. 메모리 초안을 대조하려면 목록을 조회해야 함.",
@@ -4438,7 +4555,16 @@
       "alpha.loc.entries": "항목: {source} / {target} | 비교한 고유 키: {compared}",
       "alpha.loc.counts": "누락 발생 수: {missing} | 추가 발생 수: {extra} | 문제: {issues}",
       "alpha.loc.coverage_status": "출처 조사 범위 완료: {complete} | 잘림: {truncated}",
-      "alpha.loc.file_count": "파일: {count}"
+      "alpha.loc.file_count": "파일: {count}",
+      "alpha.ui.general": "일반",
+      "alpha.ui.paths": "경로",
+      "alpha.ui.shortcuts": "단축키",
+      "alpha.ui.logs": "로그 및 정보",
+      "alpha.ui.external_links": "외부 링크",
+      "alpha.ui.ai_integration": "AI 연동",
+      "alpha.ui.game_query_language": "게임 데이터 조회 언어",
+      "alpha.ui.hero_card_scope": "영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.",
+      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기"
     }
   }
 }

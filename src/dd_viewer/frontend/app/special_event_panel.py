@@ -13,6 +13,7 @@ class SpecialEventPanel(QWidget):
         super().__init__()
         self.ui=ui or (lambda key:ui_text("en",key))
         self.report=None
+        self.exact_message_key=None
         layout=QVBoxLayout(self)
         self.status=QLabel()
         self.status.setTextFormat(Qt.TextFormat.PlainText)
@@ -48,6 +49,10 @@ class SpecialEventPanel(QWidget):
         self.inspect.setText(self.ui("action.inspect_exact_related_record"))
         self.close_detail.setText(self.ui("action.close_exact_record_details"))
         if self.links.count():self.links.setItemText(0,self.ui("field.select_exact_related_record"))
+        event=self.events.currentItem()
+        if event is not None and self.links.count()>1:
+            self.links.setItemText(1,self.ui("field.event_definition")+event.data(Qt.ItemDataRole.UserRole).ref.data_id)
+        if self.exact_message_key is not None:self.exact_detail.setPlainText(self.ui(self.exact_message_key))
         self.render_status()
 
     def render_status(self):
@@ -99,10 +104,15 @@ class SpecialEventPanel(QWidget):
         self.clear_detail()
         self.update_buttons()
     def clear_detail(self,*_):
+        self.exact_message_key=None
         self.exact_detail.clear()
         self.exact_detail.hide()
         self.update_buttons()
+    def show_exact_message(self,key):
+        self.show_exact_detail(self.ui(key))
+        self.exact_message_key=key
     def show_exact_detail(self,text):
+        self.exact_message_key=None
         self.exact_detail.setPlainText(text)
         self.exact_detail.show()
         self.update_buttons()
