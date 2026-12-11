@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r23",
+  "version": "2026-12-12-r24",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -2085,5 +2085,180 @@
       "No full author attribution; product not adopted"
     ],
     "next": "Existing isolated Codex engine trial plan; merge evidence, not requirements; Arduous assigned Codex remains separate"
+  },
+  "additional_district_estate_expansion": {
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "date_kst": "2026-12-12",
+    "sources": [
+      {
+        "id": "1487041709",
+        "files": 171,
+        "districts": 13
+      },
+      {
+        "id": "1487042047",
+        "files": 109,
+        "districts": 51
+      },
+      {
+        "id": "1487042170",
+        "files": 71,
+        "districts": 16
+      },
+      {
+        "id": "1487051163",
+        "files": 42,
+        "districts": 11
+      },
+      {
+        "id": "1946867676",
+        "files": 29,
+        "districts": 6
+      },
+      {
+        "id": "1947116527",
+        "files": 5
+      },
+      {
+        "id": "1512560077",
+        "files": 8
+      },
+      {
+        "id": "1424558045",
+        "files": 8
+      },
+      {
+        "id": "1297695661",
+        "files": 5
+      },
+      {
+        "id": "1306362954",
+        "files": 4
+      }
+    ],
+    "files": 452,
+    "source_bytes": 9831366,
+    "manifest_matches": 448,
+    "json": 26,
+    "json_leaves": 15087,
+    "district_records": 97,
+    "unique_district_ids": 85,
+    "effect_records": 191,
+    "effect_types": 11,
+    "buff_declarations": 1070,
+    "unique_buffs": 1041,
+    "duplicate_buff_ids": 28,
+    "duplicate_distinct_payload_ids": 9,
+    "typed_refs": {
+      "local": 1080,
+      "other_supplied": 3,
+      "unobserved": 0
+    },
+    "sprite_refs": {
+      "local": 45,
+      "historical_exact": 97,
+      "historical_dlc_relative": 52
+    },
+    "png": 83,
+    "atlas_page_refs": 45,
+    "xml": 7,
+    "xml_entries": 219,
+    "historical_base": {
+      "verified_member": "analysis/03_File_Inventory.csv",
+      "sha256": "919c9690ae54a95dcc208b807b0e4bc917897079db2e050925b6ec596fda8257",
+      "exact_paths": 83,
+      "identical": 0
+    },
+    "techniques": {
+      "district_hero_tag": {
+        "shared_hero_paths_equal": 53,
+        "override_files": 50,
+        "new_selectors": 5,
+        "selector_folder_counts": [
+          3,
+          6,
+          6,
+          9,
+          7
+        ]
+      },
+      "replacement_inventory_effect": {
+        "count": 5,
+        "items": [
+          "holy_water",
+          "laudanum",
+          "medicinal_herbs",
+          "antivenom",
+          "bandage"
+        ]
+      },
+      "disable_hunger": "the_mill",
+      "estate_interest": 0.03,
+      "light_range_count": 5,
+      "blueprint": {
+        "shared_selectors_identical": 4,
+        "base_only": "BLUEPRINT_ONE",
+        "stack_limit": 5
+      },
+      "coach": {
+        "major_recruit_cap": 16,
+        "minor_recruit_cap": 8,
+        "major_roster": 64,
+        "minor_roster": 38,
+        "shard_recruits": [
+          8,
+          6
+        ],
+        "shared_different_json_paths": 3
+      },
+      "prisoner": {
+        "map_declarations": 55,
+        "chance_point33": 47,
+        "chance_zero": 8,
+        "difficulties": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "recruit_levels": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      "cc_intro_minimum_week": 20
+    },
+    "conflict_candidates": {
+      "common_ui_paths_identical": 4,
+      "hero_expansion_museum_absent": true,
+      "hero_expansion_changed_district_ids": 4,
+      "base_only_stack_ids": 7,
+      "library_relic_1_amount": [
+        4,
+        3
+      ],
+      "district_expansion_cc_added_ids": 4,
+      "cc_blood_bank_identical": true
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1nQ2A87kCCX_NMHimzfDVXOKtAfazrKfA/view",
+      "bytes": 139960,
+      "sha256": "2756ead72933062d3a56b899718f3e448541694f93b89e915bbbe5b4aa6a36bf",
+      "manifest": 18,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Counts are declarations, not simultaneously active districts",
+      "Historical DLC relative provider candidates not current runtime resolution",
+      "No actual game, Save, UI, loader, full GR/Ode/Rev4 or rights validation",
+      "No automatic merging or product adoption"
+    ],
+    "rights": "REVIEW_REQUIRED; internal derived research only",
+    "product_adoption": "NOT_ADOPTED",
+    "runtime": "NOT_RUN"
   }
 }
