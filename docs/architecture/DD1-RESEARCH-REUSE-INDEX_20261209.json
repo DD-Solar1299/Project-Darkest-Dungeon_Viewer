@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r25",
+  "version": "2026-12-12-r26",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -2404,5 +2404,128 @@
     "rights": "REVIEW_REQUIRED; internal derived evidence only",
     "product_adoption": "NOT_ADOPTED",
     "runtime": "NOT_RUN"
+  },
+  "additional_swf_kcc": {
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "date_kst": "2026-12-12",
+    "sources": [
+      {
+        "id": "3364490971",
+        "title_version": "V0.4",
+        "declared_version": "0.0",
+        "files": 603,
+        "bytes": 42749914,
+        "sha256": "a1802d695d100569504e7cdea364da66b5d63b6e72878ffed12815b4e402b7cc"
+      },
+      {
+        "id": "3364997523",
+        "files": 8,
+        "bytes": 975743,
+        "sha256": "fea4fc7438a798ee5aed7023d688f87ff8208c9fbeaafb380d4cec9112b8164c"
+      }
+    ],
+    "files": 611,
+    "manifest_matches": 606,
+    "unlisted": 5,
+    "dsl_line_start": 5544,
+    "json": 60,
+    "json_leaves_last_key_view": 18654,
+    "duplicate_json_keys": 1,
+    "effects": 410,
+    "buffs": 254,
+    "monster_info_paths": 281,
+    "quest": {
+      "goals": 21,
+      "types": 14,
+      "dual_goal_types": 13,
+      "goal_refs": 80,
+      "exact_missing": "IA_CA_l vs IA_CA_L",
+      "generated_rows": 792,
+      "map_matches": 792,
+      "map_profiles": 196,
+      "map_profiles_without_local_type": 36,
+      "plot": 18,
+      "dual_goal_plot": 9,
+      "global_generation_array": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "regional_threshold": 5,
+      "prisoner_chances": [
+        0.16,
+        0.25,
+        0.34
+      ]
+    },
+    "rules": {
+      "stun_onset_resistance": 3,
+      "stun_recovery_amounts": [
+        0.4,
+        0.2,
+        0.1
+      ],
+      "stun_recovery_durations": [
+        2,
+        3,
+        "combat_end"
+      ],
+      "dots_can_deathblow": false,
+      "affliction_base_onset_chance": 0.85,
+      "heal_buff_percent_max": 100,
+      "retreat_chance": 0.8
+    },
+    "starting_save": {
+      "templates": 4,
+      "hero_count": 4,
+      "purchases": 29,
+      "live_save": "NOT_READ_OR_MODIFIED"
+    },
+    "kcc_comparison": {
+      "source": "BM03 historical root JSON and inventory; 2 members verified",
+      "source_raw": "NOT_ACQUIRED",
+      "loot_records": 29,
+      "quirk_records": 15,
+      "observed_deltas": 3,
+      "omitted_value_not_comparable": 53,
+      "quest_remap": [
+        "fishman_disease: plot_kill_siren_2 -> plot_kill_siren",
+        "fishman_quirk: plot_kill_siren_3 -> plot_kill_siren"
+      ],
+      "loot": "KOALALORE is_auto_open true",
+      "provision": "SWF alternate layout path; patch standard layout adds name_pos 104 126; two PNG identical to historical base; actual winner unknown",
+      "swf_kcc_exact_paths": 16,
+      "identical": 6
+    },
+    "resources": {
+      "png": 129,
+      "atlas": 26,
+      "atlas_same_dir": 25,
+      "atlas_alternate_candidates": 1,
+      "english_xml_entries": 741
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1VRFROqHpIMbUWPYWpj3RPnlNsHOytDpi/view",
+      "bytes": 238091,
+      "sha256": "42b3a731045048b91dfd71200c9e939d57230d976d58c236a1e1bf66e59a2e9f",
+      "manifest": 16,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Historical KCC comparison not source byte equivalence; omitted markers not changed fields",
+      "Full typed graph, GR/Ode, Rev4, LOC2/FM0D body, actual loader/game and rights remain",
+      "Duplicate comment key retained in source; no auto correction",
+      "Internal research, no product adoption"
+    ],
+    "runtime": "NOT_RUN",
+    "rights": "REVIEW_REQUIRED",
+    "product_adoption": "NOT_ADOPTED"
   }
 }
