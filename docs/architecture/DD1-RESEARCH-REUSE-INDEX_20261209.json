@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r15",
+  "version": "2026-12-12-r16",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -1331,8 +1331,61 @@
   "additional_bristle_and_bone_candidate": {
     "workshop_id": "2955643906",
     "classification": "regional monster content extension, not full overhaul",
-    "status": "CANDIDATE_SOURCE_NOT_ACQUIRED",
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
     "research": "per-monster unique loot, enemy expansion, cross-mod compatibility",
-    "addon": "3435624844"
+    "addon": "3435624844",
+    "version": "1.9 declared",
+    "visibility": "unlisted",
+    "source_bytes": 47406623,
+    "source_sha256": "5dea760b832cd8ba701735a6e00ddc8802376955b8b3a3555393ed9bf24d297a",
+    "files": 484,
+    "manifest_entries": 483,
+    "manifest_matches": 482,
+    "info": 19,
+    "skills": 90,
+    "riposte": 12,
+    "effect": 105,
+    "buff": 112,
+    "brain": 11,
+    "actor_dot": 2,
+    "trinkets": 9,
+    "sets": 2,
+    "loot": 9,
+    "dsl": 811,
+    "json_fields": 2355,
+    "encounters": 213,
+    "actor_refs": 661,
+    "typed": {
+      "local": 701,
+      "historical": 416,
+      "unresolved": 2
+    },
+    "ai_match": 206,
+    "png": 148,
+    "spine": 123,
+    "loc_entries": 1283,
+    "audio": {
+      "banks": 8,
+      "event_headers": 159,
+      "samples": 179,
+      "guid_local": 135,
+      "guid_total": 147
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/19amRHbF3ytDtdbQbVBP01tHWx6B5r0OB/view",
+      "bytes": 452032,
+      "sha256": "f1371a0f316511e6832055174bd9894458df8cbf39ba6ca18581203da91cc21c",
+      "manifest": 16,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "LOF Buff2 unresolved and 14 LOF/LOTF effect declarations already in parent; compare addon separately",
+      "12 GUID occurrences/2 unique GUIDs not local; historical bounty hunter bank path only",
+      "Duplicate spinal_prot_t_1 payload, localization repeated bark IDs, Spanish missing key",
+      "GR exact/Rev4/runtime/rights remain; historical candidate resolution only"
+    ],
+    "next": "Lord of Flies and user-supplied compatibility patches"
   }
 }
