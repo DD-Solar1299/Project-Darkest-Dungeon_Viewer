@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r16",
+  "version": "2026-12-12-r17",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -1387,5 +1387,135 @@
       "GR exact/Rev4/runtime/rights remain; historical candidate resolution only"
     ],
     "next": "Lord of Flies and user-supplied compatibility patches"
+  },
+  "additional_ten_mod_research": {
+    "date_kst": "2026-12-12",
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "source_files": 1003,
+    "archives": 10,
+    "source_bytes": 77828755,
+    "manifest_entries": 994,
+    "manifest_size_matches": 989,
+    "dsl": 2544,
+    "json": 70,
+    "json_leaves": 5560,
+    "mash": 330,
+    "actor_refs": 1040,
+    "actor_unresolved": 0,
+    "selected_typed": {
+      "local": 1306,
+      "candidate": 114,
+      "unresolved": 1
+    },
+    "png": 332,
+    "atlas_same_dir": 127,
+    "hero_shared_atlas": 14,
+    "hero_skin_candidates_each": 4,
+    "loc_xml": 41,
+    "loc_entries": 6282,
+    "audio": {
+      "banks": 8,
+      "events": 169,
+      "samples": 256,
+      "local_guid_occurrences": 212
+    },
+    "samples": [
+      {
+        "id": "2883854306",
+        "name": "Hallowed Harvester",
+        "files": 142,
+        "dsl": 136,
+        "mash": 3,
+        "tech": "week25 unique event and life_link4"
+      },
+      {
+        "id": "2839967665",
+        "name": "DD2 Warrens Enemies",
+        "files": 133,
+        "dsl": 418,
+        "mash": 201,
+        "tech": "mode/instant/block"
+      },
+      {
+        "id": "2641994534",
+        "name": "Bonebranch Smackdown 2",
+        "files": 110,
+        "dsl": 174,
+        "mash": 3,
+        "tech": "summon3 life_link3"
+      },
+      {
+        "id": "2574286049",
+        "name": "Mimic Miniboss",
+        "files": 116,
+        "dsl": 228,
+        "mash": 20,
+        "tech": "curio summon and four props paths"
+      },
+      {
+        "id": "2928040397",
+        "name": "Spookier Skeletons",
+        "files": 20,
+        "dsl": 0,
+        "mash": 0,
+        "tech": "historical base image path differences14"
+      },
+      {
+        "id": "2932129715",
+        "name": "McSkelly's Torch Rework",
+        "files": 17,
+        "dsl": 75,
+        "mash": 64,
+        "tech": "darkness_range 0 25, chance .01, no ambush"
+      },
+      {
+        "id": "2937204043",
+        "name": "The Kraken - CC Addon",
+        "files": 159,
+        "dsl": 452,
+        "mash": 6,
+        "tech": "plot3 summon28 duplicate effect IDs3"
+      },
+      {
+        "id": "2955427995",
+        "name": "The Hedgeknight",
+        "files": 209,
+        "dsl": 934,
+        "mash": 0,
+        "tech": "hero hp reaction100 skill_instant48; skin-relative candidates"
+      },
+      {
+        "id": "2956138798",
+        "name": "Swine Scavenger Miniboss",
+        "files": 83,
+        "dsl": 97,
+        "mash": 3,
+        "tech": "gem sell3500, loot weight1000"
+      },
+      {
+        "id": "2973837331",
+        "name": "Bristle and Bone HBM Warrens Patch",
+        "files": 14,
+        "dsl": 30,
+        "mash": 30,
+        "tech": "all mixed parent membership, 103 actor occurrences,33 IDs; 4 Atlas/SKEL same hash as B&B, PNG pair identical to each other not B&B"
+      }
+    ],
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1rSV3i-MLYPdWaaqMjk1HRHQ79GExIZAO/view?usp=drivesdk",
+      "bytes": 579722,
+      "sha256": "734a149a55241a404eaeb0d91dbdffd83b96d142444ae66668a862bc7474aa1e",
+      "manifest": 17,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Selected reference scope not full semantic audit or active provider",
+      "One quote anomaly Hedgeknight, one unresolved buff, five manifest size mismatches and nine unlisted paths",
+      "Historical base not current install; full GR/Rev4/LOC2/runtime/rights unverified",
+      "Lord of Flies and B&B KCC patch not supplied"
+    ],
+    "next": "Additional B&B addon and compatibility inputs if supplied; integration audit; Arduous remains Codex assigned"
   }
 }
