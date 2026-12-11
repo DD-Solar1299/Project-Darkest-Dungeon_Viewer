@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r17",
+  "version": "2026-12-12-r18",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -1386,7 +1386,30 @@
       "Duplicate spinal_prot_t_1 payload, localization repeated bark IDs, Spanish missing key",
       "GR exact/Rev4/runtime/rights remain; historical candidate resolution only"
     ],
-    "next": "Lord of Flies and user-supplied compatibility patches"
+    "next": "Lord of Flies and user-supplied compatibility patches",
+    "usage_policy": {
+      "status": "RESEARCH_ONLY",
+      "decision_date_kst": "2026-12-12",
+      "authority": "user-directed project restriction; based on supplied author notice, not independent legal clearance",
+      "author_notice_summary": "Steam posting restricted to JelloSkeleton account; art and animation non-profit use with original artist and animator credit; Darkest Dungeon property of Red Hook Studios.",
+      "allowed_project_scope": [
+        "internal static analysis",
+        "internal engine research",
+        "private derived evidence storage subject to existing storage rules",
+        "independent implementation design reference; separate rights and adoption review"
+      ],
+      "excluded": [
+        "direct asset or game-data reuse in product",
+        "original or modified mod redistribution",
+        "supporter product or public research archive distribution of mod content",
+        "commercial use without separate explicit permission and project approval"
+      ],
+      "related_assets": "Apply same restriction to B&B-derived material in addons and compatibility patches, including 2973837331; independently sourced content retains separate rights review.",
+      "product_adoption": "NOT_ADOPTED",
+      "external_release": "HOLD",
+      "rights_clearance": "NOT_ESTABLISHED",
+      "existing_artifact": "Preserve private research package; public release not authorized. No historical package deletion or modification."
+    }
   },
   "additional_ten_mod_research": {
     "date_kst": "2026-12-12",
@@ -1498,7 +1521,13 @@
         "files": 14,
         "dsl": 30,
         "mash": 30,
-        "tech": "all mixed parent membership, 103 actor occurrences,33 IDs; 4 Atlas/SKEL same hash as B&B, PNG pair identical to each other not B&B"
+        "tech": "all mixed parent membership, 103 actor occurrences,33 IDs; 4 Atlas/SKEL same hash as B&B, PNG pair identical to each other not B&B",
+        "usage_policy": {
+          "status": "RESEARCH_ONLY_FOR_BNB_DERIVED_CONTENT",
+          "parent": "2955643906",
+          "external_release": "HOLD",
+          "other_content_rights": "REVIEW_REQUIRED"
+        }
       }
     ],
     "artifact": {
