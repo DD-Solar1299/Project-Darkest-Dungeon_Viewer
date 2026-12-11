@@ -314,6 +314,20 @@ class IsolatedDiskStaging:
         finally:
             self._lock.release()
 
+    def _previous_evidence(self, pointer):
+        if pointer is None:
+            return None
+        snap = self._read(self._path("snapshot", pointer.transaction_id), WorkspaceSnapshot)
+        journal = self._read(self._path("journal", pointer.transaction_id), JournalEntry)
+        receipt = self._read(self._path("receipt", pointer.transaction_id), CommitReceipt)
+        if (journal.plan.proposed != pointer or journal.state not in _CONFIRMED
+                or inspect_restart(journal, pointer, snap) is S.RECOVERY_REQUIRED
+                or not receipt.saved or receipt.plan != journal.plan
+                or receipt.state != journal.state or receipt.reason != journal.reason
+                or receipt.committed != pointer):
+            raise ValueError("previous revision evidence not confirmed")
+        return snap, journal, receipt
+
     def reconcile_fixture(self, tx, *, confirm, checkpoint=lambda _: None):
         """Explicit, bounded scratch recovery; never switches current pointer.
 
@@ -335,21 +349,16 @@ class IsolatedDiskStaging:
             observation = self._observe_recovery(tx)
             journal, pointer, snapshot, previous, receipt = observation
             state = self._inspect_observation(observation)
+            prior_evidence = self._previous_evidence(journal.plan.previous)
             if receipt is not None:
                 if state not in (*_CONFIRMED, S.ABORTED):
                     raise ValueError("receipt not confirmed")
-                if confirm(observation) is not True or self._observe_recovery(tx) != observation:
+                if (confirm(observation) is not True or self._observe_recovery(tx) != observation
+                        or self._previous_evidence(journal.plan.previous) != prior_evidence):
                     raise PermissionError("recovery confirmation changed")
                 return receipt
 
             if state is S.ABORTED:
-                if previous is not None:
-                    prior_receipt = self._read(self._path("receipt", pointer.transaction_id), CommitReceipt)
-                    if (not prior_receipt.saved or prior_receipt.plan != previous.plan
-                            or prior_receipt.state != previous.state
-                            or prior_receipt.reason != previous.reason
-                            or prior_receipt.committed != pointer):
-                        raise ValueError("previous receipt not confirmed")
                 target = replace(journal, state=S.ABORTED,
                                  reason=journal.reason if journal.state is S.ABORTED else "reconciled_precommit_abort")
                 committed = None
@@ -369,6 +378,7 @@ class IsolatedDiskStaging:
             if confirm(observation) is not True:
                 raise PermissionError("explicit recovery confirmation required")
             if (self._observe_recovery(tx) != observation
+                    or self._previous_evidence(journal.plan.previous) != prior_evidence
                     or any(self._root.glob("write-*.tmp"))):
                 raise ValueError("recovery evidence changed")
             # Prior evidence, snapshot, current pointer are never changed here.

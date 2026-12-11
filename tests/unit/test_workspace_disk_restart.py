@@ -155,3 +155,24 @@ def test_wrong_locator_identity_rejected():
         root, (dev, ino) = disk._fixture_locator()
         with pytest.raises(ValueError):
             IsolatedDiskStaging._attach_fixture((root, (dev, ino + 1)))
+
+@pytest.mark.parametrize("kind", ["snapshot", "receipt"])
+def test_prior_revision_damage_blocks_post_switch_recovery(kind):
+    with IsolatedDiskStaging() as disk:
+        first, snap = prepared()
+        previous = disk.publish_fixture(first, snap)
+        second, changed = prepared(previous.committed, b"two")
+        tx = second.plan.transaction_id
+        _run(_publish_child, (disk._fixture_locator(), second, changed, "pointer:after_replace"), 79)
+        path = disk._path(kind, first.plan.transaction_id)
+        original = path.read_bytes()
+        def damage(_):
+            path.write_bytes(b"corrupt")
+            return True
+        with pytest.raises(ValueError):
+            disk.reconcile_fixture(tx, confirm=damage)
+        assert not disk._path("receipt", tx).exists()
+        with pytest.raises(ValueError):
+            disk.reconcile_fixture(tx, confirm=lambda _: True)
+        path.write_bytes(original)
+        assert disk.reconcile_fixture(tx, confirm=lambda _: True).saved
