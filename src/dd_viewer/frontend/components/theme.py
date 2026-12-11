@@ -49,6 +49,7 @@ def stylesheet(theme,*,system_dark=True):
         QLabel#notice {{ color:{c['warning']}; }}
         QLineEdit,QComboBox,QPlainTextEdit,QListWidget {{ border:1px solid {c['border_default']}; padding:4px; }}
         QListWidget::item:selected,QTabBar::tab:selected {{ background:{c['surface_raised']}; color:{c['selection_text']}; }}
+        QLabel[statusBadge="true"] {{ background:{c['surface_panel']}; border:1px solid {c['border_default']}; padding:4px; }}
         QLabel[dataState="ERROR"],QLabel[dataState="UNAVAILABLE"] {{ color:{c['error']}; }}
         QLabel[dataState="PARTIAL"],QLabel[dataState="STALE"],QLabel[dataState="UNSUPPORTED"] {{ color:{c['warning']}; }}
         QLabel[dataState="LOADING"] {{ color:{c['info']}; }}
