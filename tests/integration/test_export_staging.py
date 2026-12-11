@@ -203,3 +203,123 @@ def test_package_later_manifest_or_metadata_tamper_detected(scenario):
     manifest.write_bytes(b"changed")
     with pytest.raises(ValueError):
         staging.verify_package_fixture(result)
+
+def _publication_proposal(staging, stage_proposal):
+    context = replace(stage_proposal.context, operation_id=uuid4())
+    prior = staging.prior_observation()
+    proposal = review_replacement(stage_proposal.export_review, prior, context)
+    original_authorize = staging._authorize
+    staging._authorize = lambda c: c == context or original_authorize(c)
+    # The same trusted callback is used by the existing reservation owner.
+    staging._reservations._authorize = staging._authorize
+    ref = proposal.export_review.request.committed_ref
+    approval = ApprovalRef("synthetic-not-a-token", context.capability, context.operation_id,
+        prior.output_id if prior.state == "OBSERVED_MANAGED" else ref.workspace_id,
+        ref.revision, proposal.fingerprint, context, prior.destination.fingerprint,
+        "EXACT_PRIOR_OUTPUT" if prior.state == "OBSERVED_MANAGED" else "OBSERVED_ABSENT_TARGET")
+    return proposal, approval
+
+
+def _first_publication(scenario):
+    staging, _, candidate = _package_preview(scenario)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    proposal, approval = _publication_proposal(staging, candidate.proposal)
+    receipt = staging.publish_package_fixture(result, proposal, approval=approval,
+                                               confirm=lambda *_: True)
+    return staging, receipt, result
+
+
+def _replacement(scenario):
+    from dd_viewer.backend.services.common.export_package import FIXTURE_PROFILE
+    staging, first, _ = _first_publication(scenario)
+    _, original, _, _, _, _ = scenario
+    context = replace(original.context, capability="export.replace", operation_id=uuid4())
+    prior = staging.prior_observation()
+    proposal = review_replacement(original.export_review, prior, context)
+    original_authorize = staging._authorize
+    staging._authorize = lambda c: c == context or original_authorize(c)
+    staging._reservations._authorize = staging._authorize
+    ref = original.export_review.request.committed_ref
+    approval = ApprovalRef("synthetic-not-a-token", "export.replace", context.operation_id,
+                 prior.output_id, ref.revision, proposal.fingerprint, context,
+                 prior.destination.fingerprint, "EXACT_PRIOR_OUTPUT")
+    stage = staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+    assert not stage.review.publish_allowed
+    candidate = staging.preview_package_fixture(stage.observation,
+        required_paths=(stage.observation.files[0].path,),
+        project_xml=b"<project><Title>Replacement</Title></project>", profile=FIXTURE_PROFILE)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    publication, approved = _publication_proposal(staging, proposal)
+    return staging, first, result, publication, approved
+
+
+def test_initial_fixture_publication_exact_receipt_and_no_product_export(scenario):
+    staging, receipt, result = _first_publication(scenario)
+    target = staging._root / staging.destination.folder
+    assert receipt.fixture_status == "PUBLISHED_FIXTURE"
+    assert not receipt.export_allowed and receipt.output_status == "NOT_RUN"
+    assert staging.prior_observation().output_id == receipt.output_id
+    assert staging.prior_observation().files == result.candidate.expected
+    assert (target / "project.xml").read_bytes() == result.candidate.metadata[0][1]
+    assert staging.verify_package_fixture(result).matches
+    assert staging.publication_status_fixture() == ("PUBLISHED_FIXTURE", "CONFIRMED")
+    assert len(tuple(staging._root.glob("publication-*-CONFIRMED.json"))) == 1
+
+
+def test_replacement_keeps_independent_backup_and_displaced_original(scenario):
+    staging, first, result, proposal, approval = _replacement(scenario)
+    target = staging._root / staging.destination.folder
+    old = (target / "project.xml").read_bytes()
+    receipt = staging.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True)
+    assert receipt.output_id == first.output_id
+    assert receipt.backup.files == first.files
+    backup = staging._root / receipt.backup.location.folder
+    displaced = staging._root / receipt.displaced_folder
+    assert (backup / "project.xml").read_bytes() == (displaced / "project.xml").read_bytes() == old
+    assert (target / "project.xml").read_bytes() != old
+    assert staging.prior_observation().files == result.candidate.expected
+
+
+@pytest.mark.parametrize("point", ["publication:after_stage", "publication:after_backup",
+                                  "publication:before_switch", "publication:after_old_move",
+                                  "publication:after_publish"])
+def test_replacement_interruption_preserves_evidence_and_blocks_replay(scenario, point):
+    staging, first, result, proposal, approval = _replacement(scenario)
+    target = staging._root / staging.destination.folder
+    old = (target / "project.xml").read_bytes()
+    def fault(label):
+        if label == point:
+            raise OSError("injected publication interruption")
+    with pytest.raises(OSError):
+        staging.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True,
+                                        checkpoint=fault)
+    assert staging.publication_status_fixture()[0] == "RECOVERY_REQUIRED"
+    if point in ("publication:after_stage", "publication:after_backup", "publication:before_switch"):
+        assert (target / "project.xml").read_bytes() == old
+    else:
+        displaced = next(staging._root.glob("displaced-*"))
+        assert (displaced / "project.xml").read_bytes() == old
+        assert target.exists() == (point == "publication:after_publish")
+    if point != "publication:after_stage":
+        backup = next(staging._root.glob("backup-*"))
+        assert (backup / "project.xml").read_bytes() == old
+    assert staging.verify_package_fixture(result).matches
+    with pytest.raises(ValueError, match="recovery required"):
+        staging.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True)
+
+
+@pytest.mark.parametrize("mode", ["approval", "denied", "backup_tamper"])
+def test_replacement_rechecks_approval_and_verified_backup(scenario, mode):
+    staging, first, result, proposal, approval = _replacement(scenario)
+    target = staging._root / staging.destination.folder
+    old = (target / "project.xml").read_bytes()
+    if mode == "approval":
+        approval = replace(approval, target_id=uuid4())
+    def fault(point):
+        if mode == "backup_tamper" and point == "publication:after_backup":
+            (next(staging._root.glob("backup-*")) / "project.xml").write_bytes(b"changed")
+    with pytest.raises((PermissionError, ValueError)):
+        staging.publish_package_fixture(result, proposal, approval=approval,
+            confirm=lambda *_: mode != "denied", checkpoint=fault)
+    assert (target / "project.xml").read_bytes() == old
+    assert not tuple(staging._root.glob("displaced-*"))

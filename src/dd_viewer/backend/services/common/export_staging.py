@@ -1,7 +1,7 @@
 """I09 selected-file staging experiment, never a product export adapter.
 
 Owns a fresh private temporary root; no caller paths, native package metadata,
-installation, destination publication or approval authority. The existing A17
+installation, product destination publication or approval authority. The existing A17
 review stays blocked. Synthetic confirmation only permits fixture byte copies.
 """
 from dataclasses import dataclass
@@ -20,9 +20,11 @@ from dd_viewer.shared.models.export_publication import (
 )
 from dd_viewer.shared.models.export_replacement import (
     OutputFileStamp, PriorOutputObservation, review_replacement, inspect_new_output_approval,
+    inspect_replacement_approval,
 )
 from dd_viewer.shared.models.identity import Fingerprint
 from dd_viewer.shared.models.workspace import WorkspaceSnapshot
+from dd_viewer.backend.services.common.export_destination import FixturePublication
 from dd_viewer.backend.services.common.export_package import (
     FixturePackageResult, build_package_candidate, require_package_candidate,
 )
@@ -66,6 +68,7 @@ class IsolatedExportStaging:
         self._stage_proposals = {}
         self._package_attempts = set()
         self._packages = {}
+        self._publication = FixturePublication(self)
 
     def __enter__(self):
         return self
@@ -100,8 +103,7 @@ class IsolatedExportStaging:
         raise ValueError("fixture location is not absent")
 
     def prior_observation(self):
-        self._absent(self._root / self.destination.folder)
-        return self._prior
+        return self._publication.prior_observation()
 
     def _regular(self, path, *, directory=False):
         self._guard()
@@ -154,8 +156,9 @@ class IsolatedExportStaging:
         if (proposal.prior != self.prior_observation()
                 or review.request.destination != self.destination
                 or proposal != review_replacement(review, proposal.prior, context)
-                or proposal.status != "NEW_OUTPUT_CANDIDATE_ONLY"
-                or context.capability != "export.create"
+                or (proposal.status, context.capability) not in (
+                    ("NEW_OUTPUT_CANDIDATE_ONLY", "export.create"),
+                    ("REPLACEMENT_REVIEW_REQUIRED", "export.replace"))
                 or self._authorize(context) is not True
                 or self._authorize(review.preview_context) is not True):
             raise PermissionError("exact authorized fixture review required")
@@ -180,7 +183,9 @@ class IsolatedExportStaging:
         try:
             current = self._context(proposal)
             review, context = proposal.export_review, proposal.context
-            if inspect_new_output_approval(proposal, current_review=review,
+            inspector = (inspect_new_output_approval if context.capability == "export.create"
+                         else inspect_replacement_approval)
+            if inspector(proposal, current_review=review,
                     current_prior=proposal.prior, context=context, approval=approval
                     ) != "BINDING_MATCH_TOKEN_UNVERIFIED":
                 raise PermissionError("fixture approval binding required")
@@ -238,7 +243,11 @@ class IsolatedExportStaging:
             checked = review_temporary_output(proposal, observation, current_review=review,
                       current_prior=proposal.prior, context=context, approval=approval,
                       expected_temporary_fingerprint=observation.fingerprint)
-            if checked.status != "SELECTED_FILE_OBSERVATIONS_MATCH_ONLY":
+            # Replacement staging is intentionally still blocked by the shared
+            # review until a verified backup exists. Exact byte equality above
+            # is independent of publication eligibility.
+            if (context.capability == "export.create"
+                    and checked.status != "SELECTED_FILE_OBSERVATIONS_MATCH_ONLY"):
                 raise ValueError("fixture stage review blocked")
             self._stages[stage_id] = observation
             self._stage_proposals[stage_id] = proposal
@@ -384,6 +393,25 @@ class IsolatedExportStaging:
             self._read_stamp(self._root, stamp)
             return compare_inventory(result.candidate.expected,
                          self._inventory(self._root / result.location.folder))
+        finally:
+            self._lock.release()
+
+    def publish_package_fixture(self, result, proposal, *, approval, confirm,
+                                checkpoint=lambda _: None):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            return self._publication.publish(result, proposal, approval=approval,
+                                             confirm=confirm, checkpoint=checkpoint)
+        finally:
+            self._lock.release()
+
+    def publication_status_fixture(self):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            self._guard()
+            return self._publication.status()
         finally:
             self._lock.release()
 
