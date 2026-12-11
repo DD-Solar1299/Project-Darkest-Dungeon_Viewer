@@ -11,7 +11,6 @@ from pathlib import Path
 import json
 from uuid import UUID, uuid4
 
-from dd_viewer.bootstrap import create_frozen_validator
 from dd_viewer.backend.index.store import IndexStore
 from dd_viewer.backend.io_readonly import checked_path, read_checked
 from dd_viewer.backend.workspace.transaction import MemoryTransactionStore
@@ -31,6 +30,16 @@ from dd_viewer.shared.models.identity import SourceType, Fingerprint
 from dd_viewer.shared.models.file_ref import FileRef
 from dd_viewer.backend.localization.xml_entries import read_localization
 from dd_viewer.backend.services.common.skin_discovery import role
+from dd_viewer.backend.discovery.scanner import classify
+from dd_viewer.backend.parser.formats import parse_bytes
+from dd_viewer.backend.workspace.serializer import LexicalSerializer
+from dd_viewer.backend.services.common.validation import FrozenValidationService
+from dd_viewer.backend.resources.metadata import atlas_pages, png_size, spine_header_version
+
+
+def create_frozen_validator(workspace_store,index_store):
+    # Same explicit isolated composition as Main bootstrap; no Qt UI import.
+    return FrozenValidationService(workspace_store,index_store,LexicalSerializer(classify=classify,parse=parse_bytes))
 
 def sha(data):
     return sha256(data).hexdigest()
@@ -86,7 +95,19 @@ def run(root, selected):
             assert sorted(manifest["payload"]) == sorted([[p,sha(b),len(b)] for p,b in before.items()])
             rows = [{"path":p,"bytes":len(b),"sha256":sha(b),"role":role(p)} for p,b in sorted(observed.items())]
             loc = []
+            static = []
             for p,b in sorted(observed.items()):
+                kind, ft = classify(p)
+                if p.lower().endswith((".info.darkest", ".art.darkest")):
+                    ref = FileRef(p,file_type=ft,source=SourceType.USER_CUSTOM,exists=True,source_id=UUID(int=999),fingerprint=Fingerprint(sha(b)))
+                    parsed = parse_bytes(ref,kind,b,expected=ref.fingerprint)
+                    static.append({"path":p,"status":parsed.status.value,"nodes":len(parsed.nodes),"diagnostics":len(parsed.diagnostics)})
+                elif p.lower().endswith(".png"):
+                    static.append({"path":p,"png_size":list(png_size(b))})
+                elif p.lower().endswith(".skel"):
+                    static.append({"path":p,"spine_header":spine_header_version(b)})
+                elif p.lower().endswith(".atlas"):
+                    static.append({"path":p,"atlas_pages":[{"name":a.name,"size":list(a.size),"regions":len(a.regions)} for a in atlas_pages(b)]})
                 if p.lower().endswith((".string_table.xml",".loc2")):
                     ref = FileRef(p,source=SourceType.USER_CUSTOM,exists=True,source_id=UUID(int=999),
                                   fingerprint=Fingerprint(sha(b)))
@@ -94,7 +115,7 @@ def run(root, selected):
                     loc.append({"path":p,"status":report.status.value,"entries":len(report.entries)})
             evidence = {"schema":1,"fixture_only":True,"payload":rows,
                          "metadata":manifest["metadata"],"metadata_profile":manifest["metadata_profile"],
-                         "localization":loc,"output_status":result.output_status,
+                         "localization":loc,"static":static,"output_status":result.output_status,
                          "game_recognition":result.game_recognition}
     finally:
         index.close()
@@ -104,6 +125,23 @@ def run(root, selected):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--root", required=True,type=Path)
-    parser.add_argument("--file", action="append", required=True)
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--file", action="append")
+    group.add_argument("--compare", type=Path, help="Prior exact local fixture evidence JSON")
     args=parser.parse_args()
-    print(json.dumps(run(args.root,args.file),ensure_ascii=False,sort_keys=True,separators=(",",":")))
+    root=checked_path(args.root,directory=True)
+    expected=None
+    if args.compare:
+        expected=json.loads(args.compare.read_text(encoding="utf-8"))
+        assert expected["schema"] == 1 and expected["fixture_only"] is True
+        paths=[row["path"] for row in expected["payload"]]
+        assert 0<len(paths)<=100 and len(set(paths))==len(paths)
+        for row in expected["payload"]:
+            raw=read_checked(root,row["path"],max_bytes=8*1024*1024,expected_digest=row["sha256"])
+            assert len(raw)==row["bytes"]
+    else:
+        paths=args.file
+    actual=run(root,paths)
+    if expected is not None:
+        assert actual==expected, "cross-host candidate evidence differs"
+    print(json.dumps(actual,ensure_ascii=False,sort_keys=True,separators=(",",":")))
