@@ -219,7 +219,7 @@ def test_process_exit_copy_preview_and_explicit_recovery(point):
             assert again.inspect_recovery_fixture()[0] == expected
             assert {p.name:p.read_bytes() for p in again._root.iterdir()} == before
             receipt = again.reconcile_fixture(confirm=lambda _:True)
-            assert receipt.outcome == expected
+            assert receipt.outcome == expected and receipt.recovery_fingerprint is not None
         with IsolatedDiagnosticService._attach_fixture(locator) as again:
             assert again.retained_receipts_fixture() == (receipt,)
             assert again.snapshot().data.issue_count == (1 if expected=="COMMITTED" else None)
@@ -271,3 +271,23 @@ def test_recovery_confirmation_detects_changed_evidence():
         with pytest.raises(ValueError):
             service.reconcile_fixture(confirm=mutate)
         assert service.snapshot().status is ResultStatus.ERROR
+
+def test_recovery_interruption_after_sqlite_reconciles_without_replaying():
+    with IsolatedDiagnosticService() as service:
+        def fail(point):
+            if point == "diagnostics:after_commit":
+                raise OSError("commit response interrupted")
+        service._checkpoint = fail
+        assert service.lifecycle_failure().status is ResultStatus.ERROR
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as reopened:
+            def interrupt(point):
+                assert point == "recovery:after_sqlite"
+                raise OSError("recovery interrupted")
+            with pytest.raises(OSError):
+                reopened.reconcile_fixture(confirm=lambda _:True,checkpoint=interrupt)
+            assert reopened.snapshot().status is ResultStatus.ERROR
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as reopened:
+            receipt = reopened.reconcile_fixture(confirm=lambda _:True)
+            assert receipt.outcome == "COMMITTED" and receipt.revision == 1
+            assert reopened.snapshot().data.issue_count == 1
+            assert reopened.retained_receipts_fixture() == (receipt,)

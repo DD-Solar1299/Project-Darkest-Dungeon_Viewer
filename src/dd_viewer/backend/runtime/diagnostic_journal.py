@@ -20,6 +20,7 @@ class DiagnosticReceipt:
     revision: int
     fingerprint: Fingerprint
     event_identity: tuple | None
+    recovery_fingerprint: Fingerprint | None = None
 
 
 def encode(row):
@@ -42,7 +43,7 @@ class DiagnosticJournal:
             raw = self.s._artifact(path, MAX_RECORD_BYTES)
             row, _ = json.loads(raw)
             if (type(row) is not dict or set(row) != {"schema","sequence","previous","attempt",
-                    "phase","kind","event","revision","old","new"} or encode(row) != raw
+                    "phase","kind","event","revision","old","new","recovery"} or encode(row) != raw
                     or type(row["schema"]) is not int or row["schema"] != 1
                     or type(row["sequence"]) is not int or type(row["revision"]) is not int
                     or not 0 <= row["revision"] < 2**63
@@ -55,6 +56,10 @@ class DiagnosticJournal:
                 raise ValueError("invalid diagnostic attempt identity")
             Fingerprint(row["old"])
             Fingerprint(row["new"])
+            if row["recovery"] is not None:
+                if row["phase"] == "PREPARING":
+                    raise ValueError("intent cannot have recovery evidence")
+                Fingerprint(row["recovery"])
             event = row["event"]
             if row["kind"] == "TASK":
                 if (type(event) is not list or len(event) != 3
@@ -93,7 +98,8 @@ class DiagnosticJournal:
                 rev += 1
                 current = row["new"]
             receipts.append(DiagnosticReceipt(UUID(row["attempt"]),row["kind"],row["phase"],
-                rev,Fingerprint(current),tuple(row["event"]) if row["event"] is not None else None))
+                rev,Fingerprint(current),tuple(row["event"]) if row["event"] is not None else None,
+                Fingerprint(row["recovery"]) if row["recovery"] is not None else None))
             pending = None
         return pending, tuple(receipts), rev, current, previous, len(rows)
 
@@ -113,17 +119,17 @@ class DiagnosticJournal:
         if pending is not None or (rev,old) != (current_rev,current) or count+2 > MAX_RECORDS:
             raise ValueError("diagnostic journal unavailable or full")
         row = {"schema":1,"sequence":count+1,"previous":tip,"attempt":str(uuid4()),
-               "phase":"PREPARING","kind":kind,"event":event,"revision":rev,"old":old,"new":new}
+               "phase":"PREPARING","kind":kind,"event":event,"revision":rev,"old":old,"new":new,"recovery":None}
         self._append(row)
         if self.scan()[0] != row:
             raise ValueError("diagnostic intent readback mismatch")
         return row
 
-    def finish(self,intent,phase):
+    def finish(self,intent,phase,*,recovery=None):
         pending,_,_,_,tip,count = self.scan()
         if pending != intent or phase not in ("COMMITTED","GAP") or count >= MAX_RECORDS:
             raise ValueError("invalid diagnostic terminal receipt")
-        row = dict(intent,phase=phase,sequence=count+1,previous=tip)
+        row = dict(intent,phase=phase,sequence=count+1,previous=tip,recovery=recovery)
         self._append(row)
         pending,receipts,*_ = self.scan()
         if pending is not None or receipts[-1].attempt_id != UUID(intent["attempt"]):

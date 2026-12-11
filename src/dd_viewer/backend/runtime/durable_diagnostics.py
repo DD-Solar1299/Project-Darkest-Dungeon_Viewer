@@ -132,7 +132,7 @@ class IsolatedDiagnosticService:
         for path in self._root.iterdir():
             if path == self._path:
                 continue
-            journal = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-(PREPARING|COMMITTED|GAP)\\.json",path.name)
+            journal = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-(PREPARING|COMMITTED|GAP)[.]json",path.name)
             if not journal and not (allow_hot and path.name == self._path.name+"-journal"):
                 raise ValueError("diagnostic recovery required")
             obs = path.lstat()
@@ -405,7 +405,7 @@ class IsolatedDiagnosticService:
         finally:
             self._gate.release()
 
-    def reconcile_fixture(self, *, confirm):
+    def reconcile_fixture(self, *, confirm, checkpoint=lambda _: None):
         if not self._gate.acquire(blocking=False):
             raise RuntimeError("diagnostic fixture busy")
         try:
@@ -415,6 +415,8 @@ class IsolatedDiagnosticService:
                 raise PermissionError("explicit diagnostic recovery confirmation required")
             if self._recovery_evidence() != evidence:
                 raise ValueError("diagnostic recovery evidence changed")
+            sidecar = self._root / (self._path.name+"-journal")
+            prior_sidecar = self._artifact(sidecar,_DB_LIMIT) if sidecar.exists() else None
             con = self._connect(allow_hot=True)
             try:
                 # SQLite applies its own rollback protocol after explicit
@@ -424,8 +426,23 @@ class IsolatedDiagnosticService:
                     raise ValueError("diagnostic recovery readback changed")
             finally:
                 con.close()
+            # SQLite can leave a non-hot journal with a zeroed header after
+            # a process exits before commit. Only remove unchanged residual
+            # evidence under an explicitly confirmed GAP with exact old DB.
+            if sidecar.exists():
+                residual = self._artifact(sidecar,_DB_LIMIT)
+                if (observation[0] != "GAP" or residual != prior_sidecar
+                        or len(residual) < 8 or residual[:8] != bytes(8)):
+                    raise ValueError("unclassified diagnostic rollback journal")
+                sidecar.unlink()
             self._guard()
-            receipt = self._journal().finish(pending,observation[0])
+            checked = self._read()
+            if (checked[1],digest(checked[3])) != actual:
+                raise ValueError("diagnostic recovered snapshot changed")
+            checkpoint("recovery:after_sqlite")
+            if self._read()[3] != checked[3]:
+                raise ValueError("diagnostic recovery evidence changed")
+            receipt = self._journal().finish(pending,observation[0],recovery=observation[2].digest)
             self._uncertain = False
             self._audit(self._read())
             return receipt
