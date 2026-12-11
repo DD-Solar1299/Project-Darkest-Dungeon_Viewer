@@ -34,6 +34,10 @@ def stylesheet(theme,*,system_dark=True):
         QFrame#sidebar {{ background:{c['surface_sidebar']}; }}
         QToolButton,QPushButton {{ padding:4px; border:1px solid transparent; }}
         QPushButton {{ border-color:{c['border_default']}; }}
+        QPushButton[actionRole="primary"]:enabled {{ background:{c['surface_raised']}; border-color:{c['border_focus']}; font-weight:bold; }}
+        QPushButton[actionRole="secondary"]:enabled {{ border-color:{c['border_default']}; }}
+        QPushButton[intentSelected="true"]:enabled {{ background:{c['surface_raised']}; border-color:{c['border_focus']}; font-weight:bold; }}
+        QPushButton[actionRole="primary"]:focus,QPushButton[intentSelected="true"]:focus {{ border:2px solid {c['border_focus']}; }}
         QToolButton:hover,QPushButton:hover,QTabBar::tab:hover {{ background:{c['surface_raised']}; }}
         QToolButton:pressed,QPushButton:pressed {{ background:{c['surface_panel']}; border-color:{c['border_focus']}; }}
         QToolButton:focus,QPushButton:focus,QLineEdit:focus,QComboBox:focus,QPlainTextEdit:focus,
