@@ -10,7 +10,7 @@ from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import set_standing
 from dd_viewer.frontend.components.primitives import present_toggle
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
 
@@ -63,6 +63,8 @@ class HeroListPanel(QWidget):
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.scroll=QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.body=QWidget()
@@ -128,6 +130,7 @@ class HeroListPanel(QWidget):
         self.render()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.refresh.setEnabled(ready)
         self.next.setEnabled(ready and not self.stale and self.page is not None and self.page.next_cursor is not None)
