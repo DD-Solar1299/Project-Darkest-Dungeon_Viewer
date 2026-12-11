@@ -112,6 +112,9 @@ class ReadPanel(QWidget):
         self.loc_box=QWidget()
         loc_layout=QVBoxLayout(self.loc_box)
         self.loc_list=None
+        self.loc_report=None
+        self.loc_message_key=None
+        self.loc_reload_required=False
         self.loc_epoch=0
         self.loc_request_epoch=-1
         self.loc_load=ActionButton()
@@ -264,6 +267,8 @@ class ReadPanel(QWidget):
         self.loc_target.setPlaceholderText(self.shell.ui("alpha.loc.target_language_id"))
         self.loc_result.setAccessibleName(self.shell.ui("alpha.loc.diagnostic_result"))
         self.render_sources()
+        self.render_loc_summary()
+        self.render_loc_result()
         self.update_buttons()
         self.update_record_favorite()
         self.search_status.translate_current()
@@ -411,6 +416,9 @@ class ReadPanel(QWidget):
     def invalidate_loc(self,*_):
         self.loc_epoch+=1
         self.loc_list=None
+        self.loc_report=None
+        self.loc_message_key=None
+        self.loc_reload_required=False
         self.loc_files.blockSignals(True)
         self.loc_files.clear()
         self.loc_files.blockSignals(False)
@@ -420,16 +428,46 @@ class ReadPanel(QWidget):
 
     def invalidate_loc_result(self,*_):
         self.loc_epoch+=1
+        self.loc_report=None
+        self.loc_message_key=None
         self.loc_result.clear()
         self.update_buttons()
 
     def loc_choice_changed(self,*_):
         self.invalidate_loc_result()
-        choice=self.loc_files.currentData()
-        if choice is not None:
-            self.loc_result.setPlainText(choice.file_ref.path+" | "+choice.status.value
-                +"\n"+self.shell.ui("alpha.loc.observed_languages")
-                +", ".join(choice.observed_languages))
+        self.render_loc_result()
+
+    def render_loc_summary(self):
+        ui=self.shell.ui
+        data=self.loc_list
+        if self.loc_reload_required:
+            self.loc_summary.setText("STALE — "+ui("alpha.loc.reload_files"))
+        elif data is not None:
+            self.loc_summary.setText(ui("alpha.loc.files_read_only")+" | "+ui("field.index_revision_value.4392014a").format(context_index_revision=data.index_revision)+" | "+ui("alpha.loc.file_count").format(count=len(data.items))
+                +(" | STALE" if data.stale else "")+(" | TRUNCATED" if data.truncated else "")
+                +(" | "+ui("alpha.loc.coverage_incomplete") if not data.coverage_complete else ""))
+
+    def render_loc_result(self):
+        ui=self.shell.ui
+        data=self.loc_report
+        if data is not None:
+            def value(n):return "—" if n is None else str(n)
+            lines=[ui("alpha.loc.not_approval"),data.file_ref.path,
+                ui("common.source_id")+f": {data.file_ref.source_id} | SHA256: {data.file_ref.fingerprint.digest} | "+ui("field.index_revision_value.4392014a").format(context_index_revision=data.index_revision),
+                f"{data.source_language} → {data.target_language} | {data.status}",
+                ui("alpha.loc.entries").format(source=value(data.source_entries),target=value(data.target_entries),compared=data.compared_unique_keys),
+                ui("alpha.loc.counts").format(missing=value(data.missing_occurrences),extra=value(data.extra_occurrences),issues=data.issue_count),
+                ui("alpha.loc.coverage_status").format(complete=data.source_coverage_complete,truncated=data.truncated)]
+            for issue in data.issues:
+                lines.append(f"{issue.severity} | {issue.code} | {issue.key or '—'} | {value(issue.source_count)}/{value(issue.target_count)}"
+                    +f" | {', '.join(issue.source_spans)} → {', '.join(issue.target_spans)}")
+            self.loc_result.setPlainText("\n".join(lines))
+        elif self.loc_message_key is not None:
+            self.loc_result.setPlainText(ui(self.loc_message_key))
+        else:
+            choice=self.loc_files.currentData()
+            if choice is not None:
+                self.loc_result.setPlainText(choice.file_ref.path+" | "+choice.status.value+"\n"+ui("alpha.loc.observed_languages")+", ".join(choice.observed_languages))
 
     def load_loc_files(self):
         row=self.selected_row()
@@ -464,30 +502,24 @@ class ReadPanel(QWidget):
             self.loc_files.clear()
             for choice in data.items:self.loc_files.addItem(choice.file_ref.path+" | "+choice.status.value,choice)
             self.loc_files.blockSignals(False)
-            self.loc_summary.setText(self.shell.ui("alpha.loc.files_read_only")+" | "+self.shell.ui("field.index_revision_value.4392014a").format(context_index_revision=data.index_revision)+f" | {len(data.items)}"
-                +(" | STALE" if data.stale else "")+(" | TRUNCATED" if data.truncated else "")
-                +(" | SOURCE COVERAGE INCOMPLETE" if not data.coverage_complete else ""))
+            self.loc_reload_required=False
+            self.render_loc_summary()
             self.loc_choice_changed()
         elif (isinstance(data,LocalizationIntegrity) and command.operation is ReadOperation.LOC_DIAGNOSE
             and data.file_ref==command.loc_file and self.loc_list is not None
             and data.source_language==command.loc_source_language.casefold() and data.target_language==command.loc_target_language.casefold()):
             if data.status=="STALE" or data.index_revision!=self.loc_list.index_revision:
                 self.invalidate_loc()
-                self.loc_summary.setText("STALE — "+self.shell.ui("alpha.loc.reload_files"))
+                self.loc_reload_required=True
+                self.render_loc_summary()
                 return
-            def value(n):return "—" if n is None else str(n)
-            lines=[self.shell.ui("alpha.loc.not_approval"),data.file_ref.path,
-                f"SourceID: {data.file_ref.source_id} | SHA256: {data.file_ref.fingerprint.digest} | revision {data.index_revision}",
-                f"{data.source_language} → {data.target_language} | {data.status}",
-                f"Entries: {value(data.source_entries)} / {value(data.target_entries)} | Compared: {data.compared_unique_keys}",
-                f"Missing: {value(data.missing_occurrences)} | Extra: {value(data.extra_occurrences)} | Issues: {data.issue_count}",
-                f"Source coverage complete: {data.source_coverage_complete} | Truncated: {data.truncated}"]
-            for issue in data.issues:
-                lines.append(f"{issue.severity} | {issue.code} | {issue.key or '—'} | {value(issue.source_count)}/{value(issue.target_count)}"
-                    +f" | {', '.join(issue.source_spans)} → {', '.join(issue.target_spans)}")
-            self.loc_result.setPlainText("\n".join(lines))
+            self.loc_report=data
+            self.loc_message_key=None
+            self.render_loc_result()
         else:
-            self.loc_result.setPlainText(result.errors[0].message_key if result.errors else result.status.value)
+            self.loc_report=None
+            self.loc_message_key=result.errors[0].message_key if result.errors else result.status.value
+            self.render_loc_result()
 
     def submit(self,command):
         if not self.bridge.accepting:

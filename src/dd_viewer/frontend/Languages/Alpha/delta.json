@@ -312,7 +312,12 @@
       "alpha.report.review_rejected": "Request rejected; exact slot files and explicit risk confirmation required.",
       "alpha.report.review_recorded": "Session review intent recorded; no files or selection changed.",
       "alpha.report.review_stale": "{count} stale review request(s) cleared; reconfirm.",
-      "alpha.report.trinket_set": "Trinket sets"
+      "alpha.report.trinket_set": "Trinket sets",
+      "alpha.loc.coverage_incomplete": "SOURCE COVERAGE INCOMPLETE",
+      "alpha.loc.entries": "Entries: {source} / {target} | Compared unique keys: {compared}",
+      "alpha.loc.counts": "Missing occurrences: {missing} | Extra occurrences: {extra} | Issues: {issues}",
+      "alpha.loc.coverage_status": "Source coverage complete: {complete} | Truncated: {truncated}",
+      "alpha.loc.file_count": "Files: {count}"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -624,7 +629,12 @@
       "alpha.report.review_rejected": "요청 거부. 정확한 슬롯 파일과 명시적 위험 확인 필요.",
       "alpha.report.review_recorded": "세션 검토 의도 기록. 파일이나 선택 변경 없음.",
       "alpha.report.review_stale": "오래된 검토 요청 {count}개 초기화. 재확인 필요.",
-      "alpha.report.trinket_set": "장신구 세트"
+      "alpha.report.trinket_set": "장신구 세트",
+      "alpha.loc.coverage_incomplete": "출처 조사 범위 불완전",
+      "alpha.loc.entries": "항목: {source} / {target} | 비교한 고유 키: {compared}",
+      "alpha.loc.counts": "누락 발생 수: {missing} | 추가 발생 수: {extra} | 문제: {issues}",
+      "alpha.loc.coverage_status": "출처 조사 범위 완료: {complete} | 잘림: {truncated}",
+      "alpha.loc.file_count": "파일: {count}"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -936,7 +946,12 @@
       "alpha.report.review_rejected": "要求拒否。正確なスロットファイルと明示的なリスク確認が必要。",
       "alpha.report.review_recorded": "セッションレビューの意図を記録。ファイルと選択に変更なし。",
       "alpha.report.review_stale": "古いレビュー要求 {count}件を消去。再確認が必要。",
-      "alpha.report.trinket_set": "トリンケットセット"
+      "alpha.report.trinket_set": "トリンケットセット",
+      "alpha.loc.coverage_incomplete": "ソース調査範囲不完全",
+      "alpha.loc.entries": "項目: {source} / {target} | 比較した一意キー: {compared}",
+      "alpha.loc.counts": "欠落出現数: {missing} | 追加出現数: {extra} | 問題: {issues}",
+      "alpha.loc.coverage_status": "ソース調査範囲完了: {complete} | 省略: {truncated}",
+      "alpha.loc.file_count": "ファイル: {count}"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -1248,7 +1263,12 @@
       "alpha.report.review_rejected": "请求拒绝；需要精确槽位文件与显式风险确认。",
       "alpha.report.review_recorded": "已记录会话审查意图；文件和选择未变化。",
       "alpha.report.review_stale": "已清除 {count} 个过时审查请求；重新确认。",
-      "alpha.report.trinket_set": "饰品套装"
+      "alpha.report.trinket_set": "饰品套装",
+      "alpha.loc.coverage_incomplete": "源覆盖范围不完整",
+      "alpha.loc.entries": "条目: {source} / {target} | 已比较的唯一键: {compared}",
+      "alpha.loc.counts": "缺失出现次数: {missing} | 额外出现次数: {extra} | 问题: {issues}",
+      "alpha.loc.coverage_status": "源覆盖完整: {complete} | 截断: {truncated}",
+      "alpha.loc.file_count": "文件: {count}"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -1560,7 +1580,12 @@
       "alpha.report.review_rejected": "請求遭拒；需要精確插槽檔案及明確風險確認。",
       "alpha.report.review_recorded": "工作階段審查意圖已記錄；檔案與選取未變更。",
       "alpha.report.review_stale": "已清除 {count} 個過時審查請求；重新確認。",
-      "alpha.report.trinket_set": "飾品套裝"
+      "alpha.report.trinket_set": "飾品套裝",
+      "alpha.loc.coverage_incomplete": "來源涵蓋範圍不完整",
+      "alpha.loc.entries": "項目: {source} / {target} | 已比較的唯一鍵: {compared}",
+      "alpha.loc.counts": "缺漏出現次數: {missing} | 額外出現次數: {extra} | 問題: {issues}",
+      "alpha.loc.coverage_status": "來源涵蓋完整: {complete} | 截斷: {truncated}",
+      "alpha.loc.file_count": "檔案: {count}"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -1872,7 +1897,12 @@
       "alpha.report.review_rejected": "Demande refusée ; fichiers d’emplacement exacts et confirmation explicite du risque nécessaires.",
       "alpha.report.review_recorded": "Intention d’examen de session enregistrée ; aucun fichier ni sélection modifié.",
       "alpha.report.review_stale": "{count} demandes d’examen périmées effacées ; reconfirmer.",
-      "alpha.report.trinket_set": "Ensembles de breloques"
+      "alpha.report.trinket_set": "Ensembles de breloques",
+      "alpha.loc.coverage_incomplete": "Couverture des sources incomplète",
+      "alpha.loc.entries": "Entrées : {source} / {target} | Clés uniques comparées : {compared}",
+      "alpha.loc.counts": "Occurrences manquantes : {missing} | Occurrences supplémentaires : {extra} | Problèmes : {issues}",
+      "alpha.loc.coverage_status": "Couverture des sources complète : {complete} | Tronqué : {truncated}",
+      "alpha.loc.file_count": "Fichiers : {count}"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -2184,7 +2214,12 @@
       "alpha.report.review_rejected": "Anfrage abgelehnt; exakte Slotdateien und ausdrückliche Risikobestätigung erforderlich.",
       "alpha.report.review_recorded": "Sitzungsprüfabsicht aufgezeichnet; keine Dateien oder Auswahl geändert.",
       "alpha.report.review_stale": "{count} veraltete Prüfanfragen gelöscht; erneut bestätigen.",
-      "alpha.report.trinket_set": "Schmuckstücksets"
+      "alpha.report.trinket_set": "Schmuckstücksets",
+      "alpha.loc.coverage_incomplete": "Quellenabdeckung unvollständig",
+      "alpha.loc.entries": "Einträge: {source} / {target} | Verglichene eindeutige Schlüssel: {compared}",
+      "alpha.loc.counts": "Fehlende Vorkommen: {missing} | Zusätzliche Vorkommen: {extra} | Probleme: {issues}",
+      "alpha.loc.coverage_status": "Quellenabdeckung vollständig: {complete} | Gekürzt: {truncated}",
+      "alpha.loc.file_count": "Dateien: {count}"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -2496,7 +2531,12 @@
       "alpha.report.review_rejected": "Solicitud rechazada; requiere archivos exactos de ranura y confirmación explícita del riesgo.",
       "alpha.report.review_recorded": "Intención de revisión de sesión registrada; sin cambios en archivos ni selección.",
       "alpha.report.review_stale": "{count} solicitudes obsoletas eliminadas; reconfirmar.",
-      "alpha.report.trinket_set": "Conjuntos de abalorios"
+      "alpha.report.trinket_set": "Conjuntos de abalorios",
+      "alpha.loc.coverage_incomplete": "Cobertura de origen incompleta",
+      "alpha.loc.entries": "Entradas: {source} / {target} | Claves únicas comparadas: {compared}",
+      "alpha.loc.counts": "Apariciones faltantes: {missing} | Apariciones adicionales: {extra} | Problemas: {issues}",
+      "alpha.loc.coverage_status": "Cobertura de origen completa: {complete} | Truncado: {truncated}",
+      "alpha.loc.file_count": "Archivos: {count}"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -2808,7 +2848,12 @@
       "alpha.report.review_rejected": "Richiesta respinta; necessari file di slot esatti e conferma esplicita del rischio.",
       "alpha.report.review_recorded": "Intento di revisione di sessione registrato; nessun file o selezione modificato.",
       "alpha.report.review_stale": "{count} richieste obsolete cancellate; riconfermare.",
-      "alpha.report.trinket_set": "Set di monili"
+      "alpha.report.trinket_set": "Set di monili",
+      "alpha.loc.coverage_incomplete": "Copertura delle fonti incompleta",
+      "alpha.loc.entries": "Voci: {source} / {target} | Chiavi univoche confrontate: {compared}",
+      "alpha.loc.counts": "Occorrenze mancanti: {missing} | Occorrenze aggiuntive: {extra} | Problemi: {issues}",
+      "alpha.loc.coverage_status": "Copertura delle fonti completa: {complete} | Troncato: {truncated}",
+      "alpha.loc.file_count": "File: {count}"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -3120,7 +3165,12 @@
       "alpha.report.review_rejected": "Запрос отклонён; нужны точные файлы слотов и явное подтверждение риска.",
       "alpha.report.review_recorded": "Намерение проверки сеанса записано; файлы и выбор не изменены.",
       "alpha.report.review_stale": "Устаревших запросов очищено: {count}; подтвердите снова.",
-      "alpha.report.trinket_set": "Наборы безделушек"
+      "alpha.report.trinket_set": "Наборы безделушек",
+      "alpha.loc.coverage_incomplete": "Неполный охват источников",
+      "alpha.loc.entries": "Записи: {source} / {target} | Сравнено уникальных ключей: {compared}",
+      "alpha.loc.counts": "Отсутствующие вхождения: {missing} | Дополнительные вхождения: {extra} | Проблемы: {issues}",
+      "alpha.loc.coverage_status": "Охват источников полный: {complete} | Усечено: {truncated}",
+      "alpha.loc.file_count": "Файлы: {count}"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -3432,7 +3482,12 @@
       "alpha.report.review_rejected": "Żądanie odrzucone; wymagane dokładne pliki slotu i jawne potwierdzenie ryzyka.",
       "alpha.report.review_recorded": "Intencja przeglądu sesji zapisana; bez zmian plików lub wyboru.",
       "alpha.report.review_stale": "Usunięto {count} nieaktualnych żądań; potwierdź ponownie.",
-      "alpha.report.trinket_set": "Zestawy błyskotek"
+      "alpha.report.trinket_set": "Zestawy błyskotek",
+      "alpha.loc.coverage_incomplete": "Niepełny zakres źródeł",
+      "alpha.loc.entries": "Wpisy: {source} / {target} | Porównane unikatowe klucze: {compared}",
+      "alpha.loc.counts": "Brakujące wystąpienia: {missing} | Dodatkowe wystąpienia: {extra} | Problemy: {issues}",
+      "alpha.loc.coverage_status": "Pełny zakres źródeł: {complete} | Obcięte: {truncated}",
+      "alpha.loc.file_count": "Pliki: {count}"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -3744,7 +3799,12 @@
       "alpha.report.review_rejected": "Požadavek odmítnut; nutné přesné soubory slotu a výslovné potvrzení rizika.",
       "alpha.report.review_recorded": "Záměr kontroly relace zaznamenán; soubory ani výběr se nezměnily.",
       "alpha.report.review_stale": "Vymazáno {count} zastaralých požadavků; potvrďte znovu.",
-      "alpha.report.trinket_set": "Sady cetek"
+      "alpha.report.trinket_set": "Sady cetek",
+      "alpha.loc.coverage_incomplete": "Neúplné pokrytí zdrojů",
+      "alpha.loc.entries": "Položky: {source} / {target} | Porovnané jedinečné klíče: {compared}",
+      "alpha.loc.counts": "Chybějící výskyty: {missing} | Nadbytečné výskyty: {extra} | Problémy: {issues}",
+      "alpha.loc.coverage_status": "Úplné pokrytí zdrojů: {complete} | Zkráceno: {truncated}",
+      "alpha.loc.file_count": "Soubory: {count}"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -4056,7 +4116,12 @@
       "alpha.report.review_rejected": "Solicitação rejeitada; arquivos exatos de slot e confirmação explícita do risco necessários.",
       "alpha.report.review_recorded": "Intenção de revisão da sessão registrada; nenhum arquivo ou seleção alterado.",
       "alpha.report.review_stale": "{count} solicitações obsoletas limpas; reconfirme.",
-      "alpha.report.trinket_set": "Conjuntos de berloques"
+      "alpha.report.trinket_set": "Conjuntos de berloques",
+      "alpha.loc.coverage_incomplete": "Cobertura das fontes incompleta",
+      "alpha.loc.entries": "Entradas: {source} / {target} | Chaves únicas comparadas: {compared}",
+      "alpha.loc.counts": "Ocorrências ausentes: {missing} | Ocorrências extras: {extra} | Problemas: {issues}",
+      "alpha.loc.coverage_status": "Cobertura das fontes completa: {complete} | Truncado: {truncated}",
+      "alpha.loc.file_count": "Arquivos: {count}"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -4368,7 +4433,12 @@
       "alpha.report.review_rejected": "요청 거부. 정확한 슬롯 파일과 명시적 위험 확인 필요.",
       "alpha.report.review_recorded": "세션 검토 의도 기록. 파일이나 선택 변경 없음.",
       "alpha.report.review_stale": "오래된 검토 요청 {count}개 초기화. 재확인 필요.",
-      "alpha.report.trinket_set": "장신구 세트"
+      "alpha.report.trinket_set": "장신구 세트",
+      "alpha.loc.coverage_incomplete": "출처 조사 범위 불완전",
+      "alpha.loc.entries": "항목: {source} / {target} | 비교한 고유 키: {compared}",
+      "alpha.loc.counts": "누락 발생 수: {missing} | 추가 발생 수: {extra} | 문제: {issues}",
+      "alpha.loc.coverage_status": "출처 조사 범위 완료: {complete} | 잘림: {truncated}",
+      "alpha.loc.file_count": "파일: {count}"
     }
   }
 }
