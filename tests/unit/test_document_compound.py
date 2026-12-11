@@ -27,7 +27,7 @@ def normalized(kind, path, content, entity, key):
     file = FileRef(path, source=SourceType.LOCAL_MOD, exists=True, source_id=source)
     report = normalize(parse_bytes(file, kind, content.encode("utf-8")))
     assert report.complete, report.diagnostics
-    c = next(c for c in report.candidates if c.key.entity_type == entity and c.key.data_id == key)
+    c = next(c for c in report.candidates if c.key.data_type == entity and c.key.data_id == key)
     ref = RecordRef(entity, uuid4(), key, SourceType.LOCAL_MOD, source, record_revision=2)
     return Result(ResultStatus.OK, RecordSnapshot(ref, parsed_data=c.parsed_data),
                   revision=RevisionContext(1, 7, 2), verification=Verification.UNVERIFIED)
