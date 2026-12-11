@@ -5,6 +5,8 @@ the verified chain, not independently rewritten. Hashes detect corruption,
 not malicious rewriting/rollback. No grants, tokens, absolute paths or OS lock.
 """
 import json
+import os
+import re
 from hashlib import sha256
 from uuid import UUID
 
@@ -69,8 +71,78 @@ class ExportJournal:
     def __init__(self, staging):
         self.s = staging
 
-    def scan(self):
+    def _stage_name(self,name):
+        match = re.fullmatch(r"publication-([0-9a-f-]{36})-([A-Z_]+)[.]json",name)
+        if match is None or match[2] not in set(_PHASES) | _TERMINAL:
+            raise ValueError("invalid unpublished export journal name")
+        _uuid(match[1])
+
+    def _read_evidence(self,path):
+        before = self.s._regular(path)
+        if not 0 <= before.st_size <= _LIMIT:
+            raise ValueError("export journal evidence size")
+        with path.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if (opened.st_dev,opened.st_ino,opened.st_size) != (before.st_dev,before.st_ino,before.st_size):
+                raise ValueError("export journal evidence changed")
+            raw = stream.read(_LIMIT+1)
+        after = self.s._regular(path)
+        if (len(raw) != before.st_size or
+                (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns) !=
+                (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)):
+            raise ValueError("export journal evidence changed")
+        return raw
+
+    def _stages(self):
+        pending = tuple(self.s._root.glob("publication-*.json.pending"))
+        if len(pending) > 1:
+            raise ValueError("multiple unpublished export journals")
+        for path in pending:
+            self._stage_name(path.name[:-8])
+            self.s._absent(path.with_name(path.name[:-8]))
+        return pending
+
+    def abandoned(self):
+        paths = tuple(self.s._root.glob("publication-*.json.abandoned-*"))
+        if len(paths) > _MAX_RECORDS:
+            raise ValueError("abandoned export journal capacity")
+        for path in paths:
+            name,checksum = path.name.rsplit(".abandoned-",1)
+            self._stage_name(name)
+            if sha256(self._read_evidence(path)).hexdigest() != checksum:
+                raise ValueError("abandoned export journal changed")
+        return paths
+
+    def recovery_evidence(self):
+        stages = self._stages()
+        if len(stages) != 1:
+            raise ValueError("no unique unpublished export journal")
+        _,count,chain = self.scan(allow_pending=True)
+        stage = stages[0]
+        raw = self._read_evidence(stage)
+        return (stage.name,len(raw),Fingerprint(sha256(raw).hexdigest()),count,chain)
+
+    def preserve_stage(self,preview,*,confirm):
+        if self.recovery_evidence() != preview or confirm(preview) is not True:
+            raise PermissionError("exact export journal confirmation required")
+        if self.recovery_evidence() != preview:
+            raise ValueError("export journal evidence changed")
+        if len(self.abandoned()) >= _MAX_RECORDS:
+            raise ValueError("abandoned export journal capacity")
+        stage = self.s._root / preview[0]
+        dest = stage.with_name(stage.name[:-8]+".abandoned-"+preview[2].digest)
+        self.s._absent(dest)
+        os.replace(stage,dest)
+        if sha256(self._read_evidence(dest)).hexdigest() != preview[2].digest:
+            raise ValueError("abandoned export journal changed")
+        self.scan()
+        return preview
+
+    def scan(self, *, allow_pending=False):
         self.s._guard()
+        if self._stages() and not allow_pending:
+            raise ValueError("unpublished export journal recovery required")
+        self.abandoned()
         rows = []
         for path in self.s._root.glob("publication-*.json"):
             if len(rows) >= _MAX_RECORDS:
@@ -182,9 +254,31 @@ class ExportJournal:
                    "operation_id": str(operation), "phase": phase, "details": details}
         raw = encode(payload)
         name = f"publication-{operation}-{phase}.json"
-        self.s._copy_bytes(self.s._root, name, raw)
-        self.s._read_stamp(self.s._root, OutputFileStamp(name,
-                          Fingerprint(sha256(raw).hexdigest()), len(raw)))
+        target = self.s._root / name
+        stage = target.with_name(name+".pending")
+        self.s._absent(target)
+        if len(self.abandoned()) >= _MAX_RECORDS:
+            raise ValueError("abandoned export journal capacity")
+        split = max(1,len(raw)//2)
+        with stage.open("xb") as stream:
+            if stream.write(raw[:split]) != split:
+                raise OSError("short export journal write")
+            stream.flush()
+            self.s._journal_checkpoint("journal:partial:"+phase)
+            if stream.write(raw[split:]) != len(raw)-split:
+                raise OSError("short export journal write")
+            stream.flush()
+            os.fsync(stream.fileno())
+        if self._read_evidence(stage) != raw:
+            raise ValueError("export journal stage changed")
+        self.s._journal_checkpoint("journal:staged:"+phase)
+        if self._read_evidence(stage) != raw:
+            raise ValueError("export journal stage changed")
+        self.s._absent(target)
+        os.replace(stage,target)
+        self.s._journal_checkpoint("journal:published:"+phase)
+        if self._read_evidence(target) != raw:
+            raise ValueError("export journal publication changed")
         observed, _, _ = self.scan()
         if observed[-1][-1] != payload:
             raise ValueError("journal append readback changed")

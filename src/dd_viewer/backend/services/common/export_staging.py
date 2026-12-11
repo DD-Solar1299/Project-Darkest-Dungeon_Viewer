@@ -77,7 +77,7 @@ class IsolatedExportStaging:
         return (self._root, self._identity, self.destination, self._initial_prior)
 
     @classmethod
-    def _attach_recovery_fixture(cls, locator):
+    def _attach_recovery_fixture(cls, locator, *, allow_pending_journal=False):
         """Trusted parent handoff after the original writer has exited.
 
         No session or authority restored, no ordinary staging/publication.
@@ -101,8 +101,33 @@ class IsolatedExportStaging:
         self._recovery_only = True
         self._publication = FixturePublication(self)
         self._guard()
-        self._publication.reload()
+        if allow_pending_journal:
+            self._publication.journal.recovery_evidence()
+        else:
+            self._publication.reload()
         return self
+
+    def _journal_checkpoint(self, point):
+        """Synthetic interruption hook, never a product grant."""
+        pass
+
+    def inspect_journal_recovery_fixture(self):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            return self._publication.journal.recovery_evidence()
+        finally:
+            self._lock.release()
+
+    def reconcile_journal_fixture(self, preview, *, confirm):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            result = self._publication.journal.preserve_stage(preview,confirm=confirm)
+            self._publication.reload()
+            return result
+        finally:
+            self._lock.release()
 
     def inspect_recovery_fixture(self):
         if not self._lock.acquire(blocking=False):

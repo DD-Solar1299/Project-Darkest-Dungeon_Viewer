@@ -469,3 +469,45 @@ def test_recovery_confirmation_cannot_ignore_changed_backup(scenario):
             reopened.reconcile_publication_fixture(confirm=change)
         assert not (staging._root / staging.destination.folder).exists()
         assert tuple(staging._root.glob("displaced-*"))
+
+
+@pytest.mark.parametrize("phase,action",[
+    ("PREPARING","CONFIRMED"), ("PREPARED","ABORT_OLD_INTACT"),
+    ("OLD_RETAINED","RESTORE_OLD"), ("CONFIRMED","CONFIRM_NEW")])
+def test_unpublished_export_journal_explicit_recovery(scenario,phase,action):
+    staging, first, result, proposal, approval = _replacement(scenario)
+    locator = staging._fixture_locator()
+    def interrupt(point):
+        if point == "journal:partial:"+phase:
+            raise OSError("torn export journal")
+    staging._journal_checkpoint = interrupt
+    with pytest.raises(OSError,match="torn export journal"):
+        staging.publish_package_fixture(result,proposal,approval=approval,confirm=lambda *_:True)
+    stage = next(staging._root.glob("publication-*.json.pending"))
+    assert not stage.with_name(stage.name[:-8]).exists()
+    with pytest.raises(ValueError,match="unpublished"):
+        staging.retained_publication_receipts()
+    with IsolatedExportStaging._attach_recovery_fixture(locator,allow_pending_journal=True) as reopened:
+        evidence = reopened.inspect_journal_recovery_fixture()
+        with pytest.raises(PermissionError):
+            reopened.reconcile_journal_fixture(evidence,confirm=lambda _:False)
+        def mutate(_):
+            stage.write_bytes(b"changed")
+            return True
+        with pytest.raises(ValueError,match="changed"):
+            reopened.reconcile_journal_fixture(evidence,confirm=mutate)
+        evidence = reopened.inspect_journal_recovery_fixture()
+        reopened.reconcile_journal_fixture(evidence,confirm=lambda _:True)
+        assert reopened.inspect_recovery_fixture()[0] == action
+        if action != "CONFIRMED":
+            assert reopened.reconcile_publication_fixture(confirm=lambda _:True) == (
+                "CONFIRMED" if action=="CONFIRM_NEW" else "ABORTED")
+        receipts = reopened.retained_publication_receipts()
+        assert receipts[0] == first
+        assert len(receipts) == (2 if action=="CONFIRM_NEW" else 1)
+    with IsolatedExportStaging._attach_recovery_fixture(locator) as again:
+        assert again.prior_observation().files == (result.candidate.expected if action=="CONFIRM_NEW" else first.files)
+        abandoned = next(again._root.glob("publication-*.abandoned-*"))
+        abandoned.write_bytes(b"corrupt")
+        with pytest.raises(ValueError,match="abandoned"):
+            again.retained_publication_receipts()
