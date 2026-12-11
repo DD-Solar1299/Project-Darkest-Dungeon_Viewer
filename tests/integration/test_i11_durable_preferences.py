@@ -117,3 +117,113 @@ def test_codec_rejects_wrong_owner_schema_and_authority():
         decode_preferences("settings", json.dumps(value).encode())
     with pytest.raises(ValueError):
         decode_preferences("settings", raw + b" ")
+
+def _crash_preferences(pipe, point):
+    import os
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        pipe.send(store._fixture_locator())
+        pipe.close()
+        prior = store.settings()
+        def crash(label):
+            if label == point:
+                os._exit(79)
+        store.replace_fixture("settings", prior, replace(prior, revision=1, theme="light"),
+                              checkpoint=crash)
+        os._exit(80)
+
+
+@pytest.mark.parametrize("point", ["preferences:after_stage", "preferences:after_backup",
+                                   "preferences:before_replace", "preferences:after_replace"])
+def test_actual_process_restart_and_exact_recovery(point):
+    import multiprocessing as mp
+    import shutil
+    ctx = mp.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_crash_preferences, args=(child, point))
+    locator = None
+    proc.start()
+    child.close()
+    try:
+        assert parent.poll(30)
+        locator = parent.recv()
+        proc.join(30)
+        assert proc.exitcode == 79
+        committed = point.endswith("after_replace")
+        with IsolatedPreferencesStorage._attach_fixture(locator) as reopened:
+            obs = reopened.inspect_recovery_fixture("settings")
+            assert obs[0] == ("CONFIRM_NEW" if committed else "ABORT_OLD_INTACT")
+            with pytest.raises(PermissionError):
+                reopened.reconcile_fixture("settings", confirm=lambda _: False)
+            receipt = reopened.reconcile_fixture("settings", confirm=lambda _: True)
+            assert receipt.state == ("COMMITTED" if committed else "ABORTED")
+            assert reopened.settings().revision == int(committed)
+            assert reopened.favorites().revision == 0
+        with IsolatedPreferencesStorage._attach_fixture(locator) as again:
+            assert again.retained_receipts_fixture("settings") == (receipt,)
+            prior = again.settings()
+            again.replace_settings(prior, replace(prior, revision=prior.revision+1, theme="system"))
+            assert again.settings().revision == int(committed)+1
+    finally:
+        parent.close()
+        if proc.is_alive():
+            proc.kill()
+            proc.join(5)
+        proc.close()
+        if locator is not None:
+            shutil.rmtree(locator[0])
+
+
+@pytest.mark.parametrize("point", ["recovery:after_intent", "recovery:after_retain"])
+def test_interrupted_abort_can_resume(point):
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store.settings()
+        def fail(label):
+            if label == "preferences:after_backup":
+                raise OSError("interrupted save")
+        with pytest.raises(OSError):
+            store.replace_fixture("settings", prior, replace(prior, revision=1, theme="light"), checkpoint=fail)
+        def interrupt(label):
+            if label == point:
+                raise OSError("interrupted recovery")
+        with pytest.raises(OSError):
+            store.reconcile_fixture("settings", confirm=lambda _: True, checkpoint=interrupt)
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as again:
+            assert again.reconcile_fixture("settings", confirm=lambda _: True).state == "ABORTED"
+            assert again.settings() == prior
+            assert len(tuple(again._root.glob("settings-aborted-*.json"))) == 2
+
+
+@pytest.mark.parametrize("mode", ["journal", "backup", "current"])
+def test_validly_encoded_but_wrong_evidence_is_not_recovered(mode):
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store.settings()
+        store.replace_settings(prior, replace(prior, revision=1, theme="light"))
+        if mode == "journal":
+            next(store._root.glob("settings-journal-*-PREPARING.json")).unlink()
+        elif mode == "backup":
+            (store._root / "settings-backup-0.json").write_bytes(
+                encode_preferences("settings", replace(prior, theme="system")))
+        else:
+            (store._root / "settings.json").write_bytes(
+                encode_preferences("settings", replace(prior, revision=1, theme="system")))
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as again:
+            with pytest.raises(ValueError):
+                again.inspect_recovery_fixture("settings")
+            assert again.favorites().revision == 0
+
+
+def test_recovery_confirmation_cannot_ignore_changed_stage():
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store.settings()
+        def fail(label):
+            if label == "preferences:after_stage":
+                raise OSError("interrupted save")
+        with pytest.raises(OSError):
+            store.replace_fixture("settings", prior, replace(prior, revision=1, theme="light"), checkpoint=fail)
+        def mutate(_):
+            next(store._root.glob("settings-*.tmp")).write_bytes(
+                encode_preferences("settings", replace(prior, revision=1, theme="system")))
+            return True
+        with pytest.raises(ValueError):
+            store.reconcile_fixture("settings", confirm=mutate)
+        assert decode_preferences("settings", (store._root / "settings.json").read_bytes()) == prior

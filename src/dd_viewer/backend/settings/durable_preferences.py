@@ -5,13 +5,14 @@ envelope. No external paths or production bootstrap, no cross-process lock,
 no implicit initialization, no uncertain retry. History and comic payloads
 remain session-only; clearing history must not leave a hidden durable backup.
 """
-from hashlib import sha256
 import os
 from pathlib import Path
 import stat
 from tempfile import TemporaryDirectory, gettempdir
 from threading import Lock
-from uuid import uuid4
+from uuid import UUID, uuid4
+from dd_viewer.shared.models.identity import Fingerprint
+from dd_viewer.backend.settings.preferences_journal import PreferenceJournal, PreferenceReceipt, digest
 
 from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
 from dd_viewer.backend.settings.preferences_codec import (
@@ -37,8 +38,7 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
         self._identity = (st.st_dev, st.st_ino)
         self._init_local()
         try:
-            values = {"settings": defaults, "favorites": FavoriteSnapshot(),
-                      "build_library": BuildLibrary(), "registered_relations": RegisteredRelationLibrary()}
+            values = self._initial_values()
             for kind, value in values.items():
                 raw = encode_preferences(kind, value)
                 self._write(self._current(kind), raw)
@@ -132,26 +132,77 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
         if self._read(path) != raw:
             raise ValueError("preference readback mismatch")
 
-    def _observed(self, kind, *, allowed=None, backup_pending=None):
-        current = self._current(kind)
-        temps = tuple(self._root.glob(f"{kind}-*.tmp"))
-        if temps != (() if allowed is None else (allowed,)):
-            raise ValueError("preference recovery required")
-        raw = self._read(current)
+    def _initial_values(self):
+        return {"settings": self.defaults, "favorites": FavoriteSnapshot(),
+                "build_library": BuildLibrary(), "registered_relations": RegisteredRelationLibrary()}
+
+    def _journal(self, kind):
+        self._current(kind)
+        return PreferenceJournal(self, kind, digest(encode_preferences(kind, self._initial_values()[kind])))
+
+    def _optional(self, path):
+        try:
+            return self._read(path)
+        except FileNotFoundError:
+            return None
+
+    def _exact(self, kind, raw, revision, expected):
+        if raw is None or digest(raw) != expected:
+            raise ValueError("preference evidence mismatch")
         value = decode_preferences(kind, raw)
-        if value.revision > _MAX_GENERATIONS:
-            raise ValueError("preference generation limit")
-        backups = {p.name for p in self._root.glob(f"{kind}-backup-*.json")}
-        expected = {f"{kind}-backup-{i}.json" for i in range(value.revision)}
-        if backup_pending is not None:
-            expected.add(backup_pending.name)
-        if backups != expected:
-            raise ValueError("preference backup lineage changed")
-        for i in range(value.revision):
-            backup = decode_preferences(kind, self._read(self._root / f"{kind}-backup-{i}.json"))
-            if backup.revision != i:
-                raise ValueError("preference backup revision changed")
-        return value, raw
+        if value.revision != revision:
+            raise ValueError("preference evidence revision changed")
+        return value
+
+    def _paths(self, kind, row):
+        op, rev = row["operation"], row["revision"]
+        return tuple(self._root / name for name in (
+            f"{kind}-{op}.tmp", f"{kind}-backup-{rev}.json",
+            f"{kind}-aborted-{op}-stage.json", f"{kind}-aborted-{op}-backup.json"))
+
+    def _audit(self, kind):
+        journal = self._journal(kind)
+        groups, count, chain, revision, expected = journal.scan()
+        known = {self._current(kind).name}
+        pending = None
+        receipts = []
+        for group in groups:
+            row = group[-1]
+            phase = row["phase"]
+            stage, backup, aborted_stage, aborted_backup = self._paths(kind, row)
+            known.update(journal.name(r) for r in group)
+            rev = row["revision"]
+            if phase == "COMMITTED":
+                known.add(backup.name)
+                self._exact(kind, self._read(backup), rev, row["old"])
+                receipts.append(PreferenceReceipt(kind, UUID(row["operation"]), rev + 1,
+                                                  Fingerprint(row["new"]), phase))
+            elif phase == "ABORTED":
+                # Aborted bytes stay separate from the reusable revision slot.
+                for path, n, checksum in ((aborted_stage, rev+1, row["new"]),
+                                           (aborted_backup, rev, row["old"])):
+                    raw = self._optional(path)
+                    if raw is not None:
+                        known.add(path.name)
+                        self._exact(kind, raw, n, checksum)
+                receipts.append(PreferenceReceipt(kind, UUID(row["operation"]), rev,
+                                                  Fingerprint(row["old"]), phase))
+            else:
+                pending = row
+                known.update(p.name for p in (stage, backup, aborted_stage, aborted_backup))
+        for path in self._root.glob(f"{kind}-*"):
+            if path.name not in known:
+                raise ValueError("unattributed preference artifact")
+        raw = self._read(self._current(kind))
+        if pending is None:
+            self._exact(kind, raw, revision, expected)
+        return pending, raw, tuple(receipts), chain
+
+    def _observed(self, kind):
+        pending, raw, _, _ = self._audit(kind)
+        if pending is not None:
+            raise ValueError("preference recovery required")
+        return decode_preferences(kind, raw), raw
 
     def _load(self, kind):
         if not self._gate.acquire(blocking=False):
@@ -171,27 +222,118 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
             if updated.revision != prior.revision + 1 or updated.revision > _MAX_GENERATIONS:
                 raise ValueError("exact next revision required")
             proposed = encode_preferences(kind, updated)
-            temp = self._root / f"{kind}-{uuid4()}.tmp"
-            backup = self._root / f"{kind}-backup-{prior.revision}.json"
-            self._write(temp, proposed)
+            journal = self._journal(kind)
+            journal.reserve()
+            op, old, new = uuid4(), digest(raw), digest(proposed)
+            row = journal.append(op, "PREPARING", prior.revision, old, new)
+            stage, backup, _, _ = self._paths(kind, row)
+            self._write(stage, proposed)
             checkpoint("preferences:after_stage")
-            if self._observed(kind, allowed=temp) != (prior, raw):
-                raise ValueError("preference context changed")
+            if self._read(self._current(kind)) != raw or self._read(stage) != proposed:
+                raise ValueError("preference stage context changed")
             self._write(backup, raw)
             checkpoint("preferences:after_backup")
-            if (self._observed(kind, allowed=temp, backup_pending=backup) != (prior, raw)
-                    or self._read(backup) != raw or self._read(temp) != proposed):
+            if (self._read(self._current(kind)) != raw or self._read(backup) != raw
+                    or self._read(stage) != proposed):
                 raise ValueError("preference publication context changed")
-            # Keep the stage as an uncertainty marker until readback completes.
-            marker = self._root / f"{kind}-{uuid4()}.tmp"
-            self._write(marker, proposed)
-            os.replace(temp, self._current(kind))
+            journal.append(op, "PREPARED", prior.revision, old, new)
+            checkpoint("preferences:before_replace")
+            if self._inspect(kind)[0] != "ABORT_OLD_INTACT":
+                raise ValueError("preference switch context changed")
+            os.replace(stage, self._current(kind))
             checkpoint("preferences:after_replace")
-            if self._observed(kind, allowed=marker) != (updated, proposed):
+            if self._inspect(kind)[0] != "CONFIRM_NEW":
                 raise ValueError("preference publication mismatch")
-            marker.unlink()
+            receipt = journal.append(op, "COMMITTED", prior.revision, old, new)
             if self._observed(kind) != (updated, proposed):
                 raise ValueError("preference final readback mismatch")
+        finally:
+            self._gate.release()
+
+    def _inspect(self, kind):
+        row, raw, receipts, chain = self._audit(kind)
+        if row is None:
+            return ("CURRENT", None, Fingerprint(digest(raw)))
+        phase, rev = row["phase"], row["revision"]
+        paths = self._paths(kind, row)
+        evidence = tuple(self._optional(path) for path in paths)
+        for data, n, checksum in zip(evidence, (rev+1,rev,rev+1,rev),
+                                     (row["new"],row["old"],row["new"],row["old"])):
+            if data is not None:
+                self._exact(kind, data, n, checksum)
+        stage, backup, saved_stage, saved_backup = evidence
+        if ((stage is not None and saved_stage is not None)
+                or (backup is not None and saved_backup is not None)
+                or (phase != "ABORT_INTENT" and (saved_stage is not None or saved_backup is not None))):
+            raise ValueError("ambiguous preference recovery evidence")
+        current = digest(raw)
+        action = "RECOVERY_REQUIRED"
+        if current == row["old"]:
+            self._exact(kind, raw, rev, row["old"])
+            if (phase == "PREPARING" or phase == "ABORT_INTENT"
+                    or (phase == "PREPARED" and stage is not None and backup is not None)):
+                action = "ABORT_OLD_INTACT"
+        elif current == row["new"] and phase == "PREPARED" and stage is None and backup is not None:
+            self._exact(kind, raw, rev+1, row["new"])
+            action = "CONFIRM_NEW"
+        binding = digest(repr((chain, action, current,
+                               tuple(digest(x) if x is not None else None for x in evidence))).encode("ascii"))
+        return action, UUID(row["operation"]), Fingerprint(binding)
+
+    def inspect_recovery_fixture(self, kind):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return self._inspect(kind)
+        finally:
+            self._gate.release()
+
+    def reconcile_fixture(self, kind, *, confirm, checkpoint=lambda _: None):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            observation = self._inspect(kind)
+            action, op, _ = observation
+            if action not in ("ABORT_OLD_INTACT", "CONFIRM_NEW"):
+                raise ValueError("no exact preference recovery available")
+            if confirm(observation) is not True:
+                raise PermissionError("explicit preference recovery confirmation required")
+            if self._inspect(kind) != observation:
+                raise ValueError("preference recovery evidence changed")
+            journal = self._journal(kind)
+            row = journal.scan()[0][-1][-1]
+            rev, old, new = row["revision"], row["old"], row["new"]
+            if action == "ABORT_OLD_INTACT":
+                if row["phase"] != "ABORT_INTENT":
+                    journal.append(op, "ABORT_INTENT", rev, old, new)
+                checkpoint("recovery:after_intent")
+                stage, backup, saved_stage, saved_backup = self._paths(kind, row)
+                for source, dest, n, checksum in ((stage,saved_stage,rev+1,new),
+                                                     (backup,saved_backup,rev,old)):
+                    data = self._optional(source)
+                    if data is not None:
+                        self._exact(kind, data, n, checksum)
+                        if self._optional(dest) is not None:
+                            raise ValueError("ambiguous retained preference evidence")
+                        os.rename(source, dest)
+                        self._exact(kind, self._read(dest), n, checksum)
+                        checkpoint("recovery:after_retain")
+                if self._inspect(kind)[0] != action:
+                    raise ValueError("preference abort evidence changed")
+                terminal = "ABORTED"
+            else:
+                terminal = "COMMITTED"
+            journal.append(op, terminal, rev, old, new)
+            self._observed(kind)
+            return self._audit(kind)[2][-1]
+        finally:
+            self._gate.release()
+
+    def retained_receipts_fixture(self, kind):
+        if not self._gate.acquire(blocking=False):
+            raise ValueError("preference fixture busy")
+        try:
+            return self._audit(kind)[2]
         finally:
             self._gate.release()
 
