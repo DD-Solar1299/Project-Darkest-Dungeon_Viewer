@@ -1,5 +1,6 @@
 """P02 static read-only Codex; no filesystem, parser, generated lore or edit actions."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem,QStackedWidget
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
@@ -336,7 +337,7 @@ class HeroCodexPanel(QWidget):
         entry=selected.data(Qt.ItemDataRole.UserRole) if selected is not None else None
         self.related_open.setEnabled(related_ready and entry is not None and entry.ref is not None)
         self.related_close.setEnabled(self.task_id is None and not self.related_detail.isHidden())
-        self.note.setText(self.shell.ui("label.read_only_candidates_are_not_verified_dialogue_story_associations")+(" | "+("".join(self.shell.ui(k) for k in self.message) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""))
+        present_status_badge(self.note,self.shell.ui("label.read_only_candidates_are_not_verified_dialogue_story_associations")+(" | "+("".join(self.shell.ui(k) for k in self.message) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""),state=DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.snapshot is not None else None)
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
