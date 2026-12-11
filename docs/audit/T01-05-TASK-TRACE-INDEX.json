@@ -2501,7 +2501,7 @@
       "status": "LINKED",
       "source_line": 43,
       "original_doc_refs": "[원문1](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 125,
       "primary": "A13",
@@ -2515,7 +2515,105 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "41cc68f5db4c81c9a3cacb5a56eca69a",
+            "title": "SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| COM-X09 | Workspace/Validation/Export 공통 경계 | 원본 불변, 명시 승인 없는 덮어쓰기 금지, 필수 오류 출력 차단 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 92,
+              "symbol": "approve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/validation/policy.py",
+              "line": 9,
+              "symbol": "evaluate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_foundation.py",
+              "line": 21,
+              "symbol": "test_copy_preserves_exact_origin_and_immutable_bytes"
+            }
+          ],
+          "remaining": "Exact approval and mandatory UNKNOWN physical gate blocks writes/export, real native integration pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "COM-X10",
@@ -12798,7 +12896,7 @@
       "status": "LINKED",
       "source_line": 441,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 523,
       "primary": "A13",
@@ -12812,14 +12910,82 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 295,
+              "symbol": "execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            }
+          ],
+          "remaining": "External Drop/type inspection product path absent from inspected scope; registered source copying and archive evidence only.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-002",
       "status": "LINKED",
       "source_line": 442,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 524,
       "primary": "A13",
@@ -12833,14 +12999,82 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 295,
+              "symbol": "execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            }
+          ],
+          "remaining": "External Drop/type inspection product path absent from inspected scope; registered source copying and archive evidence only.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-003",
       "status": "LINKED",
       "source_line": 443,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 525,
       "primary": "A13",
@@ -12854,14 +13088,98 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 102,
+              "symbol": "test_archive_evidence_retained_when_atomic_group_fails"
+            }
+          ],
+          "remaining": "Archive attestation contract only; actual User Custom archive creation blocked.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-004",
       "status": "LINKED",
       "source_line": 444,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 526,
       "primary": "A13",
@@ -12875,14 +13193,82 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 40,
+              "symbol": "plan_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            }
+          ],
+          "remaining": "Registered source volatile copy; actual external archived source to disk workspace blocked.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-005",
       "status": "LINKED",
       "source_line": 445,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 527,
       "primary": "A13",
@@ -12896,14 +13282,76 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+              "line": 65,
+              "symbol": "offer"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 295,
+              "symbol": "execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 88,
+              "symbol": "test_workspace_copy_panel_with_real_worker"
+            }
+          ],
+          "remaining": "Registered copy auto-open foundation, external Import navigation not demonstrated.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-006",
       "status": "LINKED",
       "source_line": 446,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 528,
       "primary": "A13",
@@ -12917,14 +13365,70 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 295,
+              "symbol": "execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Volatile draft list refresh only, external archive registration/search index/Viewer refresh not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "IMP-007",
       "status": "LINKED",
       "source_line": 447,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 529,
       "primary": "A13",
@@ -12938,7 +13442,75 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": null,
+            "related_excerpt": [
+              "- IMP-001\\~005: 파일/폴더를 Main Content에 Drop하면 유형/내용 검사 → User Custom으로 원본 보관 복사 → Workspace Copy로 편집 복사 → 해당 편집 Viewer로 자동 이동.",
+              "- IMP-006: Import 후 검색 Index 및 Viewer 갱신.",
+              "- IMP-007: 동일 경로/파일 충돌 시 기존 파일 유지·새 파일 Skip·사용자 알림(기존 기본 정책 유지)."
+            ]
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 40,
+              "symbol": "plan_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 42,
+              "symbol": "test_existing_path_collision_atomic_skip_and_independent_success"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            }
+          ],
+          "remaining": "Conflict skip and original unchanged for registered copy; actual external Import path pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 84,
+            "head": "4b757ef262b12278e1365470244a80af89593169",
+            "run": 48692450058,
+            "ci": 225,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "K-01",
@@ -21883,7 +22455,7 @@
       "status": "LINKED",
       "source_line": 631,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 713,
       "primary": "A13",
@@ -21897,7 +22469,33 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| P-23 | Workspace 변경 시 기존 파일 유지/이동/취소 선택 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Workspace path keep/move/cancel and verified migration not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "P-24",
@@ -31516,7 +32114,7 @@
       "status": "LINKED",
       "source_line": 788,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 870,
       "primary": "A11",
@@ -31530,14 +32128,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-01 | Workspace 경로는 CFG-02 단일 설정 참조, 기본 프로그램 폴더 Workspace/. 이 화면에서 경로 확인 및 경로 설정 이동 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/workspace_page.py",
+              "line": 79,
+              "symbol": "show_route"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_live_ui.py",
+              "line": 50,
+              "symbol": "test_appshell_live_workspace_navigation_and_dirty_close"
+            }
+          ],
+          "remaining": "Workspace route exists; actual CFG02 path/default/open settings not verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-02",
       "status": "LINKED",
       "source_line": 789,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 871,
       "primary": "A13",
@@ -31550,14 +32188,112 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-02 | 원본은 읽기 전용. 모든 편집은 작업 복사본 또는 Workspace 신규 데이터에서만 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/draft.py",
+              "line": 11,
+              "symbol": "copy_origin"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 92,
+              "symbol": "approve"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_foundation.py",
+              "line": 21,
+              "symbol": "test_copy_preserves_exact_origin_and_immutable_bytes"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            }
+          ],
+          "remaining": "Exact origin and volatile draft edits; actual filesystem mutation remains blocked.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-03",
       "status": "LINKED",
       "source_line": 790,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 872,
       "primary": "A13",
@@ -31570,14 +32306,89 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-03 | 프로젝트별 독립 작업 디렉터리 및 고유 ID, 원본 출처/ID/파일 상대경로 연결 보존 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/draft.py",
+              "line": 11,
+              "symbol": "copy_origin"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_foundation.py",
+              "line": 21,
+              "symbol": "test_copy_preserves_exact_origin_and_immutable_bytes"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            }
+          ],
+          "remaining": "Independent logical IDs and exact origins; actual physical project directory/registry persistence pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-04",
       "status": "LINKED",
       "source_line": 791,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 873,
       "primary": "A13",
@@ -31590,14 +32401,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-04 | 기존 복사본 발견 시 기존 열기/별도 작업 복사본 생성/취소. 묵시적 덮어쓰기 금지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 40,
+              "symbol": "plan_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 42,
+              "symbol": "test_existing_path_collision_atomic_skip_and_independent_success"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_copy_ui.py",
+              "line": 28,
+              "symbol": "test_copy_project_list_and_conflict"
+            }
+          ],
+          "remaining": "Conflict skip and independent copy, full existing-open/new/cancel choice not proven.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-05",
       "status": "LINKED",
       "source_line": 792,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 874,
       "primary": "A11",
@@ -31611,14 +32474,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-05 | 자동 저장 활성 기본. 기본 주기 5분, 선택 1/3/5/10/15분 및 비활성 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 27,
+              "symbol": "test_autosave_interval_and_no_registry_effect"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 70,
+              "symbol": "test_recovery_tick_and_no_registry"
+            }
+          ],
+          "remaining": "Virtual clock recovery only; actual scheduler/UI/persistent draft pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-06",
       "status": "LINKED",
       "source_line": 793,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 875,
       "primary": "A13",
@@ -31631,14 +32563,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-06 | 자동 저장 대상은 변경된 작업 데이터의 별도 복구 초안. 명시적 저장본 및 Export 결과에 덮어쓰지 않음 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 27,
+              "symbol": "test_autosave_interval_and_no_registry_effect"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 70,
+              "symbol": "test_recovery_tick_and_no_registry"
+            }
+          ],
+          "remaining": "Virtual clock recovery only; actual scheduler/UI/persistent draft pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-07",
       "status": "LINKED",
       "source_line": 794,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 876,
       "primary": "A13",
@@ -31651,14 +32652,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-07 | 자동 저장과 수동 저장 구분 표시. 복구 초안 존재만으로 저장 필요 상태 해제 금지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 27,
+              "symbol": "test_autosave_interval_and_no_registry_effect"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 70,
+              "symbol": "test_recovery_tick_and_no_registry"
+            }
+          ],
+          "remaining": "Virtual clock recovery only; actual scheduler/UI/persistent draft pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-08",
       "status": "LINKED",
       "source_line": 795,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 877,
       "primary": "A13",
@@ -31671,14 +32741,95 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-08 | 수동 저장은 검증 후 작업본에 반영, 성공한 경우에만 해당 변경의 dirty 상태 해제 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 311,
+              "symbol": "rebase_after_commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 238,
+              "symbol": "test_frozen_generation_rebase_preserves_later_edits"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            }
+          ],
+          "remaining": "Synthetic commit and generation rebase; real product save blocked.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-09",
       "status": "LINKED",
       "source_line": 796,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 878,
       "primary": "A13",
@@ -31691,14 +32842,106 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-09 | 저장 실패 시 미저장 변경 유지, 재시도/경로 확인 안내, 마지막 정상 저장본 보호 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 79,
+              "symbol": "test_precommit_failure_preserves_current_and_orphan"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 138,
+              "symbol": "test_pointer_switch_uncertain_blocks_normal_access_and_replay"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            }
+          ],
+          "remaining": "Memory transaction failure preservation; native safe staging, failure handling and production wiring pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-10",
       "status": "LINKED",
       "source_line": 797,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 879,
       "primary": "A13",
@@ -31711,14 +32954,106 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-10 | 작업 파일 저장 전 임시 파일/검증/안전 교체. 여러 파일 작업 중 실패 시 복구 가능한 상태 보존 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 79,
+              "symbol": "test_precommit_failure_preserves_current_and_orphan"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 138,
+              "symbol": "test_pointer_switch_uncertain_blocks_normal_access_and_replay"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            }
+          ],
+          "remaining": "Memory transaction failure preservation; native safe staging, failure handling and production wiring pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-11",
       "status": "LINKED",
       "source_line": 798,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 880,
       "primary": "A13",
@@ -31731,14 +33066,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-11 | 저장 중 동시 쓰기 충돌 차단, 프로젝트 단위 작업 잠금. 다른 프로젝트 읽기 및 독립 작업 허용 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 107,
+              "symbol": "acquire_reader"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 200,
+              "symbol": "test_parallel_independent_workspace_and_single_writer_reader"
+            }
+          ],
+          "remaining": "Memory independent project/reader behavior; native candidate coarse lease and real product concurrency pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-12",
       "status": "LINKED",
       "source_line": 799,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 881,
       "primary": "A13",
@@ -31751,14 +33155,89 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-12 | 비정상 종료 후 복구 초안 감지, 복구/기존 저장본 열기/나중에 선택. 묵시적 덮어쓰기 금지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 164,
+              "symbol": "preview_restore"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 200,
+              "symbol": "reconcile"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 137,
+              "symbol": "test_reconcile_uncertain_requires_exact_evidence_and_is_idempotent"
+            }
+          ],
+          "remaining": "Memory reconciliation; actual restart recovery choices and UI pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-13",
       "status": "LINKED",
       "source_line": 800,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 882,
       "primary": "A13",
@@ -31771,14 +33250,78 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-13 | 복구 초안 삭제는 명시적 확인. 정상 저장 성공 시 해당 변경을 포함하는 오래된 초안만 안전 정리 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 103,
+              "symbol": "delete_recovery"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 92,
+              "symbol": "_cleanup_frozen"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 57,
+              "symbol": "test_explicit_commit_cleans_only_exact_frozen_and_retains_newer"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 73,
+              "symbol": "test_explicit_recovery_delete_and_dirty_restore_protection"
+            }
+          ],
+          "remaining": "Explicit confirmation and exact cleanup; actual disk deletion not enabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-14",
       "status": "LINKED",
       "source_line": 801,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 883,
       "primary": "A13",
@@ -31791,14 +33334,78 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-14 | 자동 백업 기본 활성, 성공적인 명시 저장 전 이전 정상본 보존 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 145,
+              "symbol": "_retain_backups"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 92,
+              "symbol": "test_backup_retention_protects_readers_manual_and_recovery_references"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 125,
+              "symbol": "test_backup_failed_commit_preserves_prior_references"
+            }
+          ],
+          "remaining": "Memory retention/last good; actual durable backup, full 5/10/20/default UI and crash verification pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-15",
       "status": "LINKED",
       "source_line": 802,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 884,
       "primary": "A11",
@@ -31812,14 +33419,78 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-15 | 자동 백업 프로젝트별 최근 10개 기본, 5/10/20 선택. 정상 저장본 및 사용자가 별도 보관한 백업 제외 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 145,
+              "symbol": "_retain_backups"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 92,
+              "symbol": "test_backup_retention_protects_readers_manual_and_recovery_references"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 125,
+              "symbol": "test_backup_failed_commit_preserves_prior_references"
+            }
+          ],
+          "remaining": "Memory retention/last good; actual durable backup, full 5/10/20/default UI and crash verification pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-16",
       "status": "LINKED",
       "source_line": 803,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 885,
       "primary": "A13",
@@ -31832,14 +33503,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-16 | 백업 복원 전 현재 작업본 보호, 미저장 변경 확인. 복원 결과를 새 작업 상태로 표시 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 164,
+              "symbol": "preview_restore"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 73,
+              "symbol": "test_explicit_recovery_delete_and_dirty_restore_protection"
+            }
+          ],
+          "remaining": "Restore preview and dirty protection; actual restore execution not enabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-17",
       "status": "LINKED",
       "source_line": 804,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 886,
       "primary": "A13",
@@ -31852,14 +33575,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-17 | 원본 변경 감지 시 알림 및 비교 제공, 작업본 자동 덮어쓰기/자동 재병합 금지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/origin_state.py",
+              "line": 14,
+              "symbol": "observe_origin"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 163,
+              "symbol": "test_origin_observation_never_rebinds_or_changes_copy"
+            }
+          ],
+          "remaining": "Changed/missing/unknown origin observation; UI compare and editing/save without origin need acceptance.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-18",
       "status": "LINKED",
       "source_line": 805,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 887,
       "primary": "A13",
@@ -31872,14 +33635,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-18 | 원본 사라져도 작업본 유지. 원본 연결 누락 표시, 가능한 편집/저장 유지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/origin_state.py",
+              "line": 14,
+              "symbol": "observe_origin"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 163,
+              "symbol": "test_origin_observation_never_rebinds_or_changes_copy"
+            }
+          ],
+          "remaining": "Changed/missing/unknown origin observation; UI compare and editing/save without origin need acceptance.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-19",
       "status": "LINKED",
       "source_line": 806,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 888,
       "primary": "A13",
@@ -31892,14 +33695,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-19 | 프로젝트 변경·닫기 시 미저장 변경 저장/폐기/취소, 일반 Viewer 이동은 미저장 상태 보존 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/workspace_project_panel.py",
+              "line": 141,
+              "symbol": "request"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/shell.py",
+              "line": 621,
+              "symbol": "AppShell.closeEvent"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_switch.py",
+              "line": 9,
+              "symbol": "test_switch_requires_exact_discard_and_preserves_destination"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_live_ui.py",
+              "line": 50,
+              "symbol": "test_appshell_live_workspace_navigation_and_dirty_close"
+            }
+          ],
+          "remaining": "Exact discard and normal navigation preservation; real save choice not enabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-20",
       "status": "LINKED",
       "source_line": 807,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 889,
       "primary": "P01",
@@ -31914,14 +33769,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-20 | 프로그램 종료는 T-11 준수. 저장/Export 실패 시 종료 중단, 안전한 취소만 허용 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/shell.py",
+              "line": 621,
+              "symbol": "AppShell.closeEvent"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_live_ui.py",
+              "line": 50,
+              "symbol": "test_appshell_live_workspace_navigation_and_dirty_close"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t03_common_flow.py",
+              "line": 209,
+              "symbol": "test_minimize_and_busy_close_keep_worker_then_safe_finish"
+            }
+          ],
+          "remaining": "Dirty/busy close prevention; actual failed save/export and safe cancel pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-21",
       "status": "LINKED",
       "source_line": 808,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 890,
       "primary": "A13",
@@ -31934,14 +33835,40 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-21 | Workspace 삭제는 프로젝트 이름/대상/영향 확인 후 해당 작업 데이터만 처리. 원본 및 Export 결과는 삭제하지 않음 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Logical project deletion, confirmation and original/export protection not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-22",
       "status": "LINKED",
       "source_line": 809,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 891,
       "primary": "A13",
@@ -31954,14 +33881,40 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-22 | Workspace 경로 변경 시 P-23 유지/이동/취소. 이동은 대상 권한·용량·충돌 검증 및 복사 검증 후 전환, 실패 시 기존 경로 유지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Workspace path keep/move/cancel and verified migration not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-23",
       "status": "LINKED",
       "source_line": 810,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 892,
       "primary": "A17",
@@ -31975,14 +33928,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-23 | Workspace 저장 및 모드 Export는 독립. 최초 성공 Export만 완료 집계, 후속 수정/실패/결과 삭제에도 완료 상태 유지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/validation/policy.py",
+              "line": 9,
+              "symbol": "evaluate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Save/export gating only; persistent first successful export count and lifecycle not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-24",
       "status": "LINKED",
       "source_line": 811,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 893,
       "primary": "A17",
@@ -31996,14 +34001,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-24 | Export 대상은 명시적으로 저장 및 검증된 작업 상태. 미저장 변경이 있으면 저장 후 진행/취소 선택 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/validation/policy.py",
+              "line": 9,
+              "symbol": "evaluate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 157,
+              "symbol": "attempt_commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 73,
+              "symbol": "test_real_validator_is_commit_callback_and_refuses_unknown_physical_gate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Frozen mandatory validation and blocked export; actual saved-state export and dirty prompt pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-25",
       "status": "LINKED",
       "source_line": 812,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 894,
       "primary": "A13",
@@ -32016,14 +34073,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-25 | Workspace 오류는 해당 작업만 제한, 홈/설정/다른 정상 데이터 조회 유지 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "MemoryTransactionStore.commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 200,
+              "symbol": "test_parallel_independent_workspace_and_single_writer_reader"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_live_ui.py",
+              "line": 50,
+              "symbol": "test_appshell_live_workspace_navigation_and_dirty_close"
+            }
+          ],
+          "remaining": "Independent workspace and navigation related; all failure isolation paths not directly demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "W-26",
       "status": "LINKED",
       "source_line": 813,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 895,
       "primary": "A11",
@@ -32037,14 +34140,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| W-26 | 설정 적용/초기화는 사용자 작업본·백업·Export 결과 삭제를 유발하지 않음. 경로 기본값 변경은 P-23/26 준수 |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/settings.py",
+              "line": 57,
+              "symbol": "reset"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_preferences.py",
+              "line": 61,
+              "symbol": "test_setting_preview_validation_apply_stale_and_reset"
+            }
+          ],
+          "remaining": "Session settings reset only; real project/backup/export preservation not directly demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [],
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "WRITE-001",
       "status": "LINKED",
       "source_line": 814,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 896,
       "primary": "A13",
@@ -32057,7 +34200,105 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T04",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| WRITE-001 | 편집 대상 | 원본 복사 → Workspace 변경값 별도 저장 | User Changes |",
+            "related_excerpt": null
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06-09 / TV-W01–16, existing target_plan and tv_ref preserved",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/draft.py",
+              "line": 11,
+              "symbol": "copy_origin"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 92,
+              "symbol": "approve"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_foundation.py",
+              "line": 21,
+              "symbol": "test_copy_preserves_exact_origin_and_immutable_bytes"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            }
+          ],
+          "remaining": "Exact origin and volatile draft edits; actual filesystem mutation remains blocked.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "candidates": [
+          {
+            "pr": 66,
+            "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+            "run": 48687185585,
+            "ci": 217,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 86,
+            "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+            "run": 48737722770,
+            "ci": 320,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          },
+          {
+            "pr": 87,
+            "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+            "run": 48739012047,
+            "ci": 323,
+            "base": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+            "status": "DRAFT_UNMERGED",
+            "workflow_conclusion": "success",
+            "workflow_checkout": "NOT_INDEPENDENTLY_VERIFIED",
+            "note": "Related candidate only, no individual AC pass"
+          }
+        ],
+        "historical_fields_preserved": true
+      }
     }
   ],
   "audit_20261211": {
@@ -32088,5 +34329,39 @@
     "source_exact_table_rows": 260,
     "ac_exact_rows": 274,
     "limitations": "Related refs are not per-ID proof. No direct evidence means not found in reviewed scope, not proven absent. Original document version observed, individual approval revision not confirmed. Product tests NOT_RUN. No code/approval/gate changes."
+  },
+  "audit_t04_20261211": {
+    "scope": "36 active T04 / 31 formal",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 26,
+      "RELATED_ONLY": 7,
+      "NO_DIRECT_EVIDENCE": 3
+    },
+    "source_exact_table_rows": 29,
+    "ac_exact_rows": 36,
+    "candidates": {
+      "66": {
+        "head": "5286f04fae7f6996c80ef8edd406ea58184e22af",
+        "run": 48687185585,
+        "ci": 217
+      },
+      "84": {
+        "head": "4b757ef262b12278e1365470244a80af89593169",
+        "run": 48692450058,
+        "ci": 225
+      },
+      "86": {
+        "head": "e1458f8dc919c022104f896d55b600bc85ba4ac9",
+        "run": 48737722770,
+        "ci": 320
+      },
+      "87": {
+        "head": "7d2cc9b652f199d9a8e2d61ac57b9649e43b6ef9",
+        "run": 48739012047,
+        "ci": 323
+      }
+    },
+    "limitations": "Individual revision, exact CI checkout and per-test execution not independently verified; A01 DEFERRED/RISK-WRITE OPEN, actual product write/delete/export and acceptance blocked. No code, approval, gate changes."
   }
 }
