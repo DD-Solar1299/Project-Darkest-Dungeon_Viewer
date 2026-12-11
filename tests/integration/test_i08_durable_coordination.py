@@ -38,10 +38,12 @@ def _child(locator, mode, ready, release, journal, snapshot, uid):
         with NativeFixtureCoordinator._attach_fixture(locator) as coord:
             if mode == "read":
                 with coord.reader(uid) as lease:
-                    assert coord.read(lease).ref.workspace_id == uid
+                    before = coord.read(lease)
+                    assert before.ref.workspace_id == uid
                     ready.set()
                     if not release.wait(20):
                         raise RuntimeError("reader timeout")
+                    assert coord.read(lease) == before
             else:
                 def checkpoint(point):
                     if point == "stage:after_replace":
@@ -79,7 +81,7 @@ def _finish(proc, release, expected):
         proc.close()
 
 
-def test_shared_reader_blocks_writer_and_recovery_until_release():
+def test_shared_reader_pins_old_revision_while_writer_publishes():
     with NativeFixtureCoordinator() as coord:
         j, snap = prepared()
         first = coord.publish_fixture(j, snap)
@@ -90,15 +92,18 @@ def test_shared_reader_blocks_writer_and_recovery_until_release():
             with coord.reader(uid) as lease:
                 assert coord.read(lease) == snap
             new, n = prepared(first.committed)
-            with pytest.raises(PathSafetyError, match="coordination_busy"):
-                coord.publish_fixture(new, n)
-            with pytest.raises(PathSafetyError, match="coordination_busy"):
-                coord.reconcile_fixture(j.plan.transaction_id, confirm=lambda _: True)
-            with pytest.raises(PathSafetyError, match="coordination_busy"):
-                coord.preserve_fixture_temporary(j.plan.transaction_id, confirm=lambda *_: True)
+            def checkpoint(point):
+                if point == "pointer:after_replace":
+                    # Child must read the old revision even before the new
+                    # transaction's journal and receipt are finalized.
+                    release.set()
+                    child.join(20)
+                    assert child.exitcode == 0
+            assert coord.publish_fixture(new, n, checkpoint=checkpoint).saved
+            with coord.reader(uid) as latest:
+                assert coord.read(latest) == n
         finally:
             _finish(child, release, 0)
-        assert coord.publish_fixture(new, n).saved
 
 
 def test_exclusive_writer_blocks_other_writer_reader_and_inspection():

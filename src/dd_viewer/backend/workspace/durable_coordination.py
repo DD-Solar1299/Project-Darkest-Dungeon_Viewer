@@ -1,12 +1,12 @@
 """I08 native coordination integration on isolated Windows NTFS fixtures only.
 
 Reuses PR66's exact held-handle LockFileEx primitive and PR86's disk protocol.
-Coarse shared-reader/exclusive-writer gate for cooperating fixture processes:
-a live reader blocks writers, including recovery. Not a production path,
+Cooperating fixture processes: a short shared catalog gate selects an exact
+committed revision; a long-lived shared snapshot lock permits later publication. Not a production path,
 durable root registry, authorization mechanism, or proof of safe mutations.
 No runtime wiring or cleanup of transaction history.
 """
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock, get_ident
@@ -19,6 +19,8 @@ from dd_viewer.backend.workspace.windows_path_guard import (
 from dd_viewer.shared.models.transaction import ReaderLease, JournalState
 from dd_viewer.shared.models.workspace import WorkspaceRef
 from dd_viewer.shared.models.identity import require_uuid
+from dd_viewer.backend.workspace.durable_retention import RetentionCheckpoint
+from dd_viewer.shared.models.recovery import BackupPolicy
 
 _ANCHOR = "coordination.bin"
 _CONFIRMED = (JournalState.COMMITTED, JournalState.INDEX_PENDING, JournalState.COMPLETED)
@@ -36,11 +38,13 @@ class NativeFixtureCoordinator:
         self._disk = IsolatedDiskStaging()
         self._coord = TemporaryDirectory(prefix="dd-i08-lock-")
         try:
-            root = Path(self._coord.name)
+            root = Path(self._coord.name).resolve(strict=True)
             with (root / _ANCHOR).open("xb") as stream:
                 stream.write(b"\x00")
             self._root = observe_root(str(root))
-            self._protected = (observe_root(str(self._disk._root)),)
+            self._protected = (observe_root(str(self._disk._root.resolve(strict=True))),)
+            self._retention = RetentionCheckpoint(root, self._disk)
+            self._retention.initialize()
             with guard_existing(self._root, _ANCHOR, protected=self._protected) as held:
                 self._expected = held.observation
             self._init_local()
@@ -68,10 +72,11 @@ class NativeFixtureCoordinator:
         result._root, result._protected, result._expected = root, protected, expected
         result._init_local()
         if (not Path(root.path).name.startswith("dd-i08-lock-")
-                or protected != (observe_root(str(result._disk._root)),)
+                or protected != (observe_root(str(result._disk._root.resolve(strict=True))),)
                 or expected.root != root or expected.protected != protected
                 or expected.relative != _ANCHOR):
             raise ValueError("fixture coordination identity mismatch")
+        result._retention = RetentionCheckpoint(Path(root.path), result._disk)
         # Actual held-handle identity is revalidated on every operation.
         return result
 
@@ -94,18 +99,63 @@ class NativeFixtureCoordinator:
             self._gate.release()
 
     @contextmanager
-    def _access(self, *, exclusive):
+    def _local_access(self):
         if not self._gate.acquire(blocking=False):
             raise RuntimeError("local fixture operation busy")
         try:
             if self._closed:
                 raise RuntimeError("fixture closed")
-            with hold_coordination(self._root, _ANCHOR, protected=self._protected,
-                                   expected=self._expected, exclusive=exclusive):
-                self._disk._guard()
-                yield
+            yield
         finally:
             self._gate.release()
+
+    @contextmanager
+    def _native(self, *, exclusive):
+        with hold_coordination(self._root, _ANCHOR, protected=self._protected,
+                               expected=self._expected, exclusive=exclusive):
+            self._disk._guard()
+            self._retention.verify_prior()
+            yield
+
+    @contextmanager
+    def _access(self, *, exclusive):
+        with self._local_access():
+            with self._native(exclusive=exclusive):
+                yield
+
+    @contextmanager
+    def _revision_lock(self, pointer, *, exclusive):
+        relative = self._disk._path("snapshot", pointer.transaction_id).name
+        root = self._protected[0]
+        protected = (self._root,)
+        with guard_existing(root, relative, protected=protected) as held:
+            expected = held.observation
+        with hold_coordination(root, relative, protected=protected,
+                               expected=expected, exclusive=exclusive):
+            yield
+
+    def checkpoint_retention(self, policy=BackupPolicy()):
+        """Explicit stable checkpoint, not physical backup copying or GC."""
+        from dd_viewer.backend.workspace.windows_path_guard import PathSafetyError
+        with self._access(exclusive=True):
+            current, _, _ = self._disk._observed_current()
+            rows = self._disk._journals()
+            leased = set()
+            for row in rows:
+                if row.state not in _CONFIRMED:
+                    continue
+                try:
+                    with self._revision_lock(row.plan.proposed, exclusive=True):
+                        pass
+                except PathSafetyError as exc:
+                    if exc.reason != "coordination_busy":
+                        raise
+                    leased.add(row.plan.proposed.ref.revision)
+            return self._retention.capture(current, rows, policy, leased)
+
+    def verify_retention(self):
+        with self._access(exclusive=False):
+            return self._retention.status()
 
     def publish_fixture(self, prepared, snapshot, *, checkpoint=lambda _: None):
         # Under the native lock PR86 rechecks exact prior pointer, entire
@@ -148,27 +198,31 @@ class NativeFixtureCoordinator:
 
     @contextmanager
     def reader(self, workspace_id, *, ref=None):
-        """Bind a live local token to exact persisted pointer and native lock.
+        """Pin an exact immutable snapshot before releasing the catalog gate.
 
-        Multiple cooperating processes may acquire shared locks. For this
-        conservative candidate, writers wait by retrying explicitly after
-        all readers release; no hidden wait or retry. Production policy for
-        concurrent immutable readers is not changed by this fixture.
+        A different cooperating process may publish another revision while
+        this snapshot is held. Acquisition remains serialized against writes;
+        read() never follows the current pointer or scans mutable journal rows.
+        A single coordinator instance still serializes its own operations.
         """
-        with self._access(exclusive=False):
-            pointer = self._verified_pointer(workspace_id, ref)
-            lease = ReaderLease(uuid4(), pointer)
-            self._active = (lease, get_ident())
+        with self._local_access(), ExitStack() as pins:
+            with self._native(exclusive=False):
+                pointer = self._verified_pointer(workspace_id, ref)
+                pins.enter_context(self._revision_lock(pointer, exclusive=False))
+                evidence = self._disk._previous_evidence(pointer)
+                lease = ReaderLease(uuid4(), pointer)
+            self._active = (lease, get_ident(), evidence)
             try:
                 yield lease
             finally:
                 self._active = None
 
     def read(self, lease):
-        if not isinstance(lease, ReaderLease) or self._active != (lease, get_ident()):
+        active = self._active
+        if (not isinstance(lease, ReaderLease) or active is None
+                or active[:2] != (lease, get_ident())):
             raise PermissionError("inactive or foreign reader lease")
-        pointer = self._verified_pointer(lease.pointer.ref.workspace_id, lease.pointer.ref)
-        if pointer != lease.pointer:
-            raise ValueError("leased revision changed")
-        snapshot, _, _ = self._disk._previous_evidence(pointer)
-        return snapshot
+        evidence = self._disk._previous_evidence(lease.pointer)
+        if evidence != active[2]:
+            raise ValueError("leased revision evidence changed")
+        return evidence[0]
