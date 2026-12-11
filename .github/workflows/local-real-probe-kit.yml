@@ -2,7 +2,7 @@ name: DD Viewer local real-data probe kit
 on:
   push:
     branches: [docs/env-cross-platform]
-    paths: ['.github/workflows/local-real-probe-kit.yml']
+    paths: ['.github/workflows/local-real-probe-kit.yml', 'scripts/local_real_export_probe.py']
 permissions:
   contents: read
 jobs:
@@ -36,7 +36,7 @@ jobs:
           for name in ('pyproject.toml','requirements.txt','requirements-windows.lock'):
               shutil.copyfile(name,kit/name)
           hashes={p.relative_to(kit).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(kit.rglob('*')) if p.is_file()}
-          (kit/'CODE-MANIFEST.json').write_text(json.dumps({'base':'81e21c07e6b7ed2a9e4f441281ff7e138d186443','i09':'911d158e82045cb67a882b707f604e0606b2e946','files':hashes},sort_keys=True),encoding='utf-8')
+          (kit/'CODE-MANIFEST.json').write_text(json.dumps({'base':'81e21c07e6b7ed2a9e4f441281ff7e138d186443','i09':'911d158e82045cb67a882b707f604e0606b2e946','probe_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':hashes},sort_keys=True),encoding='utf-8')
           PY
       - uses: actions/upload-artifact@v4
         with:
