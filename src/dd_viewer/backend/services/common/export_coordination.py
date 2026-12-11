@@ -40,7 +40,17 @@ class NativeExportCoordinator:
         if (type(staging) is not IsolatedExportStaging
                 or staging._temporary is None or staging._recovery_only):
             raise TypeError("owned export fixture required")
-        staging._guard()
+        if not staging._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            staging._guard()
+            if getattr(staging, "_native_coordination_claimed", False):
+                raise ValueError("fixture coordination already owned")
+            # One provisioning per owned raw fixture. Do not recreate anchors
+            # or silently fall back if native provisioning fails.
+            staging._native_coordination_claimed = True
+        finally:
+            staging._lock.release()
         self._staging = staging
         self._locator = staging._fixture_locator()
         self._coord = TemporaryDirectory(prefix="dd-i09-lock-")
@@ -118,6 +128,9 @@ class NativeExportCoordinator:
                 raise PermissionError("recovery attachment cannot publish")
             with self._native(exclusive=name in _EXCLUSIVE):
                 if self._staging is not None:
+                    # Refresh cached pending/receipt state after another
+                    # cooperating process has performed recovery.
+                    self._staging._publication.reload()
                     return getattr(self._staging, name)(*args, **kwargs)
                 with IsolatedExportStaging._attach_recovery_fixture(self._locator) as attached:
                     return getattr(attached, name)(*args, **kwargs)

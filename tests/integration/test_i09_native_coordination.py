@@ -150,6 +150,8 @@ def test_two_recovery_processes_cannot_restore_same_destination(scenario, crash)
                 assert reopened.reconcile_publication_fixture(confirm=lambda _: True) == "ABORTED"
             assert reopened.retained_publication_receipts() == (first,)
             assert reopened.prior_observation().files == first.files
+        assert coord.prior_observation().files == first.files
+        assert coord.retained_publication_receipts() == (first,)
 
 
 def test_shared_reader_allows_lookup_but_blocks_publication(scenario):
@@ -188,3 +190,10 @@ def test_replaced_anchor_rejected_before_recovery(scenario):
         finally:
             anchor.unlink()
             old.rename(anchor)
+
+def test_second_owner_cannot_provision_independent_lock(scenario):
+    staging, _, _ = _package_preview(scenario)
+    with NativeExportCoordinator(staging) as coord:
+        with pytest.raises(ValueError, match="already owned"):
+            NativeExportCoordinator(staging)
+        assert coord.inspect_recovery_fixture()[0] == "IDLE"
