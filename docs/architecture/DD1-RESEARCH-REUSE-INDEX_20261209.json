@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r19",
+  "version": "2026-12-12-r20",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -1613,5 +1613,168 @@
       "Same FX technique as 2973837331; no new engine semantics claimed",
       "Rights and full Rev4 not certified"
     ]
+  },
+  "jelloskeleton_related_technique_triage": {
+    "status": "TARGETED_STATIC_SUPPLEMENT_AND_PUBLIC_CANDIDATES",
+    "source_profile": "https://steamcommunity.com/profiles/76561198268657749/myworkshopfiles/?appid=262060",
+    "coverage": "55 entries reported by profile, first page 9 entries accessible; additional targeted public source lookups, not full census. Coauthorship and code credit distinguished.",
+    "verified_existing": {
+      "workshop_id": "2955427995",
+      "name": "The Hedgeknight",
+      "source_sha256": "ff5f0f22bbadd55cdc370408980cfbb75f0b3cebefeb7decafbedf410b477244",
+      "reused_inventory_manifest_match": true,
+      "raw_member_matches": 6,
+      "tooltip_buffs": 59,
+      "stat_type_counts": {
+        "upgrade_discount": 39,
+        "quirk_tag_evolution_duration": 20
+      },
+      "english_locale_occurrence_matches": 59,
+      "unique_locale_keys": 43,
+      "zero_width_occurrences": 23,
+      "unique_zero_width_keys": 19,
+      "example": [
+        {
+          "path": "heroes/hedgeknight/hedgeknight.info.darkest",
+          "line": 119,
+          "sha256": "047c20630b8c128a83ce4ea05ec57fc5bbd3ae536133b0f813657c4c2edbc20b"
+        },
+        {
+          "path": "effects/hedgeknight.effects.darkest",
+          "lines": [
+            8,
+            20
+          ],
+          "sha256": "0fb0af8a7d1941f983cd28ffee66243f513a410c5629f967e0ed334982720398"
+        },
+        {
+          "path": "shared/buffs/hedgeknight_tt.buffs.json",
+          "pointer": "/buffs/1",
+          "stat_type": "quirk_tag_evolution_duration",
+          "stat_sub_type": "hedgeknight_splitman_tt3",
+          "amount": 5,
+          "sha256": "f8b8020d6f3e93b4ef350da6461ed10ef0d3fe33faa23a8360ba37c569db37cf"
+        },
+        {
+          "path": "shared/buffs/hedgeknight.buffs.json",
+          "pointer": "/buffs/20",
+          "stat_type": "combat_stat_add",
+          "stat_sub_type": "crit_chance",
+          "amount": 0.05,
+          "rule_type": "target_hpbelow",
+          "rule_float": 0.4,
+          "has_description": false,
+          "sha256": "fed6dbb6b71f9c2202eca5429d2102ea6e0d466e32ee598f9c3557059bdcfcdd"
+        },
+        {
+          "path": "localization/hedgeknight_english.string_table.xml",
+          "line": 104,
+          "key": "buff_stat_tooltip_quirk_tag_evolution_duration_hedgeknight_splitman_tt3",
+          "sha256": "27148282ad7d043657b65771d625ffe36d3f0fff6b36862ef284138bdaf87b91"
+        },
+        {
+          "path": "colours/hedgeknight.colours.darkest",
+          "line": 1,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "sha256": "186d3be8c1308b5a8688f5874d5d0003b32f3dc6677d7524227763d16d6e89d0"
+        }
+      ],
+      "interpretation": "Display-oriented stat reuse and localization linkage candidate; not proof of no gameplay effect. Missing roundswing buff remains unresolved. Not asserted novel relative to all GR research. Runtime NOT_RUN."
+    },
+    "candidates": [
+      {
+        "priority": "A",
+        "ids": [
+          "3435624844"
+        ],
+        "topic": "Lord of Flies: conditional quest/after-boss enemy unlock and existing parent LOF refs",
+        "credit": "Stingu listing; Chogex code, JelloSkeleton additional code/art/sound"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "3409701879"
+        ],
+        "topic": "Aesthete: stress skill silence, cross-class Bird condition, transfer Mark/Blight and custom tooltip",
+        "credit": "Vintage code, JelloSkeleton artwork/sound"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "3045881665"
+        ],
+        "topic": "Trophy Hunter: kill counter 0..3, sprite feedback, skill consumption/reset, custom move and cross-class bark",
+        "credit": "Vintage lead, coauthors including JelloSkeleton"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "2984123915",
+          "3020888476",
+          "3020881770"
+        ],
+        "topic": "Dreamer manual boss target choice, campaign-limited camping encounter, standalone roaming and remover",
+        "credit": "Dreamer and roaming coauthorship; remover related, not attributed to JelloSkeleton; remover description access failed"
+      },
+      {
+        "priority": "A",
+        "ids": [
+          "2998367658",
+          "3001906175",
+          "3001886690"
+        ],
+        "topic": "Exanimate forced custom affliction, hit-only riposte, Death roaming independent and safe uninstall transition",
+        "credit": "Vintage code/coauthor; Death remover Vintage"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3208766507",
+          "3565405787"
+        ],
+        "topic": "Swine Scavenger loot addon and damage backfire; merged version comparison optional",
+        "credit": "Zotlan code, JelloSkeleton art; all-in-one description unavailable"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3416185615"
+        ],
+        "topic": "Wusheng class-selected curio and combat reward; five camp skills UI limitation",
+        "credit": "Neogulyi code, JelloSkeleton SFX"
+      },
+      {
+        "priority": "B",
+        "ids": [
+          "3636094667"
+        ],
+        "topic": "Marchioness trinket support for SI/Vermintide",
+        "credit": "Void Slime/Zot coding, JelloSkeleton sound"
+      },
+      {
+        "priority": "C",
+        "ids": [
+          "3531639558",
+          "3531634639"
+        ],
+        "topic": "Ruin/Courtyard Sentinels regional variants and loot, lower incremental value"
+      },
+      {
+        "priority": "HOLD",
+        "ids": [
+          "3440294120"
+        ],
+        "topic": "Aesthete BR port cross-engine differences; BM04 hold retained"
+      }
+    ],
+    "candidate_status": "PUBLIC_DESCRIPTION_ONLY; raw ZIPs not present in accessible local runtime; no actual delta or new engine rule certified",
+    "rights": "B&B-derived RESEARCH_ONLY; all other assets review independently; use internal analysis only pending clearance",
+    "product_adoption": "NOT_ADOPTED",
+    "next": "Request only high priority related archives; existing BM01-12 and stage1 9/11 plus two Arduous Codex handoffs unchanged"
   }
 }
