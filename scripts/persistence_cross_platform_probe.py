@@ -198,7 +198,10 @@ def verify_workspace(root,e):
             receipt=decode_metadata(disk._path("receipt",snap.transaction_id).read_bytes(),CommitReceipt)
             assert receipt.saved and receipt.committed==journal.plan.proposed
             assert receipt.committed.manifest_fingerprint==snap.fingerprint
-            assert disk.inspect(snap.transaction_id) is S.INDEX_PENDING
+            if snap.transaction_id==current.transaction_id:
+                assert disk.inspect(snap.transaction_id) is S.INDEX_PENDING
+            else:
+                assert disk._previous_evidence(receipt.committed)==(snap,journal,receipt)
             f=next(f for f in snap.files if str(f.file_id)==e["file_id"])
             assert f.origin is not None and str(f.origin.source_ref.source_id)==e["source_id"]
             assert str(f.origin.source_ref.root_ref)==e["root_ref"] and f.origin.source_ref.source_revision==e["source_revision"]
