@@ -242,7 +242,7 @@ class NativeFixtureCoordinator:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self._disk._audit_retention(rows,current,uid)
         else:
-            self._disk._audit_retention((),None,None)
+            self._retention._audit_empty_catalog()
         ledger = tuple((p.name,sha256(self._disk._artifact_bytes(p)).hexdigest())
                        for p in self._disk._inventory())
         return (kind,self._aux_stamp(stage,self._aux_limit(kind)),

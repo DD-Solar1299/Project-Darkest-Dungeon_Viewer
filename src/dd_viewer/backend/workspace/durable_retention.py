@@ -128,6 +128,13 @@ class RetentionCheckpoint:
         return [self._row(path) for path in self.disk._inventory()
                 if path.name != "current.json"]
 
+    def _audit_empty_catalog(self):
+        # Preserve the established empty-catalog error classification while
+        # permitting only explicitly preserved, digest-verified metadata.
+        if any(not p.name.startswith("abandoned-write-") for p in self.disk._inventory()):
+            raise ValueError("unattributed fixture artifacts")
+        self.disk._audit_retention((),None,None)
+
     def status(self):
         prior = self.verify_prior()
         current, _, _ = self.disk._observed_current()
@@ -136,7 +143,7 @@ class RetentionCheckpoint:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self.disk._audit_retention(rows, current, uid)
         else:
-            self.disk._audit_retention((),None,None)
+            self._audit_empty_catalog()
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         return "CURRENT" if prior[1:3] == [pointer, self._inventory()] else "APPENDED"
 
@@ -152,7 +159,7 @@ class RetentionCheckpoint:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self.disk._audit_retention(rows, current, uid)
         else:
-            self.disk._audit_retention((),None,None)
+            self._audit_empty_catalog()
         committed = {row.plan.proposed.ref.revision for row in rows if row.state in _CONFIRMED}
         protected = set(leased) | set(manual)
         if current is not None:
