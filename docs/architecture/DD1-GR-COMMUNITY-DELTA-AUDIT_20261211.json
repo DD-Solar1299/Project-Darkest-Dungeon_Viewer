@@ -159,5 +159,367 @@
   ],
   "runtime": "NOT_RUN",
   "product_adoption": "NONE",
-  "rights": "source links and derived evidence only; no third-party source code or raw game/mod data copied"
+  "rights": "source links and derived evidence only; no third-party source code or raw game/mod data copied",
+  "followup_20261211": {
+    "status": "SCOPED_STATIC_AND_SYNTHETIC_COMPLETE_WITH_INPUT_AND_RUNTIME_GATES",
+    "baseline_blob": "16901258e8d8323776e8e84a9cd6f8d47b4ba5ae",
+    "ai": {
+      "scope": "Reopened GR-02/08, BM Full 11 scalar and technical evidence indexes, BM05 additional brain declaration index, BM01 Review 84 members; exact brain desire type and source pointer, not arbitrary filenames",
+      "type_declarations": 4045,
+      "remaining_exact_hits": 0,
+      "same_hash_literal_provider_in_available_scalar_indexes": 0,
+      "docx_paragraphs": {
+        "ally_controlled_skill": 50,
+        "controlled_target": 96,
+        "uncontrolled_target": 99,
+        "ally_last_targeted": 199
+      },
+      "disposition": "DOCUMENTARY_UNOBSERVED; first type explicitly uncertain in document; none of four with base examples. Not unsupported or new engine type. LLE Full 413 previously observed, no alternate accessible full values. Library/conversation exact filename searches 0; absence not proved.",
+      "binary_projections": [
+        {
+          "name": "DD1_Original_Executable_Static_Delta_20261211.zip",
+          "sha256": "c5b4453674af69bf19c4115c2d822fe1a294cf8de678233e99cb01a50e1c7b07",
+          "scope": "PE and import/dependency projection, no literal hits"
+        },
+        {
+          "name": "DD1_Original_Win64_DLL_Static_Evidence_20261211.zip",
+          "sha256": "a5678a089309ccd28a6e4c14cedcd037a312b27b00c9a0f0423b002e4e73bb13",
+          "scope": "PE import/export projection, no literal hits"
+        }
+      ],
+      "missing_inputs": {
+        "total_files": 17,
+        "total_uncompressed_bytes": 570064,
+        "dlc": {
+          "count": 5,
+          "bytes": 234607,
+          "source": "DD1_GR_DLC_Original_Data_Audit_20261211.zip/source_inventory.csv",
+          "paths": [
+            "dlc/1117860_arena_mp/raid/ai/arena.monster_brains.json",
+            "dlc/580100_crimson_court/features/crimson_court/raid/ai/crimson_court.monster_brains.json",
+            "dlc/702540_shieldbreaker/raid/ai/shieldbreaker.monster_brains.json",
+            "dlc/735730_color_of_madness/raid/ai/additional.color_of_madness.monster_brains.json",
+            "dlc/735730_color_of_madness/raid/ai/color_of_madness.monster_brains.json"
+          ],
+          "notes": "Arena historical opaque/unsupported despite JSON suffix; do not force text parse. Exact size and SHA in existing inventory."
+        },
+        "lle": {
+          "count": 12,
+          "bytes": 335457,
+          "source": "DD1_LLE_GPT_Review_20261207.zip/analysis/03_File_Inventory.csv",
+          "selection": "source=lle AND path endswith monster_brains.json; historical SHA/size/path. Share minimal projection of group,type,pointer,source hash,build; no raw redistributions or full ZIP reupload."
+        }
+      }
+    },
+    "source_retry": {
+      "original_unavailable": [
+        "41477",
+        "210403",
+        "195177",
+        "202758",
+        "203742",
+        "202985",
+        "215100"
+      ],
+      "status": "Exact retried URLs returned inaccessible; earlier historical evidence retained. Substitute sources not marked original retrieved.",
+      "alternate_sources": [
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Hunger?oldid=67724",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Hidden persistent tile vs buffer. Start, camp and hunger event create buffer; forward completion consumes, return to starting room does not. Distinguish food used for healing, triggering and respawn."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Dungeon_Map?oldid=67261",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Reentry battle/hunger/trap order; unoccupied eligible tiles; cleared curio may disappear. Array order is static match, actual evaluation order not tested."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Combat_Mechanics_(Darkest_Dungeon)",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Hidden +5 ACC, candidate 5% actual floor, 80% PROT cap, DoT bypass; raw cutoffs are not complete formula."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Scouting",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Base chance 25%; crit factor .5; unconditional critical vs conditional and over-100% cases. Crit scouting distinct from normal."
+        },
+        {
+          "url": "https://darkestdungeon.wiki.gg/wiki/Secret_Room",
+          "level": "COMMUNITY_DOCUMENTARY",
+          "candidate": "Curio scouting cannot reveal secret room, scripted rooms exceptions; Courtyard prisoners; secret room may count explore. Check existing map_generator data before claiming fixed room chance."
+        },
+        {
+          "url": "https://steamcommunity.com/app/262060/discussions/0/4355621052307640068/",
+          "level": "COMMUNITY_REPORT_2024",
+          "candidate": "Immediate abandon may not advance week; exact threshold unresolved; do not claim condition."
+        },
+        {
+          "url": "https://steamcommunity.com/app/262060/discussions/0/1760230157502500964/?ctp=3",
+          "level": "DEVELOPER_HISTORICAL_2018_07_30_COMING_IN_HOT",
+          "candidate": "Endless Harvest battle-limited skill reset at wave-group end rather than each wave, individual Shard Dust refresh, Abomination transform exception, curio-room refresh, Buff lifetime separate. Current engine runtime not proved."
+        },
+        {
+          "url": "https://www.gogdb.org/product/1450711444/releasenotes",
+          "level": "HISTORICAL_RELEASE_NOTES_MIRROR",
+          "candidate": "Crystal Aberration simultaneous self-destruct + reload + surviving crystal + reinforcement assert historical fix; not proof current fault."
+        },
+        {
+          "url": "https://redhookgames.zendesk.com/hc/en-us/articles/33623388297239-Can-t-Launch-Game-on-Epic-Games",
+          "level": "DEVELOPER_SUPPORT",
+          "candidate": "Epic launch failure can relate to Visual C++ prerequisites; no automatic installation or universal crash diagnosis."
+        }
+      ]
+    },
+    "offline_verification": {
+      "kind": "STATIC_PROJECTION_AND_SYNTHETIC_NOT_GAME",
+      "assertions": {
+        "passed": 40,
+        "total": 40,
+        "breakdown": "3 profiles x (1 ordered keys + 9 torch boundaries + 1 HP field pair + 1 scout constants pair)=36, plus hit discriminator group, protection discriminator group, scout probability group, transform explicit flag group=4"
+      },
+      "source": "DD1_GR_Mod_Research_Archive_20261209.zip / GR-01_12_Dictionary_v1.0.zip / evidence/GR-02_08_v0.10.zip / rules.csv,skills.csv",
+      "rules": {
+        "profiles": [
+          "base",
+          "radiant",
+          "ngplus"
+        ],
+        "key_order": [
+          "ac_battle",
+          "ac_hunger",
+          "ac_trap"
+        ],
+        "base_chance": {
+          "base": [
+            0.05,
+            0.075,
+            0.05
+          ],
+          "radiant": [
+            0.05,
+            0.075,
+            0.05
+          ],
+          "ngplus": [
+            0.075,
+            0.075,
+            0.055
+          ]
+        },
+        "torch": [
+          0,
+          1,
+          25,
+          26,
+          50,
+          51,
+          75,
+          76,
+          100
+        ],
+        "hunger_candidate": [
+          0.125,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.075,
+          0.075,
+          0.075,
+          0.075
+        ],
+        "interpretation": "lower excluded, upper included and additive, tested against preserved projection; not observed runtime",
+        "hunger_hp": [
+          0.05,
+          0.2
+        ],
+        "scout": [
+          0.25,
+          0.5
+        ],
+        "cutoffs": [
+          0,
+          0.95
+        ]
+      },
+      "hit": {
+        "columns": [
+          "acc_pct",
+          "dodge_pct",
+          "sheet_E8_simplified",
+          "wiki_floor_candidate"
+        ],
+        "rows": [
+          [
+            0,
+            100,
+            -0.95,
+            0.05
+          ],
+          [
+            20,
+            30,
+            -0.05,
+            0.05
+          ],
+          [
+            30,
+            30,
+            0.05,
+            0.05
+          ],
+          [
+            90,
+            0,
+            0.95,
+            0.95
+          ],
+          [
+            95,
+            0,
+            1,
+            1
+          ],
+          [
+            110,
+            0,
+            1,
+            1
+          ]
+        ],
+        "limits": "candidate formula comparison; do not choose engine rule"
+      },
+      "protection": {
+        "columns": [
+          "raw",
+          "prot_ratio",
+          "ceil_raw_minus_ceil_reduction",
+          "ceil_remaining",
+          "candidate_min1"
+        ],
+        "rows": [
+          [
+            5,
+            0.25,
+            3,
+            4,
+            3
+          ],
+          [
+            10,
+            0.25,
+            7,
+            8,
+            7
+          ],
+          [
+            1,
+            0.8,
+            0,
+            1,
+            1
+          ],
+          [
+            7.5,
+            0.3,
+            5,
+            6,
+            5
+          ],
+          [
+            12,
+            0,
+            12,
+            12,
+            12
+          ],
+          [
+            5,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        "limits": "isolated B8/B9 calculation shapes, not full sheet evaluation; 100% deliberately out-of-cap synthetic boundary"
+      },
+      "scouting": {
+        "columns": [
+          "raw_scout_pct",
+          "at_least_normal_pct",
+          "crit_unconditional_pct"
+        ],
+        "rows": [
+          [
+            25,
+            25,
+            12.5
+          ],
+          [
+            40,
+            40,
+            20
+          ],
+          [
+            100,
+            100,
+            50
+          ],
+          [
+            120,
+            100,
+            60
+          ],
+          [
+            200,
+            100,
+            100
+          ]
+        ],
+        "limits": "wiki candidate model, not engine"
+      },
+      "transform": {
+        "actor": "abomination",
+        "skill": "transform",
+        "levels": "0..4",
+        "lines": "13..17",
+        "refresh_after_each_wave": true,
+        "per_turn_limit": 1,
+        "per_battle_limit": 2,
+        "source_sha256": "7909bec43bc40251148e3e257e9e7df031e32eadd1c6f5328a7d6829f2b1b6cc",
+        "observed": 5,
+        "limitations": "preserved GR projection, attached heroes.zip central directory unreadable in this session; no raw hero re-verification. Same stat source; flag observed not new field."
+      },
+      "authoring_limits": {
+        "scope": "1147 skill rows, per field occurrence split preserving quoted effect IDs",
+        "max_observed": {
+          "effect": 6,
+          "valid_modes": 2,
+          "human_effects": 6,
+          "beast_effects": 3
+        },
+        "occurrences": {
+          "effect": 968,
+          "valid_modes": 78,
+          "human_effects": 5,
+          "beast_effects": 5
+        },
+        "disposition": "Observed maxima not engine maxima; no hard 8/4/6/16 constraint or rejection rule. Existing candidate boundary tests remain."
+      }
+    },
+    "runtime_plan": {
+      "existing": "GR-LAB v0.2 48 cases, INT-06/07/08/09/10/11 and existing A05/A06; reuse no new IDs",
+      "extensions": [
+        "Damage ACC/DODGE negative, 0, 90, 95, 100; normal and crit, PROT 0/25/80 and ignore, compare integer rounding independently.",
+        "Hunger: start/camp/meal/normal food, forward room arrival vs back to starting room, repeated tile, eligible occupied/cleared tile, torch/difficulty and Mill district.",
+        "Scouting: normal vs crit vs curio, existing secret room not generated, fixed scripted room, >100% scout. Record save/map/UI and sample size.",
+        "Quest settlement: immediate retreat; one room; battle/curio progress; objective complete and continued explore; week, rewards, disease, quest progress independently.",
+        "Skill refresh: same wave, next wave, group boundary, curio-room, Shard Dust user vs allies, transform exception, battle vs quest limits, buffs vs counters.",
+        "Troubleshooting: classify OS dependencies, parser error, resource reference, save/raid state, known historical wave assertion. Exact log, build, profile, before/after, minimal reproduction. No automated repair."
+      ],
+      "runtime": "NOT_RUN",
+      "reason": "No runnable authorized DD1 installation or isolated runtime evidence in this chat"
+    },
+    "integration": "GR evidence and cross-references BM/MOD-SPEC only; no new engine rules promoted, no product adoption. Existing requirements, gates, code and main unchanged."
+  }
 }
