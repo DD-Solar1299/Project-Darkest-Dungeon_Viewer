@@ -4,6 +4,8 @@ from dataclasses import replace
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,
     QListWidget,QListWidgetItem,QAbstractItemView,QComboBox,QPlainTextEdit)
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.components.primitives import ActionButton,ReadOnlyText
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation as Op,CopyProjectsView
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -23,6 +25,8 @@ class WorkspaceCopyPanel(QWidget):
         self.heading.setWordWrap(True)
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         layout.addWidget(self.heading)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.projects=QComboBox()
         layout.addWidget(self.projects)
         self.sources=QListWidget()
@@ -31,14 +35,13 @@ class WorkspaceCopyPanel(QWidget):
         row=QHBoxLayout()
         self.buttons={}
         for op in Op:
-            button=QPushButton()
+            button=ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
             button.setObjectName("workspace_copy_"+op.value.lower())
             button.clicked.connect(lambda checked=False,o=op:self.request(o))
             self.buttons[op]=button
             row.addWidget(button)
         layout.addLayout(row)
-        self.details=QPlainTextEdit()
-        self.details.setReadOnly(True)
+        self.details=ReadOnlyText()
         layout.addWidget(self.details)
         self.sources.itemSelectionChanged.connect(self.update_buttons)
         bridge.event.connect(self.update_buttons)
@@ -53,6 +56,7 @@ class WorkspaceCopyPanel(QWidget):
             Op.APPLY:"label.approve_and_stage",Op.CANCEL:"common.cancel",Op.IMPORT_STATUS:"status.import_status"}
         for op,b in self.buttons.items():
             b.setText(self.shell.ui(labels[op]))
+            b.setAccessibleName(b.text())
         self.projects.setAccessibleName(self.shell.ui("hint.target_workspace_draft"))
         self.sources.setAccessibleName(self.shell.ui("hint.indexed_text_files_from_registered_sources"))
         self.render()
@@ -70,7 +74,7 @@ class WorkspaceCopyPanel(QWidget):
             msg+=self.shell.ui("field.registered_value_drafts_value_index_value").format(v_registered_count=len(v.registered),v_drafts_count=len(v.drafts),v_index_revision=v.index_revision)
             if v.truncated:
                 msg+=" | "+self.shell.ui("label.partial_list_250_limit")
-        self.heading.setText(msg)
+        present_status_badge(self.heading,msg,state=DataState.STALE if self.stale and v is not None else DataState.PARTIAL if v is not None and v.truncated else None)
         target=self.projects.currentData()
         selected={item.data(Qt.ItemDataRole.UserRole) for item in self.sources.selectedItems()}
         self.projects.blockSignals(True)
@@ -103,6 +107,7 @@ class WorkspaceCopyPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         fresh=ready and not self.stale and self.view is not None
         pending=self.view.plan_id if self.view else None
