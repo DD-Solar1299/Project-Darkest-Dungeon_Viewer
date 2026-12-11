@@ -1,0 +1,74 @@
+name: DD Viewer cross-platform probe
+on:
+  push:
+    branches: [docs/env-cross-platform]
+    paths: ['.github/workflows/cross-platform-probe.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dd-viewer-platform-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Linux x64
+            runner: ubuntu-24.04
+            arch: x64
+            machine: x86_64
+          - label: macOS ARM64
+            runner: macos-15
+            arch: arm64
+            machine: arm64
+          - label: macOS Intel
+            runner: macos-15-intel
+            arch: x64
+            machine: x86_64
+    env:
+      QT_QPA_PLATFORM: offscreen
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+          architecture: ${{ matrix.arch }}
+      - name: Verify host and exact interpreter
+        env:
+          EXPECTED_MACHINE: ${{ matrix.machine }}
+        run: |
+          python -c "import os, platform, sys, sqlite3; print(platform.platform(), platform.machine(), sys.version, sqlite3.sqlite_version); assert platform.machine() == os.environ['EXPECTED_MACHINE']; assert sys.version_info[:3] == (3,14,10)"
+      - name: Install pinned dependencies
+        run: |
+          # Reuse existing exact pins as constraints, not Windows-only package selection.
+          grep -E '^[A-Za-z0-9_.-]+==' requirements-windows.lock > "$RUNNER_TEMP/dd-constraints.txt"
+          python -m pip install -c "$RUNNER_TEMP/dd-constraints.txt" -r requirements.txt
+          python -m pip freeze
+          python -m pip check
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
+      - name: Verify dependency imports and exact versions
+        run: |
+          python -c "import PySide6, pytest, sqlite3, dd_viewer; from PySide6.QtCore import qVersion; from PySide6.QtWidgets import QApplication; assert PySide6.__version__ == '6.11.3'; assert qVersion() == '6.11.3'; assert pytest.__version__ == '9.2.0'; print(PySide6.__version__, qVersion(), pytest.__version__, sqlite3.sqlite_version)"
+      - name: Compile sources
+        run: python -m compileall -q src backend tests
+      - name: Qt startup smoke
+        run: python -m dd_viewer --smoke
+      - name: Build Python wheel
+        run: python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Verify installed Python wheel
+        run: python scripts/verify_installed_wheel.py dist
+      - name: Full test suite
+        run: python -m pytest -q -ra
