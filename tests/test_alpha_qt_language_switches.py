@@ -531,3 +531,41 @@ def test_alpha_exact_progress_and_specialist_picker_rows():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_source_picker_exact_path_and_noncolor_static_range(monkeypatch):
+    from types import SimpleNamespace
+    from PySide6.QtWidgets import QFileDialog
+    from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.viewer"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        panel=window.read_panel
+        panel.path.setText("previous-path")
+        monkeypatch.setattr(QFileDialog,"getExistingDirectory",lambda *a:"")
+        panel.browse_folder()
+        assert panel.path.text()=="previous-path"
+        monkeypatch.setattr(QFileDialog,"getExistingDirectory",lambda *a:"x"*(panel.path.maxLength()+1))
+        panel.browse_folder()
+        assert panel.path.text()=="previous-path" and panel.candidate is None
+        assert panel.preview_note.text()==window.ui("error.code.invalid_input")
+        monkeypatch.setattr(QFileDialog,"getExistingDirectory",lambda *a:"selected-path")
+        panel.browse_folder()
+        assert panel.path.text()=="selected-path" and panel.candidate is None
+        assert not panel.preview_note.text() and not bridge.busy
+        viewer=window.hero_viewer_panel
+        viewer.paint_ranges(None)
+        assert [cell.text() for cell in viewer.rank_labels["Launch"]]==["1 ?","2 ?","3 ?","4 ?"]
+        launch=SimpleNamespace(status="DOCUMENTED_STATIC",ranks=(1,3))
+        target=SimpleNamespace(status="DOCUMENTED_STATIC",ranks=(2,),faction="enemy",selection="single")
+        viewer.paint_ranges(SimpleNamespace(level_status="RAW_OBSERVED",launch=launch,target=target))
+        assert [cell.text() for cell in viewer.rank_labels["Launch"]]==["1 ✓","2 —","3 ✓","4 —"]
+        assert viewer.rank_labels["Target"][1].accessibleName().endswith("2 ✓ | DOCUMENTED_STATIC")
+        assert viewer.rank_labels["Target"][0].accessibleName().endswith("1 — | DOCUMENTED_STATIC")
+    finally:
+        window.close()
+        assert bridge.shutdown()
