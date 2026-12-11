@@ -1,5 +1,6 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget,QCheckBox)
@@ -330,7 +331,11 @@ class HeroSkinPanel(QWidget):
     def set_message(self,widget,key,**values):
         self._localized_messages[widget]=(key,values)
         text=self.shell.ui(key)
-        widget.setText(text.format(**values) if values else text)
+        message=text.format(**values) if values else text
+        if widget is self.status:
+            present_status_badge(widget,message,state=DataState.LOADING if self.task_id is not None else None)
+        else:
+            widget.setText(message)
 
     def clear_message(self,widget):
         self._localized_messages.pop(widget,None)
@@ -1407,6 +1412,7 @@ class HeroSkinPanel(QWidget):
         self.report_text(self.config_info,lines)
 
     def update_buttons(self,*_):
+        present_status_badge(self.status,self.status.text(),state=DataState.LOADING if self.task_id is not None else None)
         ready=self.active and self.task_id is None and self.bridge.accepting
         for widget in (self.search,self.hero_source,self.heroes,self.load):widget.setEnabled(ready)
         self.next.setEnabled(ready and self.picker_current and self.page is not None and self.page.next_cursor is not None)
