@@ -23,6 +23,7 @@ class RegisteredRelationGraph(QGraphicsView):
         self._targets=()
         self._scene.selectionChanged.connect(self._changed)
         self.setMinimumHeight(180)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
     @property
     def relation_ids(self):
@@ -44,8 +45,25 @@ class RegisteredRelationGraph(QGraphicsView):
         try:
             self._scene.clearSelection()
             item=self._labels.get(rid)
-            if item is not None:item.setSelected(True)
+            if item is not None:
+                item.setSelected(True)
+                self.ensureVisible(item)
         finally:self._scene.blockSignals(old)
+
+    def keyPressEvent(self,event):
+        if self.isEnabled() and self._labels and event.key() in (Qt.Key.Key_Up,Qt.Key.Key_Down,Qt.Key.Key_Home,Qt.Key.Key_End):
+            ids=self.relation_ids
+            current=next((rid for rid,item in self._labels.items() if item.isSelected()),None)
+            index=ids.index(current) if current is not None else -1
+            if event.key()==Qt.Key.Key_Home:target=0
+            elif event.key()==Qt.Key.Key_End:target=len(ids)-1
+            elif event.key()==Qt.Key.Key_Up:target=max(0,index-1)
+            else:target=min(len(ids)-1,index+1)
+            self.select_id(ids[target])
+            self.relation_selected.emit(ids[target])
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def _box(self,x,y,w,h,title,subtitle,tip,*,rid=None,stale=False):
         palette=self.palette()
