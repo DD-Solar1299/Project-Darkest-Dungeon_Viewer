@@ -10,6 +10,7 @@ import multiprocessing as mp
 import os
 from pathlib import Path
 import sys
+from tempfile import gettempdir, TemporaryDirectory
 from uuid import uuid4
 
 import pytest
@@ -17,6 +18,7 @@ import pytest
 from dd_viewer.backend.index.native_coordination import NativeIndexCoordinator
 from dd_viewer.backend.index.protected_storage import StorageConflict
 from dd_viewer.backend.index.store import IndexStore
+from dd_viewer.backend.settings import durable_preferences
 from dd_viewer.backend.settings.durable_preferences import IsolatedPreferencesStorage
 from dd_viewer.backend.settings.preferences_coordination import NativePreferencesCoordinator
 from dd_viewer.backend.settings.registration_fixture import fixture_registration_repository
@@ -27,6 +29,19 @@ from dd_viewer.shared.models.source_scope import SourceScope
 from test_i05_native_coordination import _refresh, _authority
 
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows native fixture")
+
+
+@pytest.fixture(autouse=True)
+def _canonical_preference_fixture_root(monkeypatch):
+    # Windows runners may expose TEMP via an 8.3 ancestor (RUNNER~1).
+    # Create only our trusted synthetic preference root under the canonical
+    # temp parent from the outset: I11 persists this exact root spelling.
+    # Never normalize an existing registered scope to bypass I05's guard.
+    parent = Path(gettempdir()).resolve(strict=True)
+    monkeypatch.setattr(
+        durable_preferences, "TemporaryDirectory",
+        lambda **kwargs: TemporaryDirectory(dir=parent, **kwargs),
+    )
 
 
 @contextmanager
@@ -48,6 +63,7 @@ def _registration_lease(prefs):
 
 def _registered_source(prefs):
     root_id=uuid4()
+    assert prefs._raw[0] == Path(prefs._data.path)
     root=prefs._raw[0]/"fixture-sources"/str(root_id)
     root.mkdir(parents=True)
     (root/"a.effects.darkest").write_bytes(b"effect: .name hit")
