@@ -117,3 +117,44 @@ DDModLoader.dll: 6 sections, .pdata 157 entries, export MiniDumpWriteDump 1개, 
 #### 상태
 
 GAP-02 INNER\_PAYLOAD\_EXTRACTED\_HASH\_VERIFIED / LEGACY\_BINARY\_STATIC\_PARTIAL. 패키지 추출 단계 종료, 실제 배포본과 tag 소스 차이 등록. 전체 설치 스크립트/기능 DLL별 제어 흐름/실제 호환성·공존·권리/SBOM·실행/복구 미완. G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7 및 G14/D06/D18/RIGHTS OPEN 유지. 제품 설계/REQ/AC/TV/코드/main 변경 없음. 원본과 추출 파일은 외부에 재업로드하지 않으며 기존 첨부와 재현 가능한 추출 근거를 재사용.
+
+### G14-L09 후속 — 내장 custom\_type\_effects.dll 심층 정적 분석 (2026-12-11 KST)
+
+G14-SCOPE-01 준수. 제품 설계/기술 선정이 아닌 DLL 및 모딩 사례 연구. 프로젝트 가이드, W39/W40, DA-06 현행 7b46d5d 근거 확인. 현재 원본 ZIP의 installer SHA256 f6187e628196a1bbc96397777aa94750f5d171581ca5f00dddef4e99544401bb 재확인. 기존 Inno 6.7.0 방식으로 임시 작업 공간에서 payload 재복원(메타데이터 2개 header CRC, 내부 CRC8/8, 16/16 SHA 일치). 원본 실행/게임 실행/로딩/설치/변경 없음. 소스 미확보. objdump 명령어, PE .pdata 및 문자열 RIP 참조를 직접 비교. 아래 위치는 분석 DLL 자체의 상대 오프셋이며 게임의 패치 주소 아님.
+
+| 표본 | Bytes | 재계산 SHA256 |
+| --- | --- | --- |
+| custom\_type\_effects.dll | 672768 | f588d2a63b54fbb334d4e903fa5240ab2a2ae64d53a945e01a2d55dbbd34d06b |
+| CustomTypeEffects.cfg | 461 | d557ee6a3a6e0ea20e75e1f40ebb60178136c888e2608ed3d6271819b9e4e219 |
+| Built-in Features.txt | 38339 | 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750 |
+
+AMD64 PE32+, 7 sections, entry RVA49690, .pdata 1909 entries(전체 함수 수 아님), Import3/126, Export0, TLS 및 LoadConfig 존재, PE certificate directory 없음. USER32, VERSION, KERNEL32. DKUtil hook/Trampoline/DetourHook, spdlog, nlohmann json 3.12.0 관련 문자열 확인(전체 SBOM/권리 미확정). MinHook.x64.dll 직접 Import 없음. 자체 DKUtil 방식의 hook 근거와 구분.
+
+#### 제작자 규격 및 실제 CFG (설명서 244\~420행)
+
+- 원본 스킬 melee/ranged 추가 효과 조건을 사용자 정의 .type까지 확장한다는 제작자 설명. .effects.darkest 정의를 기존 게임에서 조회. 두 suffix \_type\_additional\_effect\_ids / \_type\_additional\_effects 모두 buff와 trinket에서 허용, buffs/entries 배열의 문자열 id 필요. type 대소문자 및 앞뒤 공백 정규화, effect name은 대소문자 구분. 값 단일 문자열 또는 배열, 같은 필드 내부 중복 효과 제거. 여러 장비/버프 간 또는 원래 목록과의 전역 중복 제거를 의미하지 않음.
+- 시작 시 1회 JSON scan, 주석 허용/후행 쉼표 불허라는 설명. base/dlc/local/workshop 대상, extra\_mods.cfg의 추가 경로 제외. 같은 ID+type의 우선순위 local > Workshop > base, 다른 type 누적이라는 설명. DLC/동일 출처 내 동률 및 정확 파일 순서 미검증. 공식 게임 활성 모드 순서와 동일하다고 단정하지 않음.
+- 실제 CFG의 blocked\_types=teleport, melee, ranged, move. 설명서상 # 및 // 주석, 반복 키 병합, 명시적 빈 값은 차단 없음, 기본값/누락 처리 및 전체 설치 단위 공통 적용. 변경 후 재시작. 차단 해제/설치/실행은 하지 않음.
+- 제작자 설명상 기존 hit/miss/crit/queue 처리 유지, 공격/아군 스킬 등 같은 수집 함수 경로 대상, 활성 buff 및 착용 trinket별 처리. 실제 모든 게임 경로/두 슬롯/전투 결과에 대한 검증은 아님.
+
+#### 내부 기능별 직접 근거
+
+| 관점 | DLL 내부 RVA / 정적 근거 | 관찰 및 제한 |
+| --- | --- | --- |
+| 초기화 | 2A730\~2A8C1 | reason==PROCESS\_ATTACH 분기, DisableThreadLibraryCalls 호출, 로그 초기화 관련 코드 뒤 Rules::Load(38570), Hooks::Install(19EB0) 순서 호출. 명시 detach hook 제거 경로 확인되지 않음. |
+| 규칙 로딩 | 38570\~38957 | 내부 컨테이너 준비, LoadConfig(38960), CollectRoots(376C0), 루트 반복 ScanDirectory(3B850), 요약 로그. 재시작 없이 reload하는 기능은 확인 안 됨. |
+| 루트·탐색 | 376C0\~381DA; 3B850\~3BD62 | shared/buffs/trinkets, steamapps/workshop/content/262060, mods 문자열 직접 참조, steamapps 실패 시 Workshop 제외 진단, recursive\_directory\_iterator 및 .entries.trinkets.json 검사. 설명서 우선순위는 별도; 전체 DLC·파일 순서/활성 모드 여부 전수 미복원. |
+| CFG | 38960\~39A9C | blocked\_types 키, 기본값/override 구분, 없는 '=' 및 unknown key 경고, 열기 실패 기본값 로그. 기본 cfg 작성 함수/파일 실패 문자열도 존재. 실제 파일 생성/설치 유지/삭제 미시험. |
+| JSON 파싱 | 39C30\~3AD3C | JSON parse failed, entries 및 <i>type\_additional</i> 참조, 차단 type 경고 및 Register(3AD40) 호출. suffix 2개 문자열 직접 확인. 모든 문법/동률 규칙 전수 확인 아님. |
+| 규칙 등록 | 3AD40\~3B84C | 문자열 아닌 effect id, 값 형식 오류, \[RULE\] 및 effect별 로그 참조. 문서의 단일/배열과 중복 제거는 제작자 규격이며 전역 중복 제거 증거 아님. |
+| 호환성 | 19EB0\~1A920 | game section 검색·바이트 비교, Collect/EffectLookup/VectorPush/BuffActive 관련 네 포인터 null 검사 및 Layout 조건 검사, 실패 시 hook NOT installed 진단 분기. 현재 Darkest.exe로 각 signature 재대조 안 함. |
+| hook 설치 | 1A23F\~1A2FF | callback 19E60을 전달하여 DKUtil AddDetourHook 관련 함수 호출, 원래 함수 포인터 보존. 실행 설치/충돌/원복 미검증. |
+| 기존 처리 유지 | 19E60\~19EAA | 원래 함수 간접 호출을 먼저 수행, 반환값 저장, 추가 처리 194B0 호출 후 원래 반환값 반환. 기존 엔진의 효과 수집 결과에 추가하는 직접 근거. |
+| 스킬 조건 | 194B0\~195BD | 규칙 없음/필수 포인터 null 검사, 최대 64-byte type 읽기, 정규화 함수 39B40, 차단/대상 규칙 검사 후 처리. 객체 전체 접근 안전 보장 아님. |
+| 버프 | 195BD\~1966C; 381F0 | 버프 후보 컨테이너 순회, 32-bit 식별자+type 규칙 조회, 기존 BuffActive 함수로 해석되는 간접 호출 true일 때만 AppendIds(19750) 호출. 실제 게임 객체 layout/모든 buff 조건 미검증. |
+| 장신구 | 1966C\~196EA; 382D0 | 별도 컨테이너 순회, 양수 상태 필드 검사, 32-bit 식별자+type 규칙 조회, AppendIds 호출. 정확 슬롯 수/실제 장비 판정은 문서와 대조한 해석. |
+| 효과 추가 | 19750\~19864 | effect name 전달, EffectLookup 간접 호출, null이면 Undefined additional effect 로그 및 다음 항목, 성공 시 기존 vector에 포인터 추가(공간 있으면 직접 쓰기, 없으면 VectorPush 간접 호출). native 적용 타이밍/실제 결과 미검증. |
+
+원래 함수 선행 호출, native 활성 검사, 효과 이름 조회 및 기존 벡터 추가는 실제 명령어 근거. 일반 Import에 VirtualAlloc/Protect/Query 및 WriteFile 존재, DKUtil 로그/메모리 쓰기 관련 함수 단서. 프로세스 코드 변경과 효과 목록 쓰기 때문에 읽기 전용 DLL 아님. Save 직접 쓰기/외부 통신/정상 종료 전체 해제·예외 복구 및 모든 간접 호출 미감사. 제작자 설명서의 정상 동작·무파일 변경 주장을 실제 시험 결과로 사용하지 않음.
+
+현재 판정: custom\_type\_effects STATIC\_DEEP\_REVIEW\_PARTIAL (내장8 기능 DLL 중 첫 표본, MinHook 별도). 실제 host 코드 시그니처 대조 및 게임 동작/권리 미검증, 신규 난이도 등록 증거 아님. 기존 TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 제품 채택 NONE, REQ/AC/TV/CR/제품 코드 변경 없음. 원본 바이너리/설명서 전체/개인 경로/게임 패치 정보 외부 복제 없음. 다음 내장 DLL dd\_immune.dll.
