@@ -434,7 +434,7 @@ def test_alpha_segment_status_and_responsive_boundaries():
     from dd_viewer.shared.contracts.query import Page
     from dd_viewer.shared.contracts.result import ResultStatus
     app=QApplication.instance() or QApplication([])
-    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.build","hero.viewer","hero.codex"))
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.build","hero.viewer","hero.codex","hero.skin","hero.settings"))
     fav,settings=create_preferences(nav,ui_language="english")
     bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
     window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
@@ -478,6 +478,7 @@ def test_alpha_segment_status_and_responsive_boundaries():
             assert specialist.note.property("statusBadge") is True
             assert specialist.note.accessibleName()==specialist.note.text()
         for specialist in (window.hero_skin_panel,window.hero_comic_settings_panel):
+            assert specialist is not None
             assert specialist.status.property("statusBadge") is True
             assert specialist.status.accessibleName()==specialist.status.text()
             assert specialist.status.property("dataState")!="READY"
