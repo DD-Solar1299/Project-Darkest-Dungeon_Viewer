@@ -61,7 +61,132 @@ _BUFF = (("stat_type", "능력치 종류"), ("stat_sub_type", "세부 종류"),
 _MISSING = object()
 
 
+# GR/MOD-SPEC observed fields, projected through existing I04 definitions.
+_TOWN_GROUPS = {
+    "town_event": ("event", "requirements", "actions"),
+    "upgrade_tree": ("tree", "requirements"),
+    "upgrade_requirement": ("costs", "prerequisites"),
+}
+_EVENT = (
+    ("base_chance", "기본 chance 원문"),
+    ("per_not_rolled_additional_chance", "미발동 추가 chance 원문"),
+    ("cooldown", "재발동 대기 원문"),
+    ("tone", "이벤트 유형 원문"),
+    ("priority", "우선순위 원문"),
+    ("is_unique", "고유 여부"),
+    ("complete_condition", "완료 조건 원문"),
+)
+_EVENT_REQ = (
+    ("minimum_week", "최소 주차"),
+    ("dead_heroes", "사망 영웅 수 원문"),
+    ("trinket_storage_count", "장신구 보관 수 원문"),
+)
+_LEVEL_COUNT = (("level", "레벨"), ("count", "수량"))
+_PREREQ = (("tree_id", "강화 트리 ID"), ("requirement_code", "요구사항 코드"))
+_COST = (("type", "자원 유형"), ("amount", "비용 원문"))
+_ACTION = (("type", "행동 유형"), ("string_data", "문자열 원문"),
+           ("number_data", "수치 원문"))
+
+
+def _definition(value):
+    if not isinstance(value, Mapping):
+        raise ValueError("normalized object required")
+    pairs = _pairs(value.get("object_pairs"))
+    if len({k for k, _ in pairs}) != len(pairs):
+        raise ValueError("ambiguous normalized object key")
+    return dict(pairs)
+
+
+def _append_occurrences(out, items):
+    if len(out) + len(items) > MAX_FIELDS:
+        raise ValueError("compound occurrence limit")
+    out.extend(items)
+
+
+def _emit_values(out, obj, group, fields):
+    _append_occurrences(out, tuple(_occ(group, label, 1, obj.get(key, _MISSING))
+                                   for key, label in fields))
+
+
+def _object_rows(out, value, group, label):
+    if type(value) is not tuple:
+        _append_occurrences(out, (_occ(group, label, 1,
+            value if value is _MISSING or value is None else ()),))
+        return ()
+    if not value:
+        _append_occurrences(out, (_occ(group, label, 1, "[기록된 빈 목록]"),))
+        return ()
+    if len(value) > MAX_FIELDS:
+        raise ValueError("compound occurrence limit")
+    return enumerate(value, 1)
+
+
+def _emit_rows(out, value, group, label, fields):
+    for i, row in _object_rows(out, value, group, label):
+        _emit_values(out, _definition(row), f"{group} · {label} {i}", fields)
+
+
+def _upgrade_requirement(out, obj, group, selected):
+    if "costs" in selected:
+        _emit_rows(out, obj.get("currency_cost", _MISSING), group, "비용", _COST)
+    if "prerequisites" in selected:
+        _emit_values(out, obj, group, (("prerequisite_resolve_level", "선행 영웅 레벨 원문"),))
+        _emit_rows(out, obj.get("prerequisite_requirements", _MISSING),
+                   group, "선행 조건", _PREREQ)
+
+
+def _town_projection(record, selected):
+    entity = record.ref.entity_type
+    obj = _definition(record.parsed_data.get("definition"))
+    id_key = "code" if entity == "upgrade_requirement" else "id"
+    if obj.get(id_key) != record.ref.data_id:
+        raise ValueError("normalized town or upgrade identity mismatch")
+    out = []
+    if entity == "town_event":
+        # Keep declared event and eligibility context with actions.
+        if "actions" in selected:
+            selected = tuple(dict.fromkeys(("event", "requirements", *selected)))
+        for key in selected:
+            if key == "event":
+                _emit_values(out, obj, "마을 이벤트 원문", _EVENT)
+            elif key == "requirements":
+                value = obj.get("requirements", _MISSING)
+                if not isinstance(value, Mapping):
+                    _append_occurrences(out, (_occ("발동 조건", "요구사항", 1,
+                        value if value is _MISSING or value is None else ()),))
+                    continue
+                req = _definition(value)
+                _emit_values(out, req, "발동 조건", _EVENT_REQ)
+                _emit_rows(out, req.get("hero_level_counts", _MISSING),
+                           "발동 조건", "영웅 레벨 조건", _LEVEL_COUNT)
+                _emit_rows(out, req.get("upgrades_purchased", _MISSING),
+                           "발동 조건", "강화 조건", _PREREQ)
+            elif key == "actions":
+                _emit_rows(out, obj.get("data", _MISSING), "이벤트 행동", "행동", _ACTION)
+    elif entity == "upgrade_tree":
+        if "requirements" in selected and "tree" not in selected:
+            selected = ("tree", *selected)
+        for key in selected:
+            if key == "tree":
+                _emit_values(out, obj, "강화 트리 원문", (("is_instanced", "인스턴스 여부 원문"),))
+                _append_occurrences(out, _tokens("강화 트리 원문", "분류 태그", obj.get("tags", _MISSING)))
+            elif key == "requirements":
+                for i, row in _object_rows(out, obj.get("requirements", _MISSING),
+                                           "강화 트리", "요구사항"):
+                    req = _definition(row)
+                    group = f"강화 요구사항 {i}"
+                    _emit_values(out, req, group, (("code", "요구사항 코드"),))
+                    _upgrade_requirement(out, req, group, ("costs", "prerequisites"))
+    else:
+        if "costs" in selected and "prerequisites" not in selected:
+            selected = (*selected, "prerequisites")
+        _upgrade_requirement(out, obj, "강화 요구사항", selected)
+    return tuple(out)
+
+
 def available_groups(entity):
+    if entity in _TOWN_GROUPS:
+        return _TOWN_GROUPS[entity]
     if entity == "hero_class":
         return ("stats", "resistances")
     if entity in _SKILLS:
@@ -218,6 +343,8 @@ def project_occurrences(record, selected_groups=None):
             else:
                 out.append(_occ("기벽·질병 조건", "긍정 여부", 1, parsed.get("is_positive", _MISSING)))
                 out.extend(_tokens("기벽·질병 조건", "상호배제 ID", parsed.get("incompatible_ids", _MISSING)))
+    elif entity in _TOWN_GROUPS:
+        out.extend(_town_projection(record, selected))
     else:
         value = parsed.get("buff")
         if not isinstance(value, Mapping):
