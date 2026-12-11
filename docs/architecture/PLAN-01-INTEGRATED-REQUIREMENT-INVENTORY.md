@@ -3974,3 +3974,18 @@ SCOPED_DESIGN_REVIEW_READY / FORMAL_DISPOSITION_AND_PRODUCT_VERIFY_OPEN. [MP09 r
 
 ## MP-12 final Master Plan audit and handoff (2026-12-07 KST)
 [Final audit and handoff](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/37ddcac5197ff40f3f3b1f0a78de7115745cfe89/docs/architecture/MP-12-MASTER-PLAN-FINAL-AUDIT-AND-HANDOFF_v0.1.md) blob f982848a106d3dcac92bf20ce8a757151cc5c6d5. MASTER_LOGICAL_DESIGN_COMPLETE / DETAIL_PLAN_IMPLEMENT_VERIFY_AND_RELEASE_OPEN, 12/12 upper design only. Direct structural recheck: V1 prior register724, V2 registered93; separate V1 task trace808 unique/805 active; V3 265/365/141, V4 96/96/40, V5 35/35/17, V6 24/24/14; 1152 distinct formal V3–6 IDs and eight reciprocal set checks no differences, V4 eight R002 existing ID pairs valid. Historical 507 domain refs updated in current crosswalk with existing approved six EXT IDs=513 across43 groups; old 159 menu count superseded by V1/V2/V3 51+49+55=155, zero unmapped logical family. G13 784 unique M397/O342/N17/E28/U0, NAV19 exact ID/origin/destination/source-page matched, ERR8 retained. 40/97 existing allowed graph, 231 pair occurrences/61 unique checked, invalid0/cycle0. No actual AST/DI/dispatch, semantic full audit, product or technical execution. 34 handoff groups with owner/phase/restart/exit/blocking scope, none unassigned; group labels not formal Tasks or issue count. All technical and rights gates, V2 detailed trace, PH-TV15, V5 G14, V6 D06/D18, BL-R04/05, IA15, P04-I02–08, historical exceptions preserved. V1 T05-05 continues per TASKS-001, no actual CI recheck in this audit. V1/started scope frozen, later approved requirements editable/versioned until implementation, sequential version detail Plan/Tasks/Implement/Verify and separate UAT/release. No new product IDs/edges, code/main/Tasks/Figma/LICENSE/automation changes. Upper Master Plan closes; next V1 existing execution and independent technical verification, V2 Detail Plan only after entry approval.
+
+
+## 2026-12-12 KST — V5 ENG R002 requirements-only overlay
+
+Source: [Notion ENG](https://app.notion.com/p/42ec68f5db4c818c83e6ef20a859470a), [pinned V5 baseline and ENG R002 overlay](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/024160a3b5efe6c886487cfa6e07c90cc246f0d7/docs/architecture/INV-V5-FINAL_Requirements_Baseline_v1.0.json) (blob 773797b76a253495ebaa89de432893704533a37b). Original V5-APPROVE-20261206 v1.0 and historical entries preserved. User-directed version allocation and requirements-only update; no new scope/implementation/Plan approval. Existing 35 REQ/35 AC/17 TV/6 CL, 115 relation roles, P0 11/P1 24, seven domains unchanged.
+
+| REQ | AC | Priority | Existing direct TV | Current revision | Execution |
+|---|---|---|---|---|---|---|
+| V5-ENG-001 | V5-ENG-AC001 | P0 | V5-TV-04 | ENG-R002 | NOT_RUN |
+| V5-ENG-002 | V5-ENG-AC002 | P0 | V5-TV-04 | ENG-R002 | NOT_RUN |
+| V5-ENG-003 | V5-ENG-AC003 | P0 | V5-TV-05 | ENG-R002 | NOT_RUN |
+| V5-ENG-004 | V5-ENG-AC004 | P0 | V5-TV-03 | ENG-R002 | NOT_RUN |
+| V5-ENG-005 | V5-ENG-AC005 | P1 | V5-TV-06 | ENG-R002 | NOT_RUN |
+
+Existing TV-03/04/05/06 conditions supplemented, shared COM contract preserved. No new IDs or role edges. All 35 original AC texts directly matched seven Notion domain pages before revision. Latest selected static evidence 7/8 DLLs (8b2054ad); actual game and product NOT_RUN/NONE; G14 STATIC_PARTIAL, 31 tests NOT_RUN, RIGHTS OPEN. V5 Plan paused per user, prior design candidate historical/reference only; Tasks NO-GO. Shared inventory owner branch unchanged: this is isolated V5 requirements delta for integration, no main merge.
