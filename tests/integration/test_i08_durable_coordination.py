@@ -184,3 +184,59 @@ def test_replaced_coordination_file_rejected_not_recreated():
             coord.publish_fixture(j, s)
         assert list(coord._disk._root.iterdir()) == []
         assert old.read_bytes() == b"\x00"
+
+
+def _metadata_crash(locator,journal,snapshot,point,ready,release):
+    with NativeFixtureCoordinator._attach_fixture(locator) as coord:
+        def interrupt(label):
+            if label==point:
+                ready.set()
+                if not release.wait(20):
+                    raise RuntimeError("metadata writer timeout")
+                os._exit(79)
+        coord.publish_fixture(journal,snapshot,checkpoint=interrupt)
+    os._exit(80)
+
+
+@pytest.mark.parametrize("point,saved",[("preparing:empty",False),("committed:partial",True)])
+def test_native_torn_metadata_recovery_after_process_exit(point,saved):
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    with NativeFixtureCoordinator() as coord:
+        first,snap=prepared()
+        prior=coord.publish_fixture(first,snap)
+        journal,updated=prepared(prior.committed)
+        locator=coord._fixture_locator()
+        ctx=mp.get_context("spawn")
+        ready,release=ctx.Event(),ctx.Event()
+        process=ctx.Process(target=_metadata_crash,args=(locator,journal,updated,point,ready,release))
+        process.start()
+        try:
+            assert ready.wait(30)
+            with NativeFixtureCoordinator._attach_fixture(locator) as again:
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.inspect_metadata_recovery_fixture(journal.plan.transaction_id)
+        finally:
+            _finish(process,release,79)
+        with NativeFixtureCoordinator._attach_fixture(locator) as again:
+            with coord._native(exclusive=False):
+                evidence=again.inspect_metadata_recovery_fixture(journal.plan.transaction_id)
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.preserve_metadata_recovery_fixture(evidence,confirm=lambda _:True)
+            again.preserve_metadata_recovery_fixture(evidence,confirm=lambda _:True)
+            if saved:
+                result=again.reconcile_fixture(journal.plan.transaction_id,confirm=lambda _:True)
+                assert result.saved
+            else:
+                assert not again._disk._path("journal",journal.plan.transaction_id).exists()
+                assert not again._disk._path("receipt",journal.plan.transaction_id).exists()
+            assert again.retained_receipt_fixture(first.plan.transaction_id)==prior
+            again.checkpoint_retention(BackupPolicy(True,5))
+            assert again.verify_retention()=="CURRENT"
+            with again.reader(snap.ref.workspace_id) as lease:
+                assert again.read(lease)==(updated if saved else snap)
+        with NativeFixtureCoordinator._attach_fixture(locator) as reopened:
+            assert reopened.verify_retention()=="CURRENT"
+            marker=next(reopened._disk._root.glob("abandoned-write-*"))
+            marker.unlink()
+            with pytest.raises((OSError,ValueError)):
+                reopened.verify_retention()

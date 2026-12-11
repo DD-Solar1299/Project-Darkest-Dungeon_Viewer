@@ -52,7 +52,8 @@ def _decode(raw):
         names = []
         for name, size, digest in rows:
             if (not _relative_path(name) or "/" in name or name == "current.json"
-                    or type(size) is not int or not 0 < size <= MAX_ENVELOPE):
+                    or type(size) is not int
+                    or not (0 if name.startswith("abandoned-write-") else 1) <= size <= MAX_ENVELOPE):
                 raise ValueError("invalid retained row")
             Fingerprint(digest)
             names.append(name)
@@ -134,8 +135,8 @@ class RetentionCheckpoint:
         if current is not None or rows:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self.disk._audit_retention(rows, current, uid)
-        elif self.disk._inventory():
-            raise ValueError("unattributed fixture artifacts")
+        else:
+            self.disk._audit_retention((),None,None)
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         return "CURRENT" if prior[1:3] == [pointer, self._inventory()] else "APPENDED"
 
@@ -150,8 +151,8 @@ class RetentionCheckpoint:
         if current is not None or rows:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self.disk._audit_retention(rows, current, uid)
-        elif self.disk._inventory():
-            raise ValueError("unattributed fixture artifacts")
+        else:
+            self.disk._audit_retention((),None,None)
         committed = {row.plan.proposed.ref.revision for row in rows if row.state in _CONFIRMED}
         protected = set(leased) | set(manual)
         if current is not None:

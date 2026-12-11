@@ -241,8 +241,8 @@ class NativeFixtureCoordinator:
         if current is not None or rows:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self._disk._audit_retention(rows,current,uid)
-        elif self._disk._inventory():
-            raise ValueError("unattributed fixture artifacts")
+        else:
+            self._disk._audit_retention((),None,None)
         ledger = tuple((p.name,sha256(self._disk._artifact_bytes(p)).hexdigest())
                        for p in self._disk._inventory())
         return (kind,self._aux_stamp(stage,self._aux_limit(kind)),
@@ -465,6 +465,34 @@ class NativeFixtureCoordinator:
     def preserve_fixture_temporary(self, tx, *, confirm, checkpoint=lambda _: None):
         with self._access(exclusive=True):
             return self._disk.preserve_fixture_temporary(tx, confirm=confirm, checkpoint=checkpoint)
+
+    def _metadata_aux_evidence(self):
+        _,abandoned = self._aux_inventory()
+        self._retention.verify_prior()
+        self._vault.verify()
+        return (self._aux_stamp(self._vault.path,MAX_ENVELOPE),
+                self._aux_stamp(self._retention.path,1024*1024),abandoned)
+
+    def inspect_metadata_recovery_fixture(self, tx=None):
+        with self._access(exclusive=False):
+            return (self._disk.inspect_metadata_recovery_fixture(tx),
+                    self._metadata_aux_evidence())
+
+    def preserve_metadata_recovery_fixture(self, preview, *, confirm):
+        with self._access(exclusive=True):
+            raw,aux = preview
+            if self._metadata_aux_evidence()!=aux:
+                raise ValueError("metadata auxiliary evidence changed")
+            def approved(observed):
+                if observed!=raw or confirm(preview) is not True:
+                    return False
+                if self._metadata_aux_evidence()!=aux:
+                    raise ValueError("metadata auxiliary evidence changed")
+                return True
+            self._disk.preserve_metadata_recovery_fixture(raw,confirm=approved)
+            if self._metadata_aux_evidence()!=aux:
+                raise ValueError("metadata auxiliary evidence changed")
+            return preview
 
     def inspect(self, tx):
         with self._access(exclusive=False):
