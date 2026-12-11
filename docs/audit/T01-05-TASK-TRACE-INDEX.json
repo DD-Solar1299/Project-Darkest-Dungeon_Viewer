@@ -44223,7 +44223,7 @@
       "status": "LINKED",
       "source_line": 715,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 797,
       "primary": "A16",
@@ -44237,14 +44237,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-01 | 기본/참조/빈 템플릿 선택 | 검증된 기본 구조/참조 기반/최소 Workspace |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-01 | 기본 템플릿(검증된 기본값/구조), 참조 템플릿(기존 영웅 기반), 빈 템플릿(최소 Workspace) |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No verified basic/reference/empty hero template selector found in inspected main; generic Workspace draft creation is not template selection.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-02",
       "status": "LINKED",
       "source_line": 716,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 798,
       "primary": "P02",
@@ -44258,14 +44289,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-02 | 단계별 제작 마법사 | 방식→정보→Workspace→데이터→리소스→추가 콘텐츠→편집→검증 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-02 | 단계별 제작 마법사: 방식→기본 정보→Workspace→데이터→리소스→추가 콘텐츠→편집→검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No dedicated eight-stage hero authoring wizard or step/cancel validation evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-03",
       "status": "LINKED",
       "source_line": 717,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 799,
       "primary": "A14",
@@ -44279,14 +44341,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-03 | Hero ID 입력·검사 | 유효 ID 또는 중복/오류 안내 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-03 | 신규 Hero ID 입력 및 유효성/중복 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/hero_list.py",
+              "line": 57,
+              "symbol": "identity"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_class_binding.py",
+              "line": 8,
+              "symbol": "test_class_identity_stats_and_language"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            }
+          ],
+          "remaining": "Existing source-scoped identity and logical validation only; new Hero ID syntax/duplicate policy not verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-04",
       "status": "LINKED",
       "source_line": 718,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 800,
       "primary": "A16",
@@ -44300,14 +44419,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-04 | 템플릿별 자동 생성 | 검증된 폴더·데이터; 빈 템플릿 최소 구조 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-04 | 템플릿별 검증된 폴더·데이터 자동 생성; 빈 템플릿은 최소 구조 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No verified hero template folder/default-data generation evidence located; empty Workspace alone does not satisfy contract.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-05",
       "status": "LINKED",
       "source_line": 719,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 801,
       "primary": "A16",
@@ -44321,14 +44471,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-05 | 참조 영웅 항목 선택 | 선택 복사 또는 지원되는 참조 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-05 | 기존 영웅 데이터·리소스 선택 복사 또는 지원되는 참조 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 98,
+              "symbol": "_hero_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 189,
+              "symbol": "_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_copy.py",
+              "line": 11,
+              "symbol": "test_hero_copy_scope_preview_cancel_stage_conflict_and_stale"
+            }
+          ],
+          "remaining": "Existing hero scope/selection/copy into volatile draft; reference template integration and full dependency closure UNKNOWN.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-06",
       "status": "LINKED",
       "source_line": 720,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 802,
       "primary": "A16",
@@ -44342,14 +44543,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-06 | ID 변경 | 소유 데이터/공용 참조 구분 및 내부 참조 검사; 일괄 치환 금지 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-06 | ID 변경 시 소유 데이터와 공용 참조 구분, 내부 참조 검사; 무조건 일괄 치환 금지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Exact generic token edit avoids blanket rewrite in inspected flow; ownership/shared-reference ID rename graph and native rewrite not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-07",
       "status": "LINKED",
       "source_line": 721,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 803,
       "primary": "A13",
@@ -44363,14 +44609,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-07 | 기존/사용자 리소스 | 등록·연결 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-07 | 기존/사용자 리소스 등록·연결, 자동 Spine/스킨/사운드 제작 제외 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/resources.py",
+              "line": 7,
+              "symbol": "resolve_hero_images"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 14,
+              "symbol": "test_exact_hero_roles_and_stale_read"
+            }
+          ],
+          "remaining": "Generic synthetic external archive and static resource read; live import blocked and hero-native registration/linking not verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-08",
       "status": "LINKED",
       "source_line": 722,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 804,
       "primary": "A07",
@@ -44385,14 +44688,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-08 | 언어/문자열 | Localization 초기 구조 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-08 | Localization ID 및 초기 언어 구조 생성 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Read-only localization keys/fallback/missing evidence; initial hero localization generation not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-09",
       "status": "LINKED",
       "source_line": 723,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 805,
       "primary": "A13",
@@ -44406,14 +44754,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-09 | 작업 중 저장·재개 | Created/Editing/Incomplete/Invalid/Ready/Transferred 상태(명칭 설계용) |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-09 | 중간 저장·재개, Created/Editing/Incomplete/Invalid/Ready/Transferred 상태(명칭은 설계용) |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 41,
+              "symbol": "test_autosave_failure_coalesce_and_retry_preserve_valid"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Generic memory recovery/editor; hero creation lifecycle and durable resume not verified; proposed state labels not adopted.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-02-10",
       "status": "LINKED",
       "source_line": 724,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 806,
       "primary": "A14",
@@ -44427,14 +44832,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-10 | 필수 파일/ID/참조 검증 | 누락 안내, 미완성 저장 허용, 오류 전달 차단 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-02-10 | 필수 파일·ID·참조 검증 및 누락 안내; 미완성 저장 허용, 검증 실패 전달 차단 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            }
+          ],
+          "remaining": "Frozen syntax/path checks and blocked output with unknown native rules; required hero file/ID/reference validation and incomplete-save distinction pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-03",
       "status": "LINKED",
       "source_line": 725,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 807,
       "primary": "A16",
@@ -44448,14 +44898,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-03 | 선택 콘텐츠 | 추가/제거 | 선택 범위 및 의존성, 근거 있는 관계 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-03 | 선택 콘텐츠 | 추가/제거 | 선택 범위만 구성, 의존성 검사, 실제 근거 있는 연결 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_copy_session.py",
+              "line": 98,
+              "symbol": "_hero_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_copy.py",
+              "line": 11,
+              "symbol": "test_hero_copy_scope_preview_cancel_stage_conflict_and_stale"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 70,
+              "symbol": "test_atomic_group_observation_failure_and_independent_success"
+            }
+          ],
+          "remaining": "Selected copy and atomic group handling only; hero content add/remove with native dependency closure unverified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-04",
       "status": "LINKED",
       "source_line": 726,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 808,
       "primary": "A14",
@@ -44469,14 +44976,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-04 | 충돌 데이터 | 검사·해결 | 출처/근거/해결 결과, 무단 덮어쓰기 없음 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-04 | 충돌 데이터 | 검사·해결 | 근거/출처/해결 결과 표시, 무단 덮어쓰기 없음 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 40,
+              "symbol": "plan_copy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 42,
+              "symbol": "test_existing_path_collision_atomic_skip_and_independent_success"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_copy.py",
+              "line": 11,
+              "symbol": "test_hero_copy_scope_preview_cancel_stage_conflict_and_stale"
+            }
+          ],
+          "remaining": "Generic exact conflict skip/no overwrite and provenance; hero semantic conflict resolution pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-05",
       "status": "LINKED",
       "source_line": 727,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 809,
       "primary": "A14",
@@ -44490,14 +45054,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-05 | 리소스 | 등록·검증 | 의존성/누락/경로 오류, 원본 불변 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-05 | 참조/복사/외부 리소스 | 등록·검증 | 의존성 및 누락/경로 오류 확인, 원본 불변 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/resources.py",
+              "line": 7,
+              "symbol": "resolve_hero_images"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/acquisition.py",
+              "line": 85,
+              "symbol": "stage_copy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 14,
+              "symbol": "test_exact_hero_roles_and_stale_read"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_acquisition.py",
+              "line": 83,
+              "symbol": "test_external_requires_archive_and_exact_registered_evidence"
+            }
+          ],
+          "remaining": "Static resource missing/stale evidence and synthetic copy guard; live registration/dependency/path validation integration pending.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-06",
       "status": "LINKED",
       "source_line": 728,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 810,
       "primary": "P02",
@@ -44511,14 +45132,45 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-06 | 필드/누락 | 도움말 | 근거 있는 규격/예시/제작법 및 미검증 표시 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-06 | 편집 필드/누락 항목 | 도움말 호출 | 근거 있는 규격·예시·제작 방법 및 미검증 표시 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No evidence located for field-context authoring help with sourced specification/examples and explicit unverified status; generic tooltip not sufficient.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-07",
       "status": "LINKED",
       "source_line": 729,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 811,
       "primary": "P02",
@@ -44534,14 +45186,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-07 | 목적/검증 결과 | 전달 | 담당 도구 전달, 직접 패키징 없음 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-07 | 제작 목적/검증 결과 | 전달 | 목적 분류 및 담당 도구로 전달, 직접 패키징 없음 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            }
+          ],
+          "remaining": "Common committed selection/final A14 review; purpose classification and verified hero handoff not demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-08",
       "status": "LINKED",
       "source_line": 730,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 812,
       "primary": "A13",
@@ -44555,14 +45252,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-08 | Workspace | 편집·저장·검증 | 중간 복구/오류 복귀/재검증/기본 내보내기 경로 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-08 | 영웅 Workspace | 편집·저장·검증·전달 | 중간 복구, 오류 복귀, 변경 시 재검증, 기본 내보내기 경로 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 41,
+              "symbol": "test_autosave_failure_coalesce_and_retry_preserve_valid"
+            }
+          ],
+          "remaining": "Volatile edit/undo/revalidation and generic memory recovery; durable storage, actual hero workflow and export pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-09",
       "status": "LINKED",
       "source_line": 731,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 813,
       "primary": "P02",
@@ -44576,14 +45330,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-09 | UI/이미지 | 공통 엔진 호출 | 지원 편집/미리보기/Workspace 결과, Atlas 보호 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-09 | UI/이미지 대상 | 공통 엔진 호출 | 지원되는 편집/미리보기 및 Workspace 결과, Atlas 보호 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_image_preview.py",
+              "line": 7,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_images.py",
+              "line": 62,
+              "symbol": "test_qt_preview_and_placeholder"
+            }
+          ],
+          "remaining": "Generic token edit and static image preview only; shared layout/image editing, output and Atlas protection not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SET-10",
       "status": "LINKED",
       "source_line": 732,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c81979413d14d06016adc), [원문2](https://app.notion.com/p/42ac68f5db4c8160b39eccb19556bc24)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 814,
       "primary": "P02",
@@ -44597,7 +45408,38 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_creation_settings",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c81979413d14d06016adc",
+            "title": "영웅 설정 — SDD 요구사항 정의서",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-10 | GIF | 미리보기·추출 | 선택/전체 PNG, 원본 불변, 직접 게임 적용 제외 |"
+          },
+          {
+            "page_id": "42ac68f5db4c8160b39eccb19556bc24",
+            "title": "REQ-HERO-SETTING-001 — 영웅 설정 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| SET-10 | GIF | 미리보기·추출 | 선택/전체 PNG 추출, 원본 불변, 직접 게임 적용 제외 | 미검증 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No GIF preview/selected or all PNG extraction implementation or assertions located in inspected main tree; static PNG preview is not extraction.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-001",
@@ -50385,5 +51227,29 @@
     "source_exact_table_rows": 23,
     "ac_exact_rows": 23,
     "limitations": "Read-only observations are RELATED_ONLY for authoring requirements; partial direct limited to existing user relationship/comic registration and common Workspace mechanisms. Native authoring, layout/image editors, durable write, game validation and export remain unverified. No test rerun or individual approved revision verification."
+  },
+  "audit_t05_hero_creation_settings_20261212": {
+    "scope": "18 SET-02-01..10 and SET-03..10 rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "EVIDENCE_NOT_LOCATED": 5,
+      "RELATED_ONLY": 9,
+      "PARTIAL_DIRECT_EVIDENCE": 4
+    },
+    "groups": {
+      "SET-02": {
+        "EVIDENCE_NOT_LOCATED": 3,
+        "RELATED_ONLY": 5,
+        "PARTIAL_DIRECT_EVIDENCE": 2
+      },
+      "SET-03-10": {
+        "RELATED_ONLY": 4,
+        "PARTIAL_DIRECT_EVIDENCE": 2,
+        "EVIDENCE_NOT_LOCATED": 2
+      }
+    },
+    "source_exact_table_rows": 18,
+    "ac_exact_rows": 18,
+    "limitations": "Static source/assertion trace, not test execution. New hero template/wizard/default generation/field help/GIF evidence not located in inspected main. Common Workspace mechanisms are partial; native authoring, durable storage and handoff remain gated. No individual approved revision confirmation."
   }
 }
