@@ -387,3 +387,80 @@ def test_stale_backup_and_corrupt_backup_fail_closed():
         service.create_backup_fixture(service.preview_backup_fixture(),confirm=lambda _:True)
         next(service._root.glob("diagnostic-backup-*.json")).write_bytes(b"corrupt")
         assert service.snapshot().status is ResultStatus.ERROR
+
+
+@pytest.mark.parametrize("mode",["tail","all"])
+def test_committed_backup_receipts_detect_deleted_prefix(mode):
+    with IsolatedDiagnosticService() as service:
+        service.lifecycle_failure()
+        for _ in range(2):
+            preview = service.preview_backup_fixture()
+            service.create_backup_fixture(preview,confirm=lambda _:True)
+        paths = sorted(service._root.glob("diagnostic-backup-*.json"))
+        for path in (paths[-1:] if mode=="tail" else paths):
+            path.unlink()
+        assert service.snapshot().status is ResultStatus.ERROR
+        with pytest.raises(ValueError,match="receipt chain"):
+            service.retained_backups_fixture()
+
+
+@pytest.mark.parametrize("point,committed",[
+    ("artifact:partial:BACKUP",False),("artifact:staged:BACKUP",False),
+    ("artifact:published:BACKUP",True),("artifact:partial:COMMITTED",True)])
+def test_backup_interruption_exact_recovery(point,committed):
+    with IsolatedDiagnosticService() as service:
+        service.lifecycle_failure()
+        before = service.snapshot().data
+        locator = service._fixture_locator()
+        backup = service.preview_backup_fixture()
+        def fail(label):
+            if label == point:
+                raise OSError("interrupted backup publication")
+        service._checkpoint = fail
+        with pytest.raises(OSError):
+            service.create_backup_fixture(backup,confirm=lambda _:True)
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            assert again.snapshot().status is ResultStatus.ERROR
+            if tuple(again._root.glob("*.pending")):
+                stage = again.inspect_artifact_recovery_fixture()
+                with pytest.raises(PermissionError):
+                    again.reconcile_artifact_fixture(stage,confirm=lambda _:False)
+                assert again.reconcile_artifact_fixture(stage,confirm=lambda _:True) == stage
+            receipt = again.reconcile_fixture(confirm=lambda _:True)
+            assert receipt.kind == "BACKUP"
+            assert receipt.outcome == ("COMMITTED" if committed else "GAP")
+            assert again.retained_backups_fixture() == ((backup,) if committed else ())
+            assert again.inspect_fixture()["revision"] == backup.revision
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            assert again.snapshot().data == before
+
+
+@pytest.mark.parametrize("phase,committed",[("PREPARING",False),("COMMITTED",True)])
+def test_unpublished_journal_stage_is_not_terminal_evidence(phase,committed):
+    with IsolatedDiagnosticService() as service:
+        locator = service._fixture_locator()
+        def fail(label):
+            if label == "artifact:partial:"+phase:
+                raise OSError("interrupted journal publication")
+        service._checkpoint = fail
+        assert service.lifecycle_failure().status is ResultStatus.ERROR
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            assert again.snapshot().status is ResultStatus.ERROR
+            stage = again.inspect_artifact_recovery_fixture()
+            path = next(again._root.glob("*.pending"))
+            with pytest.raises(ValueError,match="changed"):
+                def mutate(_):
+                    path.write_bytes(b"changed")
+                    return True
+                again.reconcile_artifact_fixture(stage,confirm=mutate)
+            again.reconcile_artifact_fixture(again.inspect_artifact_recovery_fixture(),confirm=lambda _:True)
+            if committed:
+                assert again.reconcile_fixture(confirm=lambda _:True).outcome == "COMMITTED"
+            assert again.inspect_fixture()["revision"] == int(committed)
+        with IsolatedDiagnosticService._attach_fixture(locator) as again:
+            assert again.snapshot().data.issue_count == (1 if committed else None)
+            assert again.inspect_fixture()["abandoned_preparing"] == int(not committed)
+            if not committed:
+                abandoned = next(again._root.glob("*.abandoned-*"))
+                abandoned.write_bytes(b"corrupt")
+                assert again.snapshot().status is ResultStatus.ERROR

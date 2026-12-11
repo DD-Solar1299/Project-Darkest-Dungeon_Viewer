@@ -230,3 +230,55 @@ def test_backup_migration_and_retention_respect_native_gate():
         assert service.retained_backups_fixture() == (backup,)
         assert service.retention_status_fixture()["log_limit"] == 1
         assert service.snapshot().data.issue_count == 1
+
+
+def _artifact_crash(locator,ready,release,point):
+    with NativeDiagnosticCoordinator._attach_fixture(locator) as service:
+        backup = service.preview_backup_fixture()
+        def checkpoint(label):
+            if label == point:
+                ready.set()
+                if not release.wait(30):
+                    raise RuntimeError("artifact writer timeout")
+                os._exit(79)
+        service._checkpoint = checkpoint
+        service.create_backup_fixture(backup,confirm=lambda _:True)
+        os._exit(80)
+
+
+@pytest.mark.parametrize("point,committed",[
+    ("artifact:partial:BACKUP",False),
+    ("artifact:published:BACKUP",True),
+    ("artifact:partial:COMMITTED",True)])
+def test_process_exit_during_backup_artifact_publication(point,committed):
+    with NativeDiagnosticCoordinator() as service:
+        assert service.lifecycle_failure().status is ResultStatus.OK
+        before = service.snapshot().data
+        backup = service.preview_backup_fixture()
+        locator = service._fixture_locator()
+        ctx = mp.get_context("spawn")
+        ready,release = ctx.Event(),ctx.Event()
+        proc = ctx.Process(target=_artifact_crash,args=(locator,ready,release,point))
+        proc.start()
+        try:
+            assert ready.wait(30)
+            with NativeDiagnosticCoordinator._attach_fixture(locator) as again:
+                assert again.snapshot().status is ResultStatus.ERROR
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.inspect_artifact_recovery_fixture()
+        finally:
+            _finish(proc,release,79)
+        assert service.snapshot().status is ResultStatus.ERROR
+        with NativeDiagnosticCoordinator._attach_fixture(locator) as again:
+            if point != "artifact:published:BACKUP":
+                stage = again.inspect_artifact_recovery_fixture()
+                with service._native(exclusive=False):
+                    assert again.inspect_artifact_recovery_fixture() == stage
+                    with pytest.raises(PathSafetyError,match="coordination_busy"):
+                        again.reconcile_artifact_fixture(stage,confirm=lambda _:True)
+                again.reconcile_artifact_fixture(stage,confirm=lambda _:True)
+            assert again.reconcile_fixture(confirm=lambda _:True).outcome == ("COMMITTED" if committed else "GAP")
+            assert again.retained_backups_fixture() == ((backup,) if committed else ())
+        with NativeDiagnosticCoordinator._attach_fixture(locator) as again:
+            assert again.snapshot().data == before
+            assert again.inspect_fixture()["revision"] == backup.revision

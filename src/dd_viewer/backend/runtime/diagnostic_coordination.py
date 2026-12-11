@@ -159,6 +159,12 @@ class NativeDiagnosticCoordinator:
     def reconcile_fixture(self,*,confirm,checkpoint=lambda _:None):
         return self._invoke("reconcile_fixture",confirm=confirm,checkpoint=checkpoint,exclusive=True)
 
+    def inspect_artifact_recovery_fixture(self):
+        return self._invoke("inspect_artifact_recovery_fixture",exclusive=False)
+
+    def reconcile_artifact_fixture(self,preview,*,confirm):
+        return self._invoke("reconcile_artifact_fixture",preview,confirm=confirm,exclusive=True)
+
     def retained_receipts_fixture(self):
         return self._invoke("retained_receipts_fixture",exclusive=False)
 
