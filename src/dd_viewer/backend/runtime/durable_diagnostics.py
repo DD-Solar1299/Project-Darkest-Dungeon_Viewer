@@ -24,7 +24,7 @@ from dd_viewer.shared.contracts.task import TaskEvent, TaskState
 from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
 from dd_viewer.shared.models.identity import require_uuid, Fingerprint
-from dd_viewer.backend.runtime.diagnostic_journal import DiagnosticJournal, MAX_RECORD_BYTES
+from dd_viewer.backend.runtime.diagnostic_journal import DiagnosticJournal, MAX_RECORD_BYTES, MAX_RECORDS
 from dd_viewer.backend.runtime.diagnostic_backup import DiagnosticBackupStore, MAX_BACKUP_BYTES
 
 _APP_ID = 0x44443132
@@ -142,7 +142,7 @@ class IsolatedDiagnosticService:
                 or (st.st_dev,st.st_ino) != self._db_id or st.st_dev != root.st_dev
                 or getattr(st,"st_file_attributes",0) & 0x400 or st.st_size > _DB_LIMIT):
             raise ValueError("unsafe diagnostic fixture path")
-        stages = 0
+        stages = abandoned = 0
         for path in self._root.iterdir():
             if path == self._path:
                 continue
@@ -150,16 +150,21 @@ class IsolatedDiagnosticService:
             name = path.name[:-8] if staged else path.name
             journal = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-(PREPARING|COMMITTED|GAP)[.]json",name)
             backup = re.fullmatch(r"diagnostic-backup-[0-9]{4}-[0-9a-f]{64}[.]json",name)
+            lost = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-PREPARING[.]json[.]abandoned-[0-9a-f]{64}",name)
+            if lost:
+                abandoned += 1
+                if abandoned > MAX_RECORDS:
+                    raise ValueError("diagnostic abandoned evidence capacity")
             if staged:
                 stages += 1
                 if not allow_stage or stages != 1 or not (journal or backup):
                     raise ValueError("diagnostic artifact recovery required")
-            if not journal and not backup and not (allow_hot and path.name == self._path.name+"-journal"):
+            if not journal and not backup and not lost and not (allow_hot and path.name == self._path.name+"-journal"):
                 raise ValueError("diagnostic recovery required")
             obs = path.lstat()
             if (not stat.S_ISREG(obs.st_mode) or obs.st_nlink != 1 or obs.st_dev != root.st_dev
                     or getattr(obs,"st_file_attributes",0) & 0x400
-                    or obs.st_size > (MAX_RECORD_BYTES if journal else MAX_BACKUP_BYTES if backup else _DB_LIMIT)):
+                    or obs.st_size > (MAX_RECORD_BYTES if journal or lost else MAX_BACKUP_BYTES if backup else _DB_LIMIT)):
                 raise ValueError("unsafe diagnostic evidence")
 
     def _artifact(self,path,limit,*,allow_stage=False):
@@ -239,14 +244,33 @@ class IsolatedDiagnosticService:
                 raise PermissionError("explicit exact artifact recovery confirmation required")
             if self._artifact_recovery_evidence() != preview:
                 raise ValueError("diagnostic artifact recovery evidence changed")
-            # Remove only the exact unpublished stage, not any published
-            # artifact. A published PREPARING still needs normal reconciliation.
-            (self._root / (preview[0]+".pending")).unlink()
+            # A partial PREPARING can be the only evidence of a lost
+            # observation. Preserve it under an immutable digest-bound name
+            # in one rename rather than creating a false clean restart.
+            stage = self._root / (preview[0]+".pending")
+            if preview[0].endswith("-PREPARING.json"):
+                abandoned = self._root / (preview[0]+".abandoned-"+preview[2].digest)
+                if abandoned.exists():
+                    raise ValueError("diagnostic abandoned evidence already exists")
+                os.replace(stage,abandoned)
+                if digest(self._artifact(abandoned,MAX_RECORD_BYTES)) != preview[2].digest:
+                    raise ValueError("diagnostic abandoned evidence changed")
+            else:
+                # The published PREPARING remains; normal reconciliation
+                # checks exact DB/backup state. Never remove published files.
+                stage.unlink()
             self._guard(allow_hot=True)
             self._incomplete = True
             return preview
         finally:
             self._gate.release()
+
+    def _abandoned_preparing(self):
+        paths = tuple(self._root.glob("diagnostic-attempt-*-PREPARING.json.abandoned-*"))
+        for path in paths:
+            if digest(self._artifact(path,MAX_RECORD_BYTES)) != path.name.rsplit("-",1)[-1]:
+                raise ValueError("diagnostic abandoned evidence changed")
+        return paths
 
     def _journal(self):
         initial = digest(encode_diagnostics(SessionDiagnosticStorage(),0,()))
@@ -259,7 +283,7 @@ class IsolatedDiagnosticService:
         if (observed[1],digest(observed[3])) != (rev,current):
             raise ValueError("diagnostic snapshot lineage changed")
         DiagnosticBackupStore(self).scan()
-        if any(r.outcome == "GAP" and r.kind != "BACKUP" for r in receipts):
+        if self._abandoned_preparing() or any(r.outcome == "GAP" and r.kind != "BACKUP" for r in receipts):
             self._incomplete = True
         return receipts
 
@@ -454,7 +478,8 @@ class IsolatedDiagnosticService:
                      and row.task.operation_id not in self._live),
                     "seen_operations":len(seen), "uncertain":self._uncertain,
                     "session_incomplete":self._incomplete,
-                    "durable_gaps":sum(r.outcome=="GAP" for r in receipts)}
+                    "durable_gaps":sum(r.outcome=="GAP" and r.kind!="BACKUP" for r in receipts),
+                    "abandoned_preparing":len(self._abandoned_preparing())}
         finally:
             self._gate.release()
 

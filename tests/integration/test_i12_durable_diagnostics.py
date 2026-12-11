@@ -458,4 +458,9 @@ def test_unpublished_journal_stage_is_not_terminal_evidence(phase,committed):
                 assert again.reconcile_fixture(confirm=lambda _:True).outcome == "COMMITTED"
             assert again.inspect_fixture()["revision"] == int(committed)
         with IsolatedDiagnosticService._attach_fixture(locator) as again:
-            assert again.snapshot().data.issue_count == int(committed)
+            assert again.snapshot().data.issue_count == (1 if committed else None)
+            assert again.inspect_fixture()["abandoned_preparing"] == int(not committed)
+            if not committed:
+                abandoned = next(again._root.glob("*.abandoned-*"))
+                abandoned.write_bytes(b"corrupt")
+                assert again.snapshot().status is ResultStatus.ERROR
