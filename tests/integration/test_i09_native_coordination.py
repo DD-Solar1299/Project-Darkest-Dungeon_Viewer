@@ -197,3 +197,75 @@ def test_second_owner_cannot_provision_independent_lock(scenario):
         with pytest.raises(ValueError, match="already owned"):
             NativeExportCoordinator(staging)
         assert coord.inspect_recovery_fixture()[0] == "IDLE"
+
+@pytest.mark.parametrize("count", [5, 10, 20])
+def test_retention_policy_preserves_manual_pins_beyond_count(count):
+    from uuid import uuid4
+    from dd_viewer.backend.services.common.export_retention import select_backups
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    ordered = tuple(uuid4() for _ in range(30))
+    manual = ordered[:2]
+    assert select_backups(ordered, manual, BackupPolicy(True, count)) == manual + ordered[-count:]
+    assert select_backups(ordered, manual, BackupPolicy(False, count)) == manual
+
+
+def test_retention_checkpoint_reopens_and_policy_never_deletes(scenario):
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    staging, first, result, proposal, approval = _replacement(scenario)
+    with NativeExportCoordinator(staging) as coord:
+        assert coord.retention_status_fixture()["state"] == "CURRENT"
+        receipt = coord.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True)
+        assert coord.retention_status_fixture()["state"] == "APPENDED"
+        with pytest.raises(PermissionError):
+            coord.checkpoint_retention_fixture(BackupPolicy(True, 5), confirm=lambda _: False)
+        saved = coord.checkpoint_retention_fixture(BackupPolicy(True, 5), confirm=lambda _: True)
+        assert saved["state"] == "CURRENT" and saved["selected_backups"] == (receipt.backup.backup_id,)
+        assert not saved["deletion_allowed"]
+        with NativeExportCoordinator._attach_fixture(coord._fixture_locator()) as reopened:
+            assert reopened.retention_status_fixture() == saved
+            pin = reopened.checkpoint_retention_fixture(BackupPolicy(False, 5),
+                             manual=(receipt.backup.backup_id,), confirm=lambda _: True)
+            assert pin["selected_backups"] == (receipt.backup.backup_id,)
+            disabled = reopened.checkpoint_retention_fixture(BackupPolicy(False, 5), confirm=lambda _: True)
+            assert disabled["selected_backups"] == ()
+            assert disabled["review_only_excess"] == (receipt.backup.backup_id,)
+            assert disabled["protected_artifacts"] == saved["protected_artifacts"]
+            assert reopened.retained_publication_receipts() == (first, receipt)
+
+
+@pytest.mark.parametrize("mode", ["missing", "corrupt", "artifact"])
+def test_retention_floor_blocks_missing_or_changed_evidence(scenario, mode):
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    staging, _, result, proposal, approval = _replacement(scenario)
+    with NativeExportCoordinator(staging) as coord:
+        receipt = coord.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True)
+        coord.checkpoint_retention_fixture(BackupPolicy(), confirm=lambda _: True)
+        manifest = staging._root / "export-retention.json"
+        if mode == "missing":
+            manifest.unlink()
+        elif mode == "corrupt":
+            manifest.write_bytes(b"corrupt")
+        else:
+            (staging._root / receipt.backup.location.folder / "project.xml").write_bytes(b"changed")
+        with pytest.raises((OSError, ValueError)):
+            coord.retention_status_fixture()
+        with pytest.raises((OSError, ValueError)):
+            coord.reconcile_publication_fixture(confirm=lambda _: True)
+
+
+def test_interrupted_retention_write_retains_old_manifest_and_blocks(scenario):
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    staging, _, result, proposal, approval = _replacement(scenario)
+    with NativeExportCoordinator(staging) as coord:
+        coord.publish_package_fixture(result, proposal, approval=approval, confirm=lambda *_: True)
+        path = staging._root / "export-retention.json"
+        before = path.read_bytes()
+        def fail(point):
+            assert point == "retention:before_replace"
+            raise OSError("interrupted")
+        with pytest.raises(OSError):
+            coord.checkpoint_retention_fixture(BackupPolicy(), confirm=lambda _: True, checkpoint=fail)
+        assert path.read_bytes() == before
+        assert tuple(staging._root.glob("export-retention-*.tmp"))
+        with pytest.raises(ValueError, match="unfinished retention"):
+            coord.retained_publication_receipts()

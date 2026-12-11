@@ -16,20 +16,22 @@ from dd_viewer.backend.workspace.windows_path_guard import (
     hold_coordination, observe_root,
 )
 from dd_viewer.backend.services.common.export_staging import IsolatedExportStaging
+from dd_viewer.backend.services.common.export_retention import ExportRetention
 
 _ANCHOR = "destination.bin"
 _SHARED = frozenset({
     "prior_observation", "publication_status_fixture", "inspect_recovery_fixture",
     "retained_publication_receipts", "verify_stage", "verify_package_fixture",
-    "preview_package_fixture",
+    "preview_package_fixture", "retention_status_fixture",
 })
 _EXCLUSIVE = frozenset({
     "stage_fixture", "materialize_package_fixture", "publish_package_fixture",
-    "reconcile_publication_fixture",
+    "reconcile_publication_fixture", "checkpoint_retention_fixture",
 })
 _RECOVERY = frozenset({
     "prior_observation", "publication_status_fixture", "inspect_recovery_fixture",
     "retained_publication_receipts", "reconcile_publication_fixture",
+    "retention_status_fixture", "checkpoint_retention_fixture",
 })
 
 
@@ -67,6 +69,8 @@ class NativeExportCoordinator:
             self._data = observe_root(str(staging._root.resolve(strict=True)))
             with guard_existing(self._root, _ANCHOR, protected=self._protected) as held:
                 self._expected = held.observation
+            with self._native(exclusive=True):
+                ExportRetention(staging).initialize()
         except BaseException:
             self._sentinel.cleanup()
             self._coord.cleanup()
@@ -130,12 +134,29 @@ class NativeExportCoordinator:
                 if self._staging is not None:
                     # Refresh cached pending/receipt state after another
                     # cooperating process has performed recovery.
-                    self._staging._publication.reload()
-                    return getattr(self._staging, name)(*args, **kwargs)
+                    return self._dispatch(self._staging, name, args, kwargs)
                 with IsolatedExportStaging._attach_recovery_fixture(self._locator) as attached:
-                    return getattr(attached, name)(*args, **kwargs)
+                    return self._dispatch(attached, name, args, kwargs)
         finally:
             self._gate.release()
+
+    @staticmethod
+    def _dispatch(staging, name, args, kwargs):
+        retention = ExportRetention(staging)
+        retention.verify()
+        staging._publication.reload()
+        if name == "retention_status_fixture":
+            return retention.status()
+        if name == "checkpoint_retention_fixture":
+            return retention.capture(*args, **kwargs)
+        return getattr(staging, name)(*args, **kwargs)
+
+    def retention_status_fixture(self):
+        return self._invoke("retention_status_fixture")
+
+    def checkpoint_retention_fixture(self, policy, *, manual=(), confirm, checkpoint=lambda _: None):
+        return self._invoke("checkpoint_retention_fixture", policy, manual,
+                            confirm=confirm, checkpoint=checkpoint)
 
     def stage_fixture(self, *args, **kwargs):
         return self._invoke("stage_fixture", *args, **kwargs)
