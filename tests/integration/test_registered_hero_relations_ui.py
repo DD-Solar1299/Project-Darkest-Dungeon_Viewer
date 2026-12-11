@@ -130,6 +130,14 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         codex.registered_open.click()
         drain()
         assert "beta.info.darkest" in codex.registered_detail.toPlainText()
+        detail=codex.registered_detail.toPlainText()
+        snapshot=codex.snapshot
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            shell.lang.setCurrentIndex(shell.lang.findData(lang))
+            app.processEvents()
+            assert codex.registered_detail.toPlainText()==detail and not codex.registered_detail.isHidden()
+            assert codex.snapshot is snapshot and codex.registered_ref==beta
+            assert not bridge.busy
         assert codex.snapshot.hero_ref==alpha
         codex.registered_close.click()
         assert codex.registered_detail.isHidden() and codex.registered_list.currentRow()==0

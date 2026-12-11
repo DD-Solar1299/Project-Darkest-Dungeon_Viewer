@@ -239,3 +239,51 @@ def test_minimize_and_busy_close_keep_worker_then_safe_finish():
     finally:
         release.set()
         finish(window,bridge)
+
+
+def test_loc_diagnostic_ui_language_retains_exact_result(tmp_path):
+    from dd_viewer.shared.models.preferences import UI_LANGUAGE_OPTIONS
+    app=QApplication.instance() or QApplication([])
+    root=tmp_path/"mod"
+    fixture(root)
+    loc=root/"localization"
+    loc.mkdir()
+    path=loc/"test.string_table.xml"
+    original=b'<root><language id="english"><entry id="present">A</entry><entry id="missing">B</entry></language><language id="koreana"><entry id="present">C</entry></language></root>'
+    path.write_bytes(original)
+    bridge,window,_=make_window()
+    panel=window.read_panel
+    try:
+        window.show()
+        register(window,root,SourceType.LOCAL_MOD)
+        window.open_route("data")
+        assert panel.loc_load.isEnabled()
+        panel.loc_load.click()
+        wait_for(lambda:panel.loc_list is not None and not bridge.busy)
+        panel.loc_files.setCurrentIndex(0)
+        panel.loc_source.setText("english")
+        panel.loc_target.setText("koreana")
+        assert panel.loc_run.isEnabled()
+        panel.loc_run.click()
+        wait_for(lambda:panel.loc_report is not None and not bridge.busy)
+        data=panel.loc_report
+        files=panel.loc_list
+        choice=panel.loc_files.currentData()
+        epoch=panel.loc_epoch
+        assert data.missing_occurrences==1 and data.extra_occurrences==0
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(lang))
+            app.processEvents()
+            assert panel.loc_list is files and panel.loc_report is data
+            assert panel.loc_files.currentData()==choice and panel.loc_epoch==epoch
+            assert window.ui("alpha.loc.not_approval") in panel.loc_result.toPlainText()
+            assert window.ui("alpha.loc.counts").format(missing=1,extra=0,issues=data.issue_count) in panel.loc_result.toPlainText()
+            assert data.file_ref.fingerprint.digest in panel.loc_result.toPlainText()
+            assert window.ui("alpha.loc.file_count").format(count=len(files.items)) in panel.loc_summary.text()
+            assert window.applied_settings.game_language=="koreana"
+            assert not bridge.busy
+        panel.loc_target.setText("french")
+        assert panel.loc_report is None and not panel.loc_result.toPlainText()
+        assert path.read_bytes()==original
+    finally:
+        finish(window,bridge)

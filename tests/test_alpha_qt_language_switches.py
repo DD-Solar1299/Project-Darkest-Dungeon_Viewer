@@ -261,3 +261,60 @@ def test_alpha_state_label_retranslation_preserves_observed_state():
         assert ui("field.index_revision_value").format(presentation_index_revision=7) in label.text()
         assert "exact_record_id" in label.text()
     label.close()
+
+
+def test_alpha_retained_specialist_detail_renderers():
+    from types import SimpleNamespace as N
+    from dd_viewer.bootstrap import create_read_session,create_diagnostics,READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
+    from PySide6.QtWidgets import QDialog,QPlainTextEdit
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"favorites","hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"))
+    fav,settings=create_preferences(nav,ui_language="koreana")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        build=window.hero_build_panel
+        viewer=window.hero_viewer_panel
+        codex=window.hero_codex_panel
+        ref=N(entity_type="effect",data_id="effect_fixture",source=N(value="local_mod"),source_id="source-1",record_id="record-1",record_revision=2)
+        raw=N(file_ref=N(path="effects/test.effects.darkest"),text='effect: .name "effect_fixture" .chance 100%',byte_count=45,parse_status="OK",truncated=False)
+        record=N(ref=ref,coverage="PARTIAL",evidence=(),value_form="RAW_OBSERVED",fields=(N(name="chance",status="OBSERVED",values=("100%",)),))
+        detail=N(record=record,description=N(record=record,buff_coverage="NOT_DECLARED",buffs=()),raw_files=(raw,))
+        viewer.file_preview_data=raw
+        dialog=QDialog(viewer)
+        dialog.detail_text=QPlainTextEdit(dialog)
+        viewer.effect_dialog=dialog
+        viewer.effect_detail_data=detail
+        codex.set_detail_message(codex.related_detail,"label.loading_exact_record")
+        codex.set_detail_message(codex.registered_detail,"status.exact_destination_unavailable")
+        node=N(name="effect",line=3,fields=(N(name="chance",line=3,values=(N(raw="100%"),)),))
+        for lang,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(lang))
+            app.processEvents()
+            # Direct presentation fixture: not an accepted game/engine projection.
+            build.render_exact_detail("modifier_detail",detail)
+            viewer.render_file_preview()
+            viewer.render_effect_dialog()
+            expected=declaration_preview_text(detail,window.ui)
+            assert build.mod_detail.toPlainText()==expected and dialog.detail_text.toPlainText()==expected
+            assert raw.text in expected and "RAW_OBSERVED" in expected
+            assert window.ui("alpha.declaration.original_preview") in expected
+            assert viewer.file_preview_data is raw and viewer.effect_detail_data is detail
+            assert raw.text in viewer.file_preview.toPlainText()
+            assert dialog.windowTitle()==window.ui("alpha.viewer.effect_buff_read_only")
+            assert codex.related_detail.toPlainText()==window.ui("label.loading_exact_record")
+            assert codex.registered_detail.toPlainText()==window.ui("status.exact_destination_unavailable")
+            assert window.ui("label.value_value_line_value.e92e209d").format(f_name="chance",value_1="100%",f_line=3) in viewer.fields(node,window.ui)
+            assert window.applied_settings.game_language=="koreana"
+        viewer.file_changed()
+        assert viewer.file_preview_data is None and not viewer.file_preview.toPlainText()
+        viewer.clear_effect_dialog(dialog)
+        dialog.close()
+        codex.close_related()
+        codex.close_registered()
+        assert not codex.detail_messages
+    finally:
+        window.close()
+        assert bridge.shutdown()

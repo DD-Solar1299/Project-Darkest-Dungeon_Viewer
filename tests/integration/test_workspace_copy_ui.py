@@ -137,7 +137,9 @@ def test_workspace_copy_panel_with_real_worker(tmp_path,monkeypatch):
         if project.tokens.count()>1:project.tokens.setCurrentIndex(1)
         token=project.tokens.currentData()
         snapshot=project.view
+        target=project.targets.currentData()
         project.translate()
+        assert project.targets.currentData()==target and project.targets.currentText()==project.target_text(target)
         assert project.tokens.currentData()==token and project.view is snapshot
         assert project.input.text()=='"edited"'
         # Restore the existing test's original edit target.
