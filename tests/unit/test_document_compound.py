@@ -63,7 +63,7 @@ def test_hero_real_normalizer_shape():
     assert vals["최대 체력"][1] == "33"
     assert vals["피해량 최소"][1] == "6" and vals["피해량 최대"][1] == "12"
     assert vals["방어력 (%)"][1] == "0" and vals["기절 저항 (%)"][1] == "0%"
-    assert vals["기상 확률"][0] is FieldStatus.UNKNOWN
+    assert vals["기상 확률 (%)"][0] is FieldStatus.UNKNOWN
     assert vals["출혈 저항 (%)"][0] is FieldStatus.MISSING
     assert {x.group for x in project_occurrences(r.data, ("resistances",))} == {"저항력 원문"}
 
