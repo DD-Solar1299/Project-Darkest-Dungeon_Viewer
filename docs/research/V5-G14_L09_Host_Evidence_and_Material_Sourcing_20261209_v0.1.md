@@ -227,3 +227,59 @@ G14-SCOPE-01 범위, DLL 내부/모딩 사례만 연구. 기존 복원 파일 �
 관찰: 사용자 정의 데이터 해석 → icon resource map → native overlay에 icon entry 추가 → 기존 그룹 활성/tooltip/query/pulse를 선택적으로 연결. 단순 이미지 교체와 달리 프로세스 코드 및 UI 조회 결과 변경. 일반 버프의 전투 계산이 불변이라는 전체 증거는 없음. Import에 VirtualAlloc/Protect/Query, 파일 쓰기/읽기, FreeLibrary 및 TerminateProcess 존재. 이는 capability로 구분하며 실제 모든 호출 효과/Save 직접 변경/네트워크/정상 종료·hook rollback/asset release 미검증. 사용자 정의 데이터 규칙은 제작자 문서 수준과 직접 명령어 근거를 구분. 현재 Darkest.exe에 signature 재대조 안 함. 기존 G14/DA/WORK-AREA 최신 기준 참조; 제품 채택 NONE.
 
 판정 STATIC\_DEEP\_REVIEW\_PARTIAL. 내장 기능 DLL 3/8 선별 분석(MinHook 별도). G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 제품 설계/REQ/AC/TV/CR/코드/main 변경 없음. 원본 바이너리/제작자 설명서 전체/개인 경로/게임 patch 정보 외부 복제 없음. 다음 DeathBlowCapMod/ProtectionCapMod 공통 상한 변경 기법 비교.
+
+### G14-L09 후속 — DeathBlowCapMod / ProtectionCapMod 공통 상한 변경 및 충돌 근거 (2026-12-11 KST)
+
+G14-SCOPE-01 및 W39/W40 협업 분담 확인. G14는 DLL 자체의 구현 및 개별 변경 후보를 제공, 모드 호환성 담당이 교차 빌드/전체 조합/최종 충돌 판단 관리. 동일 0.24 설치 ZIP CRC 정상, installer SHA256 f6187e628196a1bbc96397777aa94750f5d171581ca5f00dddef4e99544401bb, 기존 복원 파일 16/16 SHA256 Inno metadata 재대조 일치. 두 DLL 및 cfg/설명서 직접 읽기, objdump PE/정적 명령어 및 문자열 비교. 현행 host 19428352 B SHA256 f9d914ca1d7d9ad3ff4f151a46e4853e532ce1f5f109f700b0c1381a3f7e0d12 직접 재확인. host PE sections의 읽기 전용 바이트 검색만 수행, 원본/메모리/설정 변경 및 DLL/게임 실행 없음. 소스 미확보. 아래 내부 RVA는 DLL 자체 위치; host의 패치 주소/바이트 원문은 복제하지 않음.
+
+| 표본 | Bytes | SHA256 |
+| --- | --- | --- |
+| DeathBlowCapMod.dll | 17408 | 036d52815360dc56e32829e11df816be170ebc2992c58076d5ec37eed42f1957 |
+| ProtectionCapMod.dll | 17408 | a83fc74dd009684c5e0507fdd548629ed5eb2da7536c818738eeb014d77ac692 |
+| DeathBlowCap.cfg | 417 | 47cdd751dfaa76fba0d04c9b47dbe230c03dd124232c04263934d7a7aaa5b8a2 |
+| ProtectionCap.cfg | 464 | 7ae4813a6a4d265f6a96894f07e2003ea830437ff2b94498750073c148b68eb3 |
+| Built-in Features.txt | 38339 | 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750 |
+
+공통 AMD64/PE32+, section6, import6 DLL/46 심볼, export0, .pdata65 entries(함수 전체 수 아님), LoadConfig 존재, TLS/Delay Import/Security directory 없음. KERNEL32/VCRUNTIME140 및 CRT API-set4. 직접 MinHook import 없음. Death entry2210 / Protection2230. 자체 라이선스/SBOM 미확인.
+
+#### 제작자 규격 및 실제 기본값 (설명서 170\~230행)
+
+DeathBlowCap.cfg 배포 cap=0.87, ProtectionCap.cfg 배포 cap=0.80. DLL .data 초기 float는 Death 0.87 / Protection 0.95. 설정 파일 없거나 유효 cap 없으면 내부 초기값 유지; 누락 파일은 기본 cfg 쓰기 시도. Protection 설정 삭제/잘못된 값이 원본 0.80 복귀가 아니라 0.95 변경으로 이어질 수 있음. 설치 cfg 정상·원래 값이면 아래 네 scan 모두 old==new로 skip. 숫자/백분율 입력, # 및 // 주석, 0\~10 경계 clamp, 게임 설치 단위 공통 적용/재시작 필요. 문서상 재설치 시 설정 유지·제거 시 삭제는 compiled installer 전수 복원/실제 실행 미검증. 1.0 초과 음수 확률/피해 위험 및 Protection1.0의 무피해 설명은 제작자 주장으로 분리, 실제 전투 결과 미검증. 상한 변경은 능력치 실제 값 강제 설정과 다름.
+
+#### 공통 함수 흐름 대조
+
+| 관점 | Death / Protection DLL 내부 RVA | 직접 관찰 및 제한 |
+| --- | --- | --- |
+| Attach | 1CD0 / 1CF0 | PROCESS\_ATTACH 분기, DisableThreadLibraryCalls, GetModuleFileNameA, 경로 구성 및 CreateDirectoryA, CreateThread로 worker 전달, TRUE 반환. worker handle CloseHandle 및 별도 detach rollback 근거 없음. |
+| CFG | 1230 / 1230 | fopen\_s/fgets/strtof, 공백 및 주석 제거, cap 대소문자 무시 비교, 끝 % 처리, max/min clamp, 유효 값 기록. 끝 포인터가 입력 시작과 같은지만 invalid로 판정하는 분기 관측; 전체 숫자 문법/특수값 안전 검증 아님. |
+| Worker | 1A40 / 1A60 | Sleep(3000), 현재 main module 및 K32GetModuleInformation, PE section table에서 .text 찾기. 실패 로그/종료. 실제 host build/hash/signature allowlist 검사 근거 없음. |
+| 상수 표기 | 1C55\~1C9C / 1C75\~1CBC | old cap과 old cap<i>100 두 float 표현에 대해 새 cap 및 새 cap</i>100으로 네 scan 호출(정렬형 두 번 후 코드형 두 번). old==new이면 각 scan skip. |
+| 정렬형 scan | 1660 / 1680 | module base\~SizeOfImage를 VirtualQuery region 단위 순회; committed, 특정 읽기 가능 protection, guard 제외. region base부터 4-byte stride로 원래 float 비트와 동일한 DWORD 조회, VirtualProtect(PAGE\_READWRITE), 4-byte 쓰기 및 protection 복원. .text도 포함될 수 있음. section별 능력치 의미 검사 없음. |
+| 코드형 scan | 1860 / 1880 | .text 범위 bytewise 탐색, RIP-relative memory immediate 형태 및 register immediate 형태의 제한된 opcode/ModRM 판별, 동일 DWORD 교체. 전체 명령어 경계 decoder나 의미 검증 아님. PAGE\_EXECUTE\_READWRITE 및 복원, FlushInstructionCache 호출. |
+| 실패·복구 | 각 scan | 보호 변경 실패 해당 후보 skip, 나머지 진행; 보호 복원/캐시 flush 결과 확인 없음, 정렬형 scan의 cache flush 근거 없음. 동시 스레드 정지·전역 lock·all-or-nothing transaction·원본 저장/복구 근거 없음. |
+| 로그/파일 | 10D0 / 10D0, CFG | OutputDebugStringA \[DeathBlowCap\]/\[ProtCap\] 및 생성/누락 cfg 처리, 별도 로그 파일 구현 근거 없음. 원본 EXE 디스크 쓰기 직접 근거 없음; 프로세스 메모리 변경 확인. |
+
+두 DLL은 함수 Hook/Trampoline을 설치하는 방식이 아닌 동일 수치 검색/직접 쓰기 방식. 동일한 cap 상수가 다른 의미의 코드/데이터에도 존재할 수 있다는 제작자 경고와 실제 넓은 검색 범위가 일치. 메모리 scan 범위는 region 기반이라 raw-file-backed section 범위의 정적 count와 실제 count가 다를 수 있음.
+
+#### 현재 host 읽기 전용 후보 대조
+
+실행하지 않은 원래 Darkest.exe PE의 raw-backed virtual section 범위만 검사(4-byte 정렬 DWORD 동등 비교와 .text의 두 immediate 형식 및 길이 경계). actual mapped page protection/zero-filled region/relocation/dynamic changes/다른 모드 변경은 반영하지 않음. 두 종류 검색의 동일 시작점 중복 제거, 4-byte 후보 범위 교차 검사. 실제 쓰기/호스트 패치 없음.
+
+| 원래 값 | 정렬형 후보 | 코드형 후보 | 같은 시작점 중복 | 고유 후보 | 섹션 |
+| --- | --- | --- | --- | --- | --- |
+| Death 0.87 | 1 | 1 | 1 | 1 | .text 1 |
+| Death 87.0 | 0 | 0 | 0 | 0 | 없음 |
+| Protection 0.80 | 3 | 1 | 0 | 4 | .text 3, .rdata 1 |
+| Protection 80.0 | 1 | 0 | 0 | 1 | .rdata 1 |
+
+Death 고유1 / Protection 고유5, 같은 시작점0, 서로 겹치는 4-byte 구간 쌍0. .text의 Death1 및 Protection3 후보를 해당 .pdata 함수 범위 내 objdump로 확인: Death1 및 Protection1은 RIP-relative memory immediate 초기화, Protection 나머지2는 객체/stack memory immediate. Protection의 .rdata2 사용 의미는 미확인. 이 위치들의 모든 의미가 능력치 상한이라는 근거는 없음. 정렬형과 코드형의 중복 Death1은 첫 scan 변경 성공 시 두 번째 동일 old 검색에서 사라질 수 있음; 실제 로그 count 합산 금지. 현재 파일의 후보 교집합0은 전체 게임 기능·타 빌드·실행 중 충돌 없음의 판정이 아님.
+
+#### 충돌 근거 및 인계
+
+- 제작자 문서에 상대 DLL 원래 값으로 변경 시 상대가 다시 변경할 수 있다는 명시 경고. 현재 바이너리의 값 기준 순차 scan과 일치. 원본 값의 후보 위치가 서로 달라도 선행 변경이 후행 검색 대상의 값을 만들 수 있음.
+- 배포 cfg 정상 원래 값이면 두 DLL 모두 skip하므로 해당 상수 쓰기 경로는 발생하지 않음(초기화/설정 접근까지 없다는 의미 아님).
+- 추상 값 전이 예시(실행/패치 없음): Death가 0.87을 0.80으로 변경한 후 Protection이 0.80을 다른 값으로 변경하면 Death가 변경한 위치도 검색 후보가 될 수 있음; 역순으로 Protection이 0.80→0.87 이후 Death가 0.87을 변경하는 상황도 동일. 상대의 scan이 실제로 실행되는 조건(old!=new), 성공적인 쓰기 및 동일 검색 범위 전제. 단독 상한 변경과 독립적인 동시 실행/로드 순서 보장 없음.
+- 3초 대기 worker가 각각 생성되므로 모듈 로딩 순서 자체가 scan 완료 순서를 보장하지 않음. 정렬/코드 scan은 페이지 권한을 직접 변경하므로 다른 모듈의 코드 검사/메모리 접근과 경쟁할 가능성. actual scheduling/쓰기 성공/중간 상태/복구 미검증.
+- W39/W40 기존 REQUEST에 host SHA와 정적 후보 집계·범위 종류·원래 값 기반 재검색 위험·검사/실패 조건을 응답 자료로 연결. 전체 교차 빌드/다른 DLL과의 exact hook 및 write-range overlap 판정은 호환성 담당 유지. 원본 game patch 위치/bytes는 외부 복제하지 않으며 같은 host의 위 읽기 전용 검색 근거 재사용.
+
+현재 판정 STATIC\_DEEP\_REVIEW\_PARTIAL, 내장 기능 DLL 5/8 선별 분석(MinHook 별도), 두 상한 DLL의 원본 host 후보 직접 교집합 없음/값·실행 순서 의존 충돌 후보 있음. 호환성 확정/실제 게임 검증 없음. G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN, 제품 채택 NONE. 기존 코드/main/기준선/REQ/AC/TV/CR 및 권한 불변. 다음 scroll\_wheel.dll.
