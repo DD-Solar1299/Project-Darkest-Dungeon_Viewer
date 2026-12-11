@@ -123,6 +123,10 @@ class TaskProgress(QProgressBar):
         self.setRange(0,1)
         self.setValue(0)
 
+    def present_owned(self,task,operation_id):
+        """No fabricated percent and no progress borrowed from another screen."""
+        self.present(task if task is not None and operation_id is not None and task.operation_id==operation_id else None)
+
     def present(self,task,progress=None):
         if task is None or task.state.terminal:
             self.setRange(0,1)
