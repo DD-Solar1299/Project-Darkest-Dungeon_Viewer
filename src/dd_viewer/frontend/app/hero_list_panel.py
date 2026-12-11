@@ -10,6 +10,7 @@ from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import set_standing
 from dd_viewer.frontend.components.primitives import present_toggle
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
 
@@ -49,9 +50,15 @@ class HeroListPanel(QWidget):
         self.reference=QComboBox()
         self.refresh=QPushButton()
         self.next=QPushButton()
-        for w in (self.search,self.source,self.order,self.mode,self.reference,self.refresh,self.next):
-            row.addWidget(w)
+        for w in (self.search,self.refresh,self.next):row.addWidget(w)
         layout.addLayout(row)
+        filters=QHBoxLayout()
+        for w in (self.source,self.order,self.mode,self.reference):
+            w.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            w.setMinimumContentsLength(8)
+            w.currentTextChanged.connect(w.setToolTip)
+            filters.addWidget(w,1)
+        layout.addLayout(filters)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
@@ -262,7 +269,10 @@ class HeroListPanel(QWidget):
                 msg+=' | '+self.shell.ui("display.state.partial")
             elif self._page_status is ResultStatus.OK and self.page.total==0:
                 msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
-        self.note.setText(msg)
+        state=(DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.page is not None else
+            DataState.PARTIAL if not self.error_key and self._page_status is ResultStatus.PARTIAL else
+            DataState.EMPTY if not self.error_key and self._page_status is ResultStatus.OK and self.page is not None and self.page.total==0 else None)
+        present_status_badge(self.note,msg,state=state)
         self.render_items()
 
     def render_items(self,*_):
