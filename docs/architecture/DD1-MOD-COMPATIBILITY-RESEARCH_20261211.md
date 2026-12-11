@@ -732,3 +732,84 @@ functions JS 순수 fixture19/19: three-valued AND6, existence/active/class OR i
 Reproduction outline: group by session/stream/seq, identical JSON payload duplicate vs unequal conflict; group each stream and sort seq, expected start1, gaps between seq, optional declared single-stream end; no end→tail UNKNOWN. In state fixture one state_after row with evidence observed returns stated result, zero or multiple→UNKNOWN. In predicate fixture observed boolean→true/false else UNKNOWN. In buffer fixture first cap rows accepted, remaining seq listed lost. Limitations: JSON key order treated as payload identity for canonical fixtures only; no multi-stream tail reconciliation, concurrency/causal join, conflicting duplicate quarantine or crash-tail guarantee implemented. Not production algorithm; actual conflicting record resolution/causality requires further verification.
 ### 후속 검증/인계
 실환경 시험 후보: 기존 data declaration 5개 스킬(antiquarian protect_me) 및 native 1개, conditional true/false/missing, repeat/multi-target, alternate/scalar, CT and IM both enabled only approved exact combination, UI filtered/non-filtered, loss/duplicate/order, buffer overload/stop, same-event independently observed state and actual original/Save invariant. 실제 시험 NOT_RUN, 성능 수치/지원/회복 미확인. 기존 86범위/2779조합/36/78쌍 유지, 신규 Hook 없음. ENG-003/TV05 중심, ENG-004/005/TV03/06 safety/compatibility, GR/A05 typed provider and semantic mapping reuse. G14 STATIC_PARTIAL/TV31 NOT_RUN, V5 TV17 NOT_RUN, RIGHTS OPEN/product NONE. 기존 독립 연구 파일만 수정, 기존 요구사항/Plan/Main/원본/Save 불변. 다음 연구 후보: BuffActive 조건 selector와 원본 데이터의 rule_type 매핑 및 실제 데이터 제공자 관측 경계 대조(기존 GR 결과 우선). 
+
+
+## 2026-12-12 KST — BuffActive rule_type 이름·selector·평가 분기 대응
+사용자 지시. 가이드/W39/W40, ENG R002의 ENG-003/005·TV05/06, 직전 3f208ec/blob 8f96e70a 및 2ad53f7의 기존 CT/IM/BI 근거 재사용. 이번 실제 PE read-only: Darkest(5).exe SHA256 4d78fbfaa65b7d002d2208d02da809200f4a5723119521180e30100d6f1a75f2, Darkest(4).exe f9d914ca1d7d9ad3ff4f151a46e4853e532ce1f5f109f700b0c1381a3f7e0d12 일치. /tmp/ddbuffcompare.py 기존 native target 재사용, /tmp/ddrules.py, ddrulemap.py, ddruleold.py, ddrulemeta.py 및 objdump Intel. GR 기존 정확 표본 집계는 [PR83 고정 근거](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4ce4ee1dea38ff73c6f708d3855e0830e6954f59/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md) blob ab337548f4c94af8d9a603a2c7773d4d3d50cd44 의 rule_type 표를 직접 읽어 재사용. Base/non_exported 2022 정의, 2019 IDs, 27 rule names, inverse true59 및 remove_if_not_active true1. 원본 Buff JSON 또는 GR CSV raw를 이번 새로 확보/재파싱한 것은 아님. DLC/모드 전수 아님.
+
+### 1. 이름 등록 및 lookup 정적 연결
+- 이전/최신 양 EXE에서 always 문자열에 대한 실제 .text LEA 참조와 containing .pdata initializer를 추적: 이전 RVA 77f60~79286(491360~496262), 최신 79340~7a666(496448~501350). 55개의 연속 이름 복사 대상과 초기화 레코드, 44B stride(0x2c) 및 인덱스0..54 순서 55/55 동일. 이름 문자열을 직접 읽어 표 작성. 단순 .rdata 전체 문자열 포함 검사가 아님. 각각 name storage +0, hash DWORD+32, format DWORD+36, +40/+41 플래그, +42 별도 byte store 확인. 초기화 루프의 32bit hash h=h*53+byte (0 시작) 55개 등록 이름에서 고유55; 임의 외부 문자열 전체의 충돌 부재 보장 아님. case-sensitive exact name 비교 및 hash-only lookup 후보를 구분.
+- 최신 Buff JSON loader의 selected range 4aa770~4acf68에서 rule_type 키와 값 추출, 4aaeea~4aaf4f 동일 hash 계산 및 table +32에서 44B stride로 55개 비교; 첫 일치 index, 실패 진단 BuffRule: Invalid type %s 후 0x37(55) 선택. 저장 대상 임시 Buff base rsp+0x50=rbp-0xb0 (생성 호출431240), selector [rbp-0x54]=+0x5c. is_false_rule parse [rbp-0x50]=+0x60. rule_data.float parse float [rbp+0]=+0xb0, string copy[rbp+4] 후 hash [rbp+0x44]=+0xf4. base/offset 산술, 별도 직렬화 함수 및 BuffActive field references와 일치. loader 이후 4acfa0/4313a0 calls 관찰, 실제 등록 객체 복사 전체 수명/우선권 미검증. native diagnostics at 5fd4a0 등 selector+0x5c에 44를 곱해 동일 name table 사용. 7c48f0 등 표시 함수도 같은 index/name 및 +0x60 참조. 따라서 이름↔selector 정적 대응 근거 강함. 55는 이 lookup의 no-match sentinel이지 등록된 조건 아님. 이후 모든 객체 경로에서 55를 어떻게 처리하는지는 미확인. 원본 parser patch/실행 없음.
+- 최신 4ace84~4aceb9 조건부 진단: selected flag +41이 nonzero이고 string hash가 0이면 'Buff: %s has invalid rule data for rule type %s that requires string in rule_data' 로그 호출. Always 및 inversion 조합에 대한 별도 진단 문자열/분기 확인. 진단 로그를 등록 거부 또는 실제 평가 실패와 동일시하지 않음. +40/+41 initialized word는 각각 숫자/문자열 인자 표시에 대응하는 강한 근거(7c65d9~7c65e4 및 위 string 진단); 전체 필수성·기본값·법적 범위 아님. format DWORD 0/1/2/3은 7c67e0~7c68c9에서 0 진단/0 결과, 1 정수 변환, 2 상수 가산 후 정수 변환, 3 상수 곱 후 정수 변환 경로(표시용 후보) 확인. +42의 의미 미확인(skill만1). 165/165 selected metadata store (55x3, zero reg initialized) 이전/최신 동일.
+
+### 2. 전체 대응표 (등록 순서, 역사 GR 관측 수)
+D = BuffActive main evaluation switch가 별도 evaluation branch를 가리킴(내부 추가 호출 가능). H = 공통 helper로 위임, selected actor-kind predicate가 true일 때 helper concrete branch. H→V = 동일 조건에서 helper default virtual-call로 넘어감(1은 helper range 밖). 다른 actor kind에서는 H도 vtable path 사용. 모든 규칙의 상세 semantics/실행 보장 아님. Fmt, N, S, X는 초기화 값 그대로; N/S는 인자 표시 플래그의 연구용 명칭. GR 0은 해당 기존 Base/non_exported projection에서 미관측이지 게임/모드 전체 미사용 또는 비지원 아님.
+| selector | rule_type | GR N | route | Fmt(+36) | N(+40) | S(+41) | X(+42) |
+|---:|---|---:|---|---:|---:|---:|---:|
+| 0 | always | 962 | D | 0 | 0 | 0 | 0 |
+| 1 | monsterSize | 4 | H→V | 1 | 1 | 0 | 0 |
+| 2 | lightbelow | 127 | D | 1 | 1 | 0 | 0 |
+| 3 | lightabove | 103 | D | 1 | 1 | 0 | 0 |
+| 4 | hpbelow | 66 | D | 3 | 1 | 0 | 0 |
+| 5 | hpabove | 29 | D | 3 | 1 | 0 | 0 |
+| 6 | stress_below | 0 | H | 1 | 1 | 0 | 0 |
+| 7 | stress_above | 3 | H | 1 | 1 | 0 | 0 |
+| 8 | afflicted | 26 | H | 0 | 0 | 0 | 0 |
+| 9 | virtued | 10 | H | 0 | 0 | 0 | 0 |
+| 10 | meleeonly | 61 | H | 0 | 0 | 0 | 0 |
+| 11 | rangedonly | 67 | H | 0 | 0 | 0 | 0 |
+| 12 | firstroundonly | 80 | D | 0 | 0 | 0 | 0 |
+| 13 | actorStatus | 28 | D | 0 | 0 | 1 | 0 |
+| 14 | monsterType | 97 | H→V | 0 | 0 | 1 | 0 |
+| 15 | at_deaths_door | 42 | H | 0 | 0 | 0 | 0 |
+| 16 | in_rank | 144 | D | 2 | 1 | 0 | 0 |
+| 17 | target_in_rank | 0 | D | 2 | 1 | 0 | 0 |
+| 18 | has_buff | 0 | D | 0 | 0 | 1 | 0 |
+| 19 | in_camp | 37 | H→V | 0 | 0 | 0 | 0 |
+| 20 | in_dungeon | 36 | D | 1 | 0 | 1 | 0 |
+| 21 | in_room | 0 | D | 0 | 0 | 0 | 0 |
+| 22 | in_corridor | 1 | D | 0 | 0 | 0 | 0 |
+| 23 | walking_backwards | 1 | H→V | 0 | 0 | 0 | 0 |
+| 24 | in_activity | 18 | H→V | 0 | 0 | 1 | 0 |
+| 25 | riposte | 0 | D | 0 | 0 | 0 | 0 |
+| 26 | skill | 25 | D | 0 | 0 | 1 | 1 |
+| 27 | in_mode | 1 | D | 0 | 0 | 1 | 0 |
+| 28 | actor_base_class | 0 | D | 0 | 0 | 1 | 0 |
+| 29 | is_vampire | 0 | H | 0 | 0 | 0 | 0 |
+| 30 | target_is_vampire | 0 | D | 0 | 0 | 0 | 0 |
+| 31 | has_quirk | 0 | H→V | 0 | 0 | 1 | 0 |
+| 32 | monster_type_count_min | 22 | H→V | 1 | 1 | 1 | 0 |
+| 33 | is_guarded | 10 | D | 0 | 0 | 0 | 0 |
+| 34 | target_is_guarded | 0 | D | 0 | 0 | 0 | 0 |
+| 35 | is_stealthed | 0 | D | 0 | 0 | 0 | 0 |
+| 36 | target_is_stealthed | 0 | D | 0 | 0 | 0 | 0 |
+| 37 | has_item_id | 0 | H→V | 0 | 0 | 1 | 0 |
+| 38 | has_item_type | 0 | H→V | 0 | 0 | 1 | 0 |
+| 39 | is_guarding | 0 | D | 0 | 0 | 0 | 0 |
+| 40 | target_is_guarding | 0 | D | 0 | 0 | 0 | 0 |
+| 41 | torch_setting | 0 | D | 0 | 0 | 1 | 0 |
+| 42 | is_actor_status | 5 | D | 0 | 0 | 1 | 0 |
+| 43 | target_hpbelow | 0 | D | 3 | 1 | 0 | 0 |
+| 44 | target_hpabove | 0 | D | 3 | 1 | 0 | 0 |
+| 45 | attacking_monster_type | 17 | H→V | 0 | 0 | 1 | 0 |
+| 46 | no_trinkets | 0 | H | 0 | 0 | 0 | 0 |
+| 47 | activated_first | 0 | H | 0 | 0 | 0 | 0 |
+| 48 | activated_last | 0 | H | 0 | 0 | 0 | 0 |
+| 49 | ondeathsdoorenter | 0 | H | 3 | 1 | 0 | 0 |
+| 50 | negative_quirk_above | 0 | H | 1 | 1 | 0 | 0 |
+| 51 | quest_uses_remaining_above | 0 | H | 1 | 1 | 0 | 0 |
+| 52 | target_is_burning | 0 | D | 0 | 0 | 0 | 0 |
+| 53 | any_is_burning | 0 | D | 0 | 0 | 0 | 0 |
+| 54 | is_target_corpse | 0 | D | 0 | 0 | 0 | 0 |
+55등록, GR27/27 name membership 일치, 28은 해당 표에서 미관측. main D31/H24; H selected concrete14, V fallback10. GR27 중 D14 types/1617 definitions, H13/405. GR sum2022 확인. 해당 count는 실제 실행 빈도/호출 횟수 아님. 55개 등록명을 지원 whitelist로 자동 채택하거나 GR 기존 MC-04-01 generation scope를 확대하지 않음.
+
+### 3. BuffActive 분기 구조 및 교차 빌드
+이전 selected function RVA475210 / 최신479cd0. main selector 범위0..54와 선행 gate lookup, actor-kind-dependent gate lookup, final evaluation lookup, common helper의 별도 lookup 각각 확인. 양 host raw table group-index byte arrays 55/46/55/46 = 202/202 동일 (gate unique7, additional gate5, evaluation28, helper15 group indexes; helper unique group count 직접 비교는 table byte equality 근거). target absolute RVAs 다름. 등록 metadata 및 분기 그룹 보존은 ABI/객체 layout·vcall·전체 구현 동일성 아님. 기존 buff stride472→1048 및 actor field 이동 유지.
+- main gate 실패 경로가 final inversion 전 false 반환하는 selected path 확인. final evaluation sil/old dil 및 subobject+0x60 nonzero이면 논리 반전(최신47a64f~47a665, 이전475b6f~475b85). 모든 미평가/누락 조건을 inverse로 true 처리하면 안 됨.
+- 양 빌드 hpbelow/hpabove, target_hpbelow/target_hpabove shared evaluation route: 4/5 선택 시 RCX source actor, 43/44는 R9 contextual target candidate; 현재 값 / 별도 계산 함수 결과의 ratio 및 rule_data.float에 대한 ordered inclusive <= 또는 >=. 실제 HP 최대값 함수의 전체 계산/0 denominator/NaN/모든 actor kind 미검증. lightbelow/above는 global value와 threshold strict < 또는 >. stress_below/above는 selected helper에서 actor float inclusive <=/>=, actor field 이전+0x128c→최신+0x12fc. 경계 equality의 명령어 근거이며 해당 numeric field의 전체 의미 및 다른 route 미검증.
+- in_rank/target_in_rank: selected actor/target bitmask BSF (lowest set bit, empty->-1)와 float threshold의 truncation-to-int equality. 게임 표시 1~4열과 내부 값 대응/다중 점유 의미 미확인. firstroundonly compares global DWORD to1, prerequisite game context. in_dungeon compares hashed selector against current context helper result, in_room/corridor checks context field0/1, skill compares +0xf4 hash to skill object+0x4c, in_mode compares source actor field. actorStatus13 and is_actor_status42 same evaluation branch but different chosen object (13 R9 context,42 RCX source), first gate differs; no alias/automatic rewrite. is_guarded/target_is_guarded same helper with different actor arguments; is_guarding counterpart similarly. stealth source/target selected float >0. always sets true in final branch; inversion may return false.
+- H group via 484be0: actor vtable+0x148 check, false→vtable+0x80; true→selector6..51 additional lookup, default→vtable+0x80. 14 concrete and 10 V fallback among H24. monsterType, monster_type_count_min, attacking_monster_type remain separately registered (14/32/45) and selected fallback; exact virtual target implementations/subject/count logic unresolved. Other enum/argument/target mappings remain partial. Native helper opcode checks for afflicted/virtued count nonzero, melee/ranged separate branch, not full semantic proof.
+
+### 4. 합성 검증 및 관측 활용
+이번 functions JS 실제 fixture24/24: hpbelow/hpabove, stress_below/stress_above, lightbelow/lightabove 각각 아래/같음/위 값 (0.25/0.5/0.75, threshold0.5; finite float32 abstraction) 18, evaluated true/false inverse2, early gate fail before inverse1, unknown gate1, missing numeric1, unsupported condition1. Gate false model returns false before invert; unknown model stays null. 이것은 선택된 comparator·gate 모형이며 실제 엔진 실행, 실제 수치 단위/NaN 분기 재현, 전체 조건 evaluator 또는 제품 validator 아님. 55 registered hash uniqueness, GR 27/27 및 2022 합계 별도 산술 검증. 
+타임라인 관측에는 exact rule_type/selector + context availability + actual predicate return + inversion flag + evidence kind를 분리하고, 조건 실패 vs 선행 문맥 부족 vs observer unknown을 구분할 후보. 실제 actorStatus/monsterType alias 금지. 원본 데이터/다른 DLL/Save에 쓰지 않음. GR/V4-3/A05에 55명/27 관측 대비 및 metadata/경계 근거 인계; 기존 grammar/authoring whitelist, REQ/Plan, product adoption 자동 변경 없음. 86범위/2779조합/36/78쌍 불변. G14 STATIC_PARTIAL, TV31 및 V5 TV17 NOT_RUN, RIGHTS OPEN, product NONE. 다음: H→V 위임 규칙의 actor-kind별 vtable 대상 및 monsterType/attacking_monster_type/count 의미·DLC raw 연구와 대조. 실제 실행/권리/격리 별도 승인. 기존 독립 DLL 연구 파일만 수정, 새 문서/DB/ID/Main 변경 없음.
