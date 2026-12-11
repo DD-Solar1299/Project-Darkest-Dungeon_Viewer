@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r22",
+  "version": "2026-12-12-r23",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -618,8 +618,8 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "Additional specimen analysis and integration audit; Arduous detailed work delegated to Codex",
-    "handoff": "Independent Codex verification delta received and integrity verified; Arduous addendum execution/results not evidenced; consolidated HOLD.",
+    "next": "Receive Arduous_Static_Delta_20261212.zip in shared private research storage, verify CRC/manifest, link evidence; Codex completes remaining static scope and existing isolated runtime plan separately.",
+    "handoff": "Independent verification delta r21 verified; Arduous partial report received r23, local evidence ZIP not accessible; consolidated HOLD.",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
       "bm_r4_dlc_name_candidates": 191,
@@ -1179,9 +1179,9 @@
       "effects": 4182,
       "buffs": 5541,
       "fire_edge_paths": 10,
-      "status": "PARTIAL_STATIC_CODEX_HANDOFF",
+      "status": "PARTIAL_STATIC_CODEX_REPORT_RECEIVED_EVIDENCE_PENDING",
       "remaining": "full typed refs, resource body, baseline/GR, Rev4/runtime/rights",
-      "remaining_owner": "Codex (user directed); actual acceptance/execution unconfirmed"
+      "remaining_owner": "Codex; execution reported, detailed artifact verification pending"
     },
     "eleventh": {
       "workshop_id": "3176516267",
@@ -1193,9 +1193,9 @@
       "dlc_relative_candidates": 8,
       "hero_upgrade_paths": 93,
       "empty_dsl_paths": 3,
-      "status": "PARTIAL_STATIC_CODEX_HANDOFF",
+      "status": "PARTIAL_STATIC_CODEX_REPORT_RECEIVED_EVIDENCE_PENDING",
       "remaining": "semantic provider/feature preservation audit and current parent version compatibility",
-      "remaining_owner": "Codex (user directed); actual acceptance/execution unconfirmed"
+      "remaining_owner": "Codex; execution reported, detailed artifact verification pending"
     },
     "latest_supplement": {
       "url": "https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view",
@@ -1206,6 +1206,38 @@
       "drive_metadata": "MATCH",
       "readback": "NOT_RUN",
       "scope": "Derived inventory and selected comparisons; private Drive, no raw assets"
+    },
+    "arduous_codex_report": {
+      "status": "REPORTED_PARTIAL_STATIC_EVIDENCE_PENDING",
+      "date_kst": "2026-12-12",
+      "source_baseline": "r14",
+      "reported": {
+        "base_file_hash_matches": 6849,
+        "patch_file_hash_matches": 171,
+        "png_integrity_pass": 2645,
+        "musketeer_atlas_image_missing_candidates": 1,
+        "more_quests_generation_and_sewer_unlock": "reconfirmed",
+        "music_torch_setting_absent": 49,
+        "zip_crc": "PASS",
+        "payload_hash_matches": 31,
+        "raw_assets_and_save_excluded": true
+      },
+      "artifact": {
+        "file_name": "Arduous_Static_Delta_20261212.zip",
+        "availability": "LOCAL_ONLY_REPORTED; not accessible in GPT; Drive/Project/Library search no match",
+        "sha256": "NOT_RECEIVED",
+        "gpt_verification": "NOT_RUN"
+      },
+      "remaining": [
+        "Full typed relations",
+        "Exact GR/Ode row linking",
+        "Spine/LOC2/audio body",
+        "Actual game and effective loader/feature preservation verification",
+        "Artifact intake and integrity verification",
+        "Rights and full Rev4"
+      ],
+      "runtime": "NOT_RUN",
+      "product_adoption": "NOT_ADOPTED"
     }
   },
   "additional_spider_nests_2": {
