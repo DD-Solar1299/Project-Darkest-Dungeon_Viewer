@@ -1,14 +1,13 @@
 """I09 private-directory publication experiment.
 
 Reuses the existing logical approval, inventory and backup review contracts.
-No external path, product authorization, native lock, or crash recovery.
+No external path, product authorization or native lock.
 Two directory renames for replacement are not an atomic swap. An interrupted
 attempt is blocked and its old output, backup, new candidate and phase records
 are retained for inspection during the owning fixture's lifetime.
 """
 from dataclasses import dataclass
 from hashlib import sha256
-import json
 import os
 from uuid import UUID, uuid4
 
@@ -20,6 +19,7 @@ from dd_viewer.shared.models.export_replacement import (
 )
 from dd_viewer.shared.models.identity import Fingerprint
 from dd_viewer.shared.models.export_replacement import _manifest
+from dd_viewer.backend.services.common.export_journal import ExportJournal, stamps
 from dd_viewer.backend.services.common.export_package import (
     FixturePackageResult, require_package_candidate,
 )
@@ -62,6 +62,8 @@ class FixturePublication:
         self.phase = "IDLE"
         self.receipt = None
         self.used_packages = set()
+        self.journal = ExportJournal(staging)
+        self.receipts = {}
 
     def _target(self):
         return self.s._root / self.s.destination.folder
@@ -85,17 +87,155 @@ class FixturePublication:
             ("PUBLISHED_FIXTURE", self.phase) if self.receipt else ("IDLE", self.phase))
 
     def _record(self, operation, phase, details):
-        # Each immutable record is flushed independently. No assertion of
-        # directory flush, cross-process durability, or authenticated log.
         self.phase = phase
-        raw = (json.dumps({"schema": 1, "operation_id": str(operation),
-                           "phase": phase, **details},
-                          sort_keys=True, separators=(",", ":"),
-                          ensure_ascii=True) + "\n").encode("ascii")
-        name = f"publication-{operation}-{phase}.json"
-        self.s._copy_bytes(self.s._root, name, raw)
-        stamp = OutputFileStamp(name, Fingerprint(sha256(raw).hexdigest()), len(raw))
-        self.s._read_stamp(self.s._root, stamp)
+        self.journal.append(operation, phase, details)
+
+    def _backup(self, d):
+        if d["backup"] is None:
+            return None
+        location = ExportDestinationCandidate(self.s.destination.root_ref, 0, d["backup"])
+        value = BackupObservation(UUID(d["backup"][7:]), location,
+                                  Fingerprint(d["prior_sha256"]), stamps(d["prior_files"]))
+        if value.fingerprint.digest != d.get("backup_sha256"):
+            raise ValueError("backup journal binding changed")
+        self._exact_inventory(self.s._root / d["backup"], value.files)
+        return value
+
+    def _receipt(self, row):
+        d = row["details"]
+        return FixturePublicationReceipt(UUID(row["operation_id"]), UUID(d["output_id"]),
+            UUID(d["package_id"]), Fingerprint(d["package_sha256"]), Fingerprint(d["prior_sha256"]),
+            stamps(d["expected_files"]), self._backup(d), d["displaced"])
+
+    def _package_evidence(self, d):
+        root = self.s._root / f"package-{d['package_id']}"
+        self._exact_inventory(root, stamps(d["expected_files"]))
+        name = f"manifest-{d['package_id']}.json"
+        size = self.s._regular(self.s._root / name).st_size
+        if size > 1024 * 1024:
+            raise ValueError("manifest size limit")
+        self.s._read_stamp(self.s._root, OutputFileStamp(name, Fingerprint(d["manifest_sha256"]), size))
+
+    def reload(self):
+        groups, _, _ = self.journal.scan()
+        prior, receipts, used = self.s._initial_prior, {}, set()
+        pending = None
+        for group in groups:
+            row = group[-1]
+            d = row["details"]
+            if (d["prior_sha256"] != prior.fingerprint.digest
+                    or d["prior_observation_id"] != str(prior.observation_id)
+                    or d["prior_state"] != prior.state
+                    or stamps(d["prior_files"]) != prior.files
+                    or d["prior_output_id"] != (str(prior.output_id) if prior.output_id else None)
+                    or (prior.workspace_id is not None and str(prior.workspace_id) != d["workspace_id"])):
+                raise ValueError("output registry lineage changed")
+            package = UUID(d["package_id"])
+            if package in used:
+                raise ValueError("package journal replay")
+            used.add(package)
+            if row["phase"] == "CONFIRMED":
+                self._package_evidence(d)
+                receipt = self._receipt(row)
+                if receipt.displaced_folder:
+                    self._exact_inventory(self.s._root / receipt.displaced_folder, receipt.backup.files)
+                self.s._absent(self.s._root / d["new"])
+                receipts[receipt.operation_id] = receipt
+                prior = PriorOutputObservation(UUID(d["next_observation_id"]), self.s.destination,
+                    "OBSERVED_MANAGED", receipt.files, receipt.output_id, UUID(d["workspace_id"]))
+            elif row["phase"] != "ABORTED":
+                pending = row
+            elif "backup_sha256" in d:
+                self._backup(d)
+        if pending is None:
+            if prior.state == "OBSERVED_ABSENT":
+                self.s._absent(self._target())
+            else:
+                self._exact_inventory(self._target(), prior.files)
+        self.s._prior = prior
+        self.receipts, self.used_packages = receipts, used
+        self.receipt = next(reversed(receipts.values()), None)
+        self.pending = UUID(pending["operation_id"]) if pending else None
+        self.phase = groups[-1][-1]["phase"] if groups else "IDLE"
+        return pending
+
+    def _exists(self, path):
+        self.s._guard()
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return False
+        self.s._regular(path, directory=True)
+        return True
+
+    def _matches(self, path, expected):
+        return self._exists(path) and compare_inventory(expected, self.s._inventory(path)).matches
+
+    def inspect_recovery(self):
+        row = self.reload()
+        if row is None:
+            return ("CONFIRMED" if self.receipt else "IDLE", None, None)
+        d, phase = row["details"], row["phase"]
+        self._package_evidence(d)
+        target = self._target()
+        new = self.s._root / d["new"]
+        old, proposed = stamps(d["prior_files"]), stamps(d["expected_files"])
+        replacing = d["prior_state"] == "OBSERVED_MANAGED"
+        displaced = self.s._root / d["displaced"] if replacing else None
+        backup_path = self.s._root / d["backup"] if replacing else None
+        target_exists = self._exists(target)
+        new_exists = self._exists(new)
+        displaced_exists = self._exists(displaced) if replacing else False
+        if new_exists:
+            self._exact_inventory(new, proposed)
+        if "backup_sha256" in d:
+            self._backup(d)
+        elif replacing and self._exists(backup_path):
+            self._exact_inventory(backup_path, old)
+        if displaced_exists:
+            self._exact_inventory(displaced, old)
+        old_at_target = self._matches(target, old) if replacing else not target_exists
+        new_at_target = self._matches(target, proposed)
+        action = "RECOVERY_REQUIRED"
+        if (old_at_target and not displaced_exists and
+                phase in ("PREPARING", "BACKUP_VERIFIED", "PREPARED", "RESTORE_INTENT")):
+            action = "ABORT_OLD_INTACT"
+        elif (replacing and not target_exists and displaced_exists and new_exists
+                and "backup_sha256" in d and phase in ("PREPARED", "OLD_RETAINED", "RESTORE_INTENT")):
+            action = "RESTORE_OLD"
+        elif (new_at_target and not new_exists and
+              ((not replacing and phase == "PREPARED") or
+               (replacing and displaced_exists and phase == "OLD_RETAINED"))):
+            action = "CONFIRM_NEW"
+        # Full row + physical outcome is the explicit confirmation binding.
+        return (action, self.pending, Fingerprint(sha256(
+            repr((row, action, target_exists, new_exists, displaced_exists)).encode("utf-8")).hexdigest()))
+
+    def reconcile(self, *, confirm):
+        observation = self.inspect_recovery()
+        action, operation, _ = observation
+        if action not in ("ABORT_OLD_INTACT", "RESTORE_OLD", "CONFIRM_NEW"):
+            raise ValueError("no exact recoverable publication")
+        if confirm(observation) is not True:
+            raise PermissionError("explicit fixture recovery confirmation required")
+        if self.inspect_recovery() != observation:
+            raise ValueError("recovery evidence changed")
+        groups, _, _ = self.journal.scan()
+        row = groups[-1][-1]
+        d = row["details"]
+        if action == "RESTORE_OLD":
+            if row["phase"] != "RESTORE_INTENT":
+                self._record(operation, "RESTORE_INTENT", d)
+            displaced = self.s._root / d["displaced"]
+            self._exact_inventory(displaced, stamps(d["prior_files"]))
+            self._backup(d)
+            self.s._absent(self._target())
+            os.rename(displaced, self._target())
+            self._exact_inventory(self._target(), stamps(d["prior_files"]))
+        phase = "CONFIRMED" if action == "CONFIRM_NEW" else "ABORTED"
+        self._record(operation, phase, d)
+        self.reload()
+        return phase
 
     def _copy_inventory(self, source, target, expected):
         self.s._absent(target)
@@ -120,6 +260,9 @@ class FixturePublication:
         return source
 
     def publish(self, result, proposal, *, approval, confirm, checkpoint):
+        if self.pending is not None:
+            raise ValueError("publication recovery required")
+        self.reload()
         if self.pending is not None:
             raise ValueError("publication recovery required")
         source = self._package(result)
@@ -171,6 +314,10 @@ class FixturePublication:
                 "proposal_sha256": proposal.fingerprint.digest,
                 "prior_sha256": prior.fingerprint.digest, "prior_state": prior.state,
                 "prior_output_id": str(prior.output_id) if prior.output_id else None,
+                "prior_observation_id": str(prior.observation_id),
+                "next_observation_id": str(uuid4()),
+                "output_id": str(prior.output_id if replacing else uuid4()),
+                "manifest_sha256": sha256(candidate.manifest).hexdigest(),
                 "destination": self.s.destination.folder, "new": new.name,
                 "backup": backup_path.name if backup_path else None,
                 "displaced": displaced.name if replacing else None,
@@ -228,16 +375,14 @@ class FixturePublication:
                 self._exact_inventory(displaced, prior.files)
                 self._exact_inventory(backup_path, prior.files)
             self._check_context(current, snapshot, lease, proposal)
-            output_id = prior.output_id if replacing else uuid4()
+            output_id = UUID(details["output_id"])
             receipt = FixturePublicationReceipt(operation, output_id, result.package_id,
                 candidate.fingerprint, prior.fingerprint, candidate.expected, backup,
                 displaced.name if replacing else None)
-            details["output_id"] = str(output_id)
             self._record(operation, "CONFIRMED", details)
-            self.s._prior = PriorOutputObservation(uuid4(), self.s.destination,
-                "OBSERVED_MANAGED", candidate.expected, output_id, current.ref.workspace_id)
-            self.receipt = receipt
-            self.pending = None
+            self.reload()
+            if self.receipts.get(operation) != receipt:
+                raise ValueError("durable fixture receipt mismatch")
             return receipt
         finally:
             try:

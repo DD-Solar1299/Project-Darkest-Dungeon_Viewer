@@ -350,3 +350,80 @@ def test_publication_rechecks_new_candidate_after_confirmation(scenario):
         staging.publish_package_fixture(result, proposal, approval=approval, confirm=confirm)
     assert not (staging._root / staging.destination.folder).exists()
     assert staging.publication_status_fixture()[0] == "IDLE"
+
+def _crash_writer(connection, point):
+    import os
+    generator = scenario.__wrapped__()
+    value = next(generator)
+    staging, _, result, proposal, approval = _replacement(value)
+    connection.send(staging._fixture_locator())
+    connection.close()
+    def crash(label):
+        if label == point:
+            os._exit(79)
+    staging.publish_package_fixture(result, proposal, approval=approval,
+                                    confirm=lambda *_: True, checkpoint=crash)
+    os._exit(80)
+
+
+@pytest.mark.parametrize("point,action,terminal", [
+    ("publication:after_stage", "ABORT_OLD_INTACT", "ABORTED"),
+    ("publication:after_backup", "ABORT_OLD_INTACT", "ABORTED"),
+    ("publication:before_switch", "ABORT_OLD_INTACT", "ABORTED"),
+    ("publication:after_old_move", "RESTORE_OLD", "ABORTED"),
+    ("publication:after_publish", "CONFIRM_NEW", "CONFIRMED"),
+])
+def test_actual_process_exit_and_fixture_recovery(point, action, terminal):
+    import multiprocessing as mp
+    import shutil
+    ctx = mp.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_crash_writer, args=(child, point))
+    locator = None
+    proc.start()
+    child.close()
+    try:
+        assert parent.poll(30), "writer did not provide fixture locator"
+        locator = parent.recv()
+        proc.join(30)
+        assert proc.exitcode == 79
+        with IsolatedExportStaging._attach_recovery_fixture(locator) as reopened:
+            assert reopened.inspect_recovery_fixture()[0] == action
+            with pytest.raises(PermissionError):
+                reopened.reconcile_publication_fixture(confirm=lambda _: False)
+            assert reopened.reconcile_publication_fixture(confirm=lambda _: True) == terminal
+            receipts = reopened.retained_publication_receipts()
+            assert len(receipts) == (2 if terminal == "CONFIRMED" else 1)
+            prior = reopened.prior_observation()
+            assert prior.files == receipts[-1].files
+        with IsolatedExportStaging._attach_recovery_fixture(locator) as again:
+            assert again.inspect_recovery_fixture()[0] == "CONFIRMED"
+            assert again.retained_publication_receipts() == receipts
+    finally:
+        parent.close()
+        if proc.is_alive():
+            proc.kill()
+            proc.join(5)
+        proc.close()
+        if locator is not None:
+            shutil.rmtree(locator[0])
+
+
+def test_confirmed_receipt_and_registry_reconstructed(scenario):
+    staging, receipt, _ = _first_publication(scenario)
+    prior = staging.prior_observation()
+    with IsolatedExportStaging._attach_recovery_fixture(staging._fixture_locator()) as reopened:
+        assert reopened.prior_observation() == prior
+        assert reopened.retained_publication_receipts() == (receipt,)
+
+
+@pytest.mark.parametrize("mode", ["missing", "corrupt"])
+def test_restart_rejects_missing_or_corrupt_journal(scenario, mode):
+    staging, _, _ = _first_publication(scenario)
+    record = next(staging._root.glob("publication-*-PREPARING.json"))
+    if mode == "missing":
+        record.unlink()
+    else:
+        record.write_bytes(b"corrupt")
+    with pytest.raises(ValueError):
+        IsolatedExportStaging._attach_recovery_fixture(staging._fixture_locator())

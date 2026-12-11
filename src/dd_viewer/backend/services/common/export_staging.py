@@ -58,6 +58,7 @@ class IsolatedExportStaging:
         self._identity = (st.st_dev, st.st_ino)
         self.destination = ExportDestinationCandidate(uuid4(), 0, "fixture-output")
         self._prior = PriorOutputObservation(uuid4(), self.destination, "OBSERVED_ABSENT")
+        self._initial_prior = self._prior
         self._store = store
         self._authorize = authorize
         self._observe_context = observe_context
@@ -69,6 +70,64 @@ class IsolatedExportStaging:
         self._package_attempts = set()
         self._packages = {}
         self._publication = FixturePublication(self)
+        self._recovery_only = False
+
+    def _fixture_locator(self):
+        self._guard()
+        return (self._root, self._identity, self.destination, self._initial_prior)
+
+    @classmethod
+    def _attach_recovery_fixture(cls, locator):
+        """Trusted parent handoff after the original writer has exited.
+
+        No session or authority restored, no ordinary staging/publication.
+        """
+        root, identity, destination, prior = locator
+        from tempfile import gettempdir
+        if (not isinstance(root, Path) or not root.is_absolute()
+                or not root.name.startswith("dd-i09-isolated-")
+                or root.parent.resolve(strict=True) != Path(gettempdir()).resolve(strict=True)
+                or not isinstance(destination, ExportDestinationCandidate)
+                or destination.folder != "fixture-output"
+                or not isinstance(prior, PriorOutputObservation)
+                or prior.state != "OBSERVED_ABSENT" or prior.destination != destination):
+            raise ValueError("invalid recovery fixture locator")
+        self = cls.__new__(cls)
+        self._root, self._identity, self.destination = root, identity, destination
+        self._initial_prior = self._prior = prior
+        self._temporary = None
+        self._closed = False
+        self._lock = Lock()
+        self._recovery_only = True
+        self._publication = FixturePublication(self)
+        self._guard()
+        self._publication.reload()
+        return self
+
+    def inspect_recovery_fixture(self):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            return self._publication.inspect_recovery()
+        finally:
+            self._lock.release()
+
+    def reconcile_publication_fixture(self, *, confirm):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            return self._publication.reconcile(confirm=confirm)
+        finally:
+            self._lock.release()
+
+    def retained_publication_receipts(self):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            self._publication.reload()
+            return tuple(self._publication.receipts.values())
+        finally:
+            self._lock.release()
 
     def __enter__(self):
         return self
@@ -82,7 +141,8 @@ class IsolatedExportStaging:
         try:
             if not self._closed:
                 self._closed = True
-                self._temporary.cleanup()
+                if self._temporary is not None:
+                    self._temporary.cleanup()
         finally:
             self._lock.release()
 
@@ -150,6 +210,8 @@ class IsolatedExportStaging:
         return tuple(sorted(rows, key=lambda r: r.path))
 
     def _context(self, proposal):
+        if self._recovery_only:
+            raise PermissionError("recovery fixture has no publication authority")
         review = proposal.export_review
         require_export_review(review)
         context = proposal.context
