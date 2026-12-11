@@ -7,6 +7,31 @@ from dd_viewer.frontend.components.state import ViewStateLabel,Presentation,Data
 from dd_viewer.shared.models.related import RelationStatus
 
 
+def declaration_text(detail):
+    """Plain text only; consume A06 projection without interpreting game data."""
+    description=detail.description
+    if description is None:return ""
+    lines=["READ ONLY · observed declarations, not applied effects",
+           "Units / localization binding / actual activation: UNVERIFIED"]
+    def append(record):
+        ref=record.ref
+        lines.append(f"{ref.entity_type}: {ref.data_id} | {record.coverage}")
+        lines.append(f"Source: {ref.source.value} | {ref.source_id} | RecordID: {ref.record_id} | revision {ref.record_revision}")
+        for e in record.evidence[:8]:
+            lines.append(f"Evidence: {e.file_ref.path} | {e.span} | SHA-256: {e.fingerprint.digest if e.fingerprint else 'UNKNOWN'}")
+        lines.append("Value form: "+record.value_form+" (JSON values are not original number spellings)")
+        for field in record.fields:
+            lines.append(f"{field.name}: {field.status}"+(" | "+" | ".join(field.values) if field.values else ""))
+    append(description.record)
+    lines.append("Buff relations: "+description.buff_coverage)
+    for link in description.buffs:
+        e=link.relation.edge
+        lines.append(f"Buff reference: {e.target_data_id} | {e.resolution.value} | {e.evidence.file_ref.path} | {e.evidence.span}")
+        if link.declaration is not None:append(link.declaration)
+        elif link.relation.other_ref is not None:lines.append("Target declaration: UNAVAILABLE")
+    return "\n".join(lines)
+
+
 class ViewerPreview(QWidget):
     def __init__(self,panel):
         super().__init__()
@@ -112,7 +137,7 @@ class ViewerPreview(QWidget):
             detail=self.t("공통 읽기 전용 상세","Common read-only inspector")+" · "+ref.data_id)
         fields=d.record.parsed_data
         self.texts[0].setPlainText(f"DataID: {ref.data_id}\nType: {ref.entity_type}\nRecordID: {ref.record_id}\n"
-            f"Record revision: {ref.record_revision}\nIndex revision: {rev}\n\n"+str(dict(fields)))
+            f"Record revision: {ref.record_revision}\nIndex revision: {rev}\n\n"+(declaration_text(d) if d.description is not None else str(dict(fields))))
         self.texts[1].setPlainText(f"Source: {ref.source.value}\nSourceID: {ref.source_id}\nMod ID: {ref.source_mod_id or '—'}\n"
             +"\n".join(f"{f.path}\nSHA-256: {f.fingerprint.digest if f.fingerprint else '—'}" for f in d.record.related_files))
         self.texts[2].setPlainText(self.t("레코드 원문 필드","Record raw fields")+"\n"+str(dict(d.record.raw_data))+"\n\n"+

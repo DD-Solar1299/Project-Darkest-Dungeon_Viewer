@@ -121,3 +121,47 @@ def test_failed_refresh_and_cancel_preserve_last_good(tmp_path):
         assert not search(session).data.items
     finally:
         session.close()
+
+
+def test_localization_diagnostic_session_scope_revision_and_binary(tmp_path):
+    import pytest
+    from dd_viewer.shared.errors import ErrorCode
+    root=tmp_path/"a"
+    fixture(root)
+    loc=root/"localization"
+    loc.mkdir()
+    xml=loc/"a.string_table.xml"
+    raw=b'<root><language id="english"><entry id="k">%s</entry></language><language id="koreana"><entry id="k">%d</entry></language></root>'
+    xml.write_bytes(raw)
+    (loc/"a.loc2").write_bytes(b"unsupported")
+    session=create_read_session()
+    try:
+        source=register(session,root)
+        args=dict(source_id=source.source_id,source_types=(SourceType.USER_CUSTOM,))
+        assert execute(session,ReadOperation.LOC_FILES,**args).status is ResultStatus.ERROR
+        assert refresh(session,source).status is ResultStatus.OK
+        files=execute(session,ReadOperation.LOC_FILES,**args)
+        assert files.status is ResultStatus.PARTIAL
+        assert not files.data.coverage_complete and len(files.data.items)==2
+        choice=next(x for x in files.data.items if x.file_ref.path.endswith(".xml"))
+        binary=next(x for x in files.data.items if x.file_ref.path.endswith(".loc2"))
+        assert choice.observed_languages==("english","koreana")
+        assert binary.status.value=="UNSUPPORTED"
+        params=dict(**args,loc_file=choice.file_ref,expected_index_revision=files.data.index_revision,
+            loc_source_language="english",loc_target_language="koreana")
+        diagnosis=execute(session,ReadOperation.LOC_DIAGNOSE,**params)
+        assert diagnosis.status is ResultStatus.PARTIAL
+        assert diagnosis.data.status=="ISSUES_OBSERVED"
+        assert diagnosis.data.issues[0].code=="PROTECTED_SIGNATURE_MISMATCH"
+        assert diagnosis.data.source_entries==diagnosis.data.target_entries==1
+        assert execute(session,ReadOperation.LOC_FILES,source_id=source.source_id,source_types=(SourceType.LOCAL_MOD,)).errors[0].code is ErrorCode.ACCESS_DENIED
+        with pytest.raises(ValueError):ReadCommand(ReadOperation.LOC_DIAGNOSE,**dict(params,loc_target_language="ENGLISH"))
+        with pytest.raises(ValueError):ReadCommand(ReadOperation.LOC_DIAGNOSE,**dict(params,loc_file=replace(choice.file_ref,absolute_path=str(xml))))
+        assert session.execute(ReadCommand(ReadOperation.LOC_DIAGNOSE,**params),lambda:True).status is ResultStatus.CANCELLED
+        assert xml.read_bytes()==raw
+        xml.write_bytes(raw.replace(b"%d",b"%s"))
+        assert refresh(session,source).status is ResultStatus.OK
+        assert execute(session,ReadOperation.LOC_DIAGNOSE,**params).data.status=="STALE"
+        assert execute(session,ReadOperation.REMOVE,source_id=source.source_id,source_revision=0,confirmed=True).status is ResultStatus.OK
+        assert execute(session,ReadOperation.LOC_DIAGNOSE,**params).errors[0].code is ErrorCode.ACCESS_DENIED
+    finally:session.close()

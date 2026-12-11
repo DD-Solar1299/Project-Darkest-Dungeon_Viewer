@@ -49,6 +49,21 @@ def test_exact_build_modifiers_and_static_conditions(tmp_path):
         effect,buff=ref("effect","e"),ref("buff","b")
         set_ref=ref("trinket_set","pair")
         assert all(x.ref.data_id!="sick" for x in page("quirk").items)
+        def describe(target):
+            result=run(ReadCommand(R.DETAIL,record_ref=target,source_types=types,expected_index_revision=hp.index_revision))
+            assert result.status is ResultStatus.PARTIAL
+            return result.data.description
+        detail=describe(one)
+        assert detail.record.ref==one and detail.buff_coverage=="DIRECT_CLAIMS_ONLY"
+        assert detail.buffs[0].declaration.ref==buff
+        assert detail.buffs[0].declaration.ref.source_id==first.source_id
+        assert next(f for f in detail.buffs[0].declaration.fields if f.name=="amount").values==("1",)
+        assert next(f for f in detail.record.fields if f.name=="hero_class_requirements").values==('["alpha"]',)
+        assert describe(two).buff_coverage=="PARTIAL_OR_UNKNOWN"
+        assert describe(wrong).buff_coverage=="EMPTY_DECLARATION"
+        assert describe(effect).buffs[0].declaration.ref==buff
+        assert describe(buff).buff_coverage=="NOT_APPLICABLE"
+
         def build(selection=None,revision=hp.index_revision,scopes=types):
             return run(ReadCommand(R.HERO_BUILD,record_ref=hero,expected_index_revision=revision,
                 hero_language="english",source_types=scopes,build_selection=selection))

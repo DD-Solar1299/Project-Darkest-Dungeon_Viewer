@@ -23,12 +23,13 @@ def problem(code,key):
 
 
 class LocalReadSession:
-    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None):
+    def __init__(self,source,registry,index,search,close_index,*,protected_roots=(),viewer=None,workspace=None,workspace_copy=None,localization=None):
         self._source=source
         self._registry=registry
         self._index=index
         self._search=search
         self._viewer=viewer
+        self._localization=localization
         self._workspace=workspace
         self._workspace_copy=workspace_copy
         self._close_index=close_index
@@ -184,6 +185,26 @@ class LocalReadSession:
                 result=self._viewer.get_hero_skins(command.record_ref,allowed_sources=ready,scan_sources=sources,ready_sources=ready,
                     expected_index_revision=command.expected_index_revision,cancelled=cancelled)
                 return Result(ResultStatus.CANCELLED) if cancelled() else result
+            if op in (ReadOperation.LOC_FILES,ReadOperation.LOC_DIAGNOSE):
+                if self._localization is None:return problem(ErrorCode.UNSUPPORTED,"session.unsupported")
+                scopes=tuple(s for s in self._source.list_scopes() if s.ref.source_type in command.source_types)
+                ids=tuple(s.ref.source_id for s in scopes if s.ref.source_id not in self._blocked and self._states.get(s.ref.source_id)=="READY")
+                if command.source_id not in ids:return problem(ErrorCode.ACCESS_DENIED,"session.access_denied")
+                try:
+                    if op is ReadOperation.LOC_FILES:
+                        data=self._localization.list_diagnostic_files(command.source_id,allowed_sources=ids,cancelled=cancelled)
+                        partial=data.stale or data.truncated or not data.coverage_complete
+                    else:
+                        data=self._localization.diagnose_indexed(command.loc_file,allowed_sources=ids,
+                            expected_index_revision=command.expected_index_revision,source_language=command.loc_source_language,
+                            target_language=command.loc_target_language,cancelled=cancelled)
+                        partial=data.status!="NO_ISSUES_IN_SUPPORTED_CHECKS" or not data.source_coverage_complete
+                except InterruptedError:
+                    return Result(ResultStatus.CANCELLED)
+                if cancelled():return Result(ResultStatus.CANCELLED)
+                warnings=(ErrorInfo(ErrorCode.UNSUPPORTED,ErrorCategory.LOC,Severity.WARNING,"localization.diagnostic_review"),) if partial else ()
+                return Result(ResultStatus.PARTIAL if partial else ResultStatus.OK,data,warnings=warnings,
+                    revision=RevisionContext(index_revision=data.index_revision),verification=Verification.UNVERIFIED)
             if op in (ReadOperation.DETAIL,ReadOperation.VIEW_LIST,ReadOperation.HERO_DETAIL,ReadOperation.HERO_FILE,ReadOperation.HERO_BUILD,ReadOperation.HERO_CODEX):
                 if self._viewer is None:
                     return problem(ErrorCode.UNSUPPORTED,"viewer.not_configured")

@@ -92,6 +92,9 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
         wait_for(lambda:preview.result is not None and not bridge.busy)
         assert preview.tabs.count()==6 and preview.result.data.record.ref==target.record_ref
         assert preview.relation_list.count()==2
+        assert "observed declarations, not applied effects" in preview.texts[0].toPlainText()
+        assert "amount: DECLARED | 0" in preview.texts[0].toPlainText()
+        assert "Buff reference: missing | MISSING" in preview.texts[0].toPlainText()
         for row in range(preview.relation_list.count()):
             preview.relation_list.setCurrentRow(row)
             if preview.selected_relation().other_ref is not None:
@@ -100,6 +103,8 @@ def test_search_and_favorite_inspector_related_back_and_scope(tmp_path):
                 break
         wait_for(lambda:preview.result is not None and preview.result.data.record.ref.data_id=="sharp" and not bridge.busy)
         assert preview.back.isEnabled()
+        assert "JSON_PARSED_VALUES" in preview.texts[0].toPlainText()
+        assert "amount: DECLARED | 0" in preview.texts[0].toPlainText()
         preview.back.click()
         wait_for(lambda:preview.result is not None and preview.result.data.record.ref==target.record_ref and not bridge.busy)
         assert window.search.text()=="hit" and window.state.active_route=="home"

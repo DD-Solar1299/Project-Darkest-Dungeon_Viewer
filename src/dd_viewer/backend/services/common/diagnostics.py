@@ -18,7 +18,7 @@ SAFE_KEYS=frozenset(("worker.failed","worker.start_failed","worker.close_failed"
     "viewer.exact_ref_required","viewer.scope_denied","viewer.index_stale","viewer.snapshot_stale","viewer.record_mismatch",
     "viewer.record_stale_revision","viewer.record_missing","viewer.record_unknown","viewer.relation_query","viewer.relation_cursor_stale",
     "viewer.relations_incomplete","viewer.raw_unavailable","viewer.raw_encoding","viewer.raw_preview_limited","viewer.relation_preview_limited",
-    "viewer.localization_binding_unknown","viewer.list_query","viewer.not_configured"))
+    "localization.diagnostic_review","viewer.localization_binding_unknown","viewer.list_query","viewer.not_configured"))
 RECOVERABLE_REFRESH=frozenset(("source.revalidate_failed","source.refresh_not_published","source.refresh_conflict","source.refresh_outcome_unknown"))
 TERMINAL={ResultStatus.OK:TaskState.SUCCEEDED,ResultStatus.PARTIAL:TaskState.PARTIAL,
     ResultStatus.ERROR:TaskState.FAILED,ResultStatus.CANCELLED:TaskState.CANCELLED}

@@ -47,8 +47,9 @@ def create_read_session(*, protected_roots=()):
     memory = MemoryTransactionStore()
     factory=lambda draft,**callbacks:create_isolated_workspace_service(draft,workspace_store=memory,index_store=store,**callbacks)
     workspace = LocalWorkspaceSession(factory)
+    localization=LocalizationService(store)
     return LocalReadSession(source,registry,index,SearchService(index),store.close,protected_roots=protected_roots,
-        viewer=ViewerService(index,RelationService(store),LocalizationService(store),ResourceService()),workspace=workspace,
+        viewer=ViewerService(index,RelationService(store),localization,ResourceService()),workspace=workspace,localization=localization,
         workspace_copy=WorkspaceCopySession(store,memory,read_scope,editor_factory=factory,
             serializer=LexicalSerializer(classify=classify,parse=parse_bytes)))
 

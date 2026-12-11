@@ -90,6 +90,8 @@ def test_scope_revision_missing_and_stale_snapshot(tmp_path):
         stale=viewer.get_data(ref,allowed_sources=ids)
         assert stale.status is ResultStatus.PARTIAL and stale.data.record.metadata["stale"]
         assert all(i.other_ref is None for i in stale.data.related.items)
+        assert stale.data.description.record.coverage=="STALE"
+        assert stale.data.description.record.fields==() and stale.data.description.buffs==()
         effect.write_bytes(b'effect: .name hit .buff_ids sharp .extra 1')
         publish(index,scope,2)
         assert viewer.get_data(ref,allowed_sources=ids).errors[0].code is ErrorCode.STALE_REVISION
@@ -144,3 +146,107 @@ def test_viewer_list_source_order_and_cursor(tmp_path):
         assert viewer.get_data_list(query,allowed_sources=()).data.total==0
     finally:
         store.close()
+
+
+def test_r02_explicit_blank_direct_claims_are_partial(tmp_path):
+    scope,effect=setup(tmp_path/"a")
+    original=b'effect: .name hit .buff_ids " " sharp sharp .buff_ids'
+    effect.write_bytes(original)
+    store=IndexStore()
+    index=IndexService(ScannerService(),ParserService(),store)
+    relations=RelationService(store)
+    try:
+        publish(index,scope)
+        ids=(scope.ref.source_id,)
+        ref=store.resolve("effect","hit",ids[0]).exact_ref
+        page=relations.get_relations(ref,allowed_sources=ids,direction=RelationDirection.OUTGOING,
+            target_type="buff",expected_index_revision=store.revision)
+        assert page.status is ResultStatus.PARTIAL and page.data.total is None
+        assert len(page.data.items)==2 and all(i.edge.resolution is RelationStatus.RESOLVED for i in page.data.items)
+        assert len({i.edge.evidence.span for i in page.data.items})==2
+        reverse=relations.get_relations(page.data.items[0].other_ref,allowed_sources=ids,direction=RelationDirection.INCOMING)
+        assert len(reverse.data.items)==2 and all(any(i.edge==j.edge for j in page.data.items) for i in reverse.data.items)
+        assert effect.read_bytes()==original
+    finally:
+        store.close()
+
+
+def test_r05_declarations_and_exact_buff_provenance(tmp_path):
+    scope,effect=setup(tmp_path/"a")
+    other,_=setup(tmp_path/"b",SourceType.LOCAL_MOD)
+    original=b'effect: .name hit .chance 0% .duration 2 .duration 3 .buff_ids sharp ambiguous missing sharp'
+    effect.write_bytes(original)
+    buffs=b'{"buffs":[{"id":"sharp","amount":-0.25,"has_description":false,"stat_type":"<b>raw</b>","stat_sub_type":null,"rule_data":{"condition":"x","condition":"y"}},{"id":"ambiguous","amount":1},{"id":"duplicate","amount":0,"amount":2},{"id":"empty","amount":null,"rule_data":[]},{"id":"zero","amount":0}]}'
+    bp=put(scope.root,"shared/buffs/a.buffs.json",buffs)
+    put(scope.root,"shared/buffs/b.buffs.json",b'{"buffs":[{"id":"ambiguous","amount":2}]}')
+    put(other.root,"shared/buffs/a.buffs.json",b'{"buffs":[{"id":"sharp","amount":99},{"id":"missing","amount":10}]}')
+    store=IndexStore()
+    index=IndexService(ScannerService(),ParserService(),store)
+    viewer=ViewerService(index,RelationService(store))
+    try:
+        publish(index,scope);publish(index,other)
+        ids=(scope.ref.source_id,other.ref.source_id)
+        def describe(kind,key):
+            ref=store.resolve(kind,key,ids[0]).exact_ref
+            result=viewer.get_data(ref,allowed_sources=ids,expected_index_revision=store.revision)
+            assert result.status is ResultStatus.PARTIAL
+            assert result.data.description.record.ref==ref
+            return result.data
+        d=describe("effect","hit")
+        desc=d.description
+        fields={f.name:f for f in desc.record.fields}
+        assert desc.record.value_form=="DARKEST_RAW_TOKENS"
+        assert fields["chance"].values==('["0%"]',)
+        assert fields["duration"].status=="AMBIGUOUS_DUPLICATE" and not fields["duration"].values
+        assert desc.buff_coverage=="PARTIAL_OR_UNKNOWN"
+        assert len(desc.buffs)==4
+        sharp=[link for link in desc.buffs if link.relation.edge.target_data_id=="sharp"]
+        assert len(sharp)==2 and sharp[0].declaration==sharp[1].declaration
+        for link in sharp:
+            assert link.declaration.ref.source_id==ids[0]
+            assert link.declaration.evidence[0].file_ref.fingerprint is not None
+            assert link.declaration.evidence[0].span=="buffs[0].id"
+        missing=next(x for x in desc.buffs if x.relation.edge.target_data_id=="missing")
+        ambiguous=next(x for x in desc.buffs if x.relation.edge.target_data_id=="ambiguous")
+        assert missing.declaration is None and missing.relation.edge.resolution is RelationStatus.MISSING
+        assert ambiguous.declaration is None and ambiguous.relation.edge.resolution is RelationStatus.AMBIGUOUS
+        f={x.name:x for x in sharp[0].declaration.fields}
+        assert f["amount"].values==("-0.25",)
+        assert f["has_description"].values==("false",)
+        assert f["stat_sub_type"].status=="NULL"
+        assert f["rule_type"].status=="NOT_DECLARED"
+        assert f["stat_type"].values==('"<b>raw</b>"',)
+        assert f["rule_data"].values==('{"condition": "x", "condition": "y"}',)
+        duplicate={x.name:x for x in describe("buff","duplicate").description.record.fields}
+        assert duplicate["amount"].status=="AMBIGUOUS_DUPLICATE" and duplicate["amount"].values==()
+        empty={x.name:x for x in describe("buff","empty").description.record.fields}
+        assert empty["amount"].status=="NULL" and empty["rule_data"].status=="EMPTY"
+        zero={x.name:x for x in describe("buff","zero").description.record.fields}
+        assert zero["amount"].values==("0",) and zero["has_description"].status=="NOT_DECLARED"
+        assert d.localization.status is LocalizationStatus.UNKNOWN
+        assert effect.read_bytes()==original and bp.read_bytes()==buffs
+    finally:store.close()
+
+
+def test_r05_description_limits_and_no_inferred_coverage(tmp_path):
+    scope,effect=setup(tmp_path/"a")
+    effect.write_bytes(b'effect: .name hit .buff_ids '+b' '.join([b'sharp']*17))
+    import json
+    raw={"buffs":[{"id":"sharp","amount":1,"rule_data":["x"*600]*20},{"id":"wide",**{f"field{i}":i for i in range(130)},"amount":42}]}
+    put(scope.root,"shared/buffs/a.buffs.json",json.dumps(raw).encode())
+    store=IndexStore()
+    index=IndexService(ScannerService(),ParserService(),store)
+    viewer=ViewerService(index,RelationService(store))
+    try:
+        publish(index,scope)
+        sid=scope.ref.source_id
+        def desc(kind,key):
+            ref=store.resolve(kind,key,sid).exact_ref
+            return viewer.get_data(ref,allowed_sources=(sid,),expected_index_revision=store.revision).data.description
+        d=desc("effect","hit")
+        assert d.buff_coverage=="LIMITED" and len(d.buffs)==16
+        assert all(x.declaration.coverage=="LIMITED" for x in d.buffs)
+        wide=desc("buff","wide").record
+        assert wide.coverage=="LIMITED"
+        assert next(x for x in wide.fields if x.name=="amount").status=="UNKNOWN_LIMIT"
+    finally:store.close()
