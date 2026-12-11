@@ -216,3 +216,21 @@ BM12 고정 근거 b043c74c327add70b9b9ad6e18904e8eddf3d249 문서 재조회: de
 
 ## 2026-12-11 — SFM Video 보류 및 후속 연구 순서
 사용자 결정: SFM Video 자료는 추후 전달, 현행 독립 연구에서는 BLOCKED_INPUT으로 보류. 회고록 갤러리·재감상 보존 목표 유지, SFM 구현/해금/Save 검증만 대기. 다른 연구를 차단하지 않는다. 다음 r6 후보: r1~r5 입력·규칙·시험·근거 통합 검수, 기능 보존 정책 및 읽기 전용 호환 패치 미리보기, 충돌/누락/권리/로드 조건별 판정 및 검증 시나리오. 이후 검증된 범위의 패치 생성 연구와 실제 게임 시험을 분리. A04/A05/A06/RIGHTS/G14 유지, 실제 제품 구현/Export 승인 아님. 기존 Drive 산출물 보존, 신규 산출물 없음.
+
+## 2026-12-11 — r6 통합 검수 및 계층형 Hive Mind 협업 적용
+사용자 지정 역할: 본 대화는 모드호환성, 원본 게임 분석은 사전 및 규칙작업-2, 개별 모드는 SDD V4-2, 자산 통합은 DA 담당. 가이드/WORK-AREA-001/DA-06 및 GR·MOD-SPEC 현행 확인. WORK-AREA-001 관련 W39/W40 행 및 DA 현행 기록에서 본 연구에 대한 별도 신규 수신 REQUEST/RESPONSE를 발견하지 못함(전체 대화나 상대 실행 상태 조회 아님). 기존 SFM Video BLOCKED_INPUT 및 BM04/BM09-2/BM01 제한, A04/A05/A06/RIGHTS/G14 유지. 최신 제품 채택 상태는 미확정. 이전 V3 선택 DLL·V4 심화 정적·V5 런타임 배치 유지.
+### 실제 보존 자료 재검증 및 재사용
+r1~r5 Drive 5 ZIP 실제 재다운로드, 크기/SHA256 모두 기존 고정값 일치, CRC 5/5, 내부 manifest 54/54(5+6+15+11+17). r3/4/5 기존 스크립트 원문 검토 후 격리 temp에 복사해 재실행 22+26+25=73/73, subprocess exit0. r2 기존 21/21 기록 확인 및 배열 경쟁/BM08 baseline 차단/이벤트 4경쟁/02+07 additive 네 직접 spot-check 4/4, 원래 21개 전수 재실행 아님. r1 기존 705개 행 파일 읽기, 새 전수 비교 아님. r2~5 기존 연구 함수 및 구조화 근거만 재사용(원본 게임/모드 재분석 안 함). 일부 subprocess 시작 시 spreadsheet warmup 경고, 연구 표준 라이브러리 스크립트 종료와 시험 성공 독립. 
+### 통합 검수에서 재현된 단위 함수 제한 및 공통 guard
+1) r2 빈 provider가 UNCHANGED. malformed base는 BLOCK_SHAPE 정상. 2) r3 같은 archive/id 중복이 dict에서 이전 plot edge를 가림. 3) r3 set 기반 branch 비교가 동일 이름 반복 횟수 손실을 누락. 4) r4 int1/float1.0이 UNCHANGED(원시 타입 구분 필요 시 부적합). 5) r5 예상 외 token_status가 PREVIEW_ONLY. 이는 연구용 함수의 한계, 제품 버그 확정 아님. 기존 코드/ZIP은 불변. 명시형 공통 guard에서 provider 빈/중복, 중복 identity, 타입 불일치, 미정 token, 필수 branch multiplicity를 차단 후보로 보존. 실제 parser/identity/token 및 그래프 완결 판단 자체를 구현한 것은 아니며 해당 입력 플래그의 근거가 선행 필요.
+통합 단계: 동일 build/활성 DLC/난이도/profile/revision 고정 → 원본 대비 차이와 각 제공자 후보(r1) → domain별 후보(r2~5) → 관계/기능 및 시스템/테마 정책 → 공통 안전·권리·loader·freshness 검토 → 읽기 전용 preview. 원본 물리 덮어쓰기와 게임 실효 override 구분. 전체 파일 교체와 필드 병합 각각 적용 범위 검증 필수; 독립 필드라도 실제 loader에서 필드 결합 가능 확인 전 자동 패치 금지. 명시 승인 제외만 현재 revision 범위에 적용. 최초 blocker만 아니라 모든 차단 조건 기록. 동일 값/단일 후보/도메인 PASS ≠ 실효 winner나 게임 호환. write_allowed/export_allowed=false, effective_winner=null, runtime NOT_RUN. 연구 시나리오 30 합성 및 8 기존 근거 입력 재생(7 자료 기반+SFM 사용자 보류 사례1), 38/38 PASS. 실제 근거 8개 모두 REVIEW_REQUIRED. 원본/DLC/mode의 현행 활성 loader·권리·전체 보존 검증 잔여. 제품 코드, serializer, patch 파일 생성 및 실게임 검증 미착수.
+### 산출물
+[Drive r6](https://drive.google.com/file/d/16OGGnhxqlsLk0Y8Qsau3mlWplMqkTbqb/view), DD1_Mod_Compatibility_Integration_Review_20261211_r6.zip 9563 bytes SHA256 719868f8aebf4652d23b9e46d7379042147e8d5c051ec0124629d2deac3b2c8f. 로컬 CRC/manifest10/10 및 Drive size/hash/parent 일치, r6 업로드 후 전체 재다운로드 미실시. 기존 ZIP 참조, 감사·probe·guard 코드·시험 벡터·실제 근거 기반 입력/preview 결과·시험 로그. 원문 자원/실제 게임 패치 없음. 기존 r1~5 그대로 보존.
+### 협업 메시지 — 기존 W39/W40 조정 영역에 연결
+| 유형 / 발신 → 수신 | 관련 근거 | 요청/영향 및 차단 | 상태 / 다음 조치 |
+| --- | --- | --- | --- |
+| REQUEST 모드호환성 → 원본 게임 분석 | GR-10/11/12, MOD-SPEC, r2/r4 | count/modifier 배열 연산·인덱스·난이도7·event composite selector 및 반복/순서의 검증된 근거 또는 미확인 목록 연결. 자동 수치/배열/selector 병합 차단 | 요청, 기존 검증 자료만 회신, 신규 실게임 시험은 담당 승인 조건 |
+| REQUEST 모드호환성 → 개별 모드 분석 | BM01/02/09-2, r2/r3 | BM01 두 JSON 해시 고정 scalar(Full 413 우회 최소 자료), BM02 kill_lions 목표/kill_mushfloor 관계, BM09-2 최신 통합 산출물의 경로·해시·Revision. 해당 표본 의존 범위만 대기 | 요청, 기존 분석 결과 우선, 중복 재분석 금지 |
+| DEPENDENCY 모드호환성 → 기술 검증 | A04/A05/A06/RIGHTS/G14 | 기존 loader/LOC2/Save/엔진·권리 조건 재사용. 실제 순서/등록/출력 승인 전 패치 적용 금지 | 보류(실제 기술 의존), 기존 시험 담당과 연계 |
+| HANDOFF 모드호환성 → 개발 자산 통합 | DA-03/06/07, r6 | 5개 ZIP 54 내부 파일 검증, 기존73+spot4, 신규38. 단위 함수 제한5 및 공통 guard 연구 결과 참조. 연구 최신판과 제품 채택판 분리 | 요청(인계 기록), DA 담당 확인/실제 채택 미확인 |
+SFM은 사용자 자료 전달 시에만 재개; 별도 요청 반복 없음. 요청 등록이 상대 처리 완료를 의미하지 않는다. 원문 연구/승인 계약/main/원본/Save 불변. 다음 r7: 읽기 전용 후보의 명시 정책→격리 합성 패치 형식·재현성·역변경·경로/manifest/의존 검증 연구, 실제 게임용 출력은 별도 승인 및 A05/A06/RIGHTS 충족 필요. r6은 범위 내 정적/합성 통합 검수, 전체 호환성/제품 채택 종료 아님.
