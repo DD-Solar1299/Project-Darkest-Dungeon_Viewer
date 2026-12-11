@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-11-r2",
+  "version": "2026-12-11-r3",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "DRIVE_STORAGE_INDEXED_INTEGRATION_AUDIT_STAGE1_COMPLETE_WITH_LIMITATIONS",
   "notion": {
@@ -480,5 +480,31 @@
       "SFM deferred by user; no effect on BM12 provided-scope closure"
     ],
     "next": "Acquire selected addon/expansion/compatibility specimens, compare deltas, normalize schema and then finalize existing Codex handoff draft. Do not run Codex yet; no new REQ/AC/TV or main merge."
+  },
+  "current_bm_followup": {
+    "scope": "individual-mod analysis under hierarchical Hive Mind",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/c013891c20a2ea7b20ebd1e7727343e8ac47bdac/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "preflight": {
+      "url": "https://drive.google.com/file/d/10dHLC_mqnHGD-8c0prKs-6u-mrTbmSOh/view",
+      "sha256": "5e3a4b2c50a09912cca206e140360fe2a33252dfecfaceca3fcb2a1d33abea63",
+      "bytes": 90655,
+      "source_acquired": 0,
+      "source_expected": 11,
+      "delta_status": "BLOCKED_INPUT",
+      "historical_parent_target_rows": 2198
+    },
+    "bm09_2_reference_linkage": {
+      "evidence": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/351c35f1422f75e54c1f12c48942a5d67dd498ad/docs/architecture/BM09-HBM-Full-Release-20261211-Evidence_Integration.md",
+      "url": "https://drive.google.com/file/d/1b_sJV7m6NsZ_Tmdtjsc5jpjU0ck6WNvT/view",
+      "sha256": "8710573261a059c0f2b92445b906088920e5b42019a839e3c96b50bb7da6e285",
+      "bytes": 20206,
+      "manifest_verified": 6,
+      "drive_metadata_verified": true,
+      "readback": "NOT_RUN"
+    },
+    "bm12_latest": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/dca272ed5252e3b1f4aae01a107ff744e501e89e/docs/architecture/BM12-Lore-Video-HD-20261211-Evidence_Integration.md",
+    "ownership": "BM individual-source evidence; GR/MOD-SPEC dictionary owner; compatibility cross-mod policy owner; DA-06 adoption and revision owner",
+    "product_adoption": "UNCHANGED_NOT_CONFIRMED",
+    "handoff": "HOLD"
   }
 }
