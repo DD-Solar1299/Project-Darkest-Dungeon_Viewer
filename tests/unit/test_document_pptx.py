@@ -39,7 +39,10 @@ def test_continuation_exact_selected_text_and_status():
     assert '["missing","RAW",null,"MISSING",null]' in joined
     assert "NOT_SELECTED" not in joined
     assert all(len(p.lines) <= 8 and all(len(line) <= 40 for line in p.lines) for p in slides)
-    assert all("UNVERIFIED" in p.title for p in slides)
+    assert all("UNVERIFIED" in p.title for p in slides if p.title.startswith("Record "))
+    assert slides[0].title.startswith("Document export")
+    context = "".join(line for p in slides if p.title.startswith("Record 1 context |") for line in p.lines)
+    assert '["Source revision",1]' in context and '["Record revision",2]' in context
 
 
 def test_wrong_format_and_tampered_plan_rejected():

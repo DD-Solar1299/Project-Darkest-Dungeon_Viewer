@@ -40,7 +40,40 @@ def slide_text(plan):
         raise ValueError("render plan mismatch")
     slides = []
     total_chars = 0
+
+    def append_context(title, values):
+        nonlocal total_chars
+        lines = []
+        for key, value in values:
+            text = json.dumps([key, value], ensure_ascii=False, allow_nan=False,
+                              separators=(",", ":"))
+            if any(0xD800 <= ord(c) <= 0xDFFF or ord(c) in (0xFFFE, 0xFFFF) for c in text):
+                raise ValueError("unsupported XML character")
+            total_chars += len(text)
+            if total_chars > MAX_TEXT:
+                raise ValueError("fixture text limit")
+            lines.extend(text[i:i + CHARS_PER_LINE] for i in range(0, len(text), CHARS_PER_LINE))
+        pages = (len(lines) + LINES_PER_SLIDE - 1) // LINES_PER_SLIDE
+        for offset in range(0, len(lines), LINES_PER_SLIDE):
+            if len(slides) >= MAX_SLIDES:
+                raise ValueError("fixture slide limit")
+            slides.append(SlideText(f"{title} | {offset // LINES_PER_SLIDE + 1}/{pages}",
+                                    tuple(lines[offset:offset + LINES_PER_SLIDE])))
+
+    data = plan.dataset
+    append_context("Document export", (
+        ("Template", spec.template_id), ("Template version", spec.version),
+        ("Dataset schema", data.schema_version), ("Scope", data.scope),
+        ("Index revision", data.index_revision), ("Language", data.language),
+        ("Records", len(data.rows)), ("Selected fields", len(data.selected_fields)),
+        ("Unverified records", plan.unverified_rows),
+    ))
     for index, row in enumerate(plan.dataset.rows, 1):
+        rev = row.revision
+        append_context(f"Record {index} context | {row.verification.value}", (
+            ("Source revision", rev.source_revision), ("Record revision", rev.record_revision),
+            ("Workspace revision", rev.workspace_revision),
+        ))
         lines = []
         for cell in row.fields:
             # JSON scalar escaping preserves whitespace, 0, False, and empty strings.
