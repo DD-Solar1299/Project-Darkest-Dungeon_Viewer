@@ -132,7 +132,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_cross_task_closeout",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "- ADV-003: Skin / Palette 선택·병합·Export(파일 복사·파일명 충돌 규칙 필요)."
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_plan.py",
+              "line": 82,
+              "symbol": "project_hero_merge"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/shell.py",
+              "line": 546,
+              "symbol": "open_hero_skin"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Existing specialized skin UI and shared plan, collision and blocked export evidence; ADV specific entry/handoff and actual merge/export not verified; no independent engine authorized.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "ADV-004",
@@ -36061,7 +36106,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "hero_cross_task_closeout",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| MCP-007 | 분석 대상·비교 기준 | 검증된 스탯·스킬·효과·전투/던전 데이터 제공 | 외부 AI 분석에 필요한 수치·조건·출처·미지원 상태 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 9,
+              "symbol": "stat_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 21,
+              "symbol": "effect_evidence"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Existing hero data projection with UNKNOWN calculations and potential references only; no I13 transport/capability or external AI payload assertions located; T07 primary.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-008",
@@ -36229,7 +36319,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "hero_cross_task_closeout",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| MCP-015 | 지원 기능 요청 | 기존 모드/스킨/번역/설명집 서비스 재사용 | 기존 기능의 범위 내 결과; 미구현은 미지원 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_plan.py",
+              "line": 82,
+              "symbol": "project_hero_merge"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            }
+          ],
+          "remaining": "Existing specialist service/review only; MCP dispatch, unsupported response, authorization and reuse integration not located; T07 primary.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MOD-001",
@@ -45460,7 +45601,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-001 | 고유 규칙이 있는 데이터에서 근거와 관련 참조를 반환 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-001 | 메커니즘 및 관련 데이터 탐색 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Observed native field spellings with exact record/source/file evidence; supported fields only, no complete mechanic catalog or runtime verification.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-002",
@@ -45481,7 +45667,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-002 | 존재 확인 시 표시, 미존재 시 숨김, 탐색 실패 별도 표시 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-002 | 존재하는 영웅만 조건부 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_build_panel.py",
+              "line": 706,
+              "symbol": "present_mechanics"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+              "line": 612,
+              "symbol": "mechanic tab visibility"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Discovery observed/not observed/partial asserted; conditional UI code present, no dedicated Qt assertion or complete absence proof.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-003",
@@ -45502,7 +45745,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-003 | 복수 규칙이 존재하면 각각 조회 가능 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-003 | 복수 메커니즘 지원 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Multiple mode/economic/riposte evidence kinds preserved separately; actual interactions and additional schemas unknown.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-004",
@@ -45523,7 +45811,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-004 | 실제 지원 상태와 현재 값을 표시 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-004 | 형태·태세·자원·단계 상태 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/hero_mechanics.py",
+              "line": 33,
+              "symbol": "MechanicReport"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_mechanic_text.py",
+              "line": 2,
+              "symbol": "mechanic_lines"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Authored modes/default and virtual state shown; actual current state unknown, resource/stage unsupported.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-005",
@@ -45544,7 +45883,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-005 | 실제 발동 조건 및 제한 표시 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-005 | 발동 조건 및 사용 제한 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Raw declared valid_modes/effect/limit fields preserved; real trigger and usage restrictions not evaluated.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-006",
@@ -45565,7 +45949,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-006 | 지원 상태만 가상 변경, 원본 불변 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-006 | 지원 가능한 가상 상태 변경 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 64,
+              "symbol": "with_virtual_mode"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Virtual mode selection only; exact source/revision rejection and original bytes unchanged; real transition not simulated.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-007",
@@ -45586,7 +46015,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-007 | 검증된 상태 변화에 따른 최종 스탯 반영 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-007 | 최종 능력치 연동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 64,
+              "symbol": "with_virtual_mode"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_build_projection.py",
+              "line": 9,
+              "symbol": "stat_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_build_foundation.py",
+              "line": 12,
+              "symbol": "test_build_exact_components_preview_reset_and_stale"
+            }
+          ],
+          "remaining": "Assertion explicitly keeps stats unchanged after virtual mode; verified final stat integration absent.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-008",
@@ -45607,7 +46093,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-008 | 검증된 상태에 따른 사용 가능 스킬 반영 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-008 | 사용 가능 스킬 연동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 64,
+              "symbol": "with_virtual_mode"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Declared mode match/mismatch only; skill selection stays unchanged; actual combat eligibility not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-009",
@@ -45628,7 +46159,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-009 | 가상 상태 및 관련 데이터를 뷰어에 전달 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-009 | 뷰어에 상태 및 관련 데이터 전달 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_viewer_panel.py",
+              "line": 386,
+              "symbol": "build mechanics projection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 64,
+              "symbol": "with_virtual_mode"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Build snapshot mechanic handoff and exact context evidence; actual game state and UI product acceptance not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-010",
@@ -45649,7 +46231,70 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-010 | 동일 메커니즘 참조로 도감 배경 및 콘텐츠 연결, 중복 파싱 금지 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c818eb386e7b42c009ae7",
+            "title": "SDD-HERO-CODEX-001 — 영웅 도감 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-010 | 특수 메커니즘 참조 | 배경·스토리·전용 콘텐츠 연결 | 게임 동작·계산은 구성, 도감은 근거 있는 배경 및 링크 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-010 | 도감에 배경·스토리·전용 콘텐츠 연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_codex_panel.py",
+              "line": 611,
+              "symbol": "shared mechanic evidence projection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Shared report and declared bark link observed, background mapping and native content relationship unverified; no claim of cache/no repeated execution.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-011",
@@ -45670,7 +46315,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-011 | 원본 및 모드에 동일 근거 기준 적용 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-011 | 원본 및 모드 영웅 동일 기준 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Source-neutral projection and two local-mod source isolation assertions; base game parity fixture and mod extensions not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SM-012",
@@ -45691,7 +46381,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "hero_special_mechanics",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c810cb520f5f6ea9b738c",
+            "title": "SDD-HERO-BUILD-001 — 영웅 구성 요구사항 정의서 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-012 | 분석 불가와 미지원 구분, 임의 계산 금지 | P2 |"
+          },
+          {
+            "page_id": "42ac68f5db4c81d2a202d4406c6829a9",
+            "title": "REQ-HERO-BUILD-001 — 영웅 구성 요구사항 — v1.0",
+            "document_version": null,
+            "exact_table_row": "| SM-012 | 분석 불가·미지원 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/hero_mechanics.py",
+              "line": 33,
+              "symbol": "MechanicReport"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/hero_mechanics.py",
+              "line": 15,
+              "symbol": "inspect_mechanics"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_mechanics.py",
+              "line": 13,
+              "symbol": "test_mechanics_exact_modes_and_conservative_state"
+            }
+          ],
+          "remaining": "Partial analysis vs unsupported state and no simulation distinguished; full unsupported schema classification pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "SRC-001",
@@ -51251,5 +51992,65 @@
     "source_exact_table_rows": 18,
     "ac_exact_rows": 18,
     "limitations": "Static source/assertion trace, not test execution. New hero template/wizard/default generation/field help/GIF evidence not located in inspected main. Common Workspace mechanisms are partial; native authoring, durable storage and handoff remain gated. No individual approved revision confirmation."
+  },
+  "audit_t05_special_mechanics_closeout_20261212": {
+    "scope": "SM 12 and ADV-003 T05; MCP-007/015 T07 read-only trace; no ownership transfer",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 11,
+      "RELATED_ONLY": 4
+    },
+    "groups": {
+      "ADV": {
+        "PARTIAL_DIRECT_EVIDENCE": 1
+      },
+      "MCP": {
+        "RELATED_ONLY": 2
+      },
+      "SM": {
+        "PARTIAL_DIRECT_EVIDENCE": 10,
+        "RELATED_ONLY": 2
+      }
+    },
+    "owners": {
+      "T05": 13,
+      "T07": 2
+    },
+    "source_exact_rows": 15,
+    "ac_exact_rows": 15,
+    "t05_candidate_count": 373,
+    "t05_primary_count": 368,
+    "t05_audited": 368,
+    "t05_assessment_counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 260,
+      "RELATED_ONLY": 68,
+      "NO_DIRECT_EVIDENCE": 29,
+      "EVIDENCE_NOT_LOCATED": 11
+    },
+    "non_t05_candidate_rows": [
+      {
+        "id": "MCP-007",
+        "owner": "T07"
+      },
+      {
+        "id": "MCP-015",
+        "owner": "T07"
+      },
+      {
+        "id": "S-06",
+        "owner": "T03"
+      },
+      {
+        "id": "S-08",
+        "owner": "T03"
+      },
+      {
+        "id": "UI-SB-002",
+        "owner": "T03"
+      }
+    ],
+    "assignment_source": "TASKS-001 existing routing rule: ADV-003 T05, MCP T07, S-06/S-08/UI-SB-002 T03",
+    "overall_audited": 734,
+    "limitations": "Trace coverage closure only. Static assertions inspected, no test rerun or product acceptance. Source document versions/individual approved revisions unconfirmed for newly traced rows; no native state transitions, calculated stats, combat skill availability, physical merge/export or MCP execution authorization. Existing gates and historical execution unchanged."
   }
 }
