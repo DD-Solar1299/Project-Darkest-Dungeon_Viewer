@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r12",
+  "version": "2026-12-12-r13",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_EIGHT_SCOPED_STATIC_COMPLETE",
   "notion": {
@@ -1153,5 +1153,68 @@
         "r8 plot_bozu1 duplicate remains; rights/full Rev4/runtime pending"
       ]
     }
+  },
+  "additional_spider_nests_2": {
+    "workshop_id": "1717651804",
+    "classification": "additional specialist monster and combat-system specimen; not full overhaul; existing BM and extension numbering retained",
+    "version": "2.4 declared",
+    "target_build": 24787,
+    "source_bytes": 32054806,
+    "source_sha256": "8b18767be6355e3c427a366db4e73ddfc88eb68a4f97fcd316212a69bcb76e18",
+    "files": 583,
+    "manifest_matches": 582,
+    "excluded_log": 1,
+    "info": 55,
+    "info_skills": 222,
+    "effects": 598,
+    "distinct_effect_ids": 593,
+    "buffs": 151,
+    "brains": 11,
+    "trinkets": 35,
+    "summon_trinkets": 25,
+    "summon_declarations": 71,
+    "plot_quests": 12,
+    "encounter_declarations": 820,
+    "dsl": 2671,
+    "json_fields": 3503,
+    "refs": {
+      "local": 3495,
+      "historical": 1129,
+      "unresolved": 2
+    },
+    "ai_owner": {
+      "matched": 417,
+      "total": 442
+    },
+    "png_verified": 202,
+    "spine_atlas_pages": 78,
+    "xml": {
+      "success": 4,
+      "failed": 10
+    },
+    "audio": {
+      "banks": 6,
+      "event_headers": 94,
+      "samples": 93,
+      "guid_matches": 135,
+      "guid_total": 138
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1z-2IoeKVD30I9oAkESpOZToK1oPXMpnN/view",
+      "bytes": 401754,
+      "sha256": "c2af52960aab483ca0afa3ae3eb676821f7c2474d2d0de4e72e05a5e54eda791",
+      "manifest": 15,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Historical BM03/base comparison only, full Rev4 and GR exact not certified",
+      "Faction conversion not proven; explicit target selectors and independent AI/lifetime observed",
+      "DM12 unsupported, LOC2 14 metadata only, XML10 failure, AI25 gaps, GUID3 gaps, mash tokens2",
+      "Actual game, rights and load order unverified"
+    ],
+    "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "next": "Resume existing extension #9 2435263236; Spider Patch1739294836 candidate"
   }
 }
