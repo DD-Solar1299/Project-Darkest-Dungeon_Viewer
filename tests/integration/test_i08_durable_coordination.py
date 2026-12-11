@@ -91,6 +91,7 @@ def test_shared_reader_pins_old_revision_while_writer_publishes():
             assert ready.wait(20)
             with coord.reader(uid) as lease:
                 assert coord.read(lease) == snap
+            assert coord.checkpoint_retention()["leased_revisions"] == (0,)
             new, n = prepared(first.committed)
             def checkpoint(point):
                 if point == "pointer:after_replace":
@@ -102,6 +103,7 @@ def test_shared_reader_pins_old_revision_while_writer_publishes():
             assert coord.publish_fixture(new, n, checkpoint=checkpoint).saved
             with coord.reader(uid) as latest:
                 assert coord.read(latest) == n
+            assert coord.checkpoint_retention()["leased_revisions"] == ()
         finally:
             _finish(child, release, 0)
 

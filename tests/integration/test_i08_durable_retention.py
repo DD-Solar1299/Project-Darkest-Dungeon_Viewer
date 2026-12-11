@@ -84,3 +84,21 @@ def test_checkpoint_detects_disappeared_aborted_stage_before_next_write():
         with pytest.raises((ValueError, OSError)):
             coord.publish_fixture(latest, data)
         assert not coord._disk._path("journal", latest.plan.transaction_id).exists()
+
+@pytest.mark.parametrize("count", [5, 10, 20])
+def test_backup_count_preserves_protected_beyond_limit(count):
+    from dd_viewer.backend.workspace.durable_retention import select_backup_revisions
+    committed = set(range(30))
+    protected = {0, 1, 29}
+    expected = sorted({0, 1} | set(range(29 - count, 29)))
+    assert select_backup_revisions(committed, 29, protected,
+                                   BackupPolicy(True, count)) == expected
+    assert select_backup_revisions(committed, 29, protected,
+                                   BackupPolicy(False, count)) == []
+
+
+def test_unattributed_empty_catalog_not_reported_as_append():
+    with NativeFixtureCoordinator() as coord:
+        (coord._disk._root / "unknown.txt").write_bytes(b"unknown")
+        with pytest.raises(ValueError, match="unattributed"):
+            coord.verify_retention()

@@ -67,14 +67,30 @@ def _decode(raw):
         raise ValueError("invalid retention checkpoint") from exc
 
 
+def select_backup_revisions(committed, current, protected, policy):
+    """Pure count policy; protected references are never eviction candidates."""
+    if not isinstance(policy, BackupPolicy):
+        raise TypeError("typed backup policy required")
+    committed, protected = set(committed), set(protected)
+    if (not protected <= committed
+            or (current is None and committed)
+            or (current is not None and current not in protected)):
+        raise ValueError("invalid protected revision")
+    eligible = committed - ({current} if current is not None else set())
+    return (sorted((eligible & protected) |
+                   set(sorted(eligible - protected, reverse=True)[:policy.count]))
+            if policy.enabled else [])
+
+
 class RetentionCheckpoint:
     """Owned private fixture only; caller holds native catalog lock."""
     def __init__(self, root, disk):
         self.root, self.disk = root, disk
         self.path = root / "retention.json"
 
-    def _read(self):
-        if any(self.root.glob("retention-*.tmp")):
+    def _read(self, allowed_temp=None):
+        pending = tuple(self.root.glob("retention-*.tmp"))
+        if pending != (() if allowed_temp is None else (allowed_temp,)):
             raise ValueError("unresolved retention checkpoint write")
         st = self.path.lstat()
         if (not stat.S_ISREG(st.st_mode) or st.st_nlink != 1
@@ -97,8 +113,8 @@ class RetentionCheckpoint:
         raw = self.disk._artifact_bytes(path)
         return [path.name, len(raw), sha256(raw).hexdigest()]
 
-    def verify_prior(self):
-        payload = self._read()
+    def verify_prior(self, allowed_temp=None):
+        payload = self._read(allowed_temp)
         for name, size, digest in payload[2]:
             if self._row(self.disk._root / name) != [name, size, digest]:
                 raise ValueError("retained artifact changed")
@@ -118,6 +134,8 @@ class RetentionCheckpoint:
         if current is not None or rows:
             uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
             self.disk._audit_retention(rows, current, uid)
+        elif self.disk._inventory():
+            raise ValueError("unattributed fixture artifacts")
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         return "CURRENT" if prior[1:3] == [pointer, self._inventory()] else "APPENDED"
 
@@ -139,12 +157,8 @@ class RetentionCheckpoint:
                 protected.add(row.plan.proposed.ref.revision)
                 if row.plan.previous is not None:
                     protected.add(row.plan.previous.ref.revision)
-        if not protected <= committed:
-            raise ValueError("invalid protected revision")
-        eligible = committed - ({current.ref.revision} if current is not None else set())
-        backups = (sorted((eligible & protected) |
-                          set(sorted(eligible - protected, reverse=True)[:policy.count]))
-                   if policy.enabled else [])
+        backups = select_backup_revisions(committed,
+                    None if current is None else current.ref.revision, protected, policy)
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         payload = [1, pointer, self._inventory(), [policy.enabled, policy.count],
                    backups, sorted(protected)]
@@ -158,11 +172,16 @@ class RetentionCheckpoint:
         with temporary.open("rb") as stream:
             if _decode(stream.read(_LIMIT + 1)) != payload:
                 raise ValueError("retention checkpoint readback mismatch")
-        # Check the previous checkpoint and all immutable bytes once more.
+        # Recheck exact prior checkpoint and observed inventory before replace.
         # The private catalog lock prevents cooperating writers during capture.
+        if (self.verify_prior(temporary) != prior
+                or self.disk._observed_current()[0] != current
+                or self._inventory() != payload[2]):
+            raise ValueError("retention context changed")
         os.replace(temporary, self.path)
         if self.verify_prior() != payload:
             raise ValueError("published retention checkpoint mismatch")
         return {"backup_revisions": tuple(backups),
                 "protected_revisions": tuple(sorted(protected)),
+                "leased_revisions": tuple(sorted(leased)),
                 "artifact_count": len(payload[2])}
