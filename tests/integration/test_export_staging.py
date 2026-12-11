@@ -116,3 +116,75 @@ def test_stage_later_inventory_mismatch_detected(scenario):
     stage = staging._root / result.observation.location.folder
     (stage / result.observation.files[0].path).write_bytes(b"changed")
     assert not staging.verify_stage(result.observation).matches
+
+def _package_preview(scenario):
+    from dd_viewer.backend.services.common.export_package import FIXTURE_PROFILE
+    staging, proposal, approval, *_ = scenario
+    stage = staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+    candidate = staging.preview_package_fixture(stage.observation,
+                    required_paths=(stage.observation.files[0].path,),
+                    project_xml=b"<project><Title>Fixture</Title></project>",
+                    profile=FIXTURE_PROFILE)
+    return staging, stage, candidate
+
+
+def test_package_manifest_and_metadata_are_separate_from_output(scenario):
+    import json
+    staging, stage, candidate = _package_preview(scenario)
+    assert candidate == staging.preview_package_fixture(stage.observation,
+        required_paths=candidate.required_paths, project_xml=candidate.metadata[0][1],
+        profile=candidate.profile)
+    with pytest.raises(PermissionError):
+        staging.materialize_package_fixture(candidate, confirm=lambda *_: False)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    root = staging._root / result.location.folder
+    manifest = staging._root / f"manifest-{result.package_id}.json"
+    assert manifest.read_bytes() == candidate.manifest
+    parsed = json.loads(candidate.manifest)
+    assert parsed["payload"][0][0] == stage.observation.files[0].path
+    assert parsed["output_status"] == "NOT_RUN"
+    for name, raw in candidate.metadata:
+        assert (root / name).read_bytes() == raw
+    assert (root / "modfiles.txt").read_bytes() == b"heroes/alpha/body.png\t13\n"
+    assert not (root / "manifest.json").exists()
+    assert not (staging._root / staging.destination.folder).exists()
+    assert staging.verify_package_fixture(result).matches
+    assert not result.export_allowed and result.game_recognition == "NOT_RUN"
+    with pytest.raises(ValueError, match="already recorded"):
+        staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+
+
+@pytest.mark.parametrize("mode", ["missing", "invalid_xml", "dtd", "profile"])
+def test_package_rejects_unverified_inputs(scenario, mode):
+    from dd_viewer.backend.services.common.export_package import FIXTURE_PROFILE
+    staging, stage, candidate = _package_preview(scenario)
+    paths, xml, profile = candidate.required_paths, candidate.metadata[0][1], FIXTURE_PROFILE
+    if mode == "missing":
+        paths = ("missing.txt",)
+    elif mode == "invalid_xml":
+        xml = b"<not_project/>"
+    elif mode == "dtd":
+        xml = b"<!DOCTYPE project [<!ENTITY x 'a'>]><project>&x;</project>"
+    else:
+        profile = "native-assumed"
+    with pytest.raises(ValueError):
+        staging.preview_package_fixture(stage.observation, required_paths=paths,
+                                        project_xml=xml, profile=profile)
+    assert not tuple(staging._root.glob("package-*"))
+
+
+@pytest.mark.parametrize("mode", ["stage_changed", "candidate_changed", "extra_file", "manifest_changed"])
+def test_package_detects_changed_evidence_and_never_publishes(scenario, mode):
+    staging, stage, candidate = _package_preview(scenario)
+    if mode == "stage_changed":
+        (staging._root / stage.observation.location.folder / stage.observation.files[0].path).write_bytes(b"tampered")
+    elif mode == "candidate_changed":
+        candidate = replace(candidate, manifest=b"tampered")
+    def fault(point):
+        if mode == "extra_file" and point == "package:before_verify":
+            (next(staging._root.glob("package-*")) / "extra.txt").write_bytes(b"extra")
+        if mode == "manifest_changed" and point == "package:after_manifest":
+            next(staging._root.glob("manifest-*.json")).write_bytes(b"changed")
+    with pytest.raises(ValueError):
+        staging.materialize_package_fixture(candidate, confirm=lambda *_: True, checkpoint=fault)
+    assert not (staging._root / staging.destination.folder).exists()

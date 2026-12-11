@@ -23,6 +23,9 @@ from dd_viewer.shared.models.export_replacement import (
 )
 from dd_viewer.shared.models.identity import Fingerprint
 from dd_viewer.shared.models.workspace import WorkspaceSnapshot
+from dd_viewer.backend.services.common.export_package import (
+    FixturePackageResult, build_package_candidate, require_package_candidate,
+)
 
 _MAX_FILES = 1000
 _MAX_BYTES = 64 * 1024 * 1024
@@ -60,6 +63,9 @@ class IsolatedExportStaging:
         self._lock = Lock()
         self._closed = False
         self._stages = {}
+        self._stage_proposals = {}
+        self._package_attempts = set()
+        self._packages = {}
 
     def __enter__(self):
         return self
@@ -157,7 +163,6 @@ class IsolatedExportStaging:
         current = self._store.current(req.committed_ref.workspace_id)
         if (current is None or current.ref != req.committed_ref
                 or current.manifest_fingerprint != req.snapshot_fingerprint
-                or self._store.maintenance_blocked(req.committed_ref.workspace_id)
                 or self._observe_context() != (req.index_revision, review.validation.context.ruleset_version)):
             raise ValueError("fixture review context changed")
         return current
@@ -236,6 +241,7 @@ class IsolatedExportStaging:
             if checked.status != "SELECTED_FILE_OBSERVATIONS_MATCH_ONLY":
                 raise ValueError("fixture stage review blocked")
             self._stages[stage_id] = observation
+            self._stage_proposals[stage_id] = proposal
             return FixtureStageResult(observation, checked)
         finally:
             try:
@@ -247,6 +253,139 @@ class IsolatedExportStaging:
                         self._reservations.release(reservation)
                 finally:
                     self._lock.release()
+
+    def _stage_context(self, observation):
+        if (not isinstance(observation, TemporaryOutputObservation)
+                or self._stages.get(observation.temporary_id) != observation):
+            raise ValueError("unknown exact fixture stage")
+        proposal = self._stage_proposals[observation.temporary_id]
+        current = self._context(proposal)
+        root = self._root / observation.location.folder
+        if not compare_inventory(observation.files, self._inventory(root)).matches:
+            raise ValueError("fixture stage changed")
+        return proposal, current, root
+
+    def preview_package_fixture(self, observation, *, required_paths, project_xml, profile):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            proposal, _, _ = self._stage_context(observation)
+            return build_package_candidate(observation, proposal, required_paths,
+                                           project_xml, profile)
+        finally:
+            self._lock.release()
+
+    def _copy_bytes(self, root, relative, data):
+        path = root
+        for part in relative.split("/")[:-1]:
+            path = path / part
+            try:
+                path.mkdir()
+            except FileExistsError:
+                pass
+            self._regular(path, directory=True)
+        path = path / relative.split("/")[-1]
+        self._absent(path)
+        with path.open("xb") as stream:
+            if stream.write(data) != len(data):
+                raise OSError("short package write")
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    def _read_stamp(self, root, stamp):
+        path = root
+        self._regular(path, directory=True)
+        for part in stamp.path.split("/")[:-1]:
+            path = path / part
+            self._regular(path, directory=True)
+        path = path / stamp.path.split("/")[-1]
+        st = self._regular(path)
+        if st.st_size != stamp.byte_count or st.st_size > _MAX_BYTES:
+            raise ValueError("package source size changed")
+        with path.open("rb") as stream:
+            data = stream.read(st.st_size + 1)
+        if (len(data) != stamp.byte_count
+                or Fingerprint(sha256(data).hexdigest()) != stamp.fingerprint):
+            raise ValueError("package source digest changed")
+        return data
+
+    def materialize_package_fixture(self, candidate, *, confirm, checkpoint=lambda _: None):
+        """Separate fixture package and internal evidence; never publishes output."""
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        lease = None
+        try:
+            require_package_candidate(candidate)
+            observation = candidate.stage
+            proposal, current, source = self._stage_context(observation)
+            if candidate.proposal != proposal:
+                raise ValueError("package proposal changed")
+            if observation.temporary_id in self._package_attempts:
+                raise ValueError("package attempt already recorded")
+            lease = self._store.acquire_reader(current.ref.workspace_id, ref=current.ref)
+            snapshot = self._store.read(lease)
+            if snapshot.ref != current.ref or snapshot.fingerprint != current.manifest_fingerprint:
+                raise ValueError("package committed context changed")
+            if confirm(candidate.fingerprint, current) is not True:
+                raise PermissionError("explicit fixture package confirmation required")
+            if self._stage_context(observation) != (proposal, current, source):
+                raise ValueError("package confirmation context changed")
+            self._package_attempts.add(observation.temporary_id)
+            package_id = uuid4()
+            location = ExportDestinationCandidate(self.destination.root_ref, 0, f"package-{package_id}")
+            root = self._root / location.folder
+            evidence = self._root / f"manifest-{package_id}.json"
+            self._absent(root)
+            self._absent(evidence)
+            root.mkdir()
+            for stamp in observation.files:
+                checkpoint("package:before_copy")
+                self._copy_bytes(root, stamp.path, self._read_stamp(source, stamp))
+            for name, data in candidate.metadata:
+                self._copy_bytes(root, name, data)
+            checkpoint("package:before_verify")
+            actual = self._inventory(root)
+            if not compare_inventory(candidate.expected, actual).matches:
+                raise ValueError("fixture package inventory mismatch")
+            if self._stage_context(observation) != (proposal, current, source) or self._store.read(lease) != snapshot:
+                raise ValueError("package context changed")
+            self._copy_bytes(self._root, evidence.name, candidate.manifest)
+            checkpoint("package:after_manifest")
+            stamp = OutputFileStamp(evidence.name, Fingerprint(sha256(candidate.manifest).hexdigest()),
+                                    len(candidate.manifest))
+            if self._read_stamp(self._root, stamp) != candidate.manifest:
+                raise ValueError("manifest readback mismatch")
+            if (not compare_inventory(candidate.expected, self._inventory(root)).matches
+                    or self._stage_context(observation) != (proposal, current, source)
+                    or self._store.read(lease) != snapshot):
+                raise ValueError("package evidence changed")
+            result = FixturePackageResult(package_id, location, candidate)
+            self._packages[package_id] = result
+            return result
+        finally:
+            try:
+                if lease is not None:
+                    self._store.release_reader(lease)
+            finally:
+                self._lock.release()
+
+    def verify_package_fixture(self, result):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("fixture busy")
+        try:
+            if (not isinstance(result, FixturePackageResult)
+                    or self._packages.get(result.package_id) != result):
+                raise ValueError("unknown exact fixture package")
+            require_package_candidate(result.candidate)
+            self._guard()
+            stamp = OutputFileStamp(f"manifest-{result.package_id}.json",
+                    Fingerprint(sha256(result.candidate.manifest).hexdigest()),
+                    len(result.candidate.manifest))
+            self._read_stamp(self._root, stamp)
+            return compare_inventory(result.candidate.expected,
+                         self._inventory(self._root / result.location.folder))
+        finally:
+            self._lock.release()
 
     def verify_stage(self, observation):
         if not self._lock.acquire(blocking=False):
