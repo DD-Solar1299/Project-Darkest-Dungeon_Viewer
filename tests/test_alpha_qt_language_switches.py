@@ -477,6 +477,10 @@ def test_alpha_segment_status_and_responsive_boundaries():
         for specialist in (window.hero_build_panel,window.hero_viewer_panel,window.hero_codex_panel):
             assert specialist.note.property("statusBadge") is True
             assert specialist.note.accessibleName()==specialist.note.text()
+        for specialist in (window.hero_skin_panel,window.hero_comic_settings_panel):
+            assert specialist.status.property("statusBadge") is True
+            assert specialist.status.accessibleName()==specialist.status.text()
+            assert specialist.status.property("dataState")!="READY"
         assert isinstance(window.hero_build_panel.mode,SegmentChoice)
         assert not window.hero_build_panel.mode.isTabEnabled(2)
         panel.page=None
