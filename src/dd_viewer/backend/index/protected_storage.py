@@ -288,6 +288,10 @@ class IsolatedIndexStorage:
             temp = self._root / (prefix + ".pointer.tmp")
             self._write_new(temp, _encode_receipt(receipt))
             self._before_pointer_switch(receipt, registration)
+            # Do not publish a pair changed during the explicit receipt handoff.
+            self._load_pair(receipt)
+            if old is not None:
+                self._load_pair(old)
             if self._read(temp, 4096) != _encode_receipt(receipt):
                 raise StorageConflict("staged receipt changed")
             if self._current() != expected_current:

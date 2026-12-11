@@ -197,6 +197,7 @@ class NativeIndexCoordinator:
             with self._operation(exclusive=True, registration=registration,
                     observe=observe_registration, retain=retain_candidate, fault=fault) as disk:
                 result = disk.publish(store, registration, expected_current=expected_current, fault=fault)
+                disk._check_registration(registration)
             return result
         except Exception as exc:
             if result is not None:

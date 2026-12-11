@@ -228,3 +228,51 @@ def test_first_unpublished_evidence_blocks_empty_restart(tmp_path):
             assert tuple(Path(disk._data.path).iterdir())==evidence
     finally:
         store.close()
+
+
+def test_handoff_pair_damage_never_replaces_current(tmp_path):
+    scope=_source(tmp_path/"source")
+    reg=RegistrationSnapshot(1,(scope,))
+    store=IndexStore()
+    try:
+        _refresh(store,scope,0)
+        with NativeIndexCoordinator() as disk:
+            first=_publish(disk,store,reg)
+            _refresh(store,scope,1)
+            def retain(receipt):
+                path=Path(disk._data.path)/(str(receipt.generation)+".identity")
+                path.write_bytes(b"damaged")
+                return True
+            with pytest.raises(ValueError):
+                _publish(disk,store,reg,first,retain_candidate=retain)
+            assert disk.inspect(first)==first
+    finally:
+        store.close()
+
+
+def test_after_switch_registration_change_is_uncertain(tmp_path):
+    scope=_source(tmp_path/"source")
+    reg=RegistrationSnapshot(1,(scope,))
+    store=IndexStore()
+    try:
+        _refresh(store,scope,0)
+        with NativeIndexCoordinator() as disk:
+            first=_publish(disk,store,reg)
+            _refresh(store,scope,1)
+            live=[reg]
+            retained=[]
+            def fault(point):
+                if point=="after_pointer":
+                    live[0]=replace(reg,revision=2)
+            def retain(receipt):
+                retained.append(receipt)
+                return True
+            with pytest.raises(StorageUncertain) as caught:
+                _publish(disk,store,reg,first,observe_registration=lambda:live[0],
+                         retain_candidate=retain,fault=fault)
+            assert caught.value.previous==first and caught.value.candidate==retained[0]
+            assert disk.inspect(retained[0])==retained[0]
+            with pytest.raises(StorageConflict,match="current receipt"):
+                disk.inspect(first)
+    finally:
+        store.close()
