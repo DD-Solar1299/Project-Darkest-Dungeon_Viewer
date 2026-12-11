@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r3",
+  "version": "2026-12-11-r4",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "DRIVE_STORAGE_INDEXED_INTEGRATION_AUDIT_STAGE1_COMPLETE_WITH_LIMITATIONS",
+  "status": "SCOPED_BM_LINKAGE_REVIEWED_EXTENSION_INPUT_PENDING",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -506,5 +506,69 @@
     "ownership": "BM individual-source evidence; GR/MOD-SPEC dictionary owner; compatibility cross-mod policy owner; DA-06 adoption and revision owner",
     "product_adoption": "UNCHANGED_NOT_CONFIRMED",
     "handoff": "HOLD"
+  },
+  "current_bm_quality_followup": {
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/f6f554513806643f24a3ea68903948c001e624b9/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "artifact": {
+      "name": "BM_Research_Linkage_Quality_Followup_20261211.zip",
+      "url": "https://drive.google.com/file/d/17WDW2GTdHSsPy91CEBE8t_grdqy5A3uf/view",
+      "bytes": 126941,
+      "sha256": "cd76716dcabdaa898d98b9dbf5a3c22e423cd02aa5d47c455dedacd8bfb49ea1",
+      "crc": "PASS",
+      "manifest_verified": 14,
+      "drive_metadata_sha_match": true,
+      "raw_fetch_returned": true,
+      "mounted_readback_sha_crc_manifest": "PASS"
+    },
+    "effect_scope": {
+      "specimens": [
+        "BM08",
+        "BM09-1",
+        "BM10",
+        "BM11"
+      ],
+      "declarations": 565,
+      "attribute_occurrences": 5050,
+      "gr_name_match": 4834,
+      "gr_name_absent": 216,
+      "absent_distinct_names": 22,
+      "gr_tables_hash_row_count_verified": 3,
+      "raw_effect_files_hash_match": 5,
+      "raw_line_field_literal_match": 5050,
+      "earlier_bm_catalog_distinct_name_match": 18,
+      "earlier_catalog_rows": 55,
+      "remaining_names": [
+        "riposte_effects",
+        "dotBurn",
+        "dot_irresistible",
+        "remove_vampire"
+      ],
+      "remaining_occurrences": 13,
+      "ode_exact_effect_field_rows": 2,
+      "existing_modspec_reference_rows": 1822,
+      "limits": "Name and literal occurrence comparison only; no value/type/default/engine support or novel mechanism claim."
+    },
+    "requested_evidence": {
+      "bm01": "Review inventory SHA for two requested paths and 11/11 historical BM02 LLE region/plot/event source hashes match; scalar projection blocked by Full size 413. No invented values.",
+      "bm02": "Preserved ship.quest.types.json goal_lists references kill_lions; plot_lions explicit quest.type and goal_ids use kill_mushfloor; actual goal definition activate/ship_mushfloor/aqua_regia. Eight provider occurrences including item usage/definition, DM path candidate; do not auto-repair.",
+      "bm09_2": "Latest supplement Drive raw fetch + mounted SHA/CRC/manifest6/6; previous 26/9 GR gaps retained. Previous preflight manifest3/3 and original owner's Resource Coverage Delta SHA/CRC verified; owner tests not rerun."
+    },
+    "engine": {
+      "inventory_specimens": 12,
+      "binary_extension_candidates": 6,
+      "scope": "BM01 localization five DLL and one EXE reported metadata only; zero such extensions in other selected inventory, no independence/engine modification inference; G14/ENG gates retained."
+    },
+    "extension": {
+      "actual_sources": 0,
+      "expected": 11,
+      "scope": "designated folder listing checked; no new supplied archives observed, local Steam unavailable",
+      "status": "BLOCKED_INPUT"
+    },
+    "handoff": {
+      "revision_member": "Codex_Existing_Handoff_Revision.md",
+      "scope": "current supplied base specimen quality gaps reviewed; existing historical draft retained, full handoff HOLD until extension inputs/overall review; no Codex execution"
+    },
+    "product_adoption": "UNCHANGED_NOT_CONFIRMED",
+    "ownership": "BM evidence only; GR/MOD-SPEC dictionary and rules to original owner; compatibility r6/r7 to existing owner; DA-06 review to DA owner. No source/Save/code/approved contract/main change."
   }
 }
