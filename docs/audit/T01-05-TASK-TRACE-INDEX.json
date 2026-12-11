@@ -12655,7 +12655,7 @@
       "status": "LINKED",
       "source_line": 201,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 283,
       "primary": "A16",
@@ -12668,14 +12668,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-01 | 영웅별 배열 | 영웅별 독립적인 팔레트 구성 관리 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 61,
+              "symbol": "test_auto_unknown_stale_scope_and_hero_isolation"
+            }
+          ],
+          "remaining": "Exact hero context rejects cross-hero candidates; persistent independent plans and real UI acceptance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-02",
       "status": "LINKED",
       "source_line": 202,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 284,
       "primary": "A12",
@@ -12689,14 +12740,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-02 | 원본 슬롯 | 스킨의 실제 원본 팔레트 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Original observed slot immutable and displayed; game semantic interpretation pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-03",
       "status": "LINKED",
       "source_line": 203,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 285,
       "primary": "A16",
@@ -12709,14 +12811,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-03 | 배정 슬롯 | 작업 구성에서 사용할 팔레트 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Separate planned slot field, currently blank/blocked in product; synthetic assigned values only.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-04",
       "status": "LINKED",
       "source_line": 204,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 286,
       "primary": "A12",
@@ -12730,14 +12883,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-04 | 팔레트 이미지 | 슬롯별 스킨 Portrait 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 107,
+              "symbol": "request_portrait"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 677,
+              "symbol": "open_palette_portrait"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Selected row exact PNG preview; simultaneous per-slot portraits not implemented by this evidence.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-05",
       "status": "LINKED",
       "source_line": 205,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 287,
       "primary": "A16",
@@ -12750,14 +12948,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-05 | 배열 변경 | 스킨의 배정 슬롯 및 순서 변경 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 92,
+              "symbol": "change_slot"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Pure slot change with synthetic policy; interactive order change and actual game rule pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-06",
       "status": "LINKED",
       "source_line": 206,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 288,
       "primary": "A16",
@@ -12770,14 +13019,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-06 | 슬롯 교환 | 두 스킨의 배정 슬롯 교환 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 101,
+              "symbol": "exchange_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Pure swap exact slots, locked confirmation; product swap disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-07",
       "status": "LINKED",
       "source_line": 207,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 289,
       "primary": "A12",
@@ -12791,14 +13091,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-07 | 기본 팔레트 | 실제 영웅의 기본 팔레트 식별 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Observed roster default parity only, actual engine default unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-08",
       "status": "LINKED",
       "source_line": 208,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 290,
       "primary": "A16",
@@ -12811,14 +13168,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-08 | 보호 슬롯 | 기본 및 보호 대상 팔레트 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 78,
+              "symbol": "slot_options"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Explicit reserved/occupied policy in fixtures; actual default/protected slot identification UNKNOWN.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-09",
       "status": "LINKED",
       "source_line": 209,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 291,
       "primary": "A16",
@@ -12831,14 +13239,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-09 | 배열 미리보기 | 변경 예정 팔레트 구성 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Projected slot table and unassigned state; actual planned composed preview not proven.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-10",
       "status": "LINKED",
       "source_line": 210,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 292,
       "primary": "A16",
@@ -12851,7 +13310,76 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-06-10 | 변경 정보 | 원본 슬롯과 배정 슬롯의 변경 내역 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 69,
+              "symbol": "project_palette"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Original/planned and change outcome separation; actual active UI change display pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-07-01",
@@ -13110,7 +13638,7 @@
       "status": "LINKED",
       "source_line": 223,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 305,
       "primary": "A16",
@@ -13123,14 +13651,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-01 | 슬롯 정책 | 영웅별 사용 가능 슬롯 정책 적용 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_palette.py",
+              "line": 8,
+              "symbol": "test_palette_projection_and_policy_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 61,
+              "symbol": "test_auto_unknown_stale_scope_and_hero_isolation"
+            }
+          ],
+          "remaining": "Exact policy context and verification gate; native game policy provider absent.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-02",
       "status": "LINKED",
       "source_line": 224,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 306,
       "primary": "A16",
@@ -13143,14 +13722,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-02 | 자동 배정 | 선택된 스킨을 빈 슬롯에 자동 배정 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            }
+          ],
+          "remaining": "Selected candidates allocated before unselected temporary slots under synthetic policy; product auto disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-03",
       "status": "LINKED",
       "source_line": 225,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 307,
       "primary": "A16",
@@ -13163,14 +13787,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-03 | 선택 우선 | 선택된 스킨에 슬롯 우선 배정 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            }
+          ],
+          "remaining": "Selected candidates allocated before unselected temporary slots under synthetic policy; product auto disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-04",
       "status": "LINKED",
       "source_line": 226,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 308,
       "primary": "A16",
@@ -13183,14 +13852,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-04 | 잠금 우선 | 잠긴 슬롯을 먼저 확보 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            }
+          ],
+          "remaining": "Locks first and valid previous assignment retention; invalid/duplicate locks preserved for resolution.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-05",
       "status": "LINKED",
       "source_line": 227,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 309,
       "primary": "A16",
@@ -13203,14 +13917,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-05 | 기존 배정 유지 | 유효한 이전 배정값 우선 유지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            }
+          ],
+          "remaining": "Locks first and valid previous assignment retention; invalid/duplicate locks preserved for resolution.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-06",
       "status": "LINKED",
       "source_line": 228,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 310,
       "primary": "A16",
@@ -13223,14 +13982,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-06 | 빈 슬롯 탐색 | 사용 가능한 슬롯 식별 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            }
+          ],
+          "remaining": "Free slots derived from explicit usable order; native range/occupancy unknown.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-07",
       "status": "LINKED",
       "source_line": 229,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 311,
       "primary": "A16",
@@ -13243,14 +14047,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-07 | 일관된 배정 | 동일 입력과 정책에서 동일한 결과 제공 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            }
+          ],
+          "remaining": "Reversed input order yields identical result; UUID tie order provisional.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-08",
       "status": "LINKED",
       "source_line": 230,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 312,
       "primary": "A16",
@@ -13263,14 +14106,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-08 | 미선택 스킨 | 잔여 슬롯에 임시 배정 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 61,
+              "symbol": "inspect_allocation"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            }
+          ],
+          "remaining": "Temporary unselected preview does not consume actual free capacity.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-09",
       "status": "LINKED",
       "source_line": 231,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 313,
       "primary": "A16",
@@ -13283,14 +14177,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-09 | 배정 갱신 | 선택·해제 및 슬롯 변경 시 배정 상태 갱신 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Changed selections recomputed in fixture, current UI recomputes blocked state; live active allocation pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-10",
       "status": "LINKED",
       "source_line": 232,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 314,
       "primary": "A16",
@@ -13303,14 +14248,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-10 | 영웅별 독립 배정 | 다른 영웅의 슬롯 사용량과 분리 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 61,
+              "symbol": "test_auto_unknown_stale_scope_and_hero_isolation"
+            }
+          ],
+          "remaining": "Cross-hero prior intents rejected; independent fixtures allocate same slot without sharing capacity.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-11",
       "status": "LINKED",
       "source_line": 233,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 315,
       "primary": "A16",
@@ -13323,14 +14307,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-11 | 슬롯 부족 | 배정 불가능한 스킨 및 부족 수 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 61,
+              "symbol": "test_auto_unknown_stale_scope_and_hero_isolation"
+            }
+          ],
+          "remaining": "Shortage count and unassigned rows; unknown policy yields unknown counts rather than zero.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-08-12",
       "status": "LINKED",
       "source_line": 234,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 316,
       "primary": "A16",
@@ -13343,14 +14372,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-08-12 | 자동 배정 결과 | 배정·유지·변경·미배정 결과 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 42,
+              "symbol": "test_auto_lock_conflicts_and_shortage_are_not_repaired"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Outcomes assigned/retained/changed/unassigned and blocker state; active UI result presentation pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-01",
       "status": "LINKED",
       "source_line": 235,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 317,
       "primary": "A16",
@@ -13363,14 +14449,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-01 | 수동 배정 | 사용자가 특정 슬롯 직접 지정 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Pure manual assign under verified fixture policy; product control disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-02",
       "status": "LINKED",
       "source_line": 236,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 318,
       "primary": "A16",
@@ -13383,14 +14514,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-02 | 슬롯 선택 목록 | 사용 가능·사용 중·보호 슬롯 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 78,
+              "symbol": "slot_options"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 62,
+              "symbol": "test_manual_conflicting_lock_resolution_and_scope"
+            }
+          ],
+          "remaining": "Available/assigned/reserved/occupied/conflict options; active UI picker unavailable.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-03",
       "status": "LINKED",
       "source_line": 237,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 319,
       "primary": "A16",
@@ -13403,14 +14579,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-03 | 슬롯 잠금 | 지정된 배정값 고정 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Lock/unlock preserve slot identity; no implicit automatic reallocation; UI disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-04",
       "status": "LINKED",
       "source_line": 238,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 320,
       "primary": "A16",
@@ -13423,14 +14644,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-04 | 잠금 해제 | 자동 배정 가능한 상태로 변경 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Lock/unlock preserve slot identity; no implicit automatic reallocation; UI disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-05",
       "status": "LINKED",
       "source_line": 239,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 321,
       "primary": "A16",
@@ -13443,14 +14709,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-05 | 자동 배정 보호 | 자동 배정 시 잠긴 값 유지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 18,
+              "symbol": "test_auto_priority_retention_temporary_and_stability"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            }
+          ],
+          "remaining": "Locked assignment preserved on explicit automatic rerun.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-06",
       "status": "LINKED",
       "source_line": 240,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 322,
       "primary": "A16",
@@ -13463,14 +14780,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-06 | 개별 초기화 | 특정 스킨의 배정 및 잠금 초기화 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Single/all reset exact candidate claims, other claims preserved for single reset.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-07",
       "status": "LINKED",
       "source_line": 241,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 323,
       "primary": "A16",
@@ -13483,14 +14845,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-07 | 일괄 초기화 | 현재 영웅의 배정 구성 초기화 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Single/all reset exact candidate claims, other claims preserved for single reset.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-08",
       "status": "LINKED",
       "source_line": 242,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 324,
       "primary": "A16",
@@ -13503,14 +14910,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-08 | 초기화 확인 | 잠금 포함 초기화 전 사용자 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Explicit confirmation required for both reset modes; real confirmation dialog not implemented.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-09",
       "status": "LINKED",
       "source_line": 243,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 325,
       "primary": "A16",
@@ -13523,14 +14975,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-09 | 수동 변경 확인 | 기존 잠금 슬롯 변경 시 사용자 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Locked move/swap requires confirmation and stale proposal rejected; real UI dialog pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-10",
       "status": "LINKED",
       "source_line": 244,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 326,
       "primary": "A16",
@@ -13543,14 +15046,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-10 | 변경 취소 | 적용 전 수동 배정 변경 취소 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 149,
+              "symbol": "cancel_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 19,
+              "symbol": "test_manual_assign_lock_confirm_cancel_and_auto"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Cancellation returns unchanged state; active product UI cancel path pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-09-11",
       "status": "LINKED",
       "source_line": 245,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 327,
       "primary": "A13",
@@ -13564,14 +15112,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-09-11 | 배정 상태 보존 | Workspace 저장·복원 기능 연동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_config.py",
+              "line": 208,
+              "symbol": "capture_skin_config"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_config_restore.py",
+              "line": 27,
+              "symbol": "project_restored_intents"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_config.py",
+              "line": 47,
+              "symbol": "test_document_roundtrip_preserves_incomplete_intents_and_version"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_config.py",
+              "line": 142,
+              "symbol": "test_restore_projection_preserves_exact_intents_without_policy_or_authority"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_config.py",
+              "line": 218,
+              "symbol": "test_worker_skin_plan_draft_roundtrip_and_replay"
+            }
+          ],
+          "remaining": "Slot/lock intent JSON and volatile draft restore; durable Workspace save/restart and live editing restoration not accepted.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-01",
       "status": "LINKED",
       "source_line": 246,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 328,
       "primary": "A14",
@@ -13585,14 +15190,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-01 | 중복 검사 | 동일 영웅의 배정 슬롯 중복 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            }
+          ],
+          "remaining": "Duplicate/reserved/out-of-range/occupied detection on exact claims; native policy remains unknown.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-02",
       "status": "LINKED",
       "source_line": 247,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 329,
       "primary": "A14",
@@ -13606,14 +15268,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-02 | 보호 슬롯 검사 | 보호 슬롯과의 충돌 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            }
+          ],
+          "remaining": "Duplicate/reserved/out-of-range/occupied detection on exact claims; native policy remains unknown.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-03",
       "status": "LINKED",
       "source_line": 248,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 330,
       "primary": "A14",
@@ -13627,14 +15346,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-03 | 범위 검사 | 허용되지 않은 슬롯 배정 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            }
+          ],
+          "remaining": "Duplicate/reserved/out-of-range/occupied detection on exact claims; native policy remains unknown.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-04",
       "status": "LINKED",
       "source_line": 249,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 331,
       "primary": "A14",
@@ -13648,14 +15424,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-04 | 충돌 대상 | 충돌 스킨, 출처 및 슬롯 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Conflict records contain slot and exact candidate/source; full live conflict UI acceptance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-05",
       "status": "LINKED",
       "source_line": 250,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 332,
       "primary": "A16",
@@ -13668,14 +15495,77 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-05 | 사용량 표시 | 사용 가능·사용 중·잔여 슬롯 수 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Distinct usable/used/remaining, selected/unselected locks and unassigned/unresolved counts; unknown capacity explicit.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-06",
       "status": "LINKED",
       "source_line": 251,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 333,
       "primary": "A16",
@@ -13688,14 +15578,77 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-06 | 잠금 현황 | 잠긴 슬롯 수 및 대상 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Distinct usable/used/remaining, selected/unselected locks and unassigned/unresolved counts; unknown capacity explicit.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-07",
       "status": "LINKED",
       "source_line": 252,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 334,
       "primary": "A16",
@@ -13708,14 +15661,77 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-07 | 미배정 현황 | 선택됐지만 배정되지 않은 스킨 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Distinct usable/used/remaining, selected/unselected locks and unassigned/unresolved counts; unknown capacity explicit.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-08",
       "status": "LINKED",
       "source_line": 253,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 335,
       "primary": "A16",
@@ -13728,14 +15744,77 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-08 | 충돌 해결 | 수동 재배정·교환·선택 해제 지원 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 92,
+              "symbol": "prepare_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_edit.py",
+              "line": 141,
+              "symbol": "apply_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 62,
+              "symbol": "test_manual_conflicting_lock_resolution_and_scope"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_edit.py",
+              "line": 41,
+              "symbol": "test_manual_swap_reset_and_confirmation"
+            }
+          ],
+          "remaining": "Pure reassignment/swap resolves duplicate claim, no automatic repair; interactive resolution controls disabled.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-09",
       "status": "LINKED",
       "source_line": 254,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 336,
       "primary": "A14",
@@ -13749,14 +15828,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-09 | 재검사 | 배정 변경 후 충돌 상태 갱신 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 48,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Reinspection after explicit changed intent and selection refresh; actual active UI edit cycle pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-10",
       "status": "LINKED",
       "source_line": 255,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 337,
       "primary": "A14",
@@ -13770,14 +15900,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-10 | 출력 차단 | 미해결 충돌 및 미배정 상태에서 Export 차단 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 61,
+              "symbol": "inspect_allocation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 97,
+              "symbol": "update_buttons"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "All slot projections deny export, even local clear; actual final A14/A17 output integration and native execution pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-11",
       "status": "LINKED",
       "source_line": 256,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 338,
       "primary": "A14",
@@ -13791,14 +15990,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-11 | 검사 범위 | 선택 스킨과 실제 적용 예정 구성 검사 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 61,
+              "symbol": "inspect_allocation"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 21,
+              "symbol": "test_manual_conflicts_do_not_auto_repair_and_usage_distinct"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 43,
+              "symbol": "test_auto_temp_and_manual_distinction_and_tamper_rejection"
+            }
+          ],
+          "remaining": "Selected claims and automatic plan inspected separately from temporary previews; actual effective file composition outside slot model.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-10-12",
       "status": "LINKED",
       "source_line": 257,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 339,
       "primary": "A14",
@@ -13812,7 +16062,76 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_palette_slots",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-10-12 | 정책 미확인 | 슬롯 정책 검증 불가 시 정상 판정 금지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_palette.py",
+              "line": 13,
+              "symbol": "SlotPolicy"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_allocation.py",
+              "line": 56,
+              "symbol": "allocate_slots"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_slot_inspection.py",
+              "line": 55,
+              "symbol": "inspect_manual"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_palette_panel.py",
+              "line": 97,
+              "symbol": "update_buttons"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_allocation.py",
+              "line": 61,
+              "symbol": "test_auto_unknown_stale_scope_and_hero_isolation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_slot_inspection.py",
+              "line": 59,
+              "symbol": "test_unknown_incomplete_stale_and_unlocked_claims"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Unknown/incomplete/stale policy blocks applied claims and active controls; duplicate evidence retained without claiming validity.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-01",
@@ -40293,5 +42612,29 @@
     "source_exact_table_rows": 76,
     "ac_exact_rows": 76,
     "limitations": "Existing tests inspected, not executed. No direct evidence is not a proof of absence. Actual runtime A03, game resource semantics, native effective scope and UI acceptance remain blocked/unverified. Individual approval Revision not confirmed. No product or gate changes."
+  },
+  "audit_t05_skin_palette_20261211": {
+    "scope": "45 HS06/08/09/10 active T05 rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 45
+    },
+    "groups": {
+      "HS-06": {
+        "PARTIAL_DIRECT_EVIDENCE": 10
+      },
+      "HS-08": {
+        "PARTIAL_DIRECT_EVIDENCE": 12
+      },
+      "HS-09": {
+        "PARTIAL_DIRECT_EVIDENCE": 11
+      },
+      "HS-10": {
+        "PARTIAL_DIRECT_EVIDENCE": 12
+      }
+    },
+    "source_exact_table_rows": 45,
+    "ac_exact_rows": 45,
+    "limitations": "All partial evidence is scoped to pure synthetic contracts, static observations, volatile restore or Qt blocked-state assertions. Native policy provider absent; active allocation/edit controls disabled. No actual test execution, individual approval revision or product acceptance. No code or gate change."
   }
 }
