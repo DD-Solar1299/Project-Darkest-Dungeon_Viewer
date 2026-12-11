@@ -145,6 +145,14 @@ def _validate(store):
     # Localization entries are derived from raw, not independent authority.
     from dd_viewer.backend.localization.xml_entries import read_localization
     from dd_viewer.shared.models.localization import LocalizationStatus
+    from dd_viewer.shared.models.inventory import FileKind
+    expected_localization = {(row["source_id"],row["path"]) for row in db.execute(
+        "SELECT source_id,path,entry_payload FROM files")
+        if json.loads(row["entry_payload"])["kind"] == FileKind.LOCALIZATION.value}
+    actual_localization = {tuple(row) for row in db.execute(
+        "SELECT source_id,path FROM localization_files")}
+    if actual_localization != expected_localization:
+        raise InvalidIndexBackup("localization inventory mismatch")
     for row in db.execute("SELECT f.*,l.raw AS loc_raw,l.status AS loc_status,l.diagnostics AS loc_diagnostics "
                           "FROM localization_files l JOIN files f USING(source_id,path)"):
         if _fingerprint(row["loc_raw"]).digest != row["fingerprint"]:

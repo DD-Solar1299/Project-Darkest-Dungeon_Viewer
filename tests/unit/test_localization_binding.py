@@ -129,7 +129,8 @@ def test_incomplete_binary_coverage_and_stale_origin(tmp_path):
 @pytest.mark.parametrize("mutation",[
     "UPDATE localization_entries SET text='forged'",
     "DELETE FROM localization_entries",
-    "UPDATE localization_entries SET occurrence=9",
+    "UPDATE localization_entries SET occurrence=occurrence+9",
+    "DELETE FROM localization_files",
 ])
 def test_localization_backup_rejects_derived_drift(tmp_path,mutation):
     s=scope(tmp_path/"s")
@@ -144,7 +145,7 @@ def test_localization_backup_rejects_derived_drift(tmp_path,mutation):
         changed=modified._db.serialize()
         args=dict(checkpoint=backup.checkpoint,expected_checkpoint_fingerprint=backup.checkpoint_fingerprint,
                   minimum_index_revision=backup.index_revision)
-        with pytest.raises(InvalidIndexBackup,match="localization occurrence mismatch"):
+        with pytest.raises(InvalidIndexBackup,match="localization (occurrence|inventory) mismatch|SQLite foreign key check failed"):
             verify_index_backup(changed,expected_image_fingerprint=Fingerprint(hashlib.sha256(changed).hexdigest()),**args)
         assert verify_index_backup(backup.image,expected_image_fingerprint=backup.image_fingerprint,**args)==backup.table_counts
     finally:
