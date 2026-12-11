@@ -33255,7 +33255,7 @@
       "status": "LINKED",
       "source_line": 509,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 591,
       "primary": "A07",
@@ -33269,14 +33269,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| L-25 | 번역 수정은 Workspace Copy에서만 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 144,
+              "symbol": "diagnose_indexed"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/serializer.py",
+              "line": 20,
+              "symbol": "XML_KINDS"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 126,
+              "symbol": "test_localization_diagnostic_session_scope_revision_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_shell_async.py",
+              "line": 153,
+              "symbol": "test_localization_diagnostic_ui_read_only_and_invalidation"
+            }
+          ],
+          "remaining": "Read-only diagnostic preserves source bytes; common editor excludes localization XML and LOC2 edits. Actual translation edit in Workspace not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "L-26",
       "status": "LINKED",
       "source_line": 510,
       "original_doc_refs": "[원문1](https://app.notion.com/p/419c68f5db4c8102ad33cfa98ef1edc1)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 592,
       "primary": "A07",
@@ -33290,7 +33341,32 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "419c68f5db4c8102ad33cfa98ef1edc1",
+            "title": "UI-MASTER-001 — 프로그램 전체 UI 프레임 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| L-26 | 번역 파일 미존재 시 번역 도구에서 신규 생성 지원 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No new translation file creation in current tool evidence; XML reader is not a generator.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "L-27",
@@ -34890,7 +34966,7 @@
       "status": "LINKED",
       "source_line": 534,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 616,
       "primary": "A07",
@@ -34905,7 +34981,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c814c8d44ef3dd9312fad",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| LOC-001 | 게임·모드 Localization | 한국어/영어 및 확장 언어 문자열 표시 | 현지화 이름·문장 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 50,
+              "symbol": "resolve_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 28,
+              "symbol": "resolve_hero_name"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 332,
+              "symbol": "test_localization_duplicates_empty_fallback_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_class_binding.py",
+              "line": 8,
+              "symbol": "test_class_identity_stats_and_language"
+            }
+          ],
+          "remaining": "Source-exact selected/reference/English/ID fallback and Korean observation; complete language coverage/native binary display unavailable.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-002",
@@ -35001,7 +35128,7 @@
       "status": "LINKED",
       "source_line": 536,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 618,
       "primary": "A07",
@@ -35016,14 +35143,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c814c8d44ef3dd9312fad",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| LOC-003 | 실제 Data ID | Localization 키/값 누락 탐지 | Missing 목록 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 50,
+              "symbol": "resolve_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 143,
+              "symbol": "diagnose_localization"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 126,
+              "symbol": "test_localization_diagnostic_session_scope_revision_and_binary"
+            }
+          ],
+          "remaining": "Missing declared bark key and file-local language/occurrence diagnostic; global actual game Data ID coverage not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-004",
       "status": "LINKED",
       "source_line": 537,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c814c8d44ef3dd9312fad)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 619,
       "primary": "A07",
@@ -35038,14 +35216,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c814c8d44ef3dd9312fad",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| LOC-004 | 게임 설정·기존/타 언어 loc2·다른 Source | Localization 생성 후보 및 사용자 검토 | 사용자 변경/Export |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 50,
+              "symbol": "resolve_localization"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Candidate lookup and evidence/fallback only; other-source creation review and Workspace save/export not implemented in inspected scope.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-005",
       "status": "LINKED",
       "source_line": 538,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 620,
       "primary": "A07",
@@ -35060,14 +35283,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-005 | 파일 읽기·생성 | LOC/LOC2/string\\_table.xml | 파싱, 편집, 재생성 | 게임 번역 파일 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 10,
+              "symbol": "read_localization"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 332,
+              "symbol": "test_localization_duplicates_empty_fallback_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 163,
+              "symbol": "test_loc2_explicit_unknown_without_fabricated_entry"
+            }
+          ],
+          "remaining": "Supported XML subset read preserves raw/occurrences; LOC/LOC2 explicitly unsupported; edit/regenerate/reparse roundtrip not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-006",
       "status": "LINKED",
       "source_line": 539,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 621,
       "primary": "A07",
@@ -35082,14 +35350,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-006 | 번역 편집 | 원문·기존 번역 | 비교·직접 수정 | Workspace 변경 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 144,
+              "symbol": "diagnose_indexed"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/serializer.py",
+              "line": 20,
+              "symbol": "XML_KINDS"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_shell_async.py",
+              "line": 153,
+              "symbol": "test_localization_diagnostic_ui_read_only_and_invalidation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Read-only source/target comparison and unrelated generic editor; translation-specific write and failure-safe save not demonstrated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-007",
       "status": "LINKED",
       "source_line": 540,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 622,
       "primary": "A07",
@@ -35104,14 +35423,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-007 | 사용자 번역 자료 | 단어장·어투집·규칙 | 등록·수정·작업별 선택 | 참조 자료 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No glossary/style/rule registration, editing or job selection evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-008",
       "status": "LINKED",
       "source_line": 541,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 623,
       "primary": "A07",
@@ -35126,14 +35470,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-008 | 외부 AI 번역 | 문자열·참조 자료 | JSONL 및 프롬프트 생성, 결과 가져오기 | 번역 후보 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No JSONL translation job/prompt and candidate import validation evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-009",
       "status": "LINKED",
       "source_line": 542,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 624,
       "primary": "A14",
@@ -35148,14 +35517,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-009 | 검증 | 원문·번역 후보 | ID·Hash·태그·변수·누락·중복 검사 | 오류 목록·검수 결과 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 143,
+              "symbol": "diagnose_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 124,
+              "symbol": "_protected_signature"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 126,
+              "symbol": "test_localization_diagnostic_session_scope_revision_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_shell_async.py",
+              "line": 153,
+              "symbol": "test_localization_diagnostic_ui_read_only_and_invalidation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 332,
+              "symbol": "test_localization_duplicates_empty_fallback_and_binary"
+            }
+          ],
+          "remaining": "Known token sequence/color/occurrence checks and raw SHA256 binding; native game ID/hash mapping, full token grammar and candidate approval unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-010",
       "status": "LINKED",
       "source_line": 543,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 625,
       "primary": "A14",
@@ -35170,14 +35596,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-010 | 파일 변환 | XML/LOC2 | 키·Hash 매핑 검증 및 변환 | 대상 형식 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No verified XML/LOC2 converter or mapping roundtrip evidence located; binary reader explicitly unsupported.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-011",
       "status": "LINKED",
       "source_line": 544,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 626,
       "primary": "A07",
@@ -35192,14 +35643,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-011 | 버전 비교·동기화 | 기존/최신 번역 | 신규·변경·동일 분류, 기존 번역 유지 | 최신 번역 후보 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 143,
+              "symbol": "diagnose_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 681,
+              "symbol": "localization_snapshot"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 126,
+              "symbol": "test_localization_diagnostic_session_scope_revision_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 145,
+              "symbol": "test_indexed_localization_korean_exact_empty_and_stale"
+            }
+          ],
+          "remaining": "Language-pair differences and stale index observation, not version alignment or approved translation carry-forward.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-012",
       "status": "LINKED",
       "source_line": 545,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 627,
       "primary": "A07",
@@ -35214,14 +35716,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-012 | 번역 메모리 | 승인된 번역 | 검색·재사용 | 참조 후보 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No approved translation-memory store and contextual reuse evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-013",
       "status": "LINKED",
       "source_line": 546,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 628,
       "primary": "A13",
@@ -35236,7 +35763,58 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-013 | 작업 관리·Export | Workspace | 저장·이력·승인·출력 | LOC/LOC2/XML/Custom Mod | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            }
+          ],
+          "remaining": "Common volatile edit and isolated Export review; translation work history/durable save/approved native output not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-014",
@@ -35261,7 +35839,7 @@
       "status": "LINKED",
       "source_line": 548,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 630,
       "primary": "A07",
@@ -35276,14 +35854,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-015 | 외부 참조 자료 관리 | 공식 XML 및 사용자 자료 | 독립 경로 등록, 버전별 보관, 활성 버전 선택 | 참조 데이터 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 681,
+              "symbol": "localization_snapshot"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 145,
+              "symbol": "test_indexed_localization_korean_exact_empty_and_stale"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 46,
+              "symbol": "test_session_registration_explicit_refresh_search_and_removal"
+            }
+          ],
+          "remaining": "Generic source registration and committed read index; independent official/user reference version catalog and activation not evidenced.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-016",
       "status": "LINKED",
       "source_line": 549,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 631,
       "primary": "A07",
@@ -35298,14 +35921,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-016 | 공식 자료 갱신 | 신규 게임 번역 파일 | 가져오기, 검증, 신규·변경·삭제 비교, 인덱스 재생성 | 최신 참조 버전 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 245,
+              "symbol": "publish"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 681,
+              "symbol": "localization_snapshot"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 145,
+              "symbol": "test_indexed_localization_korean_exact_empty_and_stale"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 97,
+              "symbol": "test_failed_refresh_and_cancel_preserve_last_good"
+            }
+          ],
+          "remaining": "Generic source refresh/last-good/stale; official reference version import and new/changed/deleted translation diff not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-017",
       "status": "LINKED",
       "source_line": 550,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 632,
       "primary": "A07",
@@ -35320,14 +35994,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-017 | 백업 및 복구 | 기존 참조 버전 | 이전 버전 보존 및 복원, 실패 시 기존 활성 버전 유지 | 복구된 참조 데이터 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 35,
+              "symbol": "autosave_tick"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 681,
+              "symbol": "localization_snapshot"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 41,
+              "symbol": "test_autosave_failure_coalesce_and_retry_preserve_valid"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 145,
+              "symbol": "test_indexed_localization_korean_exact_empty_and_stale"
+            }
+          ],
+          "remaining": "Generic memory recovery and stale last-good snapshot; official reference version restore/activation/reindex workflow not verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-018",
       "status": "LINKED",
       "source_line": 551,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 633,
       "primary": "A07",
@@ -35342,14 +36067,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-018 | XML 자동 생성 | LOC2·언어 정보 | XML 헤더, 언어 블록, Entry 및 CDATA 생성 | Workspace XML | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No LOC2-derived XML header/language/entry/CDATA generation and preservation evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-019",
       "status": "LINKED",
       "source_line": 552,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 634,
       "primary": "A07",
@@ -35364,14 +36114,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-019 | XML·LOC2 양방향 매핑 | XML·LOC2 | ID/Hash/문자열 그룹 매핑, 불일치 비교 | 연동 데이터 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No verified bidirectional native ID/hash/group alignment evidence; duplicate XML occurrences are not binary mappings.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-020",
       "status": "LINKED",
       "source_line": 553,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 635,
       "primary": "A07",
@@ -35386,14 +36161,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-020 | ID·Hash 복원 | Hash·게임 데이터·참조 XML | 후보 ID 검색 및 검증 | 확인된 ID·미복원 목록 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No native hash-to-ID candidate recovery and validation evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-021",
       "status": "LINKED",
       "source_line": 554,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 636,
       "primary": "A05",
@@ -35407,14 +36207,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-021 | 통합 번역 검색 | 작업 범위 전체 파일 | ID·원문·부분 용어·유사 문자열 검색 | 파일별 검색 결과 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 702,
+              "symbol": "search_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 138,
+              "symbol": "search_indexed"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_residual.py",
+              "line": 145,
+              "symbol": "test_indexed_localization_korean_exact_empty_and_stale"
+            }
+          ],
+          "remaining": "Bounded source/language search with file provenance and truncation; whole work scope, fuzzy matching and dedicated translation UI unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-022",
       "status": "LINKED",
       "source_line": 555,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 637,
       "primary": "A14",
@@ -35429,14 +36274,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-022 | 일관성 검사 | 단어장·번역·어투집 | 파일 간 용어 및 문체 충돌 탐지 | 검토 목록 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No cross-file glossary/style consistency checker evidence; protected-token check does not establish terminology or style consistency.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-023",
       "status": "LINKED",
       "source_line": 556,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 638,
       "primary": "A07",
@@ -35451,14 +36321,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-023 | 동일 용어 그룹·일괄 수정 | 검색 결과·승인 번역 | 변경 미리보기·선택 적용·예외 관리 | Workspace 변경 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/localization/xml_entries.py",
+              "line": 143,
+              "symbol": "diagnose_localization"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/workspace_project_session.py",
+              "line": 57,
+              "symbol": "_execute"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 126,
+              "symbol": "test_localization_diagnostic_session_scope_revision_and_binary"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_project_editor.py",
+              "line": 9,
+              "symbol": "test_project_edit_validation_and_copy_list"
+            }
+          ],
+          "remaining": "Read-only occurrence comparison and generic edit preview; no translation group batch selection/exception application.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-024",
       "status": "LINKED",
       "source_line": 557,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 639,
       "primary": "A07",
@@ -35473,14 +36394,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-024 | ID 구조 분석 | Localization ID | 명명 규칙 및 대상 분류 | ID 구성 설명 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 48,
+              "symbol": "resolve_hero_skill_name"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_static_hero_viewer.py",
+              "line": 9,
+              "symbol": "test_static_hero_source_pair_raw_skills_and_stale"
+            }
+          ],
+          "remaining": "Limited class prefix/token and combat skill key candidates, unknown labels preserved; full native naming grammar unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-025",
       "status": "LINKED",
       "source_line": 558,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 640,
       "primary": "A07",
@@ -35495,14 +36467,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-025 | 게임 데이터 문맥 분석 | ID·관련 데이터 | 참조 관계 및 사용 조건 분석 | 상황 설명·근거·신뢰도 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            }
+          ],
+          "remaining": "Declared mode bark exact claim with source/line/field, key candidates distinct from runtime binding; broader game context/conditions and confidence unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-026",
       "status": "LINKED",
       "source_line": 559,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 641,
       "primary": "A09",
@@ -35516,14 +36527,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-026 | 관련 Viewer 연결 | 관련 데이터 ID | 공통 인덱스로 탐색 | Viewer 상세 연결 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 68,
+              "symbol": "hero_text_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_codex.py",
+              "line": 9,
+              "symbol": "test_codex_exact_source_candidates_and_coverage"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_static_hero_viewer.py",
+              "line": 9,
+              "symbol": "test_static_hero_source_pair_raw_skills_and_stale"
+            }
+          ],
+          "remaining": "Viewer/Codex exact related records and localization keys; translation-tool-to-Viewer navigation not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "LOC-027",
       "status": "LINKED",
       "source_line": 560,
       "original_doc_refs": "[원문1](https://app.notion.com/p/425c68f5db4c81f4918ff2787d216af8)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.1",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 642,
       "primary": "A07",
@@ -35538,7 +36594,32 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "localization_language",
+        "source_refs": [
+          {
+            "page_id": "425c68f5db4c81f4918ff2787d216af8",
+            "title": "REQ-LOC-001 — Localization 기능 요구사항 — v1.1",
+            "document_version": "v1.1",
+            "exact_table_row": "| LOC-027 | AI 문맥 자동 전달 | 문맥·용어 그룹·참조 자료 | 관련 정보만 프롬프트에 포함 | AI 번역 입력 | P2 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No AI prompt context selection/term/reference filtering or provenance distinction in prompt output evidence located.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-01",
@@ -52052,5 +53133,28 @@
     "assignment_source": "TASKS-001 existing routing rule: ADV-003 T05, MCP T07, S-06/S-08/UI-SB-002 T03",
     "overall_audited": 734,
     "limitations": "Trace coverage closure only. Static assertions inspected, no test rerun or product acceptance. Source document versions/individual approved revisions unconfirmed for newly traced rows; no native state transitions, calculated stats, combat skill availability, physical merge/export or MCP execution authorization. Existing gates and historical execution unchanged."
+  },
+  "audit_t06_localization_20261212": {
+    "scope": "27 T06 L25/L26 and LOC active rows; LOC002 T03, LOC014 excluded unchanged",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 8,
+      "EVIDENCE_NOT_LOCATED": 10,
+      "RELATED_ONLY": 9
+    },
+    "groups": {
+      "L": {
+        "PARTIAL_DIRECT_EVIDENCE": 1,
+        "EVIDENCE_NOT_LOCATED": 1
+      },
+      "LOC": {
+        "PARTIAL_DIRECT_EVIDENCE": 7,
+        "RELATED_ONLY": 9,
+        "EVIDENCE_NOT_LOCATED": 9
+      }
+    },
+    "source_exact_rows": 27,
+    "ac_exact_rows": 27,
+    "limitations": "Static source/assertion inspection; no actual test run or product acceptance. Main XML read/diagnose subset, native LOC/LOC2 unsupported, translation authoring/AI/version store/mapping/export not verified; individual approved revisions unresolved. Existing gates unchanged."
   }
 }
