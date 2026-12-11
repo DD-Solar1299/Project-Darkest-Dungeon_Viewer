@@ -6,6 +6,8 @@ native handle protection, cross-process lease, directory flush/power-loss
 guarantee or actual approval. Faults leave evidence for read-only inspection.
 """
 import os
+import re
+from hashlib import sha256
 import stat
 from dataclasses import replace
 from pathlib import Path
@@ -141,7 +143,13 @@ class IsolatedDiskStaging:
         checkpoint(label + ":before_write")
         self._guard()
         with temporary.open("xb") as stream:
-            if stream.write(raw) != len(raw):
+            checkpoint(label + ":empty")
+            split = max(1,len(raw)//2)
+            if stream.write(raw[:split]) != split:
+                raise OSError("short metadata write")
+            stream.flush()
+            checkpoint(label + ":partial")
+            if stream.write(raw[split:]) != len(raw)-split:
                 raise OSError("short metadata write")
             stream.flush()
             checkpoint(label + ":before_fsync")
@@ -149,8 +157,8 @@ class IsolatedDiskStaging:
         if self._read(temporary, kind) != value:
             raise ValueError("temporary readback mismatch")
         checkpoint(label + ":before_replace")
-        if self._optional(path, kind) != expected:
-            raise ValueError("prior metadata changed")
+        if self._optional(path, kind) != expected or self._read(temporary,kind) != value:
+            raise ValueError("prior or temporary metadata changed")
         os.replace(temporary, path)
         checkpoint(label + ":after_replace")
         if self._read(path, kind) != value:
@@ -195,13 +203,120 @@ class IsolatedDiskStaging:
                 and snapshot.transaction_id == pointer.transaction_id
                 and snapshot.fingerprint == pointer.manifest_fingerprint)
 
-    def _artifact_bytes(self, path):
-        self._regular(path)
-        with path.open("rb") as stream:
-            raw = stream.read(MAX_ENVELOPE + 1)
-        if not raw or len(raw) > MAX_ENVELOPE:
+    def _artifact_bytes(self, path, *, allow_empty=False):
+        before = self._regular(path)
+        if not (0 if allow_empty or path.name.startswith("abandoned-write-") else 1) <= before.st_size <= MAX_ENVELOPE:
             raise ValueError("invalid retained artifact size")
+        with path.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if (opened.st_dev,opened.st_ino,opened.st_size)!=(before.st_dev,before.st_ino,before.st_size):
+                raise ValueError("retained artifact changed")
+            raw = stream.read(MAX_ENVELOPE+1)
+        after = self._regular(path)
+        if (len(raw)!=before.st_size or (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)
+                !=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)):
+            raise ValueError("retained artifact changed")
         return raw
+
+    @staticmethod
+    def _temporary_token(name):
+        match = re.fullmatch(r"write-([0-9a-f-]{36})[.]tmp",name)
+        if match is None or str(UUID(match[1]))!=match[1]:
+            raise ValueError("noncanonical temporary name")
+        return match[1]
+
+    def _abandoned_stamp(self,path):
+        name,sep,checksum = path.name[10:].rpartition(".abandoned-")
+        if not sep:
+            raise ValueError("invalid abandoned metadata name")
+        self._temporary_token(name)
+        raw = self._artifact_bytes(path,allow_empty=True)
+        if sha256(raw).hexdigest()!=checksum:
+            raise ValueError("abandoned metadata evidence changed")
+        return (path.name,len(raw),checksum)
+
+    def _metadata_recovery_evidence(self, tx):
+        if tx is not None:
+            require_uuid(tx,"transaction")
+        inventory = self._inventory()
+        temps = tuple(p for p in inventory if p.name.startswith("write-") and p.suffix==".tmp")
+        if len(temps)!=1:
+            raise ValueError("no unique unpublished metadata record")
+        stage = temps[0]
+        self._temporary_token(stage.name)
+        rows = self._journals()
+        active = next((r for r in rows if r.plan.transaction_id==tx),None)
+        pointer = self._optional(self._path("current"),CurrentPointer)
+        ignored = {stage}
+        if active is not None:
+            observation = self._observe_recovery(tx)
+            journal, observed, snapshot, _, receipt = observation
+            state = self._inspect_observation(observation)
+            if receipt is None:
+                if state not in (*_CONFIRMED,S.ABORTED) and not (
+                        journal.state is S.PROMOTED and journal.validation_report_id is not None
+                        and observed==journal.plan.proposed and snapshot is not None
+                        and self._snapshot_matches(snapshot,observed)):
+                    raise ValueError("metadata recovery evidence insufficient")
+                self._previous_evidence(journal.plan.previous)
+                ignored.add(self._path("journal",tx))
+                for kind in ("stage","snapshot"):
+                    path = self._path(kind,tx)
+                    value = self._optional(path,WorkspaceSnapshot)
+                    if value is not None:
+                        if not self._snapshot_matches(value,journal.plan.proposed):
+                            raise ValueError("metadata recovery snapshot mismatch")
+                        ignored.add(path)
+                if all(self._path(k,tx) in ignored for k in ("stage","snapshot")):
+                    raise ValueError("ambiguous metadata recovery snapshot")
+                if pointer==journal.plan.proposed:
+                    ignored.add(self._path("current"))
+                for path in inventory:
+                    if path.name.startswith(f"retained-{tx}-") and path.suffix==".json":
+                        token = UUID(path.name[46:-5])
+                        if path!=self._retained_path(tx,token):
+                            raise ValueError("invalid retained metadata")
+                        self._temporary_matches(self._artifact_bytes(path),journal)
+                        ignored.add(path)
+                rows = tuple(r for r in rows if r!=active)
+                pointer = journal.plan.previous
+        # With no published journal, never infer an operation or create receipt.
+        uid = active.plan.workspace_id if active is not None else (
+            pointer.ref.workspace_id if pointer is not None else (
+                rows[0].plan.workspace_id if rows else tx))
+        self._audit_retention(rows,pointer,uid,ignored=ignored)
+        evidence = []
+        for path in inventory:
+            raw = self._artifact_bytes(path,allow_empty=path==stage)
+            evidence.append((path.name,len(raw),sha256(raw).hexdigest()))
+        return (tx, next(row for row in evidence if row[0]==stage.name),tuple(evidence))
+
+    def inspect_metadata_recovery_fixture(self, tx=None):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("scratch writer busy")
+        try:
+            return self._metadata_recovery_evidence(tx)
+        finally:
+            self._lock.release()
+
+    def preserve_metadata_recovery_fixture(self, preview, *, confirm):
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("scratch writer busy")
+        try:
+            tx,stamp,_ = preview
+            if self._metadata_recovery_evidence(tx)!=preview or confirm(preview) is not True:
+                raise PermissionError("explicit exact metadata recovery confirmation required")
+            if self._metadata_recovery_evidence(tx)!=preview:
+                raise ValueError("metadata recovery evidence changed")
+            stage = self._root / stamp[0]
+            dest = self._root / ("abandoned-"+stamp[0]+".abandoned-"+stamp[2])
+            self._require_absent(dest)
+            os.replace(stage,dest)
+            if self._abandoned_stamp(dest)[1:]!=stamp[1:]:
+                raise ValueError("abandoned metadata readback changed")
+            return preview
+        finally:
+            self._lock.release()
 
     def _temporary_matches(self, raw, journal):
         """Only canonical typed records bound to a known exact transaction.
@@ -242,7 +357,7 @@ class IsolatedDiskStaging:
         self._guard()
         return self._root / f"retained-{tx}-{token}.json"
 
-    def _audit_retention(self, rows, current, workspace_id):
+    def _audit_retention(self, rows, current, workspace_id, *, ignored=()):
         """Read-only full scratch ledger audit. Retain every terminal record.
 
         Only a single contiguous committed chain is authoritative. ABORTED
@@ -309,7 +424,10 @@ class IsolatedDiskStaging:
                     or chain[old.ref.revision].plan.proposed != old):
                 raise ValueError("unknown prior revision")
         for path in self._inventory():
-            if path in allowed:
+            if path in allowed or path in ignored:
+                continue
+            if path.name.startswith("abandoned-write-"):
+                self._abandoned_stamp(path)
                 continue
             if path.name.startswith("retained-") and path.suffix == ".json":
                 try:
