@@ -18,10 +18,23 @@ def bind_label(widget,text):
 
 
 class ActionButton(QPushButton):
-    def __init__(self,text="",parent=None):
+    def __init__(self,text="",parent=None,*,role=None):
         super().__init__(text,parent)
         self.setAutoDefault(False)
         self.setAccessibleName(text)
+        if role not in (None,"primary","secondary"):
+            raise ValueError("unknown action role")
+        if role is not None:
+            self.setProperty("actionRole",role)
+
+
+def present_toggle(button,selected,action_text):
+    """Render confirmed selection, not a speculative click or new permission."""
+    button.setProperty("intentSelected",bool(selected))
+    button.setAccessibleName(action_text)
+    button.setToolTip(action_text)
+    button.style().unpolish(button)
+    button.style().polish(button)
 
 
 class IntentToolButton(QToolButton):
