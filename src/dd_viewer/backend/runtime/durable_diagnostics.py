@@ -88,6 +88,7 @@ class IsolatedDiagnosticService:
         self._gate = Lock()
         self._closed = False
         self._uncertain = False
+        self._incomplete = False
         self._live = set()
         self._checkpoint = lambda _: None
 
@@ -168,7 +169,7 @@ class IsolatedDiagnosticService:
         data = DiagnosticService(state, **self._limits).snapshot().data
         interrupted = any(not row.task.state.terminal and row.task.operation_id not in self._live
                           for row in data.tasks)
-        if interrupted or state.issue_overflow:
+        if interrupted or state.issue_overflow or self._incomplete:
             # Never present historical RUNNING as a live worker or as failure.
             data = replace(data, tasks=tuple(row for row in data.tasks if row.task.state.terminal
                                               or row.task.operation_id in self._live),
@@ -176,12 +177,18 @@ class IsolatedDiagnosticService:
             return _unknown(data)
         return Result(ResultStatus.OK, data)
 
+    def _storage_failure(self):
+        # A dropped observation can invalidate the completeness of the last
+        # confirmed view. Session-local only; no durable gap receipt yet.
+        self._incomplete = True
+        return _failure()
+
     def _transaction(self, action, *, event=None):
         if not self._gate.acquire(blocking=False):
-            return _failure()
+            return self._storage_failure()
         try:
             if self._uncertain:
-                return _failure()
+                return self._storage_failure()
             con = self._connect()
             attempted = False
             try:
@@ -195,7 +202,7 @@ class IsolatedDiagnosticService:
                         if op in seen:
                             return rejected()
                         if len(seen) >= MAX_SEEN:
-                            return _failure()
+                            return self._storage_failure()
                     elif op not in self._live:
                         return rejected()
                 service = DiagnosticService(state, **self._limits)
@@ -205,7 +212,7 @@ class IsolatedDiagnosticService:
                 if event is not None and event.task.state is TaskState.QUEUED:
                     seen = (*seen, op)
                 if len(state.tasks) > self._limits["task_limit"]:
-                    return _failure()
+                    return self._storage_failure()
                 proposed = encode_diagnostics(state, rev+1, seen)
                 if con.execute("UPDATE diagnostic_snapshot SET revision=?,envelope=? "
                                "WHERE singleton=1 AND revision=? AND envelope=?",
@@ -241,7 +248,7 @@ class IsolatedDiagnosticService:
         except (OSError, ValueError, TypeError, RuntimeError, sqlite3.Error, OverflowError):
             # Do not recursively log a diagnostic storage failure or alter
             # the business result that supplied the original observation.
-            return _failure()
+            return self._storage_failure()
         finally:
             self._gate.release()
 
@@ -285,7 +292,8 @@ class IsolatedDiagnosticService:
             return {"revision":rev, "historical_active":tuple(row.task.operation_id
                      for row in state.tasks.values() if not row.task.state.terminal
                      and row.task.operation_id not in self._live),
-                    "seen_operations":len(seen), "uncertain":self._uncertain}
+                    "seen_operations":len(seen), "uncertain":self._uncertain,
+                    "session_incomplete":self._incomplete}
         finally:
             self._gate.release()
 

@@ -1,5 +1,6 @@
 """I12 synthetic app-only diagnostic persistence, existing A19 behavior."""
 from dataclasses import replace
+from contextlib import closing
 from uuid import uuid4
 import sqlite3
 import pytest
@@ -128,6 +129,9 @@ def test_transaction_failure_and_clean_reopen_without_recursive_log(point):
         assert "private failure text" not in repr(result)
         if point.endswith("after_commit"):
             assert service.snapshot().status is ResultStatus.ERROR
+        else:
+            view = service.snapshot()
+            assert view.status is ResultStatus.PARTIAL and view.data.issue_count is None
         with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
             committed = point.endswith("after_commit")
             assert again.inspect_fixture()["revision"] == before + int(committed)
@@ -143,11 +147,12 @@ def test_missing_or_damaged_store_never_becomes_empty(mode):
         elif mode == "sidecar":
             (service._root/"diagnostics.sqlite3-journal").write_bytes(b"uncertain")
         else:
-            with sqlite3.connect(service._path) as con:
+            with closing(sqlite3.connect(service._path)) as con:
                 if mode == "schema":
                     con.execute("PRAGMA user_version=2")
                 else:
                     con.execute("UPDATE diagnostic_snapshot SET envelope=?",(b"corrupt",))
+                con.commit()
         assert service.snapshot().status is ResultStatus.ERROR
         assert service.lifecycle_failure().status is ResultStatus.ERROR
         if mode == "missing":
@@ -164,3 +169,16 @@ def test_codec_rejects_unapproved_message_key_and_wrong_schema():
     raw = encode_diagnostics(SessionDiagnosticStorage(),0,())
     with pytest.raises(ValueError):
         decode_diagnostics(raw+b" ")
+
+def test_capacity_refusal_marks_same_session_incomplete_without_dropping_live_tasks():
+    with IsolatedDiagnosticService(task_limit=1) as service:
+        first = _queued(service)
+        second = TaskRef(uuid4(),TaskState.QUEUED,0,RevisionContext())
+        refused = service.record_task(TaskEvent(second,0,"task.queued"),ReadOperation.REFRESH,None)
+        assert refused.status is ResultStatus.ERROR
+        view = service.snapshot()
+        assert view.status is ResultStatus.PARTIAL and view.data.issue_count is None
+        assert tuple(row.task for row in view.data.tasks) == (first,)
+        assert service.inspect_fixture()["seen_operations"] == 1
+        assert service.inspect_fixture()["session_incomplete"]
+        assert _terminal(service,first,None,Result(ResultStatus.OK)).status is ResultStatus.PARTIAL
