@@ -1,0 +1,118 @@
+"""Actual private temporary selected-file staging; not a native mod export."""
+from dataclasses import replace
+from uuid import uuid4
+
+import pytest
+
+from dd_viewer.bootstrap import create_frozen_validator
+from dd_viewer.backend.index.store import IndexStore
+from dd_viewer.backend.workspace.transaction import MemoryTransactionStore
+from dd_viewer.backend.workspace.draft import new_draft
+from dd_viewer.backend.services.common.validation import RULESET_VERSION
+from dd_viewer.backend.services.common.export import IsolatedExportReviewService
+from dd_viewer.backend.services.common.export_staging import IsolatedExportStaging
+from dd_viewer.backend.services.common.export_reservation import ExportReservationBusy
+from dd_viewer.backend.validation.policy import evaluate
+from dd_viewer.shared.contracts.context import RequestContext, ApprovalRef
+from dd_viewer.shared.errors import Severity
+from dd_viewer.shared.models.workspace import WorkspaceFile
+from dd_viewer.shared.models.validation import RuleSpec, RuleObservation, RuleVerification, BlockingPolicy
+from dd_viewer.shared.models.export import ExportReviewRequest
+from dd_viewer.shared.models.export_replacement import review_replacement
+
+
+@pytest.fixture
+def scenario():
+    store = MemoryTransactionStore()
+    index = IndexStore()
+    f = WorkspaceFile(uuid4(), "heroes/alpha/body.png", b"fixture bytes")
+    private = WorkspaceFile(uuid4(), "internal-plan.json", b"{}")
+    draft = new_draft(uuid4(), (f, private))
+    def synthetic(snapshot, ctx):
+        spec = RuleSpec("synthetic.safe", "1", "snapshot", ctx.scope, True, BlockingPolicy.SAVE_BLOCK)
+        obs = RuleObservation(spec, RuleVerification.PASS, Severity.INFO, (snapshot.fingerprint,))
+        return evaluate(ctx, (spec,), (obs,), catalog_complete=True)
+    try:
+        saved = store.commit(draft, RequestContext("test", "workspace.commit", str(draft.workspace_id),
+                        uuid4(), uuid4()), index_revision=index.revision, ruleset_version=RULESET_VERSION,
+                        authorize=lambda _: True, confirm=lambda *_: True, validate=synthetic,
+                        observe_context=lambda: (index.revision, RULESET_VERSION), refresh=lambda _: True)
+        pointer = saved.committed
+        ctx = RequestContext("test", "export.preview", str(pointer.ref.workspace_id), uuid4(), uuid4())
+        create = replace(ctx, capability="export.create", operation_id=uuid4())
+        authorize = lambda c: c in (ctx, create)
+        with IsolatedExportStaging(store=store, authorize=authorize,
+                observe_context=lambda: (index.revision, RULESET_VERSION)) as staging:
+            req = ExportReviewRequest(pointer.ref, pointer.manifest_fingerprint, index.revision,
+                                      (f.file_id,), staging.destination)
+            service = IsolatedExportReviewService(store=store, validator=create_frozen_validator(store,index),
+                         ruleset_version=RULESET_VERSION, authorize=authorize)
+            review = service.preview(req, ctx)
+            proposal = review_replacement(review, staging.prior_observation(), create)
+            approval = ApprovalRef("synthetic-not-a-token", "export.create", create.operation_id,
+                      pointer.ref.workspace_id, pointer.ref.revision, proposal.fingerprint,
+                      create, staging.destination.fingerprint, "OBSERVED_ABSENT_TARGET")
+            yield staging, proposal, approval, store, pointer, f
+    finally:
+        index.close()
+
+
+def test_stage_exact_selected_bytes_without_export_or_internal_files(scenario):
+    staging, proposal, approval, store, pointer, f = scenario
+    result = staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+    folder = staging._root / result.observation.location.folder
+    assert (folder / f.path).read_bytes() == f.content
+    assert not (folder / "internal-plan.json").exists()
+    assert staging.verify_stage(result.observation).matches
+    assert not proposal.export_review.validation.export_allowed
+    assert not result.export_allowed and not result.review.publish_allowed
+    assert result.output_status == "NOT_RUN"
+    assert not (staging._root / staging.destination.folder).exists()
+    assert store.current(pointer.ref.workspace_id) == pointer
+    with pytest.raises(ExportReservationBusy):
+        staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+
+
+@pytest.mark.parametrize("mode", ["wrong_approval", "denied", "stale"])
+def test_stage_rejects_invalid_context_before_writing(scenario, mode):
+    staging, proposal, approval, *_ = scenario
+    confirm = lambda *_: True
+    if mode == "wrong_approval":
+        approval = replace(approval, expected_revision=999)
+    elif mode == "denied":
+        confirm = lambda *_: False
+    else:
+        staging._observe_context = lambda: (999, RULESET_VERSION)
+    with pytest.raises((ValueError, PermissionError)):
+        staging.stage_fixture(proposal, approval=approval, confirm=confirm)
+    assert list(staging._root.iterdir()) == []
+
+
+@pytest.mark.parametrize("mode", ["disk_failure", "tampered", "unexpected"])
+def test_stage_fault_preserves_evidence_no_publish_or_replay(scenario, mode):
+    staging, proposal, approval, store, pointer, f = scenario
+    def fault(point):
+        if point != "stage:before_verify":
+            return
+        stage = next(staging._root.glob("stage-*"))
+        if mode == "disk_failure":
+            raise OSError("injected failure")
+        if mode == "tampered":
+            (stage / f.path).write_bytes(b"changed")
+        else:
+            (stage / "extra.txt").write_bytes(b"extra")
+    with pytest.raises((OSError, ValueError)):
+        staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True, checkpoint=fault)
+    assert len(list(staging._root.glob("stage-*"))) == 1
+    assert not (staging._root / staging.destination.folder).exists()
+    assert store.current(pointer.ref.workspace_id) == pointer
+    with pytest.raises(ExportReservationBusy):
+        staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+
+
+def test_stage_later_inventory_mismatch_detected(scenario):
+    staging, proposal, approval, *_ = scenario
+    result = staging.stage_fixture(proposal, approval=approval, confirm=lambda *_: True)
+    stage = staging._root / result.observation.location.folder
+    (stage / result.observation.files[0].path).write_bytes(b"changed")
+    assert not staging.verify_stage(result.observation).matches
