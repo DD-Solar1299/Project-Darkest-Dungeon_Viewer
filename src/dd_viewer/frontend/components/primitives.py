@@ -95,6 +95,31 @@ class SegmentBar(QTabBar):
         self.setElideMode(Qt.TextElideMode.ElideRight)
 
 
+class SegmentChoice(SegmentBar):
+    """Stable typed choice values; disabled choices cannot be user selected."""
+    @property
+    def currentIndexChanged(self):
+        return self.currentChanged
+
+    def addItem(self,text,value):
+        index=self.addTab(text)
+        self.setTabData(index,value)
+        return index
+
+    def findData(self,value):
+        return next((i for i in range(self.count()) if self.tabData(i)==value),-1)
+
+    def currentData(self):
+        return self.tabData(self.currentIndex()) if self.currentIndex()>=0 else None
+
+    def itemText(self,index):
+        return self.tabText(index)
+
+    def setItemText(self,index,text):
+        self.setTabText(index,text)
+        self.setTabToolTip(index,text)
+
+
 class DetailTabs(QTabWidget):
     def __init__(self,parent=None):
         super().__init__(parent)
