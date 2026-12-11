@@ -246,6 +246,13 @@ class IsolatedIndexStorage:
             raise StorageConflict("receipt revision mismatch")
         return image, checkpoint, cp
 
+    def _registration_stamp(self, registration):
+        return _registration_digest(registration)
+
+    def _before_pointer_switch(self, receipt, registration):
+        """Internal extension point for a separately protected fixture."""
+        pass
+
     def publish(self, store, registration, *, expected_current, fault=lambda phase: None):
         """Compare-and-swap scratch pointer; caller retains the returned receipt.
 
@@ -260,7 +267,7 @@ class IsolatedIndexStorage:
             if old is None and any(self._root.iterdir()):
                 raise StorageConflict("missing pointer with existing storage evidence")
             reconcile_registration(store, registration)
-            stamp = _registration_digest(registration)
+            stamp = self._registration_stamp(registration)
             backup = capture_index_backup(store)
             new = decode_checkpoint(backup.checkpoint, expected_fingerprint=backup.checkpoint_fingerprint)
             if old is not None:
@@ -280,6 +287,9 @@ class IsolatedIndexStorage:
             fault("before_pointer")
             temp = self._root / (prefix + ".pointer.tmp")
             self._write_new(temp, _encode_receipt(receipt))
+            self._before_pointer_switch(receipt, registration)
+            if self._read(temp, 4096) != _encode_receipt(receipt):
+                raise StorageConflict("staged receipt changed")
             if self._current() != expected_current:
                 raise StorageConflict("current receipt changed")
             # From the switch attempt onward, an exception is uncertain.
@@ -309,7 +319,7 @@ class IsolatedIndexStorage:
                 raise StorageConflict("current receipt mismatch")
             if (registration.revision < expected_current.registration_revision
                     or (registration.revision == expected_current.registration_revision
-                        and _registration_digest(registration) != expected_current.registration_digest)):
+                        and self._registration_stamp(registration) != expected_current.registration_digest)):
                 raise StorageConflict("registration stamp mismatch")
             if authority_checkpoint is None or authority_fingerprint is None:
                 raise StorageConflict("current identity authority required")
