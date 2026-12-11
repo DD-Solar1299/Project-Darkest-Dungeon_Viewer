@@ -16,6 +16,54 @@ from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
 from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
+from dd_viewer.shared.models.related import RelationDirection
+
+
+def hero_declaration_lines(detail,index_revision,ui,*,stale=False):
+    """Render supplied class declarations, never infer a missing edge or game rule."""
+    lines=[ui("alpha.declaration.observed_only"),ui("alpha.declaration.unverified")]
+    fields=(("crit.effects","effect"),("deaths_door.buffs","buff"),
+        ("deaths_door.recovery_buffs","buff"),("deaths_door.recovery_heart_attack_buffs","buff"))
+    record=detail.record
+    declarations=record.parsed_data.get("declared_references")
+    if stale or record.metadata.get("stale") or not isinstance(declarations,tuple):
+        return lines+[ui("display.state.unknown")]
+    page=detail.related
+    edges={}
+    if page.index_revision==index_revision:
+        for item in page.items:
+            e=item.edge
+            if (item.direction is RelationDirection.OUTGOING and e.from_ref==record.ref
+                and e.index_revision==index_revision and e.evidence.file_ref in record.related_files):
+                key=(e.target_type,e.target_data_id,e.evidence.span,str(e.evidence.raw_value))
+                edges.setdefault(key,[]).append(e)
+    remaining=100
+    for name,target_type in fields:
+        candidates=[d for d in declarations if isinstance(d,tuple) and len(d)==3 and d[0]==name]
+        if len(candidates)!=1:
+            lines.append(f"{name}: UNKNOWN")
+            continue
+        _,status,tokens=candidates[0]
+        if status not in ("MISSING","EMPTY","DECLARED") or not isinstance(tokens,tuple) or (status=="DECLARED")!=bool(tokens):
+            lines.append(f"{name}: UNKNOWN")
+            continue
+        lines.append(f"{name}: {status}")
+        for token in tokens:
+            if remaining<=0:
+                lines.append("TRUNCATED")
+                break
+            remaining-=1
+            if not isinstance(token,tuple) or len(token)!=3 or not all(isinstance(v,str) for v in token):
+                lines.append("  UNKNOWN")
+                continue
+            raw,value,span=token
+            matches=edges.get((target_type,value,span,raw),())
+            resolution=matches[0].resolution.value if len(matches)==1 else "UNKNOWN"
+            lines.append(f"  {target_type}: {value} | {resolution} | {span} | {raw}")
+    if page.next_cursor is not None or page.index_revision!=index_revision:
+        lines.append(ui("display.state.partial"))
+    return lines
+
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -423,8 +471,8 @@ class HeroViewerPanel(QWidget):
         self.panes["Raw"].setPlainText("\n\n".join(ui("status.value_value_value_bytes").format(file_ref_path=raw.file_ref.path,raw_parse_status=raw.parse_status,raw_byte_count=raw.byte_count)+(' | TRUNCATED' if raw.truncated else '')+f"\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in raws))
         self.panes["Localization"].setPlainText(ui("status.value_value_fallback_value").format(status_value=loc.status.value,loc_language=loc.language,loc_fallback_step=loc.fallback_step)+"\n"+"\n".join(e.text for e in loc.entries))
         self.panes["User Changes"].setPlainText(self.shell.ui("label.original_read_only_workspace_overlay_unavailable"))
-        self.panes["Related"].setPlainText(ui("label.same_context_inventory_not_dependency_closure")+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
-            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files))
+        self.panes["Related"].setPlainText(ui("label.same_context_inventory_not_dependency_closure")+"\n"+("TRUNCATED\n" if not v.inventory_complete else "")+"\n".join(
+            f"{f.file_type.value} | {f.read_status.value} | {f.path} | {f.fingerprint.digest if f.fingerprint else '?'}" for f in v.context_files)+"\n\n"+"\n".join(hero_declaration_lines(v.detail,self.expected[1],ui,stale=self.stale)))
 
     def present(self):
         v=self.snapshot

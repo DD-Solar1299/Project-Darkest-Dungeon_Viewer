@@ -72,6 +72,8 @@ def normalize(result):
         claims = []
         for f in node.fields:
             target = ("effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect"
+                else "effect" if entity == "combat_skill" and f.name in ("human_effects", "beast_effects")
+                else "effect" if entity == "effect" and f.name == "riposte_effect"
                 else "buff" if entity == "effect" and f.name == "buff_ids"
                 else "upgrade_requirement" if entity in ("weapon", "armour") and f.name == "upgradeRequirementCode"
                 else None)

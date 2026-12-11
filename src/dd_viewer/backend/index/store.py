@@ -492,6 +492,80 @@ class IndexStore:
             return Resolution(ResolutionKind.UNKNOWN, refs)
         return Resolution(ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
 
+    def resolve_hero_mode(self, skill, mode_id, *, expected_index_revision):
+        """Internal, declared same-definition candidate only; not a generic graph edge.
+
+        A valid_modes name is local to the hero definition file. Do not resolve
+        it using global mode names or invent a mode-specific activation rule.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("relation index revision changed")
+        if (not isinstance(skill, RecordRef) or skill.entity_type not in
+                ("combat_skill", "combat_move_skill", "riposte_skill")
+                or skill.record_revision is None or not isinstance(mode_id, str) or not mode_id.strip()):
+            raise ValueError("exact skill and mode ID required")
+        state, snapshot = self.exact_record_state(skill)
+        if state != "EXACT" or snapshot.metadata["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        fields = [values for name, values in snapshot.parsed_data.get("fields", ()) if name == "valid_modes"]
+        if len(fields) != 1 or any(not v.strip() for v in fields[0]) or mode_id not in fields[0]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        context = snapshot.related_files[0].path
+        rows = self._db.execute(
+            "SELECT r.* FROM records r JOIN identity_map i USING(record_id) "
+            "WHERE r.source_id=? AND r.data_type='hero_mode' AND r.data_id=? "
+            "AND i.definition_context=? ORDER BY r.record_id",
+            (str(skill.source_id), mode_id, context)).fetchall()
+        refs = tuple(self._ref(r) for r in rows)
+        return Resolution(ResolutionKind.AMBIGUOUS if len(refs) > 1 else
+                          ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
+
+    def resolve_trinket_class(self, origin, class_id, *, expected_index_revision):
+        """Internal declared class candidate; preserve existing Codex classification.
+
+        hero_class_requirements are conditions, not generic outgoing edges.
+        The existing raw declaration and exact origin are the evidence.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("relation index revision changed")
+        if (not isinstance(origin, RecordRef) or origin.entity_type != "trinket"
+                or origin.record_revision is None or not isinstance(class_id, str) or not class_id.strip()):
+            raise ValueError("exact trinket and class ID required")
+        state, snapshot = self.exact_record_state(origin)
+        if state != "EXACT" or snapshot.metadata["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        declared = snapshot.parsed_data.get("class_ids")
+        if not isinstance(declared, tuple) or class_id not in declared:
+            return Resolution(ResolutionKind.UNKNOWN)
+        return self.resolve("hero_class", class_id, origin.source_id)
+
+    def resolve_quirk_exclusion(self, origin, target_id, *, expected_index_revision):
+        """Internal candidate lookup for the shared quirk/disease ID namespace.
+
+        The declaration does not itself specify the target's is_disease flag.
+        Do not guess its type or assert reciprocal/exclusive runtime behavior.
+        """
+        require_revision(expected_index_revision, "expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("relation index revision changed")
+        if (not isinstance(origin, RecordRef) or origin.entity_type not in ("quirk", "disease")
+                or origin.record_revision is None or not isinstance(target_id, str) or not target_id.strip()):
+            raise ValueError("exact modifier and target ID required")
+        state, snapshot = self.exact_record_state(origin)
+        if state != "EXACT" or snapshot.metadata["stale"]:
+            return Resolution(ResolutionKind.UNKNOWN)
+        declared = snapshot.parsed_data.get("incompatible_ids")
+        if not isinstance(declared, tuple) or target_id not in declared:
+            return Resolution(ResolutionKind.UNKNOWN)
+        rows = self._db.execute(
+            "SELECT * FROM records WHERE source_id=? AND data_type IN ('quirk','disease') "
+            "AND data_id=? ORDER BY data_type,record_id", (str(origin.source_id), target_id)).fetchall()
+        refs = tuple(self._ref(row) for row in rows)
+        return Resolution(ResolutionKind.AMBIGUOUS if len(refs) > 1 else
+                          ResolutionKind.EXACT if refs else ResolutionKind.MISSING, refs)
+
     def _row(self, ref):
         row = self._db.execute("SELECT * FROM records WHERE record_id=?", (str(ref.record_id),)).fetchone()
         if not row:

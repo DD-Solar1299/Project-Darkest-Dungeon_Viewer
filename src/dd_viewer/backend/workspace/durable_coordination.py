@@ -7,6 +7,7 @@ durable root registry, authorization mechanism, or proof of safe mutations.
 No runtime wiring or cleanup of transaction history.
 """
 from contextlib import contextmanager, ExitStack
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock, get_ident
@@ -16,7 +17,7 @@ from dd_viewer.backend.workspace.durable_staging import IsolatedDiskStaging
 from dd_viewer.backend.workspace.windows_path_guard import (
     guard_existing, hold_coordination, observe_root,
 )
-from dd_viewer.shared.models.transaction import ReaderLease, JournalState
+from dd_viewer.shared.models.transaction import ReaderLease, JournalState, CommitReceipt
 from dd_viewer.shared.models.workspace import WorkspaceRef
 from dd_viewer.shared.models.identity import require_uuid
 from dd_viewer.backend.workspace.durable_retention import RetentionCheckpoint
@@ -26,6 +27,16 @@ from dd_viewer.shared.models.recovery import BackupPolicy
 _ANCHOR = "coordination.bin"
 _REVISION_SLOTS = 128
 _CONFIRMED = (JournalState.COMMITTED, JournalState.INDEX_PENDING, JournalState.COMPLETED)
+
+
+@dataclass(frozen=True, slots=True)
+class FixtureBackupOutcome:
+    """Independent backup outcome; a saved receipt never becomes unsaved."""
+    receipt: CommitReceipt
+    backup_state: str
+    selected_revisions: tuple[int, ...] = ()
+    copied_revisions: tuple[int, ...] = ()
+    error_code: str | None = None
 
 
 class NativeFixtureCoordinator:
@@ -170,25 +181,98 @@ class NativeFixtureCoordinator:
                                expected=self._anchors[name], exclusive=exclusive):
             yield
 
-    def checkpoint_retention(self, policy=BackupPolicy()):
-        """Explicit stable checkpoint, not physical backup copying or GC."""
+    def _checkpoint_locked(self, policy):
         from dd_viewer.backend.workspace.windows_path_guard import PathSafetyError
-        with self._access(exclusive=True):
-            current, _, _ = self._disk._observed_current()
-            rows = self._disk._journals()
-            leased = set()
-            for row in rows:
-                if row.state not in _CONFIRMED:
-                    continue
-                try:
-                    with self._revision_lock(row.plan.proposed, exclusive=True):
-                        pass
-                except PathSafetyError as exc:
-                    if exc.reason != "coordination_busy":
-                        raise
-                    leased.add(row.plan.proposed.ref.revision)
-            return self._retention.capture(current, rows, policy, leased,
+        current, _, _ = self._disk._observed_current()
+        rows = self._disk._journals()
+        leased = set()
+        for row in rows:
+            if row.state not in _CONFIRMED:
+                continue
+            try:
+                with self._revision_lock(row.plan.proposed, exclusive=True):
+                    pass
+            except PathSafetyError as exc:
+                if exc.reason != "coordination_busy":
+                    raise
+                leased.add(row.plan.proposed.ref.revision)
+        result = self._retention.capture(current, rows, policy, leased,
                                            self._vault.protected_revisions(rows))
+        return current, rows, result
+
+    def checkpoint_retention(self, policy=BackupPolicy()):
+        """Explicit stable checkpoint/configuration; no automatic GC."""
+        with self._access(exclusive=True):
+            return self._checkpoint_locked(policy)[2]
+
+    def _configured_policy(self, expected):
+        if not isinstance(expected, BackupPolicy):
+            raise TypeError("typed expected backup policy required")
+        policy = BackupPolicy(*self._retention.verify_prior()[3])
+        if policy != expected:
+            raise ValueError("configured backup policy changed")
+        return policy
+
+    def _materialize_locked(self, receipt, policy, checkpoint):
+        selected = ()
+        try:
+            current, rows, plan = self._checkpoint_locked(policy)
+            if not receipt.saved or current != receipt.committed:
+                raise ValueError("exact current saved receipt required")
+            selected = plan["backup_revisions"]
+            if not policy.enabled:
+                return FixtureBackupOutcome(receipt, "DISABLED")
+            if not selected:
+                return FixtureBackupOutcome(receipt, "NO_TARGETS")
+            pointers = tuple(sorted((row.plan.proposed for row in rows
+                         if row.state in _CONFIRMED and row.plan.proposed.ref.revision in selected),
+                         key=lambda pointer: pointer.ref.revision))
+            if tuple(p.ref.revision for p in pointers) != selected:
+                raise ValueError("backup selection no longer exact")
+            checkpoint("backup:before_materialize")
+            copied = self._vault.materialize(pointers)
+            return FixtureBackupOutcome(receipt, "COMPLETE", selected, copied)
+        except (OSError, ValueError):
+            # Report failure independently of the already-published pointer.
+            # Uncertain vault/checkpoint temporary records remain blocked;
+            # there is no automatic retry, cleanup or commit replay.
+            return FixtureBackupOutcome(receipt, "FAILED", selected,
+                                        error_code="BACKUP_REVIEW_REQUIRED")
+
+    def publish_with_backup_fixture(self, prepared, snapshot, *, expected_policy,
+                                    confirm, checkpoint=lambda _: None,
+                                    backup_checkpoint=lambda _: None):
+        """Opt-in fixture path using persisted policy after confirmed commit.
+
+        The original publish_fixture remains the raw protocol test entrypoint.
+        This is not an authorization grant or automatic product persistence.
+        """
+        with self._access(exclusive=True):
+            policy = self._configured_policy(expected_policy)
+            self._slot_name(prepared.plan.proposed.ref.revision)
+            if confirm(prepared.plan, policy) is not True:
+                raise PermissionError("explicit fixture publication confirmation required")
+            self._configured_policy(policy)
+            receipt = self._disk.publish_fixture(prepared, snapshot, checkpoint=checkpoint)
+            return self._materialize_locked(receipt, policy, backup_checkpoint)
+
+    def retry_automatic_backup_fixture(self, receipt, *, expected_policy, confirm,
+                                       checkpoint=lambda _: None):
+        """Retry only backup under exact currently confirmed receipt and policy."""
+        with self._access(exclusive=True):
+            policy = self._configured_policy(expected_policy)
+            current, _, _ = self._disk._observed_current()
+            if (not isinstance(receipt, CommitReceipt) or not receipt.saved
+                    or current != receipt.committed
+                    or self._disk.retained_receipt_fixture(receipt.plan.transaction_id) != receipt):
+                raise ValueError("exact current saved receipt required")
+            if confirm(receipt, policy) is not True:
+                raise PermissionError("explicit backup retry confirmation required")
+            if (self._configured_policy(policy) != policy
+                    or self._disk._observed_current()[0] != current
+                    or self._disk.retained_receipt_fixture(receipt.plan.transaction_id) != receipt):
+                raise ValueError("backup retry context changed")
+            return self._materialize_locked(receipt, policy, checkpoint)
 
     def create_backup_fixture(self, ref, *, confirm):
         with self._access(exclusive=True):
@@ -199,6 +283,12 @@ class NativeFixtureCoordinator:
         with self._access(exclusive=True):
             pointer = self._verified_pointer(ref.workspace_id, ref)
             return self._vault.protect(pointer, confirm=confirm)
+
+    def unprotect_backup_fixture(self, ref, *, confirm):
+        """Remove only a manual backup pin; all bytes/recovery pins remain."""
+        with self._access(exclusive=True):
+            pointer = self._verified_pointer(ref.workspace_id, ref)
+            return self._vault.set_protection(pointer, protected=False, confirm=confirm)
 
     def capture_recovery_fixture(self, draft, *, confirm):
         with self._access(exclusive=True):

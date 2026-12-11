@@ -1,7 +1,7 @@
 """Bounded independent backup vault for I08 isolated fixtures only.
 
 Physical snapshot copies and dirty recovery drafts in a separate envelope.
-No GC, unprotect, cross-volume guarantee, production authority or auto-restore.
+No GC, cross-volume guarantee, production authority or auto-restore.
 """
 import base64
 import json
@@ -182,7 +182,50 @@ class BackupVault:
         self._publish(prior, prior + [["backup", key, False, body]])
         return snapshot.ref
 
+    def materialize(self, pointers):
+        """Copy exact selected revisions in one bounded vault publication.
+
+        Called only under the coordinator's exclusive gate and explicit
+        configured-policy confirmation. Existing exact records are reused.
+        No eviction, unpin, deletion or mutation of the source snapshots.
+        """
+        prior = self.verify()
+        rows = list(prior)
+        observations = []
+        copied = []
+        seen = set()
+        for pointer in pointers:
+            if pointer.ref in seen:
+                raise ValueError("duplicate backup selection")
+            seen.add(pointer.ref)
+            evidence = self.disk._previous_evidence(pointer)
+            observations.append((pointer, evidence))
+            snapshot = evidence[0]
+            key = str(pointer.transaction_id)
+            body = [encode_metadata(pointer).decode("utf-8"),
+                    encode_metadata(snapshot).decode("utf-8")]
+            existing = next((r for r in rows if r[:2] == ["backup", key]), None)
+            if existing is not None:
+                if existing[3] != body:
+                    raise ValueError("backup identity conflict")
+                continue
+            if any(r[0] == "backup" and self._snapshot(r).ref == pointer.ref for r in rows):
+                raise ValueError("ambiguous backup revision")
+            rows.append(["backup", key, False, body])
+            copied.append(pointer.ref.revision)
+        if (self.verify() != prior or any(self.disk._previous_evidence(p) != e
+                                          for p, e in observations)):
+            raise ValueError("backup evidence changed")
+        if rows != prior:
+            self._publish(prior, rows)
+        return tuple(copied)
+
     def protect(self, pointer, *, confirm):
+        return self.set_protection(pointer, protected=True, confirm=confirm)
+
+    def set_protection(self, pointer, *, protected, confirm):
+        if type(protected) is not bool:
+            raise TypeError("exact manual protection state required")
         prior = self.verify()
         row = self._backup(prior, pointer.ref)
         evidence = self.disk._previous_evidence(pointer)
@@ -192,8 +235,8 @@ class BackupVault:
             raise PermissionError("protection not confirmed")
         if self.disk._previous_evidence(pointer) != evidence:
             raise ValueError("protection evidence changed")
-        if not row[2]:
-            self._publish(prior, [[r[0], r[1], True, r[3]] if r == row else r for r in prior])
+        if row[2] != protected:
+            self._publish(prior, [[r[0], r[1], protected, r[3]] if r == row else r for r in prior])
         return pointer.ref
 
     def _valid_current(self, draft, pointer):
