@@ -166,6 +166,18 @@ class IsolatedDiskStaging:
         current, _, _ = self._observed_current()
         if current != plan.previous:
             raise ValueError("stale current pointer")
+        # A confirmed pointer is not a complete operation record. A missing
+        # receipt may be recoverable, but cannot authorize the next write.
+        # Unpublished temporary records likewise require separate review.
+        if current is not None:
+            journal = self._read(self._path("journal", current.transaction_id), JournalEntry)
+            receipt = self._optional(self._path("receipt", current.transaction_id), CommitReceipt)
+            if (receipt is None or receipt.plan != journal.plan
+                    or receipt.state != journal.state or receipt.committed != current
+                    or receipt.reason != journal.reason or not receipt.saved):
+                raise ValueError("current receipt not confirmed")
+        if any(self._root.glob("write-*.tmp")):
+            raise ValueError("unresolved temporary record")
         rows = self._journals()
         if len(rows) >= _MAX_JOURNALS:
             raise ValueError("scratch journal limit")
@@ -181,8 +193,12 @@ class IsolatedDiskStaging:
                         and row.plan.proposed != current)):
                 raise ValueError("unresolved or unrelated journal")
         for kind in ("stage", "snapshot", "receipt"):
-            if self._path(kind, plan.transaction_id).exists():
-                raise ValueError("unexpected transaction artifact")
+            path = self._path(kind, plan.transaction_id)
+            try:
+                path.lstat()
+            except FileNotFoundError:
+                continue
+            raise ValueError("unexpected transaction artifact")
         return current
 
     def publish_fixture(self, prepared, snapshot, *, checkpoint=lambda _: None):

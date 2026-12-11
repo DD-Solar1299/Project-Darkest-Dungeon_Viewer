@@ -145,3 +145,37 @@ def test_single_writer_and_no_reentrant_inspection():
                     disk.inspect(j.plan.transaction_id)
 
         assert disk.publish_fixture(j, snap, checkpoint=callback).saved
+
+@pytest.mark.parametrize("variant", ["missing", "corrupt"])
+def test_unconfirmed_receipt_blocks_next_write(variant):
+    with IsolatedDiskStaging() as disk:
+        j, snap = prepared()
+        receipt = disk.publish_fixture(j, snap)
+        path = disk._path("receipt", j.plan.transaction_id)
+        if variant == "missing":
+            path.unlink()
+        else:
+            path.write_bytes(b"invalid")
+        j2, snap2 = prepared(receipt.committed, b"two")
+        with pytest.raises(ValueError):
+            disk.publish_fixture(j2, snap2)
+        assert not disk._path("journal", j2.plan.transaction_id).exists()
+        assert disk.inspect(j.plan.transaction_id) is (
+            S.INDEX_PENDING if variant == "missing" else S.RECOVERY_REQUIRED)
+
+
+def test_unpublished_temporary_record_blocks_retry():
+    with IsolatedDiskStaging() as disk:
+        j, snap = prepared()
+
+        def fault(point):
+            if point == "preparing:before_fsync":
+                raise OSError("injected flush interruption")
+
+        with pytest.raises(OSError):
+            disk.publish_fixture(j, snap, checkpoint=fault)
+        assert disk.inspect(j.plan.transaction_id) is S.RECOVERY_REQUIRED
+        assert not disk._path("current").exists()
+        j2, snap2 = prepared()
+        with pytest.raises(ValueError, match="unresolved temporary"):
+            disk.publish_fixture(j2, snap2)
