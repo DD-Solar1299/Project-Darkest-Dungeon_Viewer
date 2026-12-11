@@ -108,7 +108,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
         assert shell.ui("alpha.pack.validation_detail")+" |" in panel.pack_info.toPlainText()
         assert "A14 NOT_RUN" in panel.pack_info.toPlainText()
         assert shell.ui("alpha.pack.validation_finding")+" | UNKNOWN | LIVE_FILE_PROBE_NOT_RUN" in panel.pack_info.toPlainText()
-        assert "project.xml | Custom Mod metadata reference format | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
+        assert "project.xml | "+shell.ui("alpha.pack.purpose_project")+" | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
         assert panel.artifact_preview is not None and panel.artifact_preview.manifest_preview is None
         assert panel.artifact_preview.log_preview is not None and not panel.artifact_preview.materialized
         assert shell.ui("alpha.pack.manifest_preview")+" | UNAVAILABLE" in panel.pack_info.toPlainText()
@@ -166,6 +166,7 @@ def test_skin_menu_actual_qt_worker(tmp_path,monkeypatch):
             assert shell.ui("alpha.report.no_live_probe") in panel.plan_info.toPlainText()
             assert shell.ui("alpha.report.potential_only") in panel.resource_info.toPlainText()
             assert shell.ui("alpha.report.config_initial") in panel.config_info.toPlainText()
+            assert "project.xml | "+shell.ui("alpha.pack.purpose_project")+" | FORMAT_RULES_UNAVAILABLE" in panel.pack_info.toPlainText()
             assert "WORKSPACE_CONFIGURATION_UNBOUND" in panel.pack_info.toPlainText()
             assert not fx.runtime.isEnabled() and not panel.palette.assign.isEnabled() and not panel.merge.isEnabled()
         shell.lang.setCurrentIndex(shell.lang.findData(language))

@@ -326,7 +326,11 @@
       "alpha.ui.ai_integration": "AI integration",
       "alpha.ui.game_query_language": "Game query language",
       "alpha.ui.hero_card_scope": "Static Hero Viewer / Build / Codex / Skins, common detail and isolated Workspace copy. Other destinations pending.",
-      "alpha.ui.open_effect_buff": "Open resolved effect / buff"
+      "alpha.ui.open_effect_buff": "Open resolved effect / buff",
+      "alpha.pack.purpose_project": "Custom Mod metadata reference format",
+      "alpha.pack.purpose_modfiles": "Mod file-list reference format",
+      "alpha.pack.purpose_manifest": "Configuration restoration reference format",
+      "alpha.pack.purpose_build_log": "Build operation log reference format"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -652,7 +656,11 @@
       "alpha.ui.ai_integration": "AI 연동",
       "alpha.ui.game_query_language": "게임 데이터 조회 언어",
       "alpha.ui.hero_card_scope": "영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.",
-      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기"
+      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기",
+      "alpha.pack.purpose_project": "사용자 모드 메타데이터 참고 형식",
+      "alpha.pack.purpose_modfiles": "모드 파일 목록 참고 형식",
+      "alpha.pack.purpose_manifest": "구성 복원 참고 형식",
+      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -978,7 +986,11 @@
       "alpha.ui.ai_integration": "AI連携",
       "alpha.ui.game_query_language": "ゲームデータ照会言語",
       "alpha.ui.hero_card_scope": "英雄ビューアー・構成・図鑑・スキンの静的参照、共通詳細、隔離Workspaceコピー。他の専用画面は未実装。",
-      "alpha.ui.open_effect_buff": "解決済みの効果 / バフを開く"
+      "alpha.ui.open_effect_buff": "解決済みの効果 / バフを開く",
+      "alpha.pack.purpose_project": "カスタムMODメタデータ参照形式",
+      "alpha.pack.purpose_modfiles": "MODファイル一覧参照形式",
+      "alpha.pack.purpose_manifest": "構成復元参照形式",
+      "alpha.pack.purpose_build_log": "ビルド操作ログ参照形式"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -1304,7 +1316,11 @@
       "alpha.ui.ai_integration": "AI 集成",
       "alpha.ui.game_query_language": "游戏数据查询语言",
       "alpha.ui.hero_card_scope": "英雄查看器、构建、图鉴、皮肤的静态查询，以及通用详情和隔离 Workspace 复制。其他专用页面尚未实现。",
-      "alpha.ui.open_effect_buff": "打开已解析的效果 / 增益"
+      "alpha.ui.open_effect_buff": "打开已解析的效果 / 增益",
+      "alpha.pack.purpose_project": "自定义模组元数据参考格式",
+      "alpha.pack.purpose_modfiles": "模组文件列表参考格式",
+      "alpha.pack.purpose_manifest": "配置恢复参考格式",
+      "alpha.pack.purpose_build_log": "构建操作日志参考格式"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -1630,7 +1646,11 @@
       "alpha.ui.ai_integration": "AI 整合",
       "alpha.ui.game_query_language": "遊戲資料查詢語言",
       "alpha.ui.hero_card_scope": "英雄檢視器、配置、圖鑑、造型的靜態查詢，以及共通詳細資料和隔離 Workspace 複製。其他專用頁面尚未實作。",
-      "alpha.ui.open_effect_buff": "開啟已解析的效果 / 增益"
+      "alpha.ui.open_effect_buff": "開啟已解析的效果 / 增益",
+      "alpha.pack.purpose_project": "自訂模組中繼資料參考格式",
+      "alpha.pack.purpose_modfiles": "模組檔案清單參考格式",
+      "alpha.pack.purpose_manifest": "設定復原參考格式",
+      "alpha.pack.purpose_build_log": "建置作業記錄參考格式"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -1956,7 +1976,11 @@
       "alpha.ui.ai_integration": "Intégration IA",
       "alpha.ui.game_query_language": "Langue de consultation des données du jeu",
       "alpha.ui.hero_card_scope": "Consultation statique des héros (vue, configuration, codex, skins), détails communs et copie Workspace isolée. Autres écrans dédiés en attente.",
-      "alpha.ui.open_effect_buff": "Ouvrir l’effet / buff résolu"
+      "alpha.ui.open_effect_buff": "Ouvrir l’effet / buff résolu",
+      "alpha.pack.purpose_project": "Format de référence des métadonnées du mod personnalisé",
+      "alpha.pack.purpose_modfiles": "Format de référence de la liste des fichiers du mod",
+      "alpha.pack.purpose_manifest": "Format de référence pour la restauration de configuration",
+      "alpha.pack.purpose_build_log": "Format de référence du journal des opérations de construction"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -2282,7 +2306,11 @@
       "alpha.ui.ai_integration": "KI-Integration",
       "alpha.ui.game_query_language": "Sprache der Spieldatenabfrage",
       "alpha.ui.hero_card_scope": "Statische Heldenansicht, Zusammenstellung, Kodex und Skins, gemeinsame Details und isolierte Workspace-Kopie. Weitere Fachansichten ausstehend.",
-      "alpha.ui.open_effect_buff": "Aufgelösten Effekt / Buff öffnen"
+      "alpha.ui.open_effect_buff": "Aufgelösten Effekt / Buff öffnen",
+      "alpha.pack.purpose_project": "Referenzformat für Metadaten eigener Mods",
+      "alpha.pack.purpose_modfiles": "Referenzformat der Mod-Dateiliste",
+      "alpha.pack.purpose_manifest": "Referenzformat zur Konfigurationswiederherstellung",
+      "alpha.pack.purpose_build_log": "Referenzformat des Build-Vorgangsprotokolls"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -2608,7 +2636,11 @@
       "alpha.ui.ai_integration": "Integración de IA",
       "alpha.ui.game_query_language": "Idioma de consulta de datos del juego",
       "alpha.ui.hero_card_scope": "Consulta estática de héroes (visor, configuración, códice y apariencias), detalle común y copia aislada en Workspace. Otras pantallas específicas pendientes.",
-      "alpha.ui.open_effect_buff": "Abrir efecto / bonificación resueltos"
+      "alpha.ui.open_effect_buff": "Abrir efecto / bonificación resueltos",
+      "alpha.pack.purpose_project": "Formato de referencia de metadatos del mod personalizado",
+      "alpha.pack.purpose_modfiles": "Formato de referencia de la lista de archivos del mod",
+      "alpha.pack.purpose_manifest": "Formato de referencia de restauración de configuración",
+      "alpha.pack.purpose_build_log": "Formato de referencia del registro de operaciones de compilación"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -2934,7 +2966,11 @@
       "alpha.ui.ai_integration": "Integrazione IA",
       "alpha.ui.game_query_language": "Lingua di consultazione dei dati di gioco",
       "alpha.ui.hero_card_scope": "Consultazione statica degli eroi (visualizzatore, configurazione, codex e skin), dettagli comuni e copia Workspace isolata. Altre schermate dedicate in sospeso.",
-      "alpha.ui.open_effect_buff": "Apri effetto / buff risolto"
+      "alpha.ui.open_effect_buff": "Apri effetto / buff risolto",
+      "alpha.pack.purpose_project": "Formato di riferimento dei metadati della mod personalizzata",
+      "alpha.pack.purpose_modfiles": "Formato di riferimento dell'elenco dei file della mod",
+      "alpha.pack.purpose_manifest": "Formato di riferimento per il ripristino della configurazione",
+      "alpha.pack.purpose_build_log": "Formato di riferimento del registro delle operazioni di build"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -3260,7 +3296,11 @@
       "alpha.ui.ai_integration": "Интеграция ИИ",
       "alpha.ui.game_query_language": "Язык просмотра игровых данных",
       "alpha.ui.hero_card_scope": "Статический просмотр героев, сборок, кодекса и обликов, общие сведения и изолированная копия Workspace. Остальные специализированные экраны не реализованы.",
-      "alpha.ui.open_effect_buff": "Открыть разрешённый эффект / бафф"
+      "alpha.ui.open_effect_buff": "Открыть разрешённый эффект / бафф",
+      "alpha.pack.purpose_project": "Справочный формат метаданных пользовательского мода",
+      "alpha.pack.purpose_modfiles": "Справочный формат списка файлов мода",
+      "alpha.pack.purpose_manifest": "Справочный формат восстановления конфигурации",
+      "alpha.pack.purpose_build_log": "Справочный формат журнала операций сборки"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -3586,7 +3626,11 @@
       "alpha.ui.ai_integration": "Integracja AI",
       "alpha.ui.game_query_language": "Język odczytu danych gry",
       "alpha.ui.hero_card_scope": "Statyczny podgląd bohaterów, konfiguracji, kodeksu i skórek, wspólne szczegóły oraz izolowana kopia Workspace. Pozostałe widoki specjalistyczne oczekują na wdrożenie.",
-      "alpha.ui.open_effect_buff": "Otwórz rozpoznany efekt / wzmocnienie"
+      "alpha.ui.open_effect_buff": "Otwórz rozpoznany efekt / wzmocnienie",
+      "alpha.pack.purpose_project": "Format referencyjny metadanych własnego moda",
+      "alpha.pack.purpose_modfiles": "Format referencyjny listy plików moda",
+      "alpha.pack.purpose_manifest": "Format referencyjny przywracania konfiguracji",
+      "alpha.pack.purpose_build_log": "Format referencyjny dziennika operacji budowania"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -3912,7 +3956,11 @@
       "alpha.ui.ai_integration": "Integrace AI",
       "alpha.ui.game_query_language": "Jazyk dotazování na herní data",
       "alpha.ui.hero_card_scope": "Statické zobrazení hrdinů, sestav, kodexu a vzhledů, společné podrobnosti a izolovaná kopie Workspace. Ostatní specializované obrazovky čekají na implementaci.",
-      "alpha.ui.open_effect_buff": "Otevřít rozpoznaný efekt / buff"
+      "alpha.ui.open_effect_buff": "Otevřít rozpoznaný efekt / buff",
+      "alpha.pack.purpose_project": "Referenční formát metadat vlastního modu",
+      "alpha.pack.purpose_modfiles": "Referenční formát seznamu souborů modu",
+      "alpha.pack.purpose_manifest": "Referenční formát obnovy konfigurace",
+      "alpha.pack.purpose_build_log": "Referenční formát protokolu operací sestavení"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -4238,7 +4286,11 @@
       "alpha.ui.ai_integration": "Integração de IA",
       "alpha.ui.game_query_language": "Idioma de consulta dos dados do jogo",
       "alpha.ui.hero_card_scope": "Consulta estática de heróis (visualizador, configuração, códice e skins), detalhes comuns e cópia isolada no Workspace. Outras telas específicas pendentes.",
-      "alpha.ui.open_effect_buff": "Abrir efeito / bônus resolvido"
+      "alpha.ui.open_effect_buff": "Abrir efeito / bônus resolvido",
+      "alpha.pack.purpose_project": "Formato de referência dos metadados do mod personalizado",
+      "alpha.pack.purpose_modfiles": "Formato de referência da lista de arquivos do mod",
+      "alpha.pack.purpose_manifest": "Formato de referência para restauração de configuração",
+      "alpha.pack.purpose_build_log": "Formato de referência do log de operações de construção"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -4564,7 +4616,11 @@
       "alpha.ui.ai_integration": "AI 연동",
       "alpha.ui.game_query_language": "게임 데이터 조회 언어",
       "alpha.ui.hero_card_scope": "영웅 뷰어·구성·도감·스킨 정적 조회 및 공통 상세·격리 Workspace 복사. 기타 전용 화면은 미구현.",
-      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기"
+      "alpha.ui.open_effect_buff": "연결된 효과 / 버프 열기",
+      "alpha.pack.purpose_project": "사용자 모드 메타데이터 참고 형식",
+      "alpha.pack.purpose_modfiles": "모드 파일 목록 참고 형식",
+      "alpha.pack.purpose_manifest": "구성 복원 참고 형식",
+      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식"
     }
   }
 }

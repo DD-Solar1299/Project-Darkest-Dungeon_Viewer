@@ -1162,8 +1162,15 @@ class HeroSkinPanel(QWidget):
             lines.append(ui("alpha.pack.cross_collision")+f" | {conflict.code} | {conflict.path}")
         if len(pack.cross_hero_conflicts)>200:lines.append(ui("alpha.pack.additional_rows"))
         lines.append(ui("alpha.pack.metadata")+f" | {metadata.status}")
+        # Translate only known DTO wording; preserve unknown producer evidence verbatim.
+        purpose_keys={("project.xml","Custom Mod metadata reference format"):"alpha.pack.purpose_project",
+            ("modfiles.txt","Mod file-list reference format"):"alpha.pack.purpose_modfiles",
+            ("manifest.json","Configuration restoration reference format"):"alpha.pack.purpose_manifest",
+            ("build_log.txt","Build operation log reference format"):"alpha.pack.purpose_build_log"}
         for item in metadata.requirements:
-            lines.append(f"{item.filename} | {item.purpose} | {item.status}")
+            key=purpose_keys.get((item.filename,item.purpose))
+            purpose=ui(key) if key is not None else item.purpose
+            lines.append(f"{item.filename} | {purpose} | {item.status}")
         lines.append(ui("alpha.pack.reference_formats")+": "+", ".join(pack.reference_formats))
         lines.extend(("",ui("alpha.pack.artifact_preview")+f" | {artifacts.status}",
             ui("alpha.pack.manifest_preview")+f" | {'IN_MEMORY_ONLY' if artifacts.manifest_preview is not None else 'UNAVAILABLE'}",
