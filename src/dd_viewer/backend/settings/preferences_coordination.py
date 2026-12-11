@@ -12,6 +12,7 @@ from threading import Lock
 from dd_viewer.backend.settings.durable_preferences import IsolatedPreferencesStorage
 from dd_viewer.backend.settings.preferences import SessionPreferencesStorage
 from dd_viewer.backend.settings.preferences_codec import KINDS
+from dd_viewer.backend.settings.registration_fixture import fixture_registration_repository
 from dd_viewer.backend.workspace.windows_path_guard import (
     RootObservation, ExistingPathObservation, guard_existing, hold_coordination, observe_root,
 )
@@ -29,7 +30,7 @@ class NativePreferencesCoordinator(SessionPreferencesStorage):
     """Existing service interface over owner-scoped fixture CAS/recovery.
 
     Each operation opens a fresh raw fixture while the exact owner gate is
-    held. Session history and comic data stay local to this facade.
+    held. Search history stays local to this facade.
     The creator must join attachments before cleanup.
     """
 
@@ -169,6 +170,15 @@ class NativePreferencesCoordinator(SessionPreferencesStorage):
 
     def replace_registered_relations(self, expected, updated):
         return self.replace_fixture("registered_relations", expected, updated)
+
+    def comic_library(self):
+        return self._load("comic_library")
+
+    def replace_comic_library(self, expected, updated):
+        return self.replace_fixture("comic_library", expected, updated)
+
+    def registration_repository_fixture(self):
+        return fixture_registration_repository(self)
 
     def __enter__(self):
         return self

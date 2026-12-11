@@ -1,9 +1,9 @@
 """I11 restricted, private temporary app-only persistence experiment.
 
 Each collection has independent CAS, immutable prior bytes and a current
-envelope. No external paths or production bootstrap, no cross-process lock,
-no implicit initialization, no uncertain retry. History and comic payloads
-remain session-only; clearing history must not leave a hidden durable backup.
+envelope. No external path authority or production bootstrap, no cross-process lock,
+no implicit initialization, no uncertain retry. History remains session-only;
+comic bytes are unverified staged fixture data, not cleared from old backups.
 """
 import os
 from pathlib import Path
@@ -21,6 +21,11 @@ from dd_viewer.backend.settings.preferences_codec import (
 from dd_viewer.shared.models.preferences import SettingsSnapshot, FavoriteSnapshot
 from dd_viewer.shared.models.build_library import BuildLibrary
 from dd_viewer.shared.models.registered_hero_relations import RegisteredRelationLibrary
+from dd_viewer.shared.models.comic_library import ComicLibrary
+from dd_viewer.shared.models.registration import RegistrationSnapshot
+from dd_viewer.backend.settings.registration_fixture import (
+    validate_fixture_registration, validate_registration_transition, fixture_registration_repository,
+)
 
 _MAX_GENERATIONS = 128
 
@@ -134,7 +139,8 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
 
     def _initial_values(self):
         return {"settings": self.defaults, "favorites": FavoriteSnapshot(),
-                "build_library": BuildLibrary(), "registered_relations": RegisteredRelationLibrary()}
+                "build_library": BuildLibrary(), "registered_relations": RegisteredRelationLibrary(),
+                "comic_library": ComicLibrary(), "registration": RegistrationSnapshot(0, ())}
 
     def _journal(self, kind):
         self._current(kind)
@@ -152,6 +158,8 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
         value = decode_preferences(kind, raw)
         if value.revision != revision:
             raise ValueError("preference evidence revision changed")
+        if kind == "registration":
+            validate_fixture_registration(value, self._root)
         return value
 
     def _paths(self, kind, row):
@@ -221,6 +229,9 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
                 raise ValueError("stale or invalid preference collection")
             if updated.revision != prior.revision + 1 or updated.revision > _MAX_GENERATIONS:
                 raise ValueError("exact next revision required")
+            if kind == "registration":
+                validate_fixture_registration(updated, self._root)
+                validate_registration_transition(prior, updated)
             proposed = encode_preferences(kind, updated)
             journal = self._journal(kind)
             journal.reserve()
@@ -360,3 +371,12 @@ class IsolatedPreferencesStorage(SessionPreferencesStorage):
 
     def replace_registered_relations(self, expected, updated):
         self.replace_fixture("registered_relations", expected, updated)
+
+    def comic_library(self):
+        return self._load("comic_library")
+
+    def replace_comic_library(self, expected, updated):
+        return self.replace_fixture("comic_library", expected, updated)
+
+    def registration_repository_fixture(self):
+        return fixture_registration_repository(self)

@@ -1,18 +1,20 @@
-"""I11 canonical bounded app-only preference codec; no paths or grants.
+"""I11 canonical bounded app-only preference codec; no external path authority or grants.
 
 Explicit closed set of existing types; JSON carries only field values, not
 class names, arbitrary objects, computed game results or execution authority.
 Schema 1 is an isolated candidate, not a product migration contract.
 """
 from dataclasses import fields
+from base64 import b64encode, b64decode
+from binascii import Error as Base64Error
 from enum import Enum
 from hashlib import sha256
 import json
 from types import UnionType
-from typing import get_args, get_origin
+from typing import get_args, get_origin, get_type_hints
 from uuid import UUID
 
-from dd_viewer.shared.models.identity import RecordRef, SourceType, require_uuid, require_revision
+from dd_viewer.shared.models.identity import RecordRef, SourceType, Fingerprint, require_uuid, require_revision
 from dd_viewer.shared.models.preferences import (
     SettingsSnapshot, FavoriteSnapshot, FavoriteEntry, FavoriteTarget, FavoriteKind, Pin, SOURCE_TYPES,
 )
@@ -24,17 +26,30 @@ from dd_viewer.shared.models.registered_hero_relations import (
     RegisteredRelationLibrary, RegisteredRelation, RegisteredRelationDraft, RegisteredRelationKind,
 )
 
+from dd_viewer.shared.models.comic_library import (
+    ComicLibrary, ComicRecord, ComicDraft, ComicPage, ComicOrigin, MAX_COMIC_PAGE_BYTES,
+)
+from dd_viewer.shared.models.file_ref import FileRef, FileType, ReadStatus
+from dd_viewer.shared.models.registration import RegistrationSnapshot
+from dd_viewer.backend.settings.registration import (
+    RegistrationBytes, encode_registration, decode_registration, MAX_BYTES as MAX_REGISTRATION_BYTES,
+)
+
+# Deliberate fixture envelope limit, not the existing product model limit.
+MAX_FIXTURE_COMIC_BYTES = 8 * 1024 * 1024
 MAX_BYTES = 16 * 1024 * 1024
 MAX_ITEMS = 1000
 MAX_NODES = 250000
 MAX_TEXT = 4096
 SCHEMA = 1
 KINDS = {"settings": SettingsSnapshot, "favorites": FavoriteSnapshot,
-         "build_library": BuildLibrary, "registered_relations": RegisteredRelationLibrary}
+         "build_library": BuildLibrary, "registered_relations": RegisteredRelationLibrary,
+         "comic_library": ComicLibrary, "registration": RegistrationSnapshot}
 _TYPES = frozenset((*KINDS.values(), FavoriteEntry, FavoriteTarget, Pin, RecordRef,
     BuildRecord, BuildDraft, UserHeroMetadata, ReferenceIssue, BuildSelection, StatOverride,
-    RegisteredRelation, RegisteredRelationDraft))
-_ENUMS = frozenset((SourceType, FavoriteKind, RegisteredRelationKind))
+    RegisteredRelation, RegisteredRelationDraft, ComicRecord, ComicDraft, ComicPage,
+    FileRef, Fingerprint))
+_ENUMS = frozenset((SourceType, FavoriteKind, RegisteredRelationKind, ComicOrigin, FileType, ReadStatus))
 
 
 def _json(value):
@@ -67,6 +82,20 @@ def _transform(value, typ, encode, budget):
         if typ is int and not -(2**63) <= value < 2**63:
             raise ValueError("preference integer limit")
         return value
+    if typ is bytes:
+        if encode:
+            if type(value) is not bytes or not 0 < len(value) <= MAX_COMIC_PAGE_BYTES:
+                raise ValueError("bounded comic page bytes required")
+            return b64encode(value).decode("ascii")
+        if type(value) is not str or len(value) > ((MAX_COMIC_PAGE_BYTES + 2)//3)*4:
+            raise ValueError("bounded encoded comic page required")
+        try:
+            raw = b64decode(value, validate=True)
+        except (Base64Error, ValueError) as exc:
+            raise ValueError("invalid comic page encoding") from exc
+        if not 0 < len(raw) <= MAX_COMIC_PAGE_BYTES or b64encode(raw).decode("ascii") != value:
+            raise ValueError("noncanonical comic page")
+        return raw
     if typ is UUID:
         if encode:
             require_uuid(value, "preference identity")
@@ -88,14 +117,15 @@ def _transform(value, typ, encode, budget):
         return typ(value)
     if typ in _TYPES:
         names = fields(typ)
+        hints = get_type_hints(typ) if typ is FileRef else {f.name:f.type for f in names}
         if encode:
             if type(value) is not typ:
                 raise ValueError("exact preference type required")
             _validate(value)
-            return [_transform(getattr(value, f.name), f.type, True, budget) for f in names]
+            return [_transform(getattr(value, f.name), hints[f.name], True, budget) for f in names]
         if type(value) is not list or len(value) != len(names):
             raise ValueError("invalid preference fields")
-        result = typ(*[_transform(v, f.type, False, budget) for v, f in zip(value, names)])
+        result = typ(*[_transform(v, hints[f.name], False, budget) for v, f in zip(value, names)])
         _validate(result)
         return result
     raise TypeError("unsupported preference field")
@@ -104,6 +134,12 @@ def _transform(value, typ, encode, budget):
 def _validate(value):
     if type(value) is RecordRef and value.source not in SOURCE_TYPES:
         raise ValueError("only registered game/mod reference identities permitted")
+    if type(value) is FileRef:
+        if value.absolute_path is not None or value.source not in SOURCE_TYPES:
+            raise ValueError("only redacted content provenance permitted")
+        value.require_exact()
+    if type(value) is ComicLibrary and sum(r.draft.byte_count for r in value.records) > MAX_FIXTURE_COMIC_BYTES:
+        raise ValueError("fixture comic aggregate limit")
     if type(value) is BuildRecord:
         require_uuid(value.build_id, "build identity")
         require_revision(value.revision, "build revision")
@@ -124,7 +160,12 @@ def _validate(value):
 def encode_preferences(kind, value):
     if kind not in KINDS:
         raise ValueError("unsupported preference collection")
-    body = _transform(value, KINDS[kind], True, [MAX_NODES])
+    if kind == "registration":
+        if type(value) is not RegistrationSnapshot:
+            raise ValueError("typed registration snapshot required")
+        body = encode_registration(value).raw.decode("utf-8")
+    else:
+        body = _transform(value, KINDS[kind], True, [MAX_NODES])
     payload = [SCHEMA, kind, body]
     raw = _json([payload, sha256(_json(payload)).hexdigest()])
     if len(raw) > MAX_BYTES:
@@ -140,7 +181,13 @@ def decode_preferences(kind, raw):
         schema, owner, body = payload
         if type(schema) is not int or schema != SCHEMA or owner != kind:
             raise ValueError("unsupported preference schema or owner")
-        result = _transform(body, KINDS[kind], False, [MAX_NODES])
+        if kind == "registration":
+            if type(body) is not str or len(body) > MAX_REGISTRATION_BYTES:
+                raise ValueError("bounded registration bytes required")
+            inner = body.encode("utf-8")
+            result = decode_registration(RegistrationBytes(inner, Fingerprint(sha256(inner).hexdigest())))
+        else:
+            result = _transform(body, KINDS[kind], False, [MAX_NODES])
         if encode_preferences(kind, result) != raw:
             raise ValueError("noncanonical or damaged preference envelope")
         return result

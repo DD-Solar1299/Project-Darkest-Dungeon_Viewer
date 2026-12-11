@@ -205,3 +205,31 @@ def test_attachment_service_roundtrip_and_session_history_not_restored():
             attached.replace_settings(prior, replace(prior, revision=2, theme="system"))
         assert coord.settings().revision == 2
         assert coord.history() == ("session only",)
+
+def test_new_owners_share_existing_native_protocol_without_cross_owner_block():
+    from uuid import uuid4
+    from dd_viewer.shared.models.identity import SourceRef, SourceType, SourceStatus
+    from dd_viewer.shared.models.source_scope import SourceScope
+    from dd_viewer.shared.models.comic_library import ComicDraft, ComicPage, ComicOrigin
+    from dd_viewer.shared.models.identity import RecordRef
+    from dd_viewer.backend.services.common.settings import SettingsService
+    with NativePreferencesCoordinator(SettingsSnapshot()) as coord:
+        ref = RecordRef("hero_class", uuid4(), "alpha", SourceType.LOCAL_MOD, uuid4(), record_revision=1)
+        draft = ComicDraft(ref, ComicOrigin.PUBLISHER_OFFICIAL, (ComicPage(b"synthetic"),),
+                          publisher_url="https://example.invalid/provenance")
+        root_ref = uuid4()
+        scope = SourceScope(SourceRef(uuid4(), SourceType.LOCAL_MOD, root_ref, 0, SourceStatus.CANDIDATE),
+                            coord._raw[0] / "fixture-sources" / str(root_ref))
+        with NativePreferencesCoordinator._attach_fixture(coord._fixture_locator()) as attached:
+            with coord._native("registration", exclusive=True):
+                with pytest.raises(PathSafetyError, match="coordination_busy"):
+                    attached.registration_repository_fixture().snapshot()
+                result = SettingsService(attached).stage_comic(draft, expected_revision=0, confirmed=True)
+                assert result.data.status == "STAGED_UNVERIFIED" and not result.data.display_allowed
+            with coord._native("comic_library", exclusive=True):
+                with pytest.raises(PathSafetyError, match="coordination_busy"):
+                    attached.comic_library()
+                attached.registration_repository_fixture().replace((), (scope,))
+            assert coord.registration_repository_fixture().snapshot().scopes == (scope,)
+            assert coord.comic_library().records[0].draft == draft
+            assert coord.settings().revision == 0
