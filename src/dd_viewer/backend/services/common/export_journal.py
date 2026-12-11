@@ -166,6 +166,14 @@ class ExportJournal:
                 or "backup_sha256" in d):
             raise ValueError("invalid absent output evidence")
 
+    def reserve_capacity(self, operation):
+        groups, count, _ = self.scan()
+        if any(group[0]["operation_id"] == str(operation) for group in groups):
+            raise ValueError("publication operation already recorded")
+        # Worst case replacement including recovery intent and terminal record.
+        if count + 6 > _MAX_RECORDS:
+            raise ValueError("insufficient journal capacity for terminal evidence")
+
     def append(self, operation, phase, details):
         groups, count, previous = self.scan()
         if count >= _MAX_RECORDS:

@@ -427,3 +427,45 @@ def test_restart_rejects_missing_or_corrupt_journal(scenario, mode):
         record.write_bytes(b"corrupt")
     with pytest.raises(ValueError):
         IsolatedExportStaging._attach_recovery_fixture(staging._fixture_locator())
+
+@pytest.mark.parametrize("point", ["recovery:after_intent", "recovery:after_restore"])
+def test_interrupted_restore_intent_reopens_without_republishing(scenario, point):
+    staging, first, result, proposal, approval = _replacement(scenario)
+    def fail(label):
+        if label == "publication:after_old_move":
+            raise OSError("interrupted replacement")
+    with pytest.raises(OSError):
+        staging.publish_package_fixture(result, proposal, approval=approval,
+                                        confirm=lambda *_: True, checkpoint=fail)
+    locator = staging._fixture_locator()
+    with IsolatedExportStaging._attach_recovery_fixture(locator) as reopened:
+        assert reopened.inspect_recovery_fixture()[0] == "RESTORE_OLD"
+        def interrupt(label):
+            if label == point:
+                raise OSError("interrupted recovery")
+        with pytest.raises(OSError):
+            reopened.reconcile_publication_fixture(confirm=lambda _: True, checkpoint=interrupt)
+    with IsolatedExportStaging._attach_recovery_fixture(locator) as reopened:
+        expected = "RESTORE_OLD" if point == "recovery:after_intent" else "ABORT_OLD_INTACT"
+        assert reopened.inspect_recovery_fixture()[0] == expected
+        assert reopened.reconcile_publication_fixture(confirm=lambda _: True) == "ABORTED"
+        assert reopened.retained_publication_receipts() == (first,)
+        assert reopened.prior_observation().files == first.files
+
+
+def test_recovery_confirmation_cannot_ignore_changed_backup(scenario):
+    staging, _, result, proposal, approval = _replacement(scenario)
+    def fail(label):
+        if label == "publication:after_old_move":
+            raise OSError("interrupted replacement")
+    with pytest.raises(OSError):
+        staging.publish_package_fixture(result, proposal, approval=approval,
+                                        confirm=lambda *_: True, checkpoint=fail)
+    with IsolatedExportStaging._attach_recovery_fixture(staging._fixture_locator()) as reopened:
+        def change(_):
+            (next(staging._root.glob("backup-*")) / "project.xml").write_bytes(b"changed")
+            return True
+        with pytest.raises(ValueError):
+            reopened.reconcile_publication_fixture(confirm=change)
+        assert not (staging._root / staging.destination.folder).exists()
+        assert tuple(staging._root.glob("displaced-*"))

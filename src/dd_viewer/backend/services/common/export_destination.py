@@ -75,6 +75,9 @@ class FixturePublication:
     def prior_observation(self):
         if self.pending is not None:
             raise ValueError("publication recovery required")
+        self.reload()
+        if self.pending is not None:
+            raise ValueError("publication recovery required")
         prior = self.s._prior
         if prior.state == "OBSERVED_ABSENT":
             self.s._absent(self._target())
@@ -188,9 +191,10 @@ class FixturePublication:
         displaced_exists = self._exists(displaced) if replacing else False
         if new_exists:
             self._exact_inventory(new, proposed)
+        backup_exists = self._exists(backup_path) if replacing else False
         if "backup_sha256" in d:
             self._backup(d)
-        elif replacing and self._exists(backup_path):
+        elif backup_exists:
             self._exact_inventory(backup_path, old)
         if displaced_exists:
             self._exact_inventory(displaced, old)
@@ -198,7 +202,8 @@ class FixturePublication:
         new_at_target = self._matches(target, proposed)
         action = "RECOVERY_REQUIRED"
         if (old_at_target and not displaced_exists and
-                phase in ("PREPARING", "BACKUP_VERIFIED", "PREPARED", "RESTORE_INTENT")):
+                phase in ("PREPARING", "BACKUP_VERIFIED", "PREPARED", "RESTORE_INTENT")
+                and (phase == "PREPARING" or new_exists)):
             action = "ABORT_OLD_INTACT"
         elif (replacing and not target_exists and displaced_exists and new_exists
                 and "backup_sha256" in d and phase in ("PREPARED", "OLD_RETAINED", "RESTORE_INTENT")):
@@ -208,10 +213,14 @@ class FixturePublication:
                (replacing and displaced_exists and phase == "OLD_RETAINED"))):
             action = "CONFIRM_NEW"
         # Full row + physical outcome is the explicit confirmation binding.
-        return (action, self.pending, Fingerprint(sha256(
-            repr((row, action, target_exists, new_exists, displaced_exists)).encode("utf-8")).hexdigest()))
+        groups, _, chain = self.journal.scan()
+        if groups[-1][-1] != row:
+            raise ValueError("recovery journal changed")
+        from dd_viewer.shared.models.workspace import _digest
+        return (action, self.pending, _digest(["I09_RECOVERY_FIXTURE_V1", chain, action,
+                     target_exists, new_exists, displaced_exists, backup_exists]))
 
-    def reconcile(self, *, confirm):
+    def reconcile(self, *, confirm, checkpoint=lambda _: None):
         observation = self.inspect_recovery()
         action, operation, _ = observation
         if action not in ("ABORT_OLD_INTACT", "RESTORE_OLD", "CONFIRM_NEW"):
@@ -226,11 +235,14 @@ class FixturePublication:
         if action == "RESTORE_OLD":
             if row["phase"] != "RESTORE_INTENT":
                 self._record(operation, "RESTORE_INTENT", d)
+            checkpoint("recovery:after_intent")
             displaced = self.s._root / d["displaced"]
             self._exact_inventory(displaced, stamps(d["prior_files"]))
             self._backup(d)
             self.s._absent(self._target())
             os.rename(displaced, self._target())
+            checkpoint("recovery:after_restore")
+            self._backup(d)
             self._exact_inventory(self._target(), stamps(d["prior_files"]))
         phase = "CONFIRMED" if action == "CONFIRM_NEW" else "ABORTED"
         self._record(operation, phase, d)
@@ -284,6 +296,7 @@ class FixturePublication:
                 context=context, approval=approval) != "BINDING_MATCH_TOKEN_UNVERIFIED":
             raise PermissionError("exact publication approval binding required")
         operation = context.operation_id
+        self.journal.reserve_capacity(operation)
         new_location = ExportDestinationCandidate(self.s.destination.root_ref, 0, f"publish-{operation}")
         backup_id = uuid4() if replacing else None
         backup_location = (ExportDestinationCandidate(self.s.destination.root_ref, 0,

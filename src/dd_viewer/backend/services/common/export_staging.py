@@ -112,11 +112,11 @@ class IsolatedExportStaging:
         finally:
             self._lock.release()
 
-    def reconcile_publication_fixture(self, *, confirm):
+    def reconcile_publication_fixture(self, *, confirm, checkpoint=lambda _: None):
         if not self._lock.acquire(blocking=False):
             raise RuntimeError("fixture busy")
         try:
-            return self._publication.reconcile(confirm=confirm)
+            return self._publication.reconcile(confirm=confirm, checkpoint=checkpoint)
         finally:
             self._lock.release()
 
