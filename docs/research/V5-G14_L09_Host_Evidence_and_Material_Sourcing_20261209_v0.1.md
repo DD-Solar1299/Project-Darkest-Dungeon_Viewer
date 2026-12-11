@@ -158,3 +158,38 @@ AMD64 PE32+, 7 sections, entry RVA49690, .pdata 1909 entries(전체 함수 수 �
 원래 함수 선행 호출, native 활성 검사, 효과 이름 조회 및 기존 벡터 추가는 실제 명령어 근거. 일반 Import에 VirtualAlloc/Protect/Query 및 WriteFile 존재, DKUtil 로그/메모리 쓰기 관련 함수 단서. 프로세스 코드 변경과 효과 목록 쓰기 때문에 읽기 전용 DLL 아님. Save 직접 쓰기/외부 통신/정상 종료 전체 해제·예외 복구 및 모든 간접 호출 미감사. 제작자 설명서의 정상 동작·무파일 변경 주장을 실제 시험 결과로 사용하지 않음.
 
 현재 판정: custom\_type\_effects STATIC\_DEEP\_REVIEW\_PARTIAL (내장8 기능 DLL 중 첫 표본, MinHook 별도). 실제 host 코드 시그니처 대조 및 게임 동작/권리 미검증, 신규 난이도 등록 증거 아님. 기존 TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 제품 채택 NONE, REQ/AC/TV/CR/제품 코드 변경 없음. 원본 바이너리/설명서 전체/개인 경로/게임 패치 정보 외부 복제 없음. 다음 내장 DLL dd\_immune.dll.
+
+### G14-L09 후속 — 내장 dd\_immune.dll 심층 정적 분석 (2026-12-11 KST)
+
+G14-SCOPE-01 범위: DLL 자체/게임 엔진 접근과 모딩 사례, 제품 설계 제외. 기존 복원본 직접 재열람, ZIP SHA256 79898d4a8b45d986b75d88fea100010c4cad8f7f92a856c4b094ae11638ade5f, 이전 복원 payload와 Inno file-location metadata 16/16 SHA 일치 재확인. 재추출/재설치 불필요. dd\_immune.dll 654848 B SHA256 50c7b8ec6c037ff81878e0478c5d223dd07d7d60725e0c2234249e23d4848e0f, Built-in Features.txt 38339 B SHA256 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750. 원본 C++ 미확보. objdump -p/-h/-d, PE .pdata와 RIP-relative 문자열 참조, 선별 명령어 대조. 모든 RVA는 분석 DLL 내부 근거 위치이며 게임 patch 주소/patch bytes가 아님. 설치/실행/DLL 로드/수정 없음.
+
+PE AMD64/PE32+, 7 sections, entry RVA45B10, .pdata1850 entries(전체 함수 수 아님), imports USER32/VERSION/KERNEL32 3/127, exports0, TLS/LoadConfig 존재, Security directory 없음. DKUtil 및 nlohmann JSON 3.12.0 문자열; MinHook 직접 import 없음. 실제 hook은 아래 확인한 call-site 경로. 전체 라이선스/SBOM/안전성은 미확인.
+
+#### 제작자 규격 — 설명서 431\~575행
+
+세 독립 모듈 kill=1, control=2, capture=4, 클래스와 버프 mask OR. info.darkest의 top-level immune: 또는 이전 // DD\_IMMUNE: 주석, 앞뒤 공백/대소문자 처리, 쉼표/공백 구분, .kill true/false/1/0 및 bare token. 같은 파일의 후행 명시 false로 이전 비트 해제. 영웅/몬스터 클래스 폴더명에서 bare name, hero\_class\_name\_, str\_monstername\_ 세 이름 후보. buffs.json immune\_kill/control/capture boolean(기본 false). shared/buffs/trinkets/DLC/local/Workshop scan 및 문서상 동일 buff ID 우선순위 local>Workshop>base, 명시 false도 상위 규칙으로 덮어쓸 수 있음. 클래스 파일 간 충돌 순서 및 DLC 상대 순서 전수 미복원. 시작 시 읽고 재시작 필요. 별도 dd\_immune cfg는 16개 payload에 없음. 별도 독립 trinket entry 면역 필드는 문서에 없음(장신구가 제공하는 buff에 의한 면역과 구분).
+
+제작자 설명: kill은 .kill/.kill\_enemy\_types, control은 .control만 차단하고 .uncontrol 및 stun/daze/immobilize 관련 독립 필드 유지, capture는 .capture와 .capture\_remove\_from\_party 같이 차단. 일반 피해/AI 타겟/기존 효과의 기타 필드 유지 의도. 최종 보스의 반복 즉사 시도/전투 교착 가능성 및 riposte/reflect 활용은 제작자 모딩 사례이며 이번 실제 시험 결과 아님. 설명서의 실게임 검수 완료 표기는 제작자 주장, 우리 TV 통과 아님.
+
+#### 실제 함수 근거
+
+| 관점 | DLL 내부 RVA | 관찰 / 제한 |
+| --- | --- | --- |
+| 초기화 | 28D90\~28FAA | PROCESS\_ATTACH 분기, 로그 준비, Rules::Load(36360) → Hooks::Install(18A30), ready/armed 요약 호출. 명시 detach의 전체 hook 복구 미확인. |
+| 규칙 로딩 | 36360\~36806, 351D0\~35A63 | 컨테이너 초기화, CollectRoots 및 ScanBuffs/ScanInfo 관련 호출, Workshop 경로 발견 실패 시 진단, 규칙 수/없음 로그. 전체 루트 우선순위·동률 전수 복원 아님. |
+| 클래스 파서 | 382F0\~38B27, 38B30\~391B9 | INFO-RULE 및 immune:/dd\_immune: 참조, bool 누락·unknown token 경고 분기. 등록 이름 규격은 설명서와 문자열 참조. 모든 파일명/충돌/명시 false 구현 전수 검증 아님. |
+| 버프 파서 | 36FF0\~382E8, 36AF0\~36FE4 | BUFF-RULE, immune\_kill/control/capture 문자열 및 1/2/4 비트, 비Boolean 경고, true 조건에서 OR 직접 확인. 전체 override 규칙은 문서 수준. |
+| 활성 버프 제한 | 3799C/379FB, 366E5\~3674B, 39430\~39496 | immune\_require\_active 읽기 및 rule-gated mode NOT enforced in v1 경고 직접 확인. 런타임은 actor buff container를 0x418 stride로 순회하며 최대128개 32-bit 값 수집, native buff 조건 호출 없음. buff가 존재함과 게임 실제 규칙 활성 상태는 다름. |
+| 클래스 런타임 식별 | 394A0\~3951C, 368C0\~36AE0 | vtable slot 호출, 클래스 구조 내 두 ID 후보 읽기, 하나라도 읽기 성공 처리. 클래스 식별 실패는 진단 및 buff 결과 유지 경로. 실제 객체 구조/모든 몬스터 호환 미확인. |
+| 최종 mask | 368C0\~36AE0 | buff ID lookup의 비트 OR 누적, 클래스 후보 lookup 결과와 OR 합산 후 byte 반환. 128개 상한 이후 규칙 및 해시 충돌 영향 미시험. 클래스 false가 buff true를 취소하지 않는 OR 구조. |
+| 대상 선택 | 39220\~3922F, 17F7F\~17F95 | effect 내부 flag에 따라 두 전달 객체 중 하나 선택 → mask 조회. swap flag 진단과 대응; 정확한 모든 스킬 대상 의미/실제 ABI 미검증. |
+| 복사본 사용 | 17F6B\~18005, 35A70\~35AB3 | null 또는 mask0이면 원 effect 전달, mask nonzero이면 0x618 B(1560B)를 stack-local 복사, 복사본에만 필드 처리, 원래 함수에 선택 포인터 전달. 복사된 pointer 멤버의 수명/alias 및 원래 함수의 포인터 보존 여부 미확인. |
+| 효과 차단 | 34C80\~34CB2 | bit1: kill 값 zero 및 관련 범위 end를 begin으로 변경하는 형태, bit2: control DWORD zero, bit4: capture+remove DWORD 두 개를 함께 zero. 필드 의미는 제작자 문서와 대조한 해석. uncontrol 위치 직접 쓰기 없음. 전체 효과 보존/원본 native side effect는 미검증. |
+| 원래 함수 호출 | 180054\~1800CB | 원래 함수 포인터 nonnull 확인, 기존 인자와 원본/복사본 effect 포인터 전달. 13개 인자 전달 모양 및 제작자 ABI 진단 존재, 실제 게임 C++ ABI 완전 일치 독립 입증 아님. |
+| 호환성 검사 | 18A30\~18B25, 18BDC\~195B2 | 규칙 없음이면 설치하지 않음, host base 검사, call-site opcode/target/.text 고유 일치 및 prologue, buff layout 검증 분기. V3 informational, V4/V5는 소스 signature/static\_assert 기반이라는 로그, V7 런타임 SEH 확인 표기. V0\~V8 전체가 실측 검증이라는 해석 금지. 현재 host byte 재대조 미실시. |
+| call-site 변경 | 1908E, 19238\~194AA | detour 범위/relay 확보 분기, VirtualProtect 및 호출 경로 변경, 보호 복원/캐시 flush 호출 경로. HeroSkinViewer와 유사 call-site 방식, 실제 설치/복구 및 모든 실패의 처리 미검증. |
+| 오류·로그 | 18000A\~180054, 18100\~18323, 18330\~183E2 | 면역 처리 예외에서 원본 효과 선택 후 원래 함수로 전달하는 경로와 예외/diagnostic 로그. 정상 함수 실행 자체의 예외 안전·원복 보장 아님. 로그의 최대16회 제한/공유 진단 카운터 관찰. |
+
+정적 불일치/주의: 설치 진단의 V6 문자열은 Buff+0xA4를 언급하나 실제 ID 수집 루프 3946D는 entry+0xAC 읽기. 이 차이가 필드 기준점/구조체 배치/문자열의 오래된 값 중 무엇인지는 미확인; 게임 객체 layout 확정에 사용 금지. 실제 rule-gated 활성 검사 미적용은 문서 및 바이너리 양쪽 근거가 있으므로 custom\_type\_effects의 native BuffActive 호출과 분리. 실제 원본 effect 전체 덮어쓰기 대신 stack-local 복사 전달이 관측되나 shallow copy와 native 호출/동시성/exception 및 원본 코드 복구는 검증하지 않음. 프로세스 코드 변경 경로 때문에 읽기 전용 DLL 아님. Save 직접 변경/외부 통신 전체 감사 아님.
+
+현재 판정: STATIC\_DEEP\_REVIEW\_PARTIAL, 내장8 기능 DLL 중 2개 선별 분석, MinHook 별도. 제품 채택 NONE, REQ/AC/TV/CR/코드/main 불변, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 다음 buff\_icon.dll. 기존 원본 및 권리 정책 유지; 바이너리/설명서 전체/개인 경로/패치 정보 외부 복제 없음.
