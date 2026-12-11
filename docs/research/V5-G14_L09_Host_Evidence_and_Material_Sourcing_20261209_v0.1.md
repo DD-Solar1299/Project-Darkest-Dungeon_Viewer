@@ -193,3 +193,37 @@ PE AMD64/PE32+, 7 sections, entry RVA45B10, .pdata1850 entries(전체 함수 수
 정적 불일치/주의: 설치 진단의 V6 문자열은 Buff+0xA4를 언급하나 실제 ID 수집 루프 3946D는 entry+0xAC 읽기. 이 차이가 필드 기준점/구조체 배치/문자열의 오래된 값 중 무엇인지는 미확인; 게임 객체 layout 확정에 사용 금지. 실제 rule-gated 활성 검사 미적용은 문서 및 바이너리 양쪽 근거가 있으므로 custom\_type\_effects의 native BuffActive 호출과 분리. 실제 원본 effect 전체 덮어쓰기 대신 stack-local 복사 전달이 관측되나 shallow copy와 native 호출/동시성/exception 및 원본 코드 복구는 검증하지 않음. 프로세스 코드 변경 경로 때문에 읽기 전용 DLL 아님. Save 직접 변경/외부 통신 전체 감사 아님.
 
 현재 판정: STATIC\_DEEP\_REVIEW\_PARTIAL, 내장8 기능 DLL 중 2개 선별 분석, MinHook 별도. 제품 채택 NONE, REQ/AC/TV/CR/코드/main 불변, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 다음 buff\_icon.dll. 기존 원본 및 권리 정책 유지; 바이너리/설명서 전체/개인 경로/패치 정보 외부 복제 없음.
+
+### G14-L09 후속 — 내장 buff\_icon.dll 심층 정적 분석 (2026-12-11 KST)
+
+G14-SCOPE-01 범위, DLL 내부/모딩 사례만 연구. 기존 복원 파일 직접 재열람 및 Inno 6.7.0 file-location metadata의 16개 SHA256 전부 재대조 일치. 신규 설치/재추출/실행/로드 없음. buff\_icon.dll 666112 B SHA256 d95ac3d461f188844f36b0330745195a3dffb7c4496838bfa5d992d59c6a6d9c; Built-in Features.txt 38339 B SHA256 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750(기존 검증 기록 참조). PE AMD64/PE32+, section7, entry RVA48510, .pdata1876 entries(전체 함수 수 아님), USER32/VERSION/KERNEL32 import3/125, export0, TLS/LoadConfig 존재, 인증서 directory 없음. 소스 미확보, objdump -p/-d 및 PE .pdata/RIP 문자열 참조 대조. DKUtil DetourHook/Trampoline 및 nlohmann JSON 3.12.0 단서, MinHook 직접 import 없음. 모든 RVA는 분석 표본 내부 위치, 게임 patch 주소/바이트 아님. 정확 라이선스/SBOM 미확인.
+
+#### 제작자 규격(설명서 14\~166행)
+
+- buffs 배열의 문자열 id 및 문자열 buff\_icon, 빈 문자열은 미설정. shared/buffs/\*\*/\*.buffs.json을 시작 시 1회 읽으며 JSON 주석 허용, 후행 쉼표 불허. Base/Local/Workshop 탐색, Extra Mods 제외. 문서상 동일 id의 아이콘 지정 우선순위 Local > Workshop > Base. DLC 및 동률 순서 전체 미확인.
+- overlays의 PNG; 원본 tray 24x24. basename은 tray\_ 접두사 우선, 다음 원래 이름, .png 생략 가능, 대소문자 무시. subfolder는 자동 tray\_ 접두사 없음. 이미지 검색 순서는 정의 mod → 다른 Local → Workshop → Base. 같은 파일에 매핑된 여러 buff는 한 아이콘. 규칙 우선순위와 이미지 찾기 우선순위 구분. 실제 활성 게임 모드 순서와 같다는 근거 없음.
+- custom icon으로 기존 그룹에서 분리, 미설정 buff는 원래 icon 유지. tooltip은 기존 그룹의 원래 문구에 해당 아이콘 buff만 집계, 사용자 정의 tooltip 문자열 미지원. 같은 파일이 buff/debuff에 함께 쓰이면 tooltip 한 종류만 표시. 원래 tray에 표시 가능한 buff만 대상; DOT amount>0 조건. 일반 buff/debuff, poison/bleed/burn/stress/shift/heal DOT, never-again, resolve XP, town events, death's door effects, riposte, combat modifiers를 문서상 지원. 별도 상태 아이콘(affliction, virtue, mark, death's door 자체, guard, stealth 등) 및 JSON id 없는 임시 buff 미지원. death's door 효과와 상태 자체를 구별.
+- 제작자 로그 경로 DDModLoader/log/buff\_icon.log, MAP/누락 PNG/JSON parse/hook 성공·불일치/overlay 추가 count 로그. Steam/offline 64bit 지원은 제작자 주장으로 기록. 현재 host 및 실제 화면 시험 아님. 별도 buff\_icon cfg는 기존 payload 목록에 없음.
+
+#### 실제 함수 흐름 및 근거
+
+| 관점 | DLL 내부 위치 | 관찰 및 제한 |
+| --- | --- | --- |
+| 초기화 | 444D0\~4465B | PROCESS\_ATTACH 분기, 로그 관련 초기화 후 BuffIcons::Load(23BA0) 및 Hooks::Install(3F590) 순차 호출, TRUE 반환. 명시 detach 처리 없음(전체 CRT 종료 미감사). |
+| 루트 수집 | 22010\~22392, 223E0\~22C71 | AddChildDirectories/스캔 로그, steamapps/workshop/content/262060 경로 조합, steamapps 실패 경고. 문서상 Local/Workshop/Base. 전체 root 순서, 활성 모드 여부 및 DLC 완전 검증 아님. |
+| 이미지 색인 | 22F80\~23B96 | overlays 문자열 및 IndexOverlays 예외 로그, 이미지 색인 구성. 전체 확장자/경로 동률 처리 미복원. |
+| 버프 파싱 | 23DE0\~24C7C, 25D40\~262EB | ParseBuffFile, buffs 배열, shared/buffs 경로, JSON parse failed 문자열 참조. 실제 JSON 문법 전체와 우선순위는 설명서 근거. |
+| 경로 해석 | 25320\~25D3C, 24C80\~25319 | tray\_/overlays 참조, Register가 경로 해석 함수 호출, 빈 문자열 건너뜀, 실패 시 Custom icon not found 로그. 접두사/대소문자/동률의 전 경로 검증 아님. |
+| 매핑 | 24C80\~25319, 22C80\~22DF2 | buff\_icon: 및 MAP 로그, 32bit key별 두 hash lookup, 공통 40-byte icon record 반환. 원래 buff ID와 icon ID lookup 분리 해석, ID 생성/충돌/정규화 전수 확인 아님. |
+| 시작 로드 순서 | 23BA0\~23D32 | 루트 생성 → IndexOverlays → 루트 배열 역순 ScanBuffFiles → 임시 컨테이너 정리 → buff/icon 수 로그. Local>Workshop>Base 우선순위는 문서 기준이며 이 역순 자체가 모든 충돌 동작 증명은 아님. |
+| 호환성 | 3F590\~3FE5B, 400A0\~40675 | 코드 패턴 비교, 포인터 및 layout 검사, CreateOverlay/IsIconActive/ShowTooltip/PlayIconPulse/QueryBuffs/CreateImage/IsListedInGroup/ReallocCallSite/Layout 9개 진단 항목. 실패 시 hook 설치 전 분기 및 오류 로그. 고유성/현재 host 바이트 및 layout 전수 미검증. |
+| Hook 설치 | 3FEB8\~4006F | 5개 detour 생성 및 활성 호출(4개 5-byte, 1개 7-byte template 근거), 각 원래 함수 포인터 저장. CreateOverlay/IsIconActive/ShowTooltip/PlayIconPulse/QueryBuffs 명칭은 설치 로그와 제어 흐름 대조. 9개 검사 항목과 5개 detour 구분. 실제 설치/전체 성공 보장 아님. |
+| Overlay 등록 | 3EEB0\~3EEDB, 3E4F0\~3E6E7 | 원래 CreateOverlay 선행 호출 및 반환값 유지, AddCustomIcons 호출. 기존 icon vector의 용량 검사·native 재할당 함수 호출, 24-byte entry 추가, icon 식별자 및 경로로 native 이미지 생성 간접 호출. 픽셀 자체 디코딩/화면 출력은 미검증. |
+| 활성/분리 | 3EEE0\~3F13F, 3E730\~3E8FB | 원래 IsIconActive 경로, custom index 범위 검사, icon ID→record 조회, buff id→icon 매핑 비교, 조건별 원래 조회 및 group 검사. 기존 group과 custom group의 분리 근거. 정확한 category enum 및 native 조건 의미는 완전 복원 아님. |
+| Tooltip | 3F300\~3F58B | custom icon index 확인 및 그룹 산출, native tooltip 호출 전 TLS 임시 filter mode와 icon ID 설정, 정상 호출 후 이전 TLS 값 복원. 원래 tooltip 사용, 임의 문자열 삽입 근거 없음. 모든 예외/재진입에서 복원되는지 미검증. |
+| QueryBuffs | 3F1D0\~3F2FE | 원래 QueryBuffs 선행 호출, TLS mode0은 변경 없음. 다른 mode에서 pointer 목록 순회 및 buff ID lookup, 일반 그룹이면 custom-mapped 제외, custom 그룹이면 일치 icon만 유지하는 분기. 남은 결과의 vector end 갱신. 원본 actor buff container 자체 삭제의 증거 아님. caller별 조회 결과 영향 및 동시성 미검증. |
+| Pulse | 3F140\~3F1C5 | custom group/index 유효 및 매핑 존재 시 native pulse 호출을 건너뛰는 경로, 그 외 원래 함수 호출. 실제 펄스 UI 동작/모든 조건 미검증. |
+
+관찰: 사용자 정의 데이터 해석 → icon resource map → native overlay에 icon entry 추가 → 기존 그룹 활성/tooltip/query/pulse를 선택적으로 연결. 단순 이미지 교체와 달리 프로세스 코드 및 UI 조회 결과 변경. 일반 버프의 전투 계산이 불변이라는 전체 증거는 없음. Import에 VirtualAlloc/Protect/Query, 파일 쓰기/읽기, FreeLibrary 및 TerminateProcess 존재. 이는 capability로 구분하며 실제 모든 호출 효과/Save 직접 변경/네트워크/정상 종료·hook rollback/asset release 미검증. 사용자 정의 데이터 규칙은 제작자 문서 수준과 직접 명령어 근거를 구분. 현재 Darkest.exe에 signature 재대조 안 함. 기존 G14/DA/WORK-AREA 최신 기준 참조; 제품 채택 NONE.
+
+판정 STATIC\_DEEP\_REVIEW\_PARTIAL. 내장 기능 DLL 3/8 선별 분석(MinHook 별도). G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18/RIGHTS OPEN. 제품 설계/REQ/AC/TV/CR/코드/main 변경 없음. 원본 바이너리/제작자 설명서 전체/개인 경로/게임 patch 정보 외부 복제 없음. 다음 DeathBlowCapMod/ProtectionCapMod 공통 상한 변경 기법 비교.
