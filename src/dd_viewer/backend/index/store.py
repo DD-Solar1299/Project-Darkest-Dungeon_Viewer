@@ -4,6 +4,7 @@ One owning thread, SQL bindings, atomic publication and stable identity during c
 import json
 import hashlib
 import sqlite3
+from contextlib import contextmanager
 from collections.abc import Mapping
 from uuid import UUID, uuid4
 
@@ -172,6 +173,15 @@ class IndexStore:
     def close(self):
         self._db.close()
 
+    @contextmanager
+    def _write_transaction(self):
+        """One owning connection, one transaction; never implicitly commit a nested write."""
+        if self._db.in_transaction:
+            raise RuntimeError("nested index write forbidden")
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            yield
+
     def prepare(self, scope, generation):
         """A04 sets expected generation before dispatch; never changes record snapshot."""
         if type(generation) is not int or generation < 0:
@@ -185,7 +195,7 @@ class IndexStore:
         key = _scope_key(scope)
         if row and row["source_revision"] == scope.ref.source_revision and row["scope_key"] != key:
             raise ValueError("source scope changed without revision")
-        with self._db:
+        with self._write_transaction():
             self._db.execute("INSERT INTO source_state(source_id,source_revision,generation,stale,pending,scope_key) VALUES(?,?,?,1,1,?) ON CONFLICT(source_id) DO UPDATE SET source_revision=excluded.source_revision,generation=excluded.generation,stale=1,pending=1,scope_key=excluded.scope_key",
                 (sid, scope.ref.source_revision, generation, key))
 
@@ -201,7 +211,7 @@ class IndexStore:
             or state["generation"] != expected_generation or state["source_revision"] != scope.ref.source_revision
             or state["scope_key"] != _scope_key(scope)):
             raise ValueError("stale or busy source retirement")
-        with self._db:
+        with self._write_transaction():
             self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
             self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
             self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
@@ -227,7 +237,7 @@ class IndexStore:
                 raise ValueError("source refresh pending")
         if not new:
             return self.revision
-        with self._db:
+        with self._write_transaction():
             for sid in new:
                 self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
                 self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
@@ -238,7 +248,7 @@ class IndexStore:
 
     def abort(self, scope, generation):
         """Discard only the matching pending generation; last good rows remain stale."""
-        with self._db:
+        with self._write_transaction():
             self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
                 (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
 
@@ -251,6 +261,7 @@ class IndexStore:
                 or scan_report.expected_source_revision != state["source_revision"]
                 or scan_report.generation != state["generation"]):
             raise ValueError("stale source revision or generation")
+        expected_revision = self.revision
         if not scan_report.complete or scan_report.status is not ScanStatus.SUCCEEDED or cancelled():
             self.abort(scope, scan_report.generation)
             return False
@@ -327,31 +338,74 @@ class IndexStore:
         if len({c.key for c in candidates}) != len(candidates):
             raise ValueError("duplicate identity key")
         try:
-            with self._db:
-                self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
-                self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
+            with self._write_transaction():
+                # Validate again after acquiring the writer, before any destructive SQL.
+                current = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+                if self.revision != expected_revision or current is None or tuple(current) != tuple(state):
+                    raise ValueError("index publication state changed")
+                # Complete verified inventory only. Keep unchanged rows; a changed
+                # parser projection, provenance or search token is still a change.
+                old_paths = {row[0] for row in self._db.execute(
+                    "SELECT path FROM files WHERE source_id=?", (sid,))}
+                new_paths = {entry.ref.path for entry in entries}
+                self._db.executemany("DELETE FROM files WHERE source_id=? AND path=?",
+                    ((sid, path) for path in sorted(old_paths - new_paths)))
                 for entry in entries:
                     if cancelled():
                         raise InterruptedError("cancelled")
                     parsed = parsed_by_path.get(entry.ref.path)
-                    self._db.execute("INSERT INTO files VALUES(?,?,?,?,?,?,?,?)",
+                    self._db.execute("""INSERT INTO files VALUES(?,?,?,?,?,?,?,?)
+                        ON CONFLICT(source_id,path) DO UPDATE SET
+                        source_type=excluded.source_type, source_revision=excluded.source_revision,
+                        fingerprint=excluded.fingerprint, entry_payload=excluded.entry_payload,
+                        parse_payload=excluded.parse_payload, raw=excluded.raw
+                        WHERE files.source_type IS NOT excluded.source_type
+                           OR files.source_revision IS NOT excluded.source_revision
+                           OR files.fingerprint IS NOT excluded.fingerprint
+                           OR files.entry_payload IS NOT excluded.entry_payload
+                           OR files.parse_payload IS NOT excluded.parse_payload
+                           OR files.raw IS NOT excluded.raw""",
                         (sid, entry.ref.path, scope.ref.source_type.value, scope.ref.source_revision,
                          entry.ref.fingerprint.digest, _entry_json(entry),
                          _parse_json(parsed) if parsed is not None else None, parsed.raw if parsed is not None else None))
+                # A file may change classification while retaining its path.
+                for table, incoming in (("resource_files", resources_by_path),
+                                        ("localization_files", localization_by_path)):
+                    obsolete = {r[0] for r in self._db.execute(
+                        f"SELECT path FROM {table} WHERE source_id=?", (sid,))} - incoming.keys()
+                    self._db.executemany(f"DELETE FROM {table} WHERE source_id=? AND path=?",
+                        ((sid, path) for path in sorted(obsolete)))
                 for path, observed in resources_by_path.items():
                     if cancelled():
                         raise InterruptedError("cancelled")
-                    self._db.execute("INSERT INTO resource_files VALUES(?,?,?,?,?)",
+                    self._db.execute("""INSERT INTO resource_files VALUES(?,?,?,?,?)
+                        ON CONFLICT(source_id,path) DO UPDATE SET status=excluded.status,
+                        metadata=excluded.metadata, diagnostics=excluded.diagnostics
+                        WHERE resource_files.status IS NOT excluded.status
+                           OR resource_files.metadata IS NOT excluded.metadata
+                           OR resource_files.diagnostics IS NOT excluded.diagnostics""",
                         (sid, path, observed.status.value, json.dumps(_json(observed.metadata), ensure_ascii=False, allow_nan=False),
                          json.dumps(observed.diagnostics)))
                 for path, report in localization_by_path.items():
                     if cancelled():
                         raise InterruptedError("cancelled")
-                    self._db.execute("INSERT INTO localization_files VALUES(?,?,?,?,?)",
+                    self._db.execute("""INSERT INTO localization_files VALUES(?,?,?,?,?)
+                        ON CONFLICT(source_id,path) DO UPDATE SET status=excluded.status,
+                        raw=excluded.raw, diagnostics=excluded.diagnostics
+                        WHERE localization_files.status IS NOT excluded.status
+                           OR localization_files.raw IS NOT excluded.raw
+                           OR localization_files.diagnostics IS NOT excluded.diagnostics""",
                         (sid, path, report.status.value, report.raw, json.dumps(report.diagnostics)))
-                    self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)",
-                        ((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span) for e in report.entries))
+                    wanted = tuple((sid, path, e.language_raw, e.language, e.key, e.occurrence, e.text, e.span)
+                                   for e in report.entries)
+                    existing = tuple(tuple(r) for r in self._db.execute(
+                        "SELECT * FROM localization_entries WHERE source_id=? AND path=? ORDER BY rowid", (sid, path)))
+                    if existing != wanted:
+                        self._db.execute("DELETE FROM localization_entries WHERE source_id=? AND path=?", (sid, path))
+                        self._db.executemany("INSERT INTO localization_entries VALUES(?,?,?,?,?,?,?,?)", wanted)
                 nodes_by_path = {path: {node.line: node for node in parsed.nodes} for path, parsed in parsed_by_path.items()}
+                old_ids = {r[0] for r in self._db.execute("SELECT record_id FROM records WHERE source_id=?", (sid,))}
+                retained = set()
                 for c in candidates:
                     if cancelled():
                         raise InterruptedError("cancelled")
@@ -364,9 +418,18 @@ class IndexStore:
                         raise ValueError("tombstoned identity requires explicit reconciliation")
                     rid = row["record_id"] if row else str(uuid4())
                     rev = row["record_revision"] + (row["last_payload_digest"] != payload_digest) if row else 0
-                    self._db.execute("INSERT INTO identity_map VALUES(?,?,?,?,?,0,?,?) ON CONFLICT(source_id,data_type,data_id,definition_context) DO UPDATE SET tombstone=0,record_revision=excluded.record_revision,last_payload_digest=excluded.last_payload_digest",
-                        (*key, rid, rev, payload_digest))
-                    self._db.execute("INSERT INTO records VALUES(?,?,?,?,?,?,?,?)",
+                    retained.add(rid)
+                    if row is None or row["last_payload_digest"] != payload_digest:
+                        self._db.execute("INSERT INTO identity_map VALUES(?,?,?,?,?,0,?,?) ON CONFLICT(source_id,data_type,data_id,definition_context) DO UPDATE SET tombstone=0,record_revision=excluded.record_revision,last_payload_digest=excluded.last_payload_digest",
+                            (*key, rid, rev, payload_digest))
+                    self._db.execute("""INSERT INTO records VALUES(?,?,?,?,?,?,?,?)
+                        ON CONFLICT(record_id) DO UPDATE SET source_id=excluded.source_id,
+                        data_type=excluded.data_type,data_id=excluded.data_id,source_type=excluded.source_type,
+                        source_mod_id=excluded.source_mod_id,record_revision=excluded.record_revision,payload=excluded.payload
+                        WHERE records.source_id IS NOT excluded.source_id
+                           OR records.data_type IS NOT excluded.data_type OR records.data_id IS NOT excluded.data_id
+                           OR records.source_type IS NOT excluded.source_type OR records.source_mod_id IS NOT excluded.source_mod_id
+                           OR records.record_revision IS NOT excluded.record_revision OR records.payload IS NOT excluded.payload""",
                         (rid, sid, k.data_type, k.data_id, scope.ref.source_type.value, scope.ref.mod_id, rev, payload))
                     values = [(rid,0,"data_id",k.data_id,c.evidence[0].raw_value if isinstance(c.evidence[0].raw_value,str) else k.data_id,c.evidence[0].span)]
                     span = c.evidence[0].span.split(":")
@@ -377,18 +440,36 @@ class IndexStore:
                                 for token in field.values:
                                     values.append((rid,len(values),"raw:" + field.name,token.value,token.raw,
                                         f"line:{token.line}:col:{token.column}"))
-                    self._db.executemany("INSERT INTO search_values VALUES(?,?,?,?,?,?)",values)
-                    self._db.executemany("INSERT OR IGNORE INTO claim_targets VALUES(?,?,?)",
-                        ((rid, claim.target_type, claim.target_data_id) for claim in c.claims))
+                    old_values = tuple(tuple(r) for r in self._db.execute(
+                        "SELECT * FROM search_values WHERE record_id=? ORDER BY ordinal", (rid,)))
+                    if old_values != tuple(values):
+                        self._db.execute("DELETE FROM search_values WHERE record_id=?", (rid,))
+                        self._db.executemany("INSERT INTO search_values VALUES(?,?,?,?,?,?)", values)
+                    wanted_claims = {(rid, claim.target_type, claim.target_data_id) for claim in c.claims}
+                    old_claims = {tuple(r) for r in self._db.execute(
+                        "SELECT * FROM claim_targets WHERE record_id=?", (rid,))}
+                    self._db.executemany("DELETE FROM claim_targets WHERE record_id=? AND target_type=? AND target_data_id=?",
+                        sorted(old_claims - wanted_claims))
+                    self._db.executemany("INSERT INTO claim_targets VALUES(?,?,?)", sorted(wanted_claims - old_claims))
                 if cancelled():
                     raise InterruptedError("cancelled")
-                self._db.execute("UPDATE identity_map SET tombstone=1 WHERE source_id=? AND record_id NOT IN (SELECT record_id FROM records WHERE source_id=?)", (sid, sid))
+                self._db.executemany("DELETE FROM records WHERE record_id=?", ((rid,) for rid in sorted(old_ids - retained)))
+                self._db.execute("UPDATE identity_map SET tombstone=1 WHERE source_id=? AND tombstone=0 AND record_id NOT IN (SELECT record_id FROM records WHERE source_id=?)", (sid, sid))
                 self._db.execute("UPDATE source_state SET stale=0,pending=0 WHERE source_id=?", (sid,))
                 self._db.execute("UPDATE index_meta SET revision=revision+1")
             return True
         except InterruptedError:
             self.abort(scope, scan_report.generation)
             return False
+        except Exception as exc:
+            # The write context has rolled back. Clear only this failed generation;
+            # do not mask the original error if the abort itself cannot be saved.
+            if not self._db.in_transaction:
+                try:
+                    self.abort(scope, scan_report.generation)
+                except Exception as abort_error:
+                    exc.add_note("index abort also failed: " + type(abort_error).__name__)
+            raise
 
     def _ref(self, row):
         return RecordRef(row["data_type"], UUID(row["record_id"]), row["data_id"],
@@ -439,10 +520,13 @@ class IndexStore:
         row = self._row(ref)
         if row is None:
             return None
+        stale = bool(self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (row["source_id"],)).fetchone()[0])
+        return self._snapshot_from_row(row, self.revision, stale)
+
+    def _snapshot_from_row(self, row, revision, stale):
         actual, data, file, evidence = self._decode(row)
-        stale = bool(self._db.execute("SELECT stale FROM source_state WHERE source_id=?", (str(actual.source_id),)).fetchone()[0])
         return RecordSnapshot(actual, {"fields": data["raw"]}, data["parsed"],
-            metadata={"index_revision": self.revision, "stale": stale}, related_files=(file,),
+            metadata={"index_revision": revision, "stale": stale}, related_files=(file,),
             evidence=tuple(evidence(e) for e in data["evidence"]))
 
     def exact_record_state(self, ref):
@@ -481,7 +565,7 @@ class IndexStore:
 
     def clear_derived(self):
         """Synthetic rebuild: preserve identity map; old cache is marked stale."""
-        with self._db:
+        with self._write_transaction():
             self._db.execute("DELETE FROM records")
             self._db.execute("DELETE FROM files")
             self._db.execute("UPDATE source_state SET stale=1,pending=0")
@@ -526,7 +610,7 @@ class IndexStore:
             raise StaleCursor("stale or mismatched cursor")
         # SQL literal substring and keyset page. Do not materialize all refs/payloads.
         needle = (query.text or "").casefold()
-        conditions, params = ["instr(dd_casefold(data_id),?) > 0"], [needle]
+        conditions, params = (["instr(dd_casefold(data_id),?) > 0"], [needle]) if needle else (["1=1"], [])
         if query.scope != "all":
             conditions.append("data_type=?")
             params.append(query.scope)
@@ -559,7 +643,8 @@ class IndexStore:
         rows = self._db.execute("SELECT * FROM records WHERE " + where + " ORDER BY " + order + " LIMIT ?", (*params, limit + 1)).fetchall()
         current = rows[:limit]
         next_cursor = PageCursor(current[-1]["record_id"], revision, fingerprint) if len(rows) > limit else None
-        return Page(tuple(self.get(self._ref(r)) for r in current), revision, total, next_cursor), complete
+        return Page(tuple(self._snapshot_from_row(r, revision, bool(states[r["source_id"]][2]))
+                          for r in current), revision, total, next_cursor), complete
 
 
 
@@ -654,7 +739,88 @@ class IndexStore:
 
     def list_inventory(self, source_id):
         return tuple(self._file_entry(row) for row in self._db.execute(
-            "SELECT * FROM files WHERE source_id=? ORDER BY path", (str(source_id),)))
+            "SELECT source_id,path,source_type,fingerprint,entry_payload FROM files WHERE source_id=? ORDER BY path", (str(source_id),)))
+
+    def inventory_children(self, scope, *, expected_index_revision, directory="", limit=100, cursor=None):
+        """Immediate children of a trusted committed source, without filesystem I/O.
+
+        Folder nodes are derived from indexed file paths, not physical directory
+        observations. Empty/excluded folders are not represented.
+        """
+        from dd_viewer.shared.models.file_ref import _relative_path
+        from dd_viewer.shared.models.source_scope import SourceScope
+        from dd_viewer.backend.index.inventory_tree import (
+            InventoryChild, InventoryTreeCursor, InventoryTreePage, InventoryTreeStatus,
+        )
+
+        if not isinstance(scope, SourceScope):
+            raise TypeError("trusted internal source scope required")
+        require_revision(expected_index_revision, "expected_index_revision")
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ValueError("invalid inventory page limit")
+        if directory != "" and not _relative_path(directory):
+            raise ValueError("canonical source-relative directory required")
+        revision = self.revision
+        if revision != expected_index_revision:
+            raise StaleCursor("inventory index revision changed")
+        after = ""
+        if cursor is not None:
+            if (not isinstance(cursor, InventoryTreeCursor)
+                    or cursor.instance_id != self._instance_id
+                    or cursor.source != scope.ref or cursor.index_revision != revision
+                    or cursor.directory != directory):
+                raise StaleCursor("inventory cursor scope or revision changed")
+            if not _relative_path(cursor.after_name) or "/" in cursor.after_name:
+                raise ValueError("invalid inventory cursor name")
+            after = cursor.after_name
+
+        def page(status, children=(), next_cursor=None):
+            return InventoryTreePage(scope.ref, revision, directory, status, children, next_cursor)
+
+        sid = str(scope.ref.source_id)
+        state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if state is None or state["retired"]:
+            return page(InventoryTreeStatus.UNAVAILABLE)
+        if state["scope_key"] != _scope_key(scope) or state["source_revision"] != scope.ref.source_revision:
+            return page(InventoryTreeStatus.UNAVAILABLE)
+        if state["stale"] or state["pending"]:
+            return page(InventoryTreeStatus.STALE)
+        prefix = directory + "/" if directory else ""
+        # Binary prefix range, not LIKE: '%' and '_' are literal.
+        bounds = ""
+        params = [sid]
+        if prefix:
+            bounds = " AND path>=? AND path<?"
+            params.extend((prefix, prefix[:-1] + "0"))
+            if not self._db.execute("SELECT 1 FROM files WHERE source_id=?" + bounds + " LIMIT 1", params).fetchone():
+                return page(InventoryTreeStatus.NOT_INDEXED)
+
+        sql = """
+            WITH tails AS (
+                SELECT substr(path, ?) AS tail FROM files WHERE source_id=? """ + bounds + """
+            ), names AS (
+                SELECT CASE WHEN instr(tail,'/')=0 THEN tail
+                            ELSE substr(tail,1,instr(tail,'/')-1) END AS name,
+                       CASE WHEN instr(tail,'/')=0 THEN 0 ELSE 1 END AS is_dir
+                FROM tails
+            ), children AS (
+                SELECT name, min(is_dir) AS low, max(is_dir) AS high
+                FROM names WHERE name COLLATE BINARY > ?
+                GROUP BY name ORDER BY name COLLATE BINARY LIMIT ?
+            )
+            SELECT c.name,c.low,c.high,f.source_id,f.path,f.source_type,f.fingerprint,f.entry_payload
+            FROM children c LEFT JOIN files f
+              ON c.high=0 AND f.source_id=? AND f.path=?||c.name
+            ORDER BY c.name COLLATE BINARY
+        """
+        rows = self._db.execute(sql, (len(prefix)+1, *params, after, limit+1, sid, prefix)).fetchall()
+        if any(row["low"] != row["high"] for row in rows):
+            raise ValueError("ambiguous inventory file/directory collision")
+        children = tuple(InventoryChild(row["name"], prefix + row["name"], bool(row["high"]),
+                         None if row["high"] else self._file_entry(row)) for row in rows[:limit])
+        next_cursor = (InventoryTreeCursor(self._instance_id, scope.ref, revision, directory, children[-1].name)
+                       if len(rows) > limit else None)
+        return page(InventoryTreeStatus.CURRENT, children, next_cursor)
 
     def file_snapshot(self, ref):
         ref.require_exact()
