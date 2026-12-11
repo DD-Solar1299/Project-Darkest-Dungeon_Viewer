@@ -323,3 +323,30 @@ def test_replacement_rechecks_approval_and_verified_backup(scenario, mode):
             confirm=lambda *_: mode != "denied", checkpoint=fault)
     assert (target / "project.xml").read_bytes() == old
     assert not tuple(staging._root.glob("displaced-*"))
+
+def test_unmanaged_destination_not_adopted_or_overwritten(scenario):
+    staging, _, candidate = _package_preview(scenario)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    proposal, approval = _publication_proposal(staging, candidate.proposal)
+    target = staging._root / staging.destination.folder
+    target.mkdir()
+    marker = target / "external.txt"
+    marker.write_bytes(b"unmanaged")
+    with pytest.raises(ValueError):
+        staging.publish_package_fixture(result, proposal, approval=approval,
+                                        confirm=lambda *_: True)
+    assert marker.read_bytes() == b"unmanaged"
+    assert staging.publication_status_fixture()[0] == "IDLE"
+
+
+def test_publication_rechecks_new_candidate_after_confirmation(scenario):
+    staging, _, candidate = _package_preview(scenario)
+    result = staging.materialize_package_fixture(candidate, confirm=lambda *_: True)
+    proposal, approval = _publication_proposal(staging, candidate.proposal)
+    def confirm(*_):
+        (staging._root / result.location.folder / "project.xml").write_bytes(b"changed")
+        return True
+    with pytest.raises(ValueError):
+        staging.publish_package_fixture(result, proposal, approval=approval, confirm=confirm)
+    assert not (staging._root / staging.destination.folder).exists()
+    assert staging.publication_status_fixture()[0] == "IDLE"

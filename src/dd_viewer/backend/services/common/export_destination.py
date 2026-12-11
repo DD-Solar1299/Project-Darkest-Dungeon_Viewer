@@ -19,6 +19,7 @@ from dd_viewer.shared.models.export_replacement import (
     inspect_new_output_approval, inspect_replacement_approval, review_backup,
 )
 from dd_viewer.shared.models.identity import Fingerprint
+from dd_viewer.shared.models.export_replacement import _manifest
 from dd_viewer.backend.services.common.export_package import (
     FixturePackageResult, require_package_candidate,
 )
@@ -172,7 +173,14 @@ class FixturePublication:
                 "prior_output_id": str(prior.output_id) if prior.output_id else None,
                 "destination": self.s.destination.folder, "new": new.name,
                 "backup": backup_path.name if backup_path else None,
-                "displaced": displaced.name if replacing else None}
+                "displaced": displaced.name if replacing else None,
+                "workspace_id": str(current.ref.workspace_id),
+                "workspace_revision": current.ref.revision,
+                "snapshot_sha256": current.manifest_fingerprint.digest,
+                "index_revision": proposal.export_review.request.index_revision,
+                "ruleset_version": proposal.export_review.validation.context.ruleset_version,
+                "prior_files": _manifest(prior.files),
+                "expected_files": _manifest(candidate.expected)}
             self.pending = operation
             self.used_packages.add(result.package_id)
             self._record(operation, "PREPARING", details)
