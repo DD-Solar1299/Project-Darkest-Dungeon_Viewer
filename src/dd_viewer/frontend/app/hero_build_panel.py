@@ -1,7 +1,7 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
 from dd_viewer.frontend.ui_language import relabel_choice
-from dd_viewer.frontend.components.primitives import SegmentChoice
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.primitives import SegmentChoice,add_exact_picker_rows
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
 import html
@@ -42,7 +42,6 @@ class HeroBuildPanel(QWidget):
         self.comparison=None
         self.compare_request=None
         layout=QVBoxLayout(self)
-        row=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
@@ -50,12 +49,13 @@ class HeroBuildPanel(QWidget):
         self.next=QPushButton()
         self.heroes=QComboBox()
         self.open=QPushButton()
-        for w in (self.search,self.source,self.load,self.next,self.heroes,self.open):row.addWidget(w)
-        layout.addLayout(row)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.heroes,self.open)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         row=QHBoxLayout()
         self.mode=SegmentChoice()
         self.mode.addItem(self.shell.ui("field.base"),"BASE")
@@ -192,7 +192,11 @@ class HeroBuildPanel(QWidget):
         compare_layout.addWidget(self.compare_note)
         self.compare_table=QTableWidget(0,5)
         self.compare_table.setHorizontalHeaderLabels([self.shell.ui("field.category"),self.shell.ui("field.field_ref"),self.shell.ui("field.left"),self.shell.ui("field.right"),self.shell.ui("field.difference")])
-        self.compare_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        self.compare_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        self.compare_table.horizontalHeader().setMinimumSectionSize(64)
+        for col,width in enumerate((110,170,200,200,120)):
+            self.compare_table.setColumnWidth(col,width)
+        self.compare_table.setWordWrap(True)
         compare_layout.addWidget(self.compare_table,1)
         self.tabs.addTab(compare_page,self.shell.ui("tab.compare_builds"))
         layout.addWidget(self.tabs)
@@ -392,6 +396,7 @@ class HeroBuildPanel(QWidget):
         return tuple(invalid)
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         valid=ready and self.snapshot is not None and not self.stale
         self.load.setEnabled(ready)
