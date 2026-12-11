@@ -484,16 +484,16 @@ def test_r01_cache_old_version_not_reused(tmp_path):
     put(s.root,"a.info.darkest",raw)
     entry=scan(s,generation=0).entries[0]
     parsed=ParserService().parse(s,entry)
-    assert parsed.status is ParseStatus.OK and parsed.parser_version=="4"
+    assert parsed.status is ParseStatus.OK and parsed.parser_version==ParserService().cache_version
     class SnapshotStore:
-        version="3"
+        version="4"
         def file_snapshot(self,ref):
             return SimpleNamespace(source_revision=s.ref.source_revision,
                 parsed=replace(parsed,parser_version=self.version))
     store=SnapshotStore()
     service=IndexService(ScannerService(),ParserService(),store)
     assert service._reusable_parse(s,entry,entry) is None
-    store.version="4"
+    store.version=parsed.parser_version
     assert service._reusable_parse(s,entry,entry)==parsed
 
 
