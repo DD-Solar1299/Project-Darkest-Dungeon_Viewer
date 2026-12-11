@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r7",
+  "version": "2026-12-11-r8",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_THREE_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_FOUR_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/b3af068d434318fa234cda0b6d4ecc7550c0d86e/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 3,
-    "provided_scope_static_complete": 3,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/32b0fa5da795880a163b37fb8952e4b187ee18bb/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 4,
+    "provided_scope_static_complete": 4,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "3136100640 Vermintide Sunward Music; source input pending",
+    "next": "3456026751 KCC Color of Madness; source input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -770,6 +770,71 @@
         "Patch only replaces background; no region registration or coordinate change",
         "Five historical layout declarations, no runtime UI hitbox or loader validation",
         "Rights and actual game test open"
+      ]
+    },
+    "fourth": {
+      "parents": [
+        "BM02",
+        "BM07"
+      ],
+      "workshop_id": "3136100640",
+      "version": "0.0 declared",
+      "source_bytes": 28503618,
+      "source_sha256": "f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189",
+      "files": 10,
+      "manifest_matches": 10,
+      "game_files": 7,
+      "changed_parent_paths": 4,
+      "new_paths_in_selected_parents": 3,
+      "generated_quest_torch_additions": 49,
+      "plot_quest_torch_additions_last_key_projection": 4,
+      "duplicate_key": {
+        "record": "plot_bozu1",
+        "lines": [
+          310,
+          315
+        ],
+        "key": "torch_setting",
+        "values": [
+          "sunward_light",
+          "umi_torch"
+        ],
+        "effective": "UNKNOWN"
+      },
+      "torch_keys": 6,
+      "json_delta_rows": 59,
+      "typed_candidate_relations": 57,
+      "bank": {
+        "bytes": 28294016,
+        "sha256": "ef753890911908853fad3b2469ce4a2cb9021af8f156356adfbb331363da9bb1",
+        "format": 64,
+        "minimum": 63,
+        "reader": "audio-static-4.2",
+        "chunks": 832,
+        "objects": 201,
+        "events": 1,
+        "samples": 60,
+        "bank_guid_preserved": true,
+        "event_guid_preserved": true,
+        "sample_rate": 48000,
+        "channels": 2,
+        "codec_candidate": "Vorbis"
+      },
+      "parent_selected_members_manifest_match": 12,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1Dot_CbZuItJYTltPXR6YbaaKRFsVtQur/view",
+        "bytes": 70145,
+        "sha256": "1398a58d3006885fca0c12e3040692481b7dd2458b2cb763bafb0e012e653e16",
+        "manifest": 11,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical parent projections, no current parent raw audio bytes",
+        "Sample metadata matches do not establish audio identity",
+        "Duplicate-key engine handling, event:/ routing scope, parameter behavior, idle crash unverified",
+        "No original audio copied; rights/runtime/full Rev4 gates remain"
       ]
     }
   }
