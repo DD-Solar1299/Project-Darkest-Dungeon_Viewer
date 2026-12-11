@@ -224,10 +224,29 @@ class BackupVault:
         self._publish(prior, prior + [["recovery", str(rid), True, _draft_row(record)]])
         return record
 
-    def protected_revisions(self):
-        return {self._snapshot(r).ref.revision if r[0] == "backup"
-                else _draft_decode(r[3]).draft.base_ref.revision
-                for r in self.verify() if r[2]}
+    def protected_revisions(self, journals):
+        from dd_viewer.shared.models.transaction import JournalState as S
+        chain = {row.plan.proposed.ref: row.plan.proposed for row in journals
+                 if row.state in (S.COMMITTED, S.INDEX_PENDING, S.COMPLETED)}
+        protected = set()
+        for row in self.verify():
+            if not row[2]:
+                continue
+            if row[0] == "backup":
+                pointer = decode_metadata(row[3][0].encode("utf-8"), CurrentPointer)
+                if chain.get(pointer.ref) != pointer:
+                    raise ValueError("manual protection not on committed lineage")
+                ref = pointer.ref
+            else:
+                draft = _draft_decode(row[3]).draft
+                ref = draft.base_ref
+                if ref not in chain:
+                    raise ValueError("recovery base not on committed lineage")
+                snapshot = self.disk._previous_evidence(chain[ref])[0]
+                if files_fingerprint(snapshot.files) != draft.base_fingerprint:
+                    raise ValueError("recovery base fingerprint mismatch")
+            protected.add(ref.revision)
+        return protected
 
     def list_records(self):
         return tuple((r[0], r[1], r[2]) for r in self.verify())

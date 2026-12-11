@@ -99,3 +99,34 @@ def test_snapshot_lock_anchor_replacement_denied():
         with pytest.raises(PathSafetyError, match="path_observation_changed"):
             with coord.reader(s.ref.workspace_id):
                 pytest.fail("replaced lease anchor accepted")
+
+def test_restore_apply_rechecks_preview_and_commits_only_as_new_revision():
+    with NativeFixtureCoordinator() as coord:
+        j, old = prepared()
+        first = coord.publish_fixture(j, old)
+        coord.create_backup_fixture(old.ref, confirm=lambda *_: True)
+        j2, current = prepared(first.committed, b"current")
+        second = coord.publish_fixture(j2, current)
+        clean = draft(current)
+        preview = coord.preview_restore_fixture(clean, backup_ref=old.ref)
+        pointer = coord._disk._path("current").read_bytes()
+        with pytest.raises(PermissionError):
+            coord.apply_restore_fixture(clean, preview, backup_ref=old.ref, confirm=lambda _: False)
+        with pytest.raises(ValueError, match="preview changed"):
+            coord.apply_restore_fixture(replace(clean, generation=2), preview,
+                                        backup_ref=old.ref, confirm=lambda _: True)
+        result = coord.apply_restore_fixture(clean, preview, backup_ref=old.ref, confirm=lambda _: True)
+        assert result == preview.result and result.dirty
+        assert coord._disk._path("current").read_bytes() == pointer
+        # Separate synthetic commit, not a hidden effect of restore application.
+        j3, candidate = prepared(second.committed)
+        candidate = replace(candidate, files=result.files)
+        proposed = CurrentPointer(candidate.ref, candidate.transaction_id, candidate.fingerprint)
+        j3 = replace(j3, plan=replace(j3.plan, proposed=proposed,
+                     generation=result.generation, draft_fingerprint=result.fingerprint))
+        saved = coord.publish_fixture(j3, candidate)
+        assert saved.committed.ref.revision == 2
+        with coord.reader(old.ref.workspace_id) as lease:
+            assert coord.read(lease).files == old.files
+        with coord.reader(old.ref.workspace_id, ref=current.ref) as lease:
+            assert coord.read(lease) == current

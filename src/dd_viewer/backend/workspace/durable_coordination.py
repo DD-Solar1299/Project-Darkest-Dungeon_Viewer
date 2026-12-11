@@ -188,7 +188,7 @@ class NativeFixtureCoordinator:
                         raise
                     leased.add(row.plan.proposed.ref.revision)
             return self._retention.capture(current, rows, policy, leased,
-                                           self._vault.protected_revisions())
+                                           self._vault.protected_revisions(rows))
 
     def create_backup_fixture(self, ref, *, confirm):
         with self._access(exclusive=True):
@@ -210,6 +210,22 @@ class NativeFixtureCoordinator:
             pointer = self._verified_pointer(current.workspace_id)
             return self._vault.preview_restore(current, pointer, backup_ref=backup_ref,
                                                recovery_id=recovery_id)
+
+    def apply_restore_fixture(self, current, preview, *, confirm, backup_ref=None, recovery_id=None):
+        """Explicitly return a new draft, not a pointer mutation or commit."""
+        with self._access(exclusive=True):
+            pointer = self._verified_pointer(current.workspace_id)
+            observed = self._vault.preview_restore(current, pointer,
+                           backup_ref=backup_ref, recovery_id=recovery_id)
+            if observed != preview:
+                raise ValueError("restore preview changed")
+            if confirm(observed) is not True:
+                raise PermissionError("explicit restore confirmation required")
+            if (self._verified_pointer(current.workspace_id) != pointer
+                    or self._vault.preview_restore(current, pointer,
+                         backup_ref=backup_ref, recovery_id=recovery_id) != observed):
+                raise ValueError("restore context changed")
+            return observed.result
 
     def list_backups_fixture(self):
         with self._access(exclusive=False):
