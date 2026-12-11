@@ -6,6 +6,8 @@ No approval token, user data body or external path is stored in this journal.
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import os
+import re
 from uuid import UUID
 
 from dd_viewer.shared.models.identity import Fingerprint, require_uuid
@@ -57,8 +59,37 @@ class PreferenceJournal:
     def __init__(self, store, kind, initial):
         self.store, self.kind, self.initial = store, kind, initial
 
-    def scan(self):
+    def _stage_name(self, name):
+        pattern = re.escape(self.kind) + r"-journal-[0-9a-f-]{36}-(PREPARING|PREPARED|COMMITTED|ABORT_INTENT|ABORTED)[.]json"
+        if not re.fullmatch(pattern, name):
+            raise ValueError("invalid unpublished preference journal name")
+
+    def _stages(self):
+        pending = tuple(self.store._root.glob(f"{self.kind}-journal-*.json.pending"))
+        if len(pending) > 1:
+            raise ValueError("multiple unpublished preference journals")
+        for path in pending:
+            self._stage_name(path.name[:-8])
+            if self.store._optional(path.with_name(path.name[:-8])) is not None:
+                raise ValueError("published preference journal already exists")
+        return pending
+
+    def abandoned(self):
+        paths = tuple(self.store._root.glob(f"{self.kind}-journal-*.json.abandoned-*"))
+        if len(paths) > MAX_RECORDS:
+            raise ValueError("abandoned preference journal capacity")
+        for path in paths:
+            name, checksum = path.name.rsplit(".abandoned-",1)
+            self._stage_name(name)
+            if digest(self.store._read(path, allow_empty=True)) != checksum:
+                raise ValueError("abandoned preference journal changed")
+        return paths
+
+    def scan(self, *, allow_pending=False):
         self.store._guard()
+        if self._stages() and not allow_pending:
+            raise ValueError("unpublished preference journal recovery required")
+        self.abandoned()
         rows = []
         for path in self.store._root.glob(f"{self.kind}-journal-*.json"):
             if len(rows) >= MAX_RECORDS:
@@ -119,8 +150,30 @@ class PreferenceJournal:
                "previous": chain, "operation": str(operation), "phase": phase,
                "revision": revision, "old": old, "new": new}
         raw = encode(row)
-        self.store._write(self.store._root / self.name(row), raw)
-        if self.scan()[0][-1][-1] != row:
+        target = self.store._root / self.name(row)
+        stage = target.with_name(target.name+".pending")
+        if self.store._optional(target) is not None:
+            raise ValueError("preference journal already published")
+        if len(self.abandoned()) >= MAX_RECORDS:
+            raise ValueError("abandoned preference journal capacity")
+        split = max(1,len(raw)//2)
+        with stage.open("xb") as stream:
+            if stream.write(raw[:split]) != split:
+                raise OSError("short preference journal write")
+            stream.flush()
+            self.store._journal_checkpoint("journal:partial:"+phase)
+            if stream.write(raw[split:]) != len(raw)-split:
+                raise OSError("short preference journal write")
+            stream.flush()
+            os.fsync(stream.fileno())
+        if self.store._read(stage) != raw:
+            raise ValueError("preference journal stage changed")
+        self.store._journal_checkpoint("journal:staged:"+phase)
+        if self.store._read(stage) != raw or self.store._optional(target) is not None:
+            raise ValueError("preference journal stage changed")
+        os.replace(stage,target)
+        self.store._journal_checkpoint("journal:published:"+phase)
+        if self.store._read(target) != raw or self.scan()[0][-1][-1] != row:
             raise ValueError("preference journal readback mismatch")
         return row
 
