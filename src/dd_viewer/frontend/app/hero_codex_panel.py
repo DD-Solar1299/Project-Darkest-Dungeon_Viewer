@@ -1,6 +1,7 @@
 """P02 static read-only Codex; no filesystem, parser, generated lore or edit actions."""
 from dd_viewer.frontend.ui_language import relabel_choice
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,QLineEdit,QPlainTextEdit,QTabWidget,QListWidget,QListWidgetItem,QStackedWidget
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R,SOURCE_TYPES
@@ -30,7 +31,6 @@ class HeroCodexPanel(QWidget):
         self.stale=True
         self.message=""
         layout=QVBoxLayout(self)
-        row=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
@@ -40,12 +40,13 @@ class HeroCodexPanel(QWidget):
         self.next=QPushButton()
         self.choices=QComboBox()
         self.select=QPushButton()
-        for w in (self.search,self.source,self.load,self.next,self.choices,self.select):row.addWidget(w)
-        layout.addLayout(row)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.choices,self.select)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.tabs=QTabWidget()
         self.overview=QPlainTextEdit()
         self.overview.setReadOnly(True)
@@ -312,6 +313,7 @@ class HeroCodexPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.load.setEnabled(ready)
         self.next.setEnabled(ready and not self.picker_stale and self.page is not None and self.page.next_cursor is not None)
