@@ -9269,7 +9269,7 @@
       "status": "LINKED",
       "source_line": 142,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 224,
       "primary": "A06",
@@ -9283,14 +9283,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-01 | 영웅 선택 | 기본·모드 영웅 선택 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 428,
+              "symbol": "load_choices"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 442,
+              "symbol": "open_exact"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Exact hero picker; full real base/mod corpus and UI acceptance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-02",
       "status": "LINKED",
       "source_line": 143,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 225,
       "primary": "A04",
@@ -9304,14 +9349,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-02 | 전체 탐색 | 등록된 데이터 소스에서 스킨 탐색 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 452,
+              "symbol": "scan_current"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 511,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "All authorized registered source inventory or explicit source filter; complete real corpus and effective files pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-03",
       "status": "LINKED",
       "source_line": 144,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 226,
       "primary": "A04",
@@ -9325,14 +9427,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-03 | 개별 탐색 | 특정 데이터 소스 또는 모드 탐색 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 452,
+              "symbol": "scan_current"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 511,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "All authorized registered source inventory or explicit source filter; complete real corpus and effective files pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-04",
       "status": "LINKED",
       "source_line": 145,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 227,
       "primary": "A12",
@@ -9346,14 +9505,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-04 | 스킨 식별 | 영웅 ID, 스킨 폴더, 원본 팔레트 식별 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Exact source/target/path candidate UUID; distinct same-slot candidates, observed naming convention not engine proof.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-05",
       "status": "LINKED",
       "source_line": 146,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 228,
       "primary": "A12",
@@ -9367,14 +9565,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-05 | 리소스 식별 | 스킨 관련 이미지·Spine·FX 파일 연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 14,
+              "symbol": "role"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Inventory roles and shared observations; complete native dependency binding unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-06",
       "status": "LINKED",
       "source_line": 147,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 229,
       "primary": "A12",
@@ -9388,14 +9637,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-06 | 출처 식별 | 원본 모드 및 파일 경로 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 626,
+              "symbol": "show_candidate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Exact source UUID, registered mod ID, relative paths and fingerprints; actual mod metadata/title completeness pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-07",
       "status": "LINKED",
       "source_line": 148,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 230,
       "primary": "A04",
@@ -9409,14 +9709,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-07 | 목록 갱신 | 재탐색을 통한 변경사항 반영 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 452,
+              "symbol": "scan_current"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 55,
+              "symbol": "accept"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Explicit refresh in Data Files followed by new committed scan; no implicit native rescan; stale result rejected.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-08",
       "status": "LINKED",
       "source_line": 149,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 231,
       "primary": "A06",
@@ -9430,14 +9781,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-08 | 기본 스킨 | 영웅 뷰어와 동일한 기본 스킨 규칙 적용 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Viewer parity of sorted observed roster default; actual engine default not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-09",
       "status": "LINKED",
       "source_line": 150,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 232,
       "primary": "P02",
@@ -9451,14 +9841,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-09 | 탐색 상태 | 진행 상태, 발견 수, 오류 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 511,
+              "symbol": "present"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 584,
+              "symbol": "update_counts"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Coverage/candidates/source diagnostics and loading state; actual progress and large corpus performance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-01-10",
       "status": "LINKED",
       "source_line": 151,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 233,
       "primary": "A06",
@@ -9472,14 +9913,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-01-10 | 중복 후보 | 동일 팔레트라도 출처별 개별 후보 유지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Exact source/target/path candidate UUID; distinct same-slot candidates, observed naming convention not engine proof.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-01",
       "status": "LINKED",
       "source_line": 152,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 234,
       "primary": "A12",
@@ -9493,14 +9973,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-01 | Portrait | 선택한 스킨의 실제 초상화 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1070,
+              "symbol": "load_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Exact roster PNG bytes and Qt pixmap tested; real asset visual acceptance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-02",
       "status": "LINKED",
       "source_line": 153,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 235,
       "primary": "A12",
@@ -9514,14 +10051,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-02 | 기본 이미지 | 실제 스킨의 기본 이미지 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Raw PNG/portrait only; actual default standing image or assembled image role not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-03",
       "status": "LINKED",
       "source_line": 154,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 236,
       "primary": "A12",
@@ -9535,14 +10123,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-03 | 이미지 선택 | 스킨에 존재하는 이미지 목록 및 개별 조회 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1070,
+              "symbol": "load_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Candidate-local PNG/Atlas/Skeleton picker and selected preview; arbitrary path rejected.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-04",
       "status": "LINKED",
       "source_line": 155,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 237,
       "primary": "A12",
@@ -9556,14 +10189,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-04 | 원본 Texture | 원본 PNG 및 Atlas 이미지 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Original PNG and Atlas declarations; assembled texture not rendered.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-05",
       "status": "LINKED",
       "source_line": 156,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 238,
       "primary": "A12",
@@ -9577,14 +10261,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-05 | 스킨 변경 | 선택한 스킨에 맞춰 이미지 갱신 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Candidate/file switch clears old pixels and reloads exact asset; no runtime update.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-06",
       "status": "LINKED",
       "source_line": 157,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 239,
       "primary": "A12",
@@ -9598,14 +10327,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-06 | 리소스 정보 | 이미지 출처, 파일명, 경로 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Exact file path, source and SHA-256; real UI acceptance pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-07",
       "status": "LINKED",
       "source_line": 158,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 240,
       "primary": "P03",
@@ -9618,14 +10392,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-07 | Spine 로드 | Spine 2.1.25 / 2.1.27 지원 목표 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "2.1.27 header metadata only; 2.1.25 unsupported, no actual Spine decode/playback.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-08",
       "status": "LINKED",
       "source_line": 159,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 241,
       "primary": "A12",
@@ -9639,14 +10452,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-08 | 리소스 연결 | Skeleton·Atlas·Texture 연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Same-stem local Atlas and exact sibling texture size/bounds; no shared or decoded skeleton binding.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-09",
       "status": "LINKED",
       "source_line": 160,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 242,
       "primary": "A12",
@@ -9660,14 +10518,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-09 | 공용 리소스 | Shared Animation과 스킨별 Texture 연결 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/skin_discovery.py",
+              "line": 20,
+              "symbol": "inspect_skin_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Shared inventory separated; no shared animation/texture connection proven.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-10",
       "status": "LINKED",
       "source_line": 161,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 243,
       "primary": "P03",
@@ -9680,14 +10583,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-10 | 커스텀 Spine | 스킨이 제공하는 별도 Spine 리소스 조회 및 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Candidate-local custom skeleton static inspection only; playback absent.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-11",
       "status": "LINKED",
       "source_line": 162,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 244,
       "primary": "P03",
@@ -9700,14 +10648,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-11 | PNG 전용 스킨 | 연결 가능한 공용 Spine을 사용하여 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "PNG preview only; shared Spine fallback intentionally not performed.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-12",
       "status": "LINKED",
       "source_line": 163,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 245,
       "primary": "A12",
@@ -9721,14 +10714,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-12 | Animation 목록 | 실제 리소스에 존재하는 애니메이션 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual decoded animation list, selected animation playback and runtime skin switching not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-13",
       "status": "LINKED",
       "source_line": 164,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 246,
       "primary": "P03",
@@ -9741,14 +10759,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-13 | Animation 선택 | 선택한 애니메이션 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual decoded animation list, selected animation playback and runtime skin switching not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-14",
       "status": "LINKED",
       "source_line": 165,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 247,
       "primary": "P03",
@@ -9761,14 +10804,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-14 | 스킨 전환 | 변경된 스킨 리소스로 재생 화면 갱신 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual decoded animation list, selected animation playback and runtime skin switching not directly evidenced.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-15",
       "status": "LINKED",
       "source_line": 166,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 248,
       "primary": "A12",
@@ -9782,14 +10850,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-15 | 버전 확인 | Spine 버전 및 지원 여부 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Header version/support diagnosis tested; metadata ready not runtime support.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-16",
       "status": "LINKED",
       "source_line": 167,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 249,
       "primary": "A06",
@@ -9803,14 +10922,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-16 | Action 선택 | 실제 존재하는 Action 목록 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/viewer.py",
+              "line": 161,
+              "symbol": "get_static_hero"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_static_hero_viewer.py",
+              "line": 9,
+              "symbol": "test_static_hero_source_pair_raw_skills_and_stale"
+            }
+          ],
+          "remaining": "Existing static Hero Viewer art/skill projections; Skin Runtime Action/Skill picker not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-17",
       "status": "LINKED",
       "source_line": 168,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 250,
       "primary": "A06",
@@ -9824,14 +10982,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-17 | Skill 선택 | 영웅의 실제 스킬 목록 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/viewer.py",
+              "line": 161,
+              "symbol": "get_static_hero"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_static_hero_viewer.py",
+              "line": 9,
+              "symbol": "test_static_hero_source_pair_raw_skills_and_stale"
+            }
+          ],
+          "remaining": "Existing static Hero Viewer art/skill projections; Skin Runtime Action/Skill picker not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-18",
       "status": "LINKED",
       "source_line": 169,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 251,
       "primary": "P03",
@@ -9844,14 +11041,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-18 | 스킬 모션 | 선택한 스킬에 연결된 애니메이션 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual selected skill motion/FX playback and FX visibility not evidenced; A03 blocked.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-19",
       "status": "LINKED",
       "source_line": 170,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 252,
       "primary": "P03",
@@ -9864,14 +11086,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-19 | FX 재생 | 스킬에 연결된 FX 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual selected skill motion/FX playback and FX visibility not evidenced; A03 blocked.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-20",
       "status": "LINKED",
       "source_line": 171,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 253,
       "primary": "P03",
@@ -9884,14 +11131,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-20 | FX 개별 조회 | 실제 FX 애니메이션 선택 및 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual selected skill motion/FX playback and FX visibility not evidenced; A03 blocked.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-21",
       "status": "LINKED",
       "source_line": 172,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 254,
       "primary": "P03",
@@ -9904,14 +11176,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-21 | FX 표시 전환 | FX 표시·숨김 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual selected skill motion/FX playback and FX visibility not evidenced; A03 blocked.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-22",
       "status": "LINKED",
       "source_line": 173,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 255,
       "primary": "P03",
@@ -9924,14 +11221,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-22 | 커스텀 FX | 스킨 모드가 제공하는 FX 미리보기 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "FX_SKEL/FX_PNG candidate-local static inspection only; actual custom FX rendering absent.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-23",
       "status": "LINKED",
       "source_line": 174,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 256,
       "primary": "A12",
@@ -9945,14 +11293,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-23 | FX 연결 정보 | FX 출처, 연결 대상, 누락 정보 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_fx_panel.py",
+              "line": 143,
+              "symbol": "show_details"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "FX source/diagnostic display; Skill/Action linkage explicitly UNVERIFIED.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-24",
       "status": "LINKED",
       "source_line": 175,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 257,
       "primary": "P03",
@@ -9965,14 +11358,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-24 | 자세 전환 | 실제 데이터에 정의된 자세 및 변신 동작 반영 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual mode transition/transform or sustained FX execution not established.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-25",
       "status": "LINKED",
       "source_line": 176,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 258,
       "primary": "P03",
@@ -9985,14 +11403,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-25 | 지속 FX | 실제 리소스에 존재하는 지속형 FX 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Actual mode transition/transform or sustained FX execution not established.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-26",
       "status": "LINKED",
       "source_line": 177,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 259,
       "primary": "P03",
@@ -10005,14 +11448,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-26 | Play | 애니메이션 재생 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-27",
       "status": "LINKED",
       "source_line": 178,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 260,
       "primary": "P03",
@@ -10025,14 +11493,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-27 | Pause | 현재 위치에서 일시 정지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-28",
       "status": "LINKED",
       "source_line": 179,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 261,
       "primary": "P03",
@@ -10045,14 +11538,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-28 | Stop | 재생 정지 및 시작 위치 복귀 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-29",
       "status": "LINKED",
       "source_line": 180,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 262,
       "primary": "P03",
@@ -10065,14 +11583,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-29 | Reset | 재생 상태 초기화 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-30",
       "status": "LINKED",
       "source_line": 181,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 263,
       "primary": "P03",
@@ -10085,14 +11628,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-30 | Loop | 반복 재생 설정 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-31",
       "status": "LINKED",
       "source_line": 182,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 264,
       "primary": "P03",
@@ -10105,14 +11673,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-31 | Speed | 재생 속도 조절 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-32",
       "status": "LINKED",
       "source_line": 183,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 265,
       "primary": "P03",
@@ -10125,14 +11718,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-32 | Seek | 타임라인을 통한 재생 위치 이동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-33",
       "status": "LINKED",
       "source_line": 184,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 266,
       "primary": "P03",
@@ -10145,14 +11763,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-33 | Step | 이전·다음 시간 단위 이동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-34",
       "status": "LINKED",
       "source_line": 185,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 267,
       "primary": "P03",
@@ -10165,14 +11808,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-34 | Time | 현재 재생 시간 및 전체 길이 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-35",
       "status": "LINKED",
       "source_line": 186,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 268,
       "primary": "P02",
@@ -10186,14 +11854,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-35 | Zoom | 확대·축소 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-36",
       "status": "LINKED",
       "source_line": 187,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 269,
       "primary": "P02",
@@ -10207,14 +11900,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-36 | Pan | 미리보기 화면 이동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-37",
       "status": "LINKED",
       "source_line": 188,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 270,
       "primary": "P03",
@@ -10227,14 +11945,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-37 | Focus / Fit | 영웅 중심으로 화면 맞춤 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-38",
       "status": "LINKED",
       "source_line": 189,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 271,
       "primary": "P03",
@@ -10247,14 +11990,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-38 | Flip | 좌우 반전 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-39",
       "status": "LINKED",
       "source_line": 190,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 272,
       "primary": "P03",
@@ -10267,14 +12035,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-39 | Bone | 실제 Runtime Bone 표시·숨김 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-40",
       "status": "LINKED",
       "source_line": 191,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 273,
       "primary": "P02",
@@ -10288,14 +12081,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-40 | Background | 미리보기 배경 변경 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-41",
       "status": "LINKED",
       "source_line": 192,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 274,
       "primary": "P02",
@@ -10309,14 +12127,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-41 | View Reset | 확대·이동 등 화면 상태 초기화 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-42",
       "status": "LINKED",
       "source_line": 193,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 275,
       "primary": "P02",
@@ -10330,14 +12173,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-42 | Mouse Control | 마우스를 통한 화면 조작 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-43",
       "status": "LINKED",
       "source_line": 194,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 276,
       "primary": "P02",
@@ -10351,14 +12219,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-43 | Keyboard Control | 키보드 조작 및 Focus 이동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Common Runtime control not directly evidenced in reviewed skin implementation; static PNG/metadata preview does not establish this control. A03/UI acceptance remains.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-44",
       "status": "LINKED",
       "source_line": 195,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 277,
       "primary": "P03",
@@ -10371,14 +12264,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-44 | Candidate Preview | 원본 스킨 후보의 리소스 미리보기 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1070,
+              "symbol": "load_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Exact original candidate preview, membership and stale checks.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-45",
       "status": "LINKED",
       "source_line": 196,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 278,
       "primary": "A16",
@@ -10391,14 +12341,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-45 | Planned Preview | 팔레트·FX 구성에 따라 결정된 예정 리소스 미리보기 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 779,
+              "symbol": "refresh_merge_plan"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_fx_panel.py",
+              "line": 111,
+              "symbol": "refresh_priority"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Planned palette/FX model and output blockers, not actual composed preview.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-46",
       "status": "LINKED",
       "source_line": 197,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 279,
       "primary": "P03",
@@ -10411,14 +12406,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-46 | Preview Source | 현재 재생 중인 리소스 출처 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Original preview source displayed; actual playing resource provenance not yet applicable.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-47",
       "status": "LINKED",
       "source_line": 198,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 280,
       "primary": "P02",
@@ -10432,14 +12472,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-47 | Preview State | 원본·작업 구성 미리보기 구분 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1080,
+              "symbol": "complete_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 779,
+              "symbol": "refresh_merge_plan"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "ORIGINAL_CANDIDATE explicitly distinguished from plan; working composition preview absent.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-48",
       "status": "LINKED",
       "source_line": 199,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 281,
       "primary": "P02",
@@ -10453,14 +12538,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-48 | Selection Link | 스킨 탐색 및 선택 기능과 연동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 626,
+              "symbol": "show_candidate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Highlighted candidate controls exact preview; selection intent independent.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-03-49",
       "status": "LINKED",
       "source_line": 200,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 282,
       "primary": "P03",
@@ -10473,7 +12603,52 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-03-49 | Read Only | 미리보기 과정에서 원본 수정 금지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 104,
+              "symbol": "inspect_skin_spine"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            }
+          ],
+          "remaining": "Exact candidate read and original bytes unchanged in synthetic test; actual OS protection acceptance separate.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-06-01",
@@ -11644,7 +13819,7 @@
       "status": "LINKED",
       "source_line": 258,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 340,
       "primary": "A05",
@@ -11658,14 +13833,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-01 | 검색 | 영웅명, 영웅 ID, 스킨명, 모드명, Workshop ID, 폴더명 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Casefold exact hero names/IDs/folder/source mod ID; actual mod titles and complete Workshop metadata pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-02",
       "status": "LINKED",
       "source_line": 259,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 341,
       "primary": "A05",
@@ -11679,14 +13899,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-02 | 정렬 | 이름, 영웅, 출처, 원본 슬롯, 호환성 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "All five sort key definitions; slot order/reverse tested, other sort modes not individually asserted.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-03",
       "status": "LINKED",
       "source_line": 260,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 342,
       "primary": "A05",
@@ -11700,14 +13965,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-03 | 영웅 필터 | 전체·특정 영웅 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 428,
+              "symbol": "load_choices"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 442,
+              "symbol": "open_exact"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Hero picker selects one exact hero; all-hero candidate aggregate not evidenced.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-04",
       "status": "LINKED",
       "source_line": 261,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 343,
       "primary": "A05",
@@ -11721,14 +14031,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-04 | 출처 필터 | 데이터 소스 및 모드 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 547,
+              "symbol": "list_filters"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Source type and UUID filters; actual complete real source metadata pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-05",
       "status": "LINKED",
       "source_line": 262,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 344,
       "primary": "A05",
@@ -11742,14 +14103,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-05 | 호환성 필터 | 호환성 분류별 조회 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Filter accepts classifications; SAFE empty tested, native class truth not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-06",
       "status": "LINKED",
       "source_line": 263,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 345,
       "primary": "P02",
@@ -11762,14 +14168,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-06 | 선택 필터 | 전체·선택·미선택 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Selected/unselected filter and current visible results.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-07",
       "status": "LINKED",
       "source_line": 264,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 346,
       "primary": "A05",
@@ -11783,14 +14234,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-07 | 오류 필터 | 정상·경고·오류·미확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 16,
+              "symbol": "issue_status"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Inventory WARNING/UNKNOWN only, actual OK/ERROR classification not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-08",
       "status": "LINKED",
       "source_line": 265,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 347,
       "primary": "P02",
@@ -11803,14 +14305,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-08 | 조건 초기화 | 검색·필터 초기화 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 616,
+              "symbol": "reset_list_filters"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Reset restores visible results without clearing selected IDs.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-09",
       "status": "LINKED",
       "source_line": 266,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 348,
       "primary": "P02",
@@ -11823,14 +14364,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-09 | 결과 수 | 전체·검색 결과·선택 수 표시 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 584,
+              "symbol": "update_counts"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Count computation present; all four displayed numerical count assertions not independently located.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-10",
       "status": "LINKED",
       "source_line": 267,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 349,
       "primary": "P02",
@@ -11843,14 +14423,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-10 | 개별 선택 | 스킨 병합 대상 포함·제외 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 77,
+              "symbol": "set_selected"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 595,
+              "symbol": "check_changed"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Independent single/multiple candidate intent; not permission to merge.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-11",
       "status": "LINKED",
       "source_line": 268,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 350,
       "primary": "P02",
@@ -11863,14 +14488,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-11 | 다중 선택 | 복수 스킨 선택 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 77,
+              "symbol": "set_selected"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 595,
+              "symbol": "check_changed"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Independent single/multiple candidate intent; not permission to merge.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-12",
       "status": "LINKED",
       "source_line": 269,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 351,
       "primary": "P02",
@@ -11883,14 +14553,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-12 | 일괄 선택 | 현재 검색·필터 결과 전체 선택 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 603,
+              "symbol": "bulk"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 77,
+              "symbol": "set_selected"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Select visible filtered result snapshot; selection filter can change afterward.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-13",
       "status": "LINKED",
       "source_line": 270,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 352,
       "primary": "P02",
@@ -11903,14 +14618,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-13 | 선택 해제 | 개별·일괄 선택 해제 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 603,
+              "symbol": "bulk"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 610,
+              "symbol": "clear_selected"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            }
+          ],
+          "remaining": "Visible deselection and clear state; exact full UI clear assertion pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-14",
       "status": "LINKED",
       "source_line": 271,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 353,
       "primary": "P02",
@@ -11923,14 +14689,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-14 | 선택 유지 | 검색·필터·정렬 변경 시 선택 상태 유지 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 55,
+              "symbol": "accept"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 555,
+              "symbol": "render_candidates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Same revision selection persists across sort/filter/scope; changed candidates removed, no auto-rebind.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-15",
       "status": "LINKED",
       "source_line": 272,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 354,
       "primary": "A06",
@@ -11943,14 +14766,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-15 | 상세 정보 | 선택한 스킨의 정보 및 리소스 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 626,
+              "symbol": "show_candidate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Read-only details and observed source/hash/compatibility diagnostics; native facts pending.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-16",
       "status": "LINKED",
       "source_line": 273,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 355,
       "primary": "P02",
@@ -11964,14 +14826,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-16 | 경로 열기 | 원본 스킨 폴더 위치 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-05/07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "Original folder opening via OS/file explorer not directly evidenced in inspected Main.",
+          "assessment": "NO_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-11-17",
       "status": "LINKED",
       "source_line": 274,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c816b8767deef19534586)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 356,
       "primary": "P03",
@@ -11984,7 +14871,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T05",
+        "slice": "skin_discovery_preview_selection",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c816b8767deef19534586",
+            "title": "REQ-HERO-SKIN-001 — 영웅 스킨 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| HS-11-17 | 미리보기 연동 | 선택한 스킨을 공통 Runtime에 전달 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-07",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1050,
+              "symbol": "reset_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/hero_skin_panel.py",
+              "line": 1070,
+              "symbol": "load_preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/resources/hero_images.py",
+              "line": 78,
+              "symbol": "preview_skin_asset"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_discovery.py",
+              "line": 16,
+              "symbol": "test_skin_discovery_exact_source_candidates_and_refresh"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_skin_panel.py",
+              "line": 10,
+              "symbol": "test_skin_menu_actual_qt_worker"
+            }
+          ],
+          "remaining": "Static exact candidate preview only; common animation Runtime remains blocked A03.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "HS-12-01",
@@ -37322,5 +40266,32 @@
     "source_exact_table_rows": 57,
     "ac_exact_rows": 57,
     "limitations": "Individual approval revision and actual game/UI/Save/Spine/formula acceptance not verified. Evidence source inspection only. HS270 and HSET/SET41 separate pending slices. No code or gate changes."
+  },
+  "audit_t05_skin_discovery_20261211": {
+    "scope": "76 HS-01/03/11 active T05 rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 35,
+      "RELATED_ONLY": 13,
+      "NO_DIRECT_EVIDENCE": 28
+    },
+    "groups": {
+      "HS-01": {
+        "PARTIAL_DIRECT_EVIDENCE": 10
+      },
+      "HS-03": {
+        "PARTIAL_DIRECT_EVIDENCE": 12,
+        "RELATED_ONLY": 10,
+        "NO_DIRECT_EVIDENCE": 27
+      },
+      "HS-11": {
+        "PARTIAL_DIRECT_EVIDENCE": 13,
+        "RELATED_ONLY": 3,
+        "NO_DIRECT_EVIDENCE": 1
+      }
+    },
+    "source_exact_table_rows": 76,
+    "ac_exact_rows": 76,
+    "limitations": "Existing tests inspected, not executed. No direct evidence is not a proof of absence. Actual runtime A03, game resource semantics, native effective scope and UI acceptance remain blocked/unverified. Individual approval Revision not confirmed. No product or gate changes."
   }
 }
