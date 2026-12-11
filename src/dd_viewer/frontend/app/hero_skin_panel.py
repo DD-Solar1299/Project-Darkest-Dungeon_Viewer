@@ -1,6 +1,7 @@
 """P02 read-only skin candidate list. Committed inventory only; no renderer or plan mutation."""
 from dd_viewer.frontend.ui_language import relabel_choice
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QListWidget,QListWidgetItem,QPlainTextEdit,QSplitter,QTabWidget,QCheckBox)
@@ -73,7 +74,6 @@ class HeroSkinPanel(QWidget):
         self.heading.setTextFormat(Qt.TextFormat.PlainText)
         self.heading.setWordWrap(True)
         layout.addWidget(self.heading)
-        picker=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.hero_source=QComboBox()
@@ -83,8 +83,7 @@ class HeroSkinPanel(QWidget):
         self.next=QPushButton()
         self.heroes=QComboBox()
         self.select=QPushButton()
-        for w in (self.search,self.hero_source,self.load,self.next,self.heroes,self.select):picker.addWidget(w)
-        layout.addLayout(picker)
+        add_exact_picker_rows(layout,self.search,self.hero_source,self.load,self.next,self.heroes,self.select)
         self.hero_label=QLabel()
         self.hero_label.setTextFormat(Qt.TextFormat.PlainText)
         self.hero_label.setWordWrap(True)
@@ -101,6 +100,8 @@ class HeroSkinPanel(QWidget):
         self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.source_status=QPlainTextEdit()
         self.source_status.setReadOnly(True)
         self.source_status.setMaximumHeight(120)
@@ -1412,6 +1413,7 @@ class HeroSkinPanel(QWidget):
         self.report_text(self.config_info,lines)
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         present_status_badge(self.status,self.status.text(),state=DataState.LOADING if self.task_id is not None else None)
         ready=self.active and self.task_id is None and self.bridge.accepting
         for widget in (self.search,self.hero_source,self.heroes,self.load):widget.setEnabled(ready)
