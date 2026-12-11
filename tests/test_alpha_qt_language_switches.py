@@ -365,3 +365,58 @@ def test_alpha_direct_stat_inline_validation_uses_existing_contract():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_action_roles_confirmed_toggle_and_partial_empty_state():
+    from types import SimpleNamespace
+    from PySide6.QtWidgets import QPushButton
+    from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.frontend.components.primitives import present_toggle
+    from dd_viewer.frontend.components.theme import stylesheet
+    from dd_viewer.shared.contracts.result import ResultStatus
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        prefs=window.preference_panel
+        assert prefs.apply_button.property("actionRole")=="primary"
+        assert prefs.cancel_button.property("actionRole")=="secondary"
+        assert window.read_panel.register.property("actionRole")=="primary"
+        assert window.read_panel.preview.property("actionRole")=="secondary"
+        assert not prefs.apply_button.isEnabled()
+        for theme in ("dark","light","system"):
+            css=stylesheet(theme)
+            assert 'QPushButton[actionRole="primary"]:enabled' in css
+            assert 'QPushButton[intentSelected="true"]:enabled' in css
+        toggle=QPushButton("☆")
+        present_toggle(toggle,False,"Add record favorite")
+        toggle.click()
+        assert not toggle.property("intentSelected")
+        present_toggle(toggle,True,"Remove record favorite")
+        toggle.click()
+        assert toggle.property("intentSelected")
+        assert toggle.accessibleName()=="Remove record favorite"
+        panel=window.hero_list_panel
+        panel.page=SimpleNamespace(items=(),total=0,index_revision=1,next_cursor=None)
+        panel.stale=False
+        for language,_ in UI_LANGUAGE_OPTIONS:
+            window.lang.setCurrentIndex(window.lang.findData(language))
+            app.processEvents()
+            panel._page_status=ResultStatus.PARTIAL
+            panel.render()
+            empty=ui_text(language,"label.no_matching_file_candidates")
+            assert ui_text(language,"display.state.partial") in panel.note.text()
+            assert empty not in panel.note.text()
+            panel._page_status=ResultStatus.OK
+            panel.render()
+            assert empty in panel.note.text()
+        panel.stale=True
+        panel.render()
+        assert empty not in panel.note.text()
+        panel.page=None
+    finally:
+        window.close()
+        assert bridge.shutdown()
