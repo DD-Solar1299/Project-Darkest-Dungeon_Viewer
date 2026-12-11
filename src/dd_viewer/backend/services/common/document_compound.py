@@ -149,9 +149,10 @@ def _hero(parsed, selected):
         key = "resistances" if path.startswith("resistances.") else "stats"
         if key not in selected:
             continue
+        unit_label = label + (" (%)" if unit == "percent" else "")
         row = by_name.get(name)
         if row is None:
-            out.append(_occ(group, label, 1, _MISSING))
+            out.append(_occ(group, unit_label, 1, _MISSING))
             continue
         _, actual_path, values, actual_unit, status = row
         if actual_path != path or actual_unit != unit or type(values) is not tuple:
@@ -159,7 +160,7 @@ def _hero(parsed, selected):
         if status != "RAW_OBSERVED":
             if status not in ("MISSING", "AMBIGUOUS", "INVALID_ARITY", "INVALID_VALUE", "UNVERIFIED_RULE"):
                 raise ValueError("unknown hero observation status")
-            out.append(_occ(group, label, 1, _MISSING if status == "MISSING" else None))
+            out.append(_occ(group, unit_label, 1, _MISSING if status == "MISSING" else None))
             continue
         if arity == 0 or len(values) != arity or any(type(v) is not str for v in values):
             raise ValueError("invalid observed hero stat")
