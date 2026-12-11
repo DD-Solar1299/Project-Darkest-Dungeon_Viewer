@@ -1,6 +1,7 @@
 """I03. Strict input; preserve duplicate fields, raw bytes and lexical values."""
 import hashlib
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 
@@ -8,10 +9,11 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "4"
+PARSER_VERSION = "5"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
+MAX_STRUCTURE_NODES = 250_000
 _HEADER = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]*:")
 _FIELD = re.compile(r"\.[A-Za-z_][A-Za-z0-9_.-]*")
 _TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|[^\s"]+')
@@ -52,6 +54,9 @@ def parse_darkest(text):
         if not header or (header.end() < len(line) and not line[header.end()].isspace()):
             errors.append(f"line {number}: unsupported header")
             continue
+        count += 1  # headers also consume the bounded parse budget
+        if count > MAX_TOKENS:
+            raise ValueError("token limit")
         pos = header.end()
         fields = []
         current = None
@@ -104,7 +109,12 @@ def parse_darkest(text):
     return tuple(nodes), tuple(errors)
 
 
-def _depth(value, level=0):
+def _depth(value, level=0, budget=None):
+    if budget is None:
+        budget = [MAX_STRUCTURE_NODES]
+    budget[0] -= 1
+    if budget[0] < 0:
+        raise ValueError("structure node limit")
     if level > MAX_DEPTH:
         raise ValueError("structure depth limit")
     if isinstance(value, str):
@@ -113,10 +123,10 @@ def _depth(value, level=0):
     elif isinstance(value, JsonObject):
         for key, child in value.pairs:
             key.encode("utf-8", errors="strict")
-            _depth(child, level + 1)
+            _depth(child, level + 1, budget)
     elif isinstance(value, (list, tuple)):
         for item in value:
-            _depth(item, level + 1)
+            _depth(item, level + 1, budget)
 
 
 def parse_json(text):
@@ -125,7 +135,12 @@ def parse_json(text):
         return JsonObject(tuple((k, v) for k, v in rows))
     def reject(_):
         raise ValueError("nonstandard JSON numeric constant")
-    data = json.loads(text, object_pairs_hook=pairs, parse_constant=reject)
+    def finite_float(raw):
+        value = float(raw)
+        if not math.isfinite(value):
+            raise ValueError("nonfinite JSON exponent")
+        return value
+    data = json.loads(text, object_pairs_hook=pairs, parse_constant=reject, parse_float=finite_float)
     _depth(data)
     return data
 
@@ -134,7 +149,11 @@ def parse_xml(text):
     if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.IGNORECASE):
         raise ValueError("DTD/entities disabled")
     root = ET.fromstring(text)
+    budget = [MAX_STRUCTURE_NODES]
     def convert(node, level=0):
+        budget[0] -= 1
+        if budget[0] < 0:
+            raise ValueError("XML node limit")
         if level > MAX_DEPTH:
             raise ValueError("XML depth limit")
         return {"tag": node.tag, "attributes": dict(node.attrib), "text": node.text,
