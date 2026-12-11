@@ -1,7 +1,7 @@
 """I08 isolated disk protocol candidate, NOT a production storage adapter.
 
 Only a newly allocated private temporary directory, one workspace, sequential
-single-process writer. No caller path, original-file writes, runtime wiring,
+fixture processes under a trusted parent. No product path, original-file writes, runtime wiring,
 native handle protection, cross-process lease, directory flush/power-loss
 guarantee or actual approval. Faults leave evidence for read-only inspection.
 """
@@ -9,7 +9,7 @@ import os
 import stat
 from dataclasses import replace
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from threading import Lock
 from uuid import uuid4
 
@@ -30,8 +30,8 @@ class IsolatedDiskStaging:
     """Synthetic protocol harness. No production path/authority input.
 
     A fresh object allocates its own temp directory. Inspection rereads disk,
-    never a cached pointer or receipt. Tests may simulate interruption inside
-    this lifetime; an actual restart locator and durable lease remain separate.
+    never a cached pointer or receipt. A trusted parent can hand the scratch
+    identity to sequential child fixtures; no product restart locator or lease.
     """
 
     def __init__(self):
@@ -41,6 +41,31 @@ class IsolatedDiskStaging:
         self._identity = (st.st_dev, st.st_ino)
         self._lock = Lock()
         self._closed = False
+
+    def _fixture_locator(self):
+        self._guard()
+        return self._root, self._identity
+
+    @classmethod
+    def _attach_fixture(cls, locator):
+        """Private test handoff only; caller must ensure prior process exited.
+
+        Not a security boundary or an authorization mechanism. No user path
+        or runtime caller is accepted by the product. The parent owns cleanup.
+        """
+        root, identity = locator
+        if (not isinstance(root, Path) or not root.is_absolute()
+                or not root.name.startswith("dd-i08-isolated-")
+                or root.parent.resolve() != Path(gettempdir()).resolve()
+                or type(identity) is not tuple or len(identity) != 2):
+            raise ValueError("invalid scratch fixture locator")
+        result = cls.__new__(cls)
+        result._temporary = None
+        result._root, result._identity = root, identity
+        result._lock = Lock()
+        result._closed = False
+        result._guard()
+        return result
 
     def __enter__(self):
         return self
@@ -52,7 +77,8 @@ class IsolatedDiskStaging:
         with self._lock:
             if not self._closed:
                 self._closed = True
-                self._temporary.cleanup()
+                if self._temporary is not None:
+                    self._temporary.cleanup()
 
     def _guard(self):
         if self._closed:
@@ -251,37 +277,111 @@ class IsolatedDiskStaging:
         finally:
             self._lock.release()
 
-    def inspect(self, tx):
-        """Read-only evidence classification for most recent attempted tx.
+    def _observe_recovery(self, tx):
+        journal = self._read(self._path("journal", tx), JournalEntry)
+        if journal.plan.transaction_id != tx:
+            raise ValueError("journal identity mismatch")
+        pointer = self._optional(self._path("current"), CurrentPointer)
+        snapshot = (None if pointer is None else
+                    self._read(self._path("snapshot", pointer.transaction_id),
+                               WorkspaceSnapshot))
+        previous = (self._read(self._path("journal", pointer.transaction_id), JournalEntry)
+                    if pointer is not None and pointer == journal.plan.previous else None)
+        receipt = self._optional(self._path("receipt", tx), CommitReceipt)
+        return journal, pointer, snapshot, previous, receipt
 
-        A missing/corrupt/unknown observation never becomes a new empty store.
-        Precommit failure before any journal publication is not reconstructible
-        by transaction ID alone and returns RECOVERY_REQUIRED conservatively.
-        No receipt reconstruction, replay, deletion or automatic repair.
-        """
+    def _inspect_observation(self, observation):
+        journal, pointer, snapshot, previous, receipt = observation
+        state = inspect_restart(journal, pointer, snapshot, previous_journal=previous)
+        if receipt is not None and (
+                receipt.plan != journal.plan or receipt.state != journal.state
+                or receipt.committed != (None if state is S.ABORTED else pointer)
+                or receipt.reason != journal.reason
+                or state not in (*_CONFIRMED, S.ABORTED)):
+            return S.RECOVERY_REQUIRED
+        return state
+
+    def inspect(self, tx):
+        """Read-only evidence classification for most recent attempted tx."""
         require_uuid(tx, "transaction")
         if not self._lock.acquire(blocking=False):
             raise RuntimeError("scratch writer busy")
         try:
             try:
-                journal = self._read(self._path("journal", tx), JournalEntry)
-                if journal.plan.transaction_id != tx:
-                    return S.RECOVERY_REQUIRED
-                pointer = self._optional(self._path("current"), CurrentPointer)
-                snapshot = (None if pointer is None else
-                            self._read(self._path("snapshot", pointer.transaction_id),
-                                       WorkspaceSnapshot))
-                previous = (self._read(self._path("journal", pointer.transaction_id), JournalEntry)
-                            if pointer is not None and pointer == journal.plan.previous else None)
-                state = inspect_restart(journal, pointer, snapshot, previous_journal=previous)
-                receipt = self._optional(self._path("receipt", tx), CommitReceipt)
-                if receipt is not None and (
-                    receipt.plan != journal.plan or receipt.state != journal.state
-                    or receipt.committed != pointer or receipt.reason != journal.reason
-                    or state not in _CONFIRMED):
-                    return S.RECOVERY_REQUIRED
-                return state
+                return self._inspect_observation(self._observe_recovery(tx))
             except (OSError, ValueError, TypeError, RuntimeError):
                 return S.RECOVERY_REQUIRED
+        finally:
+            self._lock.release()
+
+    def reconcile_fixture(self, tx, *, confirm, checkpoint=lambda _: None):
+        """Explicit, bounded scratch recovery; never switches current pointer.
+
+        A prior-pointer abort is finalized only with exact prior confirmation.
+        An already-published proposed pointer can be confirmed only with the
+        validated PROMOTED journal and matching snapshot, or a confirmed journal.
+        An absent receipt is reconstructed; inconsistent records are preserved
+        and blocked. Unpublished temporary files require separate adjudication.
+        This is not product authority, automatic recovery or a durable OS lease.
+        """
+        require_uuid(tx, "transaction")
+        if not callable(confirm) or not callable(checkpoint):
+            raise TypeError("trusted fixture callbacks required")
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("scratch writer busy")
+        try:
+            if any(self._root.glob("write-*.tmp")):
+                raise ValueError("unresolved temporary record")
+            observation = self._observe_recovery(tx)
+            journal, pointer, snapshot, previous, receipt = observation
+            state = self._inspect_observation(observation)
+            if receipt is not None:
+                if state not in (*_CONFIRMED, S.ABORTED):
+                    raise ValueError("receipt not confirmed")
+                if confirm(observation) is not True or self._observe_recovery(tx) != observation:
+                    raise PermissionError("recovery confirmation changed")
+                return receipt
+
+            if state is S.ABORTED:
+                if previous is not None:
+                    prior_receipt = self._read(self._path("receipt", pointer.transaction_id), CommitReceipt)
+                    if (not prior_receipt.saved or prior_receipt.plan != previous.plan
+                            or prior_receipt.state != previous.state
+                            or prior_receipt.reason != previous.reason
+                            or prior_receipt.committed != pointer):
+                        raise ValueError("previous receipt not confirmed")
+                target = replace(journal, state=S.ABORTED,
+                                 reason=journal.reason if journal.state is S.ABORTED else "reconciled_precommit_abort")
+                committed = None
+            elif (state in _CONFIRMED or (
+                    journal.state is S.PROMOTED and journal.validation_report_id is not None
+                    and pointer == journal.plan.proposed and snapshot is not None
+                    and snapshot.ref == pointer.ref
+                    and snapshot.transaction_id == pointer.transaction_id
+                    and snapshot.fingerprint == pointer.manifest_fingerprint)):
+                # A matching PROMOTED record proves only the fixture protocol
+                # reached staging and pointer publication, not product safety.
+                target = (journal if journal.state in (S.INDEX_PENDING, S.COMPLETED)
+                          else replace(journal, state=S.INDEX_PENDING, reason="reconciled_index_pending"))
+                committed = pointer
+            else:
+                raise ValueError("recovery evidence insufficient")
+            if confirm(observation) is not True:
+                raise PermissionError("explicit recovery confirmation required")
+            if (self._observe_recovery(tx) != observation
+                    or any(self._root.glob("write-*.tmp"))):
+                raise ValueError("recovery evidence changed")
+            # Prior evidence, snapshot, current pointer are never changed here.
+            if target != journal:
+                self._replace(self._path("journal", tx), target, "reconcile_journal",
+                              checkpoint, expected=journal)
+            expected = (target, pointer, snapshot, previous, None)
+            if self._observe_recovery(tx) != expected:
+                raise ValueError("recovery readback changed")
+            result = CommitReceipt(target.plan, target.state, committed, target.reason)
+            self._replace(self._path("receipt", tx), result, "reconcile_receipt", checkpoint)
+            if self._observe_recovery(tx) != (target, pointer, snapshot, previous, result):
+                raise ValueError("recovery receipt readback changed")
+            return result
         finally:
             self._lock.release()
