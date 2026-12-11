@@ -489,3 +489,45 @@ def test_alpha_segment_status_and_responsive_boundaries():
         segment.close()
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_exact_progress_and_specialist_picker_rows():
+    from uuid import uuid4
+    from types import SimpleNamespace
+    from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.frontend.components.state import TaskProgress
+    from dd_viewer.shared.contracts.task import TaskState
+    from PySide6.QtWidgets import QHeaderView
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.viewer","hero.build","hero.codex","hero.skin","hero.settings"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    try:
+        progress=TaskProgress()
+        operation=uuid4()
+        task=SimpleNamespace(operation_id=operation,state=TaskState.RUNNING)
+        progress.present_owned(task,operation)
+        assert (progress.minimum(),progress.maximum())==(0,0)
+        assert not progress.isHidden()
+        progress.present_owned(task,uuid4())
+        assert progress.isHidden()
+        progress.present_owned(None,operation)
+        assert progress.isHidden()
+        window.show()
+        for route,panel,choices in (("hero.viewer",window.hero_viewer_panel,window.hero_viewer_panel.choices),("hero.build",window.hero_build_panel,window.hero_build_panel.heroes),("hero.codex",window.hero_codex_panel,window.hero_codex_panel.choices),("hero.skin",window.hero_skin_panel,window.hero_skin_panel.heroes),("hero.settings",window.hero_comic_settings_panel,window.hero_comic_settings_panel.heroes)):
+            assert window.open_route(route).supported
+            choices.addItem("Exact identity "+("long name "*40),"synthetic-choice")
+            choices.setCurrentIndex(choices.count()-1)
+            for width,height in ((1280,800),(800,600)):
+                window.resize(width,height)
+                app.processEvents()
+                assert panel.search.geometry().top()<choices.geometry().top()
+                assert choices.currentData()=="synthetic-choice"
+                assert panel.task_progress.isHidden()
+                assert not window.grab().isNull()
+        assert window.hero_build_panel.compare_table.horizontalHeader().sectionResizeMode(0)==QHeaderView.ResizeMode.Interactive
+    finally:
+        window.close()
+        assert bridge.shutdown()
