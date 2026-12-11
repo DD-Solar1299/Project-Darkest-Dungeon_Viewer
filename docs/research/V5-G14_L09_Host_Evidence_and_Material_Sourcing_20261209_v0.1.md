@@ -42,3 +42,28 @@ GAP-02 실제 DDModLoader 패키지 여전히 BLOCKED\_INPUT, GAP-04 설정 미�
 | 공개 출처 | [Steam Workshop 3837597206](https://steamcommunity.com/sharedfiles/filedetails/?id=3837597206), 제작자 설명의 GitHub 저장소 동일. 조회 페이지 삭제 안내 표시. |
 
 기존 0.26fix3 표본과 구별. GAP-02는 설치 패키지 확보 및 공식 release 지문 일치까지 부분 해소(PACKAGE\_IDENTIFIED), 내부 DLL 추출/해시/ABI/설치 흐름/실제 로더 공존은 미확인. 현재 환경에 Inno Setup 전용 추출 도구가 없어 설치 파일 내부 미추출. 설치 프로그램 실행·설치·빌드·패치·사용자 파일 변경 없음. 공개 0.24 배포본과 파일 일치는 확인했으나 안전성/라이선스 전체/실제 호환성 및 HeroSkinViewer가 0.24를 요구하는지 미검증. TownRules 설정 및 TV17 자료를 대체하는 파일은 아님. GAP-04/08, RIGHTS 및 G14/D06/D18 OPEN, 실제 TV NOT\_RUN 유지. 다음 정적 작업은 설치 패키지 내부 로더 파일을 확보하고 기존 0.26 및 Shared Loader와 구분해 분석하는 것. 원본 바이너리/개인 경로는 Notion/GitHub에 복제하지 않음.
+
+### G14-L09 후속 — 0.24 고정 소스 및 로딩 경로 대조 (2026-12-11 KST)
+
+사용자 요청에 따라 프로젝트 가이드, WORK-AREA-001 W39/W40 및 DA-06 A/공용 원본·산출물 선택 조회, G14 최신 기록과 기존 호환성 연구를 선별 조회. 원본 재요청/중복 저장 금지. L09의 0.24 패키지 지문을 현재 첨부로 재현: [3837597206.zip](http://3837597206.zip) 2423047 B SHA256 79898d4a8b45d986b75d88fea100010c4cad8f7f92a856c4b094ae11638ade5f, CRC 정상, 파일6/폴더1. installer 2813228 B SHA256 f6187e628196a1bbc96397777aa94750f5d171581ca5f00dddef4e99544401bb, PE32 i386 GUI 및 Inno Setup 6.7.0. [공식 0.24 release](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/releases/tag/0.24) 기존 size/digest 일치. modfiles.txt의 5개 경로 및 크기와 실제 ZIP 일치(자기 자신 제외); LOC2 4163 B, XML 196 B, icon 170458 B, project.xml 614 B, modfiles.txt 157 B. 설치 EXE 내부 추출 미실시: innoextract/innounp/7z 등 부재, 외부 패키지 저장소 DNS 실패. 설치 프로그램 및 게임 실행, DLL 로딩, 빌드/패치 없음. 0.24 tag는 commit ea788bfb0ad18a24313b595e1247a95beb77d4d8, recursive tree 661 entries, truncated=false; .iss 파일 확인 안 됨. README의 배포 구성은 설명이며 installer 내부 manifest 실측 아님. 실제 포함 DLL의 해시/PE/버전/설치·백업·제거 스크립트와 source-binary 동치 미확인.
+
+TownRules.dll 및 TownRules(1)/(2).dll 세 사본 모두 2178048 B, SHA256 f2754718bcb0f42bc83c15b6a4c4ea054016e0221625992c29bd54e060cb1157. L06 동일 표본, 신규 버전 아님. 새 소스 분석은 기존 다른 버전과 구별. Darkest.exe 19428352 B SHA256 f9d914ca1d7d9ad3ff4f151a46e4853e532ce1f5f109f700b0c1381a3f7e0d12; objdump -p 직접 재조회에서 dbghelp.dll MiniDumpWriteDump 1개와 WINMM.dll timeBeginPeriod/timeEndPeriod/timeGetTime 3개 확인. DA-06의 다른 host(19357184 B)와 혼동 금지.
+
+| 관점 | 0.24 고정 소스 근거 및 관찰 | 경계 |
+| --- | --- | --- |
+| Proxy | loader/proxy.def, loader/xmake.lua, loader/dllmain.cpp 62\~95: dbghelp.dll로 배포, MiniDumpWriteDump 한 함수 시스템 DLL 중계, 실패 FALSE | 첨부 installer 내부 실제 DLL 미추출, Windows별 동작 미검증 |
+| Attach | loader/dllmain.cpp 400\~425: 로그/설정 초기화, early hook 설치 시도, worker 생성, detach 로그 종료, TRUE 반환 | DllMain 성공과 hook/worker/플러그인 성공 구별 |
+| Core | loader/early\_hook.h 63\~145/156\~228: CreateAppSystems 고유 signature/입구 검사, 실패 시 기존 경로 유지; main thread에서 DDCore.dll 및 Boot/After export 호출 | signature를 현재 host에 이번 재계산하지 않음, 실행 안전·완전 복구 미검증 |
+| Boot ABI | common/boot\_abi.h: internal version1, Disabled=-1/Dormant=0/Running=1, gameRoot/binDir/함수 정보 | Native SDK ABI와 별도 |
+| Legacy | loader/dllmain.cpp 337\~395: worker, Sleep(1500), DD Mod Lib 우선 → local mods → Workshop262060 → extra\_mods.cfg | DD1 게임 공식 모드 load order와 동일하지 않음, 폴더 내부 열거 순서 보장 없음 |
+| 설정 | loader/dllmain.cpp 177\~210: cfg path별 1/0, 소문자/구분자 정규화. cfg 없음/미등록 DLL은 true | 후속 b0e1864의 일반 DLL 기본 OFF와 다름. 권한/안전 보장 아님 |
+| 제외 | loader/dllmain.cpp 144\~164: 13개 이름 제외, force 성공 basename 중복 억제, DDCore 및 신 프로토콜은 legacy 경로에서 별도 처리 | winmm.dll/TownRules.dll 제외 목록에 없음. 모든 모드 basename 전역 중복 제거 아님 |
+| 신규 프로토콜 | common/pe\_exports.h 19\~20/127\~163: DDPlugin\_Query와 DDPlugin\_Load 둘 다 PE export 존재 시 분류, read-only mapping; 실패 false로 legacy 흐름 | 잘못된 PE/접근 실패가 안전 거부와 동일하지 않음 |
+| DDCore | core/src/main.cpp 10\~23, core/src/core.cpp 1800\~1962/2031\~2186: 후보 LoadLibraryExW 후 Query, ABI/정보 검사, 의존성 해결, Load; 실패 콜백/hook rollback 경로, crash 후 일부 module 유지 | DllMain은 ABI 검사보다 먼저 실행될 수 있음. arbitrary write 원복/격리 보장 아님 |
+| ABI | core/src/logic/abi.cpp 47\~106: 동일 major, plugin minor\<=core minor, 이름 및 deps 최대64 검사. SDK의 Query/Load/Unload 선언 | ADR0018 P7 전 신구 조합 보장 없음; 해당 배포판 바이너리 ABI 미측정 |
+| UI/config | README 및 GUI 소스 SaveConfig 경로, DDModLoader.cfg, extra\_mods.cfg, log, gui.ini. README의 내장 6개 DLL: buff\_icon/FmodCrashFix/DarkestCrashFix/DeathBlowCapMod/ProtectionCapMod/MinHook.x64 | README 설명에 한정, DDCore/DDLua 포함 여부 및 실제 payload 목록/설치 상태 미확인 |
+| 공존 | host 두 import 확인; Shared Loader는 winmm proxy, DDModLoader는 dbghelp proxy. Hero는 Query/Load 없는 legacy 후보. TownRules/Shared Loader도 legacy scan 후보, TownRulesStart 직접 호출은 이 legacy 흐름에 없음 | actual loader 선택·순서·중복 경로·Hook 충돌/강제 활성 미확인. 동일 폴더 존재≠활성. 설치/실행 권고하지 않음 |
+
+고정 근거: [0.24 tree](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/tree/ea788bfb0ad18a24313b595e1247a95beb77d4d8), loader/dllmain.cpp blob c073ee2a97f9fb638682e5fc8ea6e31ebbd77e50, early\_hook.h 8bfc0f84117bf01df6113cdd831d7195b403c3ec, boot\_abi.h a9a2c06256e0c254289a84ed4e5a3d2a3e73f12e, pe\_exports.h 287a5b42e767550ae3a61f8edeca83a0f9e1784b, discovery.cpp d2ce2097fbd060ad6a36cf372403ad25f8e454d4, core.cpp bae55a66853e00ae707edbfa36b616034b012859, abi.cpp 5e24cee2010574b806156ffb131ddaea0674cf00, README 00d7fcd82388d48b3151006ed5efc816368dbcde, SDK c2bae54951fd6a200b6eb28d997194e2a057d1c7. 후속 비교 [b0e1864 loader/dllmain.cpp](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/blob/b0e186403feb958312b5ba68ea70385a7afb4e3b/loader/dllmain.cpp) blob 2d443aa3e8594745196bde39cf65dba34359b232. 기존 MIT 고지 재사용; 전체 SBOM/각 payload 권리 미확인.
+
+GAP-02 PACKAGE\_IDENTIFIED/SOURCE\_STATIC\_PARTIAL, INNER\_PAYLOAD\_BLOCKED\_TOOL. 0.24의 기본 ON은 해당 태그 소스에서 직접 확인한 버전 차이로 기록. 실제 설치본 내부 동일성 및 호환성 미검증. 기존 G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, 실제 TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18 및 RIGHTS/위험 OPEN 유지. L04 모딩 사례 보존, 제품 선정/설계/코드/기준선 변경 및 새 작업 ID 없음. DA-06 관련 기존 자산 참조와 WORK-AREA 협업 통보만 갱신; 원본 바이너리 외부 재업로드 없음.
