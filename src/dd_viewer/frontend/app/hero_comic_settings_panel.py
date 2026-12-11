@@ -3,6 +3,7 @@
 No native import, external path, rendering, persistent storage, or full editor.
 """
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QLineEdit,QComboBox,
     QPushButton,QPlainTextEdit,QListWidget,QMessageBox,QTabWidget)
@@ -107,7 +108,8 @@ class HeroComicSettingsPanel(QWidget):
 
     def set_status(self,key,**values):
         self._status_spec=(key,values)
-        self.status.setText(self.shell.ui(key).format(**values) if values else self.shell.ui(key))
+        message=self.shell.ui(key).format(**values) if values else self.shell.ui(key)
+        present_status_badge(self.status,message,state=DataState.LOADING if self.task_id is not None else None)
 
     def translate(self):
         self.relation_editor.translate()
@@ -270,6 +272,7 @@ class HeroComicSettingsPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        present_status_badge(self.status,self.status.text(),state=DataState.LOADING if self.task_id is not None else None)
         ready=self.active and self.task_id is None and self.bridge.accepting
         for w in (self.search,self.source,self.heroes,self.load):w.setEnabled(ready)
         self.next.setEnabled(ready and self.page_current and self.page is not None and self.page.next_cursor is not None)
