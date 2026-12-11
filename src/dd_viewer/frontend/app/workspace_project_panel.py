@@ -3,6 +3,8 @@ from PySide6.QtCore import Qt,QTimer
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QLabel,QComboBox,QLineEdit,QPushButton
 from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.components.primitives import ActionButton
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation
 from dd_viewer.shared.contracts.workspace_project import ProjectIntent,ProjectOperation as Op,ProjectEditView,ProjectTarget
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -30,12 +32,14 @@ class WorkspaceProjectPanel(QWidget):
         self.buttons={}
         row=QHBoxLayout()
         for op in Op:
-            b=QPushButton()
+            b=ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
             b.setObjectName("project_"+op.value.lower())
             b.clicked.connect(lambda checked=False,o=op:self.request(o))
             self.buttons[op]=b
             row.addWidget(b)
         layout.addLayout(row)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         layout.addWidget(self.state)
         self.targets.currentIndexChanged.connect(self.update_buttons)
         self.tokens.currentIndexChanged.connect(self.update_buttons)
@@ -53,6 +57,7 @@ class WorkspaceProjectPanel(QWidget):
             Op.UNDO:"common.undo",Op.REDO:"common.redo",Op.VALIDATE:"label.validate_project"}
         for op,b in self.buttons.items():
             b.setText(self.shell.ui(labels[op]))
+            b.setAccessibleName(b.text())
         self.input.setPlaceholderText(self.shell.ui("hint.exact_raw_token_json_strings_include_quotes"))
         self.targets.setAccessibleName(self.shell.ui("hint.project_copied_file"))
         self.tokens.setAccessibleName(self.shell.ui("hint.editable_value_token"))
@@ -113,7 +118,7 @@ class WorkspaceProjectPanel(QWidget):
                 text+=" | "+self.shell.ui("label.partial_token_list")
             if v.proposed is not None:
                 text+="\n"+v.proposed[0]+" → "+v.proposed[1]
-        self.note.setText(text)
+        present_status_badge(self.note,text,state=DataState.STALE if self.stale and v is not None else DataState.PARTIAL if v is not None and v.truncated else None)
         previous_token=self.tokens.currentData()
         self.tokens.blockSignals(True)
         self.tokens.clear()
@@ -133,6 +138,7 @@ class WorkspaceProjectPanel(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         v=self.view
         ready=self.active and self.task_id is None and self.bridge.accepting
         selected=self.targets.currentData()
