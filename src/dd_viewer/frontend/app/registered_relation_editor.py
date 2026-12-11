@@ -69,6 +69,10 @@ class RegisteredRelationEditor(QWidget):
         self.evidence=QPlainTextEdit()
         self.evidence.setPlaceholderText("Evidence / source explanation (max 2048)")
         for w in (self.kind,self.name,self.description,self.evidence):layout.addWidget(w)
+        self.input_note=QLabel()
+        self.input_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.input_note.setWordWrap(True)
+        layout.addWidget(self.input_note)
         row=QHBoxLayout()
         self.new=QPushButton("New")
         self.save=QPushButton("Save relation")
@@ -82,6 +86,8 @@ class RegisteredRelationEditor(QWidget):
         self.target_load.clicked.connect(lambda:self.find_targets(None))
         self.target_next.clicked.connect(lambda:self.find_targets(self.target_page.next_cursor if self.target_page else None))
         self.target_check.clicked.connect(self.check_target)
+        for field in (self.name,self.description,self.evidence):field.textChanged.connect(self.update_buttons)
+        self.kind.currentIndexChanged.connect(self.update_buttons)
         self.new.clicked.connect(self.new_record)
         self.save.clicked.connect(self.save_record)
         self.delete.clicked.connect(self.delete_record)
@@ -94,6 +100,8 @@ class RegisteredRelationEditor(QWidget):
         self.name.setPlaceholderText(ui("hint.relation_name"))
         self.description.setPlaceholderText(ui("hint.description_max_2048"))
         self.evidence.setPlaceholderText(ui("hint.evidence_source_explanation_max_2048"))
+        for field in (self.name,self.description,self.evidence):field.setAccessibleName(field.placeholderText())
+        self.update_buttons()
         for widget,key in ((self.target_load,"action.find_other_hero"),(self.target_next,"action.next"),(self.target_check,"action.validate_exact_hero"),(self.new,"action.new"),(self.save,"action.save_relation"),(self.delete,"action.delete_selected")):
             widget.setText(ui(key))
         self.target_source.setItemText(0,ui("field.all_sources"))
@@ -220,6 +228,11 @@ class RegisteredRelationEditor(QWidget):
             else:self.target_note.setText(self.panel.shell.ui("label.other_endpoint_unavailable_no_fallback"))
         self.update_buttons()
 
+    def draft_input(self):
+        """Validate the same immutable draft contract used by the save service."""
+        first,second=(self.panel.hero_ref,self.target_ref) if self.editing is None else self.editing.record.draft.endpoints
+        return RegisteredRelationDraft(first,second,RegisteredRelationKind(self.kind.currentData()),self.name.text().strip(),self.description.toPlainText().strip(),self.evidence.toPlainText().strip())
+
     def update_buttons(self,*_):
         ready=self.panel.active and self.panel.task_id is None and self.panel.bridge.accepting and self.panel.hero_ref is not None and self.lookup is not None
         current=self.editing is None or self.editing.selected_revision_status=="EXACT_SELECTED_REVISION"
@@ -227,14 +240,24 @@ class RegisteredRelationEditor(QWidget):
             w.setEnabled(ready and (current or w in (self.records,self.new)))
         self.target_next.setEnabled(ready and current and self.target_page is not None and self.target_page.next_cursor is not None)
         self.target_check.setEnabled(ready and current and self.targets.currentData() is not None)
-        self.save.setEnabled(ready and current and self.target_ref is not None and (self.editing is None or self.target_ref==self.editing.other_endpoint))
+        target_ready=ready and current and self.target_ref is not None and (self.editing is None or self.target_ref==self.editing.other_endpoint)
+        valid=False
+        if target_ready:
+            try:
+                self.draft_input()
+                valid=True
+            except (ValueError,TypeError):
+                pass
+        message=self.panel.shell.ui("status.valid_classification_name_description_and_evidence_required") if target_ready and not valid else ""
+        self.input_note.setText(message)
+        self.input_note.setAccessibleName(message)
+        self.save.setEnabled(valid)
         self.delete.setEnabled(ready and self.editing is not None and current)
 
     def save_record(self):
         if not self.save.isEnabled():return
         try:
-            first,second=(self.panel.hero_ref,self.target_ref) if self.editing is None else self.editing.record.draft.endpoints
-            draft=RegisteredRelationDraft(first,second,RegisteredRelationKind(self.kind.currentData()),self.name.text().strip(),self.description.toPlainText().strip(),self.evidence.toPlainText().strip())
+            draft=self.draft_input()
         except (ValueError,TypeError):
             self.status.setText(self.panel.shell.ui("status.valid_classification_name_description_and_evidence_required"))
             return
