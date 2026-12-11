@@ -25,3 +25,20 @@ TownRules 원본에서 UTF16 문자열 names.json, recruit\_costs.json, state/ke
 V5-DUN-004 및 TV17 고정 기준선 a7f92fff58cab4aa1d06dd2661123f4dc49c6f9b 재조회. 목표는 기존 단계 조정과 신규 단계 정의/등록 구분, 기존 형식으로 가능한 경우 V4로 분류. 반드시 DLL일 필요 없음. [The Nightmare](https://steamcommunity.com/workshop/filedetails/?id=953578540) 페이지 삭제 안내 표시, 기존 권한 있는 보유본만 후보. [Exaelus' Arduous Edition](https://steamcommunity.com/sharedfiles/filedetails/?id=1443535842) 제작자 설명 v26.1e, 2/4/6 던전 난이도와 DLC 의존성 표기, 기존 미사용 ID 활성화와 실제 신규 단계 등록 구분 필요. [The Nightmare - Sunward Isles](https://steamcommunity.com/workshop/filedetails/?id=2121246993) 추가 비교 후보, 실제 파일/권리/호환 및 DLL 사용 여부 미검증. 먼저 기존 Workshop/로컬 보유 여부 확인, 없으면 공식 배포처에서 권한 확인 후 원본 자료만 확보. 설치/실행/삭제/교체 금지.
 
 GAP-02 실제 DDModLoader 패키지 여전히 BLOCKED\_INPUT, GAP-04 설정 미확보, GAP-06 권리 OPEN, GAP-08 TV17 자료 후보만 식별. L05\~08 보존, G14-05 STATIC\_PARTIAL, G14/D06/D18 OPEN, TV 31/31 NOT\_RUN, 7게이트 완전 충족 0/7, 기준선/코드/REQ/AC/TV/CR 변경 없음.
+
+### G14-L09 후속 — DDModLoader 대체 표본 확보 (2026-12-11 KST)
+
+사용자 지시 "이 자료로 대체"에 따라 [3837597206.zip](http://3837597206.zip)을 기존 [DDModLoader.zip](http://DDModLoader.zip)(바로가기/상위 라이선스만 포함)의 대체 분석 표본으로 지정. 기존 자료는 출처·라이선스 증거로 유지하며 물리 삭제/덮어쓰기하지 않음. G14-SCOPE-01 적용.
+
+| 항목 | 확인 결과 |
+| --- | --- |
+| ZIP SHA-256 | 79898d4a8b45d986b75d88fea100010c4cad8f7f92a856c4b094ae11638ade5f |
+| ZIP 구성 | 7개 항목(파일6, 폴더1), 압축 해제 크기 합계2988816 bytes, CRC 오류 없음 |
+| 설치 파일 | DDModLoader\_Setup.exe, 2813228 bytes |
+| 설치 파일 SHA-256 | f6187e628196a1bbc96397777aa94750f5d171581ca5f00dddef4e99544401bb |
+| 설치 파일 형식 | PE32 i386 GUI, Inno Setup Setup Data 6.7.0 문자열. 설치 프로그램 아키텍처이며 내부 로더 아키텍처를 의미하지 않음 |
+| 모드 메타데이터 | DD Mod Loader, PublishedFileId 3837597206, VersionMajor 1/Minor 0, TargetBuild 0. 실제 게임 빌드 호환성 주장 아님 |
+| 공식 배포 대조 | GitHub releases API의 tag 0.24, DDModLoader\_Setup.exe size 2813228/digest sha256 일치. [Release 0.24](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/releases/tag/0.24) |
+| 공개 출처 | [Steam Workshop 3837597206](https://steamcommunity.com/sharedfiles/filedetails/?id=3837597206), 제작자 설명의 GitHub 저장소 동일. 조회 페이지 삭제 안내 표시. |
+
+기존 0.26fix3 표본과 구별. GAP-02는 설치 패키지 확보 및 공식 release 지문 일치까지 부분 해소(PACKAGE\_IDENTIFIED), 내부 DLL 추출/해시/ABI/설치 흐름/실제 로더 공존은 미확인. 현재 환경에 Inno Setup 전용 추출 도구가 없어 설치 파일 내부 미추출. 설치 프로그램 실행·설치·빌드·패치·사용자 파일 변경 없음. 공개 0.24 배포본과 파일 일치는 확인했으나 안전성/라이선스 전체/실제 호환성 및 HeroSkinViewer가 0.24를 요구하는지 미검증. TownRules 설정 및 TV17 자료를 대체하는 파일은 아님. GAP-04/08, RIGHTS 및 G14/D06/D18 OPEN, 실제 TV NOT\_RUN 유지. 다음 정적 작업은 설치 패키지 내부 로더 파일을 확보하고 기존 0.26 및 Shared Loader와 구분해 분석하는 것. 원본 바이너리/개인 경로는 Notion/GitHub에 복제하지 않음.
