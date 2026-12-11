@@ -553,3 +553,72 @@ Guide/W39/W40/DA-06/BM current reviewed; [BM r16](https://github.com/DD-Solar129
 More ship.quest.generation.json SHA a6fdf4bd18d716aa3bf6aa9741586b55831d93b27d762aa69802499acc97d173 vs SI Music SHA ae45e9eea955acfa2c78d4c446638ac2121ed7a6b5c8a12c8c1cfe43bec39283; common historical BM02 parent SHA559dc53c5e0a39544a085353ec34e9ad084e308239cdc381acc6165a33cbd9a8 identical in both source projections. More vs historical BM02 exactly one added field /generation/dungeon/generated_quests_max_threshold=4. SI Music vs same parent exactly49 added torch_setting=sunward_light at generated quest pointers. Direct set join (path,pointer,value,source SHA) of More vs ext04 49 ABSENT_IN_PATCH rows with Music 04_JSON_Field_Delta.jsonl additions matches49/49. Slot distribution [1,4,7,7,7,7,7,9], no same leaf key competition on historical projections. Read-only candidate: preserve More threshold and all49 music additions, 50 disjoint leaf additions against common parent. Full-file override can lose other feature, actual loader semantics unknown. No patch bytes produced; r7 currently supports only existing dictionary leaf FIELD, not arbitrary missing leaf insertion or array element add; actual serializer/approval/rights and A05 remain gates. Explicit compare current raw parent/array shape/record identity/source fingerprint and strict JSON; positional pointer safe only for proven same ordered snapshot. No claim merge works in current game. Existing music duplicate plot_bozu1 unresolved separately; new merged ship candidate must not auto repair other files. sunward_light changes torch burn-down/overlays not purely music; include positive playback and gameplay/regression checks. 
 ### Actual static checks and disposition
 Python 15/15 direct assertions: manifest exact, six Spider changes, three race changes/three def deltas, 17 Buff/5 set matches,104 delta accounting,49 music exact matches, shared parent SHA, sole ship threshold,4 regional thresholds,9 sewer gates/5 type replacements, all8 More vs Nightmare slots different,1 missing Pet Cemetery parent. Existing r2/r3/r4/r6/r7/r8 contracts unchanged, no new product ID or document. Not runtime, not patch test. Next independent: Bristle and Bone plus subsequent compatibility evidence, or expand current collision matrix with selected exact inventories (exclude Arduous detailed until Codex). V4-3/GR targeted requests: exact current Tsuchigumo parent/intent and species condition owners, Pet Cemetery parent if supplied, threshold scope/global vs regional count precedence and sewer quest sequence; A05 effective loader/registration; existing r8 NOT_RUN. No original/Save/main/product/DLL edits, no game launch.
+
+
+## 2026-12-12 KST — Expanded cross-mod path matrix and compatibility-resolution taxonomy
+User requested matrix expansion and synthesis of previously observed solutions. Guide/W39/W40/DA-06/BM current reviewed. [BM r16](https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/4be71d421505b51e04b0022301a6e5c7396030b6/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json) blob 916973db28273f9cf6ecb01653e1013aca315939. Reuse r1–r8 and c9b1845/415297b/9bf24ba/17e1b919/36b5a68/ec771d51. Arduous and Arduous Dungeons detailed research deferred to Codex per user; no inventory rows of those sources or private Frostbite included. BM04 and SFM deferred, BM12 video specialist separate. HBM Full/New Shadow treated as separate specimen versions/content providers, not assumed simultaneously compatible. Bristle inventory included, addon semantic analysis not yet done. No DLL research.
+### Direct input and reproducibility
+Read 23 exact derived analysis ZIPs (11 original BM specimen archives, 8 separate extension ZIPs, HBM subset of r14 supplement, Spider Nests2, Spider/More combined ZIP, Bristle). All pinned SHA256 and ZIP CRC matched, exact manifest member sets and sizes/hashes 729/729. Additional two reference ZIPs r1 620d919b5940a403c51cbcaefae2142fdbec1ee592a0b22b8c929aa26663dbf1 and BM integration audit 3cebef704ac9d6ed82707169a2c9140c11f70bb5620abff8e0531415201b5163, both SHA/CRC and manifests5+5 checked. The latter supplies exact preserved BM archive locations/hashes; not original assets. Python read CSV/JSON inventory projections only. NFC, slash, casefold normalization, raw path and SHA preserved, normalized per-source collisions0. BM01 previous and BM06 GRLAB excluded; BM05 six unknown file hashes do not intersect shared paths. Spider Nests2 provided inventory582 (uploader log excluded in owner projection) not original583. No claim current raw install/active profile, native registration or runtime.
+|Specimen|Inventory rows|Specimen|Inventory rows|
+|---|---:|---|---:|
+|BM01 LLE|5964|E01 KCC Endless|8|
+|BM02 Sunward Isles|1165|E02 Nightmare–Sunward|79|
+|BM03 KCC|975|E03 Vermintide/Sunward Quest Map|4|
+|BM05 PBD|5701|E04 Vermintide/Sunward Music|10|
+|BM06 Nightmare|612|E05 KCC CoM|493|
+|BM07 Vermintide|1824|E06 Night Parade|527|
+|BM08 Mountain|645|E07 SI Refreshed|212|
+|BM09-1 HBM Full|1033|E08 Night Parade Music|4|
+|BM09-2 New Shadow|589|E09 HBM–KCC|72|
+|BM10 Farmstead Plus|675|Spider Nests2|582|
+|BM11 Courtyard Plus|583|Spider Patch|6|
+|More Quests|8|Bristle and Bone|484|
+E01–09 are display abbreviations for existing BM expansion order, not new IDs. Total 24 specimens/22,255 rows, 276 unordered pair scopes. Existing r1 seven-specimen 21 pairs exact 705/705 rows reproduced (all original row fields/classification/source hashes). New total 1919 pair-path occurrences, 767 unique normalized paths. r1 unchanged classification order: package805, identical405, both_changed_distinct205, A_base_B_changed14, B_base_A_changed30, base_path_missing167, base_unavailable293. Only compare historical Base when both source-specific valid hashes equal. Newly available sources without exact common baseline remain base_unavailable even if known related parent. No invalid hash intersections. For a second scope separate two diagnostic paths steam_workshop_uploader.log66 and localization/missing_files.txt10 (76 different, 69 base_unavailable and7 base_path_missing) from 1114 non-package occurrences. Data/resource candidates1038 (762 unique); identical405, different633 =205 both changed+44 one changed+160 base path missing+224 base unavailable. 191 pairs no data/resource common path,21 identical-only,64 differing. 11 primary specimens55 pairs/728 data candidates(245 identical,483 different); prior seven21 pairs/637 candidates(220 identical,417 different). New 255 pairs contribute401 candidates(185 identical,216 different). All pair/runtime NOT_RUN; path comparison not exhaustive typed-ID/semantic comparison. Counts are occurrences per pair, not unique conflicts. Primary roots for differing candidates: monsters302,campaign103,dungeons97,overlays41,heroes31,scripts14,panels13,fx8,trinkets8,shared6,colours3,audio3,curios2,localization1,raid1. Top differing data/resource pairs: BM01/BM05 229/239, BM05/BM06 91/268, BM02/E07 45/52, E06/E07 35/91, BM05/BM11 30/30, BM02/BM05 21/26. Shared global count20 differing pair-path occurrences, quest map15, event guarantees10, raid_settings10. No risk ranking from raw count.
+### Complete pair count matrix (differing/data-resource candidates)
+Order: BM01 BM02 BM03 BM05 BM06 BM07 BM08 BM09-1 BM09-2 BM10 BM11 E01 E02 E03 E04 E05 E06 E07 E08 E09 Spider SpiderPatch MoreQuests Bristle. Each row lists only later columns in that order, 0/0 no exact shared data/resource path, not compatible.
+```
+BM01 10/11 11/17 229/239 7/7 14/20 2/2 0/0 8/8 1/1 12/12 0/0 1/1 1/1 0/0 9/12 0/0 0/0 0/0 0/0 3/3 0/0 1/1 3/3
+BM02 0/10 21/26 1/1 6/6 2/2 0/0 0/7 2/2 1/1 0/0 1/1 1/1 2/2 0/7 6/9 45/52 0/0 0/0 0/3 3/3 2/2 0/6
+BM03 4/7 0/0 4/6 0/0 0/0 0/12 0/0 0/0 0/0 0/0 0/0 0/0 0/19 0/0 0/0 0/0 0/0 0/3 0/0 0/0 0/6
+BM05 91/268 11/11 2/2 0/0 0/5 2/2 30/30 0/0 3/3 1/1 0/0 0/3 1/1 0/0 0/0 0/0 0/3 0/0 1/1 0/3
+BM06 0/0 1/1 0/0 0/0 0/0 0/0 0/0 3/4 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 1/1 0/0
+BM07 1/1 0/0 1/1 1/1 1/1 0/0 0/0 1/1 2/2 1/3 0/0 0/0 0/0 0/0 1/1 0/0 1/1 1/1
+BM08 0/0 0/0 0/0 0/0 0/0 1/1 1/1 0/0 0/0 0/0 0/0 0/0 0/0 0/0 2/2 0/0
+BM09-1 6/7 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 11/11 0/0 0/0 0/0 0/0
+BM09-2 0/0 0/0 0/0 0/0 0/0 0/0 0/12 0/0 0/0 0/0 0/0 0/3 0/0 0/0 0/6
+BM10 1/1 0/0 0/0 0/0 0/0 0/0 1/1 0/1 0/0 0/0 0/0 0/0 0/0 0/0
+BM11 0/0 0/0 0/0 0/0 0/0 1/1 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+E01 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+E02 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 1/1 0/0
+E03 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+E04 0/0 0/0 0/0 0/0 0/0 0/0 0/0 1/1 0/0
+E05 0/0 0/1 0/0 0/0 0/3 0/0 0/0 0/6
+E06 35/91 1/1 0/0 0/0 0/0 0/0 0/0
+E07 0/0 0/0 0/0 0/0 0/0 0/0
+E08 0/0 0/0 0/0 0/0 0/0
+E09 0/0 0/0 0/0 0/0
+Spider 0/0 0/0 0/3
+SpiderPatch 0/0 0/0
+MoreQuests 0/0
+```
+NOTE: machine-readable CSV is authoritative for pair indexing; matrix display is compact secondary. 
+### Resolution taxonomy from actual selected cases (research, no product approval)
+|Type|Case/evidence|Resolution candidate|Boundary|
+|---|---|---|---|
+|Identical resource|KCC/CoM19 exact paths, Bristle/KCC6 overlays|Reuse one resource payload candidate, preserve registration|Not behavior equivalence|
+|One-sided Base change|r1 44 occurrences|Preserve intended change in preview|Known same Base and dependencies|
+|Disjoint leaf insertions|MoreQuests/E04 shared parent threshold1+torch49|Preserve both 50 fields|r7 missing leaf insertion unsupported; no actual patch|
+|Competing global policy|Nightmare/MoreQuests count8 slots; PBD growth/cost/loss|Explicit owner/policy choice|No max/sum/average|
+|Ordered pool extension|Nightmare/E06 331 match,942 new, complete mapping0|Keep pools/weights/repeated records; verify variants|0/0 same paths but functional dependency|
+|Cross-provider content|E09 mixed1901 of2047, missing10|Require selected provider/typed closure|No invented ID/automatic deletion|
+|Same typed ID across paths|HBM/KCC tinnitus two candidates|Compare record/consumers/actual provider|Different file hashes not proof differing record|
+|Species/condition change|Spider Patch and Spider Nests2 17 positive Buff/5 set plus beast condition|Compare gained/lost features; explicit dodge policy|No automatic all effects applied|
+|Lifecycle/conditional chain|Night Parade/KCC/Spider/SI Refreshed 81 summons31 loot true/50 false|Preserve triggers, order, omissions, reset, reward|No default normalization, no runtime probability|
+|Coupled economy/progression|PBD failure loss, growth, price and regional plot gates|User policy and regional contributions|Not inferred author intent or exact gameplay|
+|Shared asset rebuild|Map PNG, Bank GUID/parameter/music/torch|Region mapping and resource/consumer validation|Rights, actual UI/audio; no blind image/audio merge|
+|Ambiguous structures|Duplicate plot_bozu1 key, KCC duplicate Effect, Nura array cardinality|Preserve source evidence; block unsafe transformation|No last-wins or dedup assumed|
+|Localization/theme|r5 617 shared key candidates,517 different|Compare key/context/tokens and resources|Rights and engine text semantics|
+|Package/diagnostics|805 package+76 diagnostic occurrences|Keep separate from merge targets|Verify actual registration independently|
+These 14 classes can overlap and are not counted as exhaustive semantic conflicts across all276. Do not invent new product schema or rule IDs. Existing r1 detection→r2 field comparison→r3 typed graph→r4 coupled balance→r5 theme→r6 evidence guard→r7 safety preview→r8 actual verification; reuse MA/AMM/DRE/BA/CS/THM/SYS/ECO and existing approved Workspace/Export. Proposed assessment levels: preview candidate (only exact input and applicable proven rule), policy/dependency/resource review, blocked auto-transform or missing evidence. Any preview not actual approval/compatibility; actual provider and load order unknown, no automatic writes/Export. 20 existing actual scenario groups NOT_RUN. 
+### Artifact / handoff
+[Expanded matrix ZIP](https://drive.google.com/file/d/1Ob5354JiHN0XkxO7duqcATac8eNQKHi6/view), DD1_Mod_Compatibility_Expanded_Matrix_20261212.zip, 108165 bytes SHA256 455f729f31602c0f10f1a016a6897fb0e6603e0aeadf1325dd25e8a18c52d195. Local CRC and manifest5/5 verified, exact exported snapshot uploaded to existing private project folder, Drive metadata size/hash/parent matched; whole post-upload raw readback not performed. 01_Input_Manifest 24 source labels + archive fingerprints, 02_Pair_Summary276 rows, 03_Path_Overlap_Candidates1919 rows, 04_Resolution_Cases14 rows, README and manifest. No original mod assets, no private Frostbite records. Direct Python comparison/assertions reproduced legacy705 exactly and checked pair accounting; not actual merge or engine tests. Existing research branch/file only; new evidence ZIP justified by expanded matrix, no new Notion DB, formal IDs, product code, main, game/Save modifications. Next: cross-file typed identity/reference matrix expansion using preserved comparable domains (separate scope/denominator), prioritized global settings and relation/provider risks, Bristle/related addon evidence when available, Codex Arduous only after results. Coordinate V4-3/GR/DA, actual receiver/approval unconfirmed. 
