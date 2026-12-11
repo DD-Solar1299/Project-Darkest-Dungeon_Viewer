@@ -318,9 +318,17 @@ class ReadPanel(QWidget):
         self.update_buttons()
 
     def browse_folder(self):
+        if not self.bridge.accepting or not self.browse.isEnabled():
+            return
         path=QFileDialog.getExistingDirectory(self,self.shell.ui("label.select_source_folder"))
-        if path:
-            self.path.setText(path)
+        if not path or not self.bridge.accepting:
+            return
+        # QLineEdit truncates long strings; never submit a truncated source path.
+        if len(path.encode("utf-16-le",errors="surrogatepass"))//2>self.path.maxLength():
+            self.invalidate_candidate()
+            self.preview_note.setText(self.shell.ui("error.code.invalid_input"))
+            return
+        self.path.setText(path)
 
     def preview_source(self):
         if self.bridge.busy or not self.path.text().strip():
