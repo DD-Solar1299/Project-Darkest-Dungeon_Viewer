@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r5",
+  "version": "2026-12-11-r6",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_STARTED_WITH_SCOPED_STATIC_EVIDENCE",
+  "status": "EXTENSION_STAGE1_TWO_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a27787d29d98374f4b65d4c5f3110dc5872b2189/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 1,
-    "provided_scope_static_complete": 1,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/56c697b39457ba9ed7df62791c96cb21d41fd3b1/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 2,
+    "provided_scope_static_complete": 2,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "2121246993 Nightmare–Sunward Isles; source input pending",
+    "next": "2926834466 Vermintide & Sunward Quest Map; source input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -627,6 +627,102 @@
       "bm09_2_dlc_name_candidates": 10,
       "bm09_2_residual_occurrences": 16,
       "status": "RECEIVED; no semantic or product adoption"
+    },
+    "second": {
+      "parents": [
+        "BM02",
+        "BM06"
+      ],
+      "workshop_id": "2121246993",
+      "version": "0.0 declared",
+      "source_bytes": 321314,
+      "source_sha256": "0c5e69a63508d13b5c1e2eab90e3d8fe205ebe9c5f58d455fe49d9b6e9079fe3",
+      "files": 79,
+      "manifest_entries": 80,
+      "manifest_matches": 79,
+      "missing_manifest": [
+        "Thumbs.db"
+      ],
+      "dsl_parsed": 1085,
+      "dsl_anomaly": 1,
+      "info": 17,
+      "art": 20,
+      "info_skill": 56,
+      "info_riposte": 13,
+      "stat_comparison": {
+        "actors": 12,
+        "fields": 108,
+        "same": 107,
+        "changed": 1
+      },
+      "skill_comparison": {
+        "same": 51,
+        "changed": 3,
+        "no_unique_parent": 15
+      },
+      "ordinary_mash": 331,
+      "ordered_N_to_C_type_and_chance_equal": 331,
+      "repeated_mash": 18,
+      "conditional_hall": 6,
+      "actor_refs": 1198,
+      "actor_ids": 20,
+      "local_refs": 1138,
+      "historical_refs": 60,
+      "effect_refs": 498,
+      "loot_refs": 44,
+      "brain_refs": 17,
+      "spawn_effect_refs": 417,
+      "spawn_unique_ids": 45,
+      "nightmare_spawn_refs": 407,
+      "sunward_spawn_refs": 10,
+      "random_groups": 132,
+      "random_actors": 11,
+      "random_effect_ids": 36,
+      "unique_effect_chain_buff_refs": 57,
+      "quest_count_array": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "same_hash_nightmare_quest_count": true,
+      "loot_selectors": [
+        [
+          "H",
+          7,
+          "ship"
+        ],
+        [
+          "G_S",
+          7,
+          ""
+        ]
+      ],
+      "same_path_art_changed": 3,
+      "loc_languages": 14,
+      "loc_entries": 406,
+      "loc2_identical": true,
+      "parent_selected_members_manifest_match": 8,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1gYR2kObNxWdhJyo7_NC_7Dp_mja0w92s/view",
+        "bytes": 65157,
+        "sha256": "a647df6ae8f58828ffcac24c6408a7e4d2c1c5e758b32ac82c0a5dbfe11517d4",
+        "manifest": 17,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical projections, no current parent byte rehash",
+        "17 local info vs 12 comparable C; 5 missing historical C variants",
+        "Hyakume art quote anomaly; combat attributes in art on three same-path files; no repair",
+        "Declared chances not normalized probabilities; selection of difficulty7 in ship and Night Parade compatibility unverified",
+        "GR domain linkage only, exact Rev4 and rights/runtime remain"
+      ]
     }
   }
 }
