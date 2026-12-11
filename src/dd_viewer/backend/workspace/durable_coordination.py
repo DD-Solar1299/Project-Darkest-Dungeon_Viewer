@@ -20,9 +20,11 @@ from dd_viewer.shared.models.transaction import ReaderLease, JournalState
 from dd_viewer.shared.models.workspace import WorkspaceRef
 from dd_viewer.shared.models.identity import require_uuid
 from dd_viewer.backend.workspace.durable_retention import RetentionCheckpoint
+from dd_viewer.backend.workspace.durable_backup import BackupVault
 from dd_viewer.shared.models.recovery import BackupPolicy
 
 _ANCHOR = "coordination.bin"
+_REVISION_SLOTS = 128
 _CONFIRMED = (JournalState.COMMITTED, JournalState.INDEX_PENDING, JournalState.COMPLETED)
 
 
@@ -37,47 +39,81 @@ class NativeFixtureCoordinator:
     def __init__(self):
         self._disk = IsolatedDiskStaging()
         self._coord = TemporaryDirectory(prefix="dd-i08-lock-")
+        self._sentinel = TemporaryDirectory(prefix="dd-i08-protected-")
+        self._backup = TemporaryDirectory(prefix="dd-i08-backup-")
         try:
             root = Path(self._coord.name).resolve(strict=True)
-            with (root / _ANCHOR).open("xb") as stream:
-                stream.write(b"\x00")
             self._root = observe_root(str(root))
-            self._protected = (observe_root(str(self._disk._root.resolve(strict=True))),)
-            self._retention = RetentionCheckpoint(root, self._disk)
+            sentinel = Path(self._sentinel.name).resolve(strict=True)
+            (sentinel / "fixture.txt").write_bytes(b"protected fixture")
+            self._protected = (observe_root(str(sentinel)),)
+            self._data_root = observe_root(str(self._disk._root.resolve(strict=True)))
+            self._backup_root = observe_root(str(Path(self._backup.name).resolve(strict=True)))
+            names = [_ANCHOR] + [self._slot_name(n) for n in range(_REVISION_SLOTS)]
+            self._anchors = {}
+            for name in names:
+                with (root / name).open("xb") as stream:
+                    stream.write(b"\x00")
+                with guard_existing(self._root, name, protected=self._protected) as held:
+                    self._anchors[name] = held.observation
+            self._expected = self._anchors[_ANCHOR]
+            self._retention = RetentionCheckpoint(Path(self._backup_root.path), self._disk)
             self._retention.initialize()
-            with guard_existing(self._root, _ANCHOR, protected=self._protected) as held:
-                self._expected = held.observation
+            self._vault = BackupVault(Path(self._backup_root.path), self._disk)
+            self._vault.initialize()
             self._init_local()
         except BaseException:
+            self._backup.cleanup()
+            self._sentinel.cleanup()
             self._coord.cleanup()
             self._disk.close()
             raise
+
+    @staticmethod
+    def _slot_name(revision):
+        if type(revision) is not int or not 0 <= revision < _REVISION_SLOTS:
+            raise ValueError("fixture revision slot limit")
+        return f"revision-{revision:03d}.bin"
 
     def _init_local(self):
         self._gate = Lock()
         self._active = None
         self._closed = False
 
+    def _verify_mutable_roots(self):
+        # Transient observations only. Holding mutable root handles prevents
+        # rename/replace on Windows. No production mutation authority.
+        if (observe_root(str(self._disk._root.resolve(strict=True))) != self._data_root
+                or observe_root(self._backup_root.path) != self._backup_root):
+            raise ValueError("fixture mutable root identity changed")
+
     def _fixture_locator(self):
         if self._closed:
             raise RuntimeError("fixture closed")
-        return (self._disk._fixture_locator(), self._root, self._protected, self._expected)
+        return (self._disk._fixture_locator(), self._root, self._protected,
+                self._data_root, self._backup_root, tuple(self._anchors.items()))
 
     @classmethod
     def _attach_fixture(cls, locator):
-        disk_locator, root, protected, expected = locator
+        disk_locator, root, protected, data_root, backup_root, anchors = locator
         result = cls.__new__(cls)
         result._disk = IsolatedDiskStaging._attach_fixture(disk_locator)
-        result._coord = None
-        result._root, result._protected, result._expected = root, protected, expected
+        result._coord = result._sentinel = result._backup = None
+        result._root, result._protected = root, protected
+        result._data_root, result._backup_root = data_root, backup_root
+        result._anchors = dict(anchors)
+        result._expected = result._anchors[_ANCHOR]
         result._init_local()
         if (not Path(root.path).name.startswith("dd-i08-lock-")
-                or protected != (observe_root(str(result._disk._root.resolve(strict=True))),)
-                or expected.root != root or expected.protected != protected
-                or expected.relative != _ANCHOR):
+                or len(protected) != 1 or not Path(protected[0].path).name.startswith("dd-i08-protected-")
+                or not Path(backup_root.path).name.startswith("dd-i08-backup-")
+                or set(result._anchors) != {_ANCHOR, *(cls._slot_name(n) for n in range(_REVISION_SLOTS))}
+                or any(obs.root != root or obs.protected != protected or obs.relative != name
+                       for name, obs in result._anchors.items())):
             raise ValueError("fixture coordination identity mismatch")
-        result._retention = RetentionCheckpoint(Path(root.path), result._disk)
-        # Actual held-handle identity is revalidated on every operation.
+        result._verify_mutable_roots()
+        result._retention = RetentionCheckpoint(Path(backup_root.path), result._disk)
+        result._vault = BackupVault(Path(backup_root.path), result._disk)
         return result
 
     def __enter__(self):
@@ -94,6 +130,8 @@ class NativeFixtureCoordinator:
                 self._closed = True
                 self._disk.close()
                 if self._coord is not None:
+                    self._backup.cleanup()
+                    self._sentinel.cleanup()
                     self._coord.cleanup()
         finally:
             self._gate.release()
@@ -114,7 +152,9 @@ class NativeFixtureCoordinator:
         with hold_coordination(self._root, _ANCHOR, protected=self._protected,
                                expected=self._expected, exclusive=exclusive):
             self._disk._guard()
+            self._verify_mutable_roots()
             self._retention.verify_prior()
+            self._vault.verify()
             yield
 
     @contextmanager
@@ -125,13 +165,9 @@ class NativeFixtureCoordinator:
 
     @contextmanager
     def _revision_lock(self, pointer, *, exclusive):
-        relative = self._disk._path("snapshot", pointer.transaction_id).name
-        root = self._protected[0]
-        protected = (self._root,)
-        with guard_existing(root, relative, protected=protected) as held:
-            expected = held.observation
-        with hold_coordination(root, relative, protected=protected,
-                               expected=expected, exclusive=exclusive):
+        name = self._slot_name(pointer.ref.revision)
+        with hold_coordination(self._root, name, protected=self._protected,
+                               expected=self._anchors[name], exclusive=exclusive):
             yield
 
     def checkpoint_retention(self, policy=BackupPolicy()):
@@ -151,7 +187,33 @@ class NativeFixtureCoordinator:
                     if exc.reason != "coordination_busy":
                         raise
                     leased.add(row.plan.proposed.ref.revision)
-            return self._retention.capture(current, rows, policy, leased)
+            return self._retention.capture(current, rows, policy, leased,
+                                           self._vault.protected_revisions())
+
+    def create_backup_fixture(self, ref, *, confirm):
+        with self._access(exclusive=True):
+            pointer = self._verified_pointer(ref.workspace_id, ref)
+            return self._vault.create(pointer, confirm=confirm)
+
+    def protect_backup_fixture(self, ref, *, confirm):
+        with self._access(exclusive=True):
+            pointer = self._verified_pointer(ref.workspace_id, ref)
+            return self._vault.protect(pointer, confirm=confirm)
+
+    def capture_recovery_fixture(self, draft, *, confirm):
+        with self._access(exclusive=True):
+            pointer = self._verified_pointer(draft.workspace_id)
+            return self._vault.capture_recovery(draft, pointer, confirm=confirm)
+
+    def preview_restore_fixture(self, current, *, backup_ref=None, recovery_id=None):
+        with self._access(exclusive=False):
+            pointer = self._verified_pointer(current.workspace_id)
+            return self._vault.preview_restore(current, pointer, backup_ref=backup_ref,
+                                               recovery_id=recovery_id)
+
+    def list_backups_fixture(self):
+        with self._access(exclusive=False):
+            return self._vault.list_records()
 
     def verify_retention(self):
         with self._access(exclusive=False):
@@ -161,6 +223,7 @@ class NativeFixtureCoordinator:
         # Under the native lock PR86 rechecks exact prior pointer, entire
         # ledger and proposed manifest before any publication.
         with self._access(exclusive=True):
+            self._slot_name(prepared.plan.proposed.ref.revision)
             return self._disk.publish_fixture(prepared, snapshot, checkpoint=checkpoint)
 
     def reconcile_fixture(self, tx, *, confirm, checkpoint=lambda _: None):

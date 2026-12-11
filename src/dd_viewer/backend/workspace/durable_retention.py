@@ -139,7 +139,7 @@ class RetentionCheckpoint:
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         return "CURRENT" if prior[1:3] == [pointer, self._inventory()] else "APPENDED"
 
-    def capture(self, current, rows, policy, leased):
+    def capture(self, current, rows, policy, leased, manual=()):
         if not isinstance(policy, BackupPolicy):
             raise TypeError("typed backup policy required")
         prior = self.verify_prior()
@@ -149,7 +149,7 @@ class RetentionCheckpoint:
         elif self.disk._inventory():
             raise ValueError("unattributed fixture artifacts")
         committed = {row.plan.proposed.ref.revision for row in rows if row.state in _CONFIRMED}
-        protected = set(leased)
+        protected = set(leased) | set(manual)
         if current is not None:
             protected.add(current.ref.revision)
         for row in rows:
