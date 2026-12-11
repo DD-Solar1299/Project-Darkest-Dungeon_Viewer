@@ -291,3 +291,99 @@ def test_recovery_interruption_after_sqlite_reconciles_without_replaying():
             assert receipt.outcome == "COMMITTED" and receipt.revision == 1
             assert reopened.snapshot().data.issue_count == 1
             assert reopened.retained_receipts_fixture() == (receipt,)
+
+
+def _migrate(service):
+    preview = service.preview_backup_fixture()
+    service.create_backup_fixture(preview,confirm=lambda _:True)
+    migration = service.preview_migration_fixture()
+    return service.apply_maintenance_fixture(migration,confirm=lambda _:True)
+
+
+def test_backup_excludes_log_rows_and_survives_log_deletion():
+    import json
+    with IsolatedDiagnosticService() as service:
+        service.lifecycle_failure()
+        before = service.snapshot().data
+        preview = service.preview_backup_fixture()
+        with pytest.raises(PermissionError):
+            service.create_backup_fixture(preview,confirm=lambda _:False)
+        assert service.create_backup_fixture(preview,confirm=lambda _:True) == preview
+        path = next(service._root.glob("diagnostic-backup-*.json"))
+        row,_ = json.loads(path.read_bytes())
+        state,rev,seen = decode_diagnostics(row["projection"].encode("ascii"))
+        assert not state.logs and len(state.issues)==len(before.issues)
+        assert str(before.logs[0].log_id).encode() not in path.read_bytes()
+        assert service.delete_logs(None,confirmed=True).data.logs == ()
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
+            assert again.retained_backups_fixture() == (preview,)
+            assert again.snapshot().data.logs == ()
+            assert again.snapshot().data.issues == before.issues
+
+
+def test_migration_preserves_projection_and_operation_identity():
+    with IsolatedDiagnosticService() as service:
+        sid = uuid4()
+        _terminal(service,_queued(service,sid),sid,_warning())
+        before = service.snapshot().data
+        preview = service.preview_migration_fixture()
+        assert service.apply_maintenance_fixture(preview,confirm=lambda _:True).status is ResultStatus.ERROR
+        backup = service.preview_backup_fixture()
+        service.create_backup_fixture(backup,confirm=lambda _:True)
+        assert service.apply_maintenance_fixture(preview,confirm=lambda _:True).data == before
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
+            assert again.snapshot().data == before
+            assert again.retention_status_fixture()["schema"] == 2
+            assert again.retained_receipts_fixture()[-1].kind == "MIGRATION"
+            assert again.lifecycle_failure().status is ResultStatus.OK
+            assert again.retention_status_fixture()["schema"] == 2
+
+
+def test_persistent_retention_trims_only_logs_and_applies_after_reopen():
+    with IsolatedDiagnosticService() as service:
+        for _ in range(3):
+            _terminal(service,_queued(service),None,_warning())
+        assert _migrate(service).status is ResultStatus.OK
+        before = service.snapshot().data
+        preview = service.preview_retention_fixture(2)
+        assert preview.removed_logs == len(before.logs)-2
+        result = service.apply_maintenance_fixture(preview,confirm=lambda _:True)
+        assert result.data.logs == before.logs[:2]
+        assert result.data.issues == before.issues
+        assert result.data.tasks == before.tasks
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
+            assert again.retention_status_fixture()["log_limit"] == 2
+            again.lifecycle_failure()
+            assert len(again.snapshot().data.logs) == 2
+            assert again.retained_receipts_fixture()[-2].kind == "RETENTION"
+
+
+@pytest.mark.parametrize("point",["diagnostics:before_commit","diagnostics:after_commit"])
+def test_migration_recovers_exact_old_or_new_schema(point):
+    with IsolatedDiagnosticService() as service:
+        backup = service.preview_backup_fixture()
+        service.create_backup_fixture(backup,confirm=lambda _:True)
+        preview = service.preview_migration_fixture()
+        def fail(label):
+            if label == point:
+                raise OSError("interrupted migration")
+        service._checkpoint=fail
+        assert service.apply_maintenance_fixture(preview,confirm=lambda _:True).status is ResultStatus.ERROR
+        with IsolatedDiagnosticService._attach_fixture(service._fixture_locator()) as again:
+            committed = point.endswith("after_commit")
+            receipt = again.reconcile_fixture(confirm=lambda _:True)
+            assert receipt.kind == "MIGRATION"
+            assert receipt.outcome == ("COMMITTED" if committed else "GAP")
+            assert again.retention_status_fixture()["schema"] == (2 if committed else 1)
+            assert again.retained_backups_fixture() == (backup,)
+
+
+def test_stale_backup_and_corrupt_backup_fail_closed():
+    with IsolatedDiagnosticService() as service:
+        preview = service.preview_backup_fixture()
+        service.lifecycle_failure()
+        with pytest.raises(ValueError,match="stale"):
+            service.create_backup_fixture(preview,confirm=lambda _:True)
+        service.create_backup_fixture(service.preview_backup_fixture(),confirm=lambda _:True)
+        next(service._root.glob("diagnostic-backup-*.json")).write_bytes(b"corrupt")
+        assert service.snapshot().status is ResultStatus.ERROR

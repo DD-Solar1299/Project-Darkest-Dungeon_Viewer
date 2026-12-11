@@ -139,7 +139,7 @@ def _rows(value, maximum):
     return value
 
 
-def encode_diagnostics(storage, revision, seen):
+def encode_diagnostics(storage, revision, seen, *, log_limit=None):
     if type(revision) is not int or not 0 <= revision < 2**63:
         raise ValueError("invalid diagnostic revision")
     if (type(storage.issue_overflow) is not bool or type(storage.log_truncated) is not bool
@@ -164,6 +164,10 @@ def encode_diagnostics(storage, revision, seen):
     payload = [1, revision, [_transform(row, DiagnosticLog, True) for row in storage.logs],
                issues, tasks, storage.issue_overflow, storage.log_truncated,
                [_uuid(x, True) for x in seen]]
+    if log_limit is not None:
+        if type(log_limit) is not int or not 1 <= log_limit <= MAX_LOGS or len(storage.logs) > log_limit:
+            raise ValueError("invalid persistent log limit")
+        payload = [2, log_limit, payload]
     raw = canonical([payload, digest(canonical(payload))])
     if len(raw) > MAX_BYTES:
         raise ValueError("diagnostic envelope limit")
@@ -175,6 +179,11 @@ def decode_diagnostics(raw):
         raise ValueError("diagnostic envelope size")
     try:
         payload, checksum = json.loads(raw)
+        log_limit = None
+        if type(payload) is list and len(payload) == 3 and type(payload[0]) is int and payload[0] == 2:
+            _, log_limit, payload = payload
+            if type(log_limit) is not int or not 1 <= log_limit <= MAX_LOGS:
+                raise ValueError("invalid persistent log limit")
         schema, rev, logs, issues, tasks, overflow, truncated, seen = payload
         if type(schema) is not int or schema != 1:
             raise ValueError("unsupported diagnostic schema")
@@ -193,8 +202,15 @@ def decode_diagnostics(raw):
             storage.tasks[task.task.operation_id] = task
         storage.issue_overflow, storage.log_truncated = overflow, truncated
         ids = tuple(_uuid(v, False) for v in _rows(seen, MAX_SEEN))
-        if encode_diagnostics(storage, rev, ids) != raw:
+        if encode_diagnostics(storage, rev, ids, log_limit=log_limit) != raw:
             raise ValueError("damaged or noncanonical diagnostic envelope")
         return storage, rev, ids
     except (TypeError, KeyError, AttributeError, RecursionError, OverflowError) as exc:
         raise ValueError("invalid diagnostic envelope") from exc
+
+
+def diagnostic_format(raw):
+    """Validated envelope schema and persisted count policy."""
+    decode_diagnostics(raw)
+    payload = json.loads(raw)[0]
+    return (2,payload[1]) if payload[0] == 2 else (1,None)
