@@ -1,5 +1,6 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
@@ -277,8 +278,8 @@ class HeroViewerPanel(QWidget):
         self.description.setEnabled(current)
         if self.copy_dialog is not None:self.copy_dialog.copy_panel.render()
         self.pin_description.setEnabled(self.description.isEnabled())
-        self.note.setText(self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
-            +(" | "+(self.shell.ui(self.message[0]).format(**self.message[1]) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""))
+        present_status_badge(self.note,self.shell.ui("label.read_only_basic_static_viewer_spine_combat_calculation_unavailable")
+            +(" | "+(self.shell.ui(self.message[0]).format(**self.message[1]) if isinstance(self.message,tuple) else self.shell.ui(self.message)) if self.message else ""),state=DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.snapshot is not None else None)
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
