@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: dd-version-compat-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     name: V1 regression + design probe ${{ matrix.slug }}
@@ -68,8 +68,14 @@ jobs:
         run: |
           python -c "import sys,subprocess; assert sys.version_info[:3]==(3,14,10); pins={'candidate':'d00733b3ee127ce0536c4f036119da206d0f7bf1','b03-source':'52f64e3dd43174aa33e48d22188f513ce8fe470a','p09-source':'e6cdcb33d9c8c1ba4a52bc03c33a0c569706e4e2'}; assert all(subprocess.check_output(['git','-C',k,'rev-parse','HEAD'],text=True).strip()==v for k,v in pins.items())"
           python -m pip install PySide6==6.11.3 pytest==9.2.0 python-pptx==1.0.2 openpyxl==3.1.5 python-docx==1.2.0
+          python -m pip install --no-deps -e ./candidate
           python -m pip check
           python -m pip freeze
+      - name: Linux Qt runtime prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3
       - name: Canonical CI-only temp on macOS
         if: runner.os == 'macOS'
         run: |
