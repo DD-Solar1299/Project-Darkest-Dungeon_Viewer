@@ -421,3 +421,66 @@ def test_alpha_action_roles_confirmed_toggle_and_partial_empty_state():
     finally:
         window.close()
         assert bridge.shutdown()
+
+
+def test_alpha_segment_status_and_responsive_boundaries():
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from dd_viewer.bootstrap import create_read_session, create_diagnostics, READ_ROUTES
+    from dd_viewer.frontend.app.task_bridge import TaskBridge
+    from dd_viewer.frontend.components.primitives import SegmentChoice
+    from dd_viewer.frontend.components.state import DataState,present_status_badge
+    from dd_viewer.frontend.ui_language import relabel_choice
+    from dd_viewer.shared.contracts.query import Page
+    from dd_viewer.shared.contracts.result import ResultStatus
+    app=QApplication.instance() or QApplication([])
+    nav=RouteRegistry(enabled_routes=(*READ_ROUTES,"hero.list","hero.build","hero.viewer","hero.codex"))
+    fav,settings=create_preferences(nav,ui_language="english")
+    bridge=TaskBridge(create_read_session,diagnostics=create_diagnostics())
+    window=AppShell(nav,"test",bridge,favorites=fav,settings_service=settings)
+    segment=SegmentChoice()
+    try:
+        for title,value in (("Base","BASE"),("User","USER_PREVIEW"),("Save","SAVE")):
+            segment.addItem(title,value)
+        segment.setTabEnabled(2,False)
+        segment.resize(400,40)
+        segment.show()
+        app.processEvents()
+        QTest.mouseClick(segment,Qt.MouseButton.LeftButton,pos=segment.tabRect(1).center())
+        assert segment.currentData()=="USER_PREVIEW"
+        QTest.mouseClick(segment,Qt.MouseButton.LeftButton,pos=segment.tabRect(2).center())
+        assert segment.currentData()=="USER_PREVIEW"
+        relabel_choice(segment,"USER_PREVIEW","Longer translated label")
+        assert segment.currentData()=="USER_PREVIEW"
+        assert not segment.isTabEnabled(2)
+        window.show()
+        window.open_route("hero.list")
+        panel=window.hero_list_panel
+        for width,height in ((1920,1080),(1280,800),(1001,800),(1000,800),(999,800),(800,600)):
+            window.resize(width,height)
+            app.processEvents()
+            assert window.sidebar.width()==(56 if width<1000 else 240)
+            assert panel.search.geometry().top()<panel.source.geometry().top()
+            assert window.grab().isNull() is False
+        panel.page=Page(items=(),index_revision=1,total=0)
+        panel.stale=False
+        panel._page_status=ResultStatus.PARTIAL
+        panel.render()
+        assert panel.note.property("statusBadge") is True
+        assert panel.note.property("dataState")=="PARTIAL"
+        panel._page_status=ResultStatus.OK
+        panel.render()
+        assert panel.note.property("dataState")=="EMPTY"
+        panel.stale=True
+        panel.render()
+        assert panel.note.property("dataState")=="STALE"
+        for specialist in (window.hero_build_panel,window.hero_viewer_panel,window.hero_codex_panel):
+            assert specialist.note.property("statusBadge") is True
+            assert specialist.note.accessibleName()==specialist.note.text()
+        assert isinstance(window.hero_build_panel.mode,SegmentChoice)
+        assert not window.hero_build_panel.mode.isTabEnabled(2)
+        panel.page=None
+    finally:
+        segment.close()
+        window.close()
+        assert bridge.shutdown()
