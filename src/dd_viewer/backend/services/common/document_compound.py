@@ -11,7 +11,7 @@ from dd_viewer.backend.services.common.document_dataset import (
     FieldSpec, FieldStatus, FieldValue, ValueForm, project_selected,
 )
 from dd_viewer.backend.services.common.document_display import (
-    DisplayField, DisplayPlan, display_records, MAX_FIELDS, MAX_TEXT,
+    DisplayField, DisplayPlan, DisplayBatchPlan, display_records, MAX_FIELDS, MAX_TEXT, MAX_RECORDS,
 )
 
 
@@ -268,3 +268,45 @@ def build_compound_display(*, ref, result, index_revision, language, selected_gr
     plan = DisplayPlan(dataset, tuple(fields), "name", tuple(sources))
     display_records(plan)
     return plan
+
+
+def build_compound_batch(*, ordered_refs, results, index_revision, language,
+                         selected_groups=None, sources=()):
+    """One document candidate for an explicit ordered record selection.
+
+    Explicit groups apply to each record; defaults may differ by entity.
+    Unsupported selections fail rather than silently narrowing the request.
+    """
+    refs, inputs, observations = tuple(ordered_refs), tuple(results), tuple(sources)
+    if not 1 <= len(refs) <= MAX_RECORDS:
+        raise ValueError("batch record limit")
+    name = FieldSpec("name", ValueForm.IDENTITY, ("data_id",))
+    base = project_selected(scope="selected", ordered_refs=refs, results=inputs,
+        index_revision=index_revision, language=language, field_catalog=(name,), selected_keys=("name",))
+    by_ref = {r.data.ref: r for r in inputs}
+    source_keys = {(row.ref.source_id, row.ref.source, row.revision.source_revision)
+                   for row in base.rows}
+    from dd_viewer.backend.services.common.document_display import SourceTitle
+    titles = {}
+    for title in observations:
+        if not isinstance(title, SourceTitle):
+            raise TypeError("typed source observation required")
+        key = (title.source_id, title.source, title.revision)
+        if key not in source_keys or key in titles:
+            raise ValueError("unbound, stale or duplicate batch source observation")
+        titles[key] = title
+    groups = None if selected_groups is None else tuple(selected_groups)
+    plans = []
+    count = 0
+    for row in base.rows:
+        key = (row.ref.source_id, row.ref.source, row.revision.source_revision)
+        plan = build_compound_display(ref=row.ref, result=by_ref[row.ref],
+            index_revision=index_revision, language=language, selected_groups=groups,
+            sources=(titles[key],) if key in titles else ())
+        count += len(plan.dataset.selected_fields)
+        if count > MAX_FIELDS:
+            raise ValueError("batch aggregate field limit")
+        plans.append(plan)
+    batch = DisplayBatchPlan(tuple(plans))
+    display_records(batch)
+    return batch

@@ -3,7 +3,7 @@
 The caller supplies a backend-owned fixture catalog and source observations.
 No domain inference, game calculations, title lookup, images or filesystem access.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from dd_viewer.backend.services.common.document_dataset import (
     DocumentDatasetCandidate, FieldSpec, FieldStatus, FieldValue,
@@ -71,6 +71,12 @@ class DisplayPlan:
 
 
 @dataclass(frozen=True, slots=True)
+class DisplayBatchPlan:
+    """Ordered independently shaped single-record plans; not an issuer."""
+    plans: tuple[DisplayPlan, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class DisplayCell:
     group: str
     label: str
@@ -112,6 +118,8 @@ def display_records(plan):
 
     Not a proof of authorization, source authenticity, or verified game semantics.
     """
+    if isinstance(plan, DisplayBatchPlan):
+        return _batch_records(plan)
     if not isinstance(plan, DisplayPlan):
         raise TypeError("display plan required")
     data = plan.dataset
@@ -197,3 +205,54 @@ def record_lines(record):
             previous = cell.group
         lines.append(f"{cell.label}: {cell.text}")
     return tuple(lines)
+
+
+def _batch_records(batch):
+    if type(batch.plans) is not tuple or not 1 <= len(batch.plans) <= MAX_RECORDS:
+        raise ValueError("invalid batch size or immutable plan sequence")
+    seen, revisions, titles = set(), {}, {}
+    context = None
+    records = []
+    field_count = text_count = 0
+    for plan in batch.plans:
+        if not isinstance(plan, DisplayPlan):
+            raise TypeError("batch requires single display plans")
+        data = plan.dataset
+        _validate_dataset(data)
+        if data.scope != "single" or len(data.rows) != 1:
+            raise ValueError("batch requires exact single-record plans")
+        key = (data.index_revision, data.language)
+        if context is None:
+            context = key
+        elif key != context:
+            raise ValueError("batch index or language mismatch")
+        row = data.rows[0]
+        if row.ref.record_id in seen:
+            raise ValueError("duplicate batch record")
+        seen.add(row.ref.record_id)
+        revision = (row.ref.source, row.revision.source_revision, row.revision.workspace_revision)
+        source_id = row.ref.source_id
+        if source_id in revisions and revisions[source_id] != revision:
+            raise ValueError("batch source revision mismatch")
+        revisions[source_id] = revision
+        record, = display_records(plan)
+        observation = plan.sources[0] if plan.sources else None
+        if source_id in titles and titles[source_id] != observation:
+            raise ValueError("batch source title mismatch")
+        titles[source_id] = observation
+        field_count += len(data.selected_fields)
+        text_count += len(record.name) + len(record.context) + sum(
+            len(c.group) + len(c.label) + len(c.text) for c in record.cells)
+        if field_count > MAX_FIELDS or text_count > MAX_TEXT:
+            raise ValueError("batch aggregate display limit")
+        records.append(replace(record, number=len(records) + 1))
+    return tuple(records)
+
+
+def display_counts(plan):
+    """After layout validation: scalar column count or batch occurrence count."""
+    if isinstance(plan, DisplayBatchPlan):
+        return len(plan.plans), sum(len(p.dataset.selected_fields) for p in plan.plans)
+    if not isinstance(plan, DisplayPlan):
+        raise TypeError("display plan required")
+    return len(plan.dataset.rows), len(plan.dataset.selected_fields)

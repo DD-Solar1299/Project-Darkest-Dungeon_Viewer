@@ -129,5 +129,6 @@ def render_display_txt(plan):
     content = _encode_lines(lines)
     if len(content) > MAX_BYTES or content.decode("utf-8", errors="strict").split("\n") != [*lines, ""]:
         raise ValueError("display TXT limit or readback mismatch")
-    return TxtCandidate(content, len(plan.dataset.rows), len(plan.dataset.rows),
-                        len(plan.dataset.selected_fields))
+    from dd_viewer.backend.services.common.document_display import display_counts
+    records, fields = display_counts(plan)
+    return TxtCandidate(content, records, records, fields)
