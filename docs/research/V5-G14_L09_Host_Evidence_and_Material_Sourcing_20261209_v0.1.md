@@ -67,3 +67,53 @@ TownRules.dll 및 TownRules(1)/(2).dll 세 사본 모두 2178048 B, SHA256 f2754
 고정 근거: [0.24 tree](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/tree/ea788bfb0ad18a24313b595e1247a95beb77d4d8), loader/dllmain.cpp blob c073ee2a97f9fb638682e5fc8ea6e31ebbd77e50, early\_hook.h 8bfc0f84117bf01df6113cdd831d7195b403c3ec, boot\_abi.h a9a2c06256e0c254289a84ed4e5a3d2a3e73f12e, pe\_exports.h 287a5b42e767550ae3a61f8edeca83a0f9e1784b, discovery.cpp d2ce2097fbd060ad6a36cf372403ad25f8e454d4, core.cpp bae55a66853e00ae707edbfa36b616034b012859, abi.cpp 5e24cee2010574b806156ffb131ddaea0674cf00, README 00d7fcd82388d48b3151006ed5efc816368dbcde, SDK c2bae54951fd6a200b6eb28d997194e2a057d1c7. 후속 비교 [b0e1864 loader/dllmain.cpp](https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader/blob/b0e186403feb958312b5ba68ea70385a7afb4e3b/loader/dllmain.cpp) blob 2d443aa3e8594745196bde39cf65dba34359b232. 기존 MIT 고지 재사용; 전체 SBOM/각 payload 권리 미확인.
 
 GAP-02 PACKAGE\_IDENTIFIED/SOURCE\_STATIC\_PARTIAL, INNER\_PAYLOAD\_BLOCKED\_TOOL. 0.24의 기본 ON은 해당 태그 소스에서 직접 확인한 버전 차이로 기록. 실제 설치본 내부 동일성 및 호환성 미검증. 기존 G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, 실제 TV31/31 NOT\_RUN, G01\~07 0/7, G14/D06/D18 및 RIGHTS/위험 OPEN 유지. L04 모딩 사례 보존, 제품 선정/설계/코드/기준선 변경 및 새 작업 ID 없음. DA-06 관련 기존 자산 참조와 WORK-AREA 협업 통보만 갱신; 원본 바이너리 외부 재업로드 없음.
+
+### G14-L09 후속 — 실제 0.24 payload 복원 및 바이너리 분석 (2026-12-11 KST)
+
+기존 DA-06/WORK-AREA-001/G14 기록을 확인. 동일 [3837597206.zip](http://3837597206.zip)의 공식 0.24 installer SHA256 f6187e628196a1bbc96397777aa94750f5d171581ca5f00dddef4e99544401bb 재확인. 기존 INNER\_PAYLOAD\_BLOCKED\_TOOL 해소. 설치·DLL 로드·게임 실행 없이 원본 파일 읽기 및 격리 임시 파일 복원. 기존 도구 부재로 Python stdlib의 lzma/struct/zlib/hashlib와 공식 Inno Setup 6.7.0 형식을 사용. ZIP CRC 정상. 아래 오프셋은 installer 내부 파일 구조 또는 복원 DLL 내부 근거 위치이며 게임 패치 주소가 아니다.
+
+#### 추출·검증 근거
+
+- Inno Setup 6.7.0 setup data marker 0x187cfe, 압축 payload chunk 0xda400, LZMA1 property와 dictionary8MiB 확인. 압축된 chunk 710906 B(5-byte properties 포함), raw 복원 4258142 B, stream SHA256 ad8e05a9bcfa5ccb9c3d5aa8a8bf965e5b253e0b1e80976dcfec96243fd62953. 이 스트림의 실행 파일 부분은 installer의 최적화 변환 상태이므로 개별 파일 원본 해시로 사용하지 않음.
+- metadata block header 두 개 CRC32 일치; 압축 block 내부 chunk CRC 7+1=8/8 일치. 압축 해제된 header0 69023 B, file-location header1 1424 B = 89 bytes \*16. 위치/길이/flags/SHA256를 파싱. 파일별 범위 연속, 전체 stream 크기 일치. 파일 이름은 header0의 15개 문자열과 ANSI string 뒤 LocationEntry 필드를 대조하여 0\~15 각각 연결. 11개 PE 파일은 floCallInstructionOptimized 플래그에 따라 64KiB 단위 inverse transform 수행, 나머지5개는 그대로 사용. 모든 원래 파일의 SHA256이 metadata와 16/16 일치. 명령어 복원 이전의 PE carving 해시는 사용하지 않음.
+- 포맷 근거: [Inno Setup 6.7.0 Compression.Base](https://github.com/jrsoftware/issrc/blob/is-6_7_0/Projects/Src/Compression.Base.pas) blob c9c5e184478678db96a07782b56b7bcd512d4dcc, [Setup.FileExtractor](https://github.com/jrsoftware/issrc/blob/is-6_7_0/Projects/Src/Setup.FileExtractor.pas) blob 4b05230d11f25acd826ee4de0b36394f57871d53, [Shared.Struct](https://github.com/jrsoftware/issrc/blob/is-6_7_0/Projects/Src/Shared.Struct.pas) blob 71caf63946663ab2da981e353e0016b3fc4675bd, Compiler.CompressionHandler blob 860793ac53b2a18c16e0a2e2cc108848180d32d1. 사용자 원본 전체/추출 바이너리/설명서 전체를 외부에 업로드하지 않음.
+
+| Index | 실제 payload 이름 | Bytes | SHA256 (metadata 일치) | PE Import DLL/심볼; Export |
+| --- | --- | --- | --- | --- |
+| 00 | DDModLoaderGUI.exe | 104960 | 3e295eec4eb5b505d87954afc0772bfe4da0d4ac459ee3d6519ce86f2b605a6c | 16/107; 0 |
+| 01 | DDModLoader.dll | 62976 | b1d7f9b7b7a20f54060ae963b9b27b71b9ea7efa1c600b9dc7e2fc170a02b67d | 10/66; 1 |
+| 02 | Built-in Features.txt (중국어 제목 포함) | 38339 | 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750 | text |
+| 03 | buff\_icon.dll | 666112 | d95ac3d461f188844f36b0330745195a3dffb7c4496838bfa5d992d59c6a6d9c | 3/125; 0 |
+| 04 | custom\_type\_effects.dll | 672768 | f588d2a63b54fbb334d4e903fa5240ab2a2ae64d53a945e01a2d55dbbd34d06b | 3/126; 0 |
+| 05 | DarkestCrashFix.dll | 779776 | 94abf5e305f9d6d18fca07ec75a56f5df1f736890ab79da2db120571afdf411f | 3/122; 0 |
+| 06 | dd\_immune.dll | 654848 | 50c7b8ec6c037ff81878e0478c5d223dd07d7d60725e0c2234249e23d4848e0f | 3/127; 0 |
+| 07 | DeathBlowCapMod.dll | 17408 | 036d52815360dc56e32829e11df816be170ebc2992c58076d5ec37eed42f1957 | 6/46; 0 |
+| 08 | FmodCrashFix.dll | 549376 | 1647f6d4c0dd7c57ac2159c21a8f6b8b9593c6dea8145f0e216ea42add2c217f | 3/120; 0 |
+| 09 | MinHook.x64.dll | 16384 | 033e55af8995c3b260e56de73daf99ff4a7ce2fcbe4b3872db2270678d8c6585 | 1/34; 12 |
+| 10 | ProtectionCapMod.dll | 17408 | a83fc74dd009684c5e0507fdd548629ed5eb2da7536c818738eeb014d77ac692 | 6/46; 0 |
+| 11 | scroll\_wheel.dll | 671744 | 2984c73b509f74c4bf3adf608ae6f535c0b61a3af4e2e7b1e0e81f9445763450 | 3/137; 0 |
+| 12 | CustomTypeEffects.cfg | 461 | d557ee6a3a6e0ea20e75e1f40ebb60178136c888e2608ed3d6271819b9e4e219 | text |
+| 13 | DeathBlowCap.cfg | 417 | 47cdd751dfaa76fba0d04c9b47dbe230c03dd124232c04263934d7a7aaa5b8a2 | text |
+| 14 | ProtectionCap.cfg | 464 | 7ae4813a6a4d265f6a96894f07e2003ea830437ff2b94498750073c148b68eb3 | text |
+| 15 | ScrollWheel.cfg | 4701 | 6e0bb1a148612f14e7ce66942eaebe8a3e4b94603ea59d0fa2e1d4edc20f1c7b | text |
+
+11/11 PE AMD64/PE32+, 인증서 directory 없음(안전성/카탈로그 서명 판정 아님), DLL 10개, GUI1, text5. 설치 metadata상 GUI/loader/설명서는 app 위치, 내장9 DLL은 mods/DD Mod Lib, cfg4는 DDModLoader/cfg. 설치 메시지·문자열에서 dbghelp.dll 배치 의도 확인; compiled installer 스크립트 전수 복원 및 실제 설치/백업/제거 미검증.
+
+#### 실제 loader 선별 디스어셈블리
+
+DDModLoader.dll: 6 sections, .pdata 157 entries, export MiniDumpWriteDump 1개, KERNEL32/MSVCP140/SHLWAPI/VCRUNTIME140 계열 및 CRT API-set 5개. objdump 및 직접 PE parsing 대조.
+
+- RVA 1DB9/1E90/1EB0: GetSystemDirectoryW/LoadLibraryW/GetProcAddress 호출, system dbghelp.dll 및 MiniDumpWriteDump 문자열 일치. export RVA1F30.
+- RVA 2E80\~3079: 설정 경로 정규화/해시 테이블 조회 및 미등록 분기(3060\~3066)에서 isNew=1 및 AL=1 반환 직접 확인. 3887은 미등록 기본 활성 로그, 38DB는 강제 내장 로딩 로그. 설정 누락 기본 로딩 진단도 존재.
+- RVA 3080 이후 재귀 scan, FindFirstFileW/FindNextFileW, 3A05/3A19/3A43의 SetDllDirectoryW/LoadLibraryW/검색 경로 복원 호출. worker 4430 및 4464 Sleep(1500), 48AF/4A17/4D6A/4F9A의 scan 호출, DD Mod Lib/local mods/workshop262060/extra\_mods 문자열 일치.
+- RVA 58DF CreateThread의 worker 인수 4430, 성공 시 CloseHandle. DisableThreadLibraryCalls import 존재. 일반 import에 VirtualProtect/VirtualAlloc/WriteProcessMemory/FreeLibrary 없음. 동적 API/모듈 내부 부작용 및 완전한 종료 복구 증거 아님.
+- 실제 payload에 DDCore.dll/DDLua.dll 없음. 실제 DDModLoader.dll의 ASCII 및 UTF16LE에서 DDCore, DDPlugin\_Query, CreateAppSystems 명칭 발견되지 않음. 0.24 고정 tag ea788bfb의 early hook/SDK 소스와 실제 배포 바이너리 차이 확인. tag 소스에 존재하는 DDCore 부팅 기능을 이 패키지의 실행 능력으로 상속 금지. 해당 코드의 정확한 빌드 commit 및 소스 전체 동치 미확인. 실제 loader는 관측 범위에서 legacy proxy/scan 방식이며 신규 프로토콜의 구현 근거 미발견(전체 간접 호출 감사 아님). 기존 0.24 소스 분석은 별도 source snapshot으로 유지하고 실제 배포본 판정은 본 절이 우선.
+- MinHook.x64.dll 12개 MH\_ export(Initialize/Uninitialize, CreateHook/CreateHookApi/CreateHookApiEx, Enable/Disable/Remove, QueueEnable/QueueDisable/ApplyQueued, StatusToString). 다른 내장8 DLL은 export 없음. 따라서 DLL 단위 export만으로 기능 없음 판단 금지. 각 내장 DLL의 실제 hook 대상/상태 변경/호환성 및 정확한 라이브러리 버전 별도 미검증.
+
+#### 모딩 사례 및 설정 관측
+
+복원된 제작자 설명서는 2026-11-17 개정 표기. buff\_icon 필드와 overlay asset 및 자체 source 우선순위/extra dir 제외 규칙; custom\_type\_effects 스킬 유형 트리거와 blocked\_types; dd\_immune의 kill/control/capture 면역 기능; 죽음 저항/보호 상한 설명을 포함. 실제 CFG 기본값: blocked\_types = teleport, melee, ranged, move; DeathBlowCap cap=0.87; ProtectionCap cap=0.80; ScrollWheel enabled/provision/raid\_inventory=1, guild 설정은 주석상 폐기/미지원, patch\_native\_step=0. 설명서/설정은 모드 제작 규격 사례이며 엔진 실효 동작/제품 요구사항 채택 증거 아님. 8개 기능 DLL과 MinHook 별도 심층 분석 후보.
+
+#### 상태
+
+GAP-02 INNER\_PAYLOAD\_EXTRACTED\_HASH\_VERIFIED / LEGACY\_BINARY\_STATIC\_PARTIAL. 패키지 추출 단계 종료, 실제 배포본과 tag 소스 차이 등록. 전체 설치 스크립트/기능 DLL별 제어 흐름/실제 호환성·공존·권리/SBOM·실행/복구 미완. G14-05 STATIC\_PARTIAL, TV17 BLOCKED\_INPUT, TV31/31 NOT\_RUN, G01\~07 0/7 및 G14/D06/D18/RIGHTS OPEN 유지. 제품 설계/REQ/AC/TV/코드/main 변경 없음. 원본과 추출 파일은 외부에 재업로드하지 않으며 기존 첨부와 재현 가능한 추출 근거를 재사용.
