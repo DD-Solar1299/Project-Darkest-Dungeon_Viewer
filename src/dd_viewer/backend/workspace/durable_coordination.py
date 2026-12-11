@@ -8,10 +8,14 @@ No runtime wiring or cleanup of transaction history.
 """
 from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
+from hashlib import sha256
+import os
+import re
+import stat
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock, get_ident
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from dd_viewer.backend.workspace.durable_staging import IsolatedDiskStaging
 from dd_viewer.backend.workspace.windows_path_guard import (
@@ -19,7 +23,8 @@ from dd_viewer.backend.workspace.windows_path_guard import (
 )
 from dd_viewer.shared.models.transaction import ReaderLease, JournalState, CommitReceipt
 from dd_viewer.shared.models.workspace import WorkspaceRef
-from dd_viewer.shared.models.identity import require_uuid
+from dd_viewer.shared.models.identity import Fingerprint, require_uuid
+from dd_viewer.backend.workspace.durable_metadata import MAX_ENVELOPE
 from dd_viewer.backend.workspace.durable_retention import RetentionCheckpoint
 from dd_viewer.backend.workspace.durable_backup import BackupVault
 from dd_viewer.shared.models.recovery import BackupPolicy
@@ -158,15 +163,136 @@ class NativeFixtureCoordinator:
         finally:
             self._gate.release()
 
+    def _aux_stamp(self, path, limit):
+        """Exact bounded bytes of a private backup-root artifact, including empty."""
+        root = Path(self._backup_root.path)
+        self._verify_mutable_roots()
+        if path.parent != root:
+            raise ValueError("outside backup fixture")
+        before = path.lstat()
+        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
+                or before.st_dev != root.stat().st_dev
+                or getattr(before,"st_file_attributes",0) & 0x400
+                or not 0 <= before.st_size <= limit):
+            raise ValueError("unsafe backup fixture artifact")
+        with path.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if (opened.st_dev,opened.st_ino,opened.st_size) != (before.st_dev,before.st_ino,before.st_size):
+                raise ValueError("backup fixture artifact changed")
+            raw = stream.read(limit+1)
+        after = path.lstat()
+        if (len(raw) != before.st_size or
+                (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns) !=
+                (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)):
+            raise ValueError("backup fixture artifact changed")
+        self._verify_mutable_roots()
+        return (path.name,len(raw),Fingerprint(sha256(raw).hexdigest()))
+
+    @staticmethod
+    def _aux_name(name):
+        match = re.fullmatch(r"(backup|retention)-([0-9a-f-]{36})[.]tmp",name)
+        if match is None or str(UUID(match[2])) != match[2]:
+            raise ValueError("invalid backup fixture temporary name")
+        return match[1]
+
+    @staticmethod
+    def _aux_limit(kind):
+        return MAX_ENVELOPE if kind=="backup" else 1024*1024
+
+    def _aux_inventory(self, *, allow_pending=False):
+        root = Path(self._backup_root.path)
+        pending, abandoned = [], []
+        for path in sorted(root.iterdir()):
+            if path in (self._vault.path,self._retention.path):
+                continue
+            if path.name.endswith(".tmp"):
+                kind = self._aux_name(path.name)
+                pending.append((path,kind))
+            elif path.name.startswith("abandoned-"):
+                name, sep, checksum = path.name[10:].rpartition(".abandoned-")
+                if not sep:
+                    raise ValueError("invalid abandoned backup fixture name")
+                kind = self._aux_name(name)
+                stamp = self._aux_stamp(path,self._aux_limit(kind))
+                if stamp[2].digest != checksum:
+                    raise ValueError("abandoned backup fixture evidence changed")
+                abandoned.append(stamp)
+            else:
+                raise ValueError("unattributed backup fixture artifact")
+            if len(pending)>1 or len(abandoned)>128:
+                raise ValueError("backup fixture evidence capacity or ambiguity")
+        if pending and not allow_pending:
+            # Preserve established error wording for the two existing gates.
+            raise ValueError("unresolved backup vault write" if pending[0][1]=="backup"
+                             else "unresolved retention checkpoint write")
+        return tuple(pending),tuple(abandoned)
+
+    def _aux_recovery_evidence(self):
+        pending, abandoned = self._aux_inventory(allow_pending=True)
+        if len(pending)!=1:
+            raise ValueError("no unique unpublished backup fixture artifact")
+        stage,kind = pending[0]
+        # Never adopt or decode the interrupted stage as an authoritative vault.
+        # Both old published envelopes and the full terminal ledger must be valid.
+        self._retention.verify_prior(stage if kind=="retention" else None)
+        self._vault.verify(stage if kind=="backup" else None)
+        current, _, _ = self._disk._observed_current()
+        rows = self._disk._journals()
+        if current is not None or rows:
+            uid = current.ref.workspace_id if current is not None else rows[0].plan.workspace_id
+            self._disk._audit_retention(rows,current,uid)
+        elif self._disk._inventory():
+            raise ValueError("unattributed fixture artifacts")
+        ledger = tuple((p.name,sha256(self._disk._artifact_bytes(p)).hexdigest())
+                       for p in self._disk._inventory())
+        return (kind,self._aux_stamp(stage,self._aux_limit(kind)),
+                self._aux_stamp(self._vault.path,MAX_ENVELOPE),
+                self._aux_stamp(self._retention.path,1024*1024),ledger,abandoned)
+
     @contextmanager
-    def _native(self, *, exclusive):
+    def _native(self, *, exclusive, aux_recovery=False):
         with hold_coordination(self._root, _ANCHOR, protected=self._protected,
                                expected=self._expected, exclusive=exclusive):
             self._disk._guard()
             self._verify_mutable_roots()
+            if aux_recovery:
+                self._aux_recovery_evidence()
+            else:
+                self._aux_inventory()
+                self._retention.verify_prior()
+                self._vault.verify()
+            yield
+
+    def inspect_aux_recovery_fixture(self):
+        with self._local_access(), self._native(exclusive=False,aux_recovery=True):
+            return self._aux_recovery_evidence()
+
+    def preserve_aux_recovery_fixture(self, preview, *, confirm):
+        with self._local_access(), self._native(exclusive=True,aux_recovery=True):
+            if self._aux_recovery_evidence()!=preview or confirm(preview) is not True:
+                raise PermissionError("explicit exact auxiliary recovery confirmation required")
+            if self._aux_recovery_evidence()!=preview:
+                raise ValueError("auxiliary recovery evidence changed")
+            if len(preview[5])>=128:
+                raise ValueError("abandoned backup fixture capacity")
+            kind,stamp = preview[:2]
+            root = Path(self._backup_root.path)
+            stage = root / stamp[0]
+            dest = root / ("abandoned-"+stamp[0]+".abandoned-"+stamp[2].digest)
+            try:
+                dest.lstat()
+            except FileNotFoundError:
+                pass
+            else:
+                raise ValueError("abandoned backup fixture already exists")
+            # Retain exactly the unpublished bytes, never overwrite prior data.
+            os.replace(stage,dest)
+            if self._aux_stamp(dest,self._aux_limit(kind))[1:] != stamp[1:]:
+                raise ValueError("abandoned backup fixture readback changed")
+            self._aux_inventory()
             self._retention.verify_prior()
             self._vault.verify()
-            yield
+            return preview
 
     @contextmanager
     def _access(self, *, exclusive):

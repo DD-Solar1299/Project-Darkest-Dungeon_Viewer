@@ -139,6 +139,10 @@ class RetentionCheckpoint:
         pointer = None if current is None else encode_metadata(current).decode("utf-8")
         return "CURRENT" if prior[1:3] == [pointer, self._inventory()] else "APPENDED"
 
+    def _checkpoint(self, point):
+        """Synthetic fault injection only."""
+        pass
+
     def capture(self, current, rows, policy, leased, manual=()):
         if not isinstance(policy, BackupPolicy):
             raise TypeError("typed backup policy required")
@@ -165,7 +169,13 @@ class RetentionCheckpoint:
         raw = _encode(payload)
         temporary = self.root / ("retention-" + str(uuid4()) + ".tmp")
         with temporary.open("xb") as stream:
-            if stream.write(raw) != len(raw):
+            self._checkpoint("retention:empty")
+            split = max(1,len(raw)//2)
+            if stream.write(raw[:split]) != split:
+                raise OSError("short retention checkpoint write")
+            stream.flush()
+            self._checkpoint("retention:partial")
+            if stream.write(raw[split:]) != len(raw)-split:
                 raise OSError("short retention checkpoint write")
             stream.flush()
             os.fsync(stream.fileno())
@@ -174,11 +184,16 @@ class RetentionCheckpoint:
                 raise ValueError("retention checkpoint readback mismatch")
         # Recheck exact prior checkpoint and observed inventory before replace.
         # The private catalog lock prevents cooperating writers during capture.
+        self._checkpoint("retention:staged")
+        with temporary.open("rb") as stream:
+            if _decode(stream.read(_LIMIT + 1)) != payload:
+                raise ValueError("retention checkpoint stage changed")
         if (self.verify_prior(temporary) != prior
                 or self.disk._observed_current()[0] != current
                 or self._inventory() != payload[2]):
             raise ValueError("retention context changed")
         os.replace(temporary, self.path)
+        self._checkpoint("retention:published")
         if self.verify_prior() != payload:
             raise ValueError("published retention checkpoint mismatch")
         return {"backup_revisions": tuple(backups),
