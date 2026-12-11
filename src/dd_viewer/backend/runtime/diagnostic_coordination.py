@@ -162,6 +162,27 @@ class NativeDiagnosticCoordinator:
     def retained_receipts_fixture(self):
         return self._invoke("retained_receipts_fixture",exclusive=False)
 
+    def preview_backup_fixture(self):
+        return self._invoke("preview_backup_fixture",exclusive=False)
+
+    def create_backup_fixture(self,preview,*,confirm):
+        return self._invoke("create_backup_fixture",preview,confirm=confirm,exclusive=True)
+
+    def retained_backups_fixture(self):
+        return self._invoke("retained_backups_fixture",exclusive=False)
+
+    def preview_migration_fixture(self):
+        return self._invoke("preview_migration_fixture",exclusive=False)
+
+    def preview_retention_fixture(self,log_limit):
+        return self._invoke("preview_retention_fixture",log_limit,exclusive=False)
+
+    def apply_maintenance_fixture(self,preview,*,confirm):
+        return self._invoke("apply_maintenance_fixture",preview,confirm=confirm,exclusive=True,public=True)
+
+    def retention_status_fixture(self):
+        return self._invoke("retention_status_fixture",exclusive=False)
+
     def __enter__(self):
         return self
 

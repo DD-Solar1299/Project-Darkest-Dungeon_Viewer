@@ -207,3 +207,26 @@ def test_live_task_membership_is_facade_local_and_terminal_identity_is_durable()
             assert again.snapshot().data.tasks[0].task.state is TaskState.SUCCEEDED
             assert again.record_task(event,ReadOperation.REFRESH,None).status is ResultStatus.ERROR
         assert len(service.retained_receipts_fixture()) == 2
+
+
+def test_backup_migration_and_retention_respect_native_gate():
+    with NativeDiagnosticCoordinator() as service:
+        assert service.lifecycle_failure().status is ResultStatus.OK
+        backup = service.preview_backup_fixture()
+        migration = service.preview_migration_fixture()
+        with NativeDiagnosticCoordinator._attach_fixture(service._fixture_locator()) as again:
+            with service._native(exclusive=False):
+                assert again.preview_backup_fixture() == backup
+                assert again.preview_migration_fixture() == migration
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.create_backup_fixture(backup,confirm=lambda _:True)
+                assert again.apply_maintenance_fixture(migration,confirm=lambda _:True).status is ResultStatus.ERROR
+            assert again.create_backup_fixture(backup,confirm=lambda _:True) == backup
+            assert again.apply_maintenance_fixture(migration,confirm=lambda _:True).status is ResultStatus.OK
+            retention = again.preview_retention_fixture(1)
+            with service._native(exclusive=False):
+                assert again.apply_maintenance_fixture(retention,confirm=lambda _:True).status is ResultStatus.ERROR
+            assert again.apply_maintenance_fixture(retention,confirm=lambda _:True).status is ResultStatus.OK
+        assert service.retained_backups_fixture() == (backup,)
+        assert service.retention_status_fixture()["log_limit"] == 1
+        assert service.snapshot().data.issue_count == 1

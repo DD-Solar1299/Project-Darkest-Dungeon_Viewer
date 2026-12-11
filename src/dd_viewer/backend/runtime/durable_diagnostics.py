@@ -4,7 +4,7 @@ One trusted fixture owner at a time. No actual app path, native lock,
 external log export, product authority or implicit retry.
 Logical log deletion is not a secure erase claim.
 """
-from dataclasses import replace
+from dataclasses import dataclass, replace
 import os
 import re
 from uuid import UUID
@@ -17,7 +17,7 @@ from threading import Lock
 from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
 from dd_viewer.backend.runtime.diagnostic_codec import (
     MAX_BYTES, MAX_LOGS, MAX_TASKS, MAX_ISSUES, MAX_SEEN,
-    encode_diagnostics, decode_diagnostics, digest, canonical,
+    encode_diagnostics, decode_diagnostics, digest, canonical, diagnostic_format,
 )
 from dd_viewer.backend.services.common.diagnostics import DiagnosticService, rejected
 from dd_viewer.shared.contracts.task import TaskEvent, TaskState
@@ -25,6 +25,7 @@ from dd_viewer.shared.contracts.result import Result, ResultStatus
 from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
 from dd_viewer.shared.models.identity import require_uuid, Fingerprint
 from dd_viewer.backend.runtime.diagnostic_journal import DiagnosticJournal, MAX_RECORD_BYTES
+from dd_viewer.backend.runtime.diagnostic_backup import DiagnosticBackupStore, MAX_BACKUP_BYTES
 
 _APP_ID = 0x44443132
 _DB_LIMIT = 32 * 1024 * 1024
@@ -45,6 +46,18 @@ def _unknown(data):
     return Result(ResultStatus.PARTIAL, data, warnings=(ErrorInfo(
         ErrorCode.IO_ERROR, ErrorCategory.TASK, Severity.WARNING,
         "diagnostics.historical_state_unknown"),))
+
+
+@dataclass(frozen=True, slots=True)
+class DiagnosticMaintenancePreview:
+    kind: str
+    revision: int
+    source_schema: int
+    target_schema: int
+    log_limit: int
+    removed_logs: int
+    source_fingerprint: Fingerprint
+    proposed_fingerprint: Fingerprint
 
 
 class IsolatedDiagnosticService:
@@ -133,12 +146,13 @@ class IsolatedDiagnosticService:
             if path == self._path:
                 continue
             journal = re.fullmatch(r"diagnostic-attempt-[0-9a-f-]{36}-(PREPARING|COMMITTED|GAP)[.]json",path.name)
-            if not journal and not (allow_hot and path.name == self._path.name+"-journal"):
+            backup = re.fullmatch(r"diagnostic-backup-[0-9]{4}-[0-9a-f]{64}[.]json",path.name)
+            if not journal and not backup and not (allow_hot and path.name == self._path.name+"-journal"):
                 raise ValueError("diagnostic recovery required")
             obs = path.lstat()
             if (not stat.S_ISREG(obs.st_mode) or obs.st_nlink != 1 or obs.st_dev != root.st_dev
                     or getattr(obs,"st_file_attributes",0) & 0x400
-                    or obs.st_size > (MAX_RECORD_BYTES if journal else _DB_LIMIT)):
+                    or obs.st_size > (MAX_RECORD_BYTES if journal else MAX_BACKUP_BYTES if backup else _DB_LIMIT)):
                 raise ValueError("unsafe diagnostic evidence")
 
     def _artifact(self,path,limit):
@@ -175,6 +189,7 @@ class IsolatedDiagnosticService:
             raise ValueError("diagnostic recovery required")
         if (observed[1],digest(observed[3])) != (rev,current):
             raise ValueError("diagnostic snapshot lineage changed")
+        DiagnosticBackupStore(self).scan()
         if any(r.outcome == "GAP" for r in receipts):
             self._incomplete = True
         return receipts
@@ -231,7 +246,7 @@ class IsolatedDiagnosticService:
         self._incomplete = True
         return _failure()
 
-    def _transaction(self, action, *, event=None, kind):
+    def _transaction(self, action, *, event=None, kind, maintenance=None):
         if not self._gate.acquire(blocking=False):
             return self._storage_failure()
         try:
@@ -258,8 +273,19 @@ class IsolatedDiagnosticService:
                             return self._storage_failure()
                     elif op not in self._live:
                         return rejected()
-                service = DiagnosticService(state, **self._limits)
-                result = action(service)
+                schema,limit = diagnostic_format(raw)
+                if maintenance is not None:
+                    try:
+                        state,limit = maintenance((state,rev,seen,raw))
+                    except PermissionError:
+                        return rejected()
+                    result = Result(ResultStatus.OK)
+                else:
+                    limits = dict(self._limits)
+                    if limit is not None:
+                        limits["log_limit"] = limit
+                    service = DiagnosticService(state, **limits)
+                    result = action(service)
                 if result.status is not ResultStatus.OK:
                     return result
                 if event is not None and event.task.state is TaskState.QUEUED:
@@ -268,7 +294,7 @@ class IsolatedDiagnosticService:
                     intent = journal.begin(kind,event_id,rev,digest(raw),digest(raw))
                     journal.finish(intent,"GAP")
                     return self._storage_failure()
-                proposed = encode_diagnostics(state, rev+1, seen)
+                proposed = encode_diagnostics(state, rev+1, seen, log_limit=limit)
                 intent = journal.begin(kind,event_id,rev,digest(raw),digest(proposed))
                 self._checkpoint("diagnostics:after_intent")
                 if con.execute("UPDATE diagnostic_snapshot SET revision=?,envelope=? "
@@ -454,6 +480,114 @@ class IsolatedDiagnosticService:
             raise RuntimeError("diagnostic fixture busy")
         try:
             return self._audit(self._read())
+        finally:
+            self._gate.release()
+
+    def preview_backup_fixture(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            observed = self._read()
+            self._audit(observed)
+            return DiagnosticBackupStore(self).prepare(observed)[0]
+        finally:
+            self._gate.release()
+
+    def create_backup_fixture(self,preview,*,confirm):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            observed = self._read()
+            self._audit(observed)
+            store = DiagnosticBackupStore(self)
+            if store.prepare(observed)[0] != preview:
+                raise ValueError("stale diagnostic backup preview")
+            return store.create(observed,confirm=confirm)
+        finally:
+            self._gate.release()
+
+    def retained_backups_fixture(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            self._audit(self._read())
+            return DiagnosticBackupStore(self).scan()
+        finally:
+            self._gate.release()
+
+    def _maintenance_plan(self,observed,kind,limit):
+        state,rev,seen,raw = observed
+        schema,persisted = diagnostic_format(raw)
+        if kind == "MIGRATION":
+            if schema != 1 or limit is not None:
+                raise ValueError("unsupported diagnostic migration")
+            limit = self._limits["log_limit"]
+        elif kind != "RETENTION" or schema != 2:
+            raise ValueError("retention requires migrated envelope")
+        if type(limit) is not int or not 1 <= limit <= MAX_LOGS:
+            raise ValueError("invalid diagnostic retention limit")
+        copy,_,_ = decode_diagnostics(raw)
+        removed = max(0,len(copy.logs)-limit)
+        if kind == "MIGRATION" and removed:
+            raise ValueError("migration must preserve every log")
+        if removed:
+            del copy.logs[:removed]
+            copy.log_truncated = True
+        proposed = encode_diagnostics(copy,rev+1,seen,log_limit=limit)
+        check,new_rev,new_seen = decode_diagnostics(proposed)
+        if (new_rev != rev+1 or new_seen != seen or check.issues != state.issues
+                or check.tasks != state.tasks or check.issue_overflow != state.issue_overflow
+                or check.logs != state.logs[removed:]):
+            raise ValueError("diagnostic transform changed protected data")
+        preview = DiagnosticMaintenancePreview(kind,rev,schema,2,limit,removed,
+                    Fingerprint(digest(raw)),Fingerprint(digest(proposed)))
+        return preview,copy,limit
+
+    def _preview_maintenance(self,kind,limit):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            observed = self._read()
+            self._audit(observed)
+            return self._maintenance_plan(observed,kind,limit)[0]
+        finally:
+            self._gate.release()
+
+    def preview_migration_fixture(self):
+        return self._preview_maintenance("MIGRATION",None)
+
+    def preview_retention_fixture(self,log_limit):
+        return self._preview_maintenance("RETENTION",log_limit)
+
+    def apply_maintenance_fixture(self,preview,*,confirm):
+        if type(preview) is not DiagnosticMaintenancePreview or preview.kind not in ("MIGRATION","RETENTION"):
+            return rejected()
+        def prepare(observed):
+            limit = None if preview.kind == "MIGRATION" else preview.log_limit
+            exact,copy,new_limit = self._maintenance_plan(observed,preview.kind,limit)
+            if exact != preview or confirm(exact) is not True:
+                raise PermissionError("stale or unconfirmed diagnostic maintenance")
+            # Migration requires a pre-existing review backup of the exact
+            # old revision. It intentionally excludes all log rows.
+            if preview.kind == "MIGRATION" and not any(
+                    item.revision == preview.revision and item.source_fingerprint == preview.source_fingerprint
+                    for item in DiagnosticBackupStore(self).scan()):
+                raise PermissionError("exact diagnostic backup required")
+            if self._maintenance_plan(observed,preview.kind,limit)[0] != exact:
+                raise ValueError("diagnostic maintenance changed")
+            return copy,new_limit
+        return self._transaction(None,kind=preview.kind,maintenance=prepare)
+
+    def retention_status_fixture(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            observed = self._read()
+            self._audit(observed)
+            schema,limit = diagnostic_format(observed[3])
+            return {"schema":schema,"log_limit":limit if limit is not None else self._limits["log_limit"],
+                    "persistent":schema==2,"log_count":len(observed[0].logs),
+                    "automatic_backup_deletion":False,"restore_allowed":False}
         finally:
             self._gate.release()
 

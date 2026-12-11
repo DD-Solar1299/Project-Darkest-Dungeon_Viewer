@@ -9,7 +9,7 @@ from dd_viewer.shared.models.identity import Fingerprint, require_uuid
 MAX_RECORDS = 2048
 MAX_RECORD_BYTES = 4096
 _PHASES = ("PREPARING", "COMMITTED", "GAP")
-_KINDS = ("TASK", "LIFECYCLE", "DELETE_LOGS")
+_KINDS = ("TASK", "LIFECYCLE", "DELETE_LOGS", "MIGRATION", "RETENTION")
 
 
 @dataclass(frozen=True, slots=True)
