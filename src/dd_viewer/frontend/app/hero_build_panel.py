@@ -1,5 +1,7 @@
 """P02 transient Build selection; all identity/rule decisions belong to A06."""
 from dd_viewer.frontend.ui_language import relabel_choice
+from dd_viewer.frontend.components.primitives import SegmentChoice
+from dd_viewer.frontend.components.state import DataState,present_status_badge
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QShortcut,QKeySequence
 import html
@@ -55,11 +57,12 @@ class HeroBuildPanel(QWidget):
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
         row=QHBoxLayout()
-        self.mode=QComboBox()
+        self.mode=SegmentChoice()
         self.mode.addItem(self.shell.ui("field.base"),"BASE")
         self.mode.addItem(self.shell.ui("field.user_preview"),"USER_PREVIEW")
         self.mode.addItem(self.shell.ui("field.save_blocked_a06"),"SAVE")
-        self.mode.model().item(2).setEnabled(False)
+        self.mode.setTabEnabled(2,False)
+        layout.addWidget(self.mode)
         self.resolve_level=QSpinBox()
         self.resolve_level.setRange(-1,999999)
         self.resolve_level.setSpecialValueText("Resolve unknown")
@@ -71,7 +74,7 @@ class HeroBuildPanel(QWidget):
         self.skill=QComboBox()
         self.preview=QPushButton()
         self.reset=QPushButton()
-        for w in (self.mode,self.resolve_level,self.weapon,self.armour,self.skill,self.preview,self.reset):row.addWidget(w)
+        for w in (self.resolve_level,self.weapon,self.armour,self.skill,self.preview,self.reset):row.addWidget(w)
         layout.addLayout(row)
         extra=QHBoxLayout()
         self.add_skill=QPushButton("Add selected skill")
@@ -434,8 +437,9 @@ class HeroBuildPanel(QWidget):
         self.send_viewer.setEnabled(bool(valid and not pending and self.shell.hero_viewer_panel is not None))
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
-        self.note.setText(self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
-            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.shell.ui("error.code.invalid_input")+": "+", ".join(invalid) if invalid else "")+(" | "+self.display_message() if self.message else ""))
+        present_status_badge(self.note,self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
+            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.shell.ui("error.code.invalid_input")+": "+", ".join(invalid) if invalid else "")+(" | "+self.display_message() if self.message else ""),
+            state=DataState.LOADING if self.task_id is not None else DataState.STALE if self.stale and self.snapshot is not None else None)
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
