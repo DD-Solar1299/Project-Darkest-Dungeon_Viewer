@@ -173,3 +173,43 @@ def test_retention_limit_blocks_without_evicting(monkeypatch):
         with pytest.raises(ValueError, match="journal limit"):
             disk.publish_fixture(new, n)
         assert retained_bytes(disk) == before
+
+def test_historical_receipt_lookup_is_read_only_after_resume():
+    with IsolatedDiskStaging() as disk:
+        first, s = prepared()
+        old = disk.publish_fixture(first, s)
+        j, data = prepared(old.committed)
+        interrupt(disk, j, data, "stage:after_replace")
+        aborted = disk.reconcile_fixture(j.plan.transaction_id, confirm=lambda _: True)
+        new, n = prepared(old.committed)
+        latest = disk.publish_fixture(new, n)
+        before = retained_bytes(disk)
+        assert disk.retained_receipt_fixture(first.plan.transaction_id) == old
+        assert disk.retained_receipt_fixture(j.plan.transaction_id) == aborted
+        assert disk.retained_receipt_fixture(new.plan.transaction_id) == latest
+        assert retained_bytes(disk) == before
+
+
+def test_missing_terminal_receipt_does_not_allow_new_transaction():
+    with IsolatedDiskStaging() as disk:
+        j, s = prepared()
+        interrupt(disk, j, s, "stage:after_replace")
+        new, n = prepared(uid=j.plan.workspace_id)
+        with pytest.raises(ValueError, match="missing terminal"):
+            disk.publish_fixture(new, n)
+        assert not disk._path("journal", new.plan.transaction_id).exists()
+
+
+def test_missing_committed_revision_or_unrecognized_artifact_blocks_resume():
+    with IsolatedDiskStaging() as disk:
+        first, s = prepared()
+        old = disk.publish_fixture(first, s)
+        new, n = prepared(old.committed)
+        extra = disk._root / "unknown.txt"
+        extra.write_bytes(b"unknown")
+        with pytest.raises(ValueError, match="unresolved scratch artifact"):
+            disk.publish_fixture(new, n)
+        extra.unlink()
+        disk._path("snapshot", first.plan.transaction_id).unlink()
+        with pytest.raises((ValueError, OSError)):
+            disk.publish_fixture(new, n)

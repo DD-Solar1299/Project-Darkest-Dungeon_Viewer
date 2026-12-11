@@ -228,6 +228,14 @@ class IsolatedDiskStaging:
             break
         raise ValueError("unattributed or invalid temporary record")
 
+    def _require_absent(self, path):
+        self._guard()
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return
+        raise ValueError("retention destination exists")
+
     def _retained_path(self, tx, token):
         require_uuid(tx, "transaction")
         require_uuid(token, "artifact token")
@@ -257,7 +265,9 @@ class IsolatedDiskStaging:
             by_tx[tx] = row
             operations.add(plan.operation_id)
             receipt_path = self._path("receipt", tx)
-            receipt = self._read(receipt_path, CommitReceipt)
+            receipt = self._optional(receipt_path, CommitReceipt)
+            if receipt is None:
+                raise ValueError("missing terminal history receipt")
             allowed.update((self._path("journal", tx), receipt_path))
             if (receipt.plan != plan or receipt.state != row.state
                     or receipt.reason != row.reason):
@@ -345,8 +355,7 @@ class IsolatedDiskStaging:
                     raw = self._artifact_bytes(path)
                     self._temporary_matches(raw, journal)
                     dest = self._retained_path(tx, token)
-                    if dest.exists():
-                        raise ValueError("retention destination exists")
+                    self._require_absent(dest)
                     records.append((path, dest, raw))
             if not records:
                 return ()
@@ -360,17 +369,39 @@ class IsolatedDiskStaging:
                          p for p, _, _ in records):
                 raise ValueError("temporary inventory changed")
             for path, dest, raw in records:
-                if self._artifact_bytes(path) != raw or dest.exists():
+                if self._artifact_bytes(path) != raw:
                     raise ValueError("temporary record changed")
+                self._require_absent(dest)
             for path, dest, raw in records:
                 checkpoint("retain:before_replace")
-                if self._artifact_bytes(path) != raw or dest.exists():
+                if self._artifact_bytes(path) != raw:
                     raise ValueError("temporary record changed")
+                self._require_absent(dest)
                 os.replace(path, dest)
                 checkpoint("retain:after_replace")
                 if self._artifact_bytes(dest) != raw:
                     raise ValueError("retained record readback mismatch")
             return tuple(dest.name for _, dest, _ in records)
+        finally:
+            self._lock.release()
+
+    def retained_receipt_fixture(self, tx):
+        """Read only a terminal historical receipt after full ledger validation.
+
+        Unlike inspect/reconcile (most recent attempt), this does not compare
+        a historical transaction to today's pointer as if it were current.
+        """
+        require_uuid(tx, "transaction")
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("scratch writer busy")
+        try:
+            rows = self._journals()
+            selected = next((row for row in rows if row.plan.transaction_id == tx), None)
+            if selected is None:
+                raise ValueError("unknown transaction")
+            current, _, _ = self._observed_current()
+            self._audit_retention(rows, current, selected.plan.workspace_id)
+            return self._read(self._path("receipt", tx), CommitReceipt)
         finally:
             self._lock.release()
 
