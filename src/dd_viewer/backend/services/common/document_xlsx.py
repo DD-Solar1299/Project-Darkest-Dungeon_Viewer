@@ -222,4 +222,7 @@ def display_tables(plan):
 
 
 def render_display_xlsx(plan):
-    return _render_tables(display_tables(plan), len(plan.dataset.rows), len(plan.dataset.selected_fields))
+    from dd_viewer.backend.services.common.document_display import display_counts
+    tables = display_tables(plan)
+    records, fields = display_counts(plan)
+    return _render_tables(tables, records, fields)

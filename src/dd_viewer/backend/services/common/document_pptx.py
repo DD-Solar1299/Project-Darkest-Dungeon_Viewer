@@ -188,4 +188,7 @@ def display_slides(plan):
 
 
 def render_display_pptx(plan):
-    return _render_slides(display_slides(plan), len(plan.dataset.rows))
+    from dd_viewer.backend.services.common.document_display import display_counts
+    slides = display_slides(plan)
+    records, _ = display_counts(plan)
+    return _render_slides(slides, records)
