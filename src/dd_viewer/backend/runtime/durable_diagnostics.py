@@ -1,0 +1,307 @@
+"""I12 private SQLite snapshot candidate over existing A19 semantics.
+
+One trusted fixture owner at a time. No actual app path, native lock, hot
+journal recovery, external log export, product authority or implicit retry.
+Logical log deletion is not a secure erase claim.
+"""
+from dataclasses import replace
+from pathlib import Path
+import sqlite3
+import stat
+from tempfile import TemporaryDirectory, gettempdir
+from threading import Lock
+
+from dd_viewer.backend.runtime.diagnostic_storage import SessionDiagnosticStorage
+from dd_viewer.backend.runtime.diagnostic_codec import (
+    MAX_BYTES, MAX_LOGS, MAX_TASKS, MAX_ISSUES, MAX_SEEN,
+    encode_diagnostics, decode_diagnostics,
+)
+from dd_viewer.backend.services.common.diagnostics import DiagnosticService, rejected
+from dd_viewer.shared.contracts.task import TaskEvent, TaskState
+from dd_viewer.shared.contracts.result import Result, ResultStatus
+from dd_viewer.shared.errors import ErrorInfo, ErrorCode, ErrorCategory, Severity
+from dd_viewer.shared.models.identity import require_uuid
+
+_APP_ID = 0x44443132
+_DB_LIMIT = 32 * 1024 * 1024
+_DDL = """CREATE TABLE diagnostic_snapshot (
+    singleton INTEGER PRIMARY KEY CHECK(singleton=1),
+    revision INTEGER NOT NULL CHECK(revision>=0),
+    envelope BLOB NOT NULL CHECK(length(envelope)>0)
+)"""
+
+
+def _failure():
+    return Result(ResultStatus.ERROR, errors=(ErrorInfo(
+        ErrorCode.IO_ERROR, ErrorCategory.IO, Severity.ERROR,
+        "diagnostics.storage_unavailable"),))
+
+
+def _unknown(data):
+    return Result(ResultStatus.PARTIAL, data, warnings=(ErrorInfo(
+        ErrorCode.IO_ERROR, ErrorCategory.TASK, Severity.WARNING,
+        "diagnostics.historical_state_unknown"),))
+
+
+class IsolatedDiagnosticService:
+    """Existing Diagnostics protocol plus private fixture inspection."""
+
+    def __init__(self, *, log_limit=MAX_LOGS, task_limit=MAX_TASKS, issue_limit=MAX_ISSUES):
+        self._limits = self._check_limits(log_limit, task_limit, issue_limit)
+        self._temporary = TemporaryDirectory(prefix="dd-i12-isolated-")
+        self._root = Path(self._temporary.name)
+        root = self._root.lstat()
+        self._root_id = (root.st_dev, root.st_ino)
+        self._init_local()
+        try:
+            with self._path.open("xb"):
+                pass
+            st = self._path.lstat()
+            self._db_id = (st.st_dev, st.st_ino)
+            con = self._connect()
+            try:
+                con.execute("PRAGMA journal_mode=DELETE")
+                con.execute("PRAGMA synchronous=FULL")
+                con.execute("PRAGMA secure_delete=ON")
+                con.execute("BEGIN IMMEDIATE")
+                con.execute(f"PRAGMA application_id={_APP_ID}")
+                con.execute("PRAGMA user_version=1")
+                con.execute(_DDL)
+                con.execute("INSERT INTO diagnostic_snapshot VALUES(1,0,?)",
+                            (encode_diagnostics(SessionDiagnosticStorage(), 0, ()),))
+                con.commit()
+            finally:
+                con.close()
+            self._read()
+        except BaseException:
+            self._temporary.cleanup()
+            raise
+
+    @staticmethod
+    def _check_limits(log, task, issue):
+        if any(type(n) is not int or not 1 <= n <= cap
+               for n, cap in ((log, MAX_LOGS), (task, MAX_TASKS), (issue, MAX_ISSUES))):
+            raise ValueError("bounded diagnostic limits required")
+        return {"log_limit":log,"task_limit":task,"issue_limit":issue}
+
+    def _init_local(self):
+        self._gate = Lock()
+        self._closed = False
+        self._uncertain = False
+        self._live = set()
+        self._checkpoint = lambda _: None
+
+    @property
+    def _path(self):
+        return self._root / "diagnostics.sqlite3"
+
+    def _fixture_locator(self):
+        self._guard()
+        return self._root, self._root_id, self._db_id, tuple(self._limits.values())
+
+    @classmethod
+    def _attach_fixture(cls, locator):
+        root, root_id, db_id, limits = locator
+        if (not isinstance(root, Path) or not root.is_absolute()
+                or not root.name.startswith("dd-i12-isolated-")
+                or root.parent.resolve(strict=True) != Path(gettempdir()).resolve(strict=True)):
+            raise ValueError("invalid diagnostic fixture locator")
+        obj = cls.__new__(cls)
+        obj._root, obj._root_id, obj._db_id, obj._temporary = root, root_id, db_id, None
+        obj._limits = cls._check_limits(*limits)
+        obj._init_local()
+        obj._guard()
+        return obj
+
+    def _guard(self):
+        if self._closed:
+            raise RuntimeError("diagnostic fixture closed")
+        root = self._root.lstat()
+        st = self._path.lstat()
+        if (not stat.S_ISDIR(root.st_mode) or (root.st_dev,root.st_ino) != self._root_id
+                or getattr(root,"st_file_attributes",0) & 0x400
+                or not stat.S_ISREG(st.st_mode) or st.st_nlink != 1
+                or (st.st_dev,st.st_ino) != self._db_id or st.st_dev != root.st_dev
+                or getattr(st,"st_file_attributes",0) & 0x400 or st.st_size > _DB_LIMIT):
+            raise ValueError("unsafe diagnostic fixture path")
+        # Hot journal or unexpected files: do not let SQLite implicitly recover
+        # or adopt a replacement in this first clean-reopen candidate.
+        if {p.name for p in self._root.iterdir()} != {self._path.name}:
+            raise ValueError("diagnostic recovery required")
+
+    def _connect(self):
+        self._guard()
+        con = sqlite3.connect(self._path.as_uri()+"?mode=rw", uri=True,
+                              timeout=0, isolation_level=None)
+        return con
+
+    def _observe(self, con):
+        if (con.execute("PRAGMA application_id").fetchone() != (_APP_ID,)
+                or con.execute("PRAGMA user_version").fetchone() != (1,)
+                or con.execute("PRAGMA journal_mode").fetchone() != ("delete",)
+                or con.execute("PRAGMA quick_check").fetchall() != [("ok",)]
+                or con.execute("SELECT type,name,sql FROM sqlite_master").fetchall()
+                   != [("table","diagnostic_snapshot",_DDL)]):
+            raise ValueError("diagnostic database schema or integrity mismatch")
+        rows = con.execute("SELECT singleton,revision,length(envelope) FROM diagnostic_snapshot").fetchall()
+        if (len(rows) != 1 or rows[0][0] != 1 or type(rows[0][1]) is not int
+                or not 0 < rows[0][2] <= MAX_BYTES):
+            raise ValueError("invalid diagnostic snapshot row")
+        raw = con.execute("SELECT envelope FROM diagnostic_snapshot WHERE singleton=1").fetchone()[0]
+        state, rev, seen = decode_diagnostics(raw)
+        if rev != rows[0][1]:
+            raise ValueError("diagnostic revision mismatch")
+        return state, rev, seen, raw
+
+    def _read(self):
+        con = self._connect()
+        try:
+            con.execute("BEGIN")
+            value = self._observe(con)
+            con.rollback()
+        finally:
+            con.close()
+        self._guard()
+        return value
+
+    def _projection(self, state):
+        data = DiagnosticService(state, **self._limits).snapshot().data
+        interrupted = any(not row.task.state.terminal and row.task.operation_id not in self._live
+                          for row in data.tasks)
+        if interrupted or state.issue_overflow:
+            # Never present historical RUNNING as a live worker or as failure.
+            data = replace(data, tasks=tuple(row for row in data.tasks if row.task.state.terminal
+                                              or row.task.operation_id in self._live),
+                           issue_count=None)
+            return _unknown(data)
+        return Result(ResultStatus.OK, data)
+
+    def _transaction(self, action, *, event=None):
+        if not self._gate.acquire(blocking=False):
+            return _failure()
+        try:
+            if self._uncertain:
+                return _failure()
+            con = self._connect()
+            attempted = False
+            try:
+                con.execute("PRAGMA synchronous=FULL")
+                con.execute("PRAGMA secure_delete=ON")
+                con.execute("BEGIN IMMEDIATE")
+                state, rev, seen, raw = self._observe(con)
+                if event is not None:
+                    op = event.task.operation_id
+                    if event.task.state is TaskState.QUEUED:
+                        if op in seen:
+                            return rejected()
+                        if len(seen) >= MAX_SEEN:
+                            return _failure()
+                    elif op not in self._live:
+                        return rejected()
+                service = DiagnosticService(state, **self._limits)
+                result = action(service)
+                if result.status is not ResultStatus.OK:
+                    return result
+                if event is not None and event.task.state is TaskState.QUEUED:
+                    seen = (*seen, op)
+                if len(state.tasks) > self._limits["task_limit"]:
+                    return _failure()
+                proposed = encode_diagnostics(state, rev+1, seen)
+                if con.execute("UPDATE diagnostic_snapshot SET revision=?,envelope=? "
+                               "WHERE singleton=1 AND revision=? AND envelope=?",
+                               (rev+1, proposed, rev, raw)).rowcount != 1:
+                    raise ValueError("stale diagnostic snapshot")
+                if self._observe(con)[3] != proposed:
+                    raise ValueError("diagnostic transaction readback mismatch")
+                self._checkpoint("diagnostics:before_commit")
+                attempted = True
+                con.commit()
+                self._checkpoint("diagnostics:after_commit")
+            except BaseException:
+                if attempted:
+                    self._uncertain = True
+                raise
+            finally:
+                if con.in_transaction:
+                    con.rollback()
+                con.close()
+            try:
+                confirmed = self._read()
+                if confirmed[3] != proposed:
+                    raise ValueError("diagnostic commit readback changed")
+            except BaseException:
+                self._uncertain = True
+                raise
+            if event is not None:
+                if event.task.state.terminal:
+                    self._live.discard(op)
+                elif event.task.state is TaskState.QUEUED:
+                    self._live.add(op)
+            return self._projection(confirmed[0])
+        except (OSError, ValueError, TypeError, RuntimeError, sqlite3.Error, OverflowError):
+            # Do not recursively log a diagnostic storage failure or alter
+            # the business result that supplied the original observation.
+            return _failure()
+        finally:
+            self._gate.release()
+
+    def snapshot(self):
+        if not self._gate.acquire(blocking=False):
+            return _failure()
+        try:
+            return self._projection(self._read()[0]) if not self._uncertain else _failure()
+        except (OSError, ValueError, TypeError, RuntimeError, sqlite3.Error):
+            return _failure()
+        finally:
+            self._gate.release()
+
+    def list_errors(self, source_id=None):
+        if source_id is not None:
+            require_uuid(source_id, "source_id")
+        result = self.snapshot()
+        if result.status is ResultStatus.ERROR:
+            return result
+        return replace(result, data=tuple(i for i in result.data.issues if i.resolved_at is None
+                       and (source_id is None or i.source_id == source_id)))
+
+    def record_task(self, event, operation, source_id, result=None):
+        if not isinstance(event, TaskEvent):
+            return rejected()
+        return self._transaction(lambda service: service.record_task(event,operation,source_id,result),
+                                 event=event)
+
+    def lifecycle_failure(self):
+        return self._transaction(lambda service: service.lifecycle_failure())
+
+    def delete_logs(self, ids, *, confirmed):
+        return self._transaction(lambda service: service.delete_logs(ids,confirmed=confirmed))
+
+    def inspect_fixture(self):
+        """Read-only observation, not authority or a recovery grant."""
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            state, rev, seen, raw = self._read()
+            return {"revision":rev, "historical_active":tuple(row.task.operation_id
+                     for row in state.tasks.values() if not row.task.state.terminal
+                     and row.task.operation_id not in self._live),
+                    "seen_operations":len(seen), "uncertain":self._uncertain}
+        finally:
+            self._gate.release()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def close(self):
+        if not self._gate.acquire(blocking=False):
+            raise RuntimeError("diagnostic fixture busy")
+        try:
+            if not self._closed:
+                self._closed = True
+                if self._temporary is not None:
+                    self._temporary.cleanup()
+        finally:
+            self._gate.release()
