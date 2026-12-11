@@ -1,6 +1,8 @@
 """Cross-host test-only I09/I10 candidate materialization and reopen. Never product export."""
 import hashlib
 import json
+import re
+from uuid import UUID
 from io import BytesIO
 from pathlib import Path
 import runpy
@@ -61,7 +63,21 @@ def mod_projection(root):
     # Explicitly exclude only independent fixture identity/provenance fields from equality.
     # Retain every original manifest byte as evidence and validate actual payload against it.
     dynamic = {"workspace_id", "snapshot_sha256", "review_sha256", "stage_sha256"}
-    return {k: v for k, v in manifest.items() if k not in dynamic}
+    assert str(UUID(manifest["workspace_id"])) == manifest["workspace_id"]
+    for key in dynamic - {"workspace_id"}:
+        assert re.fullmatch(r"[0-9a-f]{64}", manifest[key]), key
+    projected = {k: v for k, v in manifest.items() if k not in dynamic}
+    # This scenario selects exactly one independently generated fixture file.
+    # Normalize its UUID only, preserving rule type, status, order and all other blockers.
+    syntax = [b for b in projected["blockers"] if b.startswith("candidate.syntax.")]
+    assert len(syntax) == 1
+    match = re.fullmatch(r"candidate\.syntax\.([0-9a-f-]{36}):UNKNOWN", syntax[0])
+    assert match and str(UUID(match.group(1))) == match.group(1)
+    projected["blockers"] = [
+        "candidate.syntax.<fixture-file-id>:UNKNOWN" if b == syntax[0] else b
+        for b in projected["blockers"]
+    ]
+    return projected
 
 def zip_projection(raw):
     out = {}
