@@ -72,6 +72,8 @@ def normalize(result):
         claims = []
         for f in node.fields:
             target = ("effect" if entity in ("combat_skill", "combat_move_skill", "riposte_skill") and f.name == "effect"
+                else "effect" if entity == "combat_skill" and f.name in ("human_effects", "beast_effects")
+                else "effect" if entity == "effect" and f.name == "riposte_effect"
                 else "buff" if entity == "effect" and f.name == "buff_ids"
                 else "upgrade_requirement" if entity in ("weapon", "armour") and f.name == "upgradeRequirementCode"
                 else None)
@@ -79,7 +81,7 @@ def normalize(result):
                 # Empty/whitespace-only direct IDs cannot form ReferenceClaim.
                 # Keep their original fields below; never trim a nonblank ID.
                 claims.extend(ReferenceClaim(target, v.value, _evidence(result, v)) for v in f.values
-                    if (v.value.strip() if target in ("effect", "buff") else v.value))
+                    if v.value.strip())
         # Preserve raw token order and empty fields; no integer coercion of IDs or rank strings.
         raw = tuple((f.name, tuple(v.raw for v in f.values)) for f in node.fields)
         parsed = {"node": node.name, "fields": tuple((f.name, tuple(v.value for v in f.values)) for f in node.fields)}
@@ -87,7 +89,10 @@ def normalize(result):
     if errors:
         return NormalizationReport((), tuple(errors), False)
     if result.kind is FileKind.HERO_INFO:
-        hero=class_candidate(result)
+        try:
+            hero=class_candidate(result)
+        except ValueError as exc:
+            return NormalizationReport((), (str(exc),), False)
         if hero is not None:
             candidates.append(hero)
     return NormalizationReport(tuple(candidates), (), True)
