@@ -618,3 +618,62 @@ Native Collect의 BuffActive 호출 args: actor in RCX/R8, buff entry+8 in RDX, 
 64 branch cases: accepted bool × alternate bool × target eligible bool × mask0..7; 32 skip before route,16 alternate unresolved,8 direct skipped-target,7 direct-copy,1 direct-original. Abstraction of selected paths, no probability or real game counts. Target flag0/1 mapping2/2, independent mask token groups8/8; first128 list model with only final buff granting capture immunity at 127/128/129 entries produces true/true/false (class mask absent), actual actor buff capacity unknown. No real game tests. Duplicate pointers may be appended by CT but native selected path has conditional prior pointer-list skip, not global dedup guarantee; native effect-specific filters, alternate path and repeated target/phase still matter.
 ### Integration and handoff
 No new code interval, current 86/2779/36-of-78 partial pair matrix unchanged. New semantic evidence CT→IM pointer provenance on 2 selected caller paths, separate scalar path and alternate route, native target selection correspondence; CT native predicate vs IM presence, UI query separation and first128 limit remain. ENG-003/005, TV05/06 research input and GR/V4-3 typed Effect/Buff semantic research; no parser/REQ/Plan changes. Actual game target/repeat, deferred path, effect copy lifetime and full enum semantics, FMOD raw, rights/approved isolation remain. G14 STATIC_PARTIAL, TV31 and V5 TV17 NOT_RUN, RIGHTS OPEN/product NONE; independent branch only, original/Save/main unchanged, no new doc/DB/ID.
+
+
+## 2026-12-12 KST — DLL 충돌 판정 및 해결 기법 통합 연구 (연구 후보, 제품 계약 아님)
+사용자 지정 통합 연구. 가이드/W39/W40 및 ENG R002 고정 93d2d9bb / 35 REQ·35 AC·17 TV·115 관계 재확인. 기존 연구 head2ad53f7/blob fba78806에서 L05/L06/L07/L09, MinHook 6d885ef, FMOD 4e49866, cap 교차 연구, 통합 02f5674, layout 1bb8440, combat 589431f, 5개 후속 7b91ee7, same-entry 7a58042, DCF b3c78c2, Effect 2ad53f7 재사용. 이번은 저장된 실제 정적 증거 통합 및 순수 JS 합성 판정 검사만 수행; 원본 바이너리 신규 해시/디스어셈블리/실행·변경 없음. G14 원문/다른 담당 branch/승인 계약 불변.
+
+### 1. 충돌 분류 (복수 선택 가능, 기존 연구용 이름)
+| 분류 | 확인 범위 및 사례 | 해결 후보 |
+|---|---|---|
+| 코드 범위 | Town–SW 동일 entry, 5B 계획 vs 16B 검사 창; Town 실제 overwrite 미실행 | 지원 버전 및 기능 분리, 단일 변경 책임 후보 |
+| 무결성 검사 | Town/SW 상호 live guard, Hero–DCF ActorDot 제한 hash 예외 | 기존 검사 보존, 제작자가 검증한 예외만 정확 범위 재사용 |
+| 빌드/ABI | Town original41/66 latest; definition stride1064→1160, buff472→1048, equipped1448 유지와 actor offset+112 | 정확 빌드별 구조/인자/소유권 검증, 주소 매핑만으로 지원 판정 금지 |
+| 로더/의존성 | Shared/Town dynamic API, DDModLoader0.24 worker 및 다른 버전 source evidence 구분 | 하나의 책임 있는 초기화 경로, 실제 모듈 선택/순서/중복 실행 검사 |
+| Hook 관리 | MinHook 외부/Shared/Town 독립 영역, DKUtil 및 자체 writer | 단일 변경 책임, 합의된 호출 및 해제·수명 계약 후보 |
+| 값/시점 | Death/Prot scan 순차 모델4/10 의도 불일치; worker 순서 미실측 | 충돌 값 회피 가능성 검토, 의미 기반 범위 분리 후보, 순서만으로 보장 금지 |
+| 게임 규칙 | CT→IM pointer2/3, native active vs presence·128 제한, BI UI filter | 조건·대상·중복·예외·표시 보존 및 명시적 의미 선택 |
+| 데이터 제공자 | 별도 JSON 탐색, effective mod order와 동일성 미입증 | GR/A05의 typed ID·provider/ordered profile 재사용, 데이터 해결 우선 |
+| 리소스/수명 | BI ShowTooltip→DCF G 직접2회, G 32KiB→1MiB/3 writes, FMOD bank/event lifecycle | 참조 수명, 초기화·해제, 누락 및 기존 리소스 보존 검증 |
+| 부분 적용/복구 | DCF 순차 writer/MinHook queue 실패 잔류, 외부 소유권 미검사 | 적용 전 준비/상태 확인, 실패 중단, 복구 검증·재시작 후보 |
+분류는 판정/제품 ID 신규 생성 아님. 원래 byte 검사 우회, 전역 상수 치환, 무승인 주입, 제3자 DLL 수정/재배포 등은 해결 후보의 채택으로 처리하지 않는다.
+
+### 2. 최신 78쌍 연구 색인
+P = 일부 위치 투영 비교, U = 이 매트릭스에서 위치 비교 미실시 (다른 종류 증거 존재 가능). D/I = 직접 진입점 경쟁/검사 중첩, H = 제한 hash 예외, S = 동일 함수 범위, L = 로더/의존 관계, M = 독립 관리자, V = 값·시점, F = 기능 영향, T = 확인된 직접 호출/포인터 관계, R = 리소스/수명, P in suffix context = 제공자 후보, ? = 추정/미확인. 이 표의 표식은 상호배타적인 충돌 확정/안전 상태가 아니다. 특히 T는 실제 런타임 전달/충돌 성공이 아님. 표식이 없다고 해당 위험을 배제하지 않음. 
+| 모듈 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 DDModLoader | — | U/L | U/L? | U/L | U/L | U/L | U/L | U/L | U/L | U/L | U/L | U/L | U/L |
+| 2 Shared Loader | — | — | U/L/M | U/F? | U | U | U | U | U | U | U | U | U/M? |
+| 3 TownRules | — | — | — | P | P | P | P | P/D/I | P | U | P | P | U/M? |
+| 4 HeroSkinViewer | — | — | — | — | P | P | P | P | P/I/H | U/F/R | P | P/S | U/M? |
+| 5 custom_type_effects | — | — | — | — | — | P/F/T | P/F/P | P | P | U | P | P | U/M? |
+| 6 dd_immune | — | — | — | — | — | — | P/F/P | P | P | U | P | P | U/M? |
+| 7 buff_icon | — | — | — | — | — | — | — | P | P/R/T | U | P | P | U/M? |
+| 8 scroll_wheel | — | — | — | — | — | — | — | — | P | U | P | P | U/M? |
+| 9 DarkestCrashFix | — | — | — | — | — | — | — | — | — | U | P | P | U/M? |
+| 10 FmodCrashFix | — | — | — | — | — | — | — | — | — | — | U | U | U/M? |
+| 11 DeathBlowCapMod | — | — | — | — | — | — | — | — | — | — | — | P/V | U/M? |
+| 12 ProtectionCapMod | — | — | — | — | — | — | — | — | — | — | — | — | U/M? |
+| 13 MinHook | — | — | — | — | — | — | — | — | — | — | — | — | — |
+위치 비교 대상 9개: Town25(13 원래+12 후보, 16B 검사 창), Hero32, CT1, IM1, BI5, SW6, DCF10(A provisional/G3), Death1, Prot5 =86. 교차 조합 수 재계산 2779, 36/78 partial, 42/78 해당 위치 비교 미실시. 기존 관측 직접 교집합1(Town/SW), 동일 unwind8(그 중 Hero/Prot7), HSV hash overlap1(DCF ActorDot). 직접 교집합과 hash 검사는 별도 분모. 위치 비교 없는 Shared/FMOD/loader/MinHook 등은 범위 부재로 무충돌 처리하지 않음. 기존 11쌍 역사 색인은 당시 기록 유지; 이 표가 현행 연구 색인. 원래 78쌍 및 count 산술 JS 검증, 실제 2779 byte 대조는 b3c78c2 재사용, 이번 재실행 아님. 모든 쌍 runtime NOT_RUN, actual full compatibility pass0/78.
+
+### 3. 판정 절차 및 증거 수준
+- 증거 종류를 문서/metadata, 선택 정적 검사, 합성 모형, 직접 실환경 관측, 제품 수락으로 분리. 서로 자동 승격하지 않음. 환경 키: 정확 host/DLL/loader/config hash와 source/tag, platform/ABI, DLC/난이도/ordered data mod profile, feature switches, loader 및 worker 초기화/해제 순서, FMOD/SDL 등 의존 파일, 시험 대상과 로그, 권리 및 승인. 최신/이전 host 결과 상호 전이 금지. 변경 시 영향 근거 stale, 이전 시험 이력 유지.
+- 기능별 변경 범위는 module identity + section + relative interval, planned overwrite와 validation/hash window, dynamic allocations/data/object access를 분리. 동일 공간 비교에서 반개구간 교집합/containing function 별도. caller/data/guard/owner/lifetime/values/load order의 관계 추가; scan 전체 분모와 누락 표기. A 대체 후보는 동시 write로 합산 금지. 구조가 달라도 기능 이름 동일하면 의미 대조.
+- 정적 판정: 직접 경쟁/guard 충돌 근거, 간접 의존 확인, 조건부 위험, 부분 비중첩, 미확인. 별도 실행 gate: 입력/지원 빌드/권리/명시 승인/격리/복구 계획/미해결 중대한 충돌. 하나라도 차단이면 BLOCKED, 모두 충족해도 실행 승인 자동 생성하지 않고 ELIGIBLE_FOR_REVIEW 후보. 별도 실제 시험 상태 NOT_RUN/PASS/FAIL 및 관측 범위 보존. 실제 적용/복구/기능 보존과 정확 조합에 대한 수락이 확인된 경우에만 제한 범위 PASS_SCOPE_ONLY 후보, 그 외 UNKNOWN; stale은 재평가 표시이며 과거 관측 결과 삭제 아님. 실제 실패는 근거에 그대로 보존하고 다른 조합으로 일반화하지 않음. 상태 명칭은 연구용 제안이고 기존 ENG/TV 공식 상태·스키마 변경 아님.
+- 제3자 default ON과 제품 default OFF 구별. 성공 로그·프로세스 정상 종료만으로 기능 보존·복구 성공 금지. 같은 관리자에서도 소유자 식별 및 전체 해제 범위 확인. 직접 비중첩만으로 공존 승인 금지, pair-level pass도 3개 이상 조합 보장 금지.
+
+### 4. 해결 기법 선택 순서와 사례
+1. 기존 데이터 형식/공식 또는 권리상 허용된 기능 우선(ENG-002), 기존 V2/V4/GR에 환원. 해당 기능이 엔진 의존이라는 근거 없는 신규 구현 금지.
+2. 정확 지원 빌드/제작자 호환 업데이트 선택 후보. 지원 불일치 차단. 기능 분리 가능한 경우 비활성화 후 실제 변경/guard가 제거됐는지 검증; Town–SW의 gate_wheel_by_panel=0은 runtime 제한만 변경, enabled=0은 startup all-hook off이므로 기능 손실 구분. 순서 변경만으로 해결 보장 금지.
+3. 기존 제한 호환 예외의 정확 조건 재사용 가능성: Hero–DCF ActorDot만 known shape/hash normalization, 다른 patch 허용 아님. 원본 검사 유지 및 모듈/복귀/실제 기능 검증.
+4. 소유자 협의·공통 호출/수명·복구 책임 연구: Town–SW 동일 entry, Shared/Town 독립 manager; 공식/제작자 지원 또는 별도 승인·권리 확보 전 구현 선택 금지. 공용 MinHook 파일 추가만으로 arbitration 성립 아님.
+5. 의미와 데이터 합의: CT–IM native active vs presence, alternate path·128 cap; BI UI 결과 분리. 값 기반 scan은 정확 기능 의미와 실행 시점 확인 후 해결 연구, cap 교차값 순서 모형 위험 유지. G 문자열 수명/부분 적용, H allocation과 FMOD 누락 의존성은 별도 resource lifecycle 검증. 단순 메모리 크기/동일 타입명/실행 성공으로 합의 처리 금지.
+6. 해결 불명 또는 필수 기능 보존 실패 시 미지원 조합으로 격리·보류. 원본 보호 유지. 실패 후 추가 적용 중지, 정상 기준과 비교한 복구 증거 없는 경우 성공/원복 선언 금지. 실제 재시작/복구는 별도 승인 후 시험.
+
+### 5. 연구용 합성 판정 검증 및 한계
+이번 functions JS 순수 boolean fixture20/20 기대 분류 일치. 시험 이름: static clean, missing raw, unsupported build, rights open, approval missing, isolation missing, restore plan missing, direct overlap unmitigated, guard mitigated only, actual scoped pass (가상 입력), pass but changed fingerprint, pass different environment, pass partial scope, pass recovery unverified, no crash feature lost, observed failure (가상 입력), pass but no rights, pass but direct issue open, pass after verified mitigation, failed old revision. 입력/출력은 synthetic flags; actual scoped pass/observed failure 등은 가상 결과, 실제 DLL 실행 아님. Model checks blocked/eligible-for-review and UNKNOWN/PASS_SCOPE_ONLY/FAIL/STALE candidate labels, not actual evidence or approval. FAIL fixture assumes exact environment, stale old revision preserves historical outcome separately; other mixed failure/environment cases not exhaustively tested. No production classifier, no new API/schema. JS matrix count arithmetic 13/78/36/42/86/2779 confirmed separately.
+
+### 6. 우선 검증 및 인계
+P0 연구: Town–SW 동일 진입점/reciprocal guard와 지원 빌드; Shared–DDModLoader 중복/실제 모듈 선택; independent manager/부분 복구; FMOD missing raw(이전 Library 검색 차단). P1 연구: CT–IM/BI 조건·Effect 수명, DCF G/H/A 남은 resolver·storage, cap worker/값, actual ordered provider, scroll generated code. 우선순위는 연구 선택, 승인된 REQ P0/P1 변경 아님. 향후 승인된 격리 시험 후보: baseline each module alone → pair both relevant order/feature options → failure/restore → dependent multi-module and data mod profile regression. No actual execution performed; exact expected features and state/logs/original+Save invariance required. Verify mapping ENG-001/002→TV04, ENG-003→TV05, ENG-004→TV03, ENG-005→TV06 and TV03 regression; shared TV conditions unchanged. 
+11항목 인계: 영역 DLL 전담; 목표 충돌 판정/해결 연구 통합; 완료 10 분류·78쌍 현행 색인·해결 후보·20 합성·분모 검증; 진행/차단 runtime/rights/FMOD raw/정확 범위·ABI/loader new version; 변경 기존 이 파일만; 재사용 상기 fixed refs; 검증 20/20 synthetic 및 count, actual NOT_RUN; 영향 SDD V5-2 연구 입력/DA·GR/A05 의미 참조; 미해결 상기; 다음 권한·입력 확보 및 별도 승인 실증 설계 검토, 실제 Plan 진행 아님; GitHub fixed commit 및 WORK-AREA/DA 링크. G14 STATIC_PARTIAL/TV31 NOT_RUN, V5 TV17 NOT_RUN, RIGHTS OPEN/product NONE. 신규 문서·DB·작업 ID 없음, 원본/Save/제품/Main/REQ/Plan/기타 owner 변경 없음. G14 원문 수정 책임 인계 확인 전 유지.
