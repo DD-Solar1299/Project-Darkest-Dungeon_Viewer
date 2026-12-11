@@ -5,6 +5,8 @@ from dd_viewer.frontend.app.workspace_panel import WorkspaceStatusPanel
 from dd_viewer.frontend.app.workspace_copy_panel import WorkspaceCopyPanel
 from dd_viewer.frontend.app.workspace_project_panel import WorkspaceProjectPanel
 from dd_viewer.frontend.components.dialogs import confirm
+from dd_viewer.frontend.components.primitives import ActionButton
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
 from dd_viewer.shared.contracts.read_session import ReadCommand, ReadOperation
 from dd_viewer.shared.contracts.workspace_session import WorkspaceIntent, WorkspaceOperation as Op, WorkspaceView
 from dd_viewer.shared.contracts.result import ResultStatus
@@ -35,7 +37,7 @@ class WorkspacePage(QWidget):
         for ops in ((Op.START, Op.STATUS, Op.VALIDATE), (Op.PREVIEW, Op.APPLY, Op.CANCEL), (Op.UNDO, Op.REDO)):
             row = QHBoxLayout()
             for op in ops:
-                b = QPushButton()
+                b = ActionButton(role="primary" if op is Op.APPLY else "secondary" if op is Op.CANCEL else None)
                 b.setObjectName("workspace_"+op.value.lower())
                 b.clicked.connect(lambda checked=False,o=op:self.request(o))
                 self.buttons[op] = b
@@ -45,6 +47,8 @@ class WorkspacePage(QWidget):
         self.message.setTextFormat(Qt.TextFormat.PlainText)
         self.message.setWordWrap(True)
         layout.addWidget(self.message)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.panel = WorkspaceStatusPanel(ui=shell.ui)
         layout.addWidget(self.panel)
         self.copy_panel=WorkspaceCopyPanel(shell,bridge)
@@ -71,6 +75,7 @@ class WorkspacePage(QWidget):
                   Op.UNDO:"common.undo",Op.REDO:"common.redo"}
         for op,b in self.buttons.items():
             b.setText(self.shell.ui(labels[op]))
+            b.setAccessibleName(b.text())
         self.copy_panel.translate()
         self.project_panel.translate()
         self.render()
@@ -92,7 +97,7 @@ class WorkspacePage(QWidget):
                 text += "\n" + self.shell.ui("label.preview.ebcffb5") + v.value + " → " + v.proposed
         if self.needs_refresh:
             text += "\n" + self.shell.ui("label.refresh_required_historical_results_only")
-        self.current.setText(text)
+        present_status_badge(self.current,text,state=DataState.STALE if self.needs_refresh and v.state is not None else None)
         from dataclasses import replace
         state = v.state
         if state is not None and self.needs_refresh:
@@ -102,6 +107,7 @@ class WorkspacePage(QWidget):
         self.update_buttons()
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         s = self.view.state
         ready = self.active and self.task_id is None and self.bridge.accepting
         fresh = ready and not self.needs_refresh and s is not None
