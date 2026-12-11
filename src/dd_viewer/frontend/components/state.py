@@ -102,6 +102,18 @@ class ViewStateLabel(QLabel):
             self.present(presentation,translate,detail=detail)
 
 
+def present_status_badge(widget,text,*,state=None):
+    """Decorate an already authored status message; no success/permission inference."""
+    if state is not None and not isinstance(state,DataState):
+        raise ValueError("typed status required")
+    widget.setText(text)
+    widget.setAccessibleName(text)
+    widget.setProperty("statusBadge",True)
+    widget.setProperty("dataState",state.value if state is not None else "")
+    widget.style().unpolish(widget)
+    widget.style().polish(widget)
+
+
 class TaskProgress(QProgressBar):
     def __init__(self,parent=None):
         super().__init__(parent)
