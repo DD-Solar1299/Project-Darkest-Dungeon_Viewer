@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r8",
+  "version": "2026-12-11-r9",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_FOUR_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_FIVE_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/32b0fa5da795880a163b37fb8952e4b187ee18bb/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 4,
-    "provided_scope_static_complete": 4,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/723bdc06bbcaa3fae1a5719761c83d78f633cb85/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 5,
+    "provided_scope_static_complete": 5,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "3456026751 KCC Color of Madness; source input pending",
+    "next": "2115544857 Night Parade; source input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -835,6 +835,81 @@
         "Sample metadata matches do not establish audio identity",
         "Duplicate-key engine handling, event:/ routing scope, parameter behavior, idle crash unverified",
         "No original audio copied; rights/runtime/full Rev4 gates remain"
+      ]
+    },
+    "fifth": {
+      "parents": [
+        "BM03",
+        "BM10"
+      ],
+      "workshop_id": "3456026751",
+      "version": "1.0 declared",
+      "source_bytes": 23370032,
+      "source_sha256": "ad33b26294021ce51ba0cd3047ff8b8b21840788edd394573fa346a2c21c9d80",
+      "files": 493,
+      "manifest_matches": 493,
+      "shared_kcc_game_paths_identical": 19,
+      "shared_farmstead_game_paths": 0,
+      "historical_dlc_projection_rows": 44,
+      "historical_dlc_projection_different": 2,
+      "info": 19,
+      "families": 9,
+      "info_skill": 105,
+      "effect": 179,
+      "buff": 229,
+      "brain": 9,
+      "trinkets": 5,
+      "disease": 1,
+      "loot_tables": 42,
+      "dsl_declarations": 1378,
+      "json_scalar_or_empty_array": 5762,
+      "encounter_related": 536,
+      "encounter_actor_refs": 1760,
+      "conditioned_encounters": 203,
+      "parent_order_matches": {
+        "KCC": 0,
+        "Farmstead": 1
+      },
+      "typed_refs": {
+        "local": 1488,
+        "historical": 984,
+        "unresolved": 9,
+        "resource_not_resolved": 36
+      },
+      "ai_owner_matches": 754,
+      "duplicate_effect_payloads": 11,
+      "repeated_dsl_attributes": 4,
+      "png_verified": 154,
+      "spine_triplets": 113,
+      "localization_entries": 2110,
+      "localization_languages": 13,
+      "audio": {
+        "banks": 2,
+        "events": 92,
+        "samples": 201,
+        "guid_candidates": 203,
+        "mute_bank_explicit_load": false
+      },
+      "gr_effect_fields": {
+        "total": 1403,
+        "observed_name": 1354,
+        "absent_selected_base": 49
+      },
+      "parent_members_verified": 11,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1zX3pmEcNJx1T3jUdPT08nJOqwQfHTcxK/view",
+        "bytes": 597338,
+        "sha256": "f0e3a185dc6ac0d7b0f01eaf5be7fa062b5bf551f934a43bc95a5716721f3184",
+        "manifest": 20,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Selected historical parent projections, not latest raw parents",
+        "Nine scoped unresolved references, 36 unclassified resource references, duplicate Effect ID and crit_2_effects occurrences preserved",
+        "FMOD GUID header matches not effective load, mute bank not named in provided load list",
+        "LOC2 and Spine runtime not tested; rights and full Rev4 remain"
       ]
     }
   }
