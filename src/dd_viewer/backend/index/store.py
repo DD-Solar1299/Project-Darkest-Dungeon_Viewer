@@ -1022,6 +1022,68 @@ class IndexStore:
         return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
 
 
+    def audit_hero_skill_resources(self, hero, skill, *, slot, expected_index_revision):
+        """Read-only internal exact art/slot/FX metadata candidates, not playback."""
+        import re
+        from dd_viewer.backend.resources.hero_binding import HeroResourceAudit, resource_candidates
+        require_revision(expected_index_revision,"expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("resource index revision changed")
+        if (not isinstance(hero,RecordRef) or hero.entity_type!="hero_class" or hero.record_revision is None
+                or not isinstance(skill,RecordRef) or skill.entity_type not in ("combat_skill","combat_move_skill","riposte_skill")
+                or skill.record_revision is None or skill.source_id!=hero.source_id
+                or not isinstance(slot,str) or not re.fullmatch(r"[A-Z]",slot)):
+            raise ValueError("exact same-source hero/skill and explicit observed slot name required")
+        def result(status,art_ref=None,candidates=()):
+            return HeroResourceAudit(hero,skill,self.revision,slot,art_ref,status,candidates)
+        hs,h=self.exact_record_state(hero)
+        ss,k=self.exact_record_state(skill)
+        if hs!="EXACT" or ss!="EXACT" or h.metadata["stale"] or k.metadata["stale"]:
+            return result("STALE_OR_UNKNOWN")
+        if h.related_files!=k.related_files or h.parsed_data.get("class_identity")!="DOCUMENTED_PATH_WITH_INDEX":
+            return result("CONTEXT_MISMATCH")
+        info=h.related_files[0]
+        art_path=info.path[:-len(".info.darkest")]+".art.darkest"
+        sid=str(hero.source_id)
+        def entry(path):
+            row=self._db.execute(
+                "SELECT source_id,path,source_type,fingerprint,entry_payload FROM files WHERE source_id=? AND path=?",
+                (sid,path)).fetchone()
+            return self._file_entry(row) if row is not None else None
+        art=entry(art_path)
+        if art is None:
+            return result("ART_NOT_OBSERVED")
+        if art.kind is not FileKind.HERO_ART:
+            return result("ART_UNAVAILABLE",art.ref)
+        snapshot=self.file_snapshot(art.ref)
+        if snapshot is None or snapshot.stale or snapshot.parsed is None or snapshot.parsed.status is not ParseStatus.OK:
+            return result("ART_UNAVAILABLE",art.ref)
+        nodes=[]
+        names=("combat_skill","skill") if skill.entity_type=="combat_skill" else (skill.entity_type,)
+        for node in snapshot.parsed.nodes:
+            if node.name not in names:
+                continue
+            ids=[f for f in node.fields if f.name=="id"]
+            if any(t.value==skill.data_id for f in ids for t in f.values):
+                if len(ids)!=1 or len(ids[0].values)!=1:
+                    return result("AMBIGUOUS_ART",art.ref)
+                nodes.append(node)
+        if len(nodes)!=1:
+            return result("AMBIGUOUS_ART" if nodes else "ART_ID_NOT_OBSERVED",art.ref)
+        count=sum(len(f.values) for f in nodes[0].fields if f.name in ("anim","fx","targfx","targheadfx","targchestfx"))
+        if count>128:
+            return result("LIMIT",art.ref)
+        cache={}
+        def lookup(path):
+            if path not in cache:
+                e=entry(path)
+                observed=self.resource_observation(e.ref) if e is not None and e.kind is FileKind.RESOURCE else None
+                cache[path]=observed[0] if observed is not None and observed[1]==self.revision and not observed[2] else None
+            return cache[path]
+        candidates=resource_candidates(root=info.path.rsplit("/",1)[0],hero_id=hero.data_id,
+            slot=slot,node=nodes[0],lookup=lookup)
+        return result("CANDIDATES_OBSERVED" if candidates else "NO_SUPPORTED_DECLARATION",art.ref,candidates)
+
     def hero_definition_inventory(self,info_ref):
         """Exact sibling art and bounded same-context inventory, not dependency closure."""
         info_ref.require_exact()
