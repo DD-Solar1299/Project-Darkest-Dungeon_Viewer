@@ -110,12 +110,12 @@ class ExportRetention:
             return [name, kind, None]
         return [name, kind, _manifest(self.s._inventory(self.s._root / name))]
 
-    def verify(self, allowed=None):
+    def verify(self, allowed=None, *, allow_journal_pending=False):
         prior = self._read(allowed)
         for name, kind, data in prior["artifacts"]:
             if self._observe(name, kind) != [name, kind, data]:
                 raise ValueError("retained export artifact changed")
-        groups, count, chain = self.s._publication.journal.scan()
+        groups, count, chain = self.s._publication.journal.scan(allow_pending=allow_journal_pending)
         if count < prior["count"] or (count == prior["count"] and chain != prior["chain"]):
             raise ValueError("retained journal prefix changed")
         return prior

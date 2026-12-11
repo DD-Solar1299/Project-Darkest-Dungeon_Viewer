@@ -22,16 +22,17 @@ _ANCHOR = "destination.bin"
 _SHARED = frozenset({
     "prior_observation", "publication_status_fixture", "inspect_recovery_fixture",
     "retained_publication_receipts", "verify_stage", "verify_package_fixture",
-    "preview_package_fixture", "retention_status_fixture",
+    "preview_package_fixture", "retention_status_fixture", "inspect_journal_recovery_fixture",
 })
 _EXCLUSIVE = frozenset({
     "stage_fixture", "materialize_package_fixture", "publish_package_fixture",
-    "reconcile_publication_fixture", "checkpoint_retention_fixture",
+    "reconcile_publication_fixture", "checkpoint_retention_fixture", "reconcile_journal_fixture",
 })
 _RECOVERY = frozenset({
     "prior_observation", "publication_status_fixture", "inspect_recovery_fixture",
     "retained_publication_receipts", "reconcile_publication_fixture",
     "retention_status_fixture", "checkpoint_retention_fixture",
+    "inspect_journal_recovery_fixture", "reconcile_journal_fixture",
 })
 
 
@@ -135,7 +136,9 @@ class NativeExportCoordinator:
                     # Refresh cached pending/receipt state after another
                     # cooperating process has performed recovery.
                     return self._dispatch(self._staging, name, args, kwargs)
-                with IsolatedExportStaging._attach_recovery_fixture(self._locator) as attached:
+                with IsolatedExportStaging._attach_recovery_fixture(
+                        self._locator,allow_pending_journal=name in
+                        ("inspect_journal_recovery_fixture","reconcile_journal_fixture")) as attached:
                     return self._dispatch(attached, name, args, kwargs)
         finally:
             self._gate.release()
@@ -143,6 +146,12 @@ class NativeExportCoordinator:
     @staticmethod
     def _dispatch(staging, name, args, kwargs):
         retention = ExportRetention(staging)
+        if name in ("inspect_journal_recovery_fixture","reconcile_journal_fixture"):
+            retention.verify(allow_journal_pending=True)
+            result = getattr(staging,name)(*args,**kwargs)
+            if name == "reconcile_journal_fixture":
+                retention.verify()
+            return result
         retention.verify()
         staging._publication.reload()
         if name == "retention_status_fixture":
@@ -178,6 +187,12 @@ class NativeExportCoordinator:
 
     def reconcile_publication_fixture(self, **kwargs):
         return self._invoke("reconcile_publication_fixture", **kwargs)
+
+    def inspect_journal_recovery_fixture(self):
+        return self._invoke("inspect_journal_recovery_fixture")
+
+    def reconcile_journal_fixture(self,preview,*,confirm):
+        return self._invoke("reconcile_journal_fixture",preview,confirm=confirm)
 
     def retained_publication_receipts(self):
         return self._invoke("retained_publication_receipts")

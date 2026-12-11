@@ -269,3 +269,62 @@ def test_interrupted_retention_write_retains_old_manifest_and_blocks(scenario):
         assert tuple(staging._root.glob("export-retention-*.tmp"))
         with pytest.raises(ValueError, match="unfinished retention"):
             coord.retained_publication_receipts()
+
+
+def _journal_writer(pipe,ready,release,phase):
+    generator = scenario.__wrapped__()
+    try:
+        staging, _, result, proposal, approval = _replacement(next(generator))
+        with NativeExportCoordinator(staging) as coord:
+            pipe.send(coord._fixture_locator())
+            pipe.close()
+            def interrupt(point):
+                if point == "journal:partial:"+phase:
+                    ready.set()
+                    if not release.wait(30):
+                        raise RuntimeError("journal writer timeout")
+                    os._exit(79)
+            staging._journal_checkpoint = interrupt
+            coord.publish_package_fixture(result,proposal,approval=approval,confirm=lambda *_:True)
+            os._exit(80)
+    finally:
+        generator.close()
+
+
+@pytest.mark.parametrize("phase,action",[("OLD_RETAINED","RESTORE_OLD"),("CONFIRMED","CONFIRM_NEW")])
+def test_process_exit_during_export_journal_stage(phase,action):
+    ctx = mp.get_context("spawn")
+    parent,child = ctx.Pipe(duplex=False)
+    ready,release = ctx.Event(),ctx.Event()
+    process = ctx.Process(target=_journal_writer,args=(child,ready,release,phase))
+    locator = None
+    process.start()
+    child.close()
+    try:
+        assert parent.poll(30)
+        locator = parent.recv()
+        assert ready.wait(30)
+        with NativeExportCoordinator._attach_fixture(locator) as contender:
+            with pytest.raises(PathSafetyError,match="coordination_busy"):
+                contender.inspect_journal_recovery_fixture()
+    finally:
+        parent.close()
+        try:
+            _finish(process,release,79)
+        except BaseException:
+            _cleanup(locator)
+            raise
+    try:
+        with NativeExportCoordinator._attach_fixture(locator) as reopened:
+            with NativeExportCoordinator._attach_fixture(locator) as reader:
+                with reader._native(exclusive=False):
+                    evidence = reopened.inspect_journal_recovery_fixture()
+                    with pytest.raises(PathSafetyError,match="coordination_busy"):
+                        reopened.reconcile_journal_fixture(evidence,confirm=lambda _:True)
+            reopened.reconcile_journal_fixture(evidence,confirm=lambda _:True)
+            assert reopened.inspect_recovery_fixture()[0] == action
+            assert reopened.reconcile_publication_fixture(confirm=lambda _:True) == (
+                "CONFIRMED" if action=="CONFIRM_NEW" else "ABORTED")
+            assert len(reopened.retained_publication_receipts()) == (2 if action=="CONFIRM_NEW" else 1)
+    finally:
+        _cleanup(locator)
