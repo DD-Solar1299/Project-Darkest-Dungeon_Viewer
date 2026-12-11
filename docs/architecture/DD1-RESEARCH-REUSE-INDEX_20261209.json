@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r20",
+  "version": "2026-12-12-r21",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -619,7 +619,7 @@
       ]
     },
     "next": "Additional specimen analysis and integration audit; Arduous detailed work delegated to Codex",
-    "handoff": "Independent Codex prompt and Arduous addendum prepared; user delivery and execution unobserved; consolidated HOLD.",
+    "handoff": "Independent Codex verification delta received and integrity verified; Arduous addendum execution/results not evidenced; consolidated HOLD.",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
       "bm_r4_dlc_name_candidates": 191,
@@ -1776,5 +1776,87 @@
     "rights": "B&B-derived RESEARCH_ONLY; all other assets review independently; use internal analysis only pending clearance",
     "product_adoption": "NOT_ADOPTED",
     "next": "Request only high priority related archives; existing BM01-12 and stage1 9/11 plus two Arduous Codex handoffs unchanged"
+  },
+  "independent_codex_verification_delta": {
+    "date_kst": "2026-12-12",
+    "status": "RECEIVED_AND_ARTIFACT_INTEGRITY_VERIFIED",
+    "source_baseline": "r13; historical extension 8/11, not current progress",
+    "current_baseline": "r20; extension 9/11, 2 partial assigned Codex retained",
+    "artifact": {
+      "url": "https://drive.google.com/file/d/11QxTiWwN_QXAt6ZxUfdyUfcumon3bJHi/view",
+      "bytes": 976692,
+      "sha256": "1ab39ea1a8b7915badb3236df46638b939d2ca3fa9f46196eccb53dd0d7aeb6c",
+      "manifest": 58,
+      "crc": "PASS",
+      "gpt_readback": "58/58 byte lengths and SHA256 matched"
+    },
+    "evidence": {
+      "reported_checks": 11,
+      "baseline": {
+        "rows": 777,
+        "match": 776,
+        "unique_paths": 773,
+        "historical_quirk_difference": 1,
+        "source_pre_post": "reported unchanged"
+      },
+      "grlab": {
+        "v01_match": 21,
+        "v02_match": 8,
+        "total_per_version": 21
+      },
+      "bm01": {
+        "full_archive_sha256": "344cd34dcb4353e63d92df12eab74e0cdffeb79216b716e7ca092ed23e9371fc",
+        "selected_members": 6,
+        "source_matches": 81,
+        "actor_dot_fx_ai": "literal gaps restored; active FX/performer/order unknown",
+        "state_count": 5
+      },
+      "dm": {
+        "bm07": 9,
+        "spider": 12,
+        "offset_rows": 29880,
+        "synthetic_controls": 7,
+        "primitive_geometry": "UNKNOWN"
+      },
+      "spider_xml": {
+        "files": 14,
+        "failed": 10,
+        "raw_less_than_in_id": 20,
+        "attribute_escape_memory_parse": 10,
+        "original_modified": false,
+        "loc2_compile": "NOT_RUN"
+      },
+      "bm06_png": {
+        "level": "RUNTIME_VERIFIED_HOST_CODEC_ONLY",
+        "width": 72,
+        "height": 144,
+        "rgba_bytes": 41472,
+        "decoder": "Python3.12.16/Pillow13.0.0"
+      },
+      "bm07_identity_reused": 377,
+      "environment": {
+        "steam_build": 27064903,
+        "manager_version": "0.9.22.0",
+        "provider_candidates": [
+          "winmm.dll",
+          "TownRules.dll"
+        ],
+        "selected_binary_hashes_stable": 7,
+        "actual_module_load": "NOT_RUN"
+      }
+    },
+    "pending_engine_groups": {
+      "not_run": 14,
+      "deferred": 1,
+      "game_verified": 0
+    },
+    "runtime_blocker": "BLOCKED_RUNTIME_ISOLATION; existing Save and Steam Cloud boundary unproven",
+    "limits": [
+      "GPT verified delivered evidence files, not independent replay of Windows tests or original source bytes",
+      "Retain historical BM05/BM06 drift, GR/MOD-SPEC owner review, rights/Rev4 gates",
+      "No Arduous detailed results in this ZIP; assignment and consolidated handoff HOLD retained",
+      "Do not auto-fix XML or treat DM topology as full decoder"
+    ],
+    "product_adoption": "NOT_ADOPTED"
   }
 }
