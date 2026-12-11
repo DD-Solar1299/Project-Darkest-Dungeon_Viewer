@@ -167,3 +167,188 @@ def test_verified_digest_does_not_bypass_schema_content_validation(tmp_path, mut
     finally:
         modified.close()
         store.close()
+
+
+def _snapshot_rows(store):
+    """All derived and identity rows, excluding the intentionally stale source state."""
+    return tuple((name, tuple(tuple(row) for row in store._db.execute("SELECT * FROM " + name + " ORDER BY rowid")))
+                 for name in ("records", "files", "identity_map", "retired_sources", "localization_files",
+                              "localization_entries", "resource_files", "search_values", "claim_targets", "index_meta"))
+
+
+def test_late_sql_failure_rolls_back_all_publication_rows(tmp_path):
+    scope = scope_at(tmp_path / "source")
+    store = IndexStore()
+    try:
+        refresh(store, scope, 0)
+        before = _snapshot_rows(store)
+        original = store.identity_checkpoint()
+        changed = b"effect: .name hit\neffect: .name extra"
+        (scope.root / "a.effects.darkest").write_bytes(changed)
+        # Fault after record/identity/search/file writes, just before revision publication.
+        store._db.execute("CREATE TEMP TRIGGER fail_revision BEFORE UPDATE ON index_meta "
+                          "BEGIN SELECT RAISE(ABORT, 'synthetic late failure'); END")
+        with pytest.raises(sqlite3.IntegrityError, match="synthetic late failure"):
+            refresh(store, scope, 1)
+        assert _snapshot_rows(store) == before
+        assert store.identity_checkpoint() == original
+        assert tuple(store._db.execute("SELECT stale,pending FROM source_state").fetchone()) == (1, 0)
+        store._db.execute("DROP TRIGGER fail_revision")
+        assert capture_index_backup(store).index_revision == original.index_revision
+        refresh(store, scope, 2)
+        assert store.revision == original.index_revision + 1
+        assert store.resolve("effect", "extra", scope.ref.source_id).exact_ref is not None
+        assert (scope.root / "a.effects.darkest").read_bytes() == changed
+    finally:
+        store.close()
+
+
+@pytest.mark.parametrize("reenter", [False, True])
+def test_cancel_or_reentrant_write_after_transaction_started(tmp_path, reenter):
+    scope = scope_at(tmp_path / "source")
+    store = IndexStore()
+    try:
+        refresh(store, scope, 0)
+        before = _snapshot_rows(store)
+        (scope.root / "a.effects.darkest").write_bytes(b"effect: .name hit\neffect: .name extra")
+        called = False
+        def cancel():
+            nonlocal called
+            if store._db.in_transaction:
+                called = True
+                if reenter:
+                    store.clear_derived()
+                return True
+            return False
+        service = IndexService(ScannerService(), ParserService(), store)
+        if reenter:
+            with pytest.raises(RuntimeError, match="nested index write"):
+                service.refresh(scope, expected_revision=0, generation=1, cancelled=cancel)
+        else:
+            assert not service.refresh(scope, expected_revision=0, generation=1, cancelled=cancel)[1]
+        assert called
+        assert _snapshot_rows(store) == before
+        assert tuple(store._db.execute("SELECT stale,pending FROM source_state").fetchone()) == (1, 0)
+        refresh(store, scope, 2)
+    finally:
+        store.close()
+
+
+def test_recovery_requires_matching_current_identity_authority(tmp_path):
+    a, b = scope_at(tmp_path / "a"), scope_at(tmp_path / "b")
+    one, two = IndexStore(), IndexStore()
+    try:
+        refresh(one, a, 0)
+        refresh(two, b, 0)
+        first, foreign = capture_index_backup(one), capture_index_backup(two)
+        assert first.index_revision == foreign.index_revision
+        args = dict(authority_checkpoint=first.checkpoint, authority_fingerprint=first.checkpoint_fingerprint)
+        with pytest.raises(InvalidIndexBackup, match="authority mismatch"):
+            restore_index_candidate(foreign.image, **arguments(foreign), **args)
+        with pytest.raises(InvalidIndexBackup, match="paired"):
+            restore_index_candidate(first.image, **arguments(first), authority_checkpoint=first.checkpoint)
+        recovered = restore_index_candidate(first.image, **arguments(first), **args)
+        try:
+            assert recovered.identity_checkpoint().entries == one.identity_checkpoint().entries
+        finally:
+            recovered.close()
+        assert capture_index_backup(one).checkpoint == first.checkpoint
+    finally:
+        one.close()
+        two.close()
+
+
+def _disk_fixture(store, path, mode):
+    """Test-only connection replacement; never a product path adapter."""
+    db = sqlite3.connect(path, timeout=0)
+    db.row_factory = sqlite3.Row
+    db.create_function("dd_casefold", 1, str.casefold, deterministic=True)
+    db.create_function("dd_hero_candidate", 1, lambda path: path.rsplit("/", 1)[-1][:-len(".info.darkest")], deterministic=True)
+    db.execute("PRAGMA foreign_keys=ON")
+    store._db.backup(db)
+    assert db.execute("PRAGMA journal_mode=" + mode).fetchone()[0].upper() == mode
+    store._db.close()
+    store._db = db
+
+
+@pytest.mark.parametrize("mode", ["DELETE", "WAL"])
+def test_disk_writer_busy_and_reader_snapshot(tmp_path, mode):
+    scope = scope_at(tmp_path / "source")
+    store = IndexStore()
+    peer = None
+    try:
+        refresh(store, scope, 0)
+        path = tmp_path / "synthetic-index.sqlite"
+        _disk_fixture(store, path, mode)
+        before = _snapshot_rows(store)
+        peer = sqlite3.connect(path, timeout=0)
+        peer.execute("BEGIN IMMEDIATE")
+        with pytest.raises(sqlite3.OperationalError, match="locked"):
+            store.prepare(scope, 1)
+        peer.rollback()
+        assert not store._db.in_transaction and _snapshot_rows(store) == before
+        peer.execute("BEGIN")
+        assert peer.execute("SELECT revision FROM index_meta").fetchone()[0] == 1
+        (scope.root / "a.effects.darkest").write_bytes(b"effect: .name hit\neffect: .name extra")
+        if mode == "DELETE":
+            # Held reader prevents committing the writer. No partial state.
+            with pytest.raises(sqlite3.OperationalError, match="locked"):
+                refresh(store, scope, 1)
+            assert _snapshot_rows(store) == before
+            peer.rollback()
+            refresh(store, scope, 1)
+        else:
+            refresh(store, scope, 1)
+            assert peer.execute("SELECT revision FROM index_meta").fetchone()[0] == 1
+            assert peer.execute("SELECT count(*) FROM records").fetchone()[0] == 1
+            peer.rollback()
+        assert peer.execute("SELECT revision FROM index_meta").fetchone()[0] == 2
+        assert peer.execute("SELECT count(*) FROM records").fetchone()[0] == 2
+        assert capture_index_backup(store).index_revision == 2
+    finally:
+        if peer is not None:
+            peer.close()
+        store.close()
+
+
+@pytest.mark.parametrize("mode", ["DELETE", "WAL"])
+def test_sqlite_process_exit_before_commit_keeps_previous_snapshot(tmp_path, mode):
+    # A separate Python process uses raw SQLite, not product activation.
+    import subprocess
+    import sys
+    scope = scope_at(tmp_path / "source")
+    store = IndexStore()
+    path = tmp_path / "crash.sqlite"
+    try:
+        refresh(store, scope, 0)
+        backup = capture_index_backup(store)
+        _disk_fixture(store, path, mode)
+        before = _snapshot_rows(store)
+    finally:
+        store.close()
+    command = """
+import os, sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+db.create_function('dd_casefold', 1, str.casefold, deterministic=True)
+db.execute('PRAGMA foreign_keys=ON')
+db.execute('BEGIN IMMEDIATE')
+db.execute('DELETE FROM records')
+db.execute('DELETE FROM files')
+db.execute('DELETE FROM identity_map')
+db.execute('UPDATE index_meta SET revision=revision+100')
+os._exit(17)
+"""
+    child = subprocess.run([sys.executable, "-c", command, str(path)], timeout=20)
+    assert child.returncode == 17
+    reopened = sqlite3.connect(path)
+    reopened.create_function("dd_casefold", 1, str.casefold, deterministic=True)
+    try:
+        assert tuple(reopened.execute("PRAGMA integrity_check")) == (("ok",),)
+        assert reopened.execute("SELECT revision FROM index_meta").fetchone()[0] == backup.index_revision
+        assert reopened.execute("SELECT count(*) FROM records").fetchone()[0] == 1
+        assert reopened.execute("SELECT count(*) FROM identity_map").fetchone()[0] == 1
+        actual = tuple((name, tuple(tuple(row) for row in reopened.execute("SELECT * FROM " + name + " ORDER BY rowid")))
+                       for name, _ in before)
+        assert actual == before
+    finally:
+        reopened.close()

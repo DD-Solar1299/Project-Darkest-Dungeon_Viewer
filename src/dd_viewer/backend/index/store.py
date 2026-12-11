@@ -4,6 +4,7 @@ One owning thread, SQL bindings, atomic publication and stable identity during c
 import json
 import hashlib
 import sqlite3
+from contextlib import contextmanager
 from collections.abc import Mapping
 from uuid import UUID, uuid4
 
@@ -172,6 +173,15 @@ class IndexStore:
     def close(self):
         self._db.close()
 
+    @contextmanager
+    def _write_transaction(self):
+        """One owning connection, one transaction; never implicitly commit a nested write."""
+        if self._db.in_transaction:
+            raise RuntimeError("nested index write forbidden")
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            yield
+
     def prepare(self, scope, generation):
         """A04 sets expected generation before dispatch; never changes record snapshot."""
         if type(generation) is not int or generation < 0:
@@ -185,7 +195,7 @@ class IndexStore:
         key = _scope_key(scope)
         if row and row["source_revision"] == scope.ref.source_revision and row["scope_key"] != key:
             raise ValueError("source scope changed without revision")
-        with self._db:
+        with self._write_transaction():
             self._db.execute("INSERT INTO source_state(source_id,source_revision,generation,stale,pending,scope_key) VALUES(?,?,?,1,1,?) ON CONFLICT(source_id) DO UPDATE SET source_revision=excluded.source_revision,generation=excluded.generation,stale=1,pending=1,scope_key=excluded.scope_key",
                 (sid, scope.ref.source_revision, generation, key))
 
@@ -201,7 +211,7 @@ class IndexStore:
             or state["generation"] != expected_generation or state["source_revision"] != scope.ref.source_revision
             or state["scope_key"] != _scope_key(scope)):
             raise ValueError("stale or busy source retirement")
-        with self._db:
+        with self._write_transaction():
             self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
             self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
             self._db.execute("INSERT INTO retired_sources VALUES(?)", (sid,))
@@ -227,7 +237,7 @@ class IndexStore:
                 raise ValueError("source refresh pending")
         if not new:
             return self.revision
-        with self._db:
+        with self._write_transaction():
             for sid in new:
                 self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
                 self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
@@ -238,7 +248,7 @@ class IndexStore:
 
     def abort(self, scope, generation):
         """Discard only the matching pending generation; last good rows remain stale."""
-        with self._db:
+        with self._write_transaction():
             self._db.execute("UPDATE source_state SET pending=0 WHERE source_id=? AND source_revision=? AND generation=? AND scope_key=? AND pending=1",
                 (str(scope.ref.source_id), scope.ref.source_revision, generation, _scope_key(scope)))
 
@@ -251,6 +261,7 @@ class IndexStore:
                 or scan_report.expected_source_revision != state["source_revision"]
                 or scan_report.generation != state["generation"]):
             raise ValueError("stale source revision or generation")
+        expected_revision = self.revision
         if not scan_report.complete or scan_report.status is not ScanStatus.SUCCEEDED or cancelled():
             self.abort(scope, scan_report.generation)
             return False
@@ -327,7 +338,11 @@ class IndexStore:
         if len({c.key for c in candidates}) != len(candidates):
             raise ValueError("duplicate identity key")
         try:
-            with self._db:
+            with self._write_transaction():
+                # Validate again after acquiring the writer, before any destructive SQL.
+                current = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+                if self.revision != expected_revision or current is None or tuple(current) != tuple(state):
+                    raise ValueError("index publication state changed")
                 self._db.execute("DELETE FROM records WHERE source_id=?", (sid,))
                 self._db.execute("DELETE FROM files WHERE source_id=?", (sid,))
                 for entry in entries:
@@ -389,6 +404,15 @@ class IndexStore:
         except InterruptedError:
             self.abort(scope, scan_report.generation)
             return False
+        except Exception as exc:
+            # The write context has rolled back. Clear only this failed generation;
+            # do not mask the original error if the abort itself cannot be saved.
+            if not self._db.in_transaction:
+                try:
+                    self.abort(scope, scan_report.generation)
+                except Exception as abort_error:
+                    exc.add_note("index abort also failed: " + type(abort_error).__name__)
+            raise
 
     def _ref(self, row):
         return RecordRef(row["data_type"], UUID(row["record_id"]), row["data_id"],
@@ -481,7 +505,7 @@ class IndexStore:
 
     def clear_derived(self):
         """Synthetic rebuild: preserve identity map; old cache is marked stale."""
-        with self._db:
+        with self._write_transaction():
             self._db.execute("DELETE FROM records")
             self._db.execute("DELETE FROM files")
             self._db.execute("UPDATE source_state SET stale=1,pending=0")

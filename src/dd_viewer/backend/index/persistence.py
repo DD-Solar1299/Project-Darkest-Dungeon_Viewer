@@ -192,16 +192,30 @@ def verify_index_backup(image, *, expected_image_fingerprint, checkpoint,
 
 
 def restore_index_candidate(image, *, expected_image_fingerprint, checkpoint,
-                            expected_checkpoint_fingerprint, minimum_index_revision):
+                            expected_checkpoint_fingerprint, minimum_index_revision,
+                            authority_checkpoint=None, authority_fingerprint=None):
     """Return detached last-good cache, stale until trusted re-registration/scan.
 
     Never switches an active store. Caller owns closing the returned store.
+    For replacement of known identity authority, supply its independently
+    verified checkpoint as well as the backup pair; a revision alone does not
+    identify a lineage. Omitting it is detached inspection only.
     """
+    if (authority_checkpoint is None) != (authority_fingerprint is None):
+        raise InvalidIndexBackup("paired current identity authority required")
+    authority = (decode_checkpoint(authority_checkpoint, expected_fingerprint=authority_fingerprint)
+                 if authority_checkpoint is not None else None)
     candidate, _ = _load_verified(image, expected_image_fingerprint=expected_image_fingerprint,
         checkpoint=checkpoint, expected_checkpoint_fingerprint=expected_checkpoint_fingerprint,
         minimum_index_revision=minimum_index_revision)
     try:
-        with candidate._db:
+        if authority is not None:
+            restored = candidate.identity_checkpoint()
+            if (restored.index_revision < authority.index_revision
+                    or restored.entries != authority.entries
+                    or restored.retired_source_ids != authority.retired_source_ids):
+                raise InvalidIndexBackup("current identity authority mismatch; reconciliation required")
+        with candidate._write_transaction():
             candidate._db.execute("UPDATE source_state SET stale=1,pending=0")
             candidate._db.execute("UPDATE index_meta SET revision=revision+1")
         return candidate
