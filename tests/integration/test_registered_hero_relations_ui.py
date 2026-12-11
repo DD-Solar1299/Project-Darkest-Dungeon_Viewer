@@ -68,11 +68,17 @@ def test_registered_relation_qt_worker(tmp_path,monkeypatch):
         rel.target_check.click()
         drain()
         beta=rel.target_ref
-        assert beta is not None and beta.data_id=="beta" and rel.save.isEnabled()
+        assert beta is not None and beta.data_id=="beta" and not rel.save.isEnabled()
         rel.kind.setCurrentIndex(rel.kind.findData(RegisteredRelationKind.USER.value))
         rel.name.setText("Test relation")
         rel.description.setPlainText("User description")
         rel.evidence.setPlainText("Synthetic evidence")
+        assert rel.save.isEnabled()
+        rel.description.setPlainText("x"*2049)
+        assert not rel.save.isEnabled() and rel.input_note.text()
+        assert len(rel.description.toPlainText())==2049
+        rel.description.setPlainText("User description")
+        assert rel.save.isEnabled() and not rel.input_note.text()
         monkeypatch.setattr(editor,"confirm",lambda *args:True)
         rel.save.click()
         assert len(rel.lookup.items)==1, rel.status.text()
@@ -184,6 +190,12 @@ def test_registered_graph_parallel_and_exact_targets(monkeypatch):
     last=lookup.items[-1].record.relation_id
     graph._labels[last].setSelected(True)
     assert seen==[last]
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    QTest.keyClick(graph,Qt.Key.Key_Home)
+    assert seen[-1]==graph.relation_ids[0]
+    QTest.keyClick(graph,Qt.Key.Key_End)
+    assert seen[-1]==graph.relation_ids[-1]
     stale=service.relation_lookup(replace(a,record_revision=1)).data
     graph.present(stale)
     assert len(graph.relation_ids)==3
