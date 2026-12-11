@@ -130,3 +130,94 @@ def test_restore_apply_rechecks_preview_and_commits_only_as_new_revision():
             assert coord.read(lease).files == old.files
         with coord.reader(old.ref.workspace_id, ref=current.ref) as lease:
             assert coord.read(lease) == current
+
+def test_configured_automatic_backup_materializes_prior_revision_and_reopens():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    policy = BackupPolicy(True, 5)
+    with NativeFixtureCoordinator() as coord:
+        coord.checkpoint_retention(policy)
+        j, s = prepared()
+        first = coord.publish_with_backup_fixture(j, s, expected_policy=policy,
+                                                  confirm=lambda *_: True)
+        assert first.receipt.saved and first.backup_state == "NO_TARGETS"
+        new, n = prepared(first.receipt.committed, b"two")
+        with NativeFixtureCoordinator._attach_fixture(coord._fixture_locator()) as reopened:
+            result = reopened.publish_with_backup_fixture(new, n, expected_policy=policy,
+                                                          confirm=lambda *_: True)
+            assert result.receipt.saved and result.backup_state == "COMPLETE"
+            assert result.selected_revisions == (0,) and result.copied_revisions == (0,)
+            assert reopened.preview_restore_fixture(draft(n), backup_ref=s.ref).result.files == s.files
+            raw = reopened._vault.path.read_bytes()
+            replay = reopened.retry_automatic_backup_fixture(result.receipt, expected_policy=policy,
+                                                             confirm=lambda *_: True)
+            assert replay.backup_state == "COMPLETE" and replay.copied_revisions == ()
+            assert reopened._vault.path.read_bytes() == raw
+
+
+def test_backup_failure_keeps_saved_receipt_and_exact_retry_does_not_republish():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    policy = BackupPolicy(True, 5)
+    with NativeFixtureCoordinator() as coord:
+        coord.checkpoint_retention(policy)
+        j, s = prepared()
+        first = coord.publish_fixture(j, s)
+        new, n = prepared(first.committed, b"two")
+        def fail(point):
+            assert point == "backup:before_materialize"
+            raise OSError("injected backup failure")
+        result = coord.publish_with_backup_fixture(new, n, expected_policy=policy,
+                  confirm=lambda *_: True, backup_checkpoint=fail)
+        assert result.receipt.saved and result.backup_state == "FAILED"
+        assert result.error_code == "BACKUP_REVIEW_REQUIRED"
+        assert coord.list_backups_fixture() == ()
+        assert coord.retained_receipt_fixture(new.plan.transaction_id) == result.receipt
+        pointer = coord._disk._path("current").read_bytes()
+        journal = coord._disk._path("journal", new.plan.transaction_id).read_bytes()
+        with pytest.raises(ValueError, match="exact current"):
+            coord.retry_automatic_backup_fixture(first, expected_policy=policy, confirm=lambda *_: True)
+        with pytest.raises(PermissionError):
+            coord.retry_automatic_backup_fixture(result.receipt, expected_policy=policy, confirm=lambda *_: False)
+        done = coord.retry_automatic_backup_fixture(result.receipt, expected_policy=policy,
+                                                     confirm=lambda *_: True)
+        assert done.copied_revisions == (0,) and done.receipt == result.receipt
+        assert coord._disk._path("current").read_bytes() == pointer
+        assert coord._disk._path("journal", new.plan.transaction_id).read_bytes() == journal
+
+
+def test_disabled_policy_and_changed_policy_do_not_copy_or_authorize():
+    from dd_viewer.shared.models.recovery import BackupPolicy
+    disabled = BackupPolicy(False, 10)
+    with NativeFixtureCoordinator() as coord:
+        j, s = prepared()
+        first = coord.publish_with_backup_fixture(j, s, expected_policy=disabled, confirm=lambda *_: True)
+        assert first.receipt.saved and first.backup_state == "DISABLED"
+        new, n = prepared(first.receipt.committed)
+        with pytest.raises(ValueError, match="configured backup policy"):
+            coord.publish_with_backup_fixture(new, n, expected_policy=BackupPolicy(True, 10),
+                                               confirm=lambda *_: True)
+        with pytest.raises(PermissionError):
+            coord.publish_with_backup_fixture(new, n, expected_policy=disabled, confirm=lambda *_: False)
+        assert not coord._disk._path("journal", new.plan.transaction_id).exists()
+        second = coord.publish_with_backup_fixture(new, n, expected_policy=disabled, confirm=lambda *_: True)
+        assert second.backup_state == "DISABLED" and coord.list_backups_fixture() == ()
+
+
+def test_unprotect_removes_only_manual_flag_and_retains_recovery_and_bytes():
+    with NativeFixtureCoordinator() as coord:
+        j, s = prepared()
+        first = coord.publish_fixture(j, s)
+        coord.create_backup_fixture(s.ref, confirm=lambda *_: True)
+        coord.protect_backup_fixture(s.ref, confirm=lambda *_: True)
+        dirty = replace(draft(s), files=(WorkspaceFile(uuid4(), "fixture.bin", b"dirty"),))
+        recovery = coord.capture_recovery_fixture(dirty, confirm=lambda *_: True)
+        new, n = prepared(first.committed)
+        coord.publish_fixture(new, n)
+        with pytest.raises(PermissionError):
+            coord.unprotect_backup_fixture(s.ref, confirm=lambda *_: False)
+        assert coord.unprotect_backup_fixture(s.ref, confirm=lambda *_: True) == s.ref
+        assert coord.list_backups_fixture() == (
+            ("backup", str(j.plan.transaction_id), False),
+            ("recovery", str(recovery.recovery_id), True))
+        assert coord.preview_restore_fixture(draft(n), backup_ref=s.ref).result.files == s.files
+        assert coord.preview_restore_fixture(draft(n), recovery_id=recovery.recovery_id).stale_base
+        assert 0 in coord.checkpoint_retention()["protected_revisions"]
