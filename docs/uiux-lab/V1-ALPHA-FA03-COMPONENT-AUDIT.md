@@ -84,3 +84,43 @@
 Existing CI ran the full suite, not a dedicated 72-item test. Relevant inspected test entrypoints: `test_alpha_qt_language_switches.py` (14 languages, dynamic state and specialist controls), `test_alpha_sidebar_menu.py` (deferred routes), `integration/test_t03_common_flow.py` (source/search/favorite/back/dirty/resize), `integration/test_hero_skin_panel.py` (worker), `integration/test_registered_hero_relations_ui.py` (exact graph targets), `integration/test_viewer_session.py` (related/back/scope), `integration/test_workspace_copy_ui.py` (worker and conflicts), `integration/test_workspace_live_ui.py` (exact approval/no real save), `integration/test_workspace_service_ui_foundation.py` (undo/redo and stale report). Test presence is not an individual AC/TV pass. No native monitor/DPI/keyboard/IME/user acceptance performed in this audit. FA-03 static 72/72 reviewed; implementation completeness and product acceptance OPEN. FA-04 next: confirm actual mandatory missing/partial behaviors against approved per-screen AC/TV before changing code. FA-05 next: exact typed service/worker contract and safety-state review. No V2/V3 feature implementation, no gate release, no main merge.
 
 Counts: {"OBSERVED":29,"PARTIAL":22,"NOT_CONFIRMED":11,"GATED":3,"EXCLUDED":1,"HOLD":6}.
+
+## FA-04 — mandatory residual screen review / first implementation slice (2026-12-11)
+
+FA-03 original counts remain historical at 7079c6b; baseline 9af408b CI #221 465 passed/54.20s. Current code 7e03ac77ba631bd86c649fd5364c35572d8ea4fa. Sources: UX integrated §03-A/06/07/08; PLAN-07 https://app.notion.com/p/42ec68f5db4c8182b30bc3cbf1b9e25d; REQ-EDIT-001 https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2 (IMP-001~005 external Main Content Drop acquisition is not registered-file copy). No candidate priority or approved requirement changed.
+
+| Existing CMP | Screen | Decision and remaining gap |
+|---|---|---|
+| CMP-01-02 | localization, hero settings | Current diagnostics RO; relation/tag text inputs exist. Full translation/editor requires actual approved editing port. OPEN |
+| CMP-01-04 | hero build / viewer | Code 0f45900 reuses StatOverride, finite decimal text, arity, integral/range ordering, blank optional; accessible localized error and preview disabled on invalid direct input. No game bounds inferred. Test 7e03ac7; CI pending at time of this record. Viewer interactive control remains separate. PARTIAL |
+| CMP-01-07 | sources, workspace, export | Registered folder picker exists; external import/export gated. OPEN |
+| CMP-02-06 | favorites, build | Favorites segments exist; build combo already used, inspect AC before duplicating controls. OPEN |
+| CMP-03-01 | common, settings, workspace | Existing actions, semantic primary visual differentiation and native contrast review open. |
+| CMP-03-02 | common, settings | Existing cancel/reset actions, secondary styling and focus review open. |
+| CMP-03-04 | hero list / skin | Existing exact pin/favorite and checked candidates; visual/accessibility state review open. |
+| CMP-04-04 | source files / mod creation | No hierarchical complete file DTO established in reviewed path. Do not introduce filesystem traversal in UI; review A06 owner contract and approved data tree coverage. OPEN |
+| CMP-05-02 | localization / mod / hero settings | Actual build/palette tables, diagnostic text not full translation editor. OPEN |
+| CMP-05-06 | hero list / build / mod | Raw source/status text exists; status/tag consistent semantics review open. |
+| CMP-06-08 | shell / list / skin | Resize logic exists, FA-06 native DPI/long labels/minimum window check open. |
+| CMP-07-01 | scan / save / export | TaskProgress exists; no invented percentage or real output progress. Actual commit/export gated. |
+| CMP-07-04 | hero list / common search / codex | Existing zero/no-context display; all-screen empty vs unknown and partial review open. |
+| CMP-07-06 | build / settings / workspace | Direct-input stat field validation implemented as above, shared model unchanged; other editor validation open. PARTIAL |
+| CMP-09-03 | viewer / build | Static source range plus numeric selection, not actual combat; approved V1/V2 interaction review and A03 gate. |
+| CMP-09-04 | build / workspace / localization | Build compare and workspace proposed replacement exist; full diff coverage open. |
+| CMP-09-05 | codex / mod creation | Read-only exact registered relations graph exists; mod creation dependency analysis not connected. |
+| CMP-09-06 | Main Content / workspace | External Drop requires inspection, User Custom preservation, Workspace acquisition, exact routing. Registered-copy path is not equivalent. A01 and service review required; do not activate raw path/drop. OPEN |
+| CMP-09-07 | hero settings / skin / mod management | Comic reorder existing, skin assignment disabled by policy gate, game load order not inferred. OPEN |
+| CMP-09-08 | workspace / hero settings | Workspace session undo/redo existing; full 14-section editor not implemented/accepted. OPEN |
+
+## FA-05 — representative service wiring review (not full acceptance)
+
+- bootstrap.py:32-53 uses worker-owned LocalReadSession, SourceService, IndexService, SearchService, ViewerService, LocalizationService, MemoryTransactionStore, LocalWorkspaceSession and WorkspaceCopySession. Session persistence only; app startup does not authorize real save/export. No new service/edge.
+- task_bridge.py:115-168 checks typed ReadCommand, worker availability, TaskRef generation/revision, current event sequence, accepted state transition and exact terminal Result operation ID. Cancel only allowed operations; no forced stop. Full error and late-result matrix still open.
+- read_panel.py:329-358,479-490,604,774: source preview/register token/confirmed; refresh/remove source revision; typed localization diagnostics and exact detail revision. External import/edit not verified.
+- hero_viewer_panel.py:313,317,504-534: typed exact viewer/file/detail and Workspace copy; real Spine and external acquisition gated.
+- hero_build_panel.py:469,520,565,693+: exact hero/build/detail with index revision, operation ID and stale/conditions checks, preview validation now reuses approved DTO. Game calculation and disk save remain blocked.
+- hero_codex_panel.py:368-401,456,529-533 and registered_relation_graph.py:69-100: existing exact related record and registered projection; actual game matching not proven.
+- hero_skin_panel.py:561,565,1216,1328,1431-1442: typed source/hero preview, workspace config intent, operation guard; merge/pack disabled. No runtime output claim.
+- hero_comic_settings_panel.py:196-199: exact hero detail and operation guard; complete hero editor not established.
+- workspace_project_panel.py:134-205: freshness, generation, file ID, token/fingerprint and explicit approval; switch confirmation, no implicit discard. workspace_page.py:142-157 and workspace_copy_panel.py:140-160 typed intent and operation IDs. Memory-only, real persistence/A01 safety gate not released.
+- This is representative static wiring verification, not per-screen AC/TV, full permitted-edge audit, native UAT, or actual game data verification. No changes to backend/DTO or permissions. FA-04 first code slice only; FA-05 partial. Remaining 20-component coverage, new exact-head CI, FA06/08 gates. No main merge.
