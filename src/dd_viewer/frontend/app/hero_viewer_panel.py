@@ -13,7 +13,7 @@ from dd_viewer.shared.models.viewer import RawPreview,ViewerDetail
 from dd_viewer.shared.contracts.workspace_copy import CopyOperation
 from dd_viewer.frontend.app.hero_image_preview import standing_label,preview
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
-from dd_viewer.frontend.app.viewer_preview import declaration_text
+from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
 
 class HeroViewerPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -36,6 +36,10 @@ class HeroViewerPanel(QWidget):
         self.skin_selection={}
         self.copy_dialog=None
         self.expected_file=None
+        self.file_preview_data=None
+        self.file_preview_key=None
+        self.effect_dialog=None
+        self.effect_detail_data=None
         self.expected_related=None
         self.expected_build=None
         layout=QVBoxLayout(self)
@@ -207,6 +211,8 @@ class HeroViewerPanel(QWidget):
             report=build.mechanics if build is not None else self.snapshot.mechanics
             self.mechanic_pane.setPlainText("\n".join(mechanic_lines(report,self.shell.ui)))
             if build is not None:self.present_build(build,activate=False)
+        self.render_file_preview()
+        self.render_effect_dialog()
 
     def show_route(self,route):
         self.active=route=="hero.viewer"
@@ -232,6 +238,9 @@ class HeroViewerPanel(QWidget):
     def clear_snapshot(self):
         self.snapshot=None
         self.expected_build=None
+        self.file_preview_data=None
+        self.file_preview_key=None
+        if self.effect_dialog is not None:self.effect_dialog.close()
         self.build_pane.clear()
         self.mechanic_pane.clear()
         self.tabs.setTabVisible(self.tabs.indexOf(self.mechanic_pane),False)
@@ -319,15 +328,20 @@ class HeroViewerPanel(QWidget):
         self.loaded_language=self.requested_language
         if op in ("file","effect","copy"):
             if op=="file" and isinstance(result.data,RawPreview) and result.data.file_ref==self.expected_file and result.revision is not None and result.revision.index_revision==self.expected[1]:
-                raw=result.data
-                self.file_preview.setPlainText(self.shell.ui("status.value_committed_snapshot_value_bytes_value").format(file_ref_path=raw.file_ref.path,raw_byte_count=raw.byte_count,raw_parse_status=raw.parse_status)+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else self.shell.ui("status.text_unavailable_metadata_only")))
+                self.file_preview_data=result.data
+                self.file_preview_key=None
+                self.render_file_preview()
             elif op=="effect" and isinstance(result.data,ViewerDetail) and result.data.record.ref==self.expected_related and result.revision is not None and result.revision.index_revision==self.expected[1] and not result.data.record.metadata["stale"]:
                 dialog=QDialog(self)
                 dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
                 layout=QVBoxLayout(dialog)
                 raw=QPlainTextEdit()
                 raw.setReadOnly(True)
-                raw.setPlainText(declaration_text(result.data,self.shell.ui)+"\n\n"+self.shell.ui("alpha.declaration.original_preview")+"\n"+"\n".join(f"{x.file_ref.path} | {'TRUNCATED' if x.truncated else 'FULL'}\n{x.text if x.text is not None else 'UNAVAILABLE'}" for x in result.data.raw_files))
+                self.effect_dialog=dialog
+                self.effect_detail_data=result.data
+                dialog.detail_text=raw
+                dialog.finished.connect(lambda _,d=dialog:self.clear_effect_dialog(d))
+                self.render_effect_dialog()
                 layout.addWidget(raw)
                 dialog.resize(700,480)
                 dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose,True)
@@ -339,7 +353,10 @@ class HeroViewerPanel(QWidget):
                     self.shell.workspace_page.copy_panel.adopt_hero_copy(result)
             else:
                 self.message=result.errors[0].message_key if result.errors else "status.selection_unavailable"
-                if op=="file":self.file_preview.setPlainText(self.shell.ui(self.message))
+                if op=="file":
+                    self.file_preview_data=None
+                    self.file_preview_key=self.message
+                    self.render_file_preview()
                 if result.status is ResultStatus.ERROR:
                     self.stale=True
                     self.picker_stale=True
@@ -371,8 +388,28 @@ class HeroViewerPanel(QWidget):
         self.update_buttons()
 
     @staticmethod
-    def fields(node):
-        return f"{node.name} @ line {node.line}\n"+"\n".join(f"  .{f.name} {' '.join(t.raw for t in f.values)} [line {f.line}]" for f in node.fields)
+    def fields(node,ui=None):
+        from dd_viewer.frontend.ui_language import ui_text
+        ui=ui or (lambda key:ui_text("en",key))
+        return ui("label.value_line_value").format(node_name=node.name,node_line=node.line)+"\n".join(ui("label.value_value_line_value.e92e209d").format(f_name=f.name,value_1=' '.join(t.raw for t in f.values),f_line=f.line) for f in node.fields)
+
+    def render_file_preview(self):
+        raw=self.file_preview_data
+        if raw is not None:
+            ui=self.shell.ui
+            self.file_preview.setPlainText(ui("status.value_committed_snapshot_value_bytes_value").format(file_ref_path=raw.file_ref.path,raw_byte_count=raw.byte_count,raw_parse_status=raw.parse_status)+(" | TRUNCATED" if raw.truncated else "")+"\n"+(raw.text if raw.text is not None else ui("status.text_unavailable_metadata_only")))
+        elif self.file_preview_key is not None:
+            self.file_preview.setPlainText(self.shell.ui(self.file_preview_key))
+
+    def render_effect_dialog(self):
+        if self.effect_dialog is not None and self.effect_detail_data is not None:
+            self.effect_dialog.setWindowTitle(self.shell.ui("alpha.viewer.effect_buff_read_only"))
+            self.effect_dialog.detail_text.setPlainText(declaration_preview_text(self.effect_detail_data,self.shell.ui))
+
+    def clear_effect_dialog(self,dialog):
+        if self.effect_dialog is dialog:
+            self.effect_dialog=None
+            self.effect_detail_data=None
 
     def render_context_reports(self,v):
         ui=self.shell.ui
@@ -456,6 +493,8 @@ class HeroViewerPanel(QWidget):
         if activate:self.tabs.setCurrentIndex(index)
 
     def file_changed(self,*_):
+        self.file_preview_data=None
+        self.file_preview_key=None
         self.file_preview.clear()
         self.update_buttons()
 
@@ -588,7 +627,7 @@ class HeroViewerPanel(QWidget):
                 lines.extend(e.text for e in loc.entries)
             if value is not None:
                 lines.append(self.shell.ui("field.value_level_value_value.e0a8b946").format(info_ref_path=value.info_ref.path,value_level=value.level,value_level_status=value.level_status))
-                lines.append(self.fields(value.node))
+                lines.append(self.fields(value.node,self.shell.ui))
                 lines.append(self.shell.ui("label.skill_recordref_value_value").format(record_ref_record_id=value.record_ref.record_id if value.record_ref else 'UNBOUND',value_binding_status=value.binding_status))
                 lines.append(self.shell.ui("status.effects_coverage_value").format(value_1=self.shell.ui('alpha.viewer.complete_direct_claims') if value.effects_complete else 'UNKNOWN/PARTIAL'))
                 for related in value.effects:
@@ -604,7 +643,7 @@ class HeroViewerPanel(QWidget):
             if skill.action is None:lines.append(self.shell.ui("status.action_fx_link_unavailable_or_ambiguous"))
         if action is not None:
             lines.append(self.shell.ui("label.selected_art_action_value_value_not_verified_playback").format(action_animation=action.animation,art_ref_path=action.art_ref.path))
-            lines.append(self.fields(action.node))
+            lines.append(self.fields(action.node,self.shell.ui))
         lines.append(self.shell.ui("status.skill_description_translation_engine_effect_semantics_domain_routes_un"))
         text="\n\n".join(lines)
         self.skill_text.setPlainText(text)

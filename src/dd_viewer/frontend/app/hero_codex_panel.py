@@ -24,6 +24,7 @@ class HeroCodexPanel(QWidget):
         self.loaded_language=None
         self.content_ref=None
         self.related_ref=None
+        self.detail_messages={}
         self.picker_stale=True
         self.stale=True
         self.message=""
@@ -248,7 +249,12 @@ class HeroCodexPanel(QWidget):
                 self.registered_graph.select_id(entry.record.relation_id)
                 self.registered_evidence.setPlainText(relation_text(entry,self.shell.ui))
             self.registered_note.setText(self.shell.ui("status.registered_relation_status_value_session_only").format(data_status=self.registered_lookup.status))
+        for widget,key in tuple(self.detail_messages.items()):widget.setPlainText(ui(key))
         self.update_buttons()
+
+    def set_detail_message(self,widget,key):
+        self.detail_messages[widget]=key
+        widget.setPlainText(self.shell.ui(key))
 
     def show_route(self,route):
         was_active=self.active
@@ -399,6 +405,7 @@ class HeroCodexPanel(QWidget):
             self.special_panel.show_exact_detail("Exact detail request rejected")
 
     def close_related(self):
+        self.detail_messages.pop(self.related_detail,None)
         self.related_detail.clear()
         self.related_detail.hide()
         self.related_ref=None
@@ -444,13 +451,14 @@ class HeroCodexPanel(QWidget):
         if not self.related_open.isEnabled():return
         entry=self.related_list.currentItem().data(Qt.ItemDataRole.UserRole)
         self.related_ref=entry.ref
-        self.related_detail.setPlainText(self.shell.ui("label.loading_exact_record"))
+        self.set_detail_message(self.related_detail,"label.loading_exact_record")
         self.related_detail.show()
         self.submit(ReadCommand(R.DETAIL,record_ref=entry.ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(entry.ref.source,)),"related")
         self.update_buttons()
 
     def close_registered(self):
+        self.detail_messages.pop(self.registered_detail,None)
         self.registered_ref=None
         self.registered_detail.clear()
         self.registered_detail.hide()
@@ -516,7 +524,7 @@ class HeroCodexPanel(QWidget):
             self.update_buttons()
             return
         self.registered_ref=entry.other_endpoint
-        self.registered_detail.setPlainText(self.shell.ui("label.checking_exact_related_hero"))
+        self.set_detail_message(self.registered_detail,"label.checking_exact_related_hero")
         self.registered_detail.show()
         self.submit(ReadCommand(R.DETAIL,record_ref=self.registered_ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(self.registered_ref.source,)),"registered")
@@ -560,11 +568,12 @@ class HeroCodexPanel(QWidget):
                 and result.data.record.ref==self.registered_ref and not result.data.record.metadata["stale"])
             if valid:
                 from dd_viewer.frontend.app.registered_relation_editor import ref_label
+                self.detail_messages.pop(self.registered_detail,None)
                 self.registered_detail.setPlainText(ref_label(self.registered_ref)+"\n"+
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="label.exact_related_hero_read_only"
             else:
-                self.registered_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
+                self.set_detail_message(self.registered_detail,result.errors[0].message_key if result.errors else "status.exact_destination_unavailable")
                 self.message="status.registered_relation_destination_unavailable_selection_retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True
@@ -576,11 +585,12 @@ class HeroCodexPanel(QWidget):
                 and result.revision is not None and result.revision.index_revision==self.snapshot.index_revision
                 and result.data.record.ref==self.related_ref and not result.data.record.metadata["stale"])
             if valid:
+                self.detail_messages.pop(self.related_detail,None)
                 self.related_detail.setPlainText(f"{self.related_ref.entity_type} | {self.related_ref.data_id} | {self.related_ref.source_id} | {self.related_ref.record_id}\n"+
                     "\n".join(f"{raw.file_ref.path}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
                 self.message="label.exact_committed_content_read_only"
             else:
-                self.related_detail.setPlainText(self.shell.ui(result.errors[0].message_key) if result.errors else self.shell.ui("status.exact_destination_unavailable"))
+                self.set_detail_message(self.related_detail,result.errors[0].message_key if result.errors else "status.exact_destination_unavailable")
                 self.message="status.related_detail_unavailable_selection_retained"
                 if result.revision is not None and result.revision.index_revision!=self.snapshot.index_revision:
                     self.stale=True

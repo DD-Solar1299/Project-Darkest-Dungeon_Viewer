@@ -56,15 +56,20 @@ class WorkspaceProjectPanel(QWidget):
         self.input.setPlaceholderText(self.shell.ui("hint.exact_raw_token_json_strings_include_quotes"))
         self.targets.setAccessibleName(self.shell.ui("hint.project_copied_file"))
         self.tokens.setAccessibleName(self.shell.ui("hint.editable_value_token"))
-        if self.targets.count() and self.targets.itemData(0) is None:
-            old=self.targets.blockSignals(True)
-            self.targets.setItemText(0,self.shell.ui("field.select_project_file"))
-            self.targets.blockSignals(old)
+        old=self.targets.blockSignals(True)
+        try:
+            for i in range(self.targets.count()):
+                target=self.targets.itemData(i)
+                self.targets.setItemText(i,self.target_text(target) if target is not None else self.shell.ui("field.select_project_file"))
+        finally:self.targets.blockSignals(old)
         self.render()
 
     def show_route(self,active):
         self.active=active
         self.update_buttons()
+
+    def target_text(self,t):
+        return self.shell.ui("field.value_generation_value").format(draft_workspace_id=t.workspace_id,draft_generation=t.generation)+f" / {t.path} / {t.reason}"
 
     def offer(self,copy_view,*,auto=False):
         prev=self.targets.currentData()
@@ -79,7 +84,7 @@ class WorkspaceProjectPanel(QWidget):
                 if (d.workspace_id,f.file_id) not in keys:
                     targets.append(ProjectTarget(d.workspace_id,d.generation,f.file_id,f.path,True,"inspect_exact_file"))
         for t in targets:
-            self.targets.addItem(self.shell.ui("field.value_generation_value").format(draft_workspace_id=t.workspace_id,draft_generation=t.generation)+f" / {t.path} / {t.reason}",t)
+            self.targets.addItem(self.target_text(t),t)
         idx=next((i for i in range(1,self.targets.count()) if prev is not None and
             (self.targets.itemData(i).workspace_id,self.targets.itemData(i).file_id)==(prev.workspace_id,prev.file_id)),0)
         self.targets.setCurrentIndex(idx)

@@ -33,6 +33,14 @@ def declaration_text(detail,ui=None):
     return "\n".join(lines)
 
 
+def declaration_preview_text(detail,ui):
+    """Render the retained read-only detail; keep technical evidence verbatim."""
+    summary=declaration_text(detail,ui)
+    ref=detail.record.ref
+    heading=(summary+"\n\n"+ui("alpha.declaration.original_preview")+"\n" if summary else f"{ref.data_id} | {ref.record_id}\n")
+    return heading+"\n".join(f"{raw.file_ref.path} | {'TRUNCATED' if raw.truncated else 'FULL'}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in detail.raw_files)
+
+
 class ViewerPreview(QWidget):
     def __init__(self,panel):
         super().__init__()

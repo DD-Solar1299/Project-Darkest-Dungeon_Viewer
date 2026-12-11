@@ -15,7 +15,7 @@ from dd_viewer.shared.models.build_comparison import BuildComparisonRequest,Buil
 from dd_viewer.shared.models.hero_viewer import StaticHeroViewer
 from dd_viewer.frontend.app.build_library_panel import BuildLibraryPanel
 from dd_viewer.frontend.app.hero_mechanic_text import mechanic_lines
-from dd_viewer.frontend.app.viewer_preview import declaration_text
+from dd_viewer.frontend.app.viewer_preview import declaration_preview_text
 
 class HeroBuildPanel(QWidget):
     def __init__(self,shell,bridge):
@@ -36,6 +36,7 @@ class HeroBuildPanel(QWidget):
         self.mod_page=None
         self.mod_conditions=None
         self.mod_detail_ref=None
+        self.exact_details={}
         self.comparison=None
         self.compare_request=None
         layout=QVBoxLayout(self)
@@ -314,13 +315,15 @@ class HeroBuildPanel(QWidget):
             self.render_modifier_report(self.snapshot)
             self.render_stat_reports(self.snapshot)
             self.render_upgrade_evidence(self.snapshot)
+            for kind,detail in self.exact_details.items():self.render_exact_detail(kind,detail)
             self.mechanic_text.setPlainText("\n".join(mechanic_lines(self.snapshot.mechanics,self.shell.ui)))
         self.update_buttons()
 
     def show_route(self,route):
+        was_active=self.active
         self.active=route=="hero.build"
         self.setVisible(self.active)
-        if self.active:self.library.refresh()
+        if self.active and not was_active:self.library.refresh()
         if not self.active:
             self.close_description()
             if self.task_id is not None:self.bridge.cancel(self.task_id)
@@ -336,6 +339,7 @@ class HeroBuildPanel(QWidget):
     def invalidate(self,reason):
         self.stale=self.picker_stale=True
         self.snapshot=None
+        self.exact_details.clear()
         self.library.clear_context()
         self.refresh_compare_choices()
         self.message=reason
@@ -468,12 +472,14 @@ class HeroBuildPanel(QWidget):
         self.update_buttons()
 
     def close_description(self):
+        self.exact_details.pop("upgrade_detail",None)
         self.description_pin.blockSignals(True)
         self.description_pin.setChecked(False)
         self.description_pin.blockSignals(False)
         self.upgrade_detail.hide()
 
     def pin_description(self,checked):
+        self.exact_details.pop("upgrade_detail",None)
         if checked:
             self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
             self.upgrade_detail.show()
@@ -488,6 +494,7 @@ class HeroBuildPanel(QWidget):
 
     def inspect_upgrade(self):
         if not self.upgrade_open.isEnabled():return
+        self.exact_details.pop("upgrade_detail",None)
         self.mod_detail_ref=self.upgrade_links.currentData()
         self.submit(ReadCommand(R.DETAIL,record_ref=self.mod_detail_ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(self.mod_detail_ref.source,)),"upgrade_detail")
@@ -532,6 +539,7 @@ class HeroBuildPanel(QWidget):
         if not self.mod_open.isEnabled():return
         ref=self.mod_links.currentData() or self.mod_choices.currentData()
         self.mod_detail_ref=ref
+        self.exact_details.pop("modifier_detail",None)
         self.mod_detail.clear()
         self.submit(ReadCommand(R.DETAIL,record_ref=ref,expected_index_revision=self.snapshot.index_revision,
             source_types=(ref.source,)),"modifier_detail")
@@ -710,11 +718,9 @@ class HeroBuildPanel(QWidget):
                 or result.revision.index_revision!=self.snapshot.index_revision or result.data.record.metadata["stale"]):
                 self.invalidate("label.modifier_detail_no_longer_current")
                 return
-            target=self.upgrade_detail if op=="upgrade_detail" else self.mod_detail
-            summary=declaration_text(result.data,self.shell.ui)
-            target.setPlainText((summary+"\n\n"+self.shell.ui("alpha.declaration.original_preview")+"\n" if summary else f"{self.mod_detail_ref.data_id} | {self.mod_detail_ref.record_id}\n")+
-                "\n".join(f"{raw.file_ref.path} | {'TRUNCATED' if raw.truncated else 'FULL'}\n{raw.text if raw.text is not None else 'UNAVAILABLE'}" for raw in result.data.raw_files))
-            if op=='upgrade_detail':self.upgrade_detail.show()
+            self.exact_details[op]=result.data
+            self.render_exact_detail(op,result.data)
+            if op=="upgrade_detail":self.upgrade_detail.show()
         elif op=="compare" and isinstance(result.data,BuildComparison):
             v=result.data
             if (self.snapshot is None or v.hero_ref!=self.snapshot.hero_ref or v.index_revision!=self.snapshot.index_revision
@@ -798,7 +804,12 @@ class HeroBuildPanel(QWidget):
         if self.description_pin.isChecked():self.upgrade_detail.setPlainText(self.upgrade_info.toPlainText())
         self.refresh_description_hover()
 
+    def render_exact_detail(self,kind,detail):
+        target=self.upgrade_detail if kind=="upgrade_detail" else self.mod_detail
+        target.setPlainText(declaration_preview_text(detail,self.shell.ui))
+
     def present(self):
+        self.exact_details.clear()
         v=self.snapshot
         self.library.present_context(v)
         self.present_mechanics(v.mechanics)
