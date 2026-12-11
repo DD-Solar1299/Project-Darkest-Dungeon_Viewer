@@ -9,6 +9,7 @@ from dd_viewer.shared.models.hero_list import HeroCandidateItem
 from dd_viewer.shared.models.identity import SourceType
 from dd_viewer.shared.models.preferences import Pin,FavoriteTarget,FavoriteKind
 from dd_viewer.frontend.app.hero_image_preview import set_standing
+from dd_viewer.frontend.components.primitives import present_toggle
 from dd_viewer.frontend.app.hero_card import HeroCardDialog,HeroListReturnContext
 from dd_viewer.shared.contracts.workspace_copy import CopyIntent,CopyOperation,CopyProjectsView
 
@@ -19,6 +20,7 @@ class HeroListPanel(QWidget):
         self.active=False
         self.task_id=None
         self.page=None
+        self._page_status=None
         self.stale=True
         self._columns=0
         self._items=()
@@ -195,6 +197,7 @@ class HeroListPanel(QWidget):
         self.task_id=None
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
             self.page=result.data
+            self._page_status=result.status
             self._items=self.page.items
             self._shown_language=self._requested_language
             self._shown_cursor=self._requested_cursor
@@ -254,8 +257,11 @@ class HeroListPanel(QWidget):
             msg+=self.shell.ui("label.rev_value").format(page_index_revision=self.page.index_revision)
         if self.error_key:
             msg+=' | '+self.shell.ui(self.error_key)
-        if self.page is not None and not self.stale and self.page.total==0:
-            msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
+        if self.page is not None and not self.stale and self.task_id is None and not self.error_key:
+            if self._page_status is ResultStatus.PARTIAL:
+                msg+=' | '+self.shell.ui("display.state.partial")
+            elif self._page_status is ResultStatus.OK and self.page.total==0:
+                msg+=' | '+self.shell.ui("label.no_matching_file_candidates")
         self.note.setText(msg)
         self.render_items()
 
@@ -284,7 +290,10 @@ class HeroListPanel(QWidget):
             layout.addWidget(button)
             actions=QHBoxLayout()
             pin=QPushButton(self.shell.ui("action.unpin") if item.pinned else self.shell.ui("action.pin"))
-            favorite=QPushButton("★" if self.shell.is_favorite(self.target(item)) else "☆")
+            favored=self.shell.is_favorite(self.target(item))
+            favorite=QPushButton("★" if favored else "☆")
+            present_toggle(pin,item.pinned,self.shell.ui("action.unpin" if item.pinned else "action.pin"))
+            present_toggle(favorite,favored,self.shell.ui("label.remove_record_favorite" if favored else "label.add_record_favorite"))
             pin.setObjectName("hero_pin")
             favorite.setObjectName("hero_favorite")
             enabled=item.record_ref is not None and self.shell.favorites is not None
