@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-12-r11",
+  "version": "2026-12-12-r12",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_SEVEN_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_EIGHT_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 7,
-    "provided_scope_static_complete": 7,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ff38c2e5916412213f5bf1f3fa734e36319285b4/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 8,
+    "provided_scope_static_complete": 8,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "3136101611; source input pending",
+    "next": "2435263236; source access/version previously unresolved; input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -1100,6 +1100,57 @@
         "79 unresolved occurrences in companion trinket/set files; not proven loader errors",
         "GR exact/full Rev4/rights/runtime remain; no parent exact curio table delta",
         "No inferred summon success, loot timing, threshold stacking or load winner"
+      ]
+    },
+    "eighth": {
+      "parents": [
+        "BM02",
+        "BM07",
+        "Night Parade",
+        "3136100640"
+      ],
+      "workshop_id": "3136101611",
+      "version": "0.0 declared",
+      "source_bytes": 279736,
+      "source_sha256": "d59ee01c95d7284b39ebb447ae1b7eccca506d6e34d15ac772ac531aa0081325",
+      "files": 4,
+      "game_files": 1,
+      "manifest_entries": 3,
+      "manifest_matches": 3,
+      "manifest_self_unlisted": true,
+      "required_resupply": {
+        "sha256": "5f700f61ad20ab8bd5d4e0d5abd46679fe61c950718ac7a008bdccc3ba2b5858",
+        "member_hash_matches": 10,
+        "original_r8_source_sha256": "f3416fc87e65312b4f6b7674720855473a721dbc2e07288c183ca082abf9e189",
+        "reuse": true
+      },
+      "quest_count": 4,
+      "scalar_or_empty_container_leaves": 301,
+      "unchanged": 299,
+      "changed": 2,
+      "changed_quests": [
+        "plot_wave_sunward_0",
+        "plot_wave_nura_1"
+      ],
+      "explicit_torch_candidates": 3,
+      "duplicate_json_keys": 0,
+      "parent_source_sha_matches": [
+        "Night Parade r10",
+        "Refreshed r11"
+      ],
+      "artifact": {
+        "url": "https://drive.google.com/file/d/1FRJIT5WEmh1oDAAzxk6oOCjZpbsHLYvE/view?usp=drivesdk",
+        "bytes": 6021,
+        "sha256": "2bde11838adb1cb9087442539565bb4fd2db2fe7795da48e4bb735ff4e04aae8",
+        "manifest": 7,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Two torch changes only in structural delta, not proof music-only gameplay; sunward_light burn_down and overlays may differ from engine-resolved default",
+        "Raid/campaign bank scope, event:/ routing, effective precedence and playback not tested",
+        "r8 plot_bozu1 duplicate remains; rights/full Rev4/runtime pending"
       ]
     }
   }
