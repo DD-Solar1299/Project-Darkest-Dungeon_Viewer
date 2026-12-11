@@ -227,3 +227,145 @@ def test_recovery_confirmation_cannot_ignore_changed_stage():
         with pytest.raises(ValueError):
             store.reconcile_fixture("settings", confirm=mutate)
         assert decode_preferences("settings", (store._root / "settings.json").read_bytes()) == prior
+
+def _comic(ref, *, mod=False):
+    from dd_viewer.shared.models.comic_library import ComicDraft, ComicOrigin, ComicPage
+    from dd_viewer.shared.models.file_ref import FileRef
+    from dd_viewer.shared.models.identity import Fingerprint
+    from hashlib import sha256
+    if not mod:
+        return ComicDraft(ref, ComicOrigin.PUBLISHER_OFFICIAL,
+            (ComicPage(b"synthetic-a"), ComicPage(b"synthetic-b")),
+            publisher_url="https://example.invalid/publisher-provenance")
+    def source(path, raw):
+        return FileRef(path, source=ref.source, source_id=ref.source_id, exists=True,
+                       fingerprint=Fingerprint(sha256(raw).hexdigest()))
+    folder = f"heroes/{ref.data_id}"
+    raw = b"synthetic-mod-page"
+    return ComicDraft(ref, ComicOrigin.HERO_MOD_INCLUDED,
+        (ComicPage(raw, source(folder+"/page", raw)),),
+        hero_info=source(folder+"/"+ref.data_id+".info.darkest", b"synthetic-info"))
+
+
+def test_comic_staged_bytes_and_provenance_survive_reopen_without_display():
+    from dd_viewer.shared.contracts.result import ResultStatus
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        service = SettingsService(store)
+        ref = hero()
+        one, two = _comic(ref), _comic(ref, mod=True)
+        first = service.stage_comic(one, expected_revision=0, confirmed=True)
+        assert first.status is ResultStatus.PARTIAL and not first.data.display_allowed
+        comic_id = first.data.candidates[0].comic_id
+        assert service.stage_comic(two, expected_revision=1, confirmed=True).data.library_revision == 2
+        assert service.reorder_comic(ref, comic_id, (1,0), expected_revision=2,
+                    expected_comic_revision=0, confirmed=True).data.library_revision == 3
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as reopened:
+            saved = reopened.comic_library()
+            assert saved.records[0].draft.pages == tuple(reversed(one.pages))
+            assert saved.records[1].draft == two
+            lookup = SettingsService(reopened).comic_lookup(ref)
+            assert lookup.data.status == "STAGED_UNVERIFIED" and not lookup.data.display_allowed
+            assert not hasattr(lookup.data.candidates[0], "payload")
+            assert SettingsService(reopened).comic_lookup(replace(ref, record_revision=3)).data.status == "HERO_REVISION_MISMATCH"
+            removed = SettingsService(reopened).delete_comic(ref, comic_id, expected_revision=3,
+                         expected_comic_revision=1, confirmed=True)
+            assert removed.data.library_revision == 4
+            assert len(reopened.comic_library().records) == 1
+            # Logical deletion only: prior revision is explicitly retained.
+            old = decode_preferences("comic_library", (reopened._root / "comic_library-backup-3.json").read_bytes())
+            assert old == saved
+
+
+def _scope(store, *, source=None, status=None, external=False):
+    from dd_viewer.shared.models.identity import SourceRef, SourceStatus
+    from dd_viewer.shared.models.source_scope import SourceScope
+    root_id = uuid4()
+    ref = SourceRef(uuid4(), source or SourceType.LOCAL_MOD, root_id, 0, status or SourceStatus.CANDIDATE)
+    path = store._root / "fixture-sources" / str(root_id) if not external else store._root.parent / "outside-fixture"
+    return SourceScope(ref, path, ("skip",), ("synthetic",))
+
+
+def test_registration_repository_persists_identity_tombstone_and_cas():
+    from dd_viewer.backend.settings.registration_fixture import FixtureRegistrationStorage
+    from dd_viewer.backend.settings.registration import encode_registration
+    from dd_viewer.shared.models.registration import RegistrationSnapshot
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        reg = store.registration_repository_fixture()
+        one, two = _scope(store), _scope(store, source=SourceType.STEAM_MOD)
+        reg.replace((), (one, two))
+        saved = reg.snapshot()
+        assert saved.revision == 1 and saved.scopes == (one, two)
+        reg.replace((one, two), (two,))
+        assert not one.root.exists() and not two.root.exists()
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as reopened:
+            repo = reopened.registration_repository_fixture()
+            prior = repo.snapshot()
+            assert prior.revision == 2 and prior.scopes == (two,)
+            assert prior.retired_source_ids == (one.ref.source_id,)
+            with pytest.raises(ValueError):
+                repo.replace((two,), (one, two))
+            adapter = FixtureRegistrationStorage(reopened)
+            with pytest.raises(ValueError, match="stale"):
+                adapter.compare_and_swap(encode_registration(saved).fingerprint, encode_registration(prior))
+            assert repo.snapshot() == prior
+            assert reopened.favorites().revision == 0
+
+
+@pytest.mark.parametrize("mode", ["outside", "status", "identity", "rewrite", "retired"])
+def test_registration_rejects_authority_or_invalid_identity_transition(mode):
+    from dd_viewer.shared.models.identity import SourceStatus
+    from dd_viewer.shared.models.registration import RegistrationSnapshot
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        reg = store.registration_repository_fixture()
+        scope = _scope(store)
+        if mode == "outside":
+            candidate = _scope(store, external=True)
+        elif mode == "status":
+            candidate = _scope(store, status=SourceStatus.VALID)
+        elif mode == "identity":
+            candidate = replace(scope, root_identity=(1,2))
+        else:
+            reg.replace((), (scope,))
+            if mode == "retired":
+                reg.replace((scope,), ())
+                prior = reg.snapshot()
+                with pytest.raises(ValueError):
+                    store.replace_fixture("registration", prior, RegistrationSnapshot(prior.revision+1, (scope,)))
+                assert reg.snapshot() == prior
+                return
+            candidate = replace(scope, exclusions=("changed",))
+        prior = reg.snapshot()
+        with pytest.raises(ValueError):
+            reg.replace(prior.scopes, (candidate,))
+        assert reg.snapshot() == prior
+
+
+@pytest.mark.parametrize("kind", ["comic_library", "registration"])
+def test_extended_collection_exact_recovery_and_other_owner_independence(kind):
+    from dd_viewer.shared.models.comic_library import ComicLibrary, ComicRecord
+    from dd_viewer.shared.models.registration import RegistrationSnapshot
+    with IsolatedPreferencesStorage(SettingsSnapshot()) as store:
+        prior = store._load(kind)
+        updated = ComicLibrary(1, (ComicRecord(uuid4(),0,_comic(hero())),)) if kind == "comic_library" else RegistrationSnapshot(1, (_scope(store),))
+        def interrupt(point):
+            if point == "preferences:after_replace":
+                raise OSError("interrupted")
+        with pytest.raises(OSError):
+            store.replace_fixture(kind, prior, updated, checkpoint=interrupt)
+        with IsolatedPreferencesStorage._attach_fixture(store._fixture_locator()) as reopened:
+            assert reopened.settings().revision == 0
+            assert reopened.inspect_recovery_fixture(kind)[0] == "CONFIRM_NEW"
+            assert reopened.reconcile_fixture(kind, confirm=lambda _:True).state == "COMMITTED"
+            assert reopened._load(kind) == updated
+
+
+def test_comic_fixture_aggregate_limit_and_canonical_encoding():
+    from dd_viewer.shared.models.comic_library import ComicLibrary, ComicRecord, ComicPage
+    from dd_viewer.backend.settings.preferences_codec import MAX_FIXTURE_COMIC_BYTES
+    from dataclasses import replace
+    ref = hero()
+    draft = replace(_comic(ref), pages=tuple(ComicPage(bytes([i])* (3*1024*1024)) for i in (1,2,3)))
+    value = ComicLibrary(1, (ComicRecord(uuid4(),0,draft),))
+    assert draft.byte_count > MAX_FIXTURE_COMIC_BYTES
+    with pytest.raises(ValueError, match="fixture comic aggregate"):
+        encode_preferences("comic_library", value)
