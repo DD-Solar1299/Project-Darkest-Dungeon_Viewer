@@ -123,3 +123,108 @@ Key static findings:
 - Summon_count/monsters/chances cooccur59/59 base/historical,22/22 DLC. Base/historical monster vector length equals chances59/59, limits22/22, ranks13/13, roll initiatives9/9 on jointly-present declarations; observed pattern only, safe donor-copy validation candidate, no engine universal length/required rule. Count1..3 and chances0.10..4.0 lexical numeric, not normalized probability. DLC vector value/length not preserved. DLC controlled_burn_amount + duration5/5, set_monster_class_ids + chances5/5, reset_hp + reset_buffs31/31, trigger_limit_minimum + maximum1/1. Cooccurrence only; no inferred reset semantics.
 - Actor consumer reference projection1855: heroes915 unique Base, monsters832 unique Base +108 historical missing (prior DLC exact name candidates108 retained); separate Base Effect->Buff chain171 unique in GR02/08 scoped projection, do not add to207 broader GR03 count. Effect is a definition referred to by skill/actor, not reverse ownership or runtime order. Explicit ID and selector references distinguished; summon and class transform lookup needs selected profile, DLC value tokens, no auto target creation. Existing 366 exception disposition, BM residual five fields, DLC raw27/nontext17, actual loader/rights gates remain.
 Authoring review: parse and round-trip lexical sequence with absent/empty/repeated values distinct; verify donor structure and exact source/scope; for new record retain explicit effect:, name/target/chance under MC-03-01; for buff_ids resolve unique within selected profile MC-03-02; separate selectors/IDs and conditional vector evidence; validate only approved support profile, do not reject observation outside sample ranges or claim engine illegality. Candidate runtime work reuse GR-LAB, existing A05/G14/other owners, not new task IDs. Runtime checks needed: chance/resistance/hit/miss/queue, -1 and omitted duration/repetition, DOT timing, class reset, summon vector rules, source load/variant resolution. No product code/Tasks/REQ/Save/Export/main or approval changes. DA-06/BM/Data handoff via WORK-AREA; actual adoption/recipient acceptance unknown.
+
+
+## GR04 Buff/Debuff detailed authoring and GR03 linkage — 2026-12-11
+Status: PRESERVED_PROJECTION_STAT_RULE_DURATION_AND_LINKAGE_RECHECK_COMPLETE_WITH_RUNTIME_GATES. Existing GR v1.0 / MOD-SPEC v0.3, MC-03-01/02 and MC-04-01/02 unchanged. No new approved contract, ID, product or original game modification. Existing PR83 and DA-06 assets reused; no duplicate archive.
+Evidence: GR archive a27141bc81fe5e4666ef40292b3035848056adae0cf22d3f31ae18c0ab170ad6, DLC audit 669c62a505b14ad23d8cdccc1643114b6db281537c43516b93c70f5245e443b5, additional original-folder audit [Drive](https://drive.google.com/file/d/1dLYDpNvjMA1Ngo8bBo1EmVpHC141WV61/view) 8bdeadec3b0d7419927afaa3d695afc9f24c7d0be6f1104c47bcfcd7c0d58670. GR and DLC SHA/CRC checked, additional audit metadata SHA and CRC checked. GR nested GR-01_12_Dictionary_v1.0.zip/evidence/GR-03_04_audit_v0.5.zip: buff_definitions.csv SHA256 3669c5236fa55e3bff62380277f6ea88af231fe38561ba616285746b1bc38eca; buff_field_catalog.csv e34558a42a705a6e1f2b0d3891cc77127f9cb87404ad353084c0a6a264759e40; reference_audit.csv 90587ced6757c9eb03f33d49512fbbc270eea4b2a90cf7268a332d7169a8619a; effect_definitions.csv. Additional audit buff_quirk_field_types.csv corroborates int/float and ABSENT counts; DLC dlc_field_occurrences.csv includes field names and JSON types, not stat/rule values. Existing Effect detailed CSV [Drive](https://drive.google.com/file/d/1hloaIW2Jni-60y_cLoHJgoOVshiGaflO/view). No fresh raw parsing.
+Recomputed catalog exactly equals 111/111 rows (28 stat types, 50 stat pairs, 27 rules, 6 duration types incl absent). Base2020 + non_exported2 = 2022 definitions/2019 IDs. DLC10 files 684 declarations/683 IDs, 5673 top-level field occurrences in buff projection; no ID intersection with base/non_exported within supplied scope. No inferred effective-load uniqueness. DLC duplicate TRINKET_com_ant_smoking_skull_blight_res_D15 in com.buffs.json indices121/122; value equality unknown. Base three duplicate IDs: QUIRK_in_camp_HPRECOVERY_D pointers518/531 amount -.1/-.2; TB_DMG_B_2_H 1934/1936, TB_DMG_B_2_L 1935/1937 same parsed definitions per prior audit. Preserve candidate records; no implicit winner.
+Common8 fields present 2022/2022 and684/684: id/stat_type/stat_sub_type/rule_type string; amount finite numeric (Base/non_exported int148,float1874; DLC int77,float607), remove_if_not_active/is_false_rule bool; rule_data dict. Empty subtype 612 Base/non_exported. Numeric sign is not Buff/Debuff polarity. No universal percentage conversion, addition/multiplication, caps, rounding, default, or engine-required inference. Existing profile retains all8 fields and explicit rule_data.float/string (Base 2022/2022, float member int1927/float95; string member strings); DLC inner members not in current top-level projection. MC-04-01 restrict new generation to known safe pair/rule and finite signed amount; MC-04-02 explicit override and verified winner for reused ID; no new whitelist.
+### Stat pair lookup (50 observed pairs)
+Notation: stat_type / subtype (empty = explicit empty string), count, amount min..max in source notation. Counts are declarations, not active buffs, ranges NOT legal limits; type and subtype are case-sensitive evidence literals.
+| stat_type | stat_sub_type | N | amount min..max |
+|---|---|---:|---|
+|activity_side_effect_chance|add_currency|1|3..3|
+|activity_side_effect_chance|add_trinket|1|3..3|
+|activity_side_effect_chance|remove_currency|1|3..3|
+|activity_side_effect_chance|remove_trinket|1|3..3|
+|bleed_chance|empty|19|-.25...4|
+|combat_stat_add|attack_rating|145|-.25...25|
+|combat_stat_add|crit_chance|155|-.1...14|
+|combat_stat_add|defense_rating|95|-.25...25|
+|combat_stat_add|protection_rating|94|-.3...5|
+|combat_stat_add|speed_rating|116|-15..10|
+|combat_stat_multiply|damage_high|198|-.5...75|
+|combat_stat_multiply|damage_low|198|-.5...75|
+|combat_stat_multiply|defense_rating|1|.1...1|
+|combat_stat_multiply|max_hp|39|-.2...25|
+|crit_received_chance|empty|5|.05...1|
+|damage_received_percent|empty|15|-1...7|
+|debuff_chance|empty|50|-.3...4|
+|disable_combat_skill_attribute|guard|1|1.0..1.0|
+|disable_combat_skill_attribute|heal|1|1.0..1.0|
+|food_consumption_percent|empty|20|-1..3|
+|hp_heal_percent|empty|51|-.5...5|
+|hp_heal_received_percent|empty|54|-.4...5|
+|ignore_stealth|empty|1|1..1|
+|monsters_surprise_chance|empty|19|-.08...2|
+|move_chance|empty|15|-.25...4|
+|party_surprise_chance|empty|9|-.3...2|
+|poison_chance|empty|26|-.25...4|
+|remove_negative_quirk_chance|empty|9|-.1...3|
+|resistance|bleed|60|-.75...5|
+|resistance|death_blow|35|-.15...15|
+|resistance|debuff|40|-.5...5|
+|resistance|disease|42|-.75...5|
+|resistance|move|45|-.5...5|
+|resistance|poison|65|-.75...5|
+|resistance|stun|38|-.4...5|
+|resistance|trap|33|-.4...5|
+|resolve_check_percent|empty|48|-.25...25|
+|resolve_xp_bonus_percent|empty|26|-.2..1|
+|scouting_chance|empty|43|-.25...25|
+|starving_damage_percent|empty|11|-1..1|
+|stress_dmg_percent|empty|1|-.4..-.4|
+|stress_dmg_received_percent|empty|134|-1..1|
+|stress_dmg_received_percent|camping_eat|1|-1..-1|
+|stress_dmg_received_percent|hunger|1|-1..-1|
+|stress_dmg_received_percent|mode|1|-.4..-.4|
+|stress_heal_percent|empty|3|.2...4|
+|stress_heal_received_percent|empty|32|-.33..2|
+|stun_chance|empty|21|-.25...5|
+|upgrade_discount|armour|1|.2...2|
+|upgrade_discount|weapon|1|.2...2|
+
+### Conditional rule lookup (27 observed rules)
+All float/string fields explicitly present; empty string not missing. Values below are observed sets, not enumerations of permitted values. Inverse count means is_false_rule=true observations only; no verified logical complement, condition subject or boundary.
+| rule_type | N | rule_data.float | rule_data.string | inverse N |
+|---|---:|---|---|---:|
+|actorStatus|28|0|bleeding, poisoned, tagged|0|
+|afflicted|26|0|empty|0|
+|always|962|0|empty|0|
+|at_deaths_door|42|0|empty|0|
+|attacking_monster_type|17|0|beast, eldritch, man, unholy|0|
+|firstroundonly|80|0|empty|29|
+|hpabove|29|0.75|empty|0|
+|hpbelow|66|0.25, 0.33, 0.5|empty|0|
+|in_activity|18|0|bar, brothel, flagellation, gambling, meditation, prayer|0|
+|in_camp|37|0|empty|0|
+|in_corridor|1|0|empty|0|
+|in_dungeon|36|0|cove, crypts, warrens, weald|0|
+|in_mode|1|0|beast|0|
+|in_rank|144|0,1,3|empty|6|
+|is_actor_status|5|0|tagged|0|
+|is_guarded|10|0|empty|0|
+|lightabove|103|50,51,75|empty|0|
+|lightbelow|127|25,26,50,51,75|empty|0|
+|meleeonly|61|0|empty|0|
+|monsterSize|4|2|empty|0|
+|monsterType|97|0|beast, eldritch, man, unholy|24|
+|monster_type_count_min|22|1|beast, eldritch, man, unholy|0|
+|rangedonly|67|0|empty|0|
+|skill|25|0|darkest_eye, heroic_end, hounds_rush, rake, transform|0|
+|stress_above|3|50,70|empty|0|
+|virtued|10|0|empty|0|
+|walking_backwards|1|0|empty|0|
+
+Condition representation groups (research UX candidate): no argument observed; numeric threshold/selector (HP fractions vs light/stress absolute-looking numbers, rank zero-based mapping unverified); string selector (case preserved, skill IDs resolved only within selected actor context); mixed numeric/string (monster_type_count_min). actorStatus != is_actor_status, monsterType != attacking_monster_type until runtime semantics verified. 59 true inversions and 1 remove_if_not_active=true. Neither false/empty/omitted converted to default. Missing evaluation context produces UNKNOWN, not false; no computed effective stat.
+### Lifetime and DLC extension
+Base/non_exported duration int96 present,1926 absent; duration_type string68 present,1954 absent. Both68; duration only28; neither1926; type only0. combat_end39 (4 x duration1,35 x duration4), quest_end15 x1, activity_end12 x1, idle_start_town_visit1 x1, quest_complete1 x1. No type duration values 1:6,2:16,3:3,6:1,7:2. is_clear_debuff_valid false14/absent2008; remove_on_battle_complete true12/absent2010. Do not treat absence as permanent, 1 as round or duration_type as forced expiry; preserve independent fields. DLC duration60 int, duration_type45 str; both45, duration only15, neither624, type only0. is_clear_debuff_valid49 bool; has_description20 bool, description_tooltip_id16 str, suppress_apply_poptext4 bool, force_positive2 bool, clear_buffs_on_rule_active2 list, consume_on_rule_active1 bool, attack_additional_effect_ids1 list, fx1 str. These 8 DLC extension names absent in Base projection; values/list members not available. No implied positive/negative classification, effect execution semantics or target links from field name alone.
+### Effect and Buff combined static authoring
+Reconstructed exact multiset of (source path, locator, effect ID, buff_ids ordinal, target ID) from 1215 historical/Base effect definitions equals all207 prior reference rows, zero differences. 156 source declarations and176 distinct target IDs, all207 on Base effect path. 206 resolve exactly one preserved Base/non_exported definition; 1 missing in prior supplied scope has exact DLC ID candidate stealthed_crit_chance_buff at shieldbreaker.buffs.json index22 (StealthedCrit line2153); DLC value/loader unverified. GR02/08 171 unique links are separate scoped projection, no summation. 206 exact reference occurrences: target rule always164, skill23, is_guarded10, is_actor_status5, actorStatus4. 42 condition-bearing occurrences. Duration presence triples (Effect.duration, Buff.duration, Buff.duration_type): (true,false,false)114, (false,false,false)68, (true,true,false)15, (false,true,false)5, (false,true,true)4. In 15 both duration layers present; neither winner, composition nor tick timing inferred. 20 inline buff_type+buff_amount declarations (hp_heal_received_percent14, crit_received_chance5, torchlight_burn_percent1), no overlap with buff_ids in this projection. DLC9 inline cooccurrence from GR03 name index; values unverified. Inline torchlight_burn_percent not in 28 observed Buff stat types; do not cross-whitelist or synthesize JSON Buff.
+Reference cases:
+- Antiq Blight Buff 1 line585 -> antiq_blight_buff_1 pointer656; target performer,chance100%,duration4,on_hit/on_miss/queue true; Buff poison_chance, empty subtype, amount .1, always, no Buff lifetime fields. Static declared relationship, duration4 not proven four rounds.
+- rakebuff_1 line540 -> rake_buff_1l/1h pointers673/674; performer,chance100%,duration4,on_hit/on_miss true,apply_once true; both combat_stat_multiply damage_low/high .15, rule skill with string rake. Condition relates to selected skill, subject and actual timing pending. Two IDs, not one generic damage scalar.
+- Whistle Target 1 line1029 -> skill_whistle_1 pointer614; target,chance100%,on_hit true,on_miss false, no Effect duration; damage_received_percent .5, skill hounds_rush; positive amount may disadvantage recipient. Both durations absent; not permanent.
+Authoring model proposal: preserve actor/skill reference, effect source record + source/variant, invocation selectors/conditions/chance/duration, inline action vs ordered ID references, selected source scope, each Buff source pointer + exact stat pair, signed amount, rule_data members/inversion, independent lifetime/removal flags. Display applied/active/effective separately; static declaration cannot prove execution. Existing MC-03/04 generation guard, approved support profile, workspace-only, no Export permission change. Unknown/ambiguous references block new supported generation (unless explicit approved override); importing preserves diagnostic and all candidates. New values beyond observations are review candidates, not engine errors. Static checks: source pointer/ordinal uniqueness; catalog counts; conditional field and absence preservation; exact ID/scoped resolution; nonfinite amount/new unapproved pair reject only in supported new-generation profile; empty subtype and signed amount retained; no cross-layer default, no implicit multiply or polarity, no duplicate winner. These are research guidance and completed evidence checks only, not product validator implementation.
+Runtime evidence/gates: existing GR-LAB v0.2 runtime register48 entries: 5 USER_REPORTED_PARTIAL_PASS_V01 smoke, 1 USER_REPORTED_PASS_V01 06-SINGLE-HP10 (HP100 -> 110, user report), 37 DEFERRED_NOT_VERIFIED, 5 NOT_RUN_V02. Do not overwrite historical report or generalize. Existing 06-H1..4 stack scenarios additive vs sequential vs refresh, 07-H1..4 and 07-L1..9 boundary/missing context, 08-H1 etc hit/miss/queue, duration/expiry remain existing test gate. For combined lifetime choose donor with both durations, observe at application/end-turn/combat exit; skill-specific rule test same skill/other skill and actor subject. No fresh game test. Existing MC IDs, 1911/25/73 denominators, requirement/Tasks/code/main/Save/Export unchanged. DA-06 and Data/BM/compatibility handoff via WORK-AREA; actual receipt/adoption unknown.
