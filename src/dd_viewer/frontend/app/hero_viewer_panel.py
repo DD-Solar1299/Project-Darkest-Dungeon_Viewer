@@ -125,6 +125,7 @@ class HeroViewerPanel(QWidget):
             self.rank_labels[key]=cells
         self.range_note=QLabel()
         self.range_note.setTextFormat(Qt.TextFormat.PlainText)
+        self.range_note.setWordWrap(True)
         ranks.addWidget(self.range_note,1)
         layout.addLayout(ranks)
         controls=QHBoxLayout()
@@ -595,9 +596,11 @@ class HeroViewerPanel(QWidget):
             for i,label in enumerate(self.rank_labels[key],1):
                 known=obs is not None and value.level_status=="RAW_OBSERVED" and obs.status=="DOCUMENTED_STATIC"
                 active=known and i in obs.ranks
-                label.setText(str(i) if known else "?")
+                label.setText(f"{i} ✓" if active else f"{i} —" if known else f"{i} ?")
                 label.setStyleSheet("font-weight:bold; border:2px solid palette(highlight);" if active else "border:1px solid palette(mid);")
-                label.setToolTip(obs.status if obs else "UNKNOWN")
+                detail=f"{self.shell.ui('label.launch' if key=='Launch' else 'label.target')} {label.text()} | "+(obs.status if obs else "UNKNOWN")
+                label.setToolTip(detail)
+                label.setAccessibleName(detail)
         self.range_note.setText(self.shell.ui("status.value_value_static_only").format(target_faction=value.target.faction,target_selection=value.target.selection) if value and value.level_status=="RAW_OBSERVED" else "UNKNOWN")
 
     def render_skill(self,*_):
