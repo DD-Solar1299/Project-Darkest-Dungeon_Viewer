@@ -369,6 +369,25 @@ class HeroBuildPanel(QWidget):
             w.blockSignals(False)
         self.update_buttons()
 
+    def validate_direct_inputs(self,active):
+        """Use the existing DTO syntax/arity contract; never infer game limits."""
+        invalid=[]
+        for name,field in self.override_inputs.items():
+            raw=field.text().split()
+            error=False
+            if active and raw:
+                try:
+                    StatOverride(name,tuple(raw))
+                except ValueError:
+                    error=True
+            hint=field.placeholderText()
+            message=self.shell.ui("error.code.invalid_input")+" — "+hint if error else hint
+            field.setAccessibleName(name+" / "+self.shell.ui("field.direct_input"))
+            field.setAccessibleDescription(message)
+            field.setToolTip(message)
+            if error:invalid.append(name)
+        return tuple(invalid)
+
     def update_buttons(self,*_):
         ready=self.active and self.task_id is None and self.bridge.accepting
         valid=ready and self.snapshot is not None and not self.stale
@@ -402,6 +421,8 @@ class HeroBuildPanel(QWidget):
         self.mod_open.setEnabled(valid and (self.mod_links.currentData() is not None or (mod_current and current is not None)))
         self.clear_direct.setEnabled(user and (self.direct.isChecked() or self.snapshot.selection.direct_mode))
         for field in self.override_inputs.values():field.setEnabled(user and self.direct.isChecked())
+        invalid=self.validate_direct_inputs(user and self.direct.isChecked())
+        self.preview.setEnabled(user and not invalid)
         pending=False
         if valid:
             sel=self.snapshot.selection
@@ -414,7 +435,7 @@ class HeroBuildPanel(QWidget):
         for w in (self.compare_left,self.compare_right):w.setEnabled(valid and not pending)
         self.compare.setEnabled(bool(valid and not pending and self.comparison_request() is not None))
         self.note.setText(self.shell.ui("status.read_only_original_virtual_preview_calculation_disk_save_blocked")+
-            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.display_message() if self.message else ""))
+            (" | "+self.shell.ui("label.unapplied_selection") if pending else "")+(" | "+self.shell.ui("error.code.invalid_input")+": "+", ".join(invalid) if invalid else "")+(" | "+self.display_message() if self.message else ""))
 
     def submit(self,command,op):
         if not self.active or self.task_id is not None or not self.bridge.accepting:return
