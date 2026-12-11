@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r14",
+  "version": "2026-12-12-r15",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -574,7 +574,7 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fb5de1b48e9788d314ed5f6bd0037e225608192/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/ba771dd058351a024870424f9d5d44d335b97d44/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
     "acquired": 11,
     "provided_scope_static_complete": 9,
     "total": 11,
@@ -618,8 +618,8 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "Finish Arduous full typed/resource verification and multi-parent patch semantic audit, then consolidated gaps review",
-    "handoff": "Independent Codex prompt prepared and shown; user delivery not observed. Consolidated handoff HOLD.",
+    "next": "Additional specimen analysis and integration audit; Arduous detailed work delegated to Codex",
+    "handoff": "Independent Codex prompt and Arduous addendum prepared; user delivery and execution unobserved; consolidated HOLD.",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
       "bm_r4_dlc_name_candidates": 191,
@@ -1179,8 +1179,9 @@
       "effects": 4182,
       "buffs": 5541,
       "fire_edge_paths": 10,
-      "status": "PARTIAL_STATIC",
-      "remaining": "full typed refs, resource body, baseline/GR, Rev4/runtime/rights"
+      "status": "PARTIAL_STATIC_CODEX_HANDOFF",
+      "remaining": "full typed refs, resource body, baseline/GR, Rev4/runtime/rights",
+      "remaining_owner": "Codex (user directed); actual acceptance/execution unconfirmed"
     },
     "eleventh": {
       "workshop_id": "3176516267",
@@ -1192,8 +1193,9 @@
       "dlc_relative_candidates": 8,
       "hero_upgrade_paths": 93,
       "empty_dsl_paths": 3,
-      "status": "PARTIAL_STATIC",
-      "remaining": "semantic provider/feature preservation audit and current parent version compatibility"
+      "status": "PARTIAL_STATIC_CODEX_HANDOFF",
+      "remaining": "semantic provider/feature preservation audit and current parent version compatibility",
+      "remaining_owner": "Codex (user directed); actual acceptance/execution unconfirmed"
     },
     "latest_supplement": {
       "url": "https://drive.google.com/file/d/1Eoe54YlxAjtxGLokDIiC7Gec_QLz1rur/view",
@@ -1268,5 +1270,69 @@
     ],
     "status": "SCOPED_STATIC_COMPLETE_WITH_LIMITATIONS",
     "next": "Resume existing extension #9 2435263236; Spider Patch1739294836 candidate"
+  },
+  "additional_extension_delta": {
+    "spider_patch": {
+      "workshop_id": "1739294836",
+      "version": "1.1",
+      "target_build": 24787,
+      "files": 6,
+      "manifest_matches": 6,
+      "game_files": 3,
+      "source_sha256": "eb4dc2a88644c42d9beabe89bffd0001baee9a7b5589c3752bce0b1e375f7230",
+      "declarations": 39,
+      "changed": 6,
+      "changes": [
+        "beast to spider, spectral retained",
+        "def 20/31/42 to 17/28/39 percent"
+      ],
+      "spider_buff_candidates": 17,
+      "set_buff_links": 5,
+      "limitations": "historical BM02 comparison; original release-time parent not available; intent and runtime unknown"
+    },
+    "more_quests": {
+      "workshop_id": "3383065087",
+      "version": "0.0",
+      "files": 8,
+      "manifest_matches": 8,
+      "game_json": 5,
+      "source_sha256": "06d30e7102bd04552470cd2f6d763a409c0001c672d18cfd3f444379b310f5ee",
+      "parent_path_comparisons": 9,
+      "delta_rows": 104,
+      "threshold": 4,
+      "number": [
+        2,
+        6,
+        10,
+        14,
+        20,
+        40,
+        60,
+        80
+      ],
+      "vermin_sewer_unlock": "corruption_2 to corruption_5 in 9 fields",
+      "sewer_type_changes": 5,
+      "ext04_torch_absent": 49,
+      "pet_cemetery_parent": "NOT_ACQUIRED"
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1e270aT0v-YZEY8IYH-cMvqOGx27p63ce/view",
+      "bytes": 10201,
+      "sha256": "0419f52603eb60167f69d3fb5f05af90ee74d8cefd8699167c55f9d01f95d3e2",
+      "manifest": 8,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "parent_members_verified": 8,
+    "runtime": "NOT_RUN",
+    "rights": "REVIEW_REQUIRED"
+  },
+  "additional_bristle_and_bone_candidate": {
+    "workshop_id": "2955643906",
+    "classification": "regional monster content extension, not full overhaul",
+    "status": "CANDIDATE_SOURCE_NOT_ACQUIRED",
+    "research": "per-monster unique loot, enemy expansion, cross-mod compatibility",
+    "addon": "3435624844"
   }
 }
