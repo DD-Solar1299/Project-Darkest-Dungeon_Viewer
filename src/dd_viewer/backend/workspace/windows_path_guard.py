@@ -10,6 +10,7 @@ from contextlib import ExitStack, contextmanager
 import ctypes as C
 from ctypes import wintypes as W
 from dataclasses import dataclass, field
+import hashlib
 import ntpath
 import re
 import sys
@@ -75,6 +76,21 @@ class ExistingPathObservation:
         return False
 
 
+# Candidate resource bound, not a product-wide file size policy.
+_MAX_CONTENT_BYTES = 64 * 1024 * 1024
+
+
+@dataclass(frozen=True, slots=True)
+class ExistingContentObservation:
+    path: ExistingPathObservation
+    size: int
+    sha256: str
+
+    @property
+    def write_allowed(self):
+        return False
+
+
 class _FileInfo(C.Structure):
     _fields_ = [
         ("attributes", W.DWORD), ("creation", W.FILETIME),
@@ -117,6 +133,10 @@ class _Native:
         k.GetFinalPathNameByHandleW.restype = W.DWORD
         k.GetFileType.argtypes = [W.HANDLE]
         k.GetFileType.restype = W.DWORD
+        k.ReadFile.argtypes = [W.HANDLE, W.LPVOID, W.DWORD, C.POINTER(W.DWORD), W.LPVOID]
+        k.ReadFile.restype = W.BOOL
+        k.SetFilePointerEx.argtypes = [W.HANDLE, C.c_int64, C.POINTER(C.c_int64), W.DWORD]
+        k.SetFilePointerEx.restype = W.BOOL
         k.LockFileEx.argtypes = [W.HANDLE, W.DWORD, W.DWORD, W.DWORD, W.DWORD,
                                  C.POINTER(_Overlapped)]
         k.LockFileEx.restype = W.BOOL
@@ -166,6 +186,38 @@ class _Native:
         finally:
             if not self.k.CloseHandle(handle):
                 raise PathSafetyError("handle_close_failed", C.get_last_error())
+
+    def content_stamp(self, handle):
+        info = _FileInfo()
+        if not self.k.GetFileInformationByHandle(handle, C.byref(info)):
+            raise PathSafetyError("file_information_unavailable", C.get_last_error())
+        return ((info.size_hi << 32) | info.size_lo,
+                info.write.dwHighDateTime, info.write.dwLowDateTime)
+
+    def digest(self, handle, limit):
+        before = self.content_stamp(handle)
+        if before[0] > limit:
+            raise PathSafetyError("content_limit_exceeded")
+        if not self.k.SetFilePointerEx(handle, 0, None, 0):
+            raise PathSafetyError("content_seek_failed", C.get_last_error())
+        digest = hashlib.sha256()
+        buf = C.create_string_buffer(65536)
+        total = 0
+        while True:
+            count = W.DWORD()
+            # Read at most one byte beyond the permitted limit to detect growth.
+            amount = min(len(buf), limit - total + 1)
+            if not self.k.ReadFile(handle, buf, amount, C.byref(count), None):
+                raise PathSafetyError("content_read_failed", C.get_last_error())
+            if count.value == 0:
+                break
+            total += count.value
+            if total > limit:
+                raise PathSafetyError("content_limit_exceeded")
+            digest.update(buf.raw[:count.value])
+        if self.content_stamp(handle) != before or total != before[0]:
+            raise PathSafetyError("content_changed_during_read")
+        return total, digest.hexdigest()
 
     def component(self, handle, path, *, directory):
         if self.k.GetFileType(handle) != 1:  # FILE_TYPE_DISK
@@ -324,3 +376,35 @@ def hold_coordination(root, relative, *, protected, expected, exclusive):
             yield held.observation
             held.verify()
 
+
+def observe_existing_content(root, relative, *, protected, expected_path,
+                             expected_content=None, max_bytes=_MAX_CONTENT_BYTES):
+    """Bounded SHA-256 observation of the exact held existing regular file.
+
+    No path-based reopen for reading, no file bytes returned, no write grant.
+    Two reads and surrounding identity/stamp checks detect observed changes;
+    they cannot establish immunity to mapped writers or all concurrent races.
+    A future transaction must recheck evidence at the actual effect boundary.
+    """
+    if type(max_bytes) is not int or not 0 <= max_bytes <= _MAX_CONTENT_BYTES:
+        raise PathSafetyError("invalid_content_limit")
+    if type(expected_path) is not ExistingPathObservation:
+        raise PathSafetyError("exact_path_observation_required")
+    if expected_content is not None and type(expected_content) is not ExistingContentObservation:
+        raise PathSafetyError("exact_content_observation_required")
+    if expected_content is not None and expected_content.path != expected_path:
+        raise PathSafetyError("content_path_mismatch")
+    with guard_existing(root, relative, protected=protected, expected=expected_path) as held:
+        target = held._chains[0]
+        native, handle = target.native, target.handles[-1]
+        stamp = native.content_stamp(handle)
+        first = native.digest(handle, max_bytes)
+        held.verify()
+        second = native.digest(handle, max_bytes)
+        held.verify()
+        if first != second or native.content_stamp(handle) != stamp:
+            raise PathSafetyError("content_changed_during_read")
+        result = ExistingContentObservation(held.observation, *first)
+        if expected_content is not None and result != expected_content:
+            raise PathSafetyError("content_observation_changed")
+        return result

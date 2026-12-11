@@ -7,6 +7,7 @@ import pytest
 
 from dd_viewer.backend.workspace.windows_path_guard import (
     PathSafetyError, guard_existing, hold_coordination, observe_root, _relative_parts,
+    observe_existing_content,
 )
 
 WINDOWS = pytest.mark.skipif(sys.platform != "win32", reason="native Windows guard")
@@ -327,3 +328,83 @@ def test_coordination_recovers_after_exact_child_termination(coordination):
     assert (managed / "coordination.bin").read_bytes() == b"\x00"
     assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
 
+
+def test_content_observation_rejects_unbounded_or_unbound_requests():
+    for limit in (-1, True, 64 * 1024 * 1024 + 1):
+        with pytest.raises(PathSafetyError, match="invalid_content_limit"):
+            observe_existing_content(None, "leaf.txt", protected=(),
+                                     expected_path=None, max_bytes=limit)
+    with pytest.raises(PathSafetyError, match="exact_path_observation_required"):
+        observe_existing_content(None, "leaf.txt", protected=(), expected_path=None)
+
+
+@WINDOWS
+def test_content_observation_matches_exact_bytes_and_detects_in_place_edit(roots):
+    import hashlib
+    managed, protected = roots
+    root, source = observe_root(str(managed)), observe_root(str(protected))
+    leaf = managed / "middle" / "leaf.txt"
+    with guard_existing(root, "middle/leaf.txt", protected=(source,)) as held:
+        path = held.observation
+    def observe(**kwargs):
+        return observe_existing_content(root, "middle/leaf.txt", protected=(source,),
+                                        expected_path=path, **kwargs)
+    result = observe(max_bytes=len(b"managed fixture"))
+    assert result.size == len(b"managed fixture")
+    assert result.sha256 == hashlib.sha256(b"managed fixture").hexdigest()
+    assert not result.write_allowed
+    assert observe(expected_content=result) == result
+    leaf.write_bytes(b"changed fixture")
+    # Same path, same file identity and same length: content must still differ.
+    with guard_existing(root, "middle/leaf.txt", protected=(source,), expected=path):
+        pass
+    with pytest.raises(PathSafetyError, match="content_observation_changed"):
+        observe(expected_content=result)
+    assert leaf.read_bytes() == b"changed fixture"
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
+
+
+@WINDOWS
+def test_content_observation_handles_empty_multichunk_and_limit(roots):
+    import hashlib
+    managed, protected = roots
+    leaf = managed / "middle" / "leaf.txt"
+    root, source = observe_root(str(managed)), observe_root(str(protected))
+    with guard_existing(root, "middle/leaf.txt", protected=(source,)) as held:
+        path = held.observation
+    def observe(limit):
+        return observe_existing_content(root, "middle/leaf.txt", protected=(source,),
+                                        expected_path=path, max_bytes=limit)
+    for payload in (b"", bytes(range(256)) * 513):
+        leaf.write_bytes(payload)
+        result = observe(len(payload))
+        assert result.size == len(payload)
+        assert result.sha256 == hashlib.sha256(payload).hexdigest()
+        if payload:
+            with pytest.raises(PathSafetyError, match="content_limit_exceeded"):
+                observe(len(payload) - 1)
+    assert leaf.read_bytes() == payload
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
+
+
+@WINDOWS
+def test_content_observation_rejects_path_replacement_and_wrong_binding(roots):
+    managed, protected = roots
+    root, source = observe_root(str(managed)), observe_root(str(protected))
+    with guard_existing(root, "middle/leaf.txt", protected=(source,)) as held:
+        path = held.observation
+    result = observe_existing_content(root, "middle/leaf.txt", protected=(source,),
+                                      expected_path=path)
+    leaf = managed / "middle" / "leaf.txt"
+    leaf.rename(leaf.with_name("previous.txt"))
+    leaf.write_bytes(b"managed fixture")
+    with guard_existing(root, "middle/leaf.txt", protected=(source,)) as held:
+        replacement = held.observation
+    with pytest.raises(PathSafetyError, match="content_path_mismatch"):
+        observe_existing_content(root, "middle/leaf.txt", protected=(source,),
+                                 expected_path=replacement, expected_content=result)
+    with pytest.raises(PathSafetyError, match="path_observation_changed"):
+        observe_existing_content(root, "middle/leaf.txt", protected=(source,),
+                                 expected_path=path, expected_content=result)
+    assert leaf.read_bytes() == b"managed fixture"
+    assert (protected / "leaf.txt").read_bytes() == b"protected fixture"
