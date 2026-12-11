@@ -656,6 +656,87 @@ class IndexStore:
         return tuple(self._file_entry(row) for row in self._db.execute(
             "SELECT * FROM files WHERE source_id=? ORDER BY path", (str(source_id),)))
 
+    def inventory_children(self, scope, *, expected_index_revision, directory="", limit=100, cursor=None):
+        """Immediate children of a trusted committed source, without filesystem I/O.
+
+        Folder nodes are derived from indexed file paths, not physical directory
+        observations. Empty/excluded folders are not represented.
+        """
+        from dd_viewer.shared.models.file_ref import _relative_path
+        from dd_viewer.shared.models.source_scope import SourceScope
+        from dd_viewer.backend.index.inventory_tree import (
+            InventoryChild, InventoryTreeCursor, InventoryTreePage, InventoryTreeStatus,
+        )
+
+        if not isinstance(scope, SourceScope):
+            raise TypeError("trusted internal source scope required")
+        require_revision(expected_index_revision, "expected_index_revision")
+        if type(limit) is not int or not 1 <= limit <= 500:
+            raise ValueError("invalid inventory page limit")
+        if directory != "" and not _relative_path(directory):
+            raise ValueError("canonical source-relative directory required")
+        revision = self.revision
+        if revision != expected_index_revision:
+            raise StaleCursor("inventory index revision changed")
+        after = ""
+        if cursor is not None:
+            if (not isinstance(cursor, InventoryTreeCursor)
+                    or cursor.instance_id != self._instance_id
+                    or cursor.source != scope.ref or cursor.index_revision != revision
+                    or cursor.directory != directory):
+                raise StaleCursor("inventory cursor scope or revision changed")
+            if not _relative_path(cursor.after_name) or "/" in cursor.after_name:
+                raise ValueError("invalid inventory cursor name")
+            after = cursor.after_name
+
+        def page(status, children=(), next_cursor=None):
+            return InventoryTreePage(scope.ref, revision, directory, status, children, next_cursor)
+
+        sid = str(scope.ref.source_id)
+        state = self._db.execute("SELECT * FROM source_state WHERE source_id=?", (sid,)).fetchone()
+        if state is None or state["retired"]:
+            return page(InventoryTreeStatus.UNAVAILABLE)
+        if state["scope_key"] != _scope_key(scope) or state["source_revision"] != scope.ref.source_revision:
+            return page(InventoryTreeStatus.UNAVAILABLE)
+        if state["stale"] or state["pending"]:
+            return page(InventoryTreeStatus.STALE)
+        prefix = directory + "/" if directory else ""
+        # Binary prefix range, not LIKE: '%' and '_' are literal.
+        bounds = ""
+        params = [sid]
+        if prefix:
+            bounds = " AND path>=? AND path<?"
+            params.extend((prefix, prefix[:-1] + "0"))
+            if not self._db.execute("SELECT 1 FROM files WHERE source_id=?" + bounds + " LIMIT 1", params).fetchone():
+                return page(InventoryTreeStatus.NOT_INDEXED)
+
+        sql = """
+            WITH tails AS (
+                SELECT substr(path, ?) AS tail FROM files WHERE source_id=? """ + bounds + """
+            ), names AS (
+                SELECT CASE WHEN instr(tail,'/')=0 THEN tail
+                            ELSE substr(tail,1,instr(tail,'/')-1) END AS name,
+                       CASE WHEN instr(tail,'/')=0 THEN 0 ELSE 1 END AS is_dir
+                FROM tails
+            ), children AS (
+                SELECT name, min(is_dir) AS low, max(is_dir) AS high
+                FROM names WHERE name COLLATE BINARY > ?
+                GROUP BY name ORDER BY name COLLATE BINARY LIMIT ?
+            )
+            SELECT c.name,c.low,c.high,f.source_id,f.path,f.source_type,f.fingerprint,f.entry_payload
+            FROM children c LEFT JOIN files f
+              ON c.high=0 AND f.source_id=? AND f.path=?||c.name
+            ORDER BY c.name COLLATE BINARY
+        """
+        rows = self._db.execute(sql, (len(prefix)+1, *params, after, limit+1, sid, prefix)).fetchall()
+        if any(row["low"] != row["high"] for row in rows):
+            raise ValueError("ambiguous inventory file/directory collision")
+        children = tuple(InventoryChild(row["name"], prefix + row["name"], bool(row["high"]),
+                         None if row["high"] else self._file_entry(row)) for row in rows[:limit])
+        next_cursor = (InventoryTreeCursor(self._instance_id, scope.ref, revision, directory, children[-1].name)
+                       if len(rows) > limit else None)
+        return page(InventoryTreeStatus.CURRENT, children, next_cursor)
+
     def file_snapshot(self, ref):
         ref.require_exact()
         row = self._db.execute("SELECT * FROM files WHERE source_id=? AND path=?", (str(ref.source_id), ref.path)).fetchone()
