@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-09-r1",
+  "version": "2026-12-11-r2",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "INDEX_SAVED_ARCHIVE_UPLOAD_PENDING",
+  "status": "DRIVE_STORAGE_INDEXED_INTEGRATION_AUDIT_STAGE1_COMPLETE_WITH_LIMITATIONS",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -425,5 +425,60 @@
       "runtime": "NOT_RUN"
     },
     "guard": "Finish remaining specimens before broad technique synthesis. BM01 FX/evolution missing original values and BM04 not dependencies. No approved SDD/code/GR changes. Research archive private target proposed, not visible to current connector. Do not pretend ZIP can be opened from index; use actual authorized bytes when necessary."
+  },
+  "current_bm_audit": {
+    "date_kst": "2026-12-11",
+    "scope": "BM01–12 provided-scope review; independent compatibility research unchanged",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/5bc2abd6dcfde65f1b749d9e3fde37a3c7317abb/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "storage_folder": "https://drive.google.com/drive/folders/1z1y9MVktClWiUaJQytnP1RGAwDsIN3zY",
+    "audit_artifact": {
+      "name": "BM01-12_Integration_Audit_And_Related_Mods_20261211.zip",
+      "url": "https://drive.google.com/file/d/13ZT_iJdLDzuMeqz9Tau85Rr_b2DF01tW/view",
+      "bytes": 812656,
+      "sha256": "3cebef704ac9d6ed82707169a2c9140c11f70bb5620abff8e0531415201b5163",
+      "manifest_verified": 5,
+      "drive_metadata_verified": true,
+      "readback": "not separately tested in this operation",
+      "members": [
+        "Artifact_Integrity_Audit.json",
+        "Common_Base_Reported_Hash_Audit.csv",
+        "Schema_Reuse_Coverage.csv",
+        "Related_Mod_Registry.csv",
+        "README_Audit_KO.md",
+        "MANIFEST.json"
+      ]
+    },
+    "coverage": {
+      "provided_scope_static_complete": 11,
+      "total": 12,
+      "deferred": [
+        "BM04",
+        "SFM Video (separate specimen)"
+      ],
+      "drive_zip_count": 28,
+      "bytes": 836059307,
+      "local_rehash_crc_manifest_zip_count": 27,
+      "drive_sha_match": 27,
+      "manifest_rows_match": 1294,
+      "common_payload_match": 423,
+      "full_review_pairs_verified": 11,
+      "historical_base_common_paths_reported_sha_equal": 17036,
+      "related_workshop_candidates": 32,
+      "priority_first": 11,
+      "priority_second": 11,
+      "version_hold": 7,
+      "later_local": 2,
+      "low": 1,
+      "related_files_acquired": 0
+    },
+    "limitations": [
+      "BM01 Full 303947297 bytes exceeds current 268435456 byte connector limit; metadata matches historical, no current local rehash",
+      "BM08 report listing visible but metadata/fetch 404; local report and verified ZIP summary accessible",
+      "BM07 reconstructed supplement distinct from recovered original; reconstruction README outside source_files manifest",
+      "No runtime, actual loader, original source current build or complete Rev4 conformance claim",
+      "Archive status in earlier archives array is historical; current 28-entry Drive locations and byte checks in Artifact_Integrity_Audit.json",
+      "SFM deferred by user; no effect on BM12 provided-scope closure"
+    ],
+    "next": "Acquire selected addon/expansion/compatibility specimens, compare deltas, normalize schema and then finalize existing Codex handoff draft. Do not run Codex yet; no new REQ/AC/TV or main merge."
   }
 }
