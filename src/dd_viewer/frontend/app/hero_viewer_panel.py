@@ -1,6 +1,7 @@
 """P02 static hero viewer; backend projections only, no parsing or file access."""
 from dd_viewer.frontend.ui_language import relabel_choice
-from dd_viewer.frontend.components.state import DataState,present_status_badge
+from dd_viewer.frontend.components.state import DataState,present_status_badge,TaskProgress
+from dd_viewer.frontend.components.primitives import add_exact_picker_rows
 from PySide6.QtCore import Qt,QSize
 from PySide6.QtGui import QIcon,QShortcut,QKeySequence
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
@@ -44,7 +45,6 @@ class HeroViewerPanel(QWidget):
         self.expected_related=None
         self.expected_build=None
         layout=QVBoxLayout(self)
-        row=QHBoxLayout()
         self.search=QLineEdit()
         self.search.setMaxLength(256)
         self.source=QComboBox()
@@ -54,13 +54,13 @@ class HeroViewerPanel(QWidget):
         self.load=QPushButton()
         self.next=QPushButton()
         self.select=QPushButton()
-        for widget in (self.search,self.source,self.load,self.next,self.choices,self.select):
-            row.addWidget(widget)
-        layout.addLayout(row)
+        add_exact_picker_rows(layout,self.search,self.source,self.load,self.next,self.choices,self.select)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
         layout.addWidget(self.note)
+        self.task_progress=TaskProgress()
+        layout.addWidget(self.task_progress)
         self.preview_row=QHBoxLayout()
         self.static_preview_label=QLabel()
         self.preview_row.addWidget(self.static_preview_label)
@@ -263,6 +263,7 @@ class HeroViewerPanel(QWidget):
             self.image=None
 
     def update_buttons(self,*_):
+        self.task_progress.present_owned(self.bridge.active,self.task_id)
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.load.setEnabled(ready)
         self.next.setEnabled(ready and not self.picker_stale and self.page is not None and self.page.next_cursor is not None)
