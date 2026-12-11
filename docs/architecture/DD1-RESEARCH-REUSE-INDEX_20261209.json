@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-12-r24",
+  "version": "2026-12-12-r25",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
   "status": "EXTENSION_STAGE1_ALL_INPUTS_ACQUIRED_NINE_SCOPED_STATIC_TWO_PARTIAL",
   "notion": {
@@ -2258,6 +2258,150 @@
       "No automatic merging or product adoption"
     ],
     "rights": "REVIEW_REQUIRED; internal derived research only",
+    "product_adoption": "NOT_ADOPTED",
+    "runtime": "NOT_RUN"
+  },
+  "additional_marvin_seo_modular": {
+    "date_kst": "2026-12-12",
+    "status": "TARGETED_STATIC_COMPLETE_WITH_LIMITATIONS",
+    "scope": "Six supplied modules, not complete collection",
+    "sources": [
+      {
+        "id": "1907321071",
+        "files": 59,
+        "sha256": "88ca5b86e0a7c2935915edb047b9b8521be7690a0f938073c2d75d74d9221a02"
+      },
+      {
+        "id": "1655294502",
+        "files": 330,
+        "sha256": "cbc9d4be4646d179064504e4fb2845db737629dc94f8abab2b7bc4d94d9ef2c4"
+      },
+      {
+        "id": "1130844712",
+        "files": 25,
+        "sha256": "acc5e57b008868cbc5cf71ae10139191d0f8c89c293dbba0d9e461f1ecebe225"
+      },
+      {
+        "id": "1416418524",
+        "files": 6,
+        "sha256": "61bec5efda796fc3e81ee3dadcdbefb0f9c6401e463a2cb2ee3a8b2947e66ab9"
+      },
+      {
+        "id": "1440851204",
+        "files": 5,
+        "sha256": "1fb43d84556ce34d37adb69d9058835623c0825a5acbda8fc783ea978d57ebb7"
+      },
+      {
+        "id": "1130829365",
+        "files": 193,
+        "sha256": "86678dbd51c50a65e9121a4d5a0d4157381f213b63f961973e5d4c66a8357234"
+      }
+    ],
+    "files": 618,
+    "source_bytes": 87794860,
+    "crc": "6/6 PASS",
+    "manifest_matches": 610,
+    "manifest_unlisted": 5,
+    "manifest_size_mismatch": 3,
+    "dsl_line_start": 846,
+    "json_files": 37,
+    "json_leaves": 12194,
+    "effects": 207,
+    "shared_paths": {
+      "game": 3,
+      "identical": 1,
+      "different": 2,
+      "trait_ids": 13,
+      "prior_combat_rows_retained": 455,
+      "prior_class_attack_rows": 286,
+      "shared_class_attack_rows": 442,
+      "added_class_ids": 12,
+      "town_display_states": 18,
+      "prior_states_retained": 8
+    },
+    "class_actout": {
+      "rows": 908,
+      "local_or_supplied_effect_provider": 51,
+      "not_observed_in_six": 797,
+      "empty_effect": 60,
+      "shared_effect_ids": 3,
+      "com_class_rows": 36,
+      "cc_class_rows": 144,
+      "cc_chances": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "com_store_display": 99
+    },
+    "amphitheater": {
+      "hero_tag": "amphitheater",
+      "buffs": 3,
+      "normal_gold": 3500,
+      "radiant_gold": 750,
+      "portrait": 35,
+      "blueprint": 1
+    },
+    "banshee": {
+      "curio": "mass_grave",
+      "named_mash": "banshee_mash",
+      "modes": [
+        "normal",
+        "sad",
+        "angry",
+        "scared"
+      ],
+      "bonus_initiative_thresholds": [
+        0.67,
+        0.34
+      ],
+      "direct_damage": false,
+      "death_from_damage": false,
+      "actual_threshold_subject_and_order": "UNKNOWN"
+    },
+    "lamia": {
+      "modes": [
+        "human",
+        "beast",
+        "lamia_tooltip_1",
+        "lamia_tooltip_2"
+      ],
+      "beast_stress_per_turn": 5,
+      "affliction_and_battle_complete_skill": "the_veil",
+      "town_event_min_week": 6
+    },
+    "resources": {
+      "png": 224,
+      "atlas_page_refs": 103,
+      "atlas_same_dir": 89,
+      "atlas_alternate_candidates": 14,
+      "xml_valid": 14,
+      "xml_entries": 22223,
+      "xml_failed": 2,
+      "guid_declarations": 100
+    },
+    "historical_base": {
+      "verified_inventory_sha256": "919c9690ae54a95dcc208b807b0e4bc917897079db2e050925b6ec596fda8257",
+      "exact_paths": 5,
+      "identical": 0
+    },
+    "artifact": {
+      "url": "https://drive.google.com/file/d/1CwGWI1yrAYdPecadP-gvTlc_fJoFUb-U/view?usp=drivesdk",
+      "bytes": 305152,
+      "sha256": "4dbc55b92e47ca2047cf5a6c11e7acfe552def80ffd8e1a9507e30b527743fd3",
+      "manifest": 14,
+      "crc": "PASS",
+      "drive_metadata": "MATCH",
+      "readback": "NOT_RUN"
+    },
+    "limitations": [
+      "Selected source coverage only; 797 unobserved effect occurrences not established errors",
+      "Line-start DSL only; no full typed closure or current loader",
+      "LOC2/FM0D body, full GR/Ode/Rev4, runtime and rights unverified",
+      "No automatic adoption or merge"
+    ],
+    "rights": "REVIEW_REQUIRED; internal derived evidence only",
     "product_adoption": "NOT_ADOPTED",
     "runtime": "NOT_RUN"
   }
