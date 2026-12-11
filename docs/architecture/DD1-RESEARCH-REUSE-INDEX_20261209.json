@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-11-r4",
+  "version": "2026-12-11-r5",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "SCOPED_BM_LINKAGE_REVIEWED_EXTENSION_INPUT_PENDING",
+  "status": "EXTENSION_STAGE1_STARTED_WITH_SCOPED_STATIC_EVIDENCE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -570,5 +570,63 @@
     },
     "product_adoption": "UNCHANGED_NOT_CONFIRMED",
     "ownership": "BM evidence only; GR/MOD-SPEC dictionary and rules to original owner; compatibility r6/r7 to existing owner; DA-06 review to DA owner. No source/Save/code/approved contract/main change."
+  },
+  "current_extension_stage1": {
+    "date_kst": "2026-12-11",
+    "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/a27787d29d98374f4b65d4c5f3110dc5872b2189/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 1,
+    "provided_scope_static_complete": 1,
+    "total": 11,
+    "first": {
+      "parent": "BM03",
+      "workshop_id": "2205584144",
+      "version": "1.3 declared",
+      "source_bytes": 118909,
+      "source_sha256": "c15f0e6aef432a1e5e9b8920240fecbcf2b0cb5af8c1c4da9b831f6f890d467a",
+      "files": 8,
+      "manifest_match": 7,
+      "game_files": 5,
+      "declarations": 386,
+      "ordinary_mash": 351,
+      "ordinary_actor_refs": 1143,
+      "ordinary_distinct_actor_ids": 65,
+      "ordinary_kcc_ids": 16,
+      "all_actor_refs": 1228,
+      "all_actor_ids": 110,
+      "all_kcc_ids": 19,
+      "nonactor_refs": 51,
+      "parent_order_match": 182,
+      "parent_order_and_numeric_chance_match": 6,
+      "parent_order_not_observed": 169,
+      "repeated_declarations": 3,
+      "parent_selected_members_manifest_match": 7,
+      "artifact": {
+        "url": "https://drive.google.com/file/d/10I29HzcRnlBhiAjr57IrUQThZWb84rMX/view",
+        "bytes": 43042,
+        "sha256": "5ee83bf8690ffb849ae77ae60c84f9e894c5c91511939518e79654e2af2d5907",
+        "manifest": 12,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "Historical KCC/base provider inventory and actor order comparisons, actual active provider and engine order unknown",
+        "Original same-region CoM suffix6 wave values not reread",
+        "Farmstead Plus three wave source hashes verified, separate region/path; compatibility not proven",
+        "One compact delta ZIP with report and full evidence rather than duplicate Full/Review",
+        "A05/RIGHTS/runtime/full Rev4 gates retained"
+      ]
+    },
+    "next": "2121246993 Nightmare–Sunward Isles; source input pending",
+    "handoff": "HOLD until extension scope and final gaps reviewed",
+    "gr_owner_response": {
+      "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
+      "bm_r4_dlc_name_candidates": 191,
+      "bm_r4_residual_occurrences": 25,
+      "bm09_2_dlc_name_candidates": 10,
+      "bm09_2_residual_occurrences": 16,
+      "status": "RECEIVED; no semantic or product adoption"
+    }
   }
 }
