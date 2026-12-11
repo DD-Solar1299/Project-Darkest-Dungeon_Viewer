@@ -106,7 +106,28 @@ def verify_txt(content, plan):
 def render_txt(plan):
     """Return UTF-8 (no BOM), LF-delimited bytes; no filesystem access."""
     lines = build_lines(plan)
-    content = ("\n".join(lines) + "\n").encode("utf-8", errors="strict")
+    content = _encode_lines(lines)
     verify_txt(content, plan)
     return TxtCandidate(content, len(plan.dataset.rows), len(plan.blocks),
+                        len(plan.dataset.selected_fields))
+
+
+def _encode_lines(lines):
+    return ("\n".join(lines) + "\n").encode("utf-8", errors="strict")
+
+
+def display_lines(plan):
+    from dd_viewer.backend.services.common.document_display import display_records, record_lines, TITLE
+    lines = [TITLE, "이미지 제외 · 합성 표시 검토"]
+    for record in display_records(plan):
+        lines.extend(("", f"{record.number}. {record.name}", record.context, *record_lines(record)))
+    return tuple(lines)
+
+
+def render_display_txt(plan):
+    lines = display_lines(plan)
+    content = _encode_lines(lines)
+    if len(content) > MAX_BYTES or content.decode("utf-8", errors="strict").split("\n") != [*lines, ""]:
+        raise ValueError("display TXT limit or readback mismatch")
+    return TxtCandidate(content, len(plan.dataset.rows), len(plan.dataset.rows),
                         len(plan.dataset.selected_fields))

@@ -114,7 +114,10 @@ def _check_package(content):
 
 def render_docx(plan):
     """Return reopened, compared bytes; physical pagination is not asserted."""
-    layout = build_layout(plan)
+    return _render_layout(build_layout(plan))
+
+
+def _render_layout(layout):
     Document = _library()
     doc = Document()
     doc.add_heading(layout.title, 0)
@@ -150,3 +153,21 @@ def render_docx(plan):
             or actual_tables != expected_tables):
         raise ValueError("DOCX structure or text readback mismatch")
     return DocxCandidate(content, len(layout.sections), len(expected_tables))
+
+
+def display_layout(plan):
+    from dd_viewer.backend.services.common.document_display import display_records, TITLE
+    records = display_records(plan)
+    sections = tuple(RecordSection(f"{r.number}. {r.name}", r.context,
+        (("그룹", "항목", "값"), *((c.group, c.label, c.text) for c in r.cells)))
+        for r in records)
+    layout = DocxLayout(TITLE, (("안내", "합성 표시 검토 · 실제 제품 검증 아님"),), sections)
+    size = sum(len(s.heading) + len(s.revision) + sum(len(v) for row in s.rows for v in row)
+               for s in sections)
+    if len(sections) > MAX_RECORDS or sum(len(s.rows) for s in sections) > MAX_FIELDS or size > MAX_TEXT:
+        raise ValueError("display fixture document limit")
+    return layout
+
+
+def render_display_docx(plan):
+    return _render_layout(display_layout(plan))

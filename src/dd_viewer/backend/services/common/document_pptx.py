@@ -122,7 +122,10 @@ def _check_package(content):
 
 def render_pptx(plan):
     """Return only reopened, verified in-memory bytes, not a saved output receipt."""
-    expected = slide_text(plan)
+    return _render_slides(slide_text(plan), len(plan.dataset.rows))
+
+
+def _render_slides(expected, record_count):
     Presentation = _presentation()
     from pptx.util import Inches, Pt
     from pptx.dml.color import RGBColor
@@ -155,4 +158,34 @@ def render_pptx(plan):
     actual = tuple(tuple(shape.text for shape in slide.shapes) for slide in reopened.slides)
     if actual != tuple((page.title, *page.lines) for page in expected):
         raise ValueError("PPTX text/slide readback mismatch")
-    return PptxCandidate(content, len(expected), len(plan.dataset.rows))
+    return PptxCandidate(content, len(expected), record_count)
+
+
+def display_slides(plan):
+    """Readable, grouped fixture pages; not the V2 physical card template."""
+    from dd_viewer.backend.services.common.document_display import display_records, record_lines, TITLE
+    slides = []
+    total = 0
+    for record in display_records(plan):
+        context = tuple(record.context[i:i + CHARS_PER_LINE]
+                        for i in range(0, len(record.context), CHARS_PER_LINE))
+        # A long title/source must not silently overflow or lose its identity.
+        if len(record.name) > CHARS_PER_LINE or len(context) >= LINES_PER_SLIDE:
+            raise ValueError("display fixture title/context limit")
+        body = tuple(chunk for line in record_lines(record)
+                     for chunk in (line[i:i + CHARS_PER_LINE]
+                                   for i in range(0, len(line), CHARS_PER_LINE)))
+        budget = LINES_PER_SLIDE - len(context)
+        count = max(1, (len(body) + budget - 1) // budget)
+        for page in range(count):
+            title = f"{record.number}. {record.name} | {page + 1}/{count}"
+            lines = (*context, *body[page * budget:(page + 1) * budget])
+            total += len(title) + sum(map(len, lines))
+            if len(slides) >= MAX_SLIDES or total > MAX_TEXT:
+                raise ValueError("display fixture slide limit")
+            slides.append(SlideText(title, lines))
+    return (SlideText(TITLE, ("합성 표시 검토 · 실제 제품 검증 아님",)), *slides)
+
+
+def render_display_pptx(plan):
+    return _render_slides(display_slides(plan), len(plan.dataset.rows))

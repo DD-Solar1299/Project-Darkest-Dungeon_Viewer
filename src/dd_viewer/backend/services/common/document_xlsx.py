@@ -133,7 +133,10 @@ def _check_package(content):
 
 def render_xlsx(plan):
     """Generate and verify bytes in memory; never save to a caller path."""
-    tables = build_tables(plan)
+    return _render_tables(build_tables(plan), len(plan.dataset.rows), len(plan.dataset.selected_fields))
+
+
+def _render_tables(tables, record_count, field_count):
     Workbook, load_workbook = _library()
     from openpyxl.styles import Alignment, Font, PatternFill
 
@@ -153,7 +156,7 @@ def render_xlsx(plan):
         sheet.freeze_panes = "A2"
         if table.filtered:
             sheet.auto_filter.ref = sheet.dimensions
-            widths = (12, 18, 18, 18, 20, 30, 14, 14, 18, 42, 18)
+            widths = (12, 18, 18, 18, 20, 30, 14, 14, 18, 42, 18) if len(table.rows[0]) == 11 else (10, 26, 18, 32, 20, 24, 42, 22)
         else:
             widths = (26, 60)
         from openpyxl.utils import get_column_letter
@@ -187,4 +190,36 @@ def render_xlsx(plan):
                         raise ValueError("XLSX value/type readback mismatch")
     finally:
         reopened.close()
-    return XlsxCandidate(content, len(tables), len(plan.dataset.rows), len(plan.dataset.selected_fields))
+    return XlsxCandidate(content, len(tables), record_count, field_count)
+
+
+def display_tables(plan):
+    from dd_viewer.backend.services.common.document_display import display_records, visible_text, TITLE
+    records = display_records(plan)
+    headers = ("번호", "이름", "출처", "모드명/게임명", "그룹", "항목", "값", "안내")
+    rows = [headers]
+    for record in records:
+        # Keep an identifying row even when no optional fields were selected.
+        for cell in record.cells or (None,):
+            if cell is None:
+                group, label, value = "기본 정보", "이름", record.name
+            else:
+                f = cell.field
+                group, label, value = cell.group, cell.label, cell.text
+                if f.status.value == "PRESENT" and type(f.value) in (int, float, bool):
+                    value, _ = encode_value(f.value)
+                    if f.spec.unit:
+                        label += " (" + visible_text(f.spec.unit) + ")"
+            rows.append((record.number, record.name, record.source, record.title,
+                         group, label, value, record.warning or None))
+    tables = (SheetTable("Info", (("문서", "안내"), (TITLE, "숫자 정밀도 보존을 위해 일부 값은 텍스트로 표시"))),
+              SheetTable("Data", tuple(rows), True))
+    if sum(len(r) for t in tables for r in t.rows) > MAX_CELLS:
+        raise ValueError("display fixture workbook limit")
+    if sum(len(_text(v)) for t in tables for r in t.rows for v in r if type(v) is str) > MAX_TEXT:
+        raise ValueError("display fixture text limit")
+    return tables
+
+
+def render_display_xlsx(plan):
+    return _render_tables(display_tables(plan), len(plan.dataset.rows), len(plan.dataset.selected_fields))
