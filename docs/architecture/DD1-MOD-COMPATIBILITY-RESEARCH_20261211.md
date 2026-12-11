@@ -677,3 +677,29 @@ P = 일부 위치 투영 비교, U = 이 매트릭스에서 위치 비교 미실
 ### 6. 우선 검증 및 인계
 P0 연구: Town–SW 동일 진입점/reciprocal guard와 지원 빌드; Shared–DDModLoader 중복/실제 모듈 선택; independent manager/부분 복구; FMOD missing raw(이전 Library 검색 차단). P1 연구: CT–IM/BI 조건·Effect 수명, DCF G/H/A 남은 resolver·storage, cap worker/값, actual ordered provider, scroll generated code. 우선순위는 연구 선택, 승인된 REQ P0/P1 변경 아님. 향후 승인된 격리 시험 후보: baseline each module alone → pair both relevant order/feature options → failure/restore → dependent multi-module and data mod profile regression. No actual execution performed; exact expected features and state/logs/original+Save invariance required. Verify mapping ENG-001/002→TV04, ENG-003→TV05, ENG-004→TV03, ENG-005→TV06 and TV03 regression; shared TV conditions unchanged. 
 11항목 인계: 영역 DLL 전담; 목표 충돌 판정/해결 연구 통합; 완료 10 분류·78쌍 현행 색인·해결 후보·20 합성·분모 검증; 진행/차단 runtime/rights/FMOD raw/정확 범위·ABI/loader new version; 변경 기존 이 파일만; 재사용 상기 fixed refs; 검증 20/20 synthetic 및 count, actual NOT_RUN; 영향 SDD V5-2 연구 입력/DA·GR/A05 의미 참조; 미해결 상기; 다음 권한·입력 확보 및 별도 승인 실증 설계 검토, 실제 Plan 진행 아님; GitHub fixed commit 및 WORK-AREA/DA 링크. G14 STATIC_PARTIAL/TV31 NOT_RUN, V5 TV17 NOT_RUN, RIGHTS OPEN/product NONE. 신규 문서·DB·작업 ID 없음, 원본/Save/제품/Main/REQ/Plan/기타 owner 변경 없음. G14 원문 수정 책임 인계 확인 전 유지.
+
+
+## 2026-12-12 KST — DLL 기반 신규 모딩 기술 연구 (연구 후보, 제품 채택 아님)
+가이드/W39/W40/DA 및 ENG R002 93d2d9bb 확인. 기존 3698558, 589431f, 2ad53f7, b3c78c2, 7a58042, 6d885ef, 4e49866 연구 근거 재사용. 신규 DLL/Hook/제품 기능/REQ/Plan 구현 또는 실제 실행 승인 아님.
+### 기존 데이터 및 DLL 지원 경계
+공식 Red Hook 가이드 https://steamcommunity.com/sharedfiles/filedetails/?id=819597757 (2016 작성/2017 수정) 효과/버프/조건/영웅/AI/퀘스트/마을 데이터 지원 확인. 공식 28385 Ode to Mods 2026-11-04 발표 https://store.steampowered.com/news/app/262060/view/717920898634482364?l=english 검색 요약 확인(본문 접근 제한, 세부 전수 미확인). 역사 가이드 fixed4 skill effects/old FMOD를 현행 상한으로 전이 금지. 공개 접근성 사례 https://github.com/Vicorin/Blindest-Dungeon 검색 설명은 관측/TTS 선례 후보일 뿐 코드/권리/호환 미검증. DDModLoader 공개 https://github.com/InuiDame/Darkest-Dungeon-DLL-Mod-Loader 및 https://steamcommunity.com/sharedfiles/filedetails/?id=3837597206 의 Lua 계획을 실제 0.24 API로 간주하지 않음.
+- 신규 직접 관측: /mnt/data/heroes.zip SHA256 f5f72f731335f196379a46f964a7f453741e7f8d4225e666a9905f9971f0bdf8. zipfile read-only line scan 15 *.info.darkest, combat_skill 525 레벨별 선언, melee235/ranged250/type omitted40. 일반 .effect field455 rows, quoted refs855, count histogram field omitted70/1:180/2:180/3:70/4:20/5:5, max5(antiquarian protect_me 5 levels), row 내 quoted duplicate0. mode-specific 5 rows 별도. per_battle_limit65/per_turn_limit5/valid_modes35/ignore_guard5/ignore_protection5/is_continue_turn5. grammar/실효 등록/실제 실행 및 전체 DLC/모드 대표성 미확인. 역사 guide 4와 관측 선언5 구분, 실제 상한 미확인. 스킬 제한/모드/기존 조건부 buff는 native data 우선.
+- 실제 /tmp/dd024/Built-in Features.txt SHA256 9bc8a9ac4fae3704d0a55e9e817c54145c9afa09f7317993840eb9cce323a750, CustomTypeEffects.cfg d557ee6a3a6e0ea20e75e1f40ebb60178136c888e2608ed3d6271819b9e4e219 직접 열람. producer 2026-11-17 문서: CT custom type triggers, native active, field-local dedup, startup-only scan; IM class OR buff kill/control/capture mask, existence-based active 및 boss 반복 타겟 caveat; BI custom icon by ID, native category tooltip only, no custom text/non-buff status icons/no-ID temporary buff. producer 실기 검증은 우리 시험 아님. Extra configured folders 미스캔 및 설명된 provider order를 실제 게임 등록과 동일하다고 간주 금지. 기존 기능 자체 신규 아님.
+### 신규 확장 후보 (프로젝트 관점, 세계 최초 주장 아님)
+| 후보 | 가치 및 근거 | 잔여 조건 |
+|---|---|---|
+| Effect 원인·처리 타임라인 | skill/source/collect/target/apply 추적, 2ad53f7 2/3 pointer paths | alternate/scalar 분리, 사건 ID/순서/실제 결과, 관측 승인 |
+| 활성 조건 진단 | BuffActive 결과 및 이유 설명, CT native mapping/BI UI 분리 | enum/context/실제 predicate 미확인, unknown 유지 |
+| 실효 제공자·DLL feature 진단 | CT/IM/BI startup scans와 GR/A05 typed provider 연결 | 실제 ordered registration 및 복수 후보·누락 |
+| 조건 인식 면역 | 존재 대신 native 조건 충족 시 면역 선택, IM mask/target + CT active | class/legacy 의미 보존, copy lifetime/alternate route, boss/quest regression |
+| 사건 기반 효과 확장 | 행동 결과/대상/단계별 반응 및 action 단위 제한, CT append/native apply | 기존 hit/miss/queue/per_turn/per_battle 우선, post-result event/recursion/ordering 미확보 |
+| 대상별 능력치 상한 | 직업/버프/상황별 cap, global cap scan과 구별 | authoritative calculation/actor scope 미식별, UI/actual/AI 일치 |
+| 조건 설명 UI·비버프 상태 | BI 아이콘 제한 넘어 조건/출처/비활성 이유, mark/guard/stealth 등 | custom text/state read path 미확보, DCF WidgetString lifetime |
+| 자원·한계 진단 | 스킬/문자열/FX/Bank 용량·누락, DCF G/H와 FMOD 및 GR 근거 | native tunables/data 우선, FMOD raw BLOCKED_INPUT, actual counters/ownership |
+| 마을 조건형 규칙 | Town 모집/행상인/희귀도 확장 및 선택 이유 | latest Profile41/66, layout+96, SW same entry, Save/quest 의미 |
+| 신규 전투 자원/콤보 게이지 | 여러 행동의 임시 상태·HUD, CT/IM/BI 및 native modes 참고 | battle/reset/save/load lifecycle unknown, 먼저 순수 모형, persistence 미연구 |
+연구 순서 후보: 관측/진단3 → 조건 면역/사건 효과/대상별 cap/설명 UI4 → 자원/마을/게이지3(선행 입력·기존 지원 검토 후). 데이터로 가능한 부분 GR/V4-3/A05 환원. 실제 기술 선택이나 제품 우선순위 아님.
+### 합성 검증
+functions JS 순수 fixture19/19: three-valued AND6, existence/active/class OR immunity4, event identity6(session/action/stage/target/sequence), provider ambiguity/missing/single3. 존재 기반 mask7 vs active 기반 확정1/unknown4, class capture OR 확정5/unknown0, absent buff 제외. unknown을 false/true 자동 변환하지 않음. 사건 키는 가상 입력/실제 engine schema 아님, 관측 중복과 실제 반복/다중 대상 구분, 게임 효과 dedup 구현 아님. 단일 provider fixture는 가상 후보 확정 가정, 실제 등록 근거 아님. 실제 DLL 실행/수정/제품 검증 없음.
+### 인계 및 후속
+13모듈/78쌍/36 부분 비교/86범위/2779 기존 분모 불변. 신규 바이트 범위/Hook 없음. ENG-001/002 data-first, ENG-003 관측/표시 분리, ENG-004 안전, ENG-005 조합·기능 보존 연결. 다음 Effect 사건 타임라인 및 활성 조건 설명 관측 후보를 기존 분석과 대조(Plan 착수 아님). 실행/권리/격리 별도 승인. G14 STATIC_PARTIAL/TV31 NOT_RUN, V5 TV17 NOT_RUN, RIGHTS OPEN/product NONE. 기존 DLL 독립 연구 파일만 갱신, G14 원문 소유권 인계 미확인, 새 DB/문서/ID/제품/원본/Save/Main/REQ/Plan 변경 없음.
