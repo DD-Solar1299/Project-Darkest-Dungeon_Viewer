@@ -287,3 +287,55 @@ def test_auxiliary_recovery_rejects_damaged_published_prior(kind):
         with pytest.raises((OSError,ValueError)):
             coord.inspect_aux_recovery_fixture()
         assert tuple(root.glob("*.tmp"))
+
+
+def _aux_crash(locator,kind,ready,release,ref):
+    import os
+    with NativeFixtureCoordinator._attach_fixture(locator) as coord:
+        target = coord._vault if kind=="backup" else coord._retention
+        def fail(label):
+            if label==kind+":partial":
+                ready.set()
+                if not release.wait(30):
+                    raise RuntimeError("auxiliary writer timeout")
+                os._exit(79)
+        target._checkpoint = fail
+        if kind=="backup":
+            coord.create_backup_fixture(ref,confirm=lambda *_:True)
+        else:
+            from dd_viewer.shared.models.recovery import BackupPolicy
+            coord.checkpoint_retention(BackupPolicy(True,5))
+    os._exit(80)
+
+
+@pytest.mark.parametrize("kind",["backup","retention"])
+def test_auxiliary_process_exit_releases_lock_and_preserves_old_state(kind):
+    import multiprocessing as mp
+    from dd_viewer.backend.workspace.windows_path_guard import PathSafetyError
+    from test_i08_durable_coordination import _finish
+    with NativeFixtureCoordinator() as coord:
+        j,s = prepared()
+        receipt = coord.publish_fixture(j,s)
+        before = (coord._vault.path.read_bytes(),coord._retention.path.read_bytes())
+        locator = coord._fixture_locator()
+        ctx = mp.get_context("spawn")
+        ready,release = ctx.Event(),ctx.Event()
+        proc = ctx.Process(target=_aux_crash,args=(locator,kind,ready,release,s.ref))
+        proc.start()
+        try:
+            assert ready.wait(30)
+            with NativeFixtureCoordinator._attach_fixture(locator) as again:
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.inspect_aux_recovery_fixture()
+        finally:
+            _finish(proc,release,79)
+        with NativeFixtureCoordinator._attach_fixture(locator) as again:
+            with coord._native(exclusive=False,aux_recovery=True):
+                evidence = again.inspect_aux_recovery_fixture()
+                with pytest.raises(PathSafetyError,match="coordination_busy"):
+                    again.preserve_aux_recovery_fixture(evidence,confirm=lambda _:True)
+            again.preserve_aux_recovery_fixture(evidence,confirm=lambda _:True)
+            assert (again._vault.path.read_bytes(),again._retention.path.read_bytes())==before
+            assert again.retained_receipt_fixture(j.plan.transaction_id)==receipt
+            with again.reader(s.ref.workspace_id) as lease:
+                assert again.read(lease)==s
