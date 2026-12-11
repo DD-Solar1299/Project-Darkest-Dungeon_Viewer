@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-12-r10",
+  "version": "2026-12-12-r11",
   "scope": "Benchmark and game-rule/modding research handover; not entire implementation history",
-  "status": "EXTENSION_STAGE1_SIX_SCOPED_STATIC_COMPLETE",
+  "status": "EXTENSION_STAGE1_SEVEN_SCOPED_STATIC_COMPLETE",
   "notion": {
     "project_guide": "https://app.notion.com/p/419c68f5db4c811c8e72da2d4eec454d",
     "benchmark_master": "https://app.notion.com/p/42ec68f5db4c818a8a6fc1bd58ad316c",
@@ -574,9 +574,9 @@
   "current_extension_stage1": {
     "date_kst": "2026-12-11",
     "scope": "Existing 11 candidates in fixed order; independent compatibility owner unchanged",
-    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/7d357d8cd5a405bfba3db20dbf9e68ca3f1f2910/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
-    "acquired": 6,
-    "provided_scope_static_complete": 6,
+    "previous_revision": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/1fda8d1473d5c573ce56939f9e61caf1f370dc0b/docs/architecture/DD1-RESEARCH-REUSE-INDEX_20261209.json",
+    "acquired": 7,
+    "provided_scope_static_complete": 7,
     "total": 11,
     "first": {
       "parent": "BM03",
@@ -618,7 +618,7 @@
         "A05/RIGHTS/runtime/full Rev4 gates retained"
       ]
     },
-    "next": "3022161159 Sunward Isles Refreshed; source input pending",
+    "next": "3136101611; source input pending",
     "handoff": "HOLD until extension scope and final gaps reviewed",
     "gr_owner_response": {
       "url": "https://github.com/DD-Solar1299/Project-Darkest-Dungeon_Viewer/blob/eb3385d92b0ec501a76b403a42f22d63948e789e/docs/architecture/DD1-GR-RESOURCE-FOLDER-MOD-BOUNDARY-AUDIT_20261211.md",
@@ -1015,6 +1015,91 @@
         "Historical parent projections not latest raw parents",
         "onamazu_B/C unresolved, 10 brain references without local owner; Hyakume_D quote anomaly",
         "No active loader/engine/UI/audio/Spine/DM/LOC2 runtime validation; rights and full Rev4 remain"
+      ]
+    },
+    "seventh": {
+      "parents": [
+        "BM02",
+        "Night Parade"
+      ],
+      "workshop_id": "3022161159",
+      "version": "0.0 declared",
+      "source_bytes": 7040284,
+      "source_sha256": "c59def0c7a2b274efbb62290223f1e76eab19bac3394f1a09cda563557142c8f",
+      "files": 212,
+      "manifest_matches": 211,
+      "excluded_packaging_log": 1,
+      "game_files": 208,
+      "info": 76,
+      "families": 25,
+      "skills": 241,
+      "ripostes": 73,
+      "effects": 57,
+      "buffs": 189,
+      "brains": 12,
+      "quirks": 70,
+      "trinkets": 75,
+      "dsl_declarations": 1544,
+      "json_files": 29,
+      "shared_paths": {
+        "BM02": {
+          "same": 7,
+          "changed": 45
+        },
+        "Night_Parade": {
+          "same": 56,
+          "changed": 35
+        }
+      },
+      "stats": {
+        "compared": 72,
+        "changed": 20
+      },
+      "skill_projection": {
+        "compared": 290,
+        "differing_fields": 207
+      },
+      "trinket_comparison": {
+        "compared": 50,
+        "changed_observed": 41,
+        "same": 9
+      },
+      "quirk_comparison": {
+        "compared": 70,
+        "changed_observed": 19,
+        "partial": 51
+      },
+      "hp_reactions": 200,
+      "named_mash": 6,
+      "typed_refs": {
+        "local": 602,
+        "historical": 986,
+        "unresolved": 79
+      },
+      "png_verified": 29,
+      "spine_atlas_sets": 17,
+      "loc_entries": 640,
+      "loc_languages": 8,
+      "techniques": [
+        "Inherited HP threshold reactions with changed damage Effect",
+        "Antiquarian trinket kill trigger→reward actor summon→spawn self-kill→loot",
+        "50 torch-threshold buffs linked to one trinket",
+        "Difficulty-specific named mash"
+      ],
+      "artifact": {
+        "url": "https://drive.google.com/file/d/15DLjBiGge88DPShyK2mSgFqgeWmlyUgw/view?usp=drivesdk",
+        "bytes": 100237,
+        "sha256": "f1f4b3a7f4ed9cbf1b43e0bfc39044f966e5114979eb43fe0625be9efbfd94dd",
+        "manifest": 17,
+        "crc": "PASS",
+        "drive_metadata": "MATCH",
+        "readback": "raw fetch and mounted SHA/CRC/manifest verified"
+      },
+      "limitations": [
+        "BM02 historical projections, redacted parent values excluded from confirmed differences; Night Parade source ZIP matches r10",
+        "79 unresolved occurrences in companion trinket/set files; not proven loader errors",
+        "GR exact/full Rev4/rights/runtime remain; no parent exact curio table delta",
+        "No inferred summon success, loot timing, threshold stacking or load winner"
       ]
     }
   }
