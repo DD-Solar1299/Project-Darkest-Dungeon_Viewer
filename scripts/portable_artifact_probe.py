@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import stat
 import tempfile
 from uuid import UUID
 
@@ -29,15 +30,28 @@ def path_probe():
         (root / "effects").mkdir(parents=True)
         (root / "effects" / "probe.effects.darkest").write_bytes(b'effect: .name "probe"')
         assert inspect_root(root, SourceType.USER_CUSTOM).status is SourceStatus.CANDIDATE
-        if raw != actual:
+        def linked(p):
+            info = p.lstat()
+            return stat.S_ISLNK(info.st_mode) or bool(
+                getattr(info, "st_file_attributes", 0) & 0x400)
+
+        # Textual differences (e.g. Windows short names) do not prove a link.
+        # Independently observe each path component before asserting rejection.
+        has_link = any(linked(p) for p in (*reversed(raw.parents), raw))
+        if has_link:
             try:
                 checked_path(raw, directory=True)
             except UnsafePath as exc:
                 print("Default temp alias rejected:", str(exc))
             else:
-                raise AssertionError("aliased temporary path accepted")
+                raise AssertionError("linked temporary path accepted")
             assert inspect_root(raw / "source", SourceType.USER_CUSTOM).status is SourceStatus.INVALID
+        else:
+            assert raw.samefile(actual)
+            checked_path(raw, directory=True)
+            print("No link/reparse component observed; same fixture identity PASS")
         print("Raw/canonical temp differ:", raw != actual)
+        print("Observed link/reparse component:", has_link)
         print("Canonical fixture source candidate PASS")
         if os.name != "nt":
             alias = actual / "alias"
