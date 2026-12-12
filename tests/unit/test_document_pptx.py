@@ -31,18 +31,48 @@ def test_continuation_exact_selected_text_and_status():
     plan = fixture()
     slides = slide_text(plan)
     assert len(slides) > 2
-    joined = "".join(line for p in slides if p.title.startswith("Record 1 |") for line in p.lines)
+    pages = [p for p in slides if p.title.startswith("Record 1 |")]
+    assert len(pages) > 1
+    joined = "".join(line for p in pages for line, role in zip(p.lines, p.roles)
+                     if role == "value")
     assert "한글" * 400 in joined and "\\n끝\\t=SUM(A1:A2)" in joined
-    assert '["zero","RAW",null,"PRESENT",0]' in joined
-    assert '["flag","RAW",null,"PRESENT",false]' in joined
-    assert '["unknown","RAW",null,"UNKNOWN",null]' in joined
-    assert '["missing","RAW",null,"MISSING",null]' in joined
-    assert "NOT_SELECTED" not in joined
-    assert all(len(p.lines) <= 8 and all(len(line) <= 40 for line in p.lines) for p in slides)
+    assert joined.endswith("0falsenullnull")
+    assert any('"zero" | RAW | Unit: null | PRESENT' in p.lines for p in pages)
+    assert any('"unknown" | RAW | Unit: null | UNKNOWN' in p.lines for p in pages)
+    assert any('"missing" | RAW | Unit: null | MISSING' in p.lines for p in pages)
+    assert "NOT_SELECTED" not in str(slides)
+    from dd_viewer.backend.services.common.document_pptx import _width, WIDTH_UNITS, LINES_PER_SLIDE
+    assert all(len(p.lines) <= LINES_PER_SLIDE and len(p.lines) == len(p.roles)
+               and all(_width(line) <= WIDTH_UNITS for line in p.lines) for p in slides)
     assert all("UNVERIFIED" in p.title for p in slides if p.title.startswith("Record "))
     assert slides[0].title.startswith("Document export")
-    context = "".join(line for p in slides if p.title.startswith("Record 1 context |") for line in p.lines)
-    assert '["Source revision",1]' in context and '["Record revision",2]' in context
+    assert all("Source revision: 1 | Record revision: 2" in p.lines for p in pages)
+    assert any("repeat_label" in p.roles for p in pages)
+
+
+def test_card_pagination_preserves_order_and_does_not_orphan_group():
+    from dd_viewer.backend.services.common.document_pptx import _pack
+    entries = (("A", "first", "x" * 72 * 11),
+               ("B", "second", "y" * 72 * 4),
+               ("B", "third", "한" * 900),
+               ("A", "fourth", ""))
+    pages = _pack("Test", "", ("Source",), entries)
+    assert len(pages) >= 4
+    assert all(p.lines[0] == "Source" and p.roles[-1] == "value" for p in pages)
+    assert [line for p in pages for line, role in zip(p.lines, p.roles) if role == "label"] == [
+        "first", "second", "third", "fourth"]
+    assert "".join(line for p in pages for line, role in zip(p.lines, p.roles) if role == "value") == (
+        "x" * 72 * 11 + "y" * 72 * 4 + "한" * 900)
+    assert all("group" in p.roles for p in pages)
+    assert pages == _pack("Test", "", ("Source",), entries)
+
+
+def test_header_limit_fails_closed():
+    from dd_viewer.backend.services.common.document_pptx import _pack
+    with pytest.raises(ValueError, match="context limit"):
+        _pack("Test", "", ("한" * 900,), ())
+    with pytest.raises(ValueError, match="heading limit"):
+        _pack("Test", "", (), (("group", "한" * 900, "value"),))
 
 
 def test_wrong_format_and_tampered_plan_rejected():
@@ -90,3 +120,8 @@ def test_real_pptx_reopen():
     assert tuple(tuple(s.text for s in page.shapes) for page in reopened.slides) == tuple(
         (page.title, *page.lines) for page in slide_text(plan))
     assert reopened.slide_width == 18288000 and reopened.slide_height == 10287000
+    for slide, expected in zip(reopened.slides, slide_text(plan)):
+        assert [s.name for s in slide.shapes] == ["I10:title", *("I10:" + r for r in expected.roles)]
+        assert all(s.left >= 0 and s.top >= 0 and s.left + s.width <= reopened.slide_width
+                   and s.top + s.height <= reopened.slide_height for s in slide.shapes)
+        assert all(a.top + a.height <= b.top for a, b in zip(slide.shapes, list(slide.shapes)[1:]))

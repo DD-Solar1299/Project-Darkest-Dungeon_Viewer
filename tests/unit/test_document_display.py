@@ -101,8 +101,12 @@ def test_four_format_layouts():
                and "PRESENT" not in v for v in joined)
     assert x[1].rows[2][6] == 0 and type(x[1].rows[2][6]) is int
     assert x[1].rows[4][6] is False
-    assert all(len(s.lines) <= 8 for s in slides)
-    assert all("합성 모드" in "".join(s.lines) for s in slides[1:])
+    from dd_viewer.backend.services.common.document_pptx import LINES_PER_SLIDE
+    assert all(len(s.lines) <= LINES_PER_SLIDE for s in slides)
+    assert all("합성 모드" in "".join(s.lines) for s in slides)
+    assert all(s.roles[-1] == "value" for s in slides)
+    assert [line for s in slides for line, role in zip(s.lines, s.roles) if role == "label"] == [
+        c.label for c in display_records(p)[0].cells]
 
 
 def test_txt_real_bytes():
@@ -119,3 +123,15 @@ def test_optional_real_file(library, renderer):
     pytest.importorskip(library)
     output = renderer(fixture())
     assert output.content.startswith(b"PK") and output.record_count == 1
+
+
+def test_pptx_long_display_name_and_source_repeat():
+    from dd_viewer.backend.services.common.document_pptx import display_slides
+    p = fixture(name="한글" * 45)
+    p = replace(p, sources=(replace(p.sources[0], title="모드" * 25),))
+    slides = display_slides(p)
+    assert slides
+    for s in slides:
+        context = "".join(line for line, role in zip(s.lines, s.roles) if role == "context")
+        assert "한글" * 45 in context and "모드" * 25 in context
+        assert "레코드" in s.title

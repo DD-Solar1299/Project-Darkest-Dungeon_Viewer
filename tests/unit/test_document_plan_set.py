@@ -37,12 +37,31 @@ def plans(data, formats=tuple(DocumentFormat)):
                         document_type=DocumentType.DETAIL, formats=formats)
 
 
-def _json_stream(text):
+def _card_entries(slides):
+    """Read the rendered card plan independently; repeated context isn't data."""
+    label = None
+    value = []
+    for page in slides:
+        for line, role in zip(page.lines, page.roles):
+            if role == "label":
+                if label is not None:
+                    yield label, json.loads("".join(value))
+                label, value = line, []
+            elif role == "label_more":
+                label += line
+            elif role == "value":
+                value.append(line)
+    if label is not None:
+        yield label, json.loads("".join(value))
+
+
+def _field_header(label):
     decoder = json.JSONDecoder()
-    while text:
-        value, end = decoder.raw_decode(text)
-        yield value
-        text = text[end:]
+    key, end = decoder.raw_decode(label)
+    form, remainder = label[end + 3:].split(" | Unit: ", 1)
+    unit, end = decoder.raw_decode(remainder)
+    status = remainder[end + 3:]
+    return [key, form, unit, status]
 
 
 def _cell(value, encoding):
@@ -76,8 +95,8 @@ def test_four_format_field_value_parity():
     expected = [[c.spec.key, c.spec.form.value, c.spec.unit, c.status.value, c.value]
                 for row in data.rows for c in row.fields]
     slides = slide_text(pptx)
-    p = list(_json_stream("".join(line for s in slides if s.title.startswith("Record ")
-                                  and " context |" not in s.title for line in s.lines)))
+    p = [[*_field_header(label), value] for label, value in _card_entries(
+        s for s in slides if s.title.startswith("Record "))]
     x = [[r[5], r[6], r[7], r[8], _cell(r[9], r[10])]
          for sheet in build_tables(xlsx)[1:] for r in sheet.rows[1:]]
     d = [[json.loads(r[0]), r[1], json.loads(r[2]), r[3], json.loads(r[4])]
@@ -96,16 +115,16 @@ def test_pptx_context_preserves_scope_language_and_revisions():
     data = fixture()
     pptx = plans(data, (DocumentFormat.PPTX,))[0]
     slides = slide_text(pptx)
-    info = dict(_json_stream("".join(line for s in slides if s.title.startswith("Document export")
-                                    for line in s.lines)))
+    info = dict(_card_entries(s for s in slides if s.title.startswith("Document export")))
     assert info["Scope"] == data.scope and info["Language"] == data.language
     assert info["Index revision"] == data.index_revision
     for i, row in enumerate(data.rows, 1):
-        context = dict(_json_stream("".join(line for s in slides
-                      if s.title.startswith(f"Record {i} context |") for line in s.lines)))
-        assert context == {"Source revision": row.revision.source_revision,
-                           "Record revision": row.revision.record_revision,
-                           "Workspace revision": row.revision.workspace_revision}
+        pages = [s for s in slides if s.title.startswith(f"Record {i} |")]
+        assert pages
+        expected = (f"Source revision: {row.revision.source_revision} | Record revision: {row.revision.record_revision}",
+                    f"Workspace revision: {json.dumps(row.revision.workspace_revision)}")
+        assert all(tuple(line for line, role in zip(s.lines, s.roles) if role == "context") == expected
+                   for s in pages)
 
 
 @pytest.mark.parametrize("formats", [(), (DocumentFormat.TXT, DocumentFormat.TXT), ("txt",), [DocumentFormat.TXT]])
