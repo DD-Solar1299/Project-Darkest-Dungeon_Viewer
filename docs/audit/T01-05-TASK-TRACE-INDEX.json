@@ -75,7 +75,7 @@
       "status": "LINKED",
       "source_line": 7,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 89,
       "primary": "A15",
@@ -89,14 +89,53 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "- ADV-001: Mod Load Order."
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_fx_priority.py",
+              "line": 72,
+              "symbol": "resolve_fx_priority"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_fx_priority.py",
+              "line": 22,
+              "symbol": "test_ties_identical_duplicates_and_priority_changes"
+            }
+          ],
+          "remaining": "Skin FX internal priority only; general installed mod ordering, impact and A05 native load/override not verified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "ADV-002",
       "status": "LINKED",
       "source_line": 8,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 90,
       "primary": "A15",
@@ -110,7 +149,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "- ADV-002: Conflict Analyzer(동일 ID·동일 파일·동일 리소스·Override 가능성)."
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_destinations.py",
+              "line": 69,
+              "symbol": "inspect_destinations"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 117,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_destinations.py",
+              "line": 69,
+              "symbol": "test_destination_collision_duplicate_and_directory_alias"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_review.py",
+              "line": 46,
+              "symbol": "test_force_is_exact_slot_request_not_override"
+            }
+          ],
+          "remaining": "Same-ID ambiguous candidates and skin-only destination/hash collisions; generic cross-mod file/resource Diff, dependency and engine override unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "ADV-003",
@@ -37458,7 +37554,7 @@
       "status": "LINKED",
       "source_line": 596,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 678,
       "primary": "A15",
@@ -37473,14 +37569,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MOD-001 | 이름/Title/Version/Language/Tags/Source 목록 | 원본 메타 존재 여부 확인 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 17,
+              "symbol": "SourceCandidate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 201,
+              "symbol": "project_metadata"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 211,
+              "symbol": "test_source_metadata_and_explicit_registration_removal"
+            }
+          ],
+          "remaining": "Title/PublishedFileId observation and stale rejection only; dedicated mod list, Version/Language/Tags, full missing field and UI checks not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MOD-002",
       "status": "LINKED",
       "source_line": 597,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 679,
       "primary": "A15",
@@ -37495,14 +37636,83 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MOD-002 | Local/Steam 등 Source 구분 | Source Manager 연동 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 171,
+              "symbol": "steam_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 193,
+              "symbol": "local_mod_candidates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/source.py",
+              "line": 69,
+              "symbol": "apply_selected"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/search.py",
+              "line": 51,
+              "symbol": "search_page"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 96,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_registration_search.py",
+              "line": 185,
+              "symbol": "test_search_raw_id_unicode_scope_and_suggestion"
+            }
+          ],
+          "remaining": "Four source identities, same-ID preservation and exact filter foundations; dedicated Mod Manager filters/UI and real installation acceptance unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MOD-003",
       "status": "LINKED",
       "source_line": 598,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 680,
       "primary": "A15",
@@ -37516,14 +37726,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MOD-003 | Mod 활성화 관리 | 프로그램 내부 상태와 실제 게임 적용 분리 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/source.py",
+              "line": 69,
+              "symbol": "apply_selected"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/source.py",
+              "line": 112,
+              "symbol": "unregister"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 211,
+              "symbol": "test_source_metadata_and_explicit_registration_removal"
+            }
+          ],
+          "remaining": "Registration/removal is not game activation/deactivation; internal activation plan, pre-apply impact, failure and native activation not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MOD-004",
       "status": "LINKED",
       "source_line": 599,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 681,
       "primary": "A15",
@@ -37537,14 +37792,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MOD-004 | Mod 적용 순서 관리 | 게임의 실제 Load/Override 규칙 조사 필요 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_fx_priority.py",
+              "line": 72,
+              "symbol": "resolve_fx_priority"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_fx_priority.py",
+              "line": 22,
+              "symbol": "test_ties_identical_duplicates_and_priority_changes"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_fx_priority.py",
+              "line": 53,
+              "symbol": "test_exact_context_and_disabled_provider_priority"
+            }
+          ],
+          "remaining": "Skin FX provider priority only, not installed mod load order; internal plan and actual apply distinction, generic impact and native A05 unverified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MOD-005",
       "status": "LINKED",
       "source_line": 600,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 682,
       "primary": "A15",
@@ -37558,14 +37858,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MOD-005 | 동일 Data ID/Resource 변경으로 충돌 후보 탐지 | 동일 ID ≠ 실제 충돌, 유형별 분석 규칙 필요 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_destinations.py",
+              "line": 69,
+              "symbol": "inspect_destinations"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 117,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_destinations.py",
+              "line": 69,
+              "symbol": "test_destination_collision_duplicate_and_directory_alias"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_review.py",
+              "line": 30,
+              "symbol": "test_exclusion_keeps_selection_and_rechecks_conflicts"
+            }
+          ],
+          "remaining": "Ambiguous IDs and skin-specific path/hash candidate checks, not generic mod conflict analyzer or effective winner; full Diff and type-specific game semantics unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MODMETA-001",
       "status": "LINKED",
       "source_line": 601,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 683,
       "primary": "A15",
@@ -37580,14 +37937,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "grouped_source_excerpt": "### Mod Metadata\n\n- <code>project.xml</code> 존재 시 Mod 제목을 폴더명만으로 판단하지 않고 Title을 우선한다.\n- 대상 요소: Tags, UpdateDetails, Language, Title, VersionMajor.\n- 메타 수정은 원본 Mod 대신 Workspace/Export 경로에서 수행한다.",
+            "individual_id_allocation": "NOT_CONFIRMED"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 70,
+              "symbol": "inspect_root"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 201,
+              "symbol": "project_metadata"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 211,
+              "symbol": "test_source_metadata_and_explicit_registration_removal"
+            }
+          ],
+          "remaining": "Shared AC-GROUP-MOD-META; Title/PublishedFileId and fingerprint only. Tags/UpdateDetails/Language/VersionMajor, Workspace typed editing, preservation and export not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MODMETA-002",
       "status": "LINKED",
       "source_line": 602,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c81e2bd5df2d5e7bd7cc9)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 684,
       "primary": "A15",
@@ -37602,7 +38005,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_management",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c81e2bd5df2d5e7bd7cc9",
+            "title": "REQ-MOD-001 — Mod Manager 및 설정 모드 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "grouped_source_excerpt": "### Mod Metadata\n\n- <code>project.xml</code> 존재 시 Mod 제목을 폴더명만으로 판단하지 않고 Title을 우선한다.\n- 대상 요소: Tags, UpdateDetails, Language, Title, VersionMajor.\n- 메타 수정은 원본 Mod 대신 Workspace/Export 경로에서 수행한다.",
+            "individual_id_allocation": "NOT_CONFIRMED"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-03/06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 70,
+              "symbol": "inspect_root"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/discovery/sources.py",
+              "line": 201,
+              "symbol": "project_metadata"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/source.py",
+              "line": 69,
+              "symbol": "apply_selected"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 211,
+              "symbol": "test_source_metadata_and_explicit_registration_removal"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 156,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            }
+          ],
+          "remaining": "Shared AC-GROUP-MOD-META; missing/ambiguous Title and invalid XML code branches observed, not individually asserted here. Full empty/unknown fields, encoding, Workspace save and package recognition unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "NAV-001",
@@ -53156,5 +53617,32 @@
     "source_exact_rows": 27,
     "ac_exact_rows": 27,
     "limitations": "Static source/assertion inspection; no actual test run or product acceptance. Main XML read/diagnose subset, native LOC/LOC2 unsupported, translation authoring/AI/version store/mapping/export not verified; individual approved revisions unresolved. Existing gates unchanged."
+  },
+  "audit_t06_mod_management_20261214": {
+    "scope": "9 exact T06 ADV/MOD/MODMETA; ADV003 T05 and ADV004 excluded unchanged",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 6,
+      "RELATED_ONLY": 3
+    },
+    "groups": {
+      "ADV": {
+        "PARTIAL_DIRECT_EVIDENCE": 1,
+        "RELATED_ONLY": 1
+      },
+      "MOD": {
+        "PARTIAL_DIRECT_EVIDENCE": 3,
+        "RELATED_ONLY": 2
+      },
+      "MODMETA": {
+        "PARTIAL_DIRECT_EVIDENCE": 2
+      }
+    },
+    "source_exact_rows": 7,
+    "source_grouped_rows": 2,
+    "ac_exact_rows": 9,
+    "overall_audited": 770,
+    "t06_audited": 36,
+    "limitations": "Static code/assertion inspection only, not test execution. Metadata shared AC, no individual revision or ID allocation confirmation. Source/skin evidence is not general activation/load order/engine winner. Existing write/game gates unchanged."
   }
 }
