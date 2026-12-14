@@ -33,6 +33,18 @@ jobs:
           architecture: x64
       - name: Install selected dependencies
         run: python -m pip install -r requirements-windows.lock
+      - name: Build exact checkout wheel before regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python -m pip wheel --no-deps . --wheel-dir dist
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel build failed' }
+          $wheels = @(Get-ChildItem dist -Filter 'dd_viewer-*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one wheel' }
+          python -m pip install --no-deps --force-reinstall $wheels[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Exact wheel installation failed' }
+          python -I -c "from pathlib import Path; import sys, dd_viewer.shared.models as m; assert Path(m.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print('Isolated import uses installed wheel')"
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated wheel import failed' }
       - name: Check dependencies and imports
         run: |
           python -m pip check
@@ -44,8 +56,6 @@ jobs:
         run: python -m pytest -q
       - name: Qt smoke
         run: python -m dd_viewer --smoke
-      - name: Build Python wheel
-        run: python -m pip wheel --no-deps . --wheel-dir dist
       - name: Verify installed Python wheel
         run: python scripts/verify_installed_wheel.py dist
 
@@ -64,7 +74,7 @@ jobs:
           $buildPython = Join-Path $root 'venv/Scripts/python.exe'
           & $buildPython -I -m pip install -r requirements-windows.lock -r packaging-windows.lock
           if ($LASTEXITCODE -ne 0) { throw 'Pinned build dependency installation failed' }
-          & $buildPython -I -m pip install --no-deps $wheels[0].FullName
+          & $buildPython -I -m pip install --no-deps --force-reinstall $wheels[0].FullName
           if ($LASTEXITCODE -ne 0) { throw 'Verified wheel installation failed' }
           & $buildPython -I -m pip check
           if ($LASTEXITCODE -ne 0) { throw 'Build dependency check failed' }
