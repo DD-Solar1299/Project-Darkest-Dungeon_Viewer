@@ -1,5 +1,6 @@
 """ENV-10/B03/P09: isolated version-compatibility evidence, not a V2/V3 implementation."""
 import argparse
+from contextlib import closing
 from dataclasses import replace
 import hashlib,json,platform,sqlite3,sys,tempfile
 from pathlib import Path
@@ -156,7 +157,7 @@ def diagnostic_probe(b03,root):
         # supported six-table conversion. Unclassified legacy case retains ID.
         sql=b03["i12"]["ddl"]
         assert digest(sql.encode())==b03["i12"]["ddl_sha256"]
-        with sqlite3.connect(root/"diagnostic-design.sqlite") as db:
+        with closing(sqlite3.connect(root/"diagnostic-design.sqlite")) as db:
             db.execute("PRAGMA foreign_keys=ON");db.executescript(sql)
             assert tables(db)=={r["table"] for r in b03["i12"]["tables"]}
             issue=old.issues[0]
