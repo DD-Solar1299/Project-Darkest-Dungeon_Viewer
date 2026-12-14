@@ -9,7 +9,7 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "5"
+PARSER_VERSION = "6"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
@@ -41,7 +41,7 @@ def _ambiguous_attached_field(field, raw):
     return match is not None and match.group(1) in _ATTACHED_FIELD_NAMES
 
 
-def parse_darkest(text):
+def parse_darkest(text, *, effect_name_boundary=False):
     nodes, errors = [], []
     count = 0
     # The currently evidenced grammar is one record per nonblank line.
@@ -75,8 +75,21 @@ def parse_darkest(text):
                 break
             raw = m.group()
             if m.end() < len(line) and not line[m.end()].isspace():
-                valid = False
-                break
+                # GR Shieldbreaker effect line 143 has a closed quoted .name
+                # immediately followed by the explicit field .target. The
+                # closing quote fixes the token boundary; do not split bare
+                # tokens, unknown suffixes or any other field/domain.
+                next_pos = m.end() + len(".target")
+                observed_boundary = (
+                    effect_name_boundary and header.group() == "effect:"
+                    and current is not None and current[0] == "name"
+                    and not values and raw.startswith('"')
+                    and line.startswith(".target", m.end())
+                    and next_pos < len(line) and line[next_pos].isspace()
+                )
+                if not observed_boundary:
+                    valid = False
+                    break
             count += 1
             if count > MAX_TOKENS:
                 raise ValueError("token limit")
@@ -177,7 +190,7 @@ def parse_bytes(ref, kind, raw, *, expected=None):
     try:
         text = raw.decode("utf-8-sig")
         if kind in (FileKind.HERO_INFO, FileKind.HERO_ART, FileKind.EFFECT, FileKind.DARKEST):
-            nodes, errors = parse_darkest(text)
+            nodes, errors = parse_darkest(text, effect_name_boundary=kind is FileKind.EFFECT)
             status = ParseStatus.PARTIAL if errors and nodes else ParseStatus.ERROR if errors else ParseStatus.OK
             return ParseResult(ref, kind, actual, PARSER_VERSION, status, raw, nodes, diagnostics=errors)
         data = parse_json(text) if kind in (FileKind.BUFF, FileKind.UPGRADE, FileKind.TRINKET, FileKind.TRINKET_SET, FileKind.QUIRK_LIBRARY, FileKind.PARTY_LIBRARY, FileKind.TOWN_EVENT, FileKind.JSON) else parse_xml(text)
