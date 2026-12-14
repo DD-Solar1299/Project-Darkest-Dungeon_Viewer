@@ -36722,7 +36722,7 @@
       "status": "LINKED",
       "source_line": 561,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 643,
       "primary": "A16",
@@ -36736,14 +36736,72 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-01 | 목록 | Workspace 목록 | 자동 등록·상태 조회 | 중복 없는 목록 | P0 |",
+            "ac_source_row": "| MB-01 | AC-MB-01 | 명시 저장된 작업 자동 등록 | 저장 후 목록에 한 건 표시; 재저장/재시작 중복 없음 | 자동저장·저장 실패는 신규 등록하지 않음 | 01 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 71,
+              "symbol": "registry"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "commit"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 52,
+              "symbol": "test_first_commit_registry_revision_and_reader_lease"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 27,
+              "symbol": "test_autosave_interval_and_no_registry_effect"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 79,
+              "symbol": "test_precommit_failure_preserves_current_and_orphan"
+            }
+          ],
+          "remaining": "Memory registry explicit commit/recommit and no registration on autosave/failure only. Durable restart and Mod Builder list integration unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-02",
       "status": "LINKED",
       "source_line": 562,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 644,
       "primary": "A16",
@@ -36757,14 +36815,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-02 | 구성 | 선택 레코드 | 포함/제외·출처 추적 | 구성 명세 | P0 |",
+            "ac_source_row": "| MB-02 | AC-MB-02 | 구성 포함/제외 | 선택 변경 및 출처가 구성 명세에 반영 | 필수 참조 제외 시 영향 표시, 원본 불변 | 02,05 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_review.py",
+              "line": 107,
+              "symbol": "review_merge"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_file_plan.py",
+              "line": 52,
+              "symbol": "review_file_plan"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_review.py",
+              "line": 30,
+              "symbol": "test_exclusion_keeps_selection_and_rechecks_conflicts"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 116,
+              "symbol": "test_file_plan_explicit_copy_and_omission_never_execute"
+            }
+          ],
+          "remaining": "Skin-only selection/exclusion and origin-bound file requests; no general MB composition manifest, dependency impact or actual write.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-03",
       "status": "LINKED",
       "source_line": 563,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 645,
       "primary": "A16",
@@ -36778,14 +36888,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-03 | 병합 | 복수 Workspace/모드 | 비교·선택 후 새 Workspace | 입력 불변 | P0 |",
+            "ac_source_row": "| MB-03 | AC-MB-03 | 복수 모드 병합 | 비교 및 승인 후 새 Workspace 생성 | 취소/실패 시 입력과 정상본 불변; 스킨 전문 기능 재사용 | 03,06 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_plan.py",
+              "line": 138,
+              "symbol": "project_skin_pack"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_preparation.py",
+              "line": 84,
+              "symbol": "prepare_pack"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 64,
+              "symbol": "test_cross_hero_hypothetical_overlap_and_stale_evidence"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_review.py",
+              "line": 70,
+              "symbol": "test_supplied_evidence_review_candidate_never_authorizes_merge"
+            }
+          ],
+          "remaining": "Specialized skin plan only; no general multi-mod/workspace merge creating new workspace, cancel/failure source preservation not established for MB operation.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-04",
       "status": "LINKED",
       "source_line": 564,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 646,
       "primary": "A16",
@@ -36799,14 +36961,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-04 | 분리 | 선택 구성 | 필수 참조 검사 | 새 Workspace | P1 |",
+            "ac_source_row": "| MB-04 | AC-MB-04 | 구성 분리 | 선택 항목으로 새 Workspace 생성 | 필수 참조 누락 표시; 실패 시 입력 불변 | 03,05 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_file_plan.py",
+              "line": 52,
+              "symbol": "review_file_plan"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 116,
+              "symbol": "test_file_plan_explicit_copy_and_omission_never_execute"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 132,
+              "symbol": "test_unmapped_claim_and_required_coverage_are_not_copy_operations"
+            }
+          ],
+          "remaining": "File selection/omission and missing required mapping only, no general split into new Workspace or split failure proof.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-05",
       "status": "LINKED",
       "source_line": 565,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 647,
       "primary": "A14",
@@ -36821,14 +37029,78 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-05 | 누락 | 구성/참조 | 누락과 탐색 실패 구분 | 담당 설정 연결 | P0 |",
+            "ac_source_row": "| MB-05 | AC-MB-05 | 누락 확인 | 누락 항목과 근거 및 담당 설정 표시 | 탐색 실패와 실제 누락 구분 | 04 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_file_plan.py",
+              "line": 52,
+              "symbol": "review_file_plan"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 298,
+              "symbol": "test_index_failed_parse_and_cancel_preserve_snapshot"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 315,
+              "symbol": "test_index_deleted_identity_requires_reconciliation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 132,
+              "symbol": "test_unmapped_claim_and_required_coverage_are_not_copy_operations"
+            }
+          ],
+          "remaining": "Exact source missing vs stale/unknown and required target mapping evidence; full MB missing list, reason and editor routing not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-06",
       "status": "LINKED",
       "source_line": 566,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 648,
       "primary": "A16",
@@ -36842,14 +37114,72 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-06 | 관계 | 데이터 ID | 근거 있는 관계 조회 | 관계 목록 | P0 |",
+            "ac_source_row": "| MB-06 | AC-MB-06 | 관계 조회 | 직접/역참조와 근거 표시 | 미확인 관계를 확정하지 않음 | 02,04 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 19,
+              "symbol": "outgoing"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 36,
+              "symbol": "incoming"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 49,
+              "symbol": "get_relations"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 260,
+              "symbol": "test_pipeline_index_and_relation_read_only"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 96,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            }
+          ],
+          "remaining": "Common exact data references and reverse relation; builder composition scope and generic mod dependency relations unverified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-07",
       "status": "LINKED",
       "source_line": 567,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 649,
       "primary": "A16",
@@ -36863,14 +37193,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-07 | 의존성 | 모드/버전 | 필수·선택·외부 구분 | 누락/순환 후보 | P0 |",
+            "ac_source_row": "| MB-07 | AC-MB-07 | 의존성 | 필수/선택/외부 및 버전 조건 표시 | 필수 누락·순환 후보 표시, 필수 오류 출력 차단 | 05 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_preparation.py",
+              "line": 84,
+              "symbol": "prepare_pack"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 103,
+              "symbol": "mandatory unknown gates"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 51,
+              "symbol": "test_workspace_binding_and_nonbase_provenance_not_dependency"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            }
+          ],
+          "remaining": "Skin provenance is not proven dependency, unknown mandatory dependency blocks staging. Required/optional/external version graph and cycle checks absent in inspected evidence.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-08",
       "status": "LINKED",
       "source_line": 568,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 650,
       "primary": "A16",
@@ -36884,14 +37266,40 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-08 | 상하위 | 모드 관계 | 부모/자식과 필수 의존성 분리 | 관계 명세 | P1 |",
+            "ac_source_row": "| MB-08 | AC-MB-08 | 상하위 관계 | 부모/자식 관계 별도 기록 | 상하위 관계만으로 필수 의존성 단정 금지 | 05,07 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No direct mod parent/child relationship model or assertion located in reviewed main; generic data/hero relationships do not establish distinct mod parent-child vs mandatory dependency.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-09",
       "status": "LINKED",
       "source_line": 569,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 651,
       "primary": "A16",
@@ -36905,14 +37313,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-09 | 호환 패치 | 대상 모드 | 버전·충돌 비교 | 패치 Workspace | P1 |",
+            "ac_source_row": "| MB-09 | AC-MB-09 | 호환 패치 | 대상 버전과 변경 근거 비교 후 새 패치 Workspace | 대상 변경 시 재검증; 미확인 호환성 표시 | 03,07 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_comparison.py",
+              "line": 103,
+              "symbol": "compare_prior_pack"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 313,
+              "symbol": "test_prior_comparison_content_and_origin_independent"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 345,
+              "symbol": "test_prior_comparison_rejects_changed_inventory_context_and_scope"
+            }
+          ],
+          "remaining": "Prior skin pack hash/origin comparison only, no target mod version compatibility patch Workspace authoring or patch invalidation.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-10",
       "status": "LINKED",
       "source_line": 570,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 652,
       "primary": "A16",
@@ -36926,14 +37380,84 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-10 | 충돌 | ID/경로/언어 키 | 공통 Diff·사용자 선택 | 근거/해결 이력 | P0 |",
+            "ac_source_row": "| MB-10 | AC-MB-10 | 충돌 | ID/경로/언어 키 비교 및 사용자 해결 이력 | 동일 ID만으로 확정 금지; 승인 없는 덮어쓰기 금지 | 02,03 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_review.py",
+              "line": 107,
+              "symbol": "review_merge"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_merge_destinations.py",
+              "line": 69,
+              "symbol": "inspect_destinations"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 28,
+              "symbol": "resolve_hero_name"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 96,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_merge_review.py",
+              "line": 46,
+              "symbol": "test_force_is_exact_slot_request_not_override"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 349,
+              "symbol": "test_localization_cross_file_ambiguity"
+            }
+          ],
+          "remaining": "ID ambiguity, skin path/hash and localization ambiguity, forced merge guard only. Generic MB Diff and user resolution history/durable approval absent.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-11",
       "status": "LINKED",
       "source_line": 571,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 653,
       "primary": "A16",
@@ -36947,14 +37471,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-11 | 권장 순서 | 의존성 | 제약 및 순환 검사 | 권장 순서; 실제 적용 별도 | P1 |",
+            "ac_source_row": "| MB-11 | AC-MB-11 | 권장 순서 | 근거와 제약을 포함한 권장 순서 표시 | 순환/미확인 규칙 표시; 실제 적용 금지 | 05,09 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_fx_priority.py",
+              "line": 72,
+              "symbol": "resolve_fx_priority"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_fx_priority.py",
+              "line": 22,
+              "symbol": "test_ties_identical_duplicates_and_priority_changes"
+            }
+          ],
+          "remaining": "Skin FX internal priority only; general mod dependency topological recommendation, cycle/unknown rule display unverified; actual A05 applies separately.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-12",
       "status": "LINKED",
       "source_line": 572,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 654,
       "primary": "A16",
@@ -36968,14 +37532,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-12 | 메타 | 구성/기본 메타 | 최종 정보 편집 | 패키지 메타 | P0 |",
+            "ac_source_row": "| MB-12 | AC-MB-12 | 메타데이터 | 편집된 최종 정보가 출력 대상에 반영 | 내부 메타와 게임 메타 구분; 필수 누락 표시 | 08 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_file_plan.py",
+              "line": 153,
+              "symbol": "review_metadata_generation"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/skin_pack_artifacts.py",
+              "line": 57,
+              "symbol": "prepare_artifact_preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 146,
+              "symbol": "test_metadata_generation_contract_is_not_schema_approval_or_output"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_pack_preparation.py",
+              "line": 182,
+              "symbol": "test_bound_manifest_embeds_existing_configuration_and_matches_log"
+            }
+          ],
+          "remaining": "Skin manifest/log preview, not final editable game metadata or approved serializer/output. Native metadata bytes not generated.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-13",
       "status": "LINKED",
       "source_line": 573,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 655,
       "primary": "A13",
@@ -36989,14 +37605,72 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-13 | 버전 | 변경본 | 공통 이력·복원 | 버전 기록 | P1 |",
+            "ac_source_row": "| MB-13 | AC-MB-13 | 버전 | 저장 이력 조회 및 승인 복원 | 복원 실패 시 정상본 보존; 복원 후 재검증 | 03,07 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 127,
+              "symbol": "backup_refs"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/recovery.py",
+              "line": 164,
+              "symbol": "preview_restore"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 73,
+              "symbol": "test_explicit_recovery_delete_and_dirty_restore_protection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_recovery.py",
+              "line": 125,
+              "symbol": "test_backup_failed_commit_preserves_prior_references"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 52,
+              "symbol": "test_first_commit_registry_revision_and_reader_lease"
+            }
+          ],
+          "remaining": "Volatile history/restore preview and failed-commit preservation, not persistent version store or real approved restore with revalidation.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-14",
       "status": "LINKED",
       "source_line": 574,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 656,
       "primary": "P02",
@@ -37009,14 +37683,54 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-14 | 시각화 | 관계 명세 | 근거/추정 구분 | 관계 그래프 | P1 |",
+            "ac_source_row": "| MB-14 | AC-MB-14 | 관계 시각화 | 관계 목록과 일치하는 그래프 표시 | 근거와 추정 구분; 미확인 관계 표시 | 04,05 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/registered_relation_graph.py",
+              "line": 67,
+              "symbol": "present"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_registered_hero_relations_ui.py",
+              "line": 131,
+              "symbol": "test_registered_graph_parallel_and_exact_targets"
+            }
+          ],
+          "remaining": "Hero registered relation graph only, no MB mod/record dependency graph connected to composition and its list.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-15",
       "status": "LINKED",
       "source_line": 575,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 657,
       "primary": "A14",
@@ -37031,14 +37745,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-15 | 완성도 | 구성/검증 | 필수 오류·미확인 검사 | 검증 결과 | P0 |",
+            "ac_source_row": "| MB-15 | AC-MB-15 | 완성도 검증 | 오류/경고/미확인 및 근거 표시 | 필수 오류 및 미확인 필수 규칙 출력 차단 | 05 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 144,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 78,
+              "symbol": "test_qt_display_isolated"
+            }
+          ],
+          "remaining": "Frozen candidate validation reports evidence and blocks unknown mandatory rules; full MB completeness catalog/native game validity absent.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-16",
       "status": "LINKED",
       "source_line": 576,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 658,
       "primary": "A17",
@@ -37053,14 +37819,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-16 | Export | 검증 Workspace | 데이터 파일 > 모드 내보내기 전달 | 최종 검증 요청 | P0 |",
+            "ac_source_row": "| MB-16 | AC-MB-16 | Export 전달 | 선택 저장본과 검증 결과를 모드 내보내기로 전달 | 직접/통합 경로 동일 최종 검증; 실패 기존 결과 보호 | 08,09 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 81,
+              "symbol": "test_export_review_candidate_destination_and_stale_index"
+            }
+          ],
+          "remaining": "Common exact committed selection and final A14 review only, no MB handoff or physical Export and direct/integrated end-to-end equivalence.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-17",
       "status": "LINKED",
       "source_line": 577,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 659,
       "primary": "A16",
@@ -37074,14 +37886,66 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-17 | 유형별 구성 | 레코드/리소스 | 메뉴와 독립된 유형 분류 | 유형별 개수·ID·출처·포함 상태 | P0 |",
+            "ac_source_row": "| MB-17 | AC-MB-17 | 유형별 구성 | 유형별 개수·ID·출처·포함 상태 표시 | 미분류 항목 Custom/Unknown 표시; 중복 집계 금지 | 02 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 397,
+              "symbol": "resolve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/store.py",
+              "line": 474,
+              "symbol": "list_refs"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_data_foundation.py",
+              "line": 96,
+              "symbol": "test_four_source_end_to_end_and_originals_unchanged"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_data_pipeline.py",
+              "line": 139,
+              "symbol": "test_classifier"
+            }
+          ],
+          "remaining": "Common source/type index and no duplicate pagination; no MB composition counts/include states or custom/unknown aggregation.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-18",
       "status": "LINKED",
       "source_line": 578,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 660,
       "primary": "A16",
@@ -37095,14 +37959,60 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-18 | 다중 조회 | 동일 구성 명세 | 출처/상태/관계/파일 기준 전환 | 선택 유지; 집계 중복 방지 | P0 |",
+            "ac_source_row": "| MB-18 | AC-MB-18 | 다중 조회 | 출처/상태/관계/파일 전환 시 동일 구성 및 선택 유지 | 전환으로 구성 변경·중복 집계 금지 | 02 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 36,
+              "symbol": "SkinListSelection"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/skin_list_state.py",
+              "line": 87,
+              "symbol": "visible"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_skin_list_state.py",
+              "line": 9,
+              "symbol": "test_skin_list_selection_exact_scope_and_revision"
+            }
+          ],
+          "remaining": "Skin filters/selection preservation only; MB source/status/relation/file view switching and same composition invariant not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-19",
       "status": "LINKED",
       "source_line": 579,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 661,
       "primary": "A09",
@@ -37116,14 +38026,55 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-19 | 도감 설정 연동 | 누락/미지원 이슈 | 담당 설정 없으면 도감 설정 이동 | Workspace/이슈 문맥 유지 | P0 |",
+            "ac_source_row": "| MB-19 | AC-MB-19 | 설정 연동 | 전문 설정 우선, 없으면 도감 설정으로 이슈 문맥 전달 | 미지원 편집을 성공으로 표시하지 않음 | 04 |",
+            "v1_scope_disposition": "RES-02: MB-19 및 AC-MB-19의 과거 도감 설정 fallback을 v1에서 적용하지 않는다. 지원되는 담당 설정으로 이슈/Workspace 문맥 전달, 미지원이면 사유 표시 및 이슈 문맥 유지, 성공 처리 금지. v2 라우팅은 이력 보존.<br />기존 원문 및 승인 이력 보존. 구현/검증 완료 아님."
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/08",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/navigation.py",
+              "line": 79,
+              "symbol": "resolve_record"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_navigation_foundation.py",
+              "line": 23,
+              "symbol": "test_navigation_preserves_context_for_pending_and_unknown"
+            }
+          ],
+          "remaining": "RES-02 current V1: supported specialist editor or reason/context retained, no V2 codex settings fallback. Common route exact RecordRef retention only; MB Workspace/issue handoff not established.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MB-20",
       "status": "LINKED",
       "source_line": 580,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42bc68f5db4c81df84b2c21e9d959351)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 662,
       "primary": "A14",
@@ -37138,7 +38089,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T06",
+        "slice": "mod_builder",
+        "source_refs": [
+          {
+            "page_id": "42bc68f5db4c81df84b2c21e9d959351",
+            "title": "SDD-MOD-BUILDER-001 — 모드 생성 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MB-20 | 재검증 | 수정 결과 | 영향 참조 및 상하위/패치 재검증 | 이전 검증 무효화·상태 갱신 | P0 |",
+            "ac_source_row": "| MB-20 | AC-MB-20 | 재검증 | 수정 후 영향 참조·상하위·패치 상태 갱신 | 이전 검증 무효화; 최신 검증 전 출력 차단 | 07,08 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 144,
+              "symbol": "validate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 186,
+              "symbol": "status"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 56,
+              "symbol": "test_undo_redo_and_stale_report"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 57,
+              "symbol": "test_frozen_snapshot_change_and_index_revision_mismatch"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 81,
+              "symbol": "test_export_review_candidate_destination_and_stale_index"
+            }
+          ],
+          "remaining": "Draft/index/ruleset revision stale and final validation block; MB affected dependency/parent-child/patch propagation not established.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-001",
@@ -53644,5 +54659,26 @@
     "overall_audited": 770,
     "t06_audited": 36,
     "limitations": "Static code/assertion inspection only, not test execution. Metadata shared AC, no individual revision or ID allocation confirmation. Source/skin evidence is not general activation/load order/engine winner. Existing write/game gates unchanged."
+  },
+  "audit_t06_mod_builder_20261214": {
+    "scope": "20 exact MB-01..20 T06 owner rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 10,
+      "RELATED_ONLY": 9,
+      "EVIDENCE_NOT_LOCATED": 1
+    },
+    "source_exact_table_rows": 20,
+    "ac_exact_rows": 20,
+    "scope_disposition": "MB-19 RES-02 current V1, no V2 codex fallback",
+    "t06_primary_count": 56,
+    "t06_audited": 56,
+    "t06_assessment_counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 24,
+      "RELATED_ONLY": 21,
+      "EVIDENCE_NOT_LOCATED": 11
+    },
+    "overall_audited": 790,
+    "limitations": "Static source/assertion inspection only. Common volatile Workspace and skin-specific plans not general Mod Builder. Individual approved revisions, physical persistence/merge/split/patch/export, native A05 and product acceptance not verified. No gate changes."
   }
 }
