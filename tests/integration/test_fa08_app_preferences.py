@@ -56,6 +56,13 @@ def test_corrupt_existing_database_is_not_reset(tmp_path):
     assert store.path.read_bytes()==original
 
 
+def test_missing_previously_initialized_database_is_not_recreated(tmp_path):
+    store=AppPreferencesStorage(tmp_path/'app',SettingsSnapshot())
+    store.path.unlink()
+    with pytest.raises(OSError):AppPreferencesStorage(store.root,SettingsSnapshot())
+    assert not store.path.exists()
+
+
 def test_registered_source_restart_remains_read_only_and_requires_index(tmp_path):
     from dd_viewer.bootstrap import create_read_session
     from dd_viewer.shared.contracts.read_session import ReadCommand,ReadOperation as R

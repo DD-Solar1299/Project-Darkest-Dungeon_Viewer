@@ -208,7 +208,7 @@ def coordination(roots):
 
 
 _COORDINATION_CHILD = """
-import sys
+import sys, os
 from dd_viewer.backend.workspace.windows_path_guard import (
     PathSafetyError, guard_existing, hold_coordination, observe_root,
 )
@@ -220,7 +220,7 @@ try:
                            expected=expected, exclusive=sys.argv[3] == "exclusive") as result:
         assert not result.write_allowed
         if len(sys.argv) == 5:
-            print("LOCKED", flush=True)
+            print("LOCKED", os.getpid(), flush=True)
             sys.stdin.buffer.read(1)
 except PathSafetyError as e:
     if e.reason == "coordination_busy":
@@ -230,7 +230,9 @@ except PathSafetyError as e:
 
 
 def _coordination_args(managed, protected, exclusive):
-    return [sys.executable, "-c", _COORDINATION_CHILD, str(managed), str(protected),
+    # A Windows venv python.exe can be a redirector. Killing that wrapper does
+    # not prove termination of the interpreter that owns LockFileEx.
+    return [getattr(sys,'_base_executable',sys.executable), "-c", _COORDINATION_CHILD, str(managed), str(protected),
             "exclusive" if exclusive else "shared"]
 
 
@@ -310,7 +312,8 @@ def test_coordination_recovers_after_exact_child_termination(coordination):
     reader = threading.Thread(target=lambda: ready.put(proc.stdout.readline()), daemon=True)
     reader.start()
     try:
-        assert ready.get(timeout=20).rstrip(b"\r\n") == b"LOCKED"
+        message=ready.get(timeout=20).split()
+        assert message==[b'LOCKED',str(proc.pid).encode('ascii')]
         assert _attempt_coordination(managed, protected, False) == 23
         proc.kill()
         proc.wait(timeout=20)

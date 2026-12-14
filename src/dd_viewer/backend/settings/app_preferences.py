@@ -6,6 +6,7 @@ Search history intentionally remains session-only, as in the existing I11 contra
 """
 import hashlib
 import logging
+import os
 from pathlib import Path
 import sqlite3
 import stat
@@ -34,11 +35,14 @@ class AppPreferencesStorage(SessionPreferencesStorage):
         root_stat=self.root.stat()
         self._root_identity=(root_stat.st_dev,root_stat.st_ino)
         self.path = self.root / 'preferences.sqlite3'
+        self.marker = self.root / 'preferences.initialized'
         self._guard()
         initial = {'settings': self._settings, 'favorites': self._favorites,
                    'build_library': self._build_library, 'registered_relations': self._relations,
                    'comic_library': self._comic_library}
         fresh = not self.path.exists()
+        if fresh and self.marker.exists():
+            raise OSError('Previously initialized application settings are missing; restore the previous database')
         with self._connect(create=fresh) as db:
             if fresh:
                 db.execute('CREATE TABLE collections (kind TEXT PRIMARY KEY, current BLOB NOT NULL, previous BLOB)')
@@ -54,13 +58,20 @@ class AppPreferencesStorage(SessionPreferencesStorage):
         for kind in initial:
             decode_preferences(kind, rows[kind])
         decode_registration(self.load())
+        expected_marker=b'DDViewer I11 app settings 1\n'
+        if self.marker.exists():
+            if self.marker.read_bytes()!=expected_marker:
+                raise OSError('Application settings initialization marker is invalid')
+        else:
+            with self.marker.open('xb') as stream:
+                stream.write(expected_marker);stream.flush();os.fsync(stream.fileno())
 
     def _guard(self):
         if hasattr(self,'_root_identity'):
             st=self.root.lstat()
             if (st.st_dev,st.st_ino)!=self._root_identity:
                 raise OSError('Application settings directory changed')
-        for path in (self.root, self.path, *(Path(str(self.path)+suffix) for suffix in ('-journal','-wal','-shm'))):
+        for path in (self.root, self.path,self.marker, *(Path(str(self.path)+suffix) for suffix in ('-journal','-wal','-shm'))):
             if path.exists():
                 st = path.lstat()
                 if stat.S_ISLNK(st.st_mode) or getattr(st, 'st_file_attributes', 0) & 0x400 or (path != self.root and st.st_nlink > 1):
