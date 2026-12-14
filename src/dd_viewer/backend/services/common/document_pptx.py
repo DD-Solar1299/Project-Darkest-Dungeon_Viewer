@@ -12,6 +12,8 @@ from dd_viewer.backend.services.common.document_template import (
 # Conservative visual fixture budgets; not a font measurement or final template.
 WIDTH_UNITS = 72
 TITLE_UNITS = 58
+LABEL_UNITS = 30
+VALUE_UNITS = 56
 LINES_PER_SLIDE = 16
 MAX_SLIDES = 512
 MAX_TEXT = 160_000
@@ -22,6 +24,7 @@ class SlideText:
     title: str
     lines: tuple[str, ...]
     roles: tuple[str, ...]
+    positions: tuple[tuple[int, str], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,41 +85,66 @@ def _pack(prefix, suffix, context, entries):
     if len(context) > 8:
         raise ValueError("fixture header/context limit")
     capacity = LINES_PER_SLIDE - len(context)
-    pages, lines, roles = [], [], []
+    pages, lines, roles, positions = [], [], [], []
     previous = None
-    total = 0
+    total = used = 0
+
+    def place(text, role, column):
+        nonlocal total
+        total += len(text)
+        if total > MAX_TEXT:
+            raise ValueError("fixture text limit")
+        lines.append(text)
+        roles.append(role)
+        positions.append((used, column))
 
     def add(texts, role):
-        nonlocal total
+        nonlocal used
         for text in texts:
-            total += len(text)
-            if total > MAX_TEXT:
-                raise ValueError("fixture text limit")
-            lines.append(text)
-            roles.append(role)
+            place(text, role, "full")
+            used += 1
+
+    def pair(label, value):
+        nonlocal used
+        place(label, "label", "left")
+        place(value, "value", "right")
+        used += 1
 
     def flush():
-        nonlocal previous
+        nonlocal previous, used
         if len(pages) >= MAX_SLIDES:
             raise ValueError("fixture slide limit")
-        pages.append((tuple(lines), tuple(roles)))
+        pages.append((tuple(lines), tuple(roles), tuple(positions)))
         lines.clear()
         roles.clear()
+        positions.clear()
         previous = None
+        used = 0
 
     for group, label, value in entries:
         heading = _wrap("[" + group + "]")
         label_lines = _wrap(label)
         value_lines = _wrap(value)
+        # A short field uses two separate text boxes on one physical row.
+        # Longer labels/values retain the full-width continuation path.
+        if _width(label) <= LABEL_UNITS and _width(value) <= VALUE_UNITS:
+            if len(heading) + 1 > capacity:
+                raise ValueError("fixture card heading limit")
+            needed = (len(heading) if previous != group else 0) + 1
+            if used and used + needed > capacity:
+                flush()
+            if previous != group:
+                add(heading, "group")
+                previous = group
+            pair(label, value)
+            continue
         overhead = len(heading) + len(label_lines)
         if overhead + 1 > capacity:
             raise ValueError("fixture card heading limit")
-        # Keep a whole card together when it fits a fresh page. Large cards
-        # consume available capacity and continue with explicit repeated context.
         needed = (len(heading) if previous != group else 0) + len(label_lines)
-        if lines and (needed + 1 > capacity - len(lines) or (
+        if used and (needed + 1 > capacity - used or (
             overhead + len(value_lines) <= capacity
-            and needed + len(value_lines) > capacity - len(lines)
+            and needed + len(value_lines) > capacity - used
         )):
             flush()
         offset = 0
@@ -129,7 +157,7 @@ def _pack(prefix, suffix, context, entries):
                 add(label_lines[1:], "label_more")
             else:
                 add(label_lines, "repeat_label")
-            available = capacity - len(lines)
+            available = capacity - used
             if available <= 0:
                 raise ValueError("fixture card layout overflow")
             end = min(offset + available, len(value_lines))
@@ -140,12 +168,14 @@ def _pack(prefix, suffix, context, entries):
     if lines or not pages:
         flush()
     result = []
-    for index, (body, body_roles) in enumerate(pages, 1):
+    for index, (body, body_roles, body_positions) in enumerate(pages, 1):
         title = f"{prefix} | {index}/{len(pages)}{suffix}"
-        if _width(title) > TITLE_UNITS or len(body) + len(context) > LINES_PER_SLIDE:
+        slots = (*( (i, "full") for i in range(len(context))),
+                 *((i + len(context), col) for i, col in body_positions))
+        if _width(title) > TITLE_UNITS or any(i >= LINES_PER_SLIDE for i, _ in slots):
             raise ValueError("fixture slide title/layout limit")
         result.append(SlideText(title, (*context, *body),
-                                (*("context" for _ in context), *body_roles)))
+                                (*("context" for _ in context), *body_roles), slots))
     return result
 
 
@@ -242,8 +272,13 @@ def _render_slides(expected, record_count):
         slide.background.fill.fore_color.rgb = RGBColor(241, 245, 249)
         placements = []
 
-        def text_box(text, role, top, height):
-            left, width = (0.65, 18.7) if role in ("title", "context", "group") else (0.95, 18.1)
+        def text_box(text, role, top, height, column="full"):
+            if column == "left":
+                left, width = 0.95, 6.0
+            elif column == "right":
+                left, width = 7.07, 11.98
+            else:
+                left, width = (0.65, 18.7) if role in ("title", "context", "group") else (0.95, 18.1)
             box = tuple(Inches(v) for v in (left, top, width, height))
             if box[0] + box[2] > prs.slide_width or box[1] + box[3] > prs.slide_height:
                 raise ValueError("PPTX geometry overflow")
@@ -266,8 +301,14 @@ def _render_slides(expected, record_count):
             placements.append((shape.name, text, *box))
 
         text_box(page.title, "title", 0.4, 0.78)
-        for i, (line, role) in enumerate(zip(page.lines, page.roles, strict=True)):
-            text_box(line, role, 1.4 + i * 0.565, 0.54)
+        for line, role, (i, column) in zip(page.lines, page.roles, page.positions, strict=True):
+            text_box(line, role, 1.4 + i * 0.565, 0.54, column)
+        # Boxes sharing a row must be horizontally disjoint, not merely
+        # ordered vertically. Check every rectangle before saving.
+        for n, (_, _, x, y, w, h) in enumerate(placements):
+            for _, _, x2, y2, w2, h2 in placements[n + 1:]:
+                if x < x2+w2 and x2 < x+w and y < y2+h2 and y2 < y+h:
+                    raise ValueError("PPTX geometry overlap")
         geometry.append(tuple(placements))
     buffer = BytesIO()
     prs.save(buffer)

@@ -102,7 +102,8 @@ def test_four_format_layouts():
     assert x[1].rows[2][6] == 0 and type(x[1].rows[2][6]) is int
     assert x[1].rows[4][6] is False
     from dd_viewer.backend.services.common.document_pptx import LINES_PER_SLIDE
-    assert all(len(s.lines) <= LINES_PER_SLIDE for s in slides)
+    assert all(all(i < LINES_PER_SLIDE for i, _ in s.positions) for s in slides)
+    assert len(slides) == 1
     assert all("합성 모드" in "".join(s.lines) for s in slides)
     assert all(s.roles[-1] == "value" for s in slides)
     assert [line for s in slides for line, role in zip(s.lines, s.roles) if role == "label"] == [
