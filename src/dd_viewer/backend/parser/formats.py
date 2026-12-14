@@ -9,7 +9,7 @@ from dd_viewer.shared.models.parsed import Token, Field, Node, JsonObject, Parse
 from dd_viewer.shared.models.inventory import FileKind
 from dd_viewer.shared.models.identity import Fingerprint
 
-PARSER_VERSION = "6"
+PARSER_VERSION = "7"
 MAX_BYTES = 8 * 1024 * 1024
 MAX_TOKENS = 250_000
 MAX_DEPTH = 64
@@ -49,6 +49,11 @@ def parse_darkest(text, *, effect_name_boundary=False):
     for number, line in enumerate(text.splitlines(), 1):
         pos = len(line) - len(line.lstrip())
         if pos == len(line) or line[pos:].startswith("//"):
+            continue
+        # Observed effect files contain standalone visual separator lines.
+        # Accept only a whole line of dashes (optionally one leading slash),
+        # never malformed records or mixed content.
+        if effect_name_boundary and re.fullmatch(r"/?-{3,}\s*", line[pos:]):
             continue
         header = _HEADER.match(line, pos)
         if not header or (header.end() < len(line) and not line[header.end()].isspace()):
