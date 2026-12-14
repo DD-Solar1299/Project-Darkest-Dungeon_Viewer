@@ -6,6 +6,8 @@ on:
       - 'src/**'
       - 'backend/**'
       - 'tests/**'
+      - 'scripts/**'
+      - 'packaging-windows.lock'
       - 'pyproject.toml'
       - 'requirements*.txt'
       - 'requirements-windows.lock'
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   windows-test-build:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       QT_QPA_PLATFORM: offscreen
     steps:
@@ -47,6 +49,60 @@ jobs:
       - name: Verify installed Python wheel
         run: python scripts/verify_installed_wheel.py dist
 
+      - name: Build and smoke Windows GUI review executable
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.ref == 'fix/fa08-release-feedback-20261214' || github.event.pull_request.head.ref == 'integration/v1-alpha-ci-20261214'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $wheels = @(Get-ChildItem dist -Filter 'dd_viewer-*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected exactly one verified wheel' }
+          $root = Join-Path $env:RUNNER_TEMP 'dd-alpha-gui'
+          if (Test-Path $root) { throw 'Expected a fresh GUI build directory' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          python -m venv (Join-Path $root 'venv')
+          if ($LASTEXITCODE -ne 0) { throw 'Build venv creation failed' }
+          $buildPython = Join-Path $root 'venv/Scripts/python.exe'
+          & $buildPython -I -m pip install -r requirements-windows.lock -r packaging-windows.lock
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned build dependency installation failed' }
+          & $buildPython -I -m pip install --no-deps $wheels[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw 'Verified wheel installation failed' }
+          & $buildPython -I -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'Build dependency check failed' }
+          & $buildPython -I scripts/build_windows_gui.py --output (Join-Path $root 'build')
+          if ($LASTEXITCODE -ne 0) { throw 'GUI executable build failed' }
+          $package = Join-Path $root 'build/dist/DD Viewer'
+          $exe = Join-Path $package 'DD Viewer.exe'
+          if (!(Test-Path $exe -PathType Leaf) -or !(Test-Path (Join-Path $package '_internal') -PathType Container)) {
+            throw 'Incomplete GUI folder distribution'
+          }
+          $savedLocalAppData = $env:LOCALAPPDATA
+          try {
+            $env:LOCALAPPDATA = Join-Path $root 'isolated-appdata'
+            New-Item -ItemType Directory -Path $env:LOCALAPPDATA | Out-Null
+            $process = Start-Process -FilePath $exe -ArgumentList '--smoke' -WorkingDirectory $package -PassThru
+            try {
+              if (!$process.WaitForExit(120000)) {
+                $process.Kill()
+                throw 'GUI smoke timed out'
+              }
+              if ($process.ExitCode -ne 0) { throw "GUI smoke exit $($process.ExitCode)" }
+            } finally {
+              $process.Dispose()
+            }
+            $log = Join-Path $env:LOCALAPPDATA 'DDViewer/logs/dd-viewer.log'
+            if (!(Test-Path $log -PathType Leaf)) { throw 'GUI lifecycle log missing' }
+            if (!(Select-String -Path $log -SimpleMatch 'Application starting' -Quiet) -or
+                !(Select-String -Path $log -SimpleMatch 'Application stopped' -Quiet)) {
+              throw 'GUI lifecycle markers missing'
+            }
+          } finally {
+            $env:LOCALAPPDATA = $savedLocalAppData
+          }
+          $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash.ToLowerInvariant()
+          $count = @(Get-ChildItem $package -Recurse -File).Count
+          Write-Host "Windows GUI offscreen smoke PASS; executable SHA256=$hash; package files=$count"
+          Write-Host 'Review build only; no release artifact upload, signing or product acceptance.'
+ 
       - name: Prepare isolated FA-08 reviewer package
         if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'integration/v1-alpha-verify-20261211'
         env:
