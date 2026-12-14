@@ -155,10 +155,36 @@ def test_release_context_classification(path, kind):
     assert classify(path)[0] is kind
 
 
-def test_release_directory_change_still_rejects_publication(tmp_path, monkeypatch):
+def test_directory_size_only_change_with_stable_membership(tmp_path, monkeypatch):
     import dd_viewer.backend.discovery.scanner as scanner
     s = scope(tmp_path / "root")
     fixture(s)
+    original = scanner.signature
+    calls = 0
+    def varying_size(st):
+        nonlocal calls
+        import stat
+        value = original(st)
+        if stat.S_ISDIR(st.st_mode):
+            calls += 1
+            return value[:2] + (value[2] + calls,) + value[3:]
+        return value
+    monkeypatch.setattr(scanner, "signature", varying_size)
+    assert scan(s, generation=0).complete
+
+
+@pytest.mark.parametrize("freeze_directory_mtime", [False, True])
+def test_release_directory_change_still_rejects_publication(tmp_path, monkeypatch, freeze_directory_mtime):
+    import dd_viewer.backend.discovery.scanner as scanner
+    s = scope(tmp_path / "root")
+    fixture(s)
+    if freeze_directory_mtime:
+        import stat
+        original_signature = scanner.signature
+        def fixed_mtime(st):
+            value = original_signature(st)
+            return value[:3] + (0,) if stat.S_ISDIR(st.st_mode) else value
+        monkeypatch.setattr(scanner, "signature", fixed_mtime)
     store, service = setup_index(s)
     revision = store.revision
     original_digest = scanner.digest_checked
@@ -548,6 +574,34 @@ def test_r01_index_last_good_and_stale_on_attached_field(tmp_path):
         assert path.read_bytes()==before
     finally:
         store.close()
+
+
+@pytest.mark.parametrize("separator", [b"---", b"/-----", b"  ----------  "])
+def test_effect_separator_preserves_raw(tmp_path, separator):
+    s=scope(tmp_path / "root")
+    raw=separator+b'\neffect: .name "one"\n'
+    parsed=parse_bytes(ref(s,"effects/test.effects.darkest",raw),FileKind.EFFECT,raw)
+    assert parsed.status is ParseStatus.OK and parsed.raw==raw
+    assert len(parsed.nodes)==1 and parsed.nodes[0].line==2
+    assert normalize(parsed).complete
+
+
+@pytest.mark.parametrize("separator", [b"-- bad", b"/---- data", b"---- effect:"])
+def test_effect_mixed_separator_stays_blocked(tmp_path, separator):
+    s=scope(tmp_path / "root")
+    parsed=parse_bytes(ref(s,"effects/test.effects.darkest",separator),FileKind.EFFECT,separator)
+    assert parsed.status is ParseStatus.ERROR and parsed.raw==separator
+
+
+def test_buff_duplicate_diagnostics_preserve_all_conflicts_and_block(tmp_path):
+    s=scope(tmp_path / "root")
+    raw=b'{"buffs":[{"id":"a","value":1},{"id":"a","value":2},{"id":"b"},{"id":"b"}]}'
+    parsed=parse_bytes(ref(s,"shared/example.buffs.json",raw),FileKind.BUFF,raw)
+    result=normalize(parsed)
+    assert not result.complete and not result.candidates and parsed.raw==raw
+    assert len(result.diagnostics)==2
+    assert "buffs[0].id and buffs[1].id" in result.diagnostics[0]
+    assert "buffs[2].id and buffs[3].id" in result.diagnostics[1]
 
 
 def test_release_effect_observed_closed_quote_boundary(tmp_path):

@@ -173,17 +173,27 @@ def scan(scope: SourceScope, *, generation: int, previous=(), mode=ScanMode.FULL
             try:
                 folder = checked_path(root, directory=True) if not relative else under(root, relative, directory=True)
                 after = signature(folder.lstat())
-                if after != before:
+                # Directory allocation size is not content length on Windows.
+                # Always re-enumerate the same directory and verify identity and
+                # mtime around enumeration; membership changes remain fatal.
+                current_names = None
+                if before[:2] == after[:2]:
+                    with os.scandir(folder) as children:
+                        current_names = {c.name for c in children}
+                    final = signature(folder.lstat())
+                else:
+                    final = after
+                stable = (before[:2] == after[:2] == final[:2]
+                    and before[3] == after[3] == final[3]
+                    and current_names == set(names))
+                if not stable:
                     diagnostics.append("directory changed:" + relative)
                     fields = ",".join(label for label, a, b in zip(
-                        ("device", "inode", "size", "mtime_ns"), before, after) if a != b)
+                        ("device", "inode", "size", "mtime_ns"), before, final) if a != b)
                     detail = "directory change detail:" + relative + " fields=" + fields
-                    # Only inspect membership on an observed change, and never
-                    # enumerate a replacement directory. A metadata-only change
-                    # remains a failure; no exception to complete-scan policy.
-                    if before[:2] == after[:2]:
-                        with os.scandir(folder) as children:
-                            current_names = {c.name for c in children}
+                    # Reuse the observed membership; never enumerate again
+                    # after detecting that the directory was replaced.
+                    if current_names is not None:
                         previous_names = set(names)
                         detail += f" added={len(current_names - previous_names)} removed={len(previous_names - current_names)}"
                     diagnostics.append(detail)
