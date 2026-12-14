@@ -131,10 +131,23 @@ class BackupVault:
             raise ValueError("unresolved backup vault write")
         return self._read_file(self.path)
 
+    def _checkpoint(self, point):
+        """Synthetic fault injection only."""
+        pass
+
     def _write(self, path, rows):
         raw = _encode(rows)
         with path.open("xb") as stream:
-            if stream.write(raw) != len(raw):
+            if path.suffix == ".tmp":
+                self._checkpoint("backup:empty")
+                split = max(1,len(raw)//2)
+                if stream.write(raw[:split]) != split:
+                    raise OSError("short backup write")
+                stream.flush()
+                self._checkpoint("backup:partial")
+                if stream.write(raw[split:]) != len(raw)-split:
+                    raise OSError("short backup write")
+            elif stream.write(raw) != len(raw):
                 raise OSError("short backup write")
             stream.flush()
             os.fsync(stream.fileno())
@@ -149,9 +162,11 @@ class BackupVault:
             raise ValueError("backup record limit")
         temp = self.root / f"backup-{uuid4()}.tmp"
         self._write(temp, rows)
-        if self.verify(temp) != prior:
+        self._checkpoint("backup:staged")
+        if self.verify(temp) != prior or self._read_file(temp) != rows:
             raise ValueError("backup vault changed")
         os.replace(temp, self.path)
+        self._checkpoint("backup:published")
         if self.verify() != rows:
             raise ValueError("backup publication mismatch")
 

@@ -102,3 +102,28 @@ def test_unattributed_empty_catalog_not_reported_as_append():
         (coord._disk._root / "unknown.txt").write_bytes(b"unknown")
         with pytest.raises(ValueError, match="unattributed"):
             coord.verify_retention()
+
+
+def test_empty_catalog_preserves_unpublished_metadata_without_inventing_transaction():
+    with NativeFixtureCoordinator() as coord:
+        j,s=prepared()
+        def fail(point):
+            if point=="preparing:empty":
+                raise OSError("empty metadata stage")
+        with pytest.raises(OSError,match="empty metadata"):
+            coord.publish_fixture(j,s,checkpoint=fail)
+        evidence=coord.inspect_metadata_recovery_fixture(j.plan.transaction_id)
+        coord.preserve_metadata_recovery_fixture(evidence,confirm=lambda _:True)
+        assert not coord._disk._path("journal",j.plan.transaction_id).exists()
+        assert not coord._disk._path("current").exists()
+        assert not coord._disk._path("receipt",j.plan.transaction_id).exists()
+        assert coord.verify_retention()=="APPENDED"
+        assert coord.checkpoint_retention()["artifact_count"]==1
+        assert coord.verify_retention()=="CURRENT"
+        unknown=coord._disk._root / "unknown.txt"
+        unknown.write_bytes(b"unknown")
+        with pytest.raises(ValueError,match="unattributed"):
+            coord.verify_retention()
+        with pytest.raises(ValueError,match="unattributed"):
+            coord.checkpoint_retention()
+        assert unknown.read_bytes()==b"unknown"

@@ -179,3 +179,67 @@ def test_unpublished_temporary_record_blocks_retry():
         j2, snap2 = prepared()
         with pytest.raises(ValueError, match="unresolved temporary"):
             disk.publish_fixture(j2, snap2)
+
+
+@pytest.mark.parametrize("label,point,has_prior",[
+    ("preparing","empty",False),("preparing","partial",True),
+    ("stage","partial",True),("prepared","partial",True),
+    ("promoted","partial",True),("pointer","partial",True),
+    ("committed","partial",True),("index_pending","partial",True),
+    ("receipt","partial",True)])
+def test_torn_metadata_preserve_then_exact_reconcile(label,point,has_prior):
+    with IsolatedDiskStaging() as disk:
+        prior = None
+        if has_prior:
+            j0,s0 = prepared()
+            prior = disk.publish_fixture(j0,s0)
+        j,s = prepared(prior.committed if prior else None,b"new")
+        def fail(p):
+            if p==label+":"+point:
+                raise OSError("torn metadata")
+        with pytest.raises(OSError,match="torn metadata"):
+            disk.publish_fixture(j,s,checkpoint=fail)
+        stage = next(disk._root.glob("write-*.tmp"))
+        assert (stage.stat().st_size==0)==(point=="empty")
+        with IsolatedDiskStaging._attach_fixture(disk._fixture_locator()) as again:
+            evidence = again.inspect_metadata_recovery_fixture(j.plan.transaction_id)
+            with pytest.raises(PermissionError):
+                again.preserve_metadata_recovery_fixture(evidence,confirm=lambda _:False)
+            def mutate(_):
+                stage.write_bytes(b"changed")
+                return True
+            with pytest.raises(ValueError,match="changed"):
+                again.preserve_metadata_recovery_fixture(evidence,confirm=mutate)
+            evidence = again.inspect_metadata_recovery_fixture(j.plan.transaction_id)
+            again.preserve_metadata_recovery_fixture(evidence,confirm=lambda _:True)
+            assert not stage.exists()
+            if label=="preparing":
+                assert not again._path("journal",j.plan.transaction_id).exists()
+                assert not again._path("receipt",j.plan.transaction_id).exists()
+                current = prior.committed if prior else None
+            else:
+                receipt = again.reconcile_fixture(j.plan.transaction_id,confirm=lambda _:True)
+                assert receipt.saved==(label in ("committed","index_pending","receipt"))
+                current = receipt.committed if receipt.saved else prior.committed
+            j2,s2 = prepared(current)
+            assert again.publish_fixture(j2,s2).saved
+            abandoned = next(again._root.glob("abandoned-write-*"))
+            abandoned.write_bytes(b"corrupt")
+            with pytest.raises(ValueError,match="abandoned"):
+                again.retained_receipt_fixture(j2.plan.transaction_id)
+
+
+def test_metadata_recovery_does_not_ignore_unrelated_published_damage():
+    with IsolatedDiskStaging() as disk:
+        j,s = prepared()
+        prior = disk.publish_fixture(j,s)
+        nxt,data = prepared(prior.committed)
+        def fail(p):
+            if p=="preparing:partial":
+                raise OSError("torn metadata")
+        with pytest.raises(OSError):
+            disk.publish_fixture(nxt,data,checkpoint=fail)
+        disk._path("receipt",j.plan.transaction_id).write_bytes(b"bad")
+        with pytest.raises(ValueError):
+            disk.inspect_metadata_recovery_fixture(nxt.plan.transaction_id)
+        assert tuple(disk._root.glob("write-*.tmp"))

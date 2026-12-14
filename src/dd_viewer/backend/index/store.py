@@ -918,6 +918,69 @@ class IndexStore:
         return FileSnapshot(entry, parsed, row["source_revision"], self.revision, bool(state["stale"]))
 
 
+    def audit_record_localization(self, origin, *, languages, expected_index_revision,
+                                  explicit_key=None, hero=None, limit=100):
+        """I06 exact source/key/language observations; not a public service.
+
+        Bound returned occurrences, not scan cost. Full counts describe only
+        observed entries; unsupported files make negative/unique results unknown.
+        """
+        from dd_viewer.backend.localization.key_lookup import (
+            RecordKeyAudit, LanguageKeyObservation, key_candidate,
+            requested_languages, observed_status,
+        )
+        require_revision(expected_index_revision, "expected_index_revision")
+        if expected_index_revision != self.revision:
+            raise StaleCursor("localization index revision changed")
+        if not isinstance(origin, RecordRef) or origin.record_revision is None:
+            raise ValueError("exact origin required")
+        languages = requested_languages(languages)
+        if type(limit) is not int or not 1 <= limit <= 100:
+            raise ValueError("occurrence limit must be 1..100")
+        state, record = self.exact_record_state(origin)
+        def unavailable(status, key=None, association="UNVERIFIED"):
+            return RecordKeyAudit(origin, self.revision, key, association, False,
+                tuple(LanguageKeyObservation(lang, status, None, None, None, None) for lang in languages))
+        if state != "EXACT" or record.metadata["stale"]:
+            return unavailable("STALE" if state == "STALE_REVISION" or state == "EXACT" else "UNKNOWN")
+        hero_record = None
+        if hero is not None:
+            if not isinstance(hero, RecordRef) or hero.record_revision is None or hero.source_id != origin.source_id:
+                raise ValueError("exact same-source hero required")
+            hero_state, hero_record = self.exact_record_state(hero)
+            if hero_state != "EXACT" or hero_record.metadata["stale"]:
+                return unavailable("STALE")
+        key, association = key_candidate(record, hero=hero_record, explicit_key=explicit_key)
+        if key is None:
+            return unavailable("UNSUPPORTED", association=association)
+        sid = str(origin.source_id)
+        # Inventory coverage uses committed metadata only, not source paths or raw BLOBs.
+        expected = {e.ref.path for e in self.list_inventory(origin.source_id) if e.kind is FileKind.LOCALIZATION}
+        reports = {row["path"]: row["status"] for row in self._db.execute(
+            "SELECT path,status FROM localization_files WHERE source_id=?", (sid,))}
+        complete = expected == reports.keys() and all(v == LocalizationStatus.OK.value for v in reports.values())
+        results = []
+        for lang in languages:
+            observed = self._db.execute(
+                "SELECT 1 FROM localization_entries WHERE source_id=? AND language=? LIMIT 1", (sid, lang)).fetchone() is not None
+            rows = self._db.execute(
+                "SELECT e.language_raw,e.language,e.entry_key,e.occurrence,e.text,e.span,"
+                "f.source_id,f.path,f.source_type,f.fingerprint,f.entry_payload "
+                "FROM localization_entries e JOIN files f USING(source_id,path) "
+                "WHERE e.source_id=? AND e.language=? AND e.entry_key=? "
+                "ORDER BY e.path,e.occurrence LIMIT ?", (sid, lang, key, limit)).fetchall()
+            # Counts are exact for indexed observations, even when samples are truncated.
+            count, files = self._db.execute(
+                "SELECT count(*),count(DISTINCT path) FROM localization_entries "
+                "WHERE source_id=? AND language=? AND entry_key=?", (sid, lang, key)).fetchone()
+            empty = sum(not row[0].strip() for row in self._db.execute(
+                "SELECT text FROM localization_entries WHERE source_id=? AND language=? AND entry_key=?", (sid, lang, key)))
+            entries = tuple(LocalizationEntry(self._file_entry(row).ref,row["language_raw"],row["language"],
+                row["entry_key"],row["occurrence"],row["text"],row["span"],Fingerprint(row["fingerprint"])) for row in rows)
+            status = observed_status(count=count, files=files, empty=empty, complete=complete, language_observed=observed)
+            results.append(LanguageKeyObservation(lang,status,count,empty,files,observed,entries,count>limit))
+        return RecordKeyAudit(origin,self.revision,key,association,complete,tuple(results))
+
     def localization_snapshot(self, source_id):
         """Read exact committed localization revision, not a fresh filesystem lookup."""
         sid = str(source_id)
@@ -958,6 +1021,68 @@ class IndexStore:
                         return LocalizationSearch(tuple(found[:limit]), snapshot.index_revision, snapshot.coverage_complete, True)
         return LocalizationSearch(tuple(found), snapshot.index_revision, snapshot.coverage_complete, False)
 
+
+    def audit_hero_skill_resources(self, hero, skill, *, slot, expected_index_revision):
+        """Read-only internal exact art/slot/FX metadata candidates, not playback."""
+        import re
+        from dd_viewer.backend.resources.hero_binding import HeroResourceAudit, resource_candidates
+        require_revision(expected_index_revision,"expected_index_revision")
+        if self.revision != expected_index_revision:
+            raise StaleCursor("resource index revision changed")
+        if (not isinstance(hero,RecordRef) or hero.entity_type!="hero_class" or hero.record_revision is None
+                or not isinstance(skill,RecordRef) or skill.entity_type not in ("combat_skill","combat_move_skill","riposte_skill")
+                or skill.record_revision is None or skill.source_id!=hero.source_id
+                or not isinstance(slot,str) or not re.fullmatch(r"[A-Z]",slot)):
+            raise ValueError("exact same-source hero/skill and explicit observed slot name required")
+        def result(status,art_ref=None,candidates=()):
+            return HeroResourceAudit(hero,skill,self.revision,slot,art_ref,status,candidates)
+        hs,h=self.exact_record_state(hero)
+        ss,k=self.exact_record_state(skill)
+        if hs!="EXACT" or ss!="EXACT" or h.metadata["stale"] or k.metadata["stale"]:
+            return result("STALE_OR_UNKNOWN")
+        if h.related_files!=k.related_files or h.parsed_data.get("class_identity")!="DOCUMENTED_PATH_WITH_INDEX":
+            return result("CONTEXT_MISMATCH")
+        info=h.related_files[0]
+        art_path=info.path[:-len(".info.darkest")]+".art.darkest"
+        sid=str(hero.source_id)
+        def entry(path):
+            row=self._db.execute(
+                "SELECT source_id,path,source_type,fingerprint,entry_payload FROM files WHERE source_id=? AND path=?",
+                (sid,path)).fetchone()
+            return self._file_entry(row) if row is not None else None
+        art=entry(art_path)
+        if art is None:
+            return result("ART_NOT_OBSERVED")
+        if art.kind is not FileKind.HERO_ART:
+            return result("ART_UNAVAILABLE",art.ref)
+        snapshot=self.file_snapshot(art.ref)
+        if snapshot is None or snapshot.stale or snapshot.parsed is None or snapshot.parsed.status is not ParseStatus.OK:
+            return result("ART_UNAVAILABLE",art.ref)
+        nodes=[]
+        names=("combat_skill","skill") if skill.entity_type=="combat_skill" else (skill.entity_type,)
+        for node in snapshot.parsed.nodes:
+            if node.name not in names:
+                continue
+            ids=[f for f in node.fields if f.name=="id"]
+            if any(t.value==skill.data_id for f in ids for t in f.values):
+                if len(ids)!=1 or len(ids[0].values)!=1:
+                    return result("AMBIGUOUS_ART",art.ref)
+                nodes.append(node)
+        if len(nodes)!=1:
+            return result("AMBIGUOUS_ART" if nodes else "ART_ID_NOT_OBSERVED",art.ref)
+        count=sum(len(f.values) for f in nodes[0].fields if f.name in ("anim","fx","targfx","targheadfx","targchestfx"))
+        if count>128:
+            return result("LIMIT",art.ref)
+        cache={}
+        def lookup(path):
+            if path not in cache:
+                e=entry(path)
+                observed=self.resource_observation(e.ref) if e is not None and e.kind is FileKind.RESOURCE else None
+                cache[path]=observed[0] if observed is not None and observed[1]==self.revision and not observed[2] else None
+            return cache[path]
+        candidates=resource_candidates(root=info.path.rsplit("/",1)[0],hero_id=hero.data_id,
+            slot=slot,node=nodes[0],lookup=lookup)
+        return result("CANDIDATES_OBSERVED" if candidates else "NO_SUPPORTED_DECLARATION",art.ref,candidates)
 
     def hero_definition_inventory(self,info_ref):
         """Exact sibling art and bounded same-context inventory, not dependency closure."""
