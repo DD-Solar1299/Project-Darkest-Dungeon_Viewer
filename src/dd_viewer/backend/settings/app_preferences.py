@@ -5,6 +5,7 @@ across processes. This adapter grants no Workspace, Export or source write acces
 Search history intentionally remains session-only, as in the existing I11 contract.
 """
 import hashlib
+import logging
 from pathlib import Path
 import sqlite3
 import stat
@@ -92,8 +93,10 @@ class AppPreferencesStorage(SessionPreferencesStorage):
                 result = db.execute('UPDATE collections SET previous=current, current=? WHERE kind=? AND current=?',
                                     (updated, kind, expected))
                 if result.rowcount != 1:
+                    logging.getLogger('dd_viewer').warning('Preference save rejected: stale collection %s',kind)
                     raise ValueError('Settings changed in another window; reload before applying')
         except sqlite3.Error as exc:
+            logging.getLogger('dd_viewer').exception('Preference save failed; previous collection retained')
             raise OSError('Cannot save application settings; previous settings preserved') from exc
 
     def _get(self, kind):

@@ -230,7 +230,9 @@ class PreferencesPanel(QWidget):
     def apply_draft(self):
         result=self.settings.apply(self.patch())
         if result.status is not ResultStatus.OK:
-            self.status.setText(self.shell.ui(result.errors[0].message_key))
+            self.status.setText(self.t('설정을 저장하지 못했습니다. 이전 설정은 유지됩니다. 다른 창을 닫고 설정을 다시 불러오거나, 로그 및 정보에서 로그를 확인해 주세요.',
+                'Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.')
+                if self.shell.app_data_root is not None else self.shell.ui(result.errors[0].message_key))
             return False
         self.shell.install_settings(result.data)
         self.status.setText(self.t('설정을 저장했습니다. 다음 실행에도 적용됩니다.','Settings saved for the next launch.')
