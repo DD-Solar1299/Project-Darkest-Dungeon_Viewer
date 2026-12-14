@@ -40,6 +40,8 @@ class HeroListPanel(QWidget):
         self._requested_conditions=None
         self._shown_conditions=None
         self._selected=None
+        self._cursor_history=[]
+        self._requested_previous=False
         layout=QVBoxLayout(self)
         row=QHBoxLayout()
         self.search=QLineEdit()
@@ -50,15 +52,24 @@ class HeroListPanel(QWidget):
         self.reference=QComboBox()
         self.refresh=QPushButton()
         self.next=QPushButton()
-        for w in (self.search,self.refresh,self.next):row.addWidget(w)
+        self.previous=QPushButton()
+        self.page_size=QComboBox()
+        for count in (12,24,48,96):self.page_size.addItem(str(count),count)
+        self.page_size.setCurrentIndex(1)
+        self.page_size.setAccessibleName('페이지당 카드 수 / Cards per page')
+        self.filter_button=QPushButton()
+        self.filter_button.clicked.connect(lambda:self.filter_box.setVisible(not self.filter_box.isVisible()))
+        for w in (self.search,self.refresh,self.filter_button):row.addWidget(w)
         layout.addLayout(row)
-        filters=QHBoxLayout()
-        for w in (self.source,self.order,self.mode,self.reference):
+        self.filter_box=QWidget()
+        filters=QGridLayout(self.filter_box)
+        self._filter_controls=(self.source,self.order,self.mode,self.reference,self.page_size)
+        for i,w in enumerate(self._filter_controls):
             w.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
             w.setMinimumContentsLength(8)
             w.currentTextChanged.connect(w.setToolTip)
-            filters.addWidget(w,1)
-        layout.addLayout(filters)
+            filters.addWidget(w,i//3,i%3)
+        layout.addWidget(self.filter_box)
         self.note=QLabel()
         self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setWordWrap(True)
@@ -72,8 +83,13 @@ class HeroListPanel(QWidget):
         self.grid.setAlignment(Qt.AlignmentFlag.AlignTop|Qt.AlignmentFlag.AlignLeft)
         self.scroll.setWidget(self.body)
         layout.addWidget(self.scroll)
+        pagination=QHBoxLayout()
+        pagination.addStretch();pagination.addWidget(self.previous);pagination.addWidget(self.next)
+        layout.addLayout(pagination)
         self.refresh.clicked.connect(lambda:self.request(None))
         self.next.clicked.connect(lambda:self.request(self.page.next_cursor if self.page else None))
+        self.previous.clicked.connect(lambda:self.request(self._cursor_history[-1],previous=True) if self._cursor_history else None)
+        self.page_size.currentIndexChanged.connect(self.invalidate)
         self.search.returnPressed.connect(lambda:self.request(None))
         self.search.textChanged.connect(self.invalidate)
         self.source.currentIndexChanged.connect(self.invalidate)
@@ -94,9 +110,10 @@ class HeroListPanel(QWidget):
         if self._shown_language is not None and self._shown_language!=self.game_language():
             self.stale=True
         order_keys={"name":"label.name","data_id":"common.data_id","hp":"label.raw_hp","dmg":"label.raw_mean_dmg","protection":"label.raw_prot","dodge":"label.raw_dodge","crit":"label.raw_crit","spd":"label.spd_unknown","acc":"label.acc_unknown","virtue":"label.virtue_unknown","trinkets":"label.trinkets_unknown","buffs":"label.buffs_unknown","debuffs":"label.debuffs_unknown","dialogues":"label.dialogues_unknown","skins":"label.skins_unknown"}
+        order_keys['source']='hint.select_sources'
         for combo,options in ((self.source,[(self.shell.ui("field.all"),None),*((self.shell.ui({"base_game":"label.base_game","local_mod":"label.local_mods","steam_mod":"label.steam_workshop_mods","user_custom":"label.user_custom_mods"}[s.value]),s) for s in SOURCE_TYPES)]),
                               (self.order,[(self.shell.ui(order_keys[key])+arrow,prefix+key) for key,ko,en in (
-                                  ("name","이름","Name"),("data_id","Data ID","Data ID"),("hp","원문 HP","Raw HP"),
+                                  ("name","이름","Name"),("data_id","Data ID","Data ID"),("source","출처","Source"),("hp","원문 HP","Raw HP"),
                                   ("dmg","원문 DMG 평균","Raw DMG mean"),("protection","원문 PROT","Raw PROT"),
                                   ("dodge","원문 DODGE","Raw DODGE"),("crit","원문 CRIT","Raw CRIT"),
                                   ("spd","SPD (미확인)","SPD (unknown)"),("acc","ACC (미확인)","ACC (unknown)"),
@@ -115,6 +132,8 @@ class HeroListPanel(QWidget):
         self.search.setPlaceholderText(self.shell.ui("hint.search_hero_name_or_id"))
         self.refresh.setText(self.shell.ui("action.load_list"))
         self.next.setText(self.shell.ui("action.next_page"))
+        self.previous.setText(self.t('이전 페이지','Previous page'))
+        self.filter_button.setText(self.t('필터 · 정렬 ▾','Filter · Sort ▾'))
         self.render()
 
     def show_route(self,route):
@@ -134,6 +153,8 @@ class HeroListPanel(QWidget):
         ready=self.active and self.task_id is None and self.bridge.accepting
         self.refresh.setEnabled(ready)
         self.next.setEnabled(ready and not self.stale and self.page is not None and self.page.next_cursor is not None)
+        self.previous.setEnabled(ready and not self.stale and bool(self._cursor_history))
+        self.page_size.setEnabled(ready)
         self.search.setEnabled(ready)
         self.source.setEnabled(ready)
         self.order.setEnabled(ready)
@@ -143,16 +164,20 @@ class HeroListPanel(QWidget):
             if w is not None: w.setEnabled(ready and not self.stale)
 
     def conditions(self):
-        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData())
+        scope=self.shell.read_panel.selected_types if self.shell.read_panel is not None else SOURCE_TYPES
+        return (self.search.text(),self.source.currentData(),self.order.currentData(),self.reference.currentData(),self.page_size.currentData(),scope)
 
-    def request(self,cursor):
+    def request(self,cursor,*,previous=False):
         if not self.active or self.task_id is not None or not self.bridge.accepting:
             return
         source=self.source.currentData()
         types=SOURCE_TYPES if source is None else (SourceType(source),)
+        if self.shell.read_panel is not None:
+            types=tuple(kind for kind in types if kind in self.shell.read_panel.selected_types)
         lang=self.game_language()
         self._requested_language=lang
         self._requested_cursor=cursor
+        self._requested_previous=previous
         self._requested_conditions=self.conditions()
         filters={"reference_language":self.reference.currentData()} if self.reference.currentData() else {}
         snapshot=self.preference_snapshot()
@@ -161,7 +186,7 @@ class HeroListPanel(QWidget):
             filters.update(pins=tuple(p for p in snapshot.pins if p.view=="hero.list" and p.record_ref.entity_type=="hero_class"),
                 preference_revision=snapshot.revision)
         cmd=ReadCommand(ReadOperation.VIEW_LIST,query=Query("hero_list",lang,text=self.search.text(),filters=filters,
-            sort=(self.order.currentData(),),page_request=PageRequest(24,cursor)),source_types=types)
+            sort=(self.order.currentData(),),page_request=PageRequest(self.page_size.currentData(),cursor)),source_types=types)
         try:
             self.task_id=self.bridge.submit(cmd).operation_id
         except (ValueError,TypeError):
@@ -206,6 +231,12 @@ class HeroListPanel(QWidget):
             return
         self.task_id=None
         if result.status in (ResultStatus.OK,ResultStatus.PARTIAL) and isinstance(result.data,Page) and all(isinstance(x,HeroCandidateItem) for x in result.data.items):
+            if self._requested_previous:
+                self._cursor_history.pop()
+            elif self._requested_cursor is not None:
+                self._cursor_history.append(self._shown_cursor)
+            else:
+                self._cursor_history.clear()
             self.page=result.data
             self._page_status=result.status
             self._items=self.page.items

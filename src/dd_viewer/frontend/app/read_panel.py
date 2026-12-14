@@ -151,7 +151,8 @@ class ReadPanel(QWidget):
         self.search_box=QWidget()
         search_layout=QVBoxLayout(self.search_box)
         search_layout.setContentsMargins(0,0,0,0)
-        options=QHBoxLayout()
+        self.search_options=QWidget(self)
+        options=QVBoxLayout(self.search_options)
         self.field=SelectField()
         for value in ("all","data_id","raw"):
             self.field.addItem(value,value)
@@ -164,7 +165,7 @@ class ReadPanel(QWidget):
         self.search_cancel.clicked.connect(self.cancel_task)
         for w in (self.field,self.match,self.search_cancel):
             options.addWidget(w)
-        search_layout.addLayout(options)
+        self.search_options.hide()
         self.search_status=ViewStateLabel(ui=shell.ui)
         self.search_status.setWordWrap(True)
         self.search_status.setTextFormat(Qt.TextFormat.PlainText)
@@ -240,7 +241,9 @@ class ReadPanel(QWidget):
     def translate(self):
         self.render_candidate()
         t=self.t
-        self.session_note.setText(self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
+        self.session_note.setText(self.t('등록 경로는 저장됩니다. 재실행 후 출처를 선택하고 Index를 새로 구축해 주세요. 원본 파일은 읽기 전용입니다.',
+            'Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.')
+            if self.shell.app_data_root is not None else self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
         self.path.setPlaceholderText(self.shell.ui("hint.absolute_path_of_selected_source_folder"))
         self.path.setAccessibleName(self.shell.ui("hint.source_path"))
         self.kind.setAccessibleName(self.shell.ui("hint.source_type"))
@@ -280,7 +283,10 @@ class ReadPanel(QWidget):
         source_page=(route=="settings" and section=="CFG-02") or route=="data" or route in ROUTES
         self.source_box.setVisible(source_page)
         self.loc_box.setVisible(route=="data" or route in ROUTES)
-        self.registration.setVisible(route=="settings")
+        self.registration.setVisible(source_page)
+        if route in ROUTES:
+            self.kind.setCurrentIndex(self.kind.findData(ROUTES[route].value))
+        self.kind.setEnabled(route not in ROUTES)
         self.remove.setVisible(route=="settings")
         self.refresh.setVisible(route!="settings")
         self.settings_link.setVisible(route!="settings")
@@ -340,7 +346,8 @@ class ReadPanel(QWidget):
         candidate=self.candidate
         if candidate is None or self.bridge.busy:
             return
-        if not self.confirm(self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")):
+        message=self.t('이 경로를 등록하고 읽기 전용으로 스캔할까요?','Register this path and scan it read-only?') if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
+        if not self.confirm(message):
             return
         self.candidate=None
         self.submit(ReadCommand(ReadOperation.REGISTER,token=candidate.token,confirmed=True))
@@ -366,16 +373,34 @@ class ReadPanel(QWidget):
             self.submit(ReadCommand(ReadOperation.REMOVE,source_id=row.ref.source_id,source_revision=row.ref.source_revision,confirmed=True))
 
     def choose_scope(self):
-        dialog=MultiSelectDialog(self,title=self.shell.ui("label.select_search_sources"),
-            options=tuple((kind,self.label_type(kind)) for kind in SOURCE_TYPES),selected=self.selected_types,
-            labels={"all":self.shell.ui("label.select_all"),"clear":self.shell.ui("label.clear_all"),
-                "apply":self.shell.ui("common.apply"),"cancel":self.shell.ui("common.cancel")})
-        selected=dialog.choose()
-        if selected is not None and selected!=self.selected_types:
-            self.selected_types=selected
-            self.invalidate_loc()
-            self.render_sources()
-            self.search_changed()
+        from PySide6.QtWidgets import QMenu,QWidgetAction
+        menu=QMenu(self)
+        box=QWidget(menu)
+        layout=QVBoxLayout(box)
+        checks=[]
+        for kind in SOURCE_TYPES:
+            check=QCheckBox(self.label_type(kind))
+            check.setChecked(kind in self.selected_types)
+            layout.addWidget(check)
+            checks.append((kind,check))
+        row=QHBoxLayout()
+        apply=QPushButton(self.shell.ui('common.apply'))
+        cancel=QPushButton(self.shell.ui('common.cancel'))
+        row.addWidget(apply);row.addWidget(cancel);layout.addLayout(row)
+        def commit():
+            selected=tuple(kind for kind,check in checks if check.isChecked())
+            if selected!=self.selected_types:
+                self.selected_types=selected
+                self.invalidate_loc();self.render_sources();self.search_changed()
+                if self.shell.hero_list_panel is not None:self.shell.hero_list_panel.invalidate()
+            menu.close()
+        apply.clicked.connect(commit)
+        cancel.clicked.connect(menu.close)
+        action=QWidgetAction(menu);action.setDefaultWidget(box);menu.addAction(action)
+        anchor=self.shell.scope_button
+        # QMenu clamps to available screen geometry, including a bottom-edge anchor.
+        menu.exec(anchor.mapToGlobal(anchor.rect().topLeft()))
+        menu.deleteLater()
 
     def render_sources(self):
         rows=[]
@@ -391,6 +416,8 @@ class ReadPanel(QWidget):
             registered=count_text(len(self.rows) if self.rows_observed else None)
             selected_text=count_text(selected if self.rows_observed else None)
             self.shell.labels[1].setText(self.shell.ui("label.sources_value_value").format(selected_text=selected_text,registered=registered))
+            if hasattr(self.shell,'scope_button'):
+                self.shell.scope_button.setText(self.shell.labels[1].text()+' ▾')
             self.shell.update_home_sources()
 
     def update_buttons(self):
@@ -666,7 +693,7 @@ class ReadPanel(QWidget):
                 elif result.status is ResultStatus.CANCELLED:
                     self.viewer_preview.fail('viewer.cancelled',result=result)
         elif isinstance(data,CandidateView):
-            if self.route=="settings" and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
+            if self.registration.isVisible() and self.path.text()==command.path and SourceType(self.kind.currentData())==data.source_type:
                 self.candidate=data
                 self.render_candidate()
             else:

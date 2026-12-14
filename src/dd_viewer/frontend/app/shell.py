@@ -80,28 +80,18 @@ class GroupWidget(QFrame):
             children.addWidget(button)
             self.items.append((route,button))
         layout.addWidget(self.sub)
-        self.enter_timer=QTimer(self)
-        self.enter_timer.setSingleShot(True)
-        self.enter_timer.timeout.connect(lambda: shell.hover_enter(group.group_id))
-        self.leave_timer=QTimer(self)
-        self.leave_timer.setSingleShot(True)
-        self.leave_timer.timeout.connect(lambda: shell.hover_leave(group.group_id))
 
     def enterEvent(self,event):
-        self.leave_timer.stop()
-        if self.group.routes and not self.shell.state.collapsed:
-            self.enter_timer.start(200)
         super().enterEvent(event)
 
     def leaveEvent(self,event):
-        self.enter_timer.stop()
-        self.leave_timer.start(150)
         super().leaveEvent(event)
 
     def update_view(self):
         state=self.shell.state
         name=self.shell.route_label(self.group)
-        self.button.setText("" if state.collapsed else name)
+        marker = ("▾ " if state.expanded(self.group.group_id) else "▸ ") if self.group.routes else ""
+        self.button.setText("" if state.collapsed else marker+name)
         self.button.setAccessibleName(name)
         self.button.setToolTip(name)
         self.button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly if state.collapsed else Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
@@ -111,16 +101,20 @@ class GroupWidget(QFrame):
             button.setText(label)
             button.setAccessibleName(label)
             # Deferred routes remain visible but cannot open V2 screens.
-            button.setEnabled(route.support is not RouteSupport.DEFERRED)
+            button.setEnabled(route.support is RouteSupport.READY)
+            button.setProperty('activeRoute',state.active_route==route.route_id)
+            button.style().unpolish(button)
+            button.style().polish(button)
             button.setToolTip(label if route.support is RouteSupport.READY else self.shell.reason(route.support))
 
 
 class AppShell(QMainWindow):
-    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None):
+    def __init__(self,navigation,version,bridge=None,*,favorites=None,settings_service=None,app_data_root=None):
         super().__init__()
         self.state=NavigationState(navigation)
         self.favorites=favorites
         self.settings_service=settings_service
+        self.app_data_root=app_data_root
         self.preference_panel=None
         self.diagnostic_panel=None
         self.applied_settings=settings_service.get().data if settings_service is not None else None
@@ -140,11 +134,14 @@ class AppShell(QMainWindow):
         top=QHBoxLayout(self.toolbar)
         top.setContentsMargins(8,4,8,4)
         self.logo=self._button("DD Viewer",lambda:self.open_route("home"))
-        self.current=plain_label(wrap=False)
-        self.current.setMaximumWidth(135)
+        self.current=self._button('',self.show_location_menu)
+        self.current.setFixedWidth(190)
         self.search=CommittedSearchInput()
         self.search.setEnabled(bridge is not None)
         self.search.setMaxLength(256)
+        self.search.setClearButtonEnabled(True)
+        self.search_button=self._button('⌕',lambda:self.read_panel.enter_search() if self.read_panel else None)
+        self.search_options_button=self._button('⌨',self.show_search_options)
         self.lang=SelectField()
         for value,name in UI_LANGUAGE_OPTIONS:
             self.lang.addItem(name,value)
@@ -157,6 +154,8 @@ class AppShell(QMainWindow):
         for widget in (self.logo,self.current):
             top.addWidget(widget)
         top.addWidget(self.search,1)
+        top.addWidget(self.search_button)
+        top.addWidget(self.search_options_button)
         if self.settings_service is not None:
             self.history_button=self._button('▾',self.show_history)
             top.addWidget(self.history_button)
@@ -266,7 +265,8 @@ class AppShell(QMainWindow):
         for i,label in enumerate(self.labels):
             status.addWidget(label)
             if i==1 and self.read_panel is not None:
-                self.scope_button=self._button('▾',self.read_panel.choose_scope)
+                self.scope_button=self._button('',self.read_panel.choose_scope)
+                label.hide()
                 status.addWidget(self.scope_button)
         if self.diagnostic_panel is not None:
             self.task_button=self._button('',lambda:self.open_diagnostics(3))
@@ -285,6 +285,26 @@ class AppShell(QMainWindow):
 
     def _button(self,text,slot):
         return IntentToolButton(text,slot)
+
+    def show_location_menu(self):
+        route=self.state.service.route(self.state.active_route)
+        group=next((g for g in self.state.service.groups() if route and g.group_id==route.group_id),None)
+        if group is not None:
+            menu=self.build_group_menu(group)
+            menu.exec(self.current.mapToGlobal(self.current.rect().bottomLeft()))
+            menu.deleteLater()
+
+    def show_search_options(self):
+        if self.read_panel is None:return
+        from PySide6.QtWidgets import QMenu,QWidgetAction
+        menu=QMenu(self)
+        action=QWidgetAction(menu)
+        action.setDefaultWidget(self.read_panel.search_options)
+        menu.addAction(action)
+        menu.exec(self.search_options_button.mapToGlobal(self.search_options_button.rect().bottomLeft()))
+        self.read_panel.search_options.setParent(self.read_panel)
+        self.read_panel.search_options.hide()
+        menu.deleteLater()
 
     def route_label(self,route):
         return ui_text(self.language,'menu.'+(getattr(route,'route_id',None) or route.group_id))
@@ -398,6 +418,10 @@ class AppShell(QMainWindow):
         self.current.setToolTip(self.current.text())
         self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
         self.search.setAccessibleName(self.ui("hint.global_search"))
+        self.search_button.setToolTip(self.tr_pair('검색 실행','Search'))
+        self.search_button.setAccessibleName(self.search_button.toolTip())
+        self.search_options_button.setToolTip(self.tr_pair('검색 상세 설정','Search options'))
+        self.search_options_button.setAccessibleName(self.search_options_button.toolTip())
         for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))
         self.lang.setAccessibleName(self.ui("language.program_language"))
@@ -421,6 +445,7 @@ class AppShell(QMainWindow):
         if self.read_panel is not None:
             self.scope_button.setToolTip(self.ui("hint.select_sources"))
             self.scope_button.setAccessibleName(self.ui("hint.select_sources"))
+            self.scope_button.setText(self.ui('hint.select_sources')+' ▾')
             self.read_panel.translate()
             self.read_panel.show_route(self.state.active_route)
         if self.workspace_page is not None:
@@ -514,13 +539,9 @@ class AppShell(QMainWindow):
         if not group.routes:
             self.open_route(group.group_id)
         elif self.state.collapsed:
-            widget=next((item for item in self.groups if item.group.group_id==group.group_id),None)
-            if widget is not None:
-                menu=self.build_group_menu(group)
-                try:
-                    menu.exec(widget.button.mapToGlobal(widget.button.rect().topRight()))
-                finally:
-                    menu.deleteLater()
+            route=next((r for r in group.routes if r.support is RouteSupport.READY),None)
+            if route is not None:self.open_route(route.route_id)
+            else:self.notice.setText(self.reason(self.state.service.route(group.group_id).support))
         else:
             self.state.toggle_group(group.group_id)
             self.update_sidebar()
@@ -528,21 +549,21 @@ class AppShell(QMainWindow):
     def build_group_menu(self,group):
         """Expose existing V1 routes in collapsed mode without bypassing resolution."""
         menu=QMenu(self)
+        menu.setToolTipsVisible(True)
         menu.setTitle(self.route_label(group))
         for route in group.routes:
             action=menu.addAction(self.route_label(route))
             action.setData(route.route_id)
-            action.setEnabled(route.support is not RouteSupport.DEFERRED)
+            action.setEnabled(route.support is RouteSupport.READY)
+            if route.support is not RouteSupport.READY:action.setToolTip(self.reason(route.support))
             action.triggered.connect(lambda checked=False,key=route.route_id:self.open_route(key))
         return menu
 
     def hover_enter(self,key):
-        self.state.enter(key)
-        self.update_sidebar()
+        pass  # FA-08: navigation expands on explicit clicks only.
 
     def hover_leave(self,key):
-        self.state.leave(key)
-        self.update_sidebar()
+        pass
 
     def open_hero_record(self,ref,index_revision):
         resolution=self.state.service.resolve_record(ref,"hero.viewer")

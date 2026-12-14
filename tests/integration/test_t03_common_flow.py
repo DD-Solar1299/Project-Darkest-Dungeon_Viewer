@@ -26,6 +26,7 @@ def wait_for(predicate,timeout=8):
         if predicate():
             return
         QTest.qWait(10)
+        time.sleep(.001)  # QTest waits alone can starve Python worker threads on Windows.
     assert predicate(),"Qt result timeout"
 
 
