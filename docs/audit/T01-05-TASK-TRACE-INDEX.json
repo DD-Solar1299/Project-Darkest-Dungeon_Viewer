@@ -2761,7 +2761,7 @@
       "status": "LINKED",
       "source_line": 44,
       "original_doc_refs": "[원문1](https://app.notion.com/p/41cc68f5db4c81c9a3cacb5a56eca69a)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 126,
       "primary": "I13",
@@ -2775,7 +2775,76 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "41cc68f5db4c81c9a3cacb5a56eca69a",
+            "title": "SDD-VIEW-001 — 공통 Viewer 검색·목록·상세 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| COM-X10 | UI/MCP 동일 서비스 및 권한 | MCP 기본 OFF, 조회와 변경 승인 분리, revision 충돌 거부 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/search.py",
+              "line": 14,
+              "symbol": "search"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/viewer.py",
+              "line": 654,
+              "symbol": "get_data"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 66,
+              "symbol": "_check_request"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/contracts/read_session.py",
+              "line": 1,
+              "symbol": "local UI contract"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_viewer_service.py",
+              "line": 72,
+              "symbol": "test_scope_revision_missing_and_stale_snapshot"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 53,
+              "symbol": "test_caller_cannot_self_authorize"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_preferences.py",
+              "line": 61,
+              "symbol": "test_setting_preview_validation_apply_stale_and_reset"
+            }
+          ],
+          "remaining": "Common local services and scoped revision/authorization guards only. MCP adapter, OFF rejection through transport and UI/MCP parity unverified.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "COM-X11",
@@ -3707,7 +3776,7 @@
       "status": "LINKED",
       "source_line": 62,
       "original_doc_refs": "[원문1](https://app.notion.com/p/418c68f5db4c811cae07d792f293d8c2)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 144,
       "primary": "A17",
@@ -3722,7 +3791,70 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "418c68f5db4c811cae07d792f293d8c2",
+            "title": "REQ-EDIT-001 — Workspace·Import·Export 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| EXPORT-001 | Workspace 변경 데이터 | 개별 데이터, Localization, 사용자 모드, Excel, PowerPoint Export | 별도 결과 파일 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/08/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/export_replacement.py",
+              "line": 137,
+              "symbol": "inspect_replacement_approval"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/export_outcome.py",
+              "line": 56,
+              "symbol": "build_export_outcome_review"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 132,
+              "symbol": "test_replacement_approval_binds_exact_target_revision_and_context"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 232,
+              "symbol": "test_failure_before_publication_needs_observed_prior_state"
+            }
+          ],
+          "remaining": "Exact committed selection, final A14, proposed destination/approval/outcome and prior preservation review only. I09 execution blocked; actual Custom Mod, Localization/individual output and document renderer (Excel/PPT) not verified.",
+          "assessment": "PARTIAL_DIRECT_EVIDENCE",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "FAV-001",
@@ -38160,7 +38292,7 @@
       "status": "LINKED",
       "source_line": 581,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 663,
       "primary": "I13",
@@ -38174,14 +38306,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-001 | 설정 ON/OFF | 외부 연결 허용 상태 관리, 기본 OFF | 비활성 상태 호출 거부, 일반 UI 유지 | P0 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/frontend/app/preferences_panel.py",
+              "line": 175,
+              "symbol": "show_section"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/settings.py",
+              "line": 27,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_preferences.py",
+              "line": 61,
+              "symbol": "test_setting_preview_validation_apply_stale_and_reset"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_preferences_shell.py",
+              "line": 92,
+              "symbol": "test_settings_draft_preview_apply_history_and_language"
+            }
+          ],
+          "remaining": "CFG09 OFF label and unsupported mcp_enabled patch, ordinary UI regression; no functional ON/OFF switch or actual OFF remote call denial.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-002",
       "status": "LINKED",
       "source_line": 582,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 664,
       "primary": "I13",
@@ -38194,14 +38377,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-002 | 외부 클라이언트 연결 | MCP 초기화·기능 협상·연결 확인 | 연결 상태, 실패 사유, 재연결 가능 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No I13 server/client initialization, capability negotiation, disconnect/reconnect or corresponding assertion located in inspected main. Local UI session is explicitly not MCP.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-003",
       "status": "LINKED",
       "source_line": 583,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 665,
       "primary": "I13",
@@ -38214,14 +38422,39 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-003 | 도구 목록 요청 | 구현 및 권한 확인된 서비스만 등록 | 도구 이름·설명·입력 규격, 미구현 도구 미노출 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [],
+          "test_source_refs": [],
+          "remaining": "No MCP tools/list, permission-filtered tool registry or input schema negotiation assertion located. ReadOperation enum is local UI, not an external tool registry.",
+          "assessment": "EVIDENCE_NOT_LOCATED",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-004",
       "status": "LINKED",
       "source_line": 584,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 666,
       "primary": "I13",
@@ -38235,14 +38468,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-004 | 검색어·필터·Source | 기존 Search/Data Index 조회 | 페이지 단위 결과, record\\_id·data\\_id·Source 보존 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/search.py",
+              "line": 14,
+              "symbol": "search"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/search.py",
+              "line": 51,
+              "symbol": "search_page"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 46,
+              "symbol": "test_session_registration_explicit_refresh_search_and_removal"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_t02_registration_search.py",
+              "line": 185,
+              "symbol": "test_search_raw_id_unicode_scope_and_suggestion"
+            }
+          ],
+          "remaining": "Local search scope, identity, page boundaries only; no MCP request/response or UI parity.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-005",
       "status": "LINKED",
       "source_line": 585,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 667,
       "primary": "I13",
@@ -38256,14 +38540,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-005 | record\\_id·언어 | 기존 Viewer/Localization 서비스 호출 | 정규화 값·원본 근거·누락 상태, ID fallback 유지 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/viewer.py",
+              "line": 654,
+              "symbol": "get_data"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/localization.py",
+              "line": 28,
+              "symbol": "resolve_hero_name"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_viewer_service.py",
+              "line": 43,
+              "symbol": "test_exact_detail_evidence_and_reverse"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_hero_class_binding.py",
+              "line": 8,
+              "symbol": "test_class_identity_stats_and_language"
+            }
+          ],
+          "remaining": "Local viewer raw evidence/ID fallback and hero language selection only; generic binding partial, no external detail payload.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-006",
       "status": "LINKED",
       "source_line": 586,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 668,
       "primary": "I13",
@@ -38277,7 +38612,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-006 | record\\_id·관계 범위 | 기존 Relation Index 정방향/역방향 조회 | 근거 있는 연결, 추론은 별도 제안으로만 표시 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-04/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 19,
+              "symbol": "outgoing"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 36,
+              "symbol": "incoming"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/relations.py",
+              "line": 49,
+              "symbol": "get_relations"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_viewer_service.py",
+              "line": 43,
+              "symbol": "test_exact_detail_evidence_and_reverse"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_viewer_service.py",
+              "line": 105,
+              "symbol": "test_ambiguous_claim_and_reverse_coverage"
+            }
+          ],
+          "remaining": "Common evidence-based direct/reverse and unresolved ambiguity; no MCP exposure or AI proposal separation at adapter boundary.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-007",
@@ -38350,7 +38742,7 @@
       "status": "LINKED",
       "source_line": 588,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 670,
       "primary": "I13",
@@ -38364,14 +38756,59 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-008 | Workspace 대상·변경 요청 | 기존 편집 서비스로 변경안 미리보기 | 변경 전후·영향 범위·충돌·검증 결과; 아직 저장 안 함 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 73,
+              "symbol": "preview_token"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/edit_session.py",
+              "line": 117,
+              "symbol": "preview"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            }
+          ],
+          "remaining": "Local synthetic nonmutating preview and before/after fingerprints; no remote proposal, impact/validation payload or real file hash trial.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-009",
       "status": "LINKED",
       "source_line": 589,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 671,
       "primary": "I13",
@@ -38385,14 +38822,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-009 | 승인된 변경안·revision | 승인과 현재 상태 재확인 후 Workspace에만 적용 | 성공/Skip/실패 구분, 변경 이력, 원본 불변 | P0 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 92,
+              "symbol": "approve"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 105,
+              "symbol": "apply"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/edit_session.py",
+              "line": 173,
+              "symbol": "apply"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 61,
+              "symbol": "test_approval_rechecks_current_context_and_dependency"
+            }
+          ],
+          "remaining": "Local exact single-use approval and stale/revoked dependency rejection only; no external approved batch apply, Skip/failure or physical write acceptance.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-010",
       "status": "LINKED",
       "source_line": 590,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 672,
       "primary": "I13",
@@ -38406,14 +38900,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-010 | Workspace·검증 요청 | 기존 Validation 서비스 호출 | 오류·경고·미검증 구분, 오류 시 Export 차단 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/validation.py",
+              "line": 25,
+              "symbol": "validate"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 144,
+              "symbol": "validate"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_a14_frozen_validation.py",
+              "line": 28,
+              "symbol": "test_actual_parser_rules_fixed_snapshot_and_unverified_gates"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_workspace_service_ui_foundation.py",
+              "line": 78,
+              "symbol": "test_qt_display_isolated"
+            }
+          ],
+          "remaining": "Common frozen validation PASS/FAIL/UNKNOWN and blocking display only; no MCP validation call or external result schema.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-011",
       "status": "LINKED",
       "source_line": 591,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 673,
       "primary": "I13",
@@ -38426,14 +38971,71 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-011 | 검증된 Workspace·출력 요청 | 별도 승인 후 기존 Custom Mod Export | 출력 경로·결과·실패 원인; 원본 덮어쓰기 금지 | P1 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/export.py",
+              "line": 22,
+              "symbol": "preview"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/shared/models/export_replacement.py",
+              "line": 137,
+              "symbol": "inspect_replacement_approval"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 52,
+              "symbol": "test_export_review_uses_committed_selection_and_real_final_a14"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 132,
+              "symbol": "test_replacement_approval_binds_exact_target_revision_and_context"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_export_review.py",
+              "line": 232,
+              "symbol": "test_failure_before_publication_needs_observed_prior_state"
+            }
+          ],
+          "remaining": "Common output review separate from apply, binding token unverified; no external Export authorization, actual output or failure recovery execution.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-012",
       "status": "LINKED",
       "source_line": 592,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 674,
       "primary": "I13",
@@ -38447,14 +39049,77 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-012 | 접근 정책·도구 호출 | 최소 권한·등록 경로·대상 검사 | 범위 밖/원본 쓰기/임의 명령 거부 | P0 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/runtime/read_session.py",
+              "line": 56,
+              "symbol": "_scope"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/workspace.py",
+              "line": 66,
+              "symbol": "_check_request"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/index/search.py",
+              "line": 51,
+              "symbol": "search_page"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 79,
+              "symbol": "test_preview_token_and_protected_scope"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 53,
+              "symbol": "test_caller_cannot_self_authorize"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/integration/test_read_session.py",
+              "line": 46,
+              "symbol": "test_session_registration_explicit_refresh_search_and_removal"
+            }
+          ],
+          "remaining": "Local scope/protected path/remote-caller rejection and original hashes; no I13 least-privilege enforcement, shell/path escape/original write negative trial over transport.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-013",
       "status": "LINKED",
       "source_line": 593,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 675,
       "primary": "I13",
@@ -38468,14 +39133,65 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-013 | 요청 및 결과 | 작업 이력·오류 기록, 민감정보 제외 | 시각·도구·대상·승인·결과 추적 | P0 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+              "line": 60,
+              "symbol": "_report"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/services/common/diagnostics.py",
+              "line": 86,
+              "symbol": "record_task"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_diagnostics.py",
+              "line": 58,
+              "symbol": "test_redaction_unknown_targets_and_log_limits"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_diagnostics.py",
+              "line": 73,
+              "symbol": "test_transition_result_binding_and_coverage_not_error"
+            }
+          ],
+          "remaining": "Session diagnostic safe keys and task result binding only, no durable MCP tool/approval/caller audit or outgoing payload privacy acceptance.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-014",
       "status": "LINKED",
       "source_line": 594,
       "original_doc_refs": "[원문1](https://app.notion.com/p/42ac68f5db4c819f9672dd39f814921d)",
-      "original_doc_version": null,
+      "original_doc_version": "v1.0",
       "source_revision_pin": "44e3f9b6d13cea41f638f9c4bda24783c26ecb86",
       "matrix_line": 676,
       "primary": "I13",
@@ -38489,7 +39205,64 @@
       "execution": "NOT_RUN",
       "fixture_ref": null,
       "implementation_commit": null,
-      "evidence_ref": null
+      "evidence_ref": null,
+      "audit_20261211": {
+        "owner": "T07",
+        "slice": "export_mcp_final",
+        "source_refs": [
+          {
+            "page_id": "42ac68f5db4c819f9672dd39f814921d",
+            "title": "SDD-MCP-001 — 외부 AI 연동 요구사항 — v1.0",
+            "document_version": "v1.0",
+            "exact_table_row": "| MCP-014 | 실패·중단·동시 변경 | 중복 적용 방지, 저장 충돌 검출, 기존 저장본 보호 | 안전 실패 및 재시도 가능, 부분 성공 명시 | P0 |"
+          }
+        ],
+        "individual_approved_revision": "NOT_CONFIRMED",
+        "ac_row_exact_match": true,
+        "design_ref": "PLAN-06/09",
+        "main": {
+          "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+          "code_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/transaction.py",
+              "line": 160,
+              "symbol": "commit"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "src/dd_viewer/backend/workspace/edit_session.py",
+              "line": 173,
+              "symbol": "apply"
+            }
+          ],
+          "test_source_refs": [
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 138,
+              "symbol": "test_pointer_switch_uncertain_blocks_normal_access_and_replay"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_transaction.py",
+              "line": 166,
+              "symbol": "test_post_commit_index_failure_is_saved_and_no_reexecution"
+            },
+            {
+              "commit": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+              "path": "tests/unit/test_workspace_approval.py",
+              "line": 32,
+              "symbol": "test_preview_nonmutating_approval_exact_and_consumed_once"
+            }
+          ],
+          "remaining": "Memory commit recovery and replay idempotency, approval consumption; no MCP disconnect/concurrent UI remote requests or persistent recovery test.",
+          "assessment": "RELATED_ONLY",
+          "execution": "NOT_RUN_BY_AUDIT",
+          "product_acceptance": "NOT_RUN"
+        },
+        "historical_fields_preserved": true
+      }
     },
     {
       "id": "MCP-015",
@@ -54680,5 +55453,65 @@
     },
     "overall_audited": 790,
     "limitations": "Static source/assertion inspection only. Common volatile Workspace and skin-specific plans not general Mod Builder. Individual approved revisions, physical persistence/merge/split/patch/export, native A05 and product acceptance not verified. No gate changes."
+  },
+  "audit_t07_export_mcp_20261214": {
+    "scope": "15 remaining T07 rows, preserve MCP007/015 and 13 HS rows",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "counts": {
+      "PARTIAL_DIRECT_EVIDENCE": 1,
+      "RELATED_ONLY": 12,
+      "EVIDENCE_NOT_LOCATED": 2
+    },
+    "source_exact_table_rows": 15,
+    "ac_exact_rows": 15,
+    "t07_primary_count": 30,
+    "t07_audited": 30,
+    "t07_assessment_counts": {
+      "RELATED_ONLY": 15,
+      "PARTIAL_DIRECT_EVIDENCE": 13,
+      "EVIDENCE_NOT_LOCATED": 2
+    },
+    "limitations": "No actual I13 transport or tools/list located; common local services are related only. Actual I09/I10 output, MCP and native acceptance not run. Individual approved revision not confirmed. No code/approval/gate change."
+  },
+  "audit_trace_closure_20261214": {
+    "status": "TRACE_EVIDENCE_REVIEW_COMPLETE_PRODUCT_ACCEPTANCE_NOT_RUN",
+    "baseline": "81e21c07e6b7ed2a9e4f441281ff7e138d186443",
+    "rows": 808,
+    "unique_ids": 808,
+    "active": 805,
+    "audited": 805,
+    "unreviewed": 0,
+    "unique_ac_rows": 805,
+    "owner_counts": {
+      "T06": 56,
+      "T05": 368,
+      "T03": 274,
+      "T02": 40,
+      "T04": 36,
+      "T07": 30,
+      "T01": 1
+    },
+    "owner_candidate_mismatches": [],
+    "owner_routing_mismatches": [],
+    "excluded": [
+      "ADV-004",
+      "FAV-004",
+      "LOC-014"
+    ],
+    "assessment_counts_original": {
+      "RELATED_ONLY": 238,
+      "PARTIAL_DIRECT_EVIDENCE": 393,
+      "NO_DIRECT_EVIDENCE": 109,
+      "PARTIAL": 39,
+      "EVIDENCE_NOT_LOCATED": 24,
+      "UNVERIFIED": 2
+    },
+    "assessment_counts_rollup": {
+      "partial": 432,
+      "related": 238,
+      "unverified_or_not_located": 135
+    },
+    "historical_execution_NOT_RUN": 805,
+    "limitations": "Closure of static requirement-to-evidence review only; prior audit classifications retained. Individual approved revision and exact CI checkout/test execution evidence, actual game/Windows/UI/UAT, existing A01-A06 gates remain unresolved where applicable. No claim of product acceptance."
   }
 }
