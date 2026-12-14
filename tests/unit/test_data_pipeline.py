@@ -140,6 +140,80 @@ def test_classifier(path, kind):
     assert classify(path)[0] is kind
 
 
+@pytest.mark.parametrize("path,kind", [
+    ("monsters/brigand/brigand.info.darkest", FileKind.DARKEST),
+    ("dlc/dlc/123/monsters/a/a.art.darkest", FileKind.DARKEST),
+    ("modes/stygian/monsters/a/a.info.darkest", FileKind.DARKEST),
+    ("heroes/monsterslayer/monsterslayer.info.darkest", FileKind.HERO_INFO),
+    ("dlc/dlc/123/heroes/a/a.art.darkest", FileKind.HERO_ART),
+    ("scripts/starting_save/template.buffs.json", FileKind.JSON),
+    ("dlc/123/modes/a/scripts/starting_save/template.entries.trinkets.json", FileKind.JSON),
+    ("shared/template.buffs.json", FileKind.BUFF),
+    ("trinkets/arena.entries.trinkets.json", FileKind.TRINKET),
+])
+def test_release_context_classification(path, kind):
+    assert classify(path)[0] is kind
+
+
+def test_release_directory_change_still_rejects_publication(tmp_path, monkeypatch):
+    import dd_viewer.backend.discovery.scanner as scanner
+    s = scope(tmp_path / "root")
+    fixture(s)
+    store, service = setup_index(s)
+    revision = store.revision
+    original_digest = scanner.digest_checked
+    mutated = False
+    def mutate_after_read(root, relative, **kwargs):
+        nonlocal mutated
+        result = original_digest(root, relative, **kwargs)
+        if not mutated:
+            mutated = True
+            put(root, "added_during_scan.txt", b"new")
+        return result
+    monkeypatch.setattr(scanner, "digest_checked", mutate_after_read)
+    try:
+        report, published = service.refresh(s, expected_revision=0, generation=1)
+        assert not published and not report.complete and report.status is ScanStatus.PARTIAL
+        assert any(x.startswith("directory change detail:") and "added=1 removed=0" in x
+                   for x in report.diagnostics)
+        assert store.revision == revision
+        assert store.resolve("effect", "hit", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+        assert all(d.kind is not DeltaKind.REMOVED for d in report.delta)
+    finally:
+        store.close()
+
+
+def test_release_monster_and_template_raw_not_hero_normalization(tmp_path):
+    s = scope(tmp_path / "root")
+    fixture(s)
+    # This is not a hero skill: rank is not declared. Under the previous
+    # suffix-only classifier the file blocks the entire supported refresh.
+    monster = put(s.root, "monsters/a/a.info.darkest", b"combat_skill: .id attack")
+    template = put(s.root, "scripts/starting_save/template.buffs.json", b'{"save_template":true}')
+    put(s.root, "heroes/crusader/crusader.info.darkest",
+        b'id_index: .index 1\ncombat_skill: .id smite .level 0 .effect hit')
+    originals = {p: p.read_bytes() for p in (monster, template)}
+    store, service = setup_index(s)
+    try:
+        entries = {e.ref.path: e for e in store.list_inventory(s.ref.source_id)}
+        for p, kind in ((monster, FileKind.DARKEST), (template, FileKind.JSON)):
+            entry = entries[p.relative_to(s.root).as_posix()]
+            assert entry.kind is kind
+            parsed = store.file_snapshot(entry.ref).parsed
+            assert parsed.status is ParseStatus.OK and parsed.raw == originals[p]
+        assert store.resolve("hero_class", "crusader", s.ref.source_id).exact_ref
+        assert store.resolve("combat_skill", "attack", s.ref.source_id).kind is ResolutionKind.MISSING
+        assert all(p.read_bytes() == raw for p, raw in originals.items())
+        # Real unsupported supported-domain input must still fail atomically.
+        revision = store.revision
+        put(s.root, "shared/duplicate.buffs.json", b'{"buffs":[{"id":"dup"},{"id":"dup"}]}')
+        assert not service.refresh(s, expected_revision=0, generation=1)[1]
+        assert store.revision == revision
+        assert store.resolve("hero_class", "crusader", s.ref.source_id).kind is ResolutionKind.UNKNOWN
+    finally:
+        store.close()
+
+
 def test_scanner_delta_same_metadata_verify(tmp_path):
     s = scope(tmp_path / "root")
     p = put(s.root, "dlc/dlc/x/heroes/a.info.darkest", b"abc")
