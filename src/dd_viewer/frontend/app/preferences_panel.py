@@ -137,8 +137,7 @@ class PreferencesPanel(QWidget):
         self.filter.setAccessibleName(self.shell.ui("hint.favorites_filter"))
         self.favorite_list.setAccessibleName(self.shell.ui("hint.favorites_list"))
         self.sections.setAccessibleName(self.shell.ui("hint.settings_section"))
-        self.volatile_note.setText(self.t('적용한 설정·즐겨찾기·Pin·사용자 자료와 등록 경로는 프로그램 전용 폴더에 저장됩니다. 최근 검색은 이번 실행 동안만 유지됩니다.',
-            'Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.')
+        self.volatile_note.setText(self.shell.ui("alpha.fa08.preferences_panel.3")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_preferences_cleared_on_exit_supported_fields_only"))
         section_keys=("alpha.ui.general","alpha.ui.paths","language.language","common.search","alpha.ui.shortcuts","common.workspace","alpha.ui.logs","alpha.ui.external_links","alpha.ui.ai_integration")
         for i,((key,_,_),label_key) in enumerate(zip(SETTINGS_SECTIONS,section_keys)):
@@ -194,7 +193,7 @@ class PreferencesPanel(QWidget):
             message=self.shell.ui("status.this_section_awaits_implementation_and_verification")
         self.pending.setText(message)
         if self.section_id=='CFG-07' and self.shell.app_data_root is not None:
-            self.pending.setText(self.t('실행 및 오류 로그: ','Startup and error log: ')+str(self.shell.app_data_root/'logs'/'dd-viewer.log'))
+            self.pending.setText(self.shell.ui("alpha.fa08.preferences_panel.5")+str(self.shell.app_data_root/'logs'/'dd-viewer.log'))
         self.reset_button.setEnabled(self.section_id in SETTINGS_FIELDS)
         self.update_draft_buttons()
 
@@ -230,12 +229,11 @@ class PreferencesPanel(QWidget):
     def apply_draft(self):
         result=self.settings.apply(self.patch())
         if result.status is not ResultStatus.OK:
-            self.status.setText(self.t('설정을 저장하지 못했습니다. 이전 설정은 유지됩니다. 다른 창을 닫고 설정을 다시 불러오거나, 로그 및 정보에서 로그를 확인해 주세요.',
-                'Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.')
+            self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.6")
                 if self.shell.app_data_root is not None else self.shell.ui(result.errors[0].message_key))
             return False
         self.shell.install_settings(result.data)
-        self.status.setText(self.t('설정을 저장했습니다. 다음 실행에도 적용됩니다.','Settings saved for the next launch.')
+        self.status.setText(self.shell.ui("alpha.fa08.preferences_panel.4")
             if self.shell.app_data_root is not None else self.shell.ui("status.applied_for_this_session"))
         return True
 

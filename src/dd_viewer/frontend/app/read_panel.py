@@ -241,8 +241,7 @@ class ReadPanel(QWidget):
     def translate(self):
         self.render_candidate()
         t=self.t
-        self.session_note.setText(self.t('등록 경로는 저장됩니다. 재실행 후 출처를 선택하고 Index를 새로 구축해 주세요. 원본 파일은 읽기 전용입니다.',
-            'Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.')
+        self.session_note.setText(self.shell.ui("alpha.fa08.read_panel.8")
             if self.shell.app_data_root is not None else self.shell.ui("label.session_only_registration_cleared_on_exit_read_only_originals"))
         self.path.setPlaceholderText(self.shell.ui("hint.absolute_path_of_selected_source_folder"))
         self.path.setAccessibleName(self.shell.ui("hint.source_path"))
@@ -346,7 +345,7 @@ class ReadPanel(QWidget):
         candidate=self.candidate
         if candidate is None or self.bridge.busy:
             return
-        message=self.t('이 경로를 등록하고 읽기 전용으로 스캔할까요?','Register this path and scan it read-only?') if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
+        message=self.shell.ui("alpha.fa08.read_panel.7") if self.shell.app_data_root is not None else self.shell.ui("status.register_for_this_session_and_run_a_read_only_verification_refresh")
         if not self.confirm(message):
             return
         self.candidate=None

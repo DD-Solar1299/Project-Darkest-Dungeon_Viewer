@@ -418,9 +418,9 @@ class AppShell(QMainWindow):
         self.current.setToolTip(self.current.text())
         self.search.setPlaceholderText(self.ui("hint.global_search") if self.bridge is not None else self.ui("hint.global_search_pending"))
         self.search.setAccessibleName(self.ui("hint.global_search"))
-        self.search_button.setToolTip(self.tr_pair('검색 실행','Search'))
+        self.search_button.setToolTip(self.ui("alpha.fa08.shell.9"))
         self.search_button.setAccessibleName(self.search_button.toolTip())
-        self.search_options_button.setToolTip(self.tr_pair('검색 상세 설정','Search options'))
+        self.search_options_button.setToolTip(self.ui("alpha.fa08.shell.10"))
         self.search_options_button.setAccessibleName(self.search_options_button.toolTip())
         for b,key in ((self.logo,"label.home"),(self.favorite,"label.page_favorite"),(self.settings,"menu.settings"),(self.exit,"label.exit"),(self.hamburger,"label.toggle_sidebar"),(self.back_button,"label.back")):
             b.setToolTip(self.ui(key));b.setAccessibleName(self.ui(key))

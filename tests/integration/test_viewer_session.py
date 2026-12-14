@@ -57,6 +57,7 @@ def wait_for(predicate):
         if predicate():
             return
         QTest.qWait(10)
+        time.sleep(.001)
     assert predicate(),"Qt result timeout"
 
 

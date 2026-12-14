@@ -330,7 +330,17 @@
       "alpha.pack.purpose_project": "Custom Mod metadata reference format",
       "alpha.pack.purpose_modfiles": "Mod file-list reference format",
       "alpha.pack.purpose_manifest": "Configuration restoration reference format",
-      "alpha.pack.purpose_build_log": "Build operation log reference format"
+      "alpha.pack.purpose_build_log": "Build operation log reference format",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "ko": {
       "alpha.skin.inventory_notice": "영웅 스킨 — 읽기 전용 · 확정된 인덱스의 후보만 조회. 데이터 파일에서 변경된 출처를 갱신한 뒤 영웅을 다시 조회.",
@@ -660,7 +670,17 @@
       "alpha.pack.purpose_project": "사용자 모드 메타데이터 참고 형식",
       "alpha.pack.purpose_modfiles": "모드 파일 목록 참고 형식",
       "alpha.pack.purpose_manifest": "구성 복원 참고 형식",
-      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식"
+      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식",
+      "alpha.fa08.hero_list_panel.1": "이전 페이지",
+      "alpha.fa08.hero_list_panel.2": "필터 · 정렬 ▾",
+      "alpha.fa08.preferences_panel.3": "적용한 설정·즐겨찾기·Pin·사용자 자료와 등록 경로는 프로그램 전용 폴더에 저장됩니다. 최근 검색은 이번 실행 동안만 유지됩니다.",
+      "alpha.fa08.preferences_panel.4": "설정을 저장했습니다. 다음 실행에도 적용됩니다.",
+      "alpha.fa08.preferences_panel.5": "실행 및 오류 로그: ",
+      "alpha.fa08.preferences_panel.6": "설정을 저장하지 못했습니다. 이전 설정은 유지됩니다. 다른 창을 닫고 설정을 다시 불러오거나, 로그 및 정보에서 로그를 확인해 주세요.",
+      "alpha.fa08.read_panel.7": "이 경로를 등록하고 읽기 전용으로 스캔할까요?",
+      "alpha.fa08.read_panel.8": "등록 경로는 저장됩니다. 재실행 후 출처를 선택하고 Index를 새로 구축해 주세요. 원본 파일은 읽기 전용입니다.",
+      "alpha.fa08.shell.9": "검색 실행",
+      "alpha.fa08.shell.10": "검색 상세 설정"
     },
     "ja": {
       "alpha.skin.inventory_notice": "ヒーロースキン — 読み取り専用 · 確定済みインデックスの候補のみ表示。データファイルで変更されたソースを更新し、ヒーローを再取得。",
@@ -990,7 +1010,17 @@
       "alpha.pack.purpose_project": "カスタムMODメタデータ参照形式",
       "alpha.pack.purpose_modfiles": "MODファイル一覧参照形式",
       "alpha.pack.purpose_manifest": "構成復元参照形式",
-      "alpha.pack.purpose_build_log": "ビルド操作ログ参照形式"
+      "alpha.pack.purpose_build_log": "ビルド操作ログ参照形式",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "zh-CN": {
       "alpha.skin.inventory_notice": "英雄皮肤 — 只读 · 仅显示已提交索引中的候选项。请在数据文件中刷新已变更的来源，然后重新加载英雄。",
@@ -1320,7 +1350,17 @@
       "alpha.pack.purpose_project": "自定义模组元数据参考格式",
       "alpha.pack.purpose_modfiles": "模组文件列表参考格式",
       "alpha.pack.purpose_manifest": "配置恢复参考格式",
-      "alpha.pack.purpose_build_log": "构建操作日志参考格式"
+      "alpha.pack.purpose_build_log": "构建操作日志参考格式",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "zh-TW": {
       "alpha.skin.inventory_notice": "英雄造型 — 唯讀 · 僅顯示已提交索引中的候選項目。請在資料檔案中重新整理已變更的來源，再重新載入英雄。",
@@ -1650,7 +1690,17 @@
       "alpha.pack.purpose_project": "自訂模組中繼資料參考格式",
       "alpha.pack.purpose_modfiles": "模組檔案清單參考格式",
       "alpha.pack.purpose_manifest": "設定復原參考格式",
-      "alpha.pack.purpose_build_log": "建置作業記錄參考格式"
+      "alpha.pack.purpose_build_log": "建置作業記錄參考格式",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "fr": {
       "alpha.skin.inventory_notice": "Apparences du héros — lecture seule · uniquement les candidats de l’index validé. Dans Fichiers de données, actualisez les sources modifiées, puis rechargez les héros.",
@@ -1980,7 +2030,17 @@
       "alpha.pack.purpose_project": "Format de référence des métadonnées du mod personnalisé",
       "alpha.pack.purpose_modfiles": "Format de référence de la liste des fichiers du mod",
       "alpha.pack.purpose_manifest": "Format de référence pour la restauration de configuration",
-      "alpha.pack.purpose_build_log": "Format de référence du journal des opérations de construction"
+      "alpha.pack.purpose_build_log": "Format de référence du journal des opérations de construction",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "de": {
       "alpha.skin.inventory_notice": "Helden-Skins — schreibgeschützt · nur Kandidaten aus dem übernommenen Index. Geänderte Quellen unter Datendateien aktualisieren, dann Helden neu laden.",
@@ -2310,7 +2370,17 @@
       "alpha.pack.purpose_project": "Referenzformat für Metadaten eigener Mods",
       "alpha.pack.purpose_modfiles": "Referenzformat der Mod-Dateiliste",
       "alpha.pack.purpose_manifest": "Referenzformat zur Konfigurationswiederherstellung",
-      "alpha.pack.purpose_build_log": "Referenzformat des Build-Vorgangsprotokolls"
+      "alpha.pack.purpose_build_log": "Referenzformat des Build-Vorgangsprotokolls",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "es-ES": {
       "alpha.skin.inventory_notice": "Aspectos de héroes — solo lectura · solo candidatos del índice confirmado. En Archivos de datos, actualiza las fuentes modificadas y vuelve a cargar los héroes.",
@@ -2640,7 +2710,17 @@
       "alpha.pack.purpose_project": "Formato de referencia de metadatos del mod personalizado",
       "alpha.pack.purpose_modfiles": "Formato de referencia de la lista de archivos del mod",
       "alpha.pack.purpose_manifest": "Formato de referencia de restauración de configuración",
-      "alpha.pack.purpose_build_log": "Formato de referencia del registro de operaciones de compilación"
+      "alpha.pack.purpose_build_log": "Formato de referencia del registro de operaciones de compilación",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "it": {
       "alpha.skin.inventory_notice": "Skin degli eroi — sola lettura · solo candidati dell’indice confermato. Aggiorna le fonti modificate in File dati, poi ricarica gli eroi.",
@@ -2970,7 +3050,17 @@
       "alpha.pack.purpose_project": "Formato di riferimento dei metadati della mod personalizzata",
       "alpha.pack.purpose_modfiles": "Formato di riferimento dell'elenco dei file della mod",
       "alpha.pack.purpose_manifest": "Formato di riferimento per il ripristino della configurazione",
-      "alpha.pack.purpose_build_log": "Formato di riferimento del registro delle operazioni di build"
+      "alpha.pack.purpose_build_log": "Formato di riferimento del registro delle operazioni di build",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "ru": {
       "alpha.skin.inventory_notice": "Облики героев — только чтение · только кандидаты из зафиксированного индекса. Обновите изменённые источники в разделе «Файлы данных», затем загрузите героев заново.",
@@ -3300,7 +3390,17 @@
       "alpha.pack.purpose_project": "Справочный формат метаданных пользовательского мода",
       "alpha.pack.purpose_modfiles": "Справочный формат списка файлов мода",
       "alpha.pack.purpose_manifest": "Справочный формат восстановления конфигурации",
-      "alpha.pack.purpose_build_log": "Справочный формат журнала операций сборки"
+      "alpha.pack.purpose_build_log": "Справочный формат журнала операций сборки",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "pl": {
       "alpha.skin.inventory_notice": "Skórki bohaterów — tylko odczyt · wyłącznie kandydaci z zatwierdzonego indeksu. Odśwież zmienione źródła w Plikach danych, następnie wczytaj ponownie bohaterów.",
@@ -3630,7 +3730,17 @@
       "alpha.pack.purpose_project": "Format referencyjny metadanych własnego moda",
       "alpha.pack.purpose_modfiles": "Format referencyjny listy plików moda",
       "alpha.pack.purpose_manifest": "Format referencyjny przywracania konfiguracji",
-      "alpha.pack.purpose_build_log": "Format referencyjny dziennika operacji budowania"
+      "alpha.pack.purpose_build_log": "Format referencyjny dziennika operacji budowania",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "cs": {
       "alpha.skin.inventory_notice": "Vzhledy hrdinů — pouze pro čtení · pouze kandidáti z potvrzeného indexu. Obnovte změněné zdroje v Datových souborech, poté znovu načtěte hrdiny.",
@@ -3960,7 +4070,17 @@
       "alpha.pack.purpose_project": "Referenční formát metadat vlastního modu",
       "alpha.pack.purpose_modfiles": "Referenční formát seznamu souborů modu",
       "alpha.pack.purpose_manifest": "Referenční formát obnovy konfigurace",
-      "alpha.pack.purpose_build_log": "Referenční formát protokolu operací sestavení"
+      "alpha.pack.purpose_build_log": "Referenční formát protokolu operací sestavení",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "pt-BR": {
       "alpha.skin.inventory_notice": "Visuais dos heróis — somente leitura · apenas candidatos do índice confirmado. Em Arquivos de dados, atualize as origens alteradas e recarregue os heróis.",
@@ -4290,7 +4410,17 @@
       "alpha.pack.purpose_project": "Formato de referência dos metadados do mod personalizado",
       "alpha.pack.purpose_modfiles": "Formato de referência da lista de arquivos do mod",
       "alpha.pack.purpose_manifest": "Formato de referência para restauração de configuração",
-      "alpha.pack.purpose_build_log": "Formato de referência do log de operações de construção"
+      "alpha.pack.purpose_build_log": "Formato de referência do log de operações de construção",
+      "alpha.fa08.hero_list_panel.1": "Previous page",
+      "alpha.fa08.hero_list_panel.2": "Filter · Sort ▾",
+      "alpha.fa08.preferences_panel.3": "Applied settings, favorites, pins, user collections and registered paths are saved in the application folder. Recent searches last for this session.",
+      "alpha.fa08.preferences_panel.4": "Settings saved for the next launch.",
+      "alpha.fa08.preferences_panel.5": "Startup and error log: ",
+      "alpha.fa08.preferences_panel.6": "Settings were not saved; previous values are retained. Close other windows and reload settings, or check the log under Logs and information.",
+      "alpha.fa08.read_panel.7": "Register this path and scan it read-only?",
+      "alpha.fa08.read_panel.8": "Registered paths are saved. Select a source and rebuild its index after restarting. Original files are read-only.",
+      "alpha.fa08.shell.9": "Search",
+      "alpha.fa08.shell.10": "Search options"
     },
     "ko-x-project": {
       "alpha.skin.inventory_notice": "영웅 스킨 — READ ONLY · 등록/갱신된 인덱스의 후보만 조회. 원본 변경은 데이터 파일에서 출처 갱신 후 다시 조회.",
@@ -4620,7 +4750,17 @@
       "alpha.pack.purpose_project": "사용자 모드 메타데이터 참고 형식",
       "alpha.pack.purpose_modfiles": "모드 파일 목록 참고 형식",
       "alpha.pack.purpose_manifest": "구성 복원 참고 형식",
-      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식"
+      "alpha.pack.purpose_build_log": "빌드 작업 로그 참고 형식",
+      "alpha.fa08.hero_list_panel.1": "이전 페이지",
+      "alpha.fa08.hero_list_panel.2": "필터 · 정렬 ▾",
+      "alpha.fa08.preferences_panel.3": "적용한 설정·즐겨찾기·Pin·사용자 자료와 등록 경로는 프로그램 전용 폴더에 저장됩니다. 최근 검색은 이번 실행 동안만 유지됩니다.",
+      "alpha.fa08.preferences_panel.4": "설정을 저장했습니다. 다음 실행에도 적용됩니다.",
+      "alpha.fa08.preferences_panel.5": "실행 및 오류 로그: ",
+      "alpha.fa08.preferences_panel.6": "설정을 저장하지 못했습니다. 이전 설정은 유지됩니다. 다른 창을 닫고 설정을 다시 불러오거나, 로그 및 정보에서 로그를 확인해 주세요.",
+      "alpha.fa08.read_panel.7": "이 경로를 등록하고 읽기 전용으로 스캔할까요?",
+      "alpha.fa08.read_panel.8": "등록 경로는 저장됩니다. 재실행 후 출처를 선택하고 Index를 새로 구축해 주세요. 원본 파일은 읽기 전용입니다.",
+      "alpha.fa08.shell.9": "검색 실행",
+      "alpha.fa08.shell.10": "검색 상세 설정"
     }
   }
 }

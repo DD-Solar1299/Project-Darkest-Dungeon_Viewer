@@ -460,7 +460,8 @@ def test_alpha_segment_status_and_responsive_boundaries():
             window.resize(width,height)
             app.processEvents()
             assert window.sidebar.width()==(56 if width<1000 else 240)
-            assert panel.search.geometry().top()<panel.source.geometry().top()
+            assert panel.search.mapTo(panel, panel.search.rect().topLeft()).y()<panel.source.mapTo(panel, panel.source.rect().topLeft()).y()
+            assert panel.previous.mapTo(panel, panel.previous.rect().topLeft()).y()>panel.scroll.geometry().top()
             assert window.grab().isNull() is False
         panel.page=Page(items=(),index_revision=1,total=0)
         panel.stale=False

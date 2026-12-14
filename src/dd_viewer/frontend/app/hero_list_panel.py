@@ -132,8 +132,8 @@ class HeroListPanel(QWidget):
         self.search.setPlaceholderText(self.shell.ui("hint.search_hero_name_or_id"))
         self.refresh.setText(self.shell.ui("action.load_list"))
         self.next.setText(self.shell.ui("action.next_page"))
-        self.previous.setText(self.t('이전 페이지','Previous page'))
-        self.filter_button.setText(self.t('필터 · 정렬 ▾','Filter · Sort ▾'))
+        self.previous.setText(self.shell.ui("alpha.fa08.hero_list_panel.1"))
+        self.filter_button.setText(self.shell.ui("alpha.fa08.hero_list_panel.2"))
         self.render()
 
     def show_route(self,route):
