@@ -1,5 +1,5 @@
 """Verification-only cumulative Alpha snapshot, exact blobs, no merge or product edits."""
-import hashlib,io,json,subprocess,tarfile
+import hashlib,io,json,subprocess
 from pathlib import Path
 
 PINS={
@@ -38,22 +38,30 @@ def tree(root):
         assert kind=="blob" and mode in ("100644","100755")
         result[name.decode("utf-8")]=(mode,sha)
     return result
-def content(root):
-    # git archive supplies original blobs, independent of Windows checkout CRLF.
-    out={}
-    with tarfile.open(fileobj=io.BytesIO(git(root,"archive","--format=tar","HEAD")),mode="r:") as tar:
-        for member in tar:
-            if member.isdir():continue
-            assert member.isfile()
-            out[member.name]=tar.extractfile(member).read()
-    return out
+def content(root,entries):
+    # Read raw objects directly; git archive can apply checkout attributes.
+    # One binary batch per pin, not a shell command per file.
+    keys=sorted({v[1] for v in entries.values()})
+    stream=io.BytesIO(subprocess.check_output(
+        ["git","-C",str(root),"cat-file","--batch"],
+        input=("".join(k+"\n" for k in keys)).encode("ascii")))
+    payload={}
+    for wanted in keys:
+        sha,kind,size=stream.readline().decode("ascii").strip().split()
+        assert sha==wanted and kind=="blob"
+        data=stream.read(int(size))
+        assert len(data)==int(size) and stream.read(1)==b"\n"
+        assert blob(data)==wanted
+        payload[wanted]=data
+    assert not stream.read(1)
+    return {p:payload[v[1]] for p,v in entries.items()}
 def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def main():
     maps={};payload={}
     for name,sha in PINS.items():
         root=Path("pin-"+name)
         assert git(root,"rev-parse","HEAD").decode().strip()==sha
-        maps[name]=tree(root);payload[name]=content(root)
+        maps[name]=tree(root);payload[name]=content(root,maps[name])
         assert set(payload[name])==set(maps[name])
         assert all(blob(b)==maps[name][p][1] for p,b in payload[name].items())
     base=maps["base"];final=dict(base);owners={p:"base" for p in base}
