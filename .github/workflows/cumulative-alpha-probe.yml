@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: dd-cumulative-alpha-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     name: Cumulative Alpha ${{ matrix.slug }}
@@ -99,7 +99,7 @@ jobs:
         working-directory: cumulative
         run: |
           python -m pip wheel --no-deps . --wheel-dir ../cumulative-dist
-          python scripts/verify_installed_wheel.py
+          python scripts/verify_installed_wheel.py ../cumulative-dist
       - uses: actions/upload-artifact@v4
         if: always()
         with:
