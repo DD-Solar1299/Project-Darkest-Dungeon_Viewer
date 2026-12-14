@@ -42,7 +42,7 @@ def test_continuation_exact_selected_text_and_status():
     assert any('"missing" | RAW | Unit: null | MISSING' in p.lines for p in pages)
     assert "NOT_SELECTED" not in str(slides)
     from dd_viewer.backend.services.common.document_pptx import _width, WIDTH_UNITS, LINES_PER_SLIDE
-    assert all(len(p.lines) <= LINES_PER_SLIDE and len(p.lines) == len(p.roles)
+    assert all(all(i < LINES_PER_SLIDE for i, _ in p.positions) and len(p.lines) == len(p.roles) == len(p.positions)
                and all(_width(line) <= WIDTH_UNITS for line in p.lines) for p in slides)
     assert all("UNVERIFIED" in p.title for p in slides if p.title.startswith("Record "))
     assert slides[0].title.startswith("Document export")
@@ -124,4 +124,34 @@ def test_real_pptx_reopen():
         assert [s.name for s in slide.shapes] == ["I10:title", *("I10:" + r for r in expected.roles)]
         assert all(s.left >= 0 and s.top >= 0 and s.left + s.width <= reopened.slide_width
                    and s.top + s.height <= reopened.slide_height for s in slide.shapes)
-        assert all(a.top + a.height <= b.top for a, b in zip(slide.shapes, list(slide.shapes)[1:]))
+        for i, a in enumerate(slide.shapes):
+            for b in list(slide.shapes)[i+1:]:
+                assert (a.top+a.height <= b.top or b.top+b.height <= a.top
+                        or a.left+a.width <= b.left or b.left+b.width <= a.left)
+
+
+def test_short_cards_share_one_physical_row_and_long_cards_continue():
+    from dd_viewer.backend.services.common.document_pptx import _pack
+    entries = tuple(("A", f"label{i}", str(i)) for i in range(8))
+    pages = _pack("Test", "", ("source",), entries)
+    assert len(pages) == 1
+    page, = pages
+    pairs = [(row, col, line) for line, (row, col) in zip(page.lines, page.positions)
+             if col != "full"]
+    assert pairs == [(i+2, col, text) for i in range(8)
+                     for col, text in (("left", f"label{i}"), ("right", str(i)))]
+    mixed = _pack("Test", "", ("source",),
+                  (*entries, ("B", "long", "한" * 800), ("A", "last", "done")))
+    assert len(mixed) > 1
+    assert "".join(line for p in mixed for line, role in zip(p.lines,p.roles)
+                   if role == "value") == "01234567" + "한" * 800 + "done"
+    assert any("repeat_label" in p.roles for p in mixed)
+    assert all(p.roles[-1] == "value" for p in mixed)
+
+
+def test_compact_width_boundary():
+    from dd_viewer.backend.services.common.document_pptx import _pack
+    p, = _pack("Test", "", (), (("A", "한"*15, "한"*28), ("A", "한"*16, "short"),
+                                ("A", "short", "한"*29)))
+    assert sum(col == "left" for _, col in p.positions) == 1
+    assert sum(col == "right" for _, col in p.positions) == 1
