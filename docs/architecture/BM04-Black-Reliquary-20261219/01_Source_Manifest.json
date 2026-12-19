@@ -1,0 +1,150 @@
+{
+  "created": "2026-12-19T08:59:41+0900",
+  "benchmark": "BM04",
+  "product": "Black Reliquary",
+  "roots": {
+    "base": "<STEAM>/common/DarkestDungeon",
+    "br": "<STEAM>/common/Black Reliquary"
+  },
+  "root_locations": "local Steam install; personal paths not distributed",
+  "versions": {
+    "BR_buildid": "14272027",
+    "DD1_buildid": "27064903"
+  },
+  "sources": {
+    "base": {
+      "files": 18873,
+      "bytes": 9266473367,
+      "hash_status": {
+        "excluded_archive_or_tool_nonprovider": 93,
+        "success": 18770,
+        "excluded_private_save": 10
+      },
+      "parse_status": {
+        "unanalyzed": 103,
+        "partial": 793,
+        "unsupported": 215,
+        "success": 17762
+      },
+      "extensions": {
+        ".exe": 15,
+        ".log": 18,
+        ".bak": 4,
+        ".zip": 14,
+        "": 2,
+        ".json": 588,
+        ".7z": 1,
+        ".txt": 18,
+        ".dll": 33,
+        ".dat": 1,
+        ".md": 1,
+        ".cfg": 7,
+        ".ini": 1,
+        ".xml": 42,
+        ".js": 6,
+        ".vbs": 6,
+        ".vdf": 2,
+        ".lnk": 1,
+        ".png": 9677,
+        ".pem": 1,
+        ".bank": 91,
+        ".darkest": 1715,
+        ".csv": 29,
+        ".atlas": 2843,
+        ".skel": 2843,
+        ".loc2": 514,
+        ".bat": 15,
+        ".dm": 10,
+        ".ogv": 7,
+        ".sub": 7,
+        ".loc": 21,
+        ".times": 26,
+        ".0": 1,
+        ".original": 2,
+        ".05": 1,
+        ".fnt": 30,
+        ".tga": 142,
+        ".sai": 1,
+        ".rar": 1,
+        ".plist": 2,
+        ".glsl": 19,
+        ".wbc": 34,
+        ".hlsl": 41,
+        ".h": 2,
+        ".xbc": 36,
+        ".setup": 1,
+        ".cdt": 1
+      },
+      "records": 519160
+    },
+    "br": {
+      "files": 15098,
+      "bytes": 1890869701,
+      "hash_status": {
+        "success": 15091,
+        "excluded_private_save": 7
+      },
+      "parse_status": {
+        "unsupported": 391,
+        "partial": 94,
+        "success": 14605,
+        "unanalyzed": 7,
+        "failed": 1
+      },
+      "extensions": {
+        "": 3,
+        ".txt": 11,
+        ".bmp": 1,
+        ".linux": 1,
+        ".x86": 1,
+        ".x86_64": 1,
+        ".0": 6,
+        ".9": 4,
+        ".exe": 7,
+        ".js": 6,
+        ".vbs": 6,
+        ".dll": 23,
+        ".vdf": 2,
+        ".png": 7365,
+        ".json": 283,
+        ".bank": 54,
+        ".darkest": 1421,
+        ".csv": 2,
+        ".atlas": 2769,
+        ".skel": 2769,
+        ".original": 2,
+        ".tga": 152,
+        ".fnt": 33,
+        ".xml": 26,
+        ".loc2": 6,
+        ".bat": 1,
+        ".dm": 7,
+        ".log": 1,
+        ".plist": 2,
+        ".times": 25,
+        ".glsl": 19,
+        ".pssl": 34,
+        ".cg": 40,
+        ".cgh": 1,
+        ".setup": 1,
+        ".cdt": 1,
+        ".ogv": 3,
+        ".sub": 3,
+        ".mp4": 6
+      },
+      "records": 91288
+    }
+  },
+  "read_only_sources": true,
+  "source_execution": false,
+  "base_snapshot": {
+    "cache": "BM07 03_File_Inventory SHA-revalidated",
+    "changes_file": "base_snapshot_changes.jsonl"
+  },
+  "brief_inventory": "../../BM04_BR_inventory_20261219 (summary.json, inventory_BR.csv, inventory_DD1.csv, data ZIP)",
+  "rights": {
+    "status": "OPEN",
+    "note": "commercial standalone product; derived metadata + own scripts only; no assets/dialogue redistributed"
+  },
+  "runtime_verified": false
+}
