@@ -9,7 +9,7 @@ import overhaul_compare as oc
 cfg = json.load(open(sys.argv[1])); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 META = re.compile(r'^(project\.xml|modfiles\.txt|preview_icon\.png|[^/]+\.(txt|pdf|md|url|docx?|rtf|ini|log))$', re.I)
 DATA_EXT = {'.darkest', '.json', '.csv'}
-RES_EXT = {'.png', '.skel', '.atlas', '.bank', '.bnk', '.ogg', '.wav', '.webm', '.bik', '.ttf', '.fnt', '.cur', '.ani', '.jpg'}
+RES_EXT = {'.ogv', '.png', '.skel', '.atlas', '.bank', '.bnk', '.ogg', '.wav', '.webm', '.bik', '.ttf', '.fnt', '.cur', '.ani', '.jpg'}
 AREA = [  # (prefix, area)
     ('heroes/', '영웅'), ('monsters/', '몬스터·스킬'), ('dungeons/', '지역·편성·퀘스트'), ('campaign/quest', '지역·편성·퀘스트'),
     ('raid/actor_dot', '전투 체계'), ('effects/', '전투 체계'), ('shared/buffs', '전투 체계'), ('shared/trait', '전투 체계'),
@@ -42,11 +42,13 @@ dd1_paths = set(); dd1_core_paths = set(); dd1_raw = set(); dlc_only = collectio
 core_monsters, core_heroes = set(), set()
 dlc_sha = {r['sha256'] for r in dd1 if r['relpath'].replace('\\', '/').startswith('dlc/')}
 dlc_stripped = {strip_prefix(r['relpath'].replace('\\', '/')).lower() for r in dd1 if re.match(r'dlc/[0-9]', r['relpath'].replace('\\', '/'))}
+dd1_sha_by_path = {}
 dlc_copy_paths = set()  # core paths whose bytes equal a dlc file (copied DLC content in this install)
 for r in dd1:
     p = r['relpath'].replace('\\', '/')
     if p.startswith('mods/') or p.startswith('_windows') or p.startswith('dlc/dlc/') or p.startswith('dlc/1117860'): continue
-    sp = strip_prefix(p); dd1_paths.add(sp.lower()); dd1_raw.add(p.lower())
+    if any(p.startswith(x) for x in cfg.get('DD1_exclude', [])): continue
+    sp = strip_prefix(p); dd1_paths.add(sp.lower()); dd1_raw.add(p.lower()); dd1_sha_by_path.setdefault(sp.lower(), set()).add(r['sha256'])
     m = re.match(r'(monsters|heroes)/([^/]+)/', sp)
     if not p.startswith('dlc/'):
         dd1_core_paths.add(sp.lower())
@@ -78,8 +80,17 @@ def mod_files(spec):
     if 'source' in rows[0]:
         rows = [r for r in rows if r['source'] == spec['source']]
         return [(r['path'].replace('\\', '/'), int(r['size'] or 0), r.get('sha256', '')) for r in rows]
-    return [(r['relpath'].replace('\\', '/'), int(r['size_bytes'] or 0), r.get('sha256', '')) for r in rows
-            if not any(r['relpath'].replace('\\', '/').startswith(s) for s in spec.get('skip', []))]
+    out = []
+    for r in rows:
+        p = r['relpath'].replace('\\', '/')
+        if any(p.startswith(s) for s in spec.get('skip', [])): continue
+        pre = spec.get('strip_prefix', '')
+        if pre:
+            if not p.startswith(pre): continue
+            p = p[len(pre):]
+        if spec.get('strip_features'): p = re.sub(r'^features/[^/]+/', '', p)
+        out.append((p, int(r['size_bytes'] or 0), r.get('sha256', '')))
+    return out
 
 def mod_text(spec):
     buf = []
@@ -101,7 +112,11 @@ for name, spec in cfg['mods'].items():
     mod_dll = [p for p, _, _ in body if p.lower().endswith('.dll') and p not in tool_dll]
     dlc_path_files = [p for p, _, _ in body if p.lower().startswith('dlc/')]
     exts = collections.Counter(os.path.splitext(p)[1].lower() for p, _, _ in body)
-    has_data = any(exts[e] for e in DATA_EXT); has_dll = bool(mod_dll)
+    identical = [p for p, _, h in body if h and h in dd1_sha_by_path.get(strip_prefix(p).lower(), ())]
+    ident_set = set(identical)
+    data_files = [p for p, _, _ in body if os.path.splitext(p)[1].lower() in DATA_EXT and p not in ident_set]
+    res_files = [p for p, _, _ in body if os.path.splitext(p)[1].lower() in RES_EXT]
+    has_data = bool(data_files); has_dll = bool(mod_dll)
     has_res = any(exts[e] for e in RES_EXT)
     form = '혼합' if has_data and has_dll else 'DLL' if has_dll else '데이터' if has_data else '리소스 전용' if has_res else '기타'
     areas = collections.defaultdict(lambda: {'추가': 0, '덮어쓰기': 0})
@@ -134,6 +149,12 @@ for name, spec in cfg['mods'].items():
     redef = {k: r2[k]['id_redefine_in_additive_file'] for k in ('buff', 'effect', 'quirk', 'trait') if k in r2 and r2[k]['id_redefine_in_additive_file']}
     t3 = {'new_buff_stat_types': d.get('new_buff_stat_types', []), 'new_buff_rule_types': d.get('new_buff_rule_types', []),
           'new_effect_fields': d.get('new_effect_fields', []), 'new_monster_skill_fields': d.get('new_monster_skill_fields', [])}
+    unknown3 = []
+    if cfg.get('exe_catalog'):
+        cat = open(cfg['exe_catalog'], encoding='utf-8').read()
+        for k in list(t3):
+            ok = lambda v: v.lstrip('.') in cat or v.endswith('_effects')  # exe has the generic .%s_effects field
+            keep = [v for v in t3[k] if ok(v)]; unknown3 += [v for v in t3[k] if not ok(v)]; t3[k] = keep
     kinds = []
     if add_files: kinds.append('추가')
     if over_files: kinds.append('1')
@@ -142,7 +163,8 @@ for name, spec in cfg['mods'].items():
     if has_dll: kinds.append('4')
     embedded = sorted({p.split('/')[1] for p, _, _ in body if p.startswith('mods/') and p.count('/') >= 2}) if spec.get('standalone') else []
     if spec.get('standalone'): outside = []
-    if outside: kinds.append('5 후보')
+    if spec.get('install_outside_mods'): kinds.append('5')
+    elif outside: kinds.append('5 후보')
     text = mod_text(spec)
     ddml = {k: len(re.findall(rx, text)) for k, rx in DDML_FIELDS.items()}
     ddml = {k: v for k, v in ddml.items() if v}
@@ -160,7 +182,9 @@ for name, spec in cfg['mods'].items():
     content_over = sum(areas[a]['덮어쓰기'] for a in CONTENT_AREAS if a in areas)
     sig_areas = [a for a in CONTENT_AREAS if a in areas and (areas[a]['추가'] + areas[a]['덮어쓰기']) >= 10]
     rules_over = areas.get('규칙', {}).get('덮어쓰기', 0) > 0
-    if form == '리소스 전용': mtype = '외형·리소스'
+    if spec.get('type_override'): mtype = spec['type_override']
+    elif form == '리소스 전용': mtype = '외형·리소스'
+    elif not new_h and not new_m and not has_dll and len(data_files) <= 3 and len(res_files) >= 0.8 * len([p for p, _, _ in body if not p.lower().startswith('localization/')]): mtype = '외형·리소스'
     elif has_dll and not has_data: mtype = '기능 라이브러리/DLL'
     elif (new_h or len(over_h) >= 5 or rules_over) and len(sig_areas) >= 5: mtype = '대형 오버홀'
     elif new_h and len(sig_areas) < 5: mtype = '영웅 추가'
@@ -170,10 +194,10 @@ for name, spec in cfg['mods'].items():
     type_basis = {'의미 있는 콘텐츠 영역(파일 10개 이상)': sig_areas, '새 영웅': len(new_h), '원본 영웅 info 덮어쓰기': len(over_h),
                   'rules.json 덮어쓰기': rules_over, '새 몬스터 계열': len(new_m), '콘텐츠 파일 중 덮어쓰기 비율': round(content_over / content_files, 3) if content_files else 0}
     card = {
-        '기본': {'이름': spec['title'], '출처': spec['origin'], '파일 수': len(body), '크기(MB)': round(sum(s for _, s, _ in body) / 1e6, 1),
+        '기본': {'이름': spec['title'], '설치 위치': spec.get('install_location', 'mods'), '출처': spec['origin'], '파일 수': len(body), '크기(MB)': round(sum(s for _, s, _ in body) / 1e6, 1),
                  '확장자 상위': exts.most_common(8)},
-        '모드 종류': kinds, '모드 종류 근거': {'추가 파일': len(add_files), '덮어쓰기 파일': len(over_files), 'ID 재정의': redef,
-                                         '원본 미사용 엔진 값(3)': {k: len(v) for k, v in t3.items() if v}, '설치 폴더 밖 후보(5)': outside[:10]},
+        '모드 종류': kinds, '모드 종류 근거': {'추가 파일': len(add_files), '덮어쓰기 파일': len(over_files), '덮어쓰기 중 원본과 같은 내용': len(identical), '실제 데이터 파일(같은 사본 제외)': len(data_files), 'ID 재정의': redef,
+                                         '원본 미사용 엔진 값(3)': {k: len(v) for k, v in t3.items() if v}, '엔진 목록에 없는 값(오타·무효 후보)': unknown3, '설치 폴더 밖 후보(5)': outside[:10]},
         '형태': form, '유형': mtype, '유형 근거': type_basis, '영향 영역': {a: dict(v) for a, v in sorted(areas.items())}, '콘텐츠 영역 수': len(ca),
         '몬스터 폴더': {'신규': len(new_m), '원본 파일 덮어쓰기': len(over_m), '원본 폴더에 파일만 추가(변형 등)': len(addto_m), '덮어쓴 원본 목록': over_m[:40]},
         '영웅 폴더': {'신규': new_h, '원본 info 덮어쓰기': over_h, '원본 폴더에 파일만 추가': addto_h, '새 폴더지만 info 없음(리소스만)': res_only_h},

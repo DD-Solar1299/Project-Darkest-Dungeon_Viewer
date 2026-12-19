@@ -1,0 +1,394 @@
+{
+ "DD1_inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_DD1.csv",
+ "DD1_text_root": "<work>/DD1",
+ "profiles": "<work>/merged_overhaul_profiles.json",
+ "deltas": "<work>/merged_overhaul_deltas_vs_DD1.json",
+ "id_redefine": "<work>/merged_id_redefine_counts.json",
+ "DD1_exclude": [
+  "dlc/000000_seidoreiseijyo_kr/",
+  "dlc/4964110_fires_edge/"
+ ],
+ "mods": {
+  "BM01_LLE": {
+   "title": "Lustiest Lair Expanded v1.8.7",
+   "origin": "로컬(mods)",
+   "inventory": "<PC_root>/새 폴더/03_File_Inventory.csv",
+   "source": "lle",
+   "text": [
+    "<work>/**/*"
+   ],
+   "profile_key": "BM01_LLE",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/lle"
+    ]
+   }
+  },
+  "BM02_Sunward": {
+   "title": "Sunward Isles",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<PC_root>/새 폴더/BM02_Sunward_Isles_20261208/03_File_Inventory.csv",
+   "source": "sunward",
+   "text": [
+    "<PC_root>/새 폴더/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "<PC_root>/새 폴더/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   ],
+   "profile_key": "BM02_Sunward",
+   "loader": {
+    "type": "decl",
+    "dsl": "<PC_root>/새 폴더/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "json": "<PC_root>/새 폴더/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   }
+  },
+  "BM03_KCC": {
+   "title": "Koala's Crusader Collection(KCC)",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<PC_root>/새 폴더/BM03_KCC_20261208/03_File_Inventory.csv",
+   "source": "kcc",
+   "text": [
+    "<PC_root>/새 폴더/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "<PC_root>/새 폴더/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   ],
+   "profile_key": "BM03_KCC",
+   "loader": {
+    "type": "decl",
+    "dsl": "<PC_root>/새 폴더/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "json": "<PC_root>/새 폴더/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   }
+  },
+  "BM04_BR": {
+   "title": "Black Reliquary",
+   "origin": "독립 실행형",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "source": null,
+   "text": [
+    "<work>/BR/**/*"
+   ],
+   "profile_key": "BM04_BR",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR"
+    ],
+    "skip": [
+     "_windows",
+     "_windowsnosteam"
+    ]
+   },
+   "standalone": true,
+   "skip": [
+    "_windows",
+    "_windowsnosteam"
+   ]
+  },
+  "BM05_PBD": {
+   "title": "Pitch Black Dungeon",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<PC_root>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/03_File_Inventory.csv",
+   "source": "pbd",
+   "text": [
+    "<PC_root>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "<PC_root>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   ],
+   "profile_key": "BM05_PBD",
+   "loader": {
+    "type": "decl",
+    "dsl": "<PC_root>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "json": "<PC_root>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   }
+  },
+  "BM06_Nightmare": {
+   "title": "The Nightmare",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<PC_root>/새 폴더/BM06_The_Nightmare_20261209/03_File_Inventory.csv",
+   "source": "nightmare",
+   "text": [
+    "<PC_root>/새 폴더/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "<PC_root>/새 폴더/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   ],
+   "profile_key": "BM06_Nightmare",
+   "loader": {
+    "type": "decl",
+    "dsl": "<PC_root>/새 폴더/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "json": "<PC_root>/새 폴더/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   }
+  },
+  "BM07_Vermintide": {
+   "title": "Vermintide",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<PC_root>/새 폴더/BM07_Vermintide_20261209/03_File_Inventory.csv",
+   "source": "vermin",
+   "text": [
+    "<PC_root>/새 폴더/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "<PC_root>/새 폴더/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   ],
+   "profile_key": "BM07_Vermintide",
+   "loader": {
+    "type": "decl",
+    "dsl": "<PC_root>/새 폴더/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "json": "<PC_root>/새 폴더/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   }
+  },
+  "OM_sfm_video": {
+   "title": "SFM Video (BM12)",
+   "origin": "로컬(LLE 배포 폴더)",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_sfm_video.csv",
+   "text": [
+    "<work>/sfm_video/**/*"
+   ],
+   "profile_key": "OM_sfm_video",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/sfm_video"
+    ]
+   },
+   "skip": [
+    "cheat/"
+   ]
+  },
+  "OM_lle_ui": {
+   "title": "Lustiest Lair: Expanded UI Overhaul",
+   "origin": "로컬(LLE 배포 폴더)",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_lle_ui.csv",
+   "text": [
+    "<work>/lle_ui/**/*"
+   ],
+   "profile_key": "OM_lle_ui",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/lle_ui"
+    ]
+   }
+  },
+  "OM_ws_3397540211": {
+   "title": "Immersive Weald Backgrounds",
+   "origin": "Workshop 3397540211",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_ws_3397540211.csv",
+   "text": [
+    "<work>/ws_3397540211/**/*"
+   ],
+   "profile_key": "OM_ws_3397540211",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/ws_3397540211"
+    ]
+   }
+  },
+  "OM_ws_3642705386": {
+   "title": "Little bandits",
+   "origin": "Workshop 3642705386",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_ws_3642705386.csv",
+   "text": [
+    "<work>/ws_3642705386/**/*"
+   ],
+   "profile_key": "OM_ws_3642705386",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/ws_3642705386"
+    ]
+   }
+  },
+  "OM_ws_3855418753": {
+   "title": "Elite bandit change",
+   "origin": "Workshop 3855418753",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_ws_3855418753.csv",
+   "text": [
+    "<work>/ws_3855418753/**/*"
+   ],
+   "profile_key": "OM_ws_3855418753",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/ws_3855418753"
+    ]
+   }
+  },
+  "OM_dd_mod_lib": {
+   "title": "DD Mod Lib",
+   "origin": "로컬(mods, DDModLoader 기능 모음)",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_dd_mod_lib.csv",
+   "text": [
+    "<work>/dd_mod_lib_empty/**/*"
+   ],
+   "profile_key": "OM_dd_mod_lib",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/dd_mod_lib_empty"
+    ]
+   }
+  },
+  "OM_hero_skin_viewer": {
+   "title": "Hero Skin Viewer 1.5",
+   "origin": "로컬(mods, 배포 ZIP 구조)",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_hero_skin_viewer.csv",
+   "text": [
+    "<work>/hero_skin_viewer/mods/Hero_Skin_Viewer_1_5/**/*"
+   ],
+   "profile_key": "OM_hero_skin_viewer",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/hero_skin_viewer/mods/Hero_Skin_Viewer_1_5"
+    ]
+   },
+   "strip_prefix": "mods/Hero_Skin_Viewer_1_5/",
+   "skip": [
+    "mods/Hero_Skin_Viewer_1_5/source/"
+   ]
+  },
+  "OM_dlc_seidoreiseijyo": {
+   "title": "seidoreiseijyo_kr (dlc 폴더 설치 영웅)",
+   "origin": "설치 폴더 dlc/000000_seidoreiseijyo_kr",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_dlc_seidoreiseijyo.csv",
+   "text": [
+    "<work>/dlc_seidoreiseijyo/**/*"
+   ],
+   "profile_key": "OM_dlc_seidoreiseijyo",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/dlc_seidoreiseijyo"
+    ]
+   },
+   "install_location": "dlc/000000_seidoreiseijyo_kr",
+   "install_outside_mods": true
+  },
+  "OM_dlc_fires_edge": {
+   "title": "Fire's Edge (공식 DLC, 참고)",
+   "origin": "공식 DLC dlc/4964110_fires_edge",
+   "inventory": "<PC_root>/other_mods_20261219/inventory_dlc_fires_edge.csv",
+   "text": [
+    "<work>/dlc_fires_edge/**/*"
+   ],
+   "profile_key": "OM_dlc_fires_edge",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/dlc_fires_edge"
+    ]
+   },
+   "install_location": "dlc/4964110_fires_edge",
+   "type_override": "공식 DLC(참고)",
+   "strip_features": true
+  },
+  "OM_br_fasterscouting": {
+   "title": "BR 내장: Faster Scouting",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_fasterscouting/**/*"
+   ],
+   "profile_key": "OM_br_fasterscouting",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_fasterscouting"
+    ]
+   },
+   "strip_prefix": "mods/br_fasterscouting/"
+  },
+  "OM_br_fasterwalking": {
+   "title": "BR 내장: Faster Walking",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_fasterwalking/**/*"
+   ],
+   "profile_key": "OM_br_fasterwalking",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_fasterwalking"
+    ]
+   },
+   "strip_prefix": "mods/br_fasterwalking/"
+  },
+  "OM_br_hexer": {
+   "title": "BR 내장: Hexer",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_hexer/**/*"
+   ],
+   "profile_key": "OM_br_hexer",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_hexer"
+    ]
+   },
+   "strip_prefix": "mods/br_hexer/"
+  },
+  "OM_br_philo": {
+   "title": "BR 내장: Philomath",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_philo/**/*"
+   ],
+   "profile_key": "OM_br_philo",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_philo"
+    ]
+   },
+   "strip_prefix": "mods/br_philo/"
+  },
+  "OM_br_thrall": {
+   "title": "BR 내장: Thrall",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_thrall/**/*"
+   ],
+   "profile_key": "OM_br_thrall",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_thrall"
+    ]
+   },
+   "strip_prefix": "mods/br_thrall/"
+  },
+  "OM_br_veiled": {
+   "title": "BR 내장: Veiled",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_veiled/**/*"
+   ],
+   "profile_key": "OM_br_veiled",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_veiled"
+    ]
+   },
+   "strip_prefix": "mods/br_veiled/"
+  },
+  "OM_br_visual_intensity": {
+   "title": "BR 내장: Visual Intensity",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<PC_root>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<work>/BR/mods/br_visual_intensity/**/*"
+   ],
+   "profile_key": "OM_br_visual_intensity",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<work>/BR/mods/br_visual_intensity"
+    ]
+   },
+   "strip_prefix": "mods/br_visual_intensity/"
+  }
+ },
+ "exe_catalog": "<project-files>/mod-load-rules/DD1_in_frame_support_catalog_20261219.json"
+}
