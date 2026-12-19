@@ -1,0 +1,1052 @@
+{
+ "BM01_LLE": {
+  "source": "BM01_LLE",
+  "new_effect_fields": [
+   "cure_disease"
+  ],
+  "new_monster_skill_fields": [
+   "can_crit_heal",
+   "can_display_selection",
+   "can_display_skill_name",
+   "ignore_guard"
+  ],
+  "new_buff_stat_types": [
+   "ambush_chance",
+   "hp_dot_bleed_duration_received_percent",
+   "hp_dot_poison_duration_received_percent",
+   "quirk_tag_evolution_duration",
+   "random_target_friendly_chance",
+   "stress_dot_amount_percent",
+   "torch_increase_percent"
+  ],
+  "new_buff_rule_types": [],
+  "trait_delta": [
+   {
+    "id": "estrus",
+    "type": "affliction",
+    "status": "new",
+    "path": "shared/trait/hentai_dungeon.trait_library.json",
+    "buff_ids": [
+     "STUNRESIST-15",
+     "BLIGHTRESIST-15",
+     "BLEEDRESIST-15",
+     "DISEASERESIST-75",
+     "DEBUFFRESIST-15",
+     "MOVERESIST-15",
+     "TRAPRESIST-15",
+     "MAXHP-10",
+     "DMGL-25",
+     "DMGH-25",
+     "DEF10",
+     "SPD2"
+    ],
+    "act_out_ids": [
+     "attack_friendly",
+     "attack_self",
+     "bark_stress",
+     "block_buff",
+     "block_camping_meal",
+     "block_camping_skill_performer",
+     "block_camping_skill_target",
+     "block_combat_retreat",
+     "block_effect",
+     "block_heal",
+     "block_item",
+     "block_move",
+     "buff_party",
+     "buff_random_party_member",
+     "change_pos",
+     "comment_ally_attack_hit",
+     "comment_ally_attack_missed",
+     "comment_ally_hit",
+     "comment_ally_missed",
+     "comment_curio_interaction",
+     "comment_move",
+     "comment_self_hit",
+     "comment_self_missed",
+     "comment_trap_triggered",
+     "consume_item",
+     "heal_self",
+     "ignore_command",
+     "mark_self",
+     "nothing",
+     "random_command",
+     "retreat_from_combat",
+     "stress_heal_party",
+     "stress_heal_self"
+    ]
+   }
+  ],
+  "rules_changed": {
+   "/disease_after_quest_min_chance": {
+    "base": 0.05,
+    "mod": 0.02
+   },
+   "/disease_max_chance": {
+    "base": 0.32,
+    "mod": 0.1
+   }
+  },
+  "new_actor_dot_update_types": [
+   "after_turn_friendly"
+  ],
+  "actor_dot_ids": [
+   "cursemarked",
+   "spectre_adotpassive_0",
+   "spectre_adotpassive_1"
+  ],
+  "monster_skills_new": 1201,
+  "monster_dirs_new": 87
+ },
+ "BM04_BR": {
+  "source": "BM04_BR",
+  "new_effect_fields": [
+   ".on_hit",
+   "bleed",
+   "crit_doet_apply_to_roll",
+   "cure_disease",
+   "daze",
+   "individual_target_actor_rolls",
+   "is_knowledgeable",
+   "max_hp_multiply",
+   "self_target_valid"
+  ],
+  "new_monster_skill_fields": [
+   "beast1_effects",
+   "beast3_effects",
+   "beast3_mode1_effects",
+   "beast5_effects",
+   "can",
+   "human1_mode2_effects",
+   "human1_mode3_effects",
+   "human3_mode2_effects",
+   "human3_mode3_effects",
+   "human5_mode1_effects",
+   "human5_mode2_effects",
+   "human5_mode3_effects",
+   "ignore_deathsdoor",
+   "ignore_guard"
+  ],
+  "new_buff_stat_types": [
+   "ambush_chance",
+   "buff_duration_percent",
+   "cure_bleed_chance",
+   "cure_bleed_received_chance",
+   "cure_poison_chance",
+   "cure_poison_received_chance",
+   "deathblow_chance",
+   "guard_duration_received_percent",
+   "heartattack_stress_heal_percent",
+   "hp_dot_bleed",
+   "hp_dot_bleed_amount_percent",
+   "hp_dot_bleed_amount_received_percent",
+   "hp_dot_bleed_duration_percent",
+   "hp_dot_bleed_duration_received_percent",
+   "hp_dot_poison",
+   "hp_dot_poison_amount_percent",
+   "hp_dot_poison_amount_received_percent",
+   "hp_dot_poison_duration_received_percent",
+   "hp_heal_amount",
+   "hp_heal_dot_amount_percent",
+   "hp_heal_dot_duration_percent",
+   "ignore_guard",
+   "quirk_tag_evolution_duration",
+   "random_target_friendly_chance",
+   "riposte",
+   "riposte_duration_percent",
+   "riposte_on_hit_chance",
+   "riposte_on_miss_chance",
+   "stress_dot",
+   "stress_dot_amount_percent",
+   "stress_dot_amount_received_percent",
+   "stress_dot_duration_percent",
+   "stress_dot_duration_received_percent",
+   "tag",
+   "torch_decrease_percent",
+   "torch_increase_percent",
+   "torchlight_burn_percent",
+   "transfer_buff_from_attacker_chance"
+  ],
+  "new_buff_rule_types": [
+   "activated_first",
+   "activated_last",
+   "has_item_type",
+   "in_room",
+   "target_hpabove",
+   "target_hpbelow",
+   "target_is_stealthed",
+   "torch_setting"
+  ],
+  "trait_delta": [
+   {
+    "id": "berserk",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "test",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "fearful",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "paranoid",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "selfish",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "masochistic",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "abusive",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "depressed",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "irrational",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "stalwart",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "courageous",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "focused",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "powerful",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "vigorous",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "cannibalistic",
+    "type": "affliction",
+    "status": "new",
+    "path": "shared/trait/hexer.trait_library.json",
+    "buff_ids": [
+     "DMGL25",
+     "DMGH25",
+     "CRIT10",
+     "DEF-10",
+     "DEBUFFSKILL-20"
+    ],
+    "act_out_ids": [
+     "attack_friendly",
+     "attack_self",
+     "bark_stress",
+     "block_buff",
+     "block_camping_meal",
+     "block_camping_skill_performer",
+     "block_camping_skill_target",
+     "block_combat_retreat",
+     "block_effect",
+     "block_heal",
+     "block_item",
+     "block_move",
+     "buff_party",
+     "buff_random_party_member",
+     "change_pos",
+     "comment_ally_attack_hit",
+     "comment_ally_attack_missed",
+     "comment_ally_hit",
+     "comment_ally_missed",
+     "comment_curio_interaction",
+     "comment_move",
+     "comment_self_hit",
+     "comment_self_missed",
+     "comment_trap_triggered",
+     "consume_item",
+     "heal_self",
+     "ignore_command",
+     "mark_self",
+     "nothing",
+     "random_command",
+     "retreat_from_combat",
+     "stress_heal_party",
+     "stress_heal_self"
+    ]
+   },
+   {
+    "id": "thrallferocious",
+    "type": "affliction",
+    "status": "new",
+    "path": "shared/trait/thrall.trait_library.json",
+    "buff_ids": [
+     "FEROCIOUS_DMGH_BUFF",
+     "FEROCIOUS_DMGL_BUFF",
+     "FEROCIOUS_SPD_BUFF",
+     "FEROCIOUS_ACC_DEBUFF"
+    ],
+    "act_out_ids": [
+     "attack_friendly",
+     "attack_self",
+     "bark_stress",
+     "block_buff",
+     "block_camping_meal",
+     "block_camping_skill_performer",
+     "block_camping_skill_target",
+     "block_combat_retreat",
+     "block_effect",
+     "block_heal",
+     "block_item",
+     "block_move",
+     "buff_party",
+     "buff_random_party_member",
+     "change_pos",
+     "comment_ally_attack_hit",
+     "comment_ally_attack_missed",
+     "comment_ally_hit",
+     "comment_ally_missed",
+     "comment_curio_interaction",
+     "comment_move",
+     "comment_self_hit",
+     "comment_self_missed",
+     "comment_trap_triggered",
+     "heal_self",
+     "ignore_command",
+     "mark_self",
+     "nothing",
+     "random_command",
+     "retreat_from_combat",
+     "stress_heal_party",
+     "stress_heal_self"
+    ]
+   },
+   {
+    "id": "consumed",
+    "type": "affliction",
+    "status": "new",
+    "path": "shared/trait/philomath.trait_library.json",
+    "buff_ids": [
+     "CONS_DMG_HIGH",
+     "CONS_DMG_LOW",
+     "CONS_STRESS",
+     "CONS_STRESS_HEAL",
+     "CONS_DODGE",
+     "CONS_BLIGHT",
+     "CONS_BLEED",
+     "CONS_DISEASE",
+     "CONS_DEBUFF",
+     "CONS_MOVE",
+     "CONS_FIXED_GAMBLING",
+     "CONS_FIXED_BROTHEL",
+     "CONS_FIXED_MEDITATION",
+     "CONS_FIXED_PRAYER",
+     "CONS_FIXED_FLAGELLATION",
+     "PHILO_CAMP_MEAL_STRESSREC"
+    ],
+    "act_out_ids": [
+     "attack_friendly",
+     "bark_stress",
+     "block_camping_meal",
+     "block_camping_skill_performer",
+     "block_camping_skill_target",
+     "block_combat_retreat",
+     "block_heal",
+     "change_pos",
+     "comment_curio_interaction",
+     "comment_self_hit",
+     "comment_trap_triggered",
+     "mark_self",
+     "nothing",
+     "random_command"
+    ]
+   }
+  ],
+  "rules_changed": {
+   "/affliction_base_onset_chance": {
+    "base": 0.75,
+    "mod": 0.85
+   },
+   "/affliction_critical_success_chance": {
+    "base": 0.25,
+    "mod": 0.15
+   },
+   "/affliction_max_chance": {
+    "base": 0.99,
+    "mod": 1.0
+   },
+   "/affliction_min_chance": {
+    "base": 0.05,
+    "mod": 0.0
+   },
+   "/ambush_torch_reduction": {
+    "base": -100,
+    "mod": -99.65
+   },
+   "/combat_retreat_bonus_chance_per_attempt": {
+    "base": 0.05,
+    "mod": 0.1
+   },
+   "/combat_retreat_chance": {
+    "base": 0.7,
+    "mod": 0.8
+   },
+   "/disease_after_quest_min_chance": {
+    "base": 0.05,
+    "mod": 0.01
+   },
+   "/disease_after_quest_min_resolve_level": {
+    "base": 2,
+    "mod": 3
+   },
+   "/disease_max_chance": {
+    "base": 0.32,
+    "mod": 0.28
+   },
+   "/heal_buff_percent_max": {
+    "base": 2.0,
+    "mod": 100.0
+   },
+   "/initiative_base": {
+    "base": 8,
+    "mod": 12
+   },
+   "/negStress100Success": {
+    "base": 0.5,
+    "mod": 0.4
+   },
+   "/quirks_fated_miss2hitconvertchance": {
+    "base": 0.1,
+    "mod": 0.25
+   },
+   "/quirks_max_locked_negative": {
+    "base": 3,
+    "mod": 5
+   },
+   "/quirks_max_locked_positive": {
+    "base": 3,
+    "mod": 0
+   },
+   "/quirks_max_positive": {
+    "base": 5,
+    "mod": 7
+   },
+   "/scouting_chance_base": {
+    "base": 0.25,
+    "mod": 0.1
+   },
+   "/stall_round_reset_threshold": {
+    "base": 4,
+    "mod": 3
+   },
+   "/stall_round_stress_effect_threshold": {
+    "base": 3,
+    "mod": 2
+   },
+   "/stall_round_summon_effect_threshold": {
+    "base": 4,
+    "mod": 3
+   },
+   "/stress_affliction_critically_resisted": {
+    "base": 45.0,
+    "mod": 15.0
+   },
+   "/stress_affliction_resisted": {
+    "base": 45.0,
+    "mod": 15.0
+   },
+   "/stress_dmg_buff_min": {
+    "base": 0.2,
+    "mod": -0.0
+   },
+   "/surprise_ambush_monsters_base_chance": {
+    "base": 0.0,
+    "mod": -1.0
+   },
+   "/surprise_ambush_party_base_chance": {
+    "base": 1.0,
+    "mod": 3.0
+   },
+   "/surprise_corridor_monsters_base_chance": {
+    "base": 0.1,
+    "mod": -1.0
+   },
+   "/surprise_known_corridor_monsters_base_chance": {
+    "base": 0.25,
+    "mod": -1.0
+   },
+   "/surprise_known_room_monsters_base_chance": {
+    "base": 0.25,
+    "mod": -1.0
+   },
+   "/surprise_max_monsters_surprised_chance": {
+    "base": 0.65,
+    "mod": 1
+   },
+   "/surprise_max_party_surprised_chance": {
+    "base": 0.65,
+    "mod": 1
+   },
+   "/surprise_room_monsters_base_chance": {
+    "base": 0.1,
+    "mod": -1.0
+   },
+   "/trinkets_equipped_warning_dungeon_min_difficulty": {
+    "base": 3,
+    "mod": 1
+   }
+  },
+  "new_actor_dot_update_types": [
+   "after_each_egg_layed_by_sasiji",
+   "after_turn_attack_kill",
+   "after_turn_friendly"
+  ],
+  "actor_dot_ids": [
+   "amberblight",
+   "amberblight_friendly",
+   "cactonid_kill",
+   "enemy_amberblight",
+   "enemy_expiated",
+   "enemy_friendly_amberblight",
+   "enraged",
+   "expiated",
+   "frantic",
+   "ghoul_kill",
+   "giant_kill",
+   "heaven_hairpin_trinket_AD",
+   "hell_hairpin_trinket_AD",
+   "hero_leeching",
+   "kvarotz_kill",
+   "leeching",
+   "levantine_kill",
+   "lost_kill",
+   "plagued",
+   "prey",
+   "reset_challenge",
+   "shiny",
+   "tin_flute_trinket_AD",
+   "troglodyte_kill",
+   "wildlander_kill",
+   "wildlife_kill"
+  ],
+  "monster_skills_new": 2053,
+  "monster_dirs_new": 122
+ },
+ "BM02_Sunward": {
+  "source": "BM02_Sunward",
+  "new_effect_fields": [
+   "cure_disease"
+  ],
+  "new_monster_skill_fields": [
+   "can_crit_heal",
+   "per_battle_limit"
+  ],
+  "new_buff_stat_types": [
+   "guard_duration_received_percent",
+   "hp_dot_bleed_amount_percent",
+   "hp_dot_bleed_amount_received_percent",
+   "hp_dot_poison_amount_percent",
+   "hp_dot_poison_amount_received_percent",
+   "hp_heal_amount",
+   "stress_dot_duration_received_percent",
+   "torchlight_burn_percent"
+  ],
+  "new_buff_rule_types": [
+   "target_hpabove",
+   "target_hpbelow"
+  ],
+  "trait_delta": [],
+  "rules_changed": {},
+  "new_actor_dot_update_types": [],
+  "actor_dot_ids": [
+   "bloodied1",
+   "bloodied2",
+   "bloodied3",
+   "eyestick",
+   "fog",
+   "spiders1",
+   "spiders2",
+   "spiders3"
+  ],
+  "monster_skills_new": 212,
+  "monster_dirs_new": 19
+ },
+ "BM03_KCC": {
+  "source": "BM03_KCC",
+  "new_effect_fields": [
+   "individual_target_actor_rolls"
+  ],
+  "new_monster_skill_fields": [
+   "can_crit_heal",
+   "ignore_guard",
+   "is_continue_turn",
+   "is_monster_rerank_valid_on_attack",
+   "is_user_selected_targets",
+   "per_turn_limit"
+  ],
+  "new_buff_stat_types": [
+   "hp_dot_bleed_amount_received_percent",
+   "hp_dot_bleed_duration_received_percent",
+   "hp_dot_poison_amount_received_percent",
+   "hp_dot_poison_duration_received_percent",
+   "quirk_tag_evolution_duration",
+   "stress_dot_amount_received_percent"
+  ],
+  "new_buff_rule_types": [],
+  "trait_delta": [],
+  "rules_changed": {},
+  "new_actor_dot_update_types": [],
+  "actor_dot_ids": [
+   "kcc_dazzled_1",
+   "kcc_dazzled_3",
+   "kcc_dazzled_5",
+   "kcc_shriek_gib",
+   "kcc_sting_3",
+   "kcc_sting_5"
+  ],
+  "monster_skills_new": 319,
+  "monster_dirs_new": 20
+ },
+ "BM05_PBD": {
+  "source": "BM05_PBD",
+  "new_effect_fields": [],
+  "new_monster_skill_fields": [
+   "is_user_selected_targets"
+  ],
+  "new_buff_stat_types": [
+   "hp_heal_amount"
+  ],
+  "new_buff_rule_types": [
+   "activated_last"
+  ],
+  "trait_delta": [
+   {
+    "id": "test",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "fearful",
+    "type": "affliction",
+    "status": "changed",
+    "changes": {
+     "start_turn_chances": {
+      "base": {
+       "nothing": 26,
+       "bark_stress": 4,
+       "change_pos": 4,
+       "ignore_command": 4
+      },
+      "mod": {
+       "nothing": 18,
+       "bark_stress": 4,
+       "change_pos": 4,
+       "ignore_command": 4
+      }
+     }
+    }
+   },
+   {
+    "id": "paranoid",
+    "type": "affliction",
+    "status": "changed",
+    "changes": {
+     "start_turn_chances": {
+      "base": {
+       "nothing": 22,
+       "bark_stress": 3,
+       "change_pos": 3,
+       "random_command": 3,
+       "attack_friendly": 1
+      },
+      "mod": {
+       "nothing": 14,
+       "bark_stress": 3,
+       "change_pos": 3,
+       "random_command": 3,
+       "attack_friendly": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "selfish",
+    "type": "affliction",
+    "status": "changed",
+    "changes": {
+     "start_turn_chances": {
+      "base": {
+       "nothing": 24,
+       "bark_stress": 3,
+       "change_pos": 3,
+       "ignore_command": 3,
+       "random_command": 3
+      },
+      "mod": {
+       "nothing": 16,
+       "bark_stress": 3,
+       "change_pos": 3,
+       "ignore_command": 3,
+       "random_command": 3
+      }
+     }
+    }
+   },
+   {
+    "id": "masochistic",
+    "type": "affliction",
+    "status": "changed",
+    "changes": {
+     "start_turn_chances": {
+      "base": {
+       "nothing": 8,
+       "bark_stress": 1,
+       "change_pos": 1,
+       "attack_self": 1,
+       "mark_self": 1
+      },
+      "mod": {
+       "nothing": 8,
+       "bark_stress": 1,
+       "change_pos": 1,
+       "attack_self": 1,
+       "mark_self": 1,
+       "buff_random_party_member": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "abusive",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "depressed",
+    "type": "affliction",
+    "status": "changed",
+    "changes": {
+     "start_turn_chances": {
+      "base": {
+       "nothing": 13,
+       "bark_stress": 1,
+       "change_pos": 2,
+       "ignore_command": 1,
+       "random_command": 1,
+       "attack_self": 1,
+       "mark_self": 1
+      },
+      "mod": {
+       "nothing": 9,
+       "bark_stress": 1,
+       "change_pos": 2,
+       "ignore_command": 1,
+       "random_command": 1,
+       "attack_self": 1,
+       "mark_self": 1,
+       "buff_random_party_member": 1
+      }
+     }
+    }
+   },
+   {
+    "id": "irrational",
+    "type": "affliction",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "stalwart",
+    "type": "virtue",
+    "status": "changed",
+    "changes": {
+     "buff_ids": {
+      "base": [
+       "STUNRESIST25",
+       "BLIGHTRESIST25",
+       "BLEEDRESIST25",
+       "DISEASERESIST25",
+       "DEBUFFRESIST25",
+       "MOVERESIST25",
+       "virtueStalwartBuff1",
+       "virtueStalwartBuff2"
+      ],
+      "mod": [
+       "STUNRESIST25",
+       "BLIGHTRESIST25",
+       "BLEEDRESIST25",
+       "DISEASERESIST25",
+       "DEBUFFRESIST25",
+       "MOVERESIST25",
+       "virtueStalwartBuff1"
+      ]
+     }
+    }
+   },
+   {
+    "id": "courageous",
+    "type": "virtue",
+    "status": "changed",
+    "changes": {
+     "buff_ids": {
+      "base": [
+       "STUNRESIST25",
+       "BLIGHTRESIST25",
+       "BLEEDRESIST25",
+       "DISEASERESIST25",
+       "DEBUFFRESIST25",
+       "MOVERESIST25",
+       "virtueCourageousBuff1",
+       "virtueCourageousBuff2"
+      ],
+      "mod": [
+       "STUNRESIST25",
+       "BLIGHTRESIST25",
+       "BLEEDRESIST25",
+       "DISEASERESIST25",
+       "DEBUFFRESIST25",
+       "MOVERESIST25",
+       "virtueCourageousBuff1"
+      ]
+     }
+    }
+   },
+   {
+    "id": "focused",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "powerful",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   },
+   {
+    "id": "vigorous",
+    "type": "virtue",
+    "status": "same",
+    "changes": {}
+   }
+  ],
+  "rules_changed": {
+   "/affliction_min_chance": {
+    "base": 0.05,
+    "mod": 0.0
+   },
+   "/cutoffAlwaysHit": {
+    "base": 0.95,
+    "mod": 0.9
+   },
+   "/disease_after_quest_min_chance": {
+    "base": 0.05,
+    "mod": 0
+   },
+   "/disease_hero_disease_resist_weight": {
+    "base": 0.33,
+    "mod": 0
+   },
+   "/disease_max_chance": {
+    "base": 0.32,
+    "mod": 0
+   },
+   "/heal_buff_percent_max": {
+    "base": 2.0,
+    "mod": 100.0
+   },
+   "/negStress0Failure": {
+    "base": 0.4,
+    "mod": 0.08
+   },
+   "/negStress0Success": {
+    "base": 0.3,
+    "mod": 0.05
+   },
+   "/negStress100Failure": {
+    "base": 0.7,
+    "mod": 0.132
+   },
+   "/negStress100Success": {
+    "base": 0.5,
+    "mod": 0.1
+   },
+   "/new_game_plus_hero_death_limit": {
+    "base": 13,
+    "mod": 9999
+   },
+   "/new_game_plus_week_limit": {
+    "base": 91,
+    "mod": 9999
+   },
+   "/player_crit/companion_stress_relief": {
+    "base": 3,
+    "mod": 4
+   },
+   "/player_crit/stress_relief": {
+    "base": 3,
+    "mod": 4
+   },
+   "/posStress0Failure": {
+    "base": 0.4,
+    "mod": 0.07
+   },
+   "/posStress0Success": {
+    "base": 0.5,
+    "mod": 0.09
+   },
+   "/posStress100Failure": {
+    "base": 0.25,
+    "mod": 0.04
+   },
+   "/posStress100Success": {
+    "base": 0.4,
+    "mod": 0.09
+   },
+   "/quirk_negative_locked_after_turn_count": {
+    "base": 2,
+    "mod": 4
+   },
+   "/quirks_fated_miss2hitconvertchance": {
+    "base": 0.1,
+    "mod": 0.2
+   },
+   "/scouting_chance_base": {
+    "base": 0.25,
+    "mod": 0
+   },
+   "/stall_enemy_size_threshold": {
+    "base": 2,
+    "mod": 1
+   },
+   "/stress_dmg_buff_min": {
+    "base": 0.2,
+    "mod": 0
+   }
+  },
+  "new_actor_dot_update_types": [],
+  "actor_dot_ids": [],
+  "monster_skills_new": 768,
+  "monster_dirs_new": 16
+ },
+ "BM06_Nightmare": {
+  "source": "BM06_Nightmare",
+  "new_effect_fields": [
+   "individual_target_actor_rolls"
+  ],
+  "new_monster_skill_fields": [],
+  "new_buff_stat_types": [
+   "hp_dot_bleed_amount_percent",
+   "hp_dot_bleed_duration_percent",
+   "hp_dot_poison_amount_percent",
+   "transfer_buff_from_attacker_chance"
+  ],
+  "new_buff_rule_types": [],
+  "trait_delta": [],
+  "rules_changed": {},
+  "new_actor_dot_update_types": [],
+  "actor_dot_ids": [],
+  "monster_skills_new": 0,
+  "monster_dirs_new": 0
+ },
+ "BM07_Vermintide": {
+  "source": "BM07_Vermintide",
+  "new_effect_fields": [
+   "buff_sub_type",
+   "daze"
+  ],
+  "new_monster_skill_fields": [
+   "dw_eager_eager_effects",
+   "dw_eager_shaken_effects",
+   "dw_eager_steady_effects",
+   "dw_shaken_eager_effects",
+   "dw_shaken_shaken_effects",
+   "dw_shaken_steady_effects",
+   "dw_steady_eager_effects",
+   "dw_steady_shaken_effects",
+   "dw_steady_steady_effects",
+   "ignore_guard",
+   "is_continue_turn",
+   "large_e_effects",
+   "large_n_effects",
+   "per_battle_limit"
+  ],
+  "new_buff_stat_types": [
+   "ambush_chance",
+   "cure_bleed_received_chance",
+   "cure_poison_received_chance",
+   "deathblow_chance",
+   "heartattack_stress_heal_percent",
+   "hp_dot_bleed_amount_received_percent",
+   "hp_dot_bleed_duration_percent",
+   "hp_dot_poison",
+   "hp_dot_poison_amount_received_percent",
+   "hp_heal_amount",
+   "hp_heal_dot_amount_percent",
+   "ignore_guard",
+   "quirk_tag_evolution_duration",
+   "stress_dot_amount_received_percent",
+   "tag",
+   "torch_increase_percent",
+   "torchlight_burn_percent"
+  ],
+  "new_buff_rule_types": [
+   "in_room",
+   "target_hpbelow"
+  ],
+  "trait_delta": [],
+  "rules_changed": {},
+  "new_actor_dot_update_types": [
+   "after_turn_attack_kill",
+   "after_turn_friendly"
+  ],
+  "actor_dot_ids": [
+   "DM_beyond_time_attack",
+   "DM_beyond_time_friendly",
+   "DM_beyond_time_kill",
+   "censer_last_will",
+   "poetid_scar",
+   "priest_plague_curse",
+   "quirk_vmt_self_AD"
+  ],
+  "monster_skills_new": 2462,
+  "monster_dirs_new": 38
+ }
+}

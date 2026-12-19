@@ -1,0 +1,54 @@
+{
+ "DD1": {
+  "type": "raw",
+  "roots": [
+   "<DD1 원본 텍스트 폴더>"
+  ],
+  "skip": [
+   "dlc/dlc",
+   "dlc/1117860_arena_mp",
+   "mods"
+  ]
+ },
+ "BM01_LLE": {
+  "type": "raw",
+  "roots": [
+   "<BM01_LLE 원본 텍스트 폴더>"
+  ]
+ },
+ "BM04_BR": {
+  "type": "raw",
+  "roots": [
+   "<BM04_BR 원본 텍스트 폴더>"
+  ],
+  "skip": [
+   "_windows",
+   "_windowsnosteam"
+  ]
+ },
+ "BM02_Sunward": {
+  "type": "decl",
+  "dsl": "<PC 분석 폴더>/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+  "json": "<PC 분석 폴더>/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+ },
+ "BM03_KCC": {
+  "type": "decl",
+  "dsl": "<PC 분석 폴더>/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+  "json": "<PC 분석 폴더>/BM03_KCC_20261208/kcc_json_objects.jsonl"
+ },
+ "BM05_PBD": {
+  "type": "decl",
+  "dsl": "<PC 분석 폴더>/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+  "json": "<PC 분석 폴더>/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+ },
+ "BM06_Nightmare": {
+  "type": "decl",
+  "dsl": "<PC 분석 폴더>/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+  "json": "<PC 분석 폴더>/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+ },
+ "BM07_Vermintide": {
+  "type": "decl",
+  "dsl": "<PC 분석 폴더>/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+  "json": "<PC 분석 폴더>/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+ }
+}
