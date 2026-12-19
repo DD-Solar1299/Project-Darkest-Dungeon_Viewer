@@ -21,10 +21,10 @@
 
 - **기본**: 출처 로컬(mods), 파일 5,960개, 1120.1 MB
 - **모드 종류**: 추가 + 1 + 2 + 3 (추가 파일 4,234, 덮어쓰기 파일 1,726, ID 재정의 {'effect': 1}, 원본 미사용 엔진 값 {'new_buff_stat_types': 7, 'new_effect_fields': 1, 'new_monster_skill_fields': 4})
-- **형태/유형**: 데이터 / 대형 오버홀. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['영웅', '몬스터·스킬', '지역·편성·퀘스트', '전투 체계', '아이템', '마을'], '새 영웅': 5, '원본 영웅 info 덮어쓰기': 18, 'rules.json 덮어쓰기': True, '새 몬스터 계열': 95, '콘텐츠 파일 중 덮어쓰기 비율': 0.29}
+- **형태/유형**: 데이터 / 대형 오버홀. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['영웅', '몬스터·스킬', '지역·편성·퀘스트', '전투 체계', '아이템', '마을'], '새 영웅': 1, '원본 영웅 info 덮어쓰기': 18, 'rules.json 덮어쓰기': True, '새 몬스터 계열': 95, '콘텐츠 파일 중 덮어쓰기 비율': 0.29}
 - **영향 영역(추가/덮어쓰기)**: 규칙 0/1, 기타 48/43, 리소스 319/106, 마을 32/110, 몬스터·스킬 2728/144, 아이템 28/2, 영웅 948/1241, 전투 체계 11/0, 지역·편성·퀘스트 89/72, 현지화 31/7
 - **몬스터 폴더**: 새 계열 95, 원본 파일 덮어쓰기 26, 원본 폴더에 변형만 추가 2
-- **영웅 폴더**: 새 영웅 dollmaid, duchess, lamia, omenseeker, vh_oni / 원본 info 덮어쓰기 18개 / 원본 폴더에 파일만 추가 0개
+- **영웅 폴더**: 새 영웅 dollmaid(info 없는 새 폴더 duchess, lamia, omenseeker, vh_oni) / 원본 info 덮어쓰기 18개 / 원본 폴더에 파일만 추가 0개
 - **요약 수치**: 몬스터 폴더 114, 고유 몬스터 스킬 422, effect 729, buff 285, 기벽 224(질병 47), 고유 상태(actor_dot) 3
 - **의존성**: DDModLoader 없음, DLC 참조 후보 [['Crimson Court:baron', 6]]
 - **덮어쓴 주요 원본 파일**: dlc/445700_musketeer/heroes/musketeer/musketeer.info.darkest, dlc/580100_crimson_court/features/flagellant/heroes/flagellant/flagellant.info.darkest, dlc/702540_shieldbreaker/heroes/shieldbreaker/shieldbreaker.info.darkest, heroes/abomination/abomination.info.darkest, heroes/antiquarian/antiquarian.info.darkest, heroes/arbalest/arbalest.info.darkest, heroes/bounty_hunter/bounty_hunter.info.darkest, heroes/crusader/crusader.info.darkest, heroes/grave_robber/grave_robber.info.darkest, heroes/hellion/hellion.info.darkest …
@@ -38,7 +38,7 @@
 - **형태/유형**: 데이터 / 지역·콘텐츠 추가. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['몬스터·스킬', '지역·편성·퀘스트', '전투 체계', '아이템', '마을'], '새 영웅': 0, '원본 영웅 info 덮어쓰기': 0, 'rules.json 덮어쓰기': False, '새 몬스터 계열': 19, '콘텐츠 파일 중 덮어쓰기 비율': 0.023}
 - **영향 영역(추가/덮어쓰기)**: 기타 12/4, 리소스 190/8, 마을 32/5, 몬스터·스킬 773/15, 아이템 21/0, 전투 체계 10/0, 지역·편성·퀘스트 72/1, 현지화 18/0
 - **몬스터 폴더**: 새 계열 19, 원본 파일 덮어쓰기 5, 원본 폴더에 변형만 추가 0
-- **영웅 폴더**: 새 영웅 없음 / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 0개
+- **영웅 폴더**: 새 영웅 없음(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 0개
 - **요약 수치**: 몬스터 폴더 19, 고유 몬스터 스킬 81, effect 321, buff 364, 기벽 70(질병 18), 고유 상태(actor_dot) 8
 - **의존성**: DDModLoader 없음, DLC 참조 후보 없음
 - **덮어쓴 주요 원본 파일**: 없음
@@ -50,7 +50,7 @@
 - **형태/유형**: 데이터 / 지역·콘텐츠 추가. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['몬스터·스킬', '지역·편성·퀘스트', '마을'], '새 영웅': 0, '원본 영웅 info 덮어쓰기': 0, 'rules.json 덮어쓰기': False, '새 몬스터 계열': 20, '콘텐츠 파일 중 덮어쓰기 비율': 0.007}
 - **영향 영역(추가/덮어쓰기)**: 기타 16/4, 리소스 39/19, 마을 11/3, 몬스터·스킬 764/3, 아이템 7/0, 영웅 9/0, 전투 체계 6/0, 지역·편성·퀘스트 70/0, 현지화 20/0
 - **몬스터 폴더**: 새 계열 20, 원본 파일 덮어쓰기 1, 원본 폴더에 변형만 추가 0
-- **영웅 폴더**: 새 영웅 없음 / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 3개
+- **영웅 폴더**: 새 영웅 없음(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 3개
 - **요약 수치**: 몬스터 폴더 20, 고유 몬스터 스킬 106, effect 334, buff 260, 기벽 15(질병 8), 고유 상태(actor_dot) 6
 - **의존성**: DDModLoader 없음, DLC 참조 후보 없음
 - **덮어쓴 주요 원본 파일**: 없음
@@ -62,7 +62,7 @@
 - **형태/유형**: 데이터 / 대형 오버홀. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['영웅', '몬스터·스킬', '지역·편성·퀘스트', '전투 체계', '아이템', '마을'], '새 영웅': 2, '원본 영웅 info 덮어쓰기': 18, 'rules.json 덮어쓰기': True, '새 몬스터 계열': 150, '콘텐츠 파일 중 덮어쓰기 비율': 0.319}
 - **영향 영역(추가/덮어쓰기)**: 규칙 0/1, 기타 1238/550, 리소스 736/1639, 마을 93/389, 몬스터·스킬 5544/288, 아이템 32/16, 영웅 1574/2377, 전투 체계 40/16, 지역·편성·퀘스트 93/376, 현지화 12/17
 - **몬스터 폴더**: 새 계열 150, 원본 파일 덮어쓰기 10, 원본 폴더에 변형만 추가 0
-- **영웅 폴더**: 새 영웅 dredge, judicator / 원본 info 덮어쓰기 18개 / 원본 폴더에 파일만 추가 0개
+- **영웅 폴더**: 새 영웅 dredge, judicator(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 18개 / 원본 폴더에 파일만 추가 0개
 - **요약 수치**: 몬스터 폴더 132, 고유 몬스터 스킬 632, effect 7075, buff 9288, 기벽 408(질병 171), 고유 상태(actor_dot) 26
 - **의존성**: DDModLoader 없음, DLC 참조 후보 [['Crimson Court:curtain', 26], ['Color of Madness:sprout', 17], ['Color of Madness:farmer', 11], ['Color of Madness:miller', 10], ['Crimson Court:pyre_empty', 9], ['Crimson Court:pyre_full', 9], ['Crimson Court:statue_shield', 9], ['Color of Madness:foreman', 9]]
 - **덮어쓴 주요 원본 파일**: effects/base.effects.darkest, heroes/abomination/abomination.info.darkest, heroes/antiquarian/antiquarian.info.darkest, heroes/arbalest/arbalest.info.darkest, heroes/bounty_hunter/bounty_hunter.info.darkest, heroes/crusader/crusader.info.darkest, heroes/flagellant/flagellant.info.darkest, heroes/grave_robber/grave_robber.info.darkest, heroes/hellion/hellion.info.darkest, heroes/highwayman/highwayman.info.darkest …
@@ -75,7 +75,7 @@
 - **형태/유형**: 데이터 / 대형 오버홀. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['영웅', '몬스터·스킬', '지역·편성·퀘스트', '아이템', '마을'], '새 영웅': 0, '원본 영웅 info 덮어쓰기': 15, 'rules.json 덮어쓰기': True, '새 몬스터 계열': 17, '콘텐츠 파일 중 덮어쓰기 비율': 0.189}
 - **영향 영역(추가/덮어쓰기)**: 규칙 0/1, 기타 3/64, 리소스 481/22, 마을 395/77, 몬스터·스킬 3701/747, 아이템 2/18, 영웅 0/36, 전투 체계 0/5, 지역·편성·퀘스트 10/74, 현지화 39/11
 - **몬스터 폴더**: 새 계열 17, 원본 파일 덮어쓰기 101, 원본 폴더에 변형만 추가 0
-- **영웅 폴더**: 새 영웅 없음 / 원본 info 덮어쓰기 15개 / 원본 폴더에 파일만 추가 0개
+- **영웅 폴더**: 새 영웅 없음(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 15개 / 원본 폴더에 파일만 추가 0개
 - **요약 수치**: 몬스터 폴더 106, 고유 몬스터 스킬 426, effect 2678, buff 3265, 기벽 191(질병 32), 고유 상태(actor_dot) 0
 - **의존성**: DDModLoader 없음, DLC 참조 후보 없음
 - **덮어쓴 주요 원본 파일**: effects/base.effects.darkest, heroes/abomination/abomination.info.darkest, heroes/antiquarian/antiquarian.info.darkest, heroes/arbalest/arbalest.info.darkest, heroes/bounty_hunter/bounty_hunter.info.darkest, heroes/crusader/crusader.info.darkest, heroes/grave_robber/grave_robber.info.darkest, heroes/hellion/hellion.info.darkest, heroes/highwayman/highwayman.info.darkest, heroes/houndmaster/houndmaster.info.darkest …
@@ -87,7 +87,7 @@
 - **형태/유형**: 데이터 / 밸런스·난이도. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['몬스터·스킬', '지역·편성·퀘스트'], '새 영웅': 0, '원본 영웅 info 덮어쓰기': 0, 'rules.json 덮어쓰기': False, '새 몬스터 계열': 0, '콘텐츠 파일 중 덮어쓰기 비율': 0.065}
 - **영향 영역(추가/덮어쓰기)**: 기타 4/1, 리소스 183/2, 마을 5/0, 몬스터·스킬 277/9, 아이템 9/0, 전투 체계 8/0, 지역·편성·퀘스트 75/17, 현지화 17/1
 - **몬스터 폴더**: 새 계열 0, 원본 파일 덮어쓰기 1, 원본 폴더에 변형만 추가 84
-- **영웅 폴더**: 새 영웅 없음 / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 0개
+- **영웅 폴더**: 새 영웅 없음(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 0개
 - **요약 수치**: 몬스터 폴더 81, 고유 몬스터 스킬 219, effect 839, buff 2132, 기벽 0(질병 0), 고유 상태(actor_dot) 0
 - **의존성**: DDModLoader 없음, DLC 참조 후보 [['Crimson Court:baron', 14]]
 - **덮어쓴 주요 원본 파일**: monsters/skeleton_bearer/skeleton_bearer_A/skeleton_bearer_A.info.darkest, monsters/skeleton_bearer/skeleton_bearer_B/skeleton_bearer_B.info.darkest, monsters/skeleton_bearer/skeleton_bearer_C/skeleton_bearer_C.info.darkest
@@ -99,7 +99,7 @@
 - **형태/유형**: 데이터 / 지역·콘텐츠 추가. 근거: {'의미 있는 콘텐츠 영역(파일 10개 이상)': ['영웅', '몬스터·스킬', '지역·편성·퀘스트', '아이템', '마을'], '새 영웅': 0, '원본 영웅 info 덮어쓰기': 0, 'rules.json 덮어쓰기': False, '새 몬스터 계열': 43, '콘텐츠 파일 중 덮어쓰기 비율': 0.007}
 - **영향 영역(추가/덮어쓰기)**: 기타 31/2, 리소스 243/13, 마을 36/11, 몬스터·스킬 1238/0, 아이템 16/0, 영웅 54/0, 전투 체계 5/0, 지역·편성·퀘스트 145/0, 현지화 26/0
 - **몬스터 폴더**: 새 계열 43, 원본 파일 덮어쓰기 0, 원본 폴더에 변형만 추가 1
-- **영웅 폴더**: 새 영웅 없음 / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 18개
+- **영웅 폴더**: 새 영웅 없음(info 없는 새 폴더 없음) / 원본 info 덮어쓰기 0개 / 원본 폴더에 파일만 추가 18개
 - **요약 수치**: 몬스터 폴더 38, 고유 몬스터 스킬 191, effect 665, buff 395, 기벽 48(질병 11), 고유 상태(actor_dot) 7
 - **의존성**: DDModLoader 없음, DLC 참조 후보 없음
 - **덮어쓴 주요 원본 파일**: 없음

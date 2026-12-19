@@ -124,7 +124,9 @@ for name, spec in cfg['mods'].items():
     new_m = sorted(n for k, n in mfold if k == 'monsters' and not base_has(k, n))
     over_m = sorted(n for (k, n), v in touched.items() if k == 'monsters' and v['over'])
     addto_m = sorted(n for (k, n), v in touched.items() if k == 'monsters' and not v['over'])
-    new_h = sorted(n for k, n in mfold if k == 'heroes' and not base_has(k, n))
+    info_of = {strip_prefix(p).lower() for p, _, _ in body if p.lower().endswith('.info.darkest')}
+    new_h = sorted(n for k, n in mfold if k == 'heroes' and not base_has(k, n) and f'heroes/{n}/{n}.info.darkest' in info_of)
+    res_only_h = sorted(n for k, n in mfold if k == 'heroes' and not base_has(k, n) and n not in new_h)
     over_h = sorted(n for k, n in mfold if k == 'heroes' and base_has(k, n) and any(strip_prefix(p).lower() == f'heroes/{n}/{n}.info.darkest' for p, _, _ in body))
     addto_h = sorted(n for k, n in mfold if k == 'heroes' and base_has(k, n) and n not in over_h)
     # type judgment
@@ -174,7 +176,7 @@ for name, spec in cfg['mods'].items():
                                          '원본 미사용 엔진 값(3)': {k: len(v) for k, v in t3.items() if v}, '설치 폴더 밖 후보(5)': outside[:10]},
         '형태': form, '유형': mtype, '유형 근거': type_basis, '영향 영역': {a: dict(v) for a, v in sorted(areas.items())}, '콘텐츠 영역 수': len(ca),
         '몬스터 폴더': {'신규': len(new_m), '원본 파일 덮어쓰기': len(over_m), '원본 폴더에 파일만 추가(변형 등)': len(addto_m), '덮어쓴 원본 목록': over_m[:40]},
-        '영웅 폴더': {'신규': new_h, '원본 info 덮어쓰기': over_h, '원본 폴더에 파일만 추가': addto_h},
+        '영웅 폴더': {'신규': new_h, '원본 info 덮어쓰기': over_h, '원본 폴더에 파일만 추가': addto_h, '새 폴더지만 info 없음(리소스만)': res_only_h},
         '도구 부속 DLL(모드 아님)': tool_dll, '내장 모드(독립 실행형)': embedded, 'dlc 경로 파일(적용 미확인)': len(dlc_path_files),
         '의존성': {'DDModLoader': ddml or '없음', 'DLC 참조(후보, 횟수)': dict(dlc_sum) or '없음', 'DLC 참조 상위': dlc_dep.most_common(8)},
         '덮어쓴 원본 파일(주요)': sorted(f for f in over_files if re.search(r'(rules\.json|quirk_library|trait_library|base\.buffs|base\.effects|monster_brains|camping_skills|\.info\.darkest$)', f))[:30],

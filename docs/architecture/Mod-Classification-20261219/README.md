@@ -11,3 +11,7 @@ DD1 모드 분류 기준(7축)을 분석한 오버홀 7종(BM01~BM07)에 스크�
 입력: 각 BM 분석 폴더의 `03_File_Inventory.csv`(BM01은 상위 폴더), BR·DD1은 BM04 인벤토리(`inventory_BR.csv`, `inventory_DD1.csv`), 데이터 텍스트(raw 또는 *_dsl_declarations.jsonl / *_json_objects.jsonl).
 
 실행: `python3 -I mod_classify.py classify_config.json out/` → `python3 -I cards_md.py out/mod_cards.json out/conflict_matrix.json 31_Mod_Cards.md`
+
+## 콘텐츠 분석 Rev.2 (2026-12-19 추가)
+- `content_rev2/BM01·02·03·05·06·07_06_Content_Analysis_Rev2.md`: DD1 모드 콘텐츠 분석 기준(공통 절 0~8)으로 새로 쓴 문서. BM04는 `../BM04-Black-Reliquary-20261219/06_Content_Analysis_Rev2.md`.
+- `content_stats.py`: 영웅 스킬·모드, 몬스터 계열·변형, 지역 편성, 퀘스트 유형, 장신구 등급, 기벽, 마을 이벤트를 DD1과 비교해 세는 스크립트(`overhaul_compare.py` 설정 파일 사용).
