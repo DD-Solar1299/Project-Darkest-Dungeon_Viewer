@@ -23,3 +23,8 @@ DD1 모드 분류 기준(7축)을 분석한 오버홀 7종(BM01~BM07)에 스크�
 - `31_Mod_Cards_All.md`, `mod_cards_all.json`, `conflict_matrix_all.json`: 23종 카드·충돌표. 기존 7종 파일(`31_Mod_Cards.md` 등)은 그대로 둔다.
 - 판정 규칙 추가: 원본과 같은 사본 구분, 외형·리소스 판정 보강, 모드 종류 3의 exe 목록 대조(`<이름>_effects`는 일반 필드로 인정, 목록에 없는 값은 오타·무효 후보), 비공식 dlc 폴더 설치 = 5.
 - 스크립트: `score_rev2.py`(채점), `recount_check.py`(재집계 대조), `other_mod_metrics.py`(리소스·영웅 수치), `write_other_docs.py`+`other_docs_content.py`(작은 모드 문서), `scores_md.py`(점수 문서). 설정 예: `classify_config_all_example.json`.
+
+## 2026-12-20 — 다른 모드 2차 138종 (새 폴더 (5))
+- `34_Other_Mods_Batch2_Classification.md`: 요약, 유형별 개수, 분류 규칙 보정 2(세부 유형·다른 모드 의존 판정·스킨 판정), 주요 발견, 138종 목록.
+- `mod_cards_v3.json`(161종 카드), `conflict_matrix_v2.json`(12,880쌍), `other_mods2/`(문서 138개, 측정값, 작성자 메모·판정), `scores/scores_om2.json`.
+- 스크립트: `build_om2_config.py`, `reclassify.py`, `gen_auto_docs.py`. 설정 예: `classify_config_v2_example.json`(경로 가림).

@@ -10,7 +10,7 @@ for r in csv.DictReader(open(cfg['DD1_inventory'], encoding='utf-8-sig')):
     dd.setdefault(strip(p).lower(), set()).add(r['sha256'])
 out = {}
 for name, spec in cfg['mods'].items():
-    if not name.startswith('OM_'): continue
+    if not name.startswith(('OM_', 'OM2_')): continue
     rows = []
     for r in csv.DictReader(open(spec['inventory'], encoding='utf-8-sig')):
         p = r['relpath'].replace('\\', '/')
