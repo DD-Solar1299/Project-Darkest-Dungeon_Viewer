@@ -51,10 +51,10 @@
 ### LLE + PBD — 함께 쓰기 어려움(병합 패치 필수)
 
 - 같은 경로 겹침: 목록 파일 8개, 정의·편성·기타 데이터 177개, 무해(같은 내용) 10개, 원본 사본이 상대 변경을 되돌리는 파일 26개(확인).
-- 같은 id: camping_skill 41, quirk 170 / 같은 정의(무해) 24개(확인).
+- 같은 id: camping_skill 41, quirk 91 / 같은 정의(무해) 103개(확인, 2026-12-20 정정: 처음 170은 해시만 남은 비교 자료를 원문과 다르다고 센 오류).
 - 겹치는 영웅·몬스터 폴더 41개: heroes/abomination, heroes/antiquarian, heroes/arbalest, heroes/bounty_hunter, heroes/crusader, heroes/grave_robber, heroes/hellion, heroes/highwayman.
 - 병합 판단 `raid/camping/default.camping_skills.json`: LLE만 5, PBD만 0, 공통 64(그중 정의 다름 41) → 수동 선택 필요(41개).
-- 병합 판단 `shared/quirk/quirk_library.json`: LLE만 0, PBD만 21, 공통 170(그중 정의 다름 170) → 수동 선택 필요(170개).
+- 병합 판단 `shared/quirk/quirk_library.json`: LLE만 0, PBD만 21, 공통 170(그중 정의 다름 91) → 수동 선택 필요(91개).
 - 목록 파일: `campaign/quest/quest.plot_quests.json`, `campaign/town/buildings/abbey/abbey.building.json`, `campaign/town/buildings/tavern/tavern.building.json`, `campaign/town_events/base.town_events.events.json`, `campaign/town_events/town_events.quest_type_event_guarantees.json`, `raid/camping/default.camping_skills.json`.
 
 ### PBD + 핏빛 궁정+ — 병합 패치로 함께 쓰기 가능
@@ -136,7 +136,7 @@
 ## 4. 기존 기록 정정
 
 - PBD↔Nightmare buff id 1,221개 겹침(12-19 기록)은 1,165개가 같은 정의(같은 사본)라 무해하고, 실제로 정의가 다른 것은 buff 56·trinket 79·effect 6개다. 등급은 '높음'에서 '모드 목록 순서 지정 필요'로 낮춘다(확인).
-- LLE↔PBD는 여전히 가장 심하다: 목록 파일 8개(quirk_library·camping_skills·rules·plot_quests·town_events 등)가 통째로 겹치고, quirk 170개·camping skill 41개가 서로 다르게 정의돼 자동 병합이 안 된다(확인).
+- LLE↔PBD는 여전히 가장 심하다: 목록 파일 8개(quirk_library·camping_skills·rules·plot_quests·town_events 등)가 통째로 겹치고, quirk 91개·camping skill 41개가 서로 다르게 정의돼 자동 병합이 안 된다(확인).
 
 ## 5. 모드 매니저에 넣을 데이터
 

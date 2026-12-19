@@ -37,7 +37,16 @@ def files(spec):
     return out
 
 LIST_KEYS = {'buffs': 'buff', 'quirks': 'quirk', 'traits': 'trait', 'entries': 'trinket', 'skills': 'camping_skill', 'monsters': 'brain', 'actor_dots': 'actor_dot'}
-def h(o): return hashlib.sha1(json.dumps(o, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+def h(o): return o  # keep the definition; compared with same_def()
+def omitted(v): return isinstance(v, dict) and set(v) == {'omitted_body_sha256'}
+def same_def(a, b):
+    # decl exports replace some values by {'omitted_body_sha256': ...}; skip those keys on both sides
+    if omitted(a) or omitted(b): return True
+    if isinstance(a, dict) and isinstance(b, dict):
+        return all(same_def(a.get(k), b.get(k)) for k in set(a) | set(b))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_def(x, y) for x, y in zip(a, b))
+    return a == b
 
 def load(name):
     spec = cfg['mods'][name]; ls = spec['loader']
@@ -105,14 +114,14 @@ for a, b in itertools.combinations(MODS, 2):
     for kind in sorted(set(ia) | set(ib)):
         for i in sorted(set(ia.get(kind, {})) & set(ib.get(kind, {}))):
             (pa, ha), (pb, hb) = ia[kind][i], ib[kind][i]
-            if ha == hb: stats[f'같은 id {kind} 같은 정의(무해)'] += 1; continue
+            if same_def(ha, hb): stats[f'같은 id {kind} 같은 정의(무해)'] += 1; continue
             stats[f'같은 id {kind} 다른 정의'] += 1
             issues.append({'종류': '같은 id', '파일 종류': kind, '경로': f'{i} ({pa} | {pb})', '상태': '다른 정의, 나중에 읽힌 쪽이 이김',
                            '심각도': 2, '해결': 'id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함'})
     merge = []
     for p in sorted(set(la) & set(lb)):
         A, B = la[p], lb[p]; both = set(A) & set(B)
-        diff = [i for i in both if A[i] != B[i]]
+        diff = [i for i in both if not same_def(A[i], B[i])]
         merge.append({'경로': p, f'{a}만': len(set(A) - set(B)), f'{b}만': len(set(B) - set(A)), '공통 id': len(both), '공통 중 정의 다름': len(diff),
                       '자동 병합': '가능(겹치는 id가 같거나 없음)' if not diff else f'수동 선택 필요({len(diff)}개)'})
     fa_f = {(m.group(1), m.group(2)) for p in fa for m in [re.match(r'(monsters|heroes)/([^/]+)/', strip(p))] if m}

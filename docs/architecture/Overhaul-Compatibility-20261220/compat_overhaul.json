@@ -19,7 +19,7 @@
    "B": "Pitch Black Dungeon",
    "판정": "함께 쓰기 어려움(병합 패치 필수)",
    "심각도 3(목록 파일)": 8,
-   "심각도 2": 388,
+   "심각도 2": 309,
    "통계": {
     "같은 경로 기타 데이터 서로 다른 내용": 8,
     "같은 경로 목록 파일 서로 다른 내용": 8,
@@ -34,7 +34,8 @@
     "같은 id buff 같은 정의(무해)": 1,
     "같은 id camping_skill 같은 정의(무해)": 23,
     "같은 id camping_skill 다른 정의": 41,
-    "같은 id quirk 다른 정의": 170
+    "같은 id quirk 다른 정의": 91,
+    "같은 id quirk 같은 정의(무해)": 79
    },
    "목록 파일 병합 가능성": [
     {
@@ -50,8 +51,8 @@
      "BM01_LLE만": 0,
      "BM05_PBD만": 21,
      "공통 id": 170,
-     "공통 중 정의 다름": 170,
-     "자동 병합": "수동 선택 필요(170개)"
+     "공통 중 정의 다름": 91,
+     "자동 병합": "수동 선택 필요(91개)"
     }
    ],
    "겹치는 영웅·몬스터 폴더": [
@@ -1942,30 +1943,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "armor_haggler (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "automatonophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "back_tracker (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "bad_gambler (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -1982,31 +1959,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "bloodthirsty (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "bulimic (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "calm (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "claustrophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2046,30 +1999,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "corvids_appetite (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "corvids_blindness (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "corvids_curiosity (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "corvids_eye (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2094,46 +2023,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "cove_adventurer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "cove_explorer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "cove_phobe (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "cove_scrounger (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "cove_tactician (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "creeping_cough (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2142,47 +2031,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "curious (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "dacnomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "dark_temptation (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "demonomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "deviant_tastes (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "dipsomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2222,14 +2071,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "egomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "enlightened (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2254,55 +2095,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "faithless (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "fast_healer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "fated (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "fear_of_beast (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "fear_of_eldritch (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "fear_of_man (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "fear_of_unholy (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2334,23 +2127,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "gambler (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "gift_of_the_healer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "god_fearing (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2366,55 +2143,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "hagiomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "hard_noggin (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hard_skinned (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hatred_of_beast (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hatred_of_eldritch (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hatred_of_man (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hatred_of_unholy (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2431,14 +2160,6 @@
      "종류": "같은 id",
      "파일 종류": "quirk",
      "경로": "hieromania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "hylomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2478,22 +2199,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "kleptomaniac (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "known_cheat (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "last_gasp (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2518,23 +2223,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "love_interest (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "lurker (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "lygophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2551,30 +2240,6 @@
      "종류": "같은 id",
      "파일 종류": "quirk",
      "경로": "mercurial (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "natural_eye (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "natural_swing (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "necromania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2614,38 +2279,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "nymphomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "off_guard (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "on_guard (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "paranormania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "phengophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2655,14 +2288,6 @@
      "종류": "같은 id",
      "파일 종류": "quirk",
      "경로": "photomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "plutomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2686,14 +2311,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "quickdraw (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "rabies (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2710,14 +2327,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "resolution (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "robust (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2726,55 +2335,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "ruins_adventurer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "ruins_explorer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "ruins_phobe (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "ruins_scrounger (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "ruins_tactician (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "ruminator (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "satanophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2830,63 +2391,7 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "sitiomania (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "skilled_gambler (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "slayer_of_beast (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "slayer_of_eldritch (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "slayer_of_man (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "slayer_of_unholy (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "slow_reflexes (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "slowdraw (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -2934,30 +2439,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "stout (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "stress_eater (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "stress_faster (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "suicidal (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -2967,14 +2448,6 @@
      "종류": "같은 id",
      "파일 종류": "quirk",
      "경로": "syphilis (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "tapeworm (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -3094,14 +2567,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "unerring (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "unquiet_mind (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -3134,46 +2599,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "warren_adventurer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "warren_explorer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "warren_phobe (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "warren_scrounger (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "warren_tactician (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "warrior_of_light (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -3198,54 +2623,6 @@
     {
      "종류": "같은 id",
      "파일 종류": "quirk",
-     "경로": "weald_adventurer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "weald_explorer (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "weald_phobe (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "weald_scrounger (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "weald_tactician (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "weapons_haggler (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
      "경로": "winded (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
@@ -3255,14 +2632,6 @@
      "종류": "같은 id",
      "파일 종류": "quirk",
      "경로": "witness (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
-     "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
-     "심각도": 2,
-     "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
-    },
-    {
-     "종류": "같은 id",
-     "파일 종류": "quirk",
-     "경로": "zoophobia (shared/quirk/quirk_library.json | shared/quirk/quirk_library.json)",
      "상태": "다른 정의, 나중에 읽힌 쪽이 이김",
      "심각도": 2,
      "해결": "id 이름을 바꾸고 참조를 고치는 호환 패치, 또는 모드 목록 순서로 한쪽 정의를 택함"
@@ -3298,9 +2667,145 @@
      "상태": "원본 사본이 상대 변경을 되돌림",
      "심각도": 1,
      "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_explore_3.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_explore_5.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_gather_1.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_gather_3.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_gather_5.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_kill_boss_1.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_kill_boss_3.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/quest_select/quest_select_kill_boss_5.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "campaign/town/town_event/town_event.image_in_activity_buff_stress_heal_debuff.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "heroes/bounty_hunter/bounty_hunter_a/anim/bounty_hunter.sprite.attack_slice.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "heroes/bounty_hunter/bounty_hunter_b/anim/bounty_hunter.sprite.attack_slice.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "heroes/bounty_hunter/bounty_hunter_c/anim/bounty_hunter.sprite.attack_slice.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "heroes/bounty_hunter/bounty_hunter_d/anim/bounty_hunter.sprite.attack_slice.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "overlays/poptext_health_damage_block.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "overlays/poptext_health_damage_block_onset.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "overlays/tray_health_damage_block.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
+    },
+    {
+     "종류": "같은 경로",
+     "파일 종류": "리소스",
+     "경로": "shared/tutorial_popup/tutorial_popup.health_damage_block.png",
+     "상태": "원본 사본이 상대 변경을 되돌림",
+     "심각도": 1,
+     "해결": "모드 목록 순서로 하나를 고른다(외형만 달라짐)"
     }
    ],
-   "문제 수": 417
+   "문제 수": 338
   },
   "BM01_LLE|BM06_Nightmare": {
    "A": "Lustiest Lair Expanded v1.8.7",
