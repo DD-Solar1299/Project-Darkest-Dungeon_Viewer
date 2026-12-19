@@ -1,0 +1,201 @@
+{
+ "BM01_LLE": {
+  "buff": {
+   "new": 283,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "effect": {
+   "new": 728,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 1
+  },
+  "quirk": {
+   "new": 53,
+   "same_name_overwrite": 170,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 1,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": [
+   "shared/quirk/quirk_library.json",
+   "shared/rules.json"
+  ]
+ },
+ "BM04_BR": {
+  "buff": {
+   "new": 6732,
+   "same_name_overwrite": 2531,
+   "id_redefine_in_additive_file": 0
+  },
+  "effect": {
+   "new": 5325,
+   "same_name_overwrite": 1729,
+   "id_redefine_in_additive_file": 21
+  },
+  "quirk": {
+   "new": 321,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 87
+  },
+  "trait": {
+   "new": 3,
+   "same_name_overwrite": 14,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": [
+   "effects/base.effects.darkest",
+   "effects/color_of_madness.effects.darkest",
+   "effects/crimson_court.effects.darkest",
+   "effects/flagellant.effects.darkest",
+   "effects/mode.effects.darkest",
+   "effects/shieldbreaker.effects.darkest",
+   "raid/ai/base.monster_brains.json",
+   "raid/ai/color_of_madness.monster_brains.json",
+   "raid/ai/crimson_court.monster_brains.json",
+   "raid/ai/shieldbreaker.monster_brains.json",
+   "shared/buffs/base.buffs.json",
+   "shared/buffs/com.buffs.json",
+   "shared/buffs/com.quest_modifier.buffs.json",
+   "shared/buffs/crimson_court.buffs.json",
+   "shared/buffs/districts.buffs.json",
+   "shared/buffs/flagellant.buffs.json",
+   "shared/buffs/non_exported.buffs.json",
+   "shared/buffs/shieldbreaker.buffs.json",
+   "shared/com.rules.json",
+   "shared/crimson_court.rules.json",
+   "shared/dd_effects.darkest",
+   "shared/rules.json",
+   "shared/speed.rules.json",
+   "shared/trait/flagellant.trait_library.json",
+   "shared/trait/trait_library.json"
+  ]
+ },
+ "BM02_Sunward": {
+  "buff": {
+   "new": 362,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 1
+  },
+  "effect": {
+   "new": 320,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 1
+  },
+  "quirk": {
+   "new": 70,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 0,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": []
+ },
+ "BM03_KCC": {
+  "buff": {
+   "new": 260,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "effect": {
+   "new": 334,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "quirk": {
+   "new": 15,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 0,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": []
+ },
+ "BM05_PBD": {
+  "buff": {
+   "new": 1410,
+   "same_name_overwrite": 1841,
+   "id_redefine_in_additive_file": 0
+  },
+  "effect": {
+   "new": 2068,
+   "same_name_overwrite": 610,
+   "id_redefine_in_additive_file": 0
+  },
+  "quirk": {
+   "new": 21,
+   "same_name_overwrite": 170,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 0,
+   "same_name_overwrite": 13,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": [
+   "effects/base.effects.darkest",
+   "modes/radiant/shared/rules.json",
+   "raid/ai/base.monster_brains.json",
+   "shared/buffs/base.buffs.json",
+   "shared/buffs/non_exported.buffs.json",
+   "shared/quirk/quirk_library.json",
+   "shared/rules.json",
+   "shared/trait/trait_library.json"
+  ]
+ },
+ "BM06_Nightmare": {
+  "buff": {
+   "new": 2087,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 39
+  },
+  "effect": {
+   "new": 839,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "quirk": {
+   "new": 0,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 0,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": []
+ },
+ "BM07_Vermintide": {
+  "buff": {
+   "new": 395,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "effect": {
+   "new": 665,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "quirk": {
+   "new": 48,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "trait": {
+   "new": 0,
+   "same_name_overwrite": 0,
+   "id_redefine_in_additive_file": 0
+  },
+  "overwritten_base_files": []
+ }
+}
