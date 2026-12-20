@@ -25,6 +25,7 @@ def wait_for(predicate,timeout=8):
         if predicate():
             return
         QTest.qWait(10)
+        time.sleep(.001)  # Yield the Python GIL to the actual read worker on Windows.
     assert predicate(),"timed out waiting for Qt result"
 
 
@@ -90,7 +91,7 @@ def test_shell_source_registration_search_and_stale_query(tmp_path):
         wait_for(lambda:bool(panel.rows) and panel.rows[0].scan_state=="READY" and not bridge.busy)
         assert window.open_route("data.custom").supported
         assert panel.source_list.count()==1
-        assert not panel.registration.isVisible()
+        assert panel.registration.isVisible()  # FA-08: registration is available at the source page.
         assert window.open_route("data.base").supported
         assert panel.source_list.count()==0
         window.go_back()
