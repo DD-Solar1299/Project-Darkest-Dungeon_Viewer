@@ -18,6 +18,7 @@
   "E02": 35,
   "E03": 30,
   "L03": 1,
+  "L07": 26,
   "P01": 6,
   "P03": 1,
   "R02": 10,
@@ -28,7 +29,7 @@
   "T07C": 5
  },
  "심각도별": {
-  "2": 105,
+  "2": 131,
   "3": 9,
   "1": 123,
   "0": 1046
@@ -67,6 +68,14 @@
   },
   "L03": {
    "LLE": 1
+  },
+  "L07": {
+   "LLE": 2,
+   "Sunward": 4,
+   "FarmPlus": 15,
+   "BRmod": 2,
+   "CourtPlus": 2,
+   "PATCH": 1
   },
   "P01": {
    "PATCH": 6
@@ -114,6 +123,188 @@
    "모드": "LLE",
    "위치": "dlc/445700_musketeer/heroes/musketeer/musketeer.info.darkest",
    "내용": "모드 안 dlc 경로 파일 13개"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "LLE",
+   "위치": "colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "LLE",
+   "위치": "dlc/580100_crimson_court/colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "Sunward",
+   "위치": "monsters/hyakume/hyakume_c/hyakume_c.art.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "Sunward",
+   "위치": "localization/eastern_addons.string_table.xml",
+   "내용": "XML 문법 오류: XML declaration not well-formed: line 1, column 15"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "Sunward",
+   "위치": "localization/east_town.string_table.xml",
+   "내용": "XML 문법 오류: XML declaration not well-formed: line 1, column 15"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "Sunward",
+   "위치": "colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "monsters/crystal_mirror/crystal_mirror_b/crystal_mirror_b.art.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "monsters/crystal_mirror/crystal_mirror_c/crystal_mirror_c.art.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "monsters/crystal_mirror/crystal_mirror_a/crystal_mirror_a.art.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_koreana.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 7, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_russian.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_italian.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_french.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_japanese.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_polish.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_schinese.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 8, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_spanish.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_german.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_koreanb.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 7, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_czech.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 5, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "FarmPlus",
+   "위치": "localization/farmsteadplus_brazilian.string_table.xml",
+   "내용": "XML 문법 오류: not well-formed (invalid token): line 178, column 7"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "BRmod",
+   "위치": "effects/br_monster_addons.effects.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "BRmod",
+   "위치": "colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "CourtPlus",
+   "위치": "monsters/esquire/esquire_d/esquire_d.info.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "CourtPlus",
+   "위치": "colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
+  },
+  {
+   "규칙": "L07",
+   "심각도": 2,
+   "모드": "PATCH",
+   "위치": "colours/base.colours.darkest",
+   "내용": "값 뒤 띄어쓰기 빠짐(\"값\".필드) 1곳"
   },
   {
    "규칙": "C01",

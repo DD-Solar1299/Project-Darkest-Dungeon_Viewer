@@ -42,6 +42,27 @@ for n, r in MODS:
     dll = [k for k in idx[n] if k.endswith('.dll')]
     if dll: find('L04', n, dll[0], f'DLL {len(dll)}개')
 
+# file names the engine will not pick up, and syntax problems
+for n, _ in MODS:
+    for k, p in idx[n].items():
+        if re.search(r'trait_library\.[^/]+\.json$', k) and not k.endswith('trait_library.json'):
+            find('L06', n, k, '엔진 탐색 규칙 .*trait_library.json에 맞지 않음')
+        if k.endswith('.darkest'):
+            t = text(p)
+            if t.lstrip().startswith(('{', '[')): find('L07', n, k, '.darkest 파일에 JSON 내용')
+            else:
+                c = len(re.findall(r'"\.[A-Za-z_]', t))
+                if c: find('L07', n, k, f'값 뒤 띄어쓰기 빠짐("값".필드) {c}곳')
+        elif k.endswith('.string_table.xml'):
+            import xml.etree.ElementTree as ET
+            raw = open(p, 'rb').read().lstrip(b'\xef\xbb\xbf')
+            try: ET.fromstring(raw)
+            except ET.ParseError as e:
+                if 'declaration not at start' in str(e):
+                    try: ET.fromstring(raw.lstrip()); find('L07', n, k, 'XML 선언 앞에 공백(엔진 허용 여부 미확인)'); continue
+                    except ET.ParseError as e2: e = e2
+                find('L07', n, k, f'XML 문법 오류: {e}')
+
 # same mod, different version: >=80% of the smaller mod's data files identical
 dsig = {n: {(k, sha(p)) for k, p in idx[n].items() if k.endswith(DATA)} for n, _ in MODS}
 for i, (a, _) in enumerate(MODS):
@@ -141,9 +162,11 @@ for src, k, qid, x in inc:
 
 # effects: stress effect must be queued; on_hit/on_miss defined
 EFF = re.compile(r'^\s*effect:(.*)$', re.M)
+def joined(t):  # .darkest records may continue on the next line starting with .field
+    return re.sub(r'\n[ \t]*(?=\.[A-Za-z_])', ' ', t)
 for src, k, p in files(r'\.effects\.darkest$|^effects/.*\.darkest$'):
     if src == '원본': continue
-    for m in EFF.finditer(text(p)):
+    for m in EFF.finditer(joined(text(p))):
         body = m.group(1).split('//')[0]
         nm = re.search(r'\.name\s+"([^"]+)"', body)
         nm = nm.group(1) if nm else '?'
