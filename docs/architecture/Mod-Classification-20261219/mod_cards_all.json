@@ -1,0 +1,3345 @@
+{
+ "BM01_LLE": {
+  "기본": {
+   "이름": "Lustiest Lair Expanded v1.8.7",
+   "설치 위치": "mods",
+   "출처": "로컬(mods)",
+   "파일 수": 5960,
+   "크기(MB)": 1120.1,
+   "확장자 상위": [
+    [
+     ".png",
+     3370
+    ],
+    [
+     ".darkest",
+     960
+    ],
+    [
+     ".atlas",
+     728
+    ],
+    [
+     ".skel",
+     728
+    ],
+    [
+     ".json",
+     98
+    ],
+    [
+     ".xml",
+     27
+    ],
+    [
+     ".csv",
+     14
+    ],
+    [
+     ".bank",
+     8
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "2",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 4234,
+   "덮어쓰기 파일": 1726,
+   "덮어쓰기 중 원본과 같은 내용": 99,
+   "실제 데이터 파일(같은 사본 제외)": 1060,
+   "ID 재정의": {
+    "effect": 1
+   },
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 7,
+    "new_effect_fields": 1,
+    "new_monster_skill_fields": 4
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "대형 오버홀",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "전투 체계",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 18,
+   "rules.json 덮어쓰기": true,
+   "새 몬스터 계열": 95,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.29
+  },
+  "영향 영역": {
+   "규칙": {
+    "추가": 0,
+    "덮어쓰기": 1
+   },
+   "기타": {
+    "추가": 48,
+    "덮어쓰기": 43
+   },
+   "리소스": {
+    "추가": 319,
+    "덮어쓰기": 106
+   },
+   "마을": {
+    "추가": 32,
+    "덮어쓰기": 110
+   },
+   "몬스터·스킬": {
+    "추가": 2728,
+    "덮어쓰기": 144
+   },
+   "아이템": {
+    "추가": 28,
+    "덮어쓰기": 2
+   },
+   "영웅": {
+    "추가": 948,
+    "덮어쓰기": 1241
+   },
+   "전투 체계": {
+    "추가": 11,
+    "덮어쓰기": 0
+   },
+   "지역·편성·퀘스트": {
+    "추가": 89,
+    "덮어쓰기": 72
+   },
+   "현지화": {
+    "추가": 31,
+    "덮어쓰기": 7
+   }
+  },
+  "콘텐츠 영역 수": 6,
+  "몬스터 폴더": {
+   "신규": 95,
+   "원본 파일 덮어쓰기": 26,
+   "원본 폴더에 파일만 추가(변형 등)": 2,
+   "덮어쓴 원본 목록": [
+    "bloated_corpse",
+    "carrion_eater",
+    "castellan",
+    "chevalier",
+    "cultist_brawler",
+    "cultist_witch",
+    "ectoplasm",
+    "fishman_crabby",
+    "fishman_harpoon",
+    "fishman_shaman",
+    "fungal_artillery",
+    "fungal_bloat",
+    "gargoyle",
+    "ghoul",
+    "maggot",
+    "octotank",
+    "rabid_dog",
+    "shambler",
+    "shambler_tentacle",
+    "snail_urchin",
+    "spider_spitter",
+    "spider_webber",
+    "swine_reaver",
+    "swine_skiver",
+    "swine_wretch",
+    "unclean_giant"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [
+    "dollmaid"
+   ],
+   "원본 info 덮어쓰기": [
+    "abomination",
+    "antiquarian",
+    "arbalest",
+    "bounty_hunter",
+    "crusader",
+    "flagellant",
+    "grave_robber",
+    "hellion",
+    "highwayman",
+    "houndmaster",
+    "jester",
+    "leper",
+    "man_at_arms",
+    "musketeer",
+    "occultist",
+    "plague_doctor",
+    "shieldbreaker",
+    "vestal"
+   ],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": [
+    "duchess",
+    "lamia",
+    "omenseeker",
+    "vh_oni"
+   ]
+  },
+  "도구 부속 DLL(모드 아님)": [
+   "localization/SDL2.dll",
+   "localization/fmod.dll",
+   "localization/fmodstudio.dll",
+   "localization/glew32.dll",
+   "localization/steam_api.dll"
+  ],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 16,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": {
+    "Crimson Court": 6
+   },
+   "DLC 참조 상위": [
+    [
+     "Crimson Court:baron",
+     6
+    ]
+   ]
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "dlc/445700_musketeer/heroes/musketeer/musketeer.info.darkest",
+   "dlc/580100_crimson_court/features/flagellant/heroes/flagellant/flagellant.info.darkest",
+   "dlc/702540_shieldbreaker/heroes/shieldbreaker/shieldbreaker.info.darkest",
+   "heroes/abomination/abomination.info.darkest",
+   "heroes/antiquarian/antiquarian.info.darkest",
+   "heroes/arbalest/arbalest.info.darkest",
+   "heroes/bounty_hunter/bounty_hunter.info.darkest",
+   "heroes/crusader/crusader.info.darkest",
+   "heroes/grave_robber/grave_robber.info.darkest",
+   "heroes/hellion/hellion.info.darkest",
+   "heroes/highwayman/highwayman.info.darkest",
+   "heroes/houndmaster/houndmaster.info.darkest",
+   "heroes/jester/jester.info.darkest",
+   "heroes/leper/leper.info.darkest",
+   "heroes/man_at_arms/man_at_arms.info.darkest",
+   "heroes/occultist/occultist.info.darkest",
+   "heroes/plague_doctor/plague_doctor.info.darkest",
+   "heroes/vestal/vestal.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_A/bloated_corpse_A.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_B/bloated_corpse_B.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_C/bloated_corpse_C.info.darkest",
+   "monsters/carrion_eater/carrion_eater_A/carrion_eater_A.info.darkest",
+   "monsters/carrion_eater/carrion_eater_B/carrion_eater_B.info.darkest",
+   "monsters/carrion_eater/carrion_eater_C/carrion_eater_C.info.darkest",
+   "monsters/castellan/castellan_A/castellan_A.info.darkest",
+   "monsters/castellan/castellan_B/castellan_B.info.darkest",
+   "monsters/castellan/castellan_C/castellan_C.info.darkest",
+   "monsters/chevalier/chevalier_A/chevalier_A.info.darkest",
+   "monsters/chevalier/chevalier_B/chevalier_B.info.darkest",
+   "monsters/chevalier/chevalier_C/chevalier_C.info.darkest"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 114,
+   "monster_skill_unique": 422,
+   "effect_count": 729,
+   "buff_count": 285,
+   "quirk_count": 224,
+   "disease_count": 47,
+   "actor_dot_entries": [
+    {
+     "id": "spectre_adotpassive_0",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/spectre.actor_dot.json"
+    },
+    {
+     "id": "spectre_adotpassive_1",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/spectre.actor_dot.json"
+    },
+    {
+     "id": "cursemarked",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/cursemarked.actor_dot.json"
+    }
+   ]
+  },
+  "충돌(설치 표본 간)": "높음"
+ },
+ "BM02_Sunward": {
+  "기본": {
+   "이름": "Sunward Isles",
+   "설치 위치": "mods",
+   "출처": "Workshop(분석 당시)",
+   "파일 수": 1161,
+   "크기(MB)": 130.2,
+   "확장자 상위": [
+    [
+     ".png",
+     459
+    ],
+    [
+     ".atlas",
+     243
+    ],
+    [
+     ".skel",
+     242
+    ],
+    [
+     ".darkest",
+     148
+    ],
+    [
+     ".json",
+     39
+    ],
+    [
+     ".loc2",
+     14
+    ],
+    [
+     ".dm",
+     5
+    ],
+    [
+     ".csv",
+     4
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "2",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 1128,
+   "덮어쓰기 파일": 33,
+   "덮어쓰기 중 원본과 같은 내용": 12,
+   "실제 데이터 파일(같은 사본 제외)": 190,
+   "ID 재정의": {
+    "buff": 1,
+    "effect": 1
+   },
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 8,
+    "new_buff_rule_types": 2,
+    "new_effect_fields": 1,
+    "new_monster_skill_fields": 2
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지역·콘텐츠 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "전투 체계",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 19,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.023
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 12,
+    "덮어쓰기": 4
+   },
+   "리소스": {
+    "추가": 190,
+    "덮어쓰기": 8
+   },
+   "마을": {
+    "추가": 32,
+    "덮어쓰기": 5
+   },
+   "몬스터·스킬": {
+    "추가": 773,
+    "덮어쓰기": 15
+   },
+   "아이템": {
+    "추가": 21,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 10,
+    "덮어쓰기": 0
+   },
+   "지역·편성·퀘스트": {
+    "추가": 72,
+    "덮어쓰기": 1
+   },
+   "현지화": {
+    "추가": 18,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 5,
+  "몬스터 폴더": {
+   "신규": 19,
+   "원본 파일 덮어쓰기": 5,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "collector",
+    "maggot",
+    "shambler",
+    "skeleton_common",
+    "spider_spitter"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 19,
+   "monster_skill_unique": 81,
+   "effect_count": 321,
+   "buff_count": 364,
+   "quirk_count": 70,
+   "disease_count": 18,
+   "actor_dot_entries": [
+    {
+     "id": "eyestick",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_addon.actor_dot.json"
+    },
+    {
+     "id": "bloodied1",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_addon.actor_dot.json"
+    },
+    {
+     "id": "bloodied2",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_addon.actor_dot.json"
+    },
+    {
+     "id": "bloodied3",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_addon.actor_dot.json"
+    },
+    {
+     "id": "spiders1",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_town.actor_dot.json"
+    },
+    {
+     "id": "spiders2",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_town.actor_dot.json"
+    },
+    {
+     "id": "spiders3",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_town.actor_dot.json"
+    },
+    {
+     "id": "fog",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/east_town.actor_dot.json"
+    }
+   ]
+  },
+  "충돌(설치 표본 간)": "중간"
+ },
+ "BM03_KCC": {
+  "기본": {
+   "이름": "Koala's Crusader Collection(KCC)",
+   "설치 위치": "mods",
+   "출처": "Workshop(분석 당시)",
+   "파일 수": 971,
+   "크기(MB)": 60.8,
+   "확장자 상위": [
+    [
+     ".png",
+     330
+    ],
+    [
+     ".darkest",
+     211
+    ],
+    [
+     ".atlas",
+     193
+    ],
+    [
+     ".skel",
+     193
+    ],
+    [
+     ".json",
+     17
+    ],
+    [
+     ".loc2",
+     14
+    ],
+    [
+     ".xml",
+     7
+    ],
+    [
+     ".bank",
+     2
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 942,
+   "덮어쓰기 파일": 29,
+   "덮어쓰기 중 원본과 같은 내용": 22,
+   "실제 데이터 파일(같은 사본 제외)": 227,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 6,
+    "new_effect_fields": 1,
+    "new_monster_skill_fields": 6
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지역·콘텐츠 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 20,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.007
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 16,
+    "덮어쓰기": 4
+   },
+   "리소스": {
+    "추가": 39,
+    "덮어쓰기": 19
+   },
+   "마을": {
+    "추가": 11,
+    "덮어쓰기": 3
+   },
+   "몬스터·스킬": {
+    "추가": 764,
+    "덮어쓰기": 3
+   },
+   "아이템": {
+    "추가": 7,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 9,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 6,
+    "덮어쓰기": 0
+   },
+   "지역·편성·퀘스트": {
+    "추가": 70,
+    "덮어쓰기": 0
+   },
+   "현지화": {
+    "추가": 20,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 6,
+  "몬스터 폴더": {
+   "신규": 20,
+   "원본 파일 덮어쓰기": 1,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "siren"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [
+    "bounty_hunter",
+    "grave_robber",
+    "jester"
+   ],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 20,
+   "monster_skill_unique": 106,
+   "effect_count": 334,
+   "buff_count": 260,
+   "quirk_count": 15,
+   "disease_count": 8,
+   "actor_dot_entries": [
+    {
+     "id": "kcc_dazzled_1",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    },
+    {
+     "id": "kcc_dazzled_3",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    },
+    {
+     "id": "kcc_dazzled_5",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    },
+    {
+     "id": "kcc_shriek_gib",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    },
+    {
+     "id": "kcc_sting_3",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    },
+    {
+     "id": "kcc_sting_5",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/koalapack.actor_dot.json"
+    }
+   ]
+  },
+  "충돌(설치 표본 간)": "낮음"
+ },
+ "BM04_BR": {
+  "기본": {
+   "이름": "Black Reliquary",
+   "설치 위치": "mods",
+   "출처": "독립 실행형",
+   "파일 수": 15031,
+   "크기(MB)": 1664.8,
+   "확장자 상위": [
+    [
+     ".png",
+     7365
+    ],
+    [
+     ".atlas",
+     2769
+    ],
+    [
+     ".skel",
+     2769
+    ],
+    [
+     ".darkest",
+     1421
+    ],
+    [
+     ".json",
+     283
+    ],
+    [
+     ".tga",
+     152
+    ],
+    [
+     ".bank",
+     54
+    ],
+    [
+     ".cg",
+     40
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "2",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 9362,
+   "덮어쓰기 파일": 5669,
+   "덮어쓰기 중 원본과 같은 내용": 956,
+   "실제 데이터 파일(같은 사본 제외)": 1565,
+   "ID 재정의": {
+    "effect": 21,
+    "quirk": 87
+   },
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 38,
+    "new_buff_rule_types": 8,
+    "new_effect_fields": 8,
+    "new_monster_skill_fields": 14
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [
+    "crit_doet_apply_to_roll"
+   ],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "대형 오버홀",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "전투 체계",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 2,
+   "원본 영웅 info 덮어쓰기": 18,
+   "rules.json 덮어쓰기": true,
+   "새 몬스터 계열": 150,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.319
+  },
+  "영향 영역": {
+   "규칙": {
+    "추가": 0,
+    "덮어쓰기": 1
+   },
+   "기타": {
+    "추가": 1238,
+    "덮어쓰기": 550
+   },
+   "리소스": {
+    "추가": 736,
+    "덮어쓰기": 1639
+   },
+   "마을": {
+    "추가": 93,
+    "덮어쓰기": 389
+   },
+   "몬스터·스킬": {
+    "추가": 5544,
+    "덮어쓰기": 288
+   },
+   "아이템": {
+    "추가": 32,
+    "덮어쓰기": 16
+   },
+   "영웅": {
+    "추가": 1574,
+    "덮어쓰기": 2377
+   },
+   "전투 체계": {
+    "추가": 40,
+    "덮어쓰기": 16
+   },
+   "지역·편성·퀘스트": {
+    "추가": 93,
+    "덮어쓰기": 376
+   },
+   "현지화": {
+    "추가": 12,
+    "덮어쓰기": 17
+   }
+  },
+  "콘텐츠 영역 수": 6,
+  "몬스터 폴더": {
+   "신규": 150,
+   "원본 파일 덮어쓰기": 10,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "carrion_eater",
+    "ghoul",
+    "maggot",
+    "skeleton_common",
+    "snail_urchin",
+    "snake_big_adder",
+    "snake_cobra",
+    "snake_rattler",
+    "spider_spitter",
+    "spider_webber"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [
+    "dredge",
+    "judicator"
+   ],
+   "원본 info 덮어쓰기": [
+    "abomination",
+    "antiquarian",
+    "arbalest",
+    "bounty_hunter",
+    "crusader",
+    "flagellant",
+    "grave_robber",
+    "hellion",
+    "highwayman",
+    "houndmaster",
+    "jester",
+    "leper",
+    "man_at_arms",
+    "musketeer",
+    "occultist",
+    "plague_doctor",
+    "shieldbreaker",
+    "vestal"
+   ],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [
+   "br_fasterscouting",
+   "br_fasterwalking",
+   "br_hexer",
+   "br_philo",
+   "br_thrall",
+   "br_veiled",
+   "br_visual_intensity"
+  ],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": {
+    "Crimson Court": 161,
+    "Color of Madness": 138
+   },
+   "DLC 참조 상위": [
+    [
+     "Crimson Court:curtain",
+     26
+    ],
+    [
+     "Color of Madness:sprout",
+     17
+    ],
+    [
+     "Color of Madness:farmer",
+     11
+    ],
+    [
+     "Color of Madness:miller",
+     10
+    ],
+    [
+     "Crimson Court:pyre_empty",
+     9
+    ],
+    [
+     "Crimson Court:pyre_full",
+     9
+    ],
+    [
+     "Crimson Court:statue_shield",
+     9
+    ],
+    [
+     "Color of Madness:foreman",
+     9
+    ]
+   ]
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "effects/base.effects.darkest",
+   "heroes/abomination/abomination.info.darkest",
+   "heroes/antiquarian/antiquarian.info.darkest",
+   "heroes/arbalest/arbalest.info.darkest",
+   "heroes/bounty_hunter/bounty_hunter.info.darkest",
+   "heroes/crusader/crusader.info.darkest",
+   "heroes/flagellant/flagellant.info.darkest",
+   "heroes/grave_robber/grave_robber.info.darkest",
+   "heroes/hellion/hellion.info.darkest",
+   "heroes/highwayman/highwayman.info.darkest",
+   "heroes/houndmaster/houndmaster.info.darkest",
+   "heroes/jester/jester.info.darkest",
+   "heroes/leper/leper.info.darkest",
+   "heroes/man_at_arms/man_at_arms.info.darkest",
+   "heroes/musketeer/musketeer.info.darkest",
+   "heroes/occultist/occultist.info.darkest",
+   "heroes/plague_doctor/plague_doctor.info.darkest",
+   "heroes/shieldbreaker/shieldbreaker.info.darkest",
+   "heroes/vestal/vestal.info.darkest",
+   "monsters/carrion_eater/carrion_eater_A/carrion_eater_A.info.darkest",
+   "monsters/carrion_eater/carrion_eater_B/carrion_eater_B.info.darkest",
+   "monsters/carrion_eater/carrion_eater_C/carrion_eater_C.info.darkest",
+   "monsters/ghoul/ghoul_A/ghoul_A.info.darkest",
+   "monsters/ghoul/ghoul_B/ghoul_B.info.darkest",
+   "monsters/ghoul/ghoul_C/ghoul_C.info.darkest",
+   "monsters/maggot/maggot_A/maggot_A.info.darkest",
+   "monsters/maggot/maggot_B/maggot_B.info.darkest",
+   "monsters/maggot/maggot_C/maggot_C.info.darkest",
+   "monsters/skeleton_common/skeleton_common_A/skeleton_common_A.info.darkest",
+   "monsters/skeleton_common/skeleton_common_B/skeleton_common_B.info.darkest"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 132,
+   "monster_skill_unique": 632,
+   "effect_count": 7075,
+   "buff_count": 9288,
+   "quirk_count": 408,
+   "disease_count": 171,
+   "actor_dot_entries": [
+    {
+     "id": "heaven_hairpin_trinket_AD",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/BR_Trinket_AD.actor_dot.json"
+    },
+    {
+     "id": "hell_hairpin_trinket_AD",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/BR_Trinket_AD.actor_dot.json"
+    },
+    {
+     "id": "tin_flute_trinket_AD",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/BR_Trinket_AD.actor_dot.json"
+    },
+    {
+     "id": "levantine_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "wildlander_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "troglodyte_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "cactonid_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "kvarotz_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "lost_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "ghoul_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "giant_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "wildlife_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Dynamic_Quirk.actor_dot.json"
+    },
+    {
+     "id": "enemy_amberblight",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/Enemy_Amberblight.actor_dot.json"
+    },
+    {
+     "id": "enemy_friendly_amberblight",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/Enemy_Amberblight.actor_dot.json"
+    },
+    {
+     "id": "reset_challenge",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/Generic_Enemy_AD.actor_dot.json"
+    },
+    {
+     "id": "frantic",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/Enemy_Frantic.actor_dot.json"
+    },
+    {
+     "id": "hero_leeching",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/BR_Leeching.actor_dot.json"
+    },
+    {
+     "id": "plagued",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/BR_Plagued.actor_dot.json"
+    },
+    {
+     "id": "enemy_expiated",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/Enemy_Expiated.actor_dot.json"
+    },
+    {
+     "id": "expiated",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/BR_Expiated.actor_dot.json"
+    },
+    {
+     "id": "shiny",
+     "update_duration_type": "after_each_egg_layed_by_sasiji",
+     "path": "raid/actor_dot/Enemy_Cursed.actor_dot.json"
+    },
+    {
+     "id": "amberblight",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/BR_Amberblight.actor_dot.json"
+    },
+    {
+     "id": "amberblight_friendly",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/BR_Amberblight.actor_dot.json"
+    },
+    {
+     "id": "leeching",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/Enemy_Leeching.actor_dot.json"
+    },
+    {
+     "id": "prey",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/Enemy_Prey.actor_dot.json"
+    },
+    {
+     "id": "enraged",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/BR_Enraged.actor_dot.json"
+    }
+   ]
+  }
+ },
+ "BM05_PBD": {
+  "기본": {
+   "이름": "Pitch Black Dungeon",
+   "설치 위치": "mods",
+   "출처": "Workshop(분석 당시)",
+   "파일 수": 5686,
+   "크기(MB)": 152.8,
+   "확장자 상위": [
+    [
+     ".darkest",
+     2636
+    ],
+    [
+     ".png",
+     2205
+    ],
+    [
+     ".atlas",
+     337
+    ],
+    [
+     ".skel",
+     337
+    ],
+    [
+     ".json",
+     113
+    ],
+    [
+     ".loc2",
+     29
+    ],
+    [
+     ".xml",
+     20
+    ],
+    [
+     ".dm",
+     6
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 4631,
+   "덮어쓰기 파일": 1055,
+   "덮어쓰기 중 원본과 같은 내용": 455,
+   "실제 데이터 파일(같은 사본 제외)": 2575,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 1,
+    "new_buff_rule_types": 1,
+    "new_monster_skill_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "대형 오버홀",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 15,
+   "rules.json 덮어쓰기": true,
+   "새 몬스터 계열": 17,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.189
+  },
+  "영향 영역": {
+   "규칙": {
+    "추가": 0,
+    "덮어쓰기": 1
+   },
+   "기타": {
+    "추가": 3,
+    "덮어쓰기": 64
+   },
+   "리소스": {
+    "추가": 481,
+    "덮어쓰기": 22
+   },
+   "마을": {
+    "추가": 395,
+    "덮어쓰기": 77
+   },
+   "몬스터·스킬": {
+    "추가": 3701,
+    "덮어쓰기": 747
+   },
+   "아이템": {
+    "추가": 2,
+    "덮어쓰기": 18
+   },
+   "영웅": {
+    "추가": 0,
+    "덮어쓰기": 36
+   },
+   "전투 체계": {
+    "추가": 0,
+    "덮어쓰기": 5
+   },
+   "지역·편성·퀘스트": {
+    "추가": 10,
+    "덮어쓰기": 74
+   },
+   "현지화": {
+    "추가": 39,
+    "덮어쓰기": 11
+   }
+  },
+  "콘텐츠 영역 수": 6,
+  "몬스터 폴더": {
+   "신규": 17,
+   "원본 파일 덮어쓰기": 101,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "ancestor_big",
+    "ancestor_flawed",
+    "ancestor_heart",
+    "ancestor_nebula",
+    "ancestor_perfect",
+    "ancestor_pod",
+    "ancestor_small",
+    "bloated_corpse",
+    "brigand_barrel",
+    "brigand_blood",
+    "brigand_cannon",
+    "brigand_cutthroat",
+    "brigand_fuseman",
+    "brigand_fusilier",
+    "brigand_hunter",
+    "brigand_raider",
+    "brigand_sapper",
+    "carrion_eater",
+    "carrion_eater_big",
+    "cauldron_empty",
+    "cauldron_full",
+    "cell_battle",
+    "cell_white",
+    "collector",
+    "collector_battle",
+    "collector_protect",
+    "collector_shaman",
+    "corpse",
+    "corpse_large",
+    "crone",
+    "crow",
+    "cultist_brawler",
+    "cultist_harpy",
+    "cultist_orgiastic",
+    "cultist_shrouded",
+    "cultist_warlord",
+    "cultist_witch",
+    "cyst",
+    "drowned_anchor",
+    "drowned_anchored"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [
+    "abomination",
+    "antiquarian",
+    "arbalest",
+    "bounty_hunter",
+    "crusader",
+    "grave_robber",
+    "hellion",
+    "highwayman",
+    "houndmaster",
+    "jester",
+    "leper",
+    "man_at_arms",
+    "occultist",
+    "plague_doctor",
+    "vestal"
+   ],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "effects/base.effects.darkest",
+   "heroes/abomination/abomination.info.darkest",
+   "heroes/antiquarian/antiquarian.info.darkest",
+   "heroes/arbalest/arbalest.info.darkest",
+   "heroes/bounty_hunter/bounty_hunter.info.darkest",
+   "heroes/crusader/crusader.info.darkest",
+   "heroes/grave_robber/grave_robber.info.darkest",
+   "heroes/hellion/hellion.info.darkest",
+   "heroes/highwayman/highwayman.info.darkest",
+   "heroes/houndmaster/houndmaster.info.darkest",
+   "heroes/jester/jester.info.darkest",
+   "heroes/leper/leper.info.darkest",
+   "heroes/man_at_arms/man_at_arms.info.darkest",
+   "heroes/occultist/occultist.info.darkest",
+   "heroes/plague_doctor/plague_doctor.info.darkest",
+   "heroes/vestal/vestal.info.darkest",
+   "modes/radiant/shared/rules.json",
+   "monsters/ancestor_big/ancestor_big_D/ancestor_big_D.info.darkest",
+   "monsters/ancestor_flawed/ancestor_flawed_D/ancestor_flawed_D.info.darkest",
+   "monsters/ancestor_heart/ancestor_heart_D/ancestor_heart_D.info.darkest",
+   "monsters/ancestor_nebula/ancestor_nebula_D/ancestor_nebula_D.info.darkest",
+   "monsters/ancestor_perfect/ancestor_perfect_D/ancestor_perfect_D.info.darkest",
+   "monsters/ancestor_pod/ancestor_pod_D/ancestor_pod_D.info.darkest",
+   "monsters/ancestor_small/ancestor_small_D/ancestor_small_D.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_A/bloated_corpse_A.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_B/bloated_corpse_B.info.darkest",
+   "monsters/bloated_corpse/bloated_corpse_C/bloated_corpse_C.info.darkest",
+   "monsters/brigand_barrel/brigand_barrel_D/brigand_barrel_D.info.darkest",
+   "monsters/brigand_blood/brigand_blood_A/brigand_blood_A.info.darkest",
+   "monsters/brigand_blood/brigand_blood_B/brigand_blood_B.info.darkest"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 106,
+   "monster_skill_unique": 426,
+   "effect_count": 2678,
+   "buff_count": 3265,
+   "quirk_count": 191,
+   "disease_count": 32,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "높음"
+ },
+ "BM06_Nightmare": {
+  "기본": {
+   "이름": "The Nightmare",
+   "설치 위치": "mods",
+   "출처": "Workshop(분석 당시)",
+   "파일 수": 608,
+   "크기(MB)": 33.8,
+   "확장자 상위": [
+    [
+     ".png",
+     318
+    ],
+    [
+     ".darkest",
+     233
+    ],
+    [
+     ".json",
+     24
+    ],
+    [
+     ".loc2",
+     9
+    ],
+    [
+     ".atlas",
+     7
+    ],
+    [
+     ".skel",
+     7
+    ],
+    [
+     ".xml",
+     7
+    ],
+    [
+     ".bank",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "2",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 578,
+   "덮어쓰기 파일": 30,
+   "덮어쓰기 중 원본과 같은 내용": 8,
+   "실제 데이터 파일(같은 사본 제외)": 254,
+   "ID 재정의": {
+    "buff": 39
+   },
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 4,
+    "new_effect_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "밸런스·난이도",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "몬스터·스킬",
+    "지역·편성·퀘스트"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.065
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 4,
+    "덮어쓰기": 1
+   },
+   "리소스": {
+    "추가": 183,
+    "덮어쓰기": 2
+   },
+   "마을": {
+    "추가": 5,
+    "덮어쓰기": 0
+   },
+   "몬스터·스킬": {
+    "추가": 277,
+    "덮어쓰기": 9
+   },
+   "아이템": {
+    "추가": 9,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 8,
+    "덮어쓰기": 0
+   },
+   "지역·편성·퀘스트": {
+    "추가": 75,
+    "덮어쓰기": 17
+   },
+   "현지화": {
+    "추가": 17,
+    "덮어쓰기": 1
+   }
+  },
+  "콘텐츠 영역 수": 5,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 1,
+   "원본 폴더에 파일만 추가(변형 등)": 84,
+   "덮어쓴 원본 목록": [
+    "skeleton_bearer"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": {
+    "Crimson Court": 14
+   },
+   "DLC 참조 상위": [
+    [
+     "Crimson Court:baron",
+     14
+    ]
+   ]
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "monsters/skeleton_bearer/skeleton_bearer_A/skeleton_bearer_A.info.darkest",
+   "monsters/skeleton_bearer/skeleton_bearer_B/skeleton_bearer_B.info.darkest",
+   "monsters/skeleton_bearer/skeleton_bearer_C/skeleton_bearer_C.info.darkest"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 81,
+   "monster_skill_unique": 219,
+   "effect_count": 839,
+   "buff_count": 2132,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "높음"
+ },
+ "BM07_Vermintide": {
+  "기본": {
+   "이름": "Vermintide",
+   "설치 위치": "mods",
+   "출처": "Workshop(분석 당시)",
+   "파일 수": 1820,
+   "크기(MB)": 123.1,
+   "확장자 상위": [
+    [
+     ".png",
+     708
+    ],
+    [
+     ".atlas",
+     347
+    ],
+    [
+     ".skel",
+     347
+    ],
+    [
+     ".darkest",
+     333
+    ],
+    [
+     ".json",
+     33
+    ],
+    [
+     ".loc2",
+     13
+    ],
+    [
+     ".xml",
+     13
+    ],
+    [
+     ".csv",
+     11
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 1794,
+   "덮어쓰기 파일": 26,
+   "덮어쓰기 중 원본과 같은 내용": 7,
+   "실제 데이터 파일(같은 사본 제외)": 374,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 17,
+    "new_buff_rule_types": 2,
+    "new_effect_fields": 2,
+    "new_monster_skill_fields": 14
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지역·콘텐츠 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "몬스터·스킬",
+    "지역·편성·퀘스트",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 43,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.007
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 31,
+    "덮어쓰기": 2
+   },
+   "리소스": {
+    "추가": 243,
+    "덮어쓰기": 13
+   },
+   "마을": {
+    "추가": 36,
+    "덮어쓰기": 11
+   },
+   "몬스터·스킬": {
+    "추가": 1238,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 16,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 54,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 5,
+    "덮어쓰기": 0
+   },
+   "지역·편성·퀘스트": {
+    "추가": 145,
+    "덮어쓰기": 0
+   },
+   "현지화": {
+    "추가": 26,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 6,
+  "몬스터 폴더": {
+   "신규": 43,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 1,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [
+    "abomination",
+    "antiquarian",
+    "arbalest",
+    "bounty_hunter",
+    "crusader",
+    "flagellant",
+    "grave_robber",
+    "hellion",
+    "highwayman",
+    "houndmaster",
+    "jester",
+    "leper",
+    "man_at_arms",
+    "musketeer",
+    "occultist",
+    "plague_doctor",
+    "shieldbreaker",
+    "vestal"
+   ],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 38,
+   "monster_skill_unique": 191,
+   "effect_count": 665,
+   "buff_count": 395,
+   "quirk_count": 48,
+   "disease_count": 11,
+   "actor_dot_entries": [
+    {
+     "id": "quirk_vmt_self_AD",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "poetid_scar",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "priest_plague_curse",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "censer_last_will",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "DM_beyond_time_attack",
+     "update_duration_type": "after_turn_attack",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "DM_beyond_time_friendly",
+     "update_duration_type": "after_turn_friendly",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    },
+    {
+     "id": "DM_beyond_time_kill",
+     "update_duration_type": "after_turn_attack_kill",
+     "path": "raid/actor_dot/vermintide.actor_dot.json"
+    }
+   ]
+  },
+  "충돌(설치 표본 간)": "중간"
+ },
+ "OM_sfm_video": {
+  "기본": {
+   "이름": "SFM Video (BM12)",
+   "설치 위치": "mods",
+   "출처": "로컬(LLE 배포 폴더)",
+   "파일 수": 68,
+   "크기(MB)": 89.6,
+   "확장자 상위": [
+    [
+     ".png",
+     35
+    ],
+    [
+     ".ogv",
+     16
+    ],
+    [
+     ".loc2",
+     13
+    ],
+    [
+     ".json",
+     2
+    ],
+    [
+     ".xml",
+     1
+    ],
+    [
+     ".txt",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 66,
+   "덮어쓰기 파일": 2,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 2,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "외형·리소스",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.054
+  },
+  "영향 영역": {
+   "리소스": {
+    "추가": 17,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 35,
+    "덮어쓰기": 1
+   },
+   "지역·편성·퀘스트": {
+    "추가": 0,
+    "덮어쓰기": 1
+   },
+   "현지화": {
+    "추가": 14,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 2,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "낮음"
+ },
+ "OM_lle_ui": {
+  "기본": {
+   "이름": "Lustiest Lair: Expanded UI Overhaul",
+   "설치 위치": "mods",
+   "출처": "로컬(LLE 배포 폴더)",
+   "파일 수": 558,
+   "크기(MB)": 55.1,
+   "확장자 상위": [
+    [
+     ".png",
+     536
+    ],
+    [
+     ".darkest",
+     12
+    ],
+    [
+     ".atlas",
+     5
+    ],
+    [
+     ".skel",
+     5
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 35,
+   "덮어쓰기 파일": 523,
+   "덮어쓰기 중 원본과 같은 내용": 48,
+   "실제 데이터 파일(같은 사본 제외)": 11,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지도·편의·UI",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "지역·편성·퀘스트",
+    "마을"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.917
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 4,
+    "덮어쓰기": 104
+   },
+   "리소스": {
+    "추가": 10,
+    "덮어쓰기": 186
+   },
+   "마을": {
+    "추가": 14,
+    "덮어쓰기": 140
+   },
+   "아이템": {
+    "추가": 0,
+    "덮어쓰기": 1
+   },
+   "영웅": {
+    "추가": 1,
+    "덮어쓰기": 16
+   },
+   "지역·편성·퀘스트": {
+    "추가": 6,
+    "덮어쓰기": 76
+   }
+  },
+  "콘텐츠 영역 수": 4,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [
+    "abomination",
+    "antiquarian",
+    "arbalest",
+    "bounty_hunter",
+    "crusader",
+    "grave_robber",
+    "hellion",
+    "highwayman",
+    "houndmaster",
+    "jester",
+    "leper",
+    "man_at_arms",
+    "musketeer",
+    "occultist",
+    "plague_doctor",
+    "vestal"
+   ],
+   "새 폴더지만 info 없음(리소스만)": [
+    "dollmaid"
+   ]
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "중간"
+ },
+ "OM_ws_3397540211": {
+  "기본": {
+   "이름": "Immersive Weald Backgrounds",
+   "설치 위치": "mods",
+   "출처": "Workshop 3397540211",
+   "파일 수": 122,
+   "크기(MB)": 75.2,
+   "확장자 상위": [
+    [
+     ".png",
+     121
+    ],
+    [
+     ".darkest",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 69,
+   "덮어쓰기 파일": 53,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 1,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "외형·리소스",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "지역·편성·퀘스트"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.303
+  },
+  "영향 영역": {
+   "리소스": {
+    "추가": 0,
+    "덮어쓰기": 23
+   },
+   "지역·편성·퀘스트": {
+    "추가": 69,
+    "덮어쓰기": 30
+   }
+  },
+  "콘텐츠 영역 수": 1,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "낮음"
+ },
+ "OM_ws_3642705386": {
+  "기본": {
+   "이름": "Little bandits",
+   "설치 위치": "mods",
+   "출처": "Workshop 3642705386",
+   "파일 수": 93,
+   "크기(MB)": 21.5,
+   "확장자 상위": [
+    [
+     ".png",
+     31
+    ],
+    [
+     ".atlas",
+     22
+    ],
+    [
+     ".skel",
+     22
+    ],
+    [
+     ".darkest",
+     18
+    ]
+   ]
+  },
+  "모드 종류": [
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 0,
+   "덮어쓰기 파일": 93,
+   "덮어쓰기 중 원본과 같은 내용": 44,
+   "실제 데이터 파일(같은 사본 제외)": 0,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "리소스 전용",
+  "유형": "외형·리소스",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "몬스터·스킬"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 1.0
+  },
+  "영향 영역": {
+   "몬스터·스킬": {
+    "추가": 0,
+    "덮어쓰기": 93
+   }
+  },
+  "콘텐츠 영역 수": 1,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 3,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "brigand_blood",
+    "brigand_cutthroat",
+    "brigand_fusilier"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "monsters/brigand_blood/brigand_blood_A/brigand_blood_A.info.darkest",
+   "monsters/brigand_blood/brigand_blood_B/brigand_blood_B.info.darkest",
+   "monsters/brigand_blood/brigand_blood_C/brigand_blood_C.info.darkest",
+   "monsters/brigand_cutthroat/brigand_cutthroat_A/brigand_cutthroat_A.info.darkest",
+   "monsters/brigand_cutthroat/brigand_cutthroat_B/brigand_cutthroat_B.info.darkest",
+   "monsters/brigand_cutthroat/brigand_cutthroat_C/brigand_cutthroat_C.info.darkest",
+   "monsters/brigand_fusilier/brigand_fusilier_A/brigand_fusilier_A.info.darkest",
+   "monsters/brigand_fusilier/brigand_fusilier_B/brigand_fusilier_B.info.darkest",
+   "monsters/brigand_fusilier/brigand_fusilier_C/brigand_fusilier_C.info.darkest"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 3,
+   "monster_skill_unique": 9,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "중간"
+ },
+ "OM_ws_3855418753": {
+  "기본": {
+   "이름": "Elite bandit change",
+   "설치 위치": "mods",
+   "출처": "Workshop 3855418753",
+   "파일 수": 115,
+   "크기(MB)": 54.2,
+   "확장자 상위": [
+    [
+     ".png",
+     41
+    ],
+    [
+     ".atlas",
+     37
+    ],
+    [
+     ".skel",
+     37
+    ]
+   ]
+  },
+  "모드 종류": [
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 0,
+   "덮어쓰기 파일": 115,
+   "덮어쓰기 중 원본과 같은 내용": 1,
+   "실제 데이터 파일(같은 사본 제외)": 0,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "리소스 전용",
+  "유형": "외형·리소스",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "몬스터·스킬"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 1.0
+  },
+  "영향 영역": {
+   "몬스터·스킬": {
+    "추가": 0,
+    "덮어쓰기": 115
+   }
+  },
+  "콘텐츠 영역 수": 1,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 9,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": [
+    "brigand_barrel",
+    "brigand_blood",
+    "brigand_cannon",
+    "brigand_cutthroat",
+    "brigand_fuseman",
+    "brigand_fusilier",
+    "brigand_hunter",
+    "brigand_raider",
+    "brigand_sapper"
+   ]
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "낮음"
+ },
+ "OM_dd_mod_lib": {
+  "기본": {
+   "이름": "DD Mod Lib",
+   "설치 위치": "mods",
+   "출처": "로컬(mods, DDModLoader 기능 모음)",
+   "파일 수": 14,
+   "크기(MB)": 7.5,
+   "확장자 상위": [
+    [
+     ".dll",
+     14
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "4"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 14,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 0,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "DLL",
+  "유형": "기능 라이브러리/DLL",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 14,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 0,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {},
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_hero_skin_viewer": {
+  "기본": {
+   "이름": "Hero Skin Viewer 1.5",
+   "설치 위치": "mods",
+   "출처": "로컬(mods, 배포 ZIP 구조)",
+   "파일 수": 2,
+   "크기(MB)": 0.3,
+   "확장자 상위": [
+    [
+     ".dll",
+     1
+    ],
+    [
+     ".json",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "4"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 2,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 1,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "혼합",
+  "유형": "지도·편의·UI",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "리소스": {
+    "추가": 1,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 0,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_dlc_seidoreiseijyo": {
+  "기본": {
+   "이름": "seidoreiseijyo_kr (dlc 폴더 설치 영웅)",
+   "설치 위치": "dlc/000000_seidoreiseijyo_kr",
+   "출처": "설치 폴더 dlc/000000_seidoreiseijyo_kr",
+   "파일 수": 135,
+   "크기(MB)": 23.7,
+   "확장자 상위": [
+    [
+     ".png",
+     65
+    ],
+    [
+     ".atlas",
+     26
+    ],
+    [
+     ".skel",
+     26
+    ],
+    [
+     ".json",
+     8
+    ],
+    [
+     ".darkest",
+     3
+    ],
+    [
+     ".txt",
+     2
+    ],
+    [
+     ".loc2",
+     2
+    ],
+    [
+     ".xml",
+     2
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "5"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 129,
+   "덮어쓰기 파일": 6,
+   "덮어쓰기 중 원본과 같은 내용": 2,
+   "실제 데이터 파일(같은 사본 제외)": 11,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [
+    "on_miss_true"
+   ],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "영웅 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.025
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 6,
+    "덮어쓰기": 2
+   },
+   "리소스": {
+    "추가": 2,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 3,
+    "덮어쓰기": 3
+   },
+   "영웅": {
+    "추가": 113,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "현지화": {
+    "추가": 4,
+    "덮어쓰기": 1
+   }
+  },
+  "콘텐츠 영역 수": 3,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "seidoreiseijyo"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [
+   "raid/camping/default.camping_skills.json"
+  ],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 62,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "높음"
+ },
+ "OM_dlc_fires_edge": {
+  "기본": {
+   "이름": "Fire's Edge (공식 DLC, 참고)",
+   "설치 위치": "dlc/4964110_fires_edge",
+   "출처": "공식 DLC dlc/4964110_fires_edge",
+   "파일 수": 580,
+   "크기(MB)": 62.7,
+   "확장자 상위": [
+    [
+     ".png",
+     366
+    ],
+    [
+     ".atlas",
+     57
+    ],
+    [
+     ".skel",
+     57
+    ],
+    [
+     ".json",
+     45
+    ],
+    [
+     ".loc2",
+     36
+    ],
+    [
+     ".darkest",
+     11
+    ],
+    [
+     ".xml",
+     3
+    ],
+    [
+     ".bat",
+     3
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 576,
+   "덮어쓰기 파일": 4,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 56,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 5,
+    "new_buff_rule_types": 5,
+    "new_effect_fields": 16
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "공식 DLC(참고)",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅",
+    "아이템",
+    "마을"
+   ],
+   "새 영웅": 2,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 34,
+    "덮어쓰기": 1
+   },
+   "리소스": {
+    "추가": 176,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 18,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 11,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 291,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 7,
+    "덮어쓰기": 0
+   },
+   "현지화": {
+    "추가": 39,
+    "덮어쓰기": 3
+   }
+  },
+  "콘텐츠 영역 수": 4,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "duelist",
+    "runaway"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 121,
+   "buff_count": 146,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "낮음"
+ },
+ "OM_br_fasterscouting": {
+  "기본": {
+   "이름": "BR 내장: Faster Scouting",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 1,
+   "크기(MB)": 0.0,
+   "확장자 상위": [
+    [
+     ".darkest",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 0,
+   "덮어쓰기 파일": 1,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 1,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지도·편의·UI",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 0,
+    "덮어쓰기": 1
+   }
+  },
+  "콘텐츠 영역 수": 0,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_fasterwalking": {
+  "기본": {
+   "이름": "BR 내장: Faster Walking",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 1,
+   "크기(MB)": 0.0,
+   "확장자 상위": [
+    [
+     ".json",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 1,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 1,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "지도·편의·UI",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 1,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 0,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_hexer": {
+  "기본": {
+   "이름": "BR 내장: Hexer",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 223,
+   "크기(MB)": 8.9,
+   "확장자 상위": [
+    [
+     ".png",
+     115
+    ],
+    [
+     ".atlas",
+     44
+    ],
+    [
+     ".skel",
+     44
+    ],
+    [
+     ".json",
+     14
+    ],
+    [
+     ".darkest",
+     5
+    ],
+    [
+     ".bank",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 223,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 19,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 3,
+    "new_buff_rule_types": 3,
+    "new_effect_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "영웅 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 1,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 11,
+    "덮어쓰기": 0
+   },
+   "리소스": {
+    "추가": 10,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "몬스터·스킬": {
+    "추가": 9,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 6,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 183,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 3,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 5,
+  "몬스터 폴더": {
+   "신규": 1,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "hexer"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 246,
+   "buff_count": 367,
+   "quirk_count": 3,
+   "disease_count": 3,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_philo": {
+  "기본": {
+   "이름": "BR 내장: Philomath",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 219,
+   "크기(MB)": 10.0,
+   "확장자 상위": [
+    [
+     ".png",
+     118
+    ],
+    [
+     ".atlas",
+     42
+    ],
+    [
+     ".skel",
+     42
+    ],
+    [
+     ".json",
+     13
+    ],
+    [
+     ".darkest",
+     3
+    ],
+    [
+     ".bank",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 219,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 16,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 5,
+    "new_buff_rule_types": 1,
+    "new_effect_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "영웅 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 9,
+    "덮어쓰기": 0
+   },
+   "리소스": {
+    "추가": 10,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 4,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 192,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 3,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 4,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "philomath"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 110,
+   "buff_count": 292,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_thrall": {
+  "기본": {
+   "이름": "BR 내장: Thrall",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 242,
+   "크기(MB)": 16.9,
+   "확장자 상위": [
+    [
+     ".png",
+     127
+    ],
+    [
+     ".atlas",
+     48
+    ],
+    [
+     ".skel",
+     48
+    ],
+    [
+     ".json",
+     15
+    ],
+    [
+     ".darkest",
+     3
+    ],
+    [
+     ".bank",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 242,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 18,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 5,
+    "new_buff_rule_types": 1,
+    "new_effect_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "영웅 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 9,
+    "덮어쓰기": 0
+   },
+   "리소스": {
+    "추가": 10,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 5,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 213,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 4,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 4,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "thrall"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 131,
+   "buff_count": 135,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_veiled": {
+  "기본": {
+   "이름": "BR 내장: Veiled",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 254,
+   "크기(MB)": 12.4,
+   "확장자 상위": [
+    [
+     ".png",
+     131
+    ],
+    [
+     ".atlas",
+     54
+    ],
+    [
+     ".skel",
+     54
+    ],
+    [
+     ".json",
+     11
+    ],
+    [
+     ".darkest",
+     3
+    ],
+    [
+     ".bank",
+     1
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "3"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 254,
+   "덮어쓰기 파일": 0,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 14,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {
+    "new_buff_stat_types": 6,
+    "new_effect_fields": 1
+   },
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "데이터",
+  "유형": "영웅 추가",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "영웅"
+   ],
+   "새 영웅": 1,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.0
+  },
+  "영향 영역": {
+   "기타": {
+    "추가": 8,
+    "덮어쓰기": 0
+   },
+   "리소스": {
+    "추가": 11,
+    "덮어쓰기": 0
+   },
+   "마을": {
+    "추가": 1,
+    "덮어쓰기": 0
+   },
+   "아이템": {
+    "추가": 4,
+    "덮어쓰기": 0
+   },
+   "영웅": {
+    "추가": 228,
+    "덮어쓰기": 0
+   },
+   "전투 체계": {
+    "추가": 2,
+    "덮어쓰기": 0
+   }
+  },
+  "콘텐츠 영역 수": 4,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [
+    "veiled"
+   ],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 220,
+   "buff_count": 244,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "없음"
+ },
+ "OM_br_visual_intensity": {
+  "기본": {
+   "이름": "BR 내장: Visual Intensity",
+   "설치 위치": "mods",
+   "출처": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "파일 수": 29,
+   "크기(MB)": 0.4,
+   "확장자 상위": [
+    [
+     ".png",
+     29
+    ]
+   ]
+  },
+  "모드 종류": [
+   "추가",
+   "1"
+  ],
+  "모드 종류 근거": {
+   "추가 파일": 2,
+   "덮어쓰기 파일": 27,
+   "덮어쓰기 중 원본과 같은 내용": 0,
+   "실제 데이터 파일(같은 사본 제외)": 0,
+   "ID 재정의": {},
+   "원본 미사용 엔진 값(3)": {},
+   "엔진 목록에 없는 값(오타·무효 후보)": [],
+   "설치 폴더 밖 후보(5)": []
+  },
+  "형태": "리소스 전용",
+  "유형": "외형·리소스",
+  "유형 근거": {
+   "의미 있는 콘텐츠 영역(파일 10개 이상)": [
+    "지역·편성·퀘스트"
+   ],
+   "새 영웅": 0,
+   "원본 영웅 info 덮어쓰기": 0,
+   "rules.json 덮어쓰기": false,
+   "새 몬스터 계열": 0,
+   "콘텐츠 파일 중 덮어쓰기 비율": 0.923
+  },
+  "영향 영역": {
+   "리소스": {
+    "추가": 0,
+    "덮어쓰기": 3
+   },
+   "지역·편성·퀘스트": {
+    "추가": 2,
+    "덮어쓰기": 24
+   }
+  },
+  "콘텐츠 영역 수": 1,
+  "몬스터 폴더": {
+   "신규": 0,
+   "원본 파일 덮어쓰기": 0,
+   "원본 폴더에 파일만 추가(변형 등)": 0,
+   "덮어쓴 원본 목록": []
+  },
+  "영웅 폴더": {
+   "신규": [],
+   "원본 info 덮어쓰기": [],
+   "원본 폴더에 파일만 추가": [],
+   "새 폴더지만 info 없음(리소스만)": []
+  },
+  "도구 부속 DLL(모드 아님)": [],
+  "내장 모드(독립 실행형)": [],
+  "dlc 경로 파일(적용 미확인)": 0,
+  "의존성": {
+   "DDModLoader": "없음",
+   "DLC 참조(후보, 횟수)": "없음",
+   "DLC 참조 상위": []
+  },
+  "덮어쓴 원본 파일(주요)": [],
+  "요약 수치 원자료": {
+   "monster_dirs": 0,
+   "monster_skill_unique": 0,
+   "effect_count": 0,
+   "buff_count": 0,
+   "quirk_count": 0,
+   "disease_count": 0,
+   "actor_dot_entries": []
+  },
+  "충돌(설치 표본 간)": "중간"
+ }
+}

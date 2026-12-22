@@ -1,0 +1,255 @@
+{
+  "source_coverage": {
+    "base": {
+      "files": 18873,
+      "bytes": 9266473367,
+      "hash_status": {
+        "excluded_archive_or_tool_nonprovider": 93,
+        "success": 18770,
+        "excluded_private_save": 10
+      },
+      "parse_status": {
+        "unanalyzed": 103,
+        "partial": 793,
+        "unsupported": 215,
+        "success": 17762
+      },
+      "extensions": {
+        ".exe": 15,
+        ".log": 18,
+        ".bak": 4,
+        ".zip": 14,
+        "": 2,
+        ".json": 588,
+        ".7z": 1,
+        ".txt": 18,
+        ".dll": 33,
+        ".dat": 1,
+        ".md": 1,
+        ".cfg": 7,
+        ".ini": 1,
+        ".xml": 42,
+        ".js": 6,
+        ".vbs": 6,
+        ".vdf": 2,
+        ".lnk": 1,
+        ".png": 9677,
+        ".pem": 1,
+        ".bank": 91,
+        ".darkest": 1715,
+        ".csv": 29,
+        ".atlas": 2843,
+        ".skel": 2843,
+        ".loc2": 514,
+        ".bat": 15,
+        ".dm": 10,
+        ".ogv": 7,
+        ".sub": 7,
+        ".loc": 21,
+        ".times": 26,
+        ".0": 1,
+        ".original": 2,
+        ".05": 1,
+        ".fnt": 30,
+        ".tga": 142,
+        ".sai": 1,
+        ".rar": 1,
+        ".plist": 2,
+        ".glsl": 19,
+        ".wbc": 34,
+        ".hlsl": 41,
+        ".h": 2,
+        ".xbc": 36,
+        ".setup": 1,
+        ".cdt": 1
+      },
+      "records": 519160
+    },
+    "br": {
+      "files": 15098,
+      "bytes": 1890869701,
+      "hash_status": {
+        "success": 15091,
+        "excluded_private_save": 7
+      },
+      "parse_status": {
+        "unsupported": 391,
+        "partial": 94,
+        "success": 14605,
+        "unanalyzed": 7,
+        "failed": 1
+      },
+      "extensions": {
+        "": 3,
+        ".txt": 11,
+        ".bmp": 1,
+        ".linux": 1,
+        ".x86": 1,
+        ".x86_64": 1,
+        ".0": 6,
+        ".9": 4,
+        ".exe": 7,
+        ".js": 6,
+        ".vbs": 6,
+        ".dll": 23,
+        ".vdf": 2,
+        ".png": 7365,
+        ".json": 283,
+        ".bank": 54,
+        ".darkest": 1421,
+        ".csv": 2,
+        ".atlas": 2769,
+        ".skel": 2769,
+        ".original": 2,
+        ".tga": 152,
+        ".fnt": 33,
+        ".xml": 26,
+        ".loc2": 6,
+        ".bat": 1,
+        ".dm": 7,
+        ".log": 1,
+        ".plist": 2,
+        ".times": 25,
+        ".glsl": 19,
+        ".pssl": 34,
+        ".cg": 40,
+        ".cgh": 1,
+        ".setup": 1,
+        ".cdt": 1,
+        ".ogv": 3,
+        ".sub": 3,
+        ".mp4": 6
+      },
+      "records": 91288
+    }
+  },
+  "comparison_source": "BM01 LLE/BM02/BM03/BM05/BM06/BM07 pinned projections via BM07 record_index; comparison only",
+  "baseline_changes": 233,
+  "record_diff_counts": {
+    "base:Unknown": 518498,
+    "base:Modified": 3585,
+    "base:Unchanged": 9820,
+    "base:Added": 33717,
+    "lle:Modified": 10522,
+    "pbd:Modified": 5262,
+    "vermin:Modified": 537,
+    "lle:Unchanged": 5126,
+    "pbd:Unchanged": 15778,
+    "nightmare:Modified": 342,
+    "sunward:Modified": 604,
+    "kcc:Modified": 609,
+    "vermin:Unchanged": 830,
+    "sunward:Unchanged": 1238,
+    "nightmare:Unchanged": 795,
+    "kcc:Unchanged": 915
+  },
+  "file_diff_counts": {
+    "Unknown": 13919,
+    "Added": 10135,
+    "Modified": 4170,
+    "Unchanged": 784
+  },
+  "lexical_relation_count": 421649,
+  "lexical_relation_status": {
+    "Unknown": 159511,
+    "Referenced": 262138
+  },
+  "localization_entry_counts": {
+    "english": 23364
+  },
+  "localization_diff": {
+    "Modified": 1326,
+    "Added": 9593,
+    "Unchanged": 12445
+  },
+  "localization_issues": 3665,
+  "spine_files": 2769,
+  "audio_banks": 54,
+  "binary_localization_files": 158,
+  "binary_localization_entries": 132468,
+  "binary_localization_identity": {
+    "unique_hash_match": 121898,
+    "no_XML_hash_match": 10570
+  },
+  "parse_errors": 1,
+  "unknown_syntax": 11,
+  "runtime_tests": "NOT_RUN",
+  "rights": "OPEN",
+  "semantic_limit": "structural parsing != registration/render/playback/game/product acceptance",
+  "domain_metrics": {
+    "br_files": 15098,
+    "br_records": 91288,
+    "dsl_declarations": 51477,
+    "hero_classes": 24,
+    "hero_classes_not_in_DD1": 6,
+    "hero_skill_rows": 3566,
+    "monster_info_files": 582,
+    "monster_families": 161,
+    "monster_info_new_paths": 561,
+    "monster_skill_rows": 1933,
+    "AI_rule_rows": 4674,
+    "brains": 514,
+    "mash_declarations": 20722,
+    "mash_files": 62,
+    "quirks": 408,
+    "diseases": 171,
+    "disease_edges": 112,
+    "contagion_rows": 3,
+    "buffs": 9288,
+    "trinket_objects": 544,
+    "loot_objects": 1547,
+    "inventory_item_rows": 168,
+    "actor_dot_objects": 26,
+    "embedded_mods": 7,
+    "embedded_mod_override_candidates": 31,
+    "typed_edges": 106064,
+    "typed_status": {
+      "Referenced": 102385,
+      "Base_only_candidate": 1529,
+      "Unknown": 2150
+    },
+    "json_duplicate_properties": 3,
+    "json_scalars": 190753,
+    "field_change_rows": 6890,
+    "field_comparison_ambiguities": 19371,
+    "technique_cases": 20,
+    "technique_observed": 20,
+    "technique_comparison_rows": 120,
+    "technique_comparison_classes": {
+      "related_primitive_candidate": 86,
+      "insufficient_same_function_evidence": 13,
+      "shared_ID_different_fields": 13,
+      "exact_structural_signature": 8
+    },
+    "relation_total": 527713
+  },
+  "relation_count": 527713,
+  "relation_layers": {
+    "lexical_or_resource_candidate": {
+      "Unknown": 159511,
+      "Referenced": 262138
+    },
+    "typed_candidate": {
+      "Referenced": 102385,
+      "Base_only_candidate": 1529,
+      "Unknown": 2150
+    }
+  },
+  "audio_override": {
+    "rows": 3490,
+    "status": {
+      "GUID_target_found": 3485,
+      "GUID_target_not_found": 5
+    },
+    "event_namespace": {
+      "BR_strings": 86,
+      "not_in_either_strings_table": 3404
+    },
+    "DD1_strings_entries": 3189,
+    "BR_strings_entries": 3132
+  },
+  "template_hash_intake": 17,
+  "current_failed_files": 1,
+  "malformed_rows": 11,
+  "source_snapshot": "PASS_NO_DRIFT"
+}

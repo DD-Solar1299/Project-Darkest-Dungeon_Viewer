@@ -1,0 +1,9914 @@
+{
+ "OM_sfm_video": {
+  "resources": {
+   "json 데이터 덮어쓰기": 2,
+   "영상 추가": 16,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 35,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_lle_ui": {
+  "resources": {
+   "Spine 덮어쓰기": 5,
+   "Spine 원본과 같은 사본": 5,
+   "darkest 데이터 덮어쓰기": 12,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "이미지 덮어쓰기": 502,
+   "이미지 원본과 같은 사본": 37,
+   "이미지 추가": 35
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_ws_3397540211": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 54,
+   "이미지 추가": 68
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_ws_3642705386": {
+  "resources": {
+   "Spine 덮어쓰기": 22,
+   "Spine 원본과 같은 사본": 8,
+   "darkest 데이터 덮어쓰기": 18,
+   "darkest 데이터 원본과 같은 사본": 18,
+   "이미지 덮어쓰기": 32,
+   "이미지 원본과 같은 사본": 10
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_ws_3855418753": {
+  "resources": {
+   "Spine 덮어쓰기": 37,
+   "이미지 덮어쓰기": 42
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_dd_mod_lib": {
+  "resources": {
+   "DLL 추가": 14
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_hero_skin_viewer": {
+  "resources": {
+   "DLL 추가": 1,
+   "오디오 연결(json) 추가": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_dlc_seidoreiseijyo": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 3,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 63,
+   "현지화 덮어쓰기": 1,
+   "현지화 추가": 1
+  },
+  "heroes": {
+   "seidoreiseijyo": {
+    "combat_skills": [
+     "blessedbody",
+     "kickback",
+     "kickfront",
+     "orgasm",
+     "spreadmilk",
+     "squirting",
+     "whipped"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 62,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [
+   "bonus_recruit_seidoreiseijyo",
+   "first_seidoreiseijyo"
+  ],
+  "building_diff": {
+   "stage_coach.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {
+   "new_effect_fields": [
+    "on_miss_true"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_dlc_fires_edge": {
+  "resources": {
+   "Spine 추가": 57,
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 10,
+   "json 데이터 추가": 43,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 4,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 366,
+   "현지화 추가": 36
+  },
+  "heroes": {
+   "duelist": {
+    "combat_skills": [
+     "anticipation",
+     "coup_de_grace",
+     "disengage",
+     "feint",
+     "fleche",
+     "the_boot",
+     "touche"
+    ],
+    "modes": [
+     "stance_aggressive",
+     "stance_defensive"
+    ]
+   },
+   "runaway": {
+    "combat_skills": [
+     "backdraft",
+     "controlled_burn",
+     "firefly",
+     "hearthlight",
+     "ransack",
+     "run_and_hide",
+     "searing_strike"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 121,
+  "buffs": 146,
+  "quirks": [],
+  "trinkets": 25,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    7
+   ],
+   [
+    "rare",
+    6
+   ],
+   [
+    "very_rare",
+    6
+   ],
+   [
+    "common",
+    4
+   ],
+   [
+    "runaway",
+    2
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "a_bargain_for_twice_the_price",
+   "ashes_to_ashes",
+   "idle_resolve_level_duelist",
+   "outdoor_enthusiasts",
+   "tangible_legacy",
+   "the_fires_edge",
+   "twinkle_in_her_eye",
+   "wellness_program"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "bonus_action_next_turn",
+    "can_apply_on_corpse",
+    "controlled_burn_amount",
+    "controlled_burn_duration",
+    "cure_burn",
+    "destroy_trinket",
+    "gain_random_quirk_negative",
+    "gain_random_quirk_positive_percentage",
+    "gain_random_trinket",
+    "gain_trinket",
+    "guaranteed_town_event",
+    "is_in_inventory",
+    "is_trigger_effect",
+    "requires_kill_target",
+    "trigger_limit_maximum_increase",
+    "trigger_limit_minimum_increase"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_burn_decay_percent",
+    "hp_dot_heal",
+    "hp_heal_dot_duration_received_percent",
+    "stealth",
+    "wildfire_apply_adjacent_targets"
+   ],
+   "new_buff_rule_types": [
+    "any_is_burning",
+    "has_buff",
+    "negative_quirk_above",
+    "quest_uses_remaining_above",
+    "stress_below"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_br_fasterscouting": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_br_fasterwalking": {
+  "resources": {
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM_br_hexer": {
+  "resources": {
+   "Spine 추가": 44,
+   "darkest 데이터 추가": 5,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 115
+  },
+  "heroes": {
+   "hexer": {
+    "combat_skills": [
+     "hexer_eroded_mind",
+     "hexer_excruciating_pain",
+     "hexer_ichor_incantation",
+     "hexer_malform",
+     "hexer_malicious",
+     "hexer_melt",
+     "hexer_putrefied_flesh"
+    ],
+    "modes": [
+     "hex0",
+     "hexer_base",
+     "hexer_bliss",
+     "hexer_flesh_1",
+     "hexer_flesh_2",
+     "hexer_ichor_1",
+     "hexer_ichor_2",
+     "hexer_ichor_3",
+     "hexer_mal_1",
+     "hexer_mal_2",
+     "hexer_malfo_1",
+     "hexer_malfo_2",
+     "hexer_melt_1",
+     "hexer_melt_2",
+     "hexer_mind_1",
+     "hexer_mind_2",
+     "hexer_pain_1",
+     "hexer_pain_2",
+     "hexer_r1",
+     "hexer_r2",
+     "hexer_r3",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "effects": 246,
+  "buffs": 367,
+  "quirks": [
+   "rictus",
+   "rictus_mortis",
+   "rictus_mortis_tended"
+  ],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "hexer_cc"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "quirk_tag_evolution_duration",
+    "stress_dot"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow",
+    "torch_setting"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_br_philo": {
+  "resources": {
+   "Spine 추가": 42,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 118
+  },
+  "heroes": {
+   "philomath": {
+    "combat_skills": [
+     "absorbent_mind",
+     "breakdown",
+     "eldritch_safeguard",
+     "head_trauma",
+     "malevolent_pact",
+     "page_cutter",
+     "sunder"
+    ],
+    "modes": [
+     "philo_fakemode",
+     "philo_guide1",
+     "philo_guide2",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "effects": 110,
+  "buffs": 292,
+  "quirks": [],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_philomath"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "self_target_valid"
+   ],
+   "new_buff_stat_types": [
+    "heartattack_stress_heal_percent",
+    "hp_dot_poison_amount_percent",
+    "stress_dot",
+    "stress_dot_amount_percent",
+    "stress_dot_amount_received_percent"
+   ],
+   "new_buff_rule_types": [
+    "torch_setting"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_br_thrall": {
+  "resources": {
+   "Spine 추가": 48,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 13,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 127
+  },
+  "heroes": {
+   "thrall": {
+    "combat_skills": [
+     "gore",
+     "indomitable_will",
+     "maim",
+     "savagery",
+     "torment",
+     "trample",
+     "tremors"
+    ],
+    "modes": [
+     "thrall0",
+     "thrall_normal",
+     "thrall_punch",
+     "thrall_trinket_1",
+     "thrall_trinket_2",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "effects": 131,
+  "buffs": 135,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "fight_pit",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_thrall"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "ignore_guard",
+    "stealth",
+    "torch_decrease_percent",
+    "torch_increase_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_br_veiled": {
+  "resources": {
+   "Spine 추가": 54,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 131
+  },
+  "heroes": {
+   "veiled": {
+    "combat_skills": [
+     "veil_dd_dmg",
+     "veil_dd_heal",
+     "veil_grave_grasp",
+     "veil_heal",
+     "veil_hex",
+     "veil_lifesteal",
+     "veil_unnamed_melee"
+    ],
+    "modes": [
+     "fourtyhp",
+     "fullhp",
+     "seventyhp",
+     "tenhp",
+     "token_trinketjes",
+     "veil0",
+     "veil_dd_dmg_1",
+     "veil_dd_dmg_2",
+     "veil_dd_heal_1",
+     "veil_dd_heal_2",
+     "veil_grave_1",
+     "veil_grave_2",
+     "veil_heal_1",
+     "veil_heal_2",
+     "veil_hex_1",
+     "veil_hex_21",
+     "veil_hex_22",
+     "veil_hex_23",
+     "veil_hex_24",
+     "veil_hex_25",
+     "veil_life_1",
+     "veil_life_2",
+     "veil_unnamed_1",
+     "veil_unnamed_2"
+    ]
+   }
+  },
+  "effects": 220,
+  "buffs": 244,
+  "quirks": [],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_veiled",
+   "veiled_com_1",
+   "veiled_com_2"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "deathblow_chance",
+    "hp_dot_poison_amount_received_percent",
+    "hp_heal_dot_amount_percent",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "torch_decrease_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM_br_visual_intensity": {
+  "resources": {
+   "이미지 덮어쓰기": 28,
+   "이미지 추가": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1130829365": {
+  "resources": {
+   "Spine 추가": 23,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 14,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 102,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "lamia": {
+    "combat_skills": [
+     "arietta",
+     "captivate",
+     "hiss",
+     "petrifying_gaze",
+     "refresh",
+     "slither",
+     "the_veil"
+    ],
+    "modes": [
+     "beast",
+     "human",
+     "lamia_tooltip_1",
+     "lamia_tooltip_2"
+    ]
+   }
+  },
+  "effects": 97,
+  "buffs": 50,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_temptress"
+  ],
+  "town_events": [
+   "idle_resolve_level_lamia"
+  ],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1130844712": {
+  "resources": {
+   "Spine 추가": 1,
+   "json 데이터 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 1,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 3,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1416418524": {
+  "resources": {
+   "json 데이터 덮어쓰기": 2,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1440851204": {
+  "resources": {
+   "json 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1655294502": {
+  "resources": {
+   "Spine 추가": 77,
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 41,
+   "json 데이터 추가": 6,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 102,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 107,
+  "buffs": 35,
+  "quirks": [],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "banshee_very_rare",
+    4
+   ],
+   [
+    "trophy",
+    2
+   ]
+  ],
+  "trinket_sets": [
+   "banshee"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_rule_types": [
+    "target_is_guarding"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_ws_1907321071": {
+  "resources": {
+   "Spine 추가": 2,
+   "darkest 데이터 덮어쓰기": 4,
+   "darkest 데이터 원본과 같은 사본": 4,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 4,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 11,
+   "이미지 원본과 같은 사본": 10,
+   "이미지 추가": 3,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 3,
+  "buffs": 40,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "ignore_guard",
+    "stealth",
+    "torch_decrease_percent",
+    "torch_increase_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_001": {
+  "resources": {
+   "DLL 추가": 5,
+   "darkest 데이터 덮어쓰기": 4,
+   "darkest 데이터 원본과 같은 사본": 3,
+   "darkest 데이터 추가": 13,
+   "json 데이터 추가": 11,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_002": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 3,
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 3
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_003": {
+  "resources": {
+   "json 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_004": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 6,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_005": {
+  "resources": {
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_006": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 3,
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 3
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_007": {
+  "resources": {
+   "json 데이터 추가": 4,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_008": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_009": {
+  "resources": {
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 2,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_010": {
+  "resources": {
+   "json 데이터 덮어쓰기": 2,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_011": {
+  "resources": {
+   "json 데이터 덮어쓰기": 3,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "com.stage_coach.building.json": {
+    "changed": 2,
+    "added": 0,
+    "removed": 0
+   },
+   "stage_coach.building.json": {
+    "changed": 15,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_012": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 4,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_013": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 3,
+   "darkest 데이터 추가": 21,
+   "json 데이터 추가": 12,
+   "이미지 덮어쓰기": 87,
+   "이미지 원본과 같은 사본": 16,
+   "이미지 추가": 225
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_014": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 13,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 276,
+  "buffs": 1,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [
+   "bright_light",
+   "countess_dead",
+   "fanatic_intro_0",
+   "fanatic_intro_1",
+   "fanatic_intro_2",
+   "infestation_intro",
+   "infestation_repeat",
+   "remove_vampire",
+   "return_from_CCQ1"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "buweff_ids"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_015": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 26,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 18,
+   "현지화 추가": 28
+  },
+  "heroes": {},
+  "effects": 11,
+  "buffs": 149,
+  "quirks": [],
+  "trinkets": 18,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    22
+   ],
+   [
+    "comet",
+    6
+   ]
+  ],
+  "trinket_sets": [
+   "cc_falconer",
+   "cc_seraph",
+   "cc_sisters",
+   "cc_temptress",
+   "cc_thrall",
+   "cc_wraith_ms"
+  ],
+  "town_events": [],
+  "building_diff": {
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_bleed_duration_received_percent",
+    "hp_dot_poison_duration_received_percent",
+    "hp_heal_dot_duration_percent"
+   ],
+   "new_buff_rule_types": [
+    "stress_below"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_016": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 8,
+   "darkest 데이터 원본과 같은 사본": 7,
+   "json 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 7,
+   "이미지 원본과 같은 사본": 6,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_017": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "json 데이터 추가": 3,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 17,
+  "buffs": 279,
+  "quirks": [
+   "aberration_hater",
+   "aberration_slayer",
+   "addicted",
+   "ambitious",
+   "anxious",
+   "armor_breaker",
+   "arrogant",
+   "artistic",
+   "assassin",
+   "bad_focus",
+   "bad_footing",
+   "bipolar",
+   "blood_rushed",
+   "bloodletter",
+   "bloodstuffed",
+   "blunt",
+   "boastful",
+   "bonebreak_fever",
+   "brawler",
+   "burnout",
+   "careful",
+   "careless",
+   "cheerful",
+   "cholera",
+   "clean_cutter",
+   "cleanly",
+   "complacent",
+   "concussive",
+   "contract_killer",
+   "cooperative",
+   "corpse_curse",
+   "cove_infiltrator",
+   "cowardly",
+   "cutthroat",
+   "dancing_plague",
+   "dazed",
+   "deadeye",
+   "demon_hater",
+   "demon_slayer",
+   "distant",
+   "distracted",
+   "distressed",
+   "disturbed",
+   "doubtful",
+   "dropsy",
+   "eager_to_fight",
+   "easy_takedown",
+   "easy_target",
+   "educated",
+   "elusive",
+   "executioner",
+   "exhausted",
+   "faint",
+   "famous",
+   "farsighted",
+   "fast_scarring",
+   "fatigued",
+   "fear_of_aberrations",
+   "fear_of_demons",
+   "fear_of_fiends",
+   "fear_of_helbeasts",
+   "fear_of_savages",
+   "fear_of_witchcraft",
+   "feeble",
+   "feels_no_pain",
+   "fiend_hater",
+   "fiend_slayer",
+   "filcher",
+   "filthy",
+   "finisher",
+   "fleet_of_foot",
+   "forceful",
+   "friendly",
+   "furious",
+   "gangrene",
+   "gentle",
+   "ghoul_fever",
+   "gloomy",
+   "gluttonous",
+   "grappler",
+   "gutter_runner",
+   "hard_takedown",
+   "harrier",
+   "hasty",
+   "headsman",
+   "healthy",
+   "heart_rot",
+   "hearty",
+   "helbeast_hater",
+   "helbeast_slayer",
+   "hemophile",
+   "hemophobia",
+   "herbal",
+   "hiccups",
+   "humane",
+   "hygienic",
+   "ignorant",
+   "ill",
+   "immovable",
+   "impetuous",
+   "impotent",
+   "inattentive",
+   "incompetent",
+   "independent",
+   "ineffective",
+   "inert",
+   "infamous",
+   "influx",
+   "insomniac",
+   "internal_bleeder",
+   "lean",
+   "limp",
+   "lithe",
+   "malign",
+   "malnourished",
+   "medicinal",
+   "meek",
+   "merciful",
+   "meticulous",
+   "migraines",
+   "mind_rot",
+   "mindbreaker",
+   "misses_the_mark",
+   "morbid",
+   "nauseous",
+   "nearsighted",
+   "negligent",
+   "obvious",
+   "offensive",
+   "optimist",
+   "pale_mans_plight",
+   "palsy",
+   "paroxysm",
+   "peckers_pox",
+   "pessimist",
+   "pink_eye",
+   "plagued",
+   "pneumonia",
+   "potent",
+   "predictable",
+   "pressured",
+   "profuse_bleeder",
+   "prowler",
+   "psychosis",
+   "psychotic",
+   "pyromania",
+   "pyrophobia",
+   "queasy",
+   "quick_recovery",
+   "quick_to_run",
+   "quick_witted",
+   "rager",
+   "random_inaccurate",
+   "ravenous",
+   "rebellious",
+   "reckless",
+   "remedied",
+   "roguish",
+   "rotten",
+   "rugged",
+   "ruins_infiltrator",
+   "ruthless",
+   "sadist",
+   "safe",
+   "sanitary",
+   "savage_hater",
+   "savage_slayer",
+   "sedated",
+   "sees_in_red",
+   "sentry",
+   "sharpshooter",
+   "sheltered",
+   "short_temper",
+   "shrieking_sickness",
+   "sickening",
+   "skirmisher",
+   "slow_recovery",
+   "soothed",
+   "squeamish",
+   "staggered",
+   "stalker",
+   "strong_vigor",
+   "stubborn",
+   "stumbler",
+   "superstitious",
+   "survivor",
+   "susceptible",
+   "swift_striker",
+   "sympathetic",
+   "talented",
+   "tenacious",
+   "the_common_cold",
+   "the_shakes",
+   "thick_scarring",
+   "thief",
+   "tongue_tie",
+   "tormenting",
+   "torturer",
+   "toxic",
+   "tracker",
+   "tranquil",
+   "treatable",
+   "tunnel_vision",
+   "typhus",
+   "uncatchable",
+   "underdog",
+   "undertaker",
+   "undying",
+   "unfazed",
+   "unfocused",
+   "uninspired",
+   "unwavering",
+   "vanguard",
+   "vigilant",
+   "vital",
+   "vulnerable",
+   "warrens_infiltrator",
+   "weak_hearted",
+   "weak_knees",
+   "weak_willed",
+   "weald_infiltrator",
+   "weedy",
+   "whooping_cough",
+   "witch_hater",
+   "witch_slayer"
+  ],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_bleed_duration_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_duration_received_percent",
+    "stress_dot_duration_received_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_018": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "json 데이터 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 6,
+   "현지화 추가": 1
+  },
+  "heroes": {},
+  "effects": 6,
+  "buffs": 17,
+  "quirks": [],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "sakura",
+    6
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "stress_dot_duration_received_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_019": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 12,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 6
+  },
+  "heroes": {},
+  "effects": 6,
+  "buffs": 10,
+  "quirks": [],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "comet",
+    6
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_020": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "json 데이터 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 4,
+   "현지화 추가": 1
+  },
+  "heroes": {},
+  "effects": 4,
+  "buffs": 16,
+  "quirks": [],
+  "trinkets": 4,
+  "trinket_rarities": [
+   [
+    "sakura",
+    4
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_021": {
+  "resources": {
+   "Spine 추가": 1,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 6,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 4,
+   "현지화 추가": 22
+  },
+  "heroes": {},
+  "effects": 6,
+  "buffs": 13,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "comet",
+    3
+   ],
+   [
+    "crimson_court",
+    2
+   ]
+  ],
+  "trinket_sets": [
+   "cc_cataphract"
+  ],
+  "town_events": [],
+  "building_diff": {
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {
+   "new_effect_fields": [
+    "is_crit_valid"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_022": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {
+   "abomination": {
+    "combat_skills": [
+     "absolution",
+     "manacles",
+     "rage",
+     "rake",
+     "slam",
+     "transform",
+     "vomit"
+    ],
+    "modes": [
+     "beast",
+     "human"
+    ]
+   }
+  },
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_023": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {
+   "antiquarian": {
+    "combat_skills": [
+     "cower",
+     "festering_vapours",
+     "flashpowder",
+     "fortifying_vapours",
+     "invigorating_vapours",
+     "kris_stab",
+     "protect_me"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 24,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_024": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {
+   "hellion": {
+    "combat_skills": [
+     "adrenaline_rush",
+     "barbaric_yawp",
+     "bleed_out",
+     "breakthru",
+     "if_it_bleeds",
+     "iron_swan",
+     "wicked_hack"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 24,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_025": {
+  "resources": {
+   "DLL 추가": 5,
+   "Spine 덮어쓰기": 6,
+   "Spine 원본과 같은 사본": 2,
+   "Spine 추가": 1,
+   "darkest 데이터 덮어쓰기": 4,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 10,
+   "json 데이터 원본과 같은 사본": 7,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 덮어쓰기": 1,
+   "오디오 연결(json) 덮어쓰기": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 17,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 10,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "musketeer": {
+    "combat_skills": [
+     "aimed_shot",
+     "buckshot",
+     "call_the_shot",
+     "patch_up",
+     "sidearm",
+     "skeet_shot",
+     "smokescreen"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 116,
+  "buffs": 90,
+  "quirks": [],
+  "trinkets": 75,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    36
+   ],
+   [
+    "comet",
+    19
+   ],
+   [
+    "very_rare",
+    10
+   ],
+   [
+    "thing",
+    4
+   ],
+   [
+    "trophy",
+    3
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "mildred",
+    1
+   ],
+   [
+    "rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_abom",
+   "cc_anti",
+   "cc_arb",
+   "cc_bh",
+   "cc_cru",
+   "cc_flag",
+   "cc_gr",
+   "cc_hel",
+   "cc_high",
+   "cc_hm",
+   "cc_jest",
+   "cc_lep",
+   "cc_maa",
+   "cc_msk",
+   "cc_occ",
+   "cc_pd",
+   "cc_vest"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "cure_bleed_chance",
+    "cure_poison_chance",
+    "guard_duration_received_percent",
+    "riposte_duration_percent",
+    "stealth"
+   ],
+   "new_buff_rule_types": [
+    "stress_below"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill"
+   ]
+  },
+  "actor_dot_ids": [
+   "musk_refresh"
+  ]
+ },
+ "OM2_nm_026": {
+  "resources": {
+   "Spine 추가": 1,
+   "darkest 데이터 추가": 2,
+   "json 데이터 추가": 1,
+   "오디오 연결(json) 추가": 1,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 2,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 1,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_027": {
+  "resources": {
+   "Spine 추가": 1,
+   "darkest 데이터 추가": 2,
+   "json 데이터 추가": 2,
+   "오디오 연결(json) 추가": 1,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 2,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 1,
+  "buffs": 1,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_028": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 추가": 1,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "nomad_wagon.building.json": {
+    "changed": 7,
+    "added": 18,
+    "removed": 0
+   },
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_029": {
+  "resources": {
+   "Spine 추가": 6,
+   "darkest 데이터 추가": 4,
+   "json 데이터 추가": 3,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 4,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 12,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 7,
+  "buffs": 18,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_030": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 8,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 14,
+   "현지화 추가": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_031": {
+  "resources": {
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 53
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_032": {
+  "resources": {
+   "이미지 덮어쓰기": 39
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_033": {
+  "resources": {
+   "Spine 덮어쓰기": 1,
+   "Spine 원본과 같은 사본": 1,
+   "이미지 덮어쓰기": 20
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_034": {
+  "resources": {
+   "이미지 덮어쓰기": 5
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_035": {
+  "resources": {
+   "Spine 덮어쓰기": 324,
+   "Spine 원본과 같은 사본": 125,
+   "Spine 추가": 1656,
+   "darkest 데이터 덮어쓰기": 11,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 48,
+   "json 데이터 추가": 27,
+   "이미지 덮어쓰기": 1130,
+   "이미지 원본과 같은 사본": 115,
+   "이미지 추가": 7393
+  },
+  "heroes": {
+   "crusader": {
+    "combat_skills": [
+     "battle_heal",
+     "bulwark_of_faith",
+     "holy_lance",
+     "inspiring_cry",
+     "smite",
+     "stunning_blow",
+     "zealous_accusation"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_036": {
+  "resources": {
+   "Spine 덮어쓰기": 900,
+   "Spine 원본과 같은 사본": 539,
+   "Spine 추가": 146,
+   "darkest 데이터 덮어쓰기": 470,
+   "darkest 데이터 원본과 같은 사본": 449,
+   "darkest 데이터 추가": 10,
+   "json 데이터 추가": 6,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1133,
+   "이미지 원본과 같은 사본": 572,
+   "이미지 추가": 203
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_037": {
+  "resources": {
+   "Spine 추가": 330,
+   "darkest 데이터 추가": 180,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 347
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_monster_skill_fields": [
+    "ignore_guard",
+    "is_continue_turn",
+    "is_stall_invalidating",
+    "per_battle_limit"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_038": {
+  "resources": {
+   "Spine 추가": 26,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 26
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_039": {
+  "resources": {
+   "Spine 추가": 151,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 3,
+   "darkest 데이터 추가": 134,
+   "이미지 덮어쓰기": 4,
+   "이미지 원본과 같은 사본": 3,
+   "이미지 추가": 227
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_040": {
+  "resources": {
+   "Spine 추가": 84,
+   "darkest 데이터 추가": 48,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 110
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_monster_skill_fields": [
+    "can_crit_heal",
+    "per_battle_limit"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_041": {
+  "resources": {
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 원본과 같은 사본": 1,
+   "이미지 덮어쓰기": 41,
+   "이미지 원본과 같은 사본": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "camping_trainer.building.json": {
+    "changed": 0,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_042": {
+  "resources": {
+   "이미지 덮어쓰기": 30,
+   "이미지 추가": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_043": {
+  "resources": {
+   "Spine 덮어쓰기": 87,
+   "Spine 원본과 같은 사본": 29,
+   "Spine 추가": 18,
+   "darkest 데이터 덮어쓰기": 12,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 1,
+   "json 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 205,
+   "이미지 원본과 같은 사본": 14,
+   "이미지 추가": 25
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_044": {
+  "resources": {
+   "darkest 데이터 추가": 1,
+   "이미지 덮어쓰기": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_045": {
+  "resources": {
+   "Spine 추가": 1,
+   "json 데이터 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 3,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_046": {
+  "resources": {
+   "Spine 추가": 1,
+   "json 데이터 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 3,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_047": {
+  "resources": {
+   "Spine 추가": 2,
+   "darkest 데이터 추가": 9,
+   "json 데이터 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 2,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "bombard": {
+    "combat_skills": [
+     "bombard_five",
+     "bombard_four",
+     "bombard_one",
+     "bombard_seven",
+     "bombard_six",
+     "bombard_three",
+     "bombard_two"
+    ],
+    "modes": [
+     "ready",
+     "trigger"
+    ]
+   },
+   "runaway": {
+    "combat_skills": [
+     "runaway_five",
+     "runaway_four",
+     "runaway_one",
+     "runaway_seven",
+     "runaway_six",
+     "runaway_three",
+     "runaway_two"
+    ],
+    "modes": []
+   },
+   "arsonist": {
+    "combat_skills": [
+     "cleansing_fire",
+     "hot_headed",
+     "incinerate",
+     "molotov_cocktail",
+     "red_hot_poker",
+     "slashing_strike",
+     "smoke_bomb"
+    ],
+    "modes": []
+   },
+   "salad": {
+    "combat_skills": [
+     "salad_breath",
+     "salad_bunker",
+     "salad_glove",
+     "salad_gout",
+     "salad_kick",
+     "salad_vent",
+     "salad_yoink"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 0,
+  "buffs": 8,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_048": {
+  "resources": {
+   "Spine 덮어쓰기": 1,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 1,
+   "이미지 덮어쓰기": 2
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 1,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_049": {
+  "resources": {
+   "Spine 추가": 34,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 추가": 32,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 9,
+   "이미지 원본과 같은 사본": 8,
+   "이미지 추가": 70,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 39,
+  "buffs": 17,
+  "quirks": [],
+  "trinkets": 4,
+  "trinket_rarities": [
+   [
+    "mendicant_very_rare",
+    2
+   ],
+   [
+    "legacy",
+    1
+   ],
+   [
+    "mendicant_common",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "mendicant_halo",
+   "mendicant_last_light",
+   "mendicant_pitchfork",
+   "mendicant_shield"
+  ],
+  "town_events": [
+   "mendicant_arrival1",
+   "mendicant_friar_quest1",
+   "mendicant_mcgrouse_quest1",
+   "mendicant_riot_quest1",
+   "the_cleric_bulwark1"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "hp_heal_amount"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_050": {
+  "resources": {
+   "Spine 추가": 45,
+   "darkest 데이터 덮어쓰기": 5,
+   "darkest 데이터 원본과 같은 사본": 4,
+   "darkest 데이터 추가": 23,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 덮어쓰기": 1,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 20,
+   "이미지 원본과 같은 사본": 19,
+   "이미지 추가": 106,
+   "현지화 추가": 26
+  },
+  "heroes": {},
+  "effects": 75,
+  "buffs": 173,
+  "quirks": [],
+  "trinkets": 20,
+  "trinket_rarities": [
+   [
+    "gy_rm_prizebox",
+    18
+   ],
+   [
+    "ringmaster_boss_rarity",
+    2
+   ]
+  ],
+  "trinket_sets": [
+   "ringmaster_boss_set"
+  ],
+  "town_events": [
+   "plot_ringmaster_boss",
+   "plot_ringmaster_boss_prizebox",
+   "plot_ringmaster_boss_vet"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_monster_skill_fields": [
+    "is_continue_turn",
+    "per_battle_limit",
+    "per_turn_limit"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "deathblow_chance",
+    "hp_dot_bleed_amount_percent",
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent",
+    "ignore_guard",
+    "quirk_tag_evolution_duration",
+    "torch_increase_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow",
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_051": {
+  "resources": {
+   "Spine 추가": 69,
+   "darkest 데이터 추가": 56,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 96,
+   "현지화 추가": 11
+  },
+  "heroes": {},
+  "effects": 13,
+  "buffs": 7,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "stonequeen",
+    5
+   ]
+  ],
+  "trinket_sets": [
+   "stonequeen_court"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_052": {
+  "resources": {
+   "Spine 추가": 10,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 7,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 20,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 14,
+  "buffs": 36,
+  "quirks": [],
+  "trinkets": 3,
+  "trinket_rarities": [
+   [
+    "rotting",
+    3
+   ]
+  ],
+  "trinket_sets": [
+   "rotting_leper_set"
+  ],
+  "town_events": [
+   "plot_tumor_leper"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_monster_skill_fields": [
+    "ignore_guard"
+   ],
+   "new_buff_stat_types": [
+    "ignore_guard"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_053": {
+  "resources": {
+   "json 데이터 추가": 4,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_054": {
+  "resources": {
+   "Spine 덮어쓰기": 9,
+   "Spine 원본과 같은 사본": 8,
+   "Spine 추가": 982,
+   "darkest 데이터 덮어쓰기": 15,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 667,
+   "json 데이터 덮어쓰기": 4,
+   "json 데이터 추가": 41,
+   "오디오 뱅크 추가": 11,
+   "오디오 연결(json) 추가": 10,
+   "이미지 덮어쓰기": 34,
+   "이미지 원본과 같은 사본": 30,
+   "이미지 추가": 1538,
+   "현지화 추가": 2
+  },
+  "heroes": {},
+  "effects": 1560,
+  "buffs": 2192,
+  "quirks": [
+   "amber_hoarder",
+   "amber_symbiosis",
+   "anorexia_b",
+   "anorexia_s",
+   "anorexia_sc",
+   "anorexia_tended_b",
+   "anorexia_tended_s",
+   "anorexia_tended_sc",
+   "anorexia_tended_w",
+   "anorexia_w",
+   "anxiety_b",
+   "anxiety_h",
+   "anxiety_tended_b",
+   "anxiety_tended_h",
+   "anxiety_tended_w",
+   "anxiety_w",
+   "archaeomania",
+   "ashen",
+   "assuaging",
+   "bad_humors_a",
+   "bad_humors_h",
+   "bad_humors_r",
+   "bad_humors_tended_a",
+   "bad_humors_tended_h",
+   "bad_humors_tended_r",
+   "bad_reflexes",
+   "black_plague_f",
+   "black_plague_n",
+   "black_plague_s",
+   "black_plague_tended_f",
+   "black_plague_tended_n",
+   "black_plague_tended_s",
+   "bulimic_a",
+   "bulimic_n",
+   "bulimic_tended_a",
+   "bulimic_tended_n",
+   "cactonid_intimidated",
+   "cactonid_skirmisher",
+   "cactonid_slayer",
+   "catacombs_adventurer",
+   "catacombs_explorer",
+   "catacombs_meanderer",
+   "catacombs_phobe",
+   "catacombs_scrounger",
+   "catacombs_tactician",
+   "cautious",
+   "caverns_adventurer",
+   "caverns_explorer",
+   "caverns_meanderer",
+   "caverns_phobe",
+   "caverns_scrounger",
+   "caverns_tactician",
+   "cheerful",
+   "clear_head",
+   "considerate",
+   "convulsions_b",
+   "convulsions_s",
+   "convulsions_t",
+   "convulsions_tended_b",
+   "convulsions_tended_s",
+   "convulsions_tended_t",
+   "convulsions_tended_v",
+   "convulsions_v",
+   "cough_ag",
+   "cough_c",
+   "cough_t",
+   "cough_tended_ag",
+   "cough_tended_c",
+   "cough_tended_t",
+   "coward",
+   "creeping_cough_c",
+   "creeping_cough_tended_c",
+   "downer",
+   "easily_intimidated",
+   "enervated",
+   "ennui_h",
+   "ennui_tended_h",
+   "eraser",
+   "executioner",
+   "exposed_interior_adventurer",
+   "exposed_interior_explorer",
+   "exposed_interior_meanderer",
+   "exposed_interior_phobe",
+   "exposed_interior_scrounger",
+   "exposed_interior_tactician",
+   "fair_player",
+   "faster",
+   "fatigue_bp",
+   "fatigue_l",
+   "fatigue_sc",
+   "fatigue_t",
+   "fatigue_te",
+   "fatigue_tended_bp",
+   "fatigue_tended_l",
+   "fatigue_tended_sc",
+   "fatigue_tended_t",
+   "fatigue_tended_te",
+   "fear_of_cactonid",
+   "fear_of_ghoul",
+   "fear_of_kvarotz",
+   "fear_of_levantine",
+   "fear_of_lost",
+   "fear_of_troglodyte",
+   "fear_of_wildlander",
+   "fencer",
+   "forceful",
+   "ghoul_challenger",
+   "ghoul_fever",
+   "ghoul_fever_tended",
+   "ghoul_plague",
+   "ghoul_plague_tended",
+   "giant_slayer",
+   "glass_jaw",
+   "globetrotter",
+   "hallucinations_e",
+   "hallucinations_h",
+   "hallucinations_r",
+   "hallucinations_tended_e",
+   "hallucinations_tended_h",
+   "hallucinations_tended_r",
+   "hallucinations_tended_v",
+   "hallucinations_tended_w",
+   "hallucinations_v",
+   "hallucinations_w",
+   "headache_b",
+   "headache_t",
+   "headache_tended_b",
+   "headache_tended_t",
+   "headache_tended_tf",
+   "headache_tended_tr",
+   "headache_tended_v",
+   "headache_tf",
+   "headache_tr",
+   "headache_v",
+   "hunter",
+   "hysterical",
+   "hysterical_blindness_a",
+   "hysterical_blindness_h",
+   "hysterical_blindness_tended_a",
+   "hysterical_blindness_tended_h",
+   "impervious",
+   "janitor",
+   "kvarotz_challenger",
+   "laudanum_penchant",
+   "lethargy_f",
+   "lethargy_tended_f",
+   "levantine_intimidated",
+   "levantine_skirmisher",
+   "levantine_slayer",
+   "lost_challenger",
+   "lounger",
+   "nausea_a",
+   "nausea_b",
+   "nausea_bu",
+   "nausea_r",
+   "nausea_s",
+   "nausea_t",
+   "nausea_tended_a",
+   "nausea_tended_b",
+   "nausea_tended_bu",
+   "nausea_tended_r",
+   "nausea_tended_s",
+   "nausea_tended_t",
+   "nausea_tended_tr",
+   "nausea_tended_w",
+   "nausea_tr",
+   "nausea_w",
+   "necrophobe",
+   "noctomania",
+   "opportunist",
+   "penetrating",
+   "pernicious",
+   "pertinacious",
+   "prize_fighter",
+   "rabies_h",
+   "rabies_s",
+   "rabies_t",
+   "rabies_tended_h",
+   "rabies_tended_s",
+   "rabies_tended_t",
+   "reckless",
+   "red_plague_n",
+   "red_plague_r",
+   "red_plague_s",
+   "red_plague_t",
+   "red_plague_tended_n",
+   "red_plague_tended_r",
+   "red_plague_tended_s",
+   "red_plague_tended_t",
+   "scurvy_a",
+   "scurvy_f",
+   "scurvy_tended_a",
+   "scurvy_tended_f",
+   "silk_touch",
+   "sneaky",
+   "spasm_of_entrails_a",
+   "spasm_of_entrails_c",
+   "spasm_of_entrails_n",
+   "spasm_of_entrails_tended_a",
+   "spasm_of_entrails_tended_c",
+   "spasm_of_entrails_tended_n",
+   "spotted_fever_r",
+   "spotted_fever_s",
+   "spotted_fever_tended_r",
+   "spotted_fever_tended_s",
+   "spouting_sores_r",
+   "spouting_sores_t",
+   "spouting_sores_tended_r",
+   "spouting_sores_tended_t",
+   "syphilis_r",
+   "syphilis_tended_r",
+   "tachycardia_r",
+   "tachycardia_rp",
+   "tachycardia_ss",
+   "tachycardia_tended_r",
+   "tachycardia_tended_rp",
+   "tachycardia_tended_ss",
+   "tachycardia_tended_w",
+   "tachycardia_w",
+   "tactless",
+   "tapeworm_n",
+   "tapeworm_tended_n",
+   "technical",
+   "tek_haggler",
+   "tetanus_c",
+   "tetanus_f",
+   "tetanus_s",
+   "tetanus_tended_c",
+   "tetanus_tended_f",
+   "tetanus_tended_s",
+   "the_ague_c",
+   "the_ague_f",
+   "the_ague_h",
+   "the_ague_n",
+   "the_ague_s",
+   "the_ague_tended_c",
+   "the_ague_tended_f",
+   "the_ague_tended_h",
+   "the_ague_tended_n",
+   "the_ague_tended_s",
+   "the_fits_c",
+   "the_fits_h",
+   "the_fits_tended_c",
+   "the_fits_tended_h",
+   "the_rash_b",
+   "the_rash_r",
+   "the_rash_s",
+   "the_rash_sp",
+   "the_rash_ss",
+   "the_rash_tended_b",
+   "the_rash_tended_r",
+   "the_rash_tended_s",
+   "the_rash_tended_sp",
+   "the_rash_tended_ss",
+   "the_runs_h",
+   "the_runs_n",
+   "the_runs_s",
+   "the_runs_tended_h",
+   "the_runs_tended_n",
+   "the_runs_tended_s",
+   "the_sweats_b",
+   "the_sweats_r",
+   "the_sweats_rp",
+   "the_sweats_s",
+   "the_sweats_t",
+   "the_sweats_te",
+   "the_sweats_tended_b",
+   "the_sweats_tended_r",
+   "the_sweats_tended_rp",
+   "the_sweats_tended_s",
+   "the_sweats_tended_t",
+   "the_sweats_tended_te",
+   "the_sweats_tended_tr",
+   "the_sweats_tr",
+   "thieving_habits",
+   "treasury_adventurer",
+   "treasury_explorer",
+   "treasury_meanderer",
+   "treasury_phobe",
+   "treasury_scrounger",
+   "treasury_tactician",
+   "troglodyte_intimidated",
+   "troglodyte_skirmisher",
+   "troglodyte_slayer",
+   "unbalanced",
+   "uncoordinated",
+   "undaunted",
+   "unsubtle",
+   "untalented",
+   "vampiric_spirits_h",
+   "vampiric_spirits_tended_h",
+   "vertigo_c",
+   "vertigo_h",
+   "vertigo_tended_c",
+   "vertigo_tended_h",
+   "wasting_sickness_a",
+   "wasting_sickness_n",
+   "wasting_sickness_tended_a",
+   "wasting_sickness_tended_n",
+   "weak",
+   "weak_finish",
+   "wildlander_intimidated",
+   "wildlander_skirmisher",
+   "wildlander_slayer",
+   "worries_a",
+   "worries_h",
+   "worries_t",
+   "worries_tended_a",
+   "worries_tended_h",
+   "worries_tended_t"
+  ],
+  "trinkets": 40,
+  "trinket_rarities": [
+   [
+    "BR_catatomb",
+    26
+   ],
+   [
+    "trophy",
+    12
+   ],
+   [
+    "ghoul_mother",
+    2
+   ]
+  ],
+  "trinket_sets": [
+   "catatomb_atk",
+   "catatomb_def",
+   "ench_trophies",
+   "gastro_trophies",
+   "ghoul_trophies",
+   "jani_trophies",
+   "steelpath_trophies",
+   "warhawk_trophies",
+   "wurm_trophies"
+  ],
+  "town_events": [
+   "catacomb_adventure",
+   "caverns_adventure",
+   "wildland_adventure"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    ".on_hit",
+    "bleed",
+    "cure_disease",
+    "daze",
+    "individual_target_actor_rolls",
+    "is_knowledgeable"
+   ],
+   "new_monster_skill_fields": [
+    "beast1_effects",
+    "beast3_effects",
+    "beast3_mode1_effects",
+    "beast5_effects",
+    "effec",
+    "human1_mode2_effects",
+    "human1_mode3_effects",
+    "human3_mode2_effects",
+    "human3_mode3_effects",
+    "human5_mode1_effects",
+    "human5_mode2_effects",
+    "human5_mode3_effects",
+    "ignore_guard"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "cure_bleed_chance",
+    "cure_bleed_received_chance",
+    "cure_poison_chance",
+    "guard_duration_received_percent",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_bleed_duration_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "hp_dot_poison_duration_received_percent",
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent",
+    "hp_heal_dot_duration_percent",
+    "quirk_tag_evolution_duration",
+    "riposte_duration_percent",
+    "stealth",
+    "stress_dot_amount_percent",
+    "stress_dot_amount_received_percent",
+    "stress_dot_duration_percent",
+    "stress_dot_duration_received_percent",
+    "tag",
+    "torch_increase_percent",
+    "torchlight_burn_percent",
+    "transfer_buff_from_attacker_chance"
+   ],
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last",
+    "has_item_type",
+    "stress_below",
+    "target_hpabove",
+    "target_hpbelow",
+    "torch_setting"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill",
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "cactonid_kill",
+   "enemy_amberblight_1",
+   "enemy_amberblight_3",
+   "enemy_amberblight_5",
+   "enemy_expiated_1",
+   "enemy_expiated_3",
+   "enemy_expiated_5",
+   "enemy_friendly_amberblight_1",
+   "enemy_friendly_amberblight_3",
+   "enemy_friendly_amberblight_5",
+   "frantic_1",
+   "frantic_3",
+   "frantic_5",
+   "ghoul_kill",
+   "giant_kill",
+   "heaven_hairpin_trinket_AD",
+   "hell_hairpin_trinket_AD",
+   "kvarotz_kill",
+   "levantine_kill",
+   "lost_kill",
+   "reset_challenge",
+   "troglodyte_kill",
+   "wildlander_kill"
+  ]
+ },
+ "OM2_nm_055": {
+  "resources": {
+   "Spine 덮어쓰기": 4,
+   "Spine 원본과 같은 사본": 4,
+   "Spine 추가": 349,
+   "darkest 데이터 덮어쓰기": 5,
+   "darkest 데이터 원본과 같은 사본": 3,
+   "darkest 데이터 추가": 388,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 27,
+   "영상 추가": 1,
+   "오디오 뱅크 추가": 3,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 11,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 711,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 707,
+  "buffs": 372,
+  "quirks": [
+   "vmt_acute_deafness",
+   "vmt_betrayer",
+   "vmt_black_hunger",
+   "vmt_black_lung",
+   "vmt_bonehead",
+   "vmt_bullstep",
+   "vmt_canary",
+   "vmt_chronic_fatigue",
+   "vmt_cleanly",
+   "vmt_counterspell",
+   "vmt_dancing_eyes",
+   "vmt_dawnbringer",
+   "vmt_daybreaker",
+   "vmt_deep_burn",
+   "vmt_deep_scar",
+   "vmt_determined",
+   "vmt_dirty_rat",
+   "vmt_executioner",
+   "vmt_fear_of_rat",
+   "vmt_field_medic",
+   "vmt_hatred_of_rat",
+   "vmt_heretic",
+   "vmt_hexer",
+   "vmt_horn_rats_gift",
+   "vmt_inflammable_pyrogenesis",
+   "vmt_luckwearer",
+   "vmt_martyr",
+   "vmt_mechanophobia",
+   "vmt_mistwalker",
+   "vmt_mutated",
+   "vmt_nemesis",
+   "vmt_self_sufficient",
+   "vmt_slayer_of_rat",
+   "vmt_standard_bearer",
+   "vmt_strider",
+   "vmt_tended_deafness",
+   "vmt_tunnel_rat",
+   "vmt_twisted",
+   "vmt_uncleanly",
+   "vmt_unluckwearer",
+   "vmt_venomous",
+   "vmt_warp_engineer",
+   "vmt_warpstone_mine_scrounger",
+   "vmt_wimpy",
+   "vmt_yellow_skull_fever",
+   "warp_stone_addiction_corrupted",
+   "warp_stone_addiction_enlaced",
+   "warp_stone_addiction_exposed",
+   "warp_stone_addiction_radiating",
+   "warp_stone_addiction_tended",
+   "warp_stone_addiction_warped"
+  ],
+  "trinkets": 33,
+  "trinket_rarities": [
+   [
+    "trinket_vermintide",
+    9
+   ],
+   [
+    "trophy",
+    5
+   ],
+   [
+    "uncommon",
+    5
+   ],
+   [
+    "rare",
+    4
+   ],
+   [
+    "common",
+    3
+   ],
+   [
+    "vmt_hybrid",
+    2
+   ],
+   [
+    "vmt_gutterrunner",
+    2
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "vmt_ratogre",
+    1
+   ],
+   [
+    "vmt_very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "vmt_brokenpendant_lore",
+   "vmt_bugman_lore",
+   "vmt_grease_lore",
+   "vmt_gutter_set",
+   "vmt_hybrid_set",
+   "vmt_masterpiece_lore",
+   "vmt_minidoom_lore",
+   "vmt_shallya_lore",
+   "vmt_skavendice_lore",
+   "vmt_sketchbook_lore",
+   "vmt_warpring_lore",
+   "vmt_warpsnuff_lore"
+  ],
+  "town_events": [
+   "plot_quest_tutorial_vmt_mine",
+   "plot_quest_vmt_deathmaster_repeat",
+   "plot_quest_vmt_town_corruption_1",
+   "plot_quest_vmt_town_corruption_2",
+   "plot_quest_vmt_town_corruption_3",
+   "vmt_all_eyes",
+   "vmt_all_eyes_app_1",
+   "vmt_all_eyes_app_2",
+   "vmt_all_eyes_vet",
+   "vmt_blood_signature",
+   "vmt_blood_signature_app_1",
+   "vmt_blood_signature_app_2",
+   "vmt_blood_signature_vet",
+   "vmt_overflowing_mana",
+   "vmt_rat_festival",
+   "vmt_sussy_imposter",
+   "vmt_thwarted_plan"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "buff_sub_type",
+    "can_miss",
+    "daze"
+   ],
+   "new_monster_skill_fields": [
+    "dw_eager_eager_effects",
+    "dw_eager_shaken_effects",
+    "dw_eager_steady_effects",
+    "dw_shaken_eager_effects",
+    "dw_shaken_shaken_effects",
+    "dw_shaken_steady_effects",
+    "dw_steady_eager_effects",
+    "dw_steady_shaken_effects",
+    "dw_steady_steady_effects",
+    "ignore_guard",
+    "is_continue_turn",
+    "large_e_effects",
+    "large_n_effects",
+    "per_battle_limit"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "cure_bleed_received_chance",
+    "cure_poison_received_chance",
+    "deathblow_chance",
+    "heartattack_stress_heal_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_poison",
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent",
+    "ignore_guard",
+    "quirk_tag_evolution_duration",
+    "stress_dot_amount_received_percent",
+    "tag",
+    "torch_increase_percent",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "in_room",
+    "target_hpbelow"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill",
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "DM_beyond_time_attack",
+   "DM_beyond_time_friendly",
+   "DM_beyond_time_kill",
+   "censer_last_will",
+   "poetid_scar",
+   "priest_plague_curse",
+   "quirk_vmt_self_AD"
+  ]
+ },
+ "OM2_nm_056": {
+  "resources": {
+   "Spine 추가": 17,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 69,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 26,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 26,
+   "현지화 추가": 8
+  },
+  "heroes": {},
+  "effects": 55,
+  "buffs": 188,
+  "quirks": [
+   "agitated_mind",
+   "assuaging_ship",
+   "asthenic_ship",
+   "beriberi",
+   "blade_master",
+   "desecrater",
+   "dipth",
+   "dull_ship",
+   "dysentery",
+   "gangrene",
+   "ghost_fear",
+   "ghost_hater",
+   "ghost_slayer",
+   "graceless_ship",
+   "guild_member",
+   "haku_grace",
+   "haku_wisdom",
+   "hashimoto",
+   "hearty_ship",
+   "heavyfooted_ship",
+   "hookworm",
+   "imperturbable",
+   "inner_peace",
+   "insane",
+   "insipid_ship",
+   "inspiring_ship",
+   "kawasaki",
+   "koshou",
+   "kuchi_quirk",
+   "laudanum_addict",
+   "lead",
+   "lithe_ship",
+   "loner",
+   "malicious_ship",
+   "marked_hunter",
+   "master_blacksmith",
+   "measles",
+   "megalophobia",
+   "mithridatism",
+   "mono",
+   "myo",
+   "nihonnouen",
+   "nimble_ship",
+   "observant",
+   "phasmophobia",
+   "reckless_ship",
+   "rheumatism",
+   "roused_ship",
+   "scopophobia",
+   "ship_adventurer",
+   "ship_explorer",
+   "ship_phobe",
+   "ship_scrounger",
+   "ship_tactician",
+   "ship_traumatized",
+   "shugendo",
+   "skittish",
+   "smallpox",
+   "survivalist",
+   "sword_curse",
+   "tactless",
+   "taira_blessing",
+   "tasteless_ship",
+   "thrombophilia",
+   "trap_disarmer",
+   "tuberculosis",
+   "typhoid",
+   "valiant",
+   "vexing_ship",
+   "vital_member"
+  ],
+  "trinkets": 68,
+  "trinket_rarities": [
+   [
+    "sakura",
+    34
+   ],
+   [
+    "rare",
+    5
+   ],
+   [
+    "trophy",
+    5
+   ],
+   [
+    "uncommon",
+    5
+   ],
+   [
+    "very_common",
+    4
+   ],
+   [
+    "very_rare",
+    4
+   ],
+   [
+    "ancestral",
+    3
+   ],
+   [
+    "crab_sakura",
+    3
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    2
+   ],
+   [
+    "common",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_fish_onmyoji",
+   "crab_raiju_set",
+   "umi_trophy"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_monster_skill_fields": [
+    "can_crit_heal",
+    "per_battle_limit"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_amount",
+    "hp_heal_dot_amount_received_percent",
+    "quirk_tag_evolution_duration",
+    "stealth",
+    "stress_dot_amount_percent",
+    "stress_dot_amount_received_percent",
+    "tag"
+   ],
+   "new_buff_rule_types": [
+    "activated_first"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_057": {
+  "resources": {
+   "darkest 데이터 추가": 12,
+   "이미지 덮어쓰기": 1
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_058": {
+  "resources": {
+   "Spine 덮어쓰기": 1,
+   "Spine 추가": 327,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 191,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 14,
+   "오디오 뱅크 추가": 3,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 9,
+   "이미지 원본과 같은 사본": 6,
+   "이미지 추가": 470,
+   "현지화 추가": 2
+  },
+  "heroes": {},
+  "effects": 76,
+  "buffs": 405,
+  "quirks": [],
+  "trinkets": 103,
+  "trinket_rarities": [
+   [
+    "circus_apprentice_class",
+    18
+   ],
+   [
+    "circus_veteran_class",
+    18
+   ],
+   [
+    "circus_champion_class",
+    18
+   ],
+   [
+    "circus_ringmaster_class",
+    12
+   ],
+   [
+    "circus_darkest_class",
+    12
+   ],
+   [
+    "circus_apprentice_noclass",
+    9
+   ],
+   [
+    "circus_veteran_noclass",
+    8
+   ],
+   [
+    "circus_champion_noclass",
+    8
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "arena_first",
+   "arena_win",
+   "circus_victory_apprentice",
+   "circus_victory_champion",
+   "circus_victory_darkest",
+   "circus_victory_novice",
+   "circus_victory_veteran"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze"
+   ],
+   "new_monster_skill_fields": [
+    "ignore_guard",
+    "is_continue_turn",
+    "is_stall_invalidating",
+    "per_battle_limit"
+   ],
+   "new_buff_stat_types": [
+    "heartattack_stress_heal_percent",
+    "hp_heal_amount",
+    "ignore_guard",
+    "stress_dot_duration_received_percent"
+   ],
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_059": {
+  "resources": {
+   "Spine 덮어쓰기": 4,
+   "Spine 원본과 같은 사본": 2,
+   "Spine 추가": 39,
+   "darkest 데이터 덮어쓰기": 53,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 74,
+   "json 데이터 덮어쓰기": 15,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 6,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 12,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 90,
+   "현지화 덮어쓰기": 1,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 59,
+  "buffs": 71,
+  "quirks": [
+   "anopheliphobia",
+   "courtyard_adventurer",
+   "courtyard_explorer",
+   "courtyard_phobe",
+   "courtyard_scrounger",
+   "courtyard_tactician",
+   "fear_of_vampire",
+   "hatred_of_vampire",
+   "slayer_of_vampire"
+  ],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "trophy",
+    6
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "bright_light",
+   "countess_dead",
+   "fanatic_intro_0",
+   "fanatic_intro_1",
+   "fanatic_intro_2",
+   "infestation_intro",
+   "infestation_repeat",
+   "mad_fanatic",
+   "remove_vampire",
+   "return_from_CCQ1"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "cure_bleed_received_chance"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_060": {
+  "resources": {
+   "Spine 덮어쓰기": 1,
+   "Spine 추가": 104,
+   "darkest 데이터 덮어쓰기": 31,
+   "darkest 데이터 추가": 121,
+   "json 데이터 덮어쓰기": 8,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 4,
+   "이미지 덮어쓰기": 2,
+   "이미지 추가": 218,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 86,
+  "buffs": 50,
+  "quirks": [
+   "alien_calm",
+   "alien_eye",
+   "alien_force",
+   "alien_healing",
+   "alien_isolation",
+   "alien_precision",
+   "alien_purity",
+   "alien_solidity",
+   "alien_speed",
+   "alien_stability",
+   "antsy",
+   "ascetic",
+   "ashen",
+   "bad_healer",
+   "crystallophobia",
+   "daredevil",
+   "fading",
+   "fairweather_fighter",
+   "farm_adventurer",
+   "farm_explorer",
+   "farm_phobe",
+   "farm_scrounger",
+   "farm_tactician",
+   "fear_of_husk",
+   "germophobe",
+   "gifted",
+   "gothic",
+   "grey_rot",
+   "haphazardous",
+   "hippocratic",
+   "hot_to_trot",
+   "husk_slayer",
+   "imposter_syndrome",
+   "infirm",
+   "luminous",
+   "musical",
+   "natural",
+   "natural_1",
+   "natural_2",
+   "natural_3",
+   "nervous_bleeder",
+   "perfectionist",
+   "risktaker",
+   "scientific",
+   "scythemaster",
+   "shard_hungry",
+   "sky_taint",
+   "spiritual",
+   "tone_deaf",
+   "twilight_dreamer"
+  ],
+  "trinkets": 23,
+  "trinket_rarities": [
+   [
+    "comet",
+    14
+   ],
+   [
+    "trophy",
+    4
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "very_common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {
+   "com.nomad_wagon.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_fields": {
+   "new_effect_fields": [
+    "cure_disease"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_amount",
+    "ignore_guard",
+    "stealth",
+    "stress_dot_duration_received_percent",
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_061": {
+  "resources": {
+   "Spine 추가": 156,
+   "darkest 데이터 덮어쓰기": 12,
+   "darkest 데이터 원본과 같은 사본": 8,
+   "darkest 데이터 추가": 152,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 추가": 3,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 4,
+   "이미지 원본과 같은 사본": 3,
+   "이미지 추가": 334,
+   "현지화 추가": 2
+  },
+  "heroes": {},
+  "effects": 351,
+  "buffs": 257,
+  "quirks": [
+   "manor_fading",
+   "manor_virtue",
+   "manor_void_bleedres",
+   "manor_void_blightres",
+   "manor_void_bypassguard",
+   "manor_void_bypassstealth",
+   "manor_void_debuffres",
+   "manor_void_moveres",
+   "manor_void_stunres"
+  ],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "manor",
+    10
+   ]
+  ],
+  "trinket_sets": [
+   "Qliphoth"
+  ],
+  "town_events": [
+   "manor_adventure"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "duration_type",
+    "is_knowledgeable"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_bleed_duration_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "hp_heal_amount",
+    "ignore_guard",
+    "tag"
+   ],
+   "new_buff_rule_types": [
+    "stress_below",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_062": {
+  "resources": {
+   "Spine 추가": 242,
+   "darkest 데이터 덮어쓰기": 21,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 132,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 추가": 34,
+   "오디오 뱅크 추가": 4,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 15,
+   "이미지 원본과 같은 사본": 11,
+   "이미지 추가": 445,
+   "현지화 덮어쓰기": 2,
+   "현지화 추가": 14
+  },
+  "heroes": {},
+  "effects": 321,
+  "buffs": 364,
+  "quirks": [
+   "agitated_mind",
+   "assuaging_ship",
+   "asthenic_ship",
+   "beriberi",
+   "blade_master",
+   "desecrater",
+   "dipth",
+   "dull_ship",
+   "dysentery",
+   "gangrene",
+   "ghost_fear",
+   "ghost_hater",
+   "ghost_slayer",
+   "graceless_ship",
+   "guild_member",
+   "haku_grace",
+   "haku_wisdom",
+   "hashimoto",
+   "hearty_ship",
+   "heavyfooted_ship",
+   "hookworm",
+   "imperturbable",
+   "inner_peace",
+   "insane",
+   "insipid_ship",
+   "inspiring_ship",
+   "kawasaki",
+   "koshou",
+   "kuchi_quirk",
+   "laudanum_addict",
+   "lead",
+   "lithe_ship",
+   "loner",
+   "malicious_ship",
+   "marked_hunter",
+   "master_blacksmith",
+   "measles",
+   "megalophobia",
+   "mithridatism",
+   "mono",
+   "myo",
+   "nihonnouen",
+   "nimble_ship",
+   "observant",
+   "phasmophobia",
+   "reckless_ship",
+   "rheumatism",
+   "roused_ship",
+   "scopophobia",
+   "ship_adventurer",
+   "ship_explorer",
+   "ship_phobe",
+   "ship_scrounger",
+   "ship_tactician",
+   "ship_traumatized",
+   "shugendo",
+   "skittish",
+   "smallpox",
+   "survivalist",
+   "sword_curse",
+   "tactless",
+   "taira_blessing",
+   "tasteless_ship",
+   "thrombophilia",
+   "trap_disarmer",
+   "tuberculosis",
+   "typhoid",
+   "valiant",
+   "vexing_ship",
+   "vital_member"
+  ],
+  "trinkets": 43,
+  "trinket_rarities": [
+   [
+    "sakura",
+    20
+   ],
+   [
+    "rare",
+    4
+   ],
+   [
+    "trophy",
+    4
+   ],
+   [
+    "uncommon",
+    4
+   ],
+   [
+    "very_common",
+    3
+   ],
+   [
+    "ancestral",
+    3
+   ],
+   [
+    "very_rare",
+    3
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "umi_trophy"
+  ],
+  "town_events": [
+   "embark_party_buff_ship_resist",
+   "ship_initiation",
+   "spirit_darkness",
+   "talisman_explosion",
+   "talisman_harvest",
+   "talisman_hungry",
+   "talisman_plenty",
+   "wandering_ronin"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "cure_disease"
+   ],
+   "new_monster_skill_fields": [
+    "can_crit_heal",
+    "per_battle_limit"
+   ],
+   "new_buff_stat_types": [
+    "guard_duration_received_percent",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "hp_heal_amount",
+    "stress_dot_duration_received_percent",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": [
+   "bloodied1",
+   "bloodied2",
+   "bloodied3",
+   "eyestick",
+   "fog",
+   "spiders1",
+   "spiders2",
+   "spiders3"
+  ]
+ },
+ "OM2_nm_063": {
+  "resources": {
+   "Spine 추가": 45,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 41,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 80,
+   "현지화 추가": 12
+  },
+  "heroes": {},
+  "effects": 3,
+  "buffs": 1,
+  "quirks": [
+   "light_sensitive_disease"
+  ],
+  "trinkets": 3,
+  "trinket_rarities": [
+   [
+    "sakura",
+    2
+   ],
+   [
+    "gasha",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_064": {
+  "resources": {
+   "Spine 추가": 30,
+   "darkest 데이터 추가": 20,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 50,
+   "현지화 추가": 13
+  },
+  "heroes": {},
+  "effects": 42,
+  "buffs": 31,
+  "quirks": [],
+  "trinkets": 3,
+  "trinket_rarities": [
+   [
+    "crab_sakura",
+    3
+   ]
+  ],
+  "trinket_sets": [
+   "crab_raiju_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_065": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 덮어쓰기": 8,
+   "darkest 데이터 원본과 같은 사본": 7,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 8,
+   "이미지 원본과 같은 사본": 5,
+   "이미지 추가": 126,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "arsonist": {
+    "combat_skills": [
+     "cleansing_fire",
+     "hot_headed",
+     "incinerate",
+     "molotov_cocktail",
+     "red_hot_poker",
+     "slashing_strike",
+     "smoke_bomb"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 69,
+  "buffs": 85,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_common",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_arsonist"
+  ],
+  "town_events": [
+   "first_arsonist",
+   "idle_resolve_level_arsonist"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "condensed_tooltip_effects",
+    "dotburn"
+   ],
+   "new_buff_stat_types": [
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": [
+   "arsonist_burn_1",
+   "arsonist_burn_2",
+   "arsonist_burn_3"
+  ]
+ },
+ "OM2_nm_066": {
+  "resources": {
+   "Spine 추가": 29,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 원본과 같은 사본": 2,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 4,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 59,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "assaulter": {
+    "combat_skills": [
+     "angriffsziel",
+     "blitzkrieg",
+     "nose_breaker",
+     "precise_shot",
+     "smoke_bomb",
+     "sperrfeuer",
+     "triple_shot"
+    ],
+    "modes": [
+     "assaulter_mode"
+    ]
+   }
+  },
+  "effects": 58,
+  "buffs": 138,
+  "quirks": [],
+  "trinkets": 11,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "assaulter_cc_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill"
+   ]
+  },
+  "actor_dot_ids": [
+   "blitzkrieg1",
+   "blitzkrieg2",
+   "blitzkrieg3",
+   "blitzkrieg4",
+   "blitzkrieg5"
+  ]
+ },
+ "OM2_nm_067": {
+  "resources": {
+   "Spine 추가": 38,
+   "darkest 데이터 추가": 32,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 원본과 같은 사본": 3,
+   "json 데이터 추가": 14,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 129,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "blackguard": {
+    "combat_skills": [
+     "bg_blearing",
+     "bg_deathgrip",
+     "bg_gravecall",
+     "bg_inexorable",
+     "bg_lifesteal",
+     "bg_relinquish",
+     "bg_sunder"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 125,
+  "buffs": 258,
+  "quirks": [],
+  "trinkets": 13,
+  "trinket_rarities": [
+   [
+    "revenant",
+    3
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "bg_cc",
+   "rev_1",
+   "rev_2",
+   "rev_3"
+  ],
+  "town_events": [
+   "first_blackguard"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "combat_stat_buff_1",
+    "individual_target_actor_rolls"
+   ],
+   "new_monster_skill_fields": [
+    "ignore_guard",
+    "per_battle_limit"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_068": {
+  "resources": {
+   "Spine 추가": 53,
+   "darkest 데이터 추가": 47,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 4,
+   "이미지 덮어쓰기": 12,
+   "이미지 원본과 같은 사본": 11,
+   "이미지 추가": 107,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "bogatyr": {
+    "combat_skills": [
+     "Arctic_Hex",
+     "Baltic_Melody",
+     "ColdSnap",
+     "Fracture",
+     "Frosted_Melee",
+     "Samobranka",
+     "Winters_Breath"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 120,
+  "buffs": 130,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "boga_fb_1",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "boga_fb_2",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "bogatyr",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_bogatyr"
+  ],
+  "town_events": [
+   "bonus_recruit_bogatyr",
+   "first_bogatyr"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "riposte",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "has_item_type"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_069": {
+  "resources": {
+   "Spine 추가": 30,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 4,
+   "이미지 추가": 61,
+   "현지화 추가": 10
+  },
+  "heroes": {
+   "bombard": {
+    "combat_skills": [
+     "bombard_five",
+     "bombard_four",
+     "bombard_one",
+     "bombard_seven",
+     "bombard_six",
+     "bombard_three",
+     "bombard_two"
+    ],
+    "modes": [
+     "ready",
+     "trigger"
+    ]
+   }
+  },
+  "effects": 67,
+  "buffs": 97,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "bombard_cc_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "target_is_guarding"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_070": {
+  "resources": {
+   "Spine 추가": 21,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 4,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 68,
+   "현지화 추가": 1
+  },
+  "heroes": {
+   "cataphract": {
+    "combat_skills": [
+     "bannerman",
+     "onslaught",
+     "run_down",
+     "spear_thrust",
+     "stampede",
+     "tailwind",
+     "withdraw"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 35,
+  "buffs": 60,
+  "quirks": [],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_amount"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_071": {
+  "resources": {
+   "Spine 추가": 41,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 4,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 135,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "chacha": {
+    "combat_skills": [
+     "chacha_cards",
+     "chacha_miracle",
+     "chacha_see_stuff",
+     "chacha_spagthetti",
+     "chacha_stealth_enemy",
+     "chacha_swords",
+     "chacha_yeet"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 88,
+  "buffs": 114,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_chacha"
+  ],
+  "town_events": [
+   "chacha_purchase_event",
+   "idle_resolve_level_chacha",
+   "immediate_recruit_chacha"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "speed_rating_multiply"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "random_target_friendly_chance"
+   ],
+   "new_buff_rule_types": [
+    "has_item_type",
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_072": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 102,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "choir_hunter": {
+    "combat_skills": [
+     "a_call_beyond",
+     "augur_of_ebrietas",
+     "blood_ministration",
+     "choir_bell",
+     "phantasm_shell",
+     "serration",
+     "visceral"
+    ],
+    "modes": [
+     "choir1",
+     "choir2"
+    ]
+   }
+  },
+  "effects": 66,
+  "buffs": 90,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "ch_cc_set"
+  ],
+  "town_events": [
+   "bonus_recruit_choir_hunter",
+   "first_choir_hunter",
+   "idle_resolve_level_choir_hunter"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "can_apply_on_death_true"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "stress_dot_duration_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_073": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 5,
+   "이미지 추가": 86,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "commandant": {
+    "combat_skills": [
+     "commandant_bombard",
+     "commandant_embrace",
+     "commandant_perilous",
+     "commandant_pistol",
+     "commandant_rally",
+     "commandant_stranglethorn",
+     "commandant_whiplash"
+    ],
+    "modes": [
+     "commandant_firing",
+     "commandant_normal",
+     "commandant_prepare"
+    ]
+   }
+  },
+  "effects": 100,
+  "buffs": 120,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_commandant"
+  ],
+  "town_events": [
+   "idle_resolve_level_commandant"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_received_percent",
+    "quirk_tag_evolution_duration",
+    "random_target_friendly_chance",
+    "shuffle_dot"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": [
+   "commandant_iron_embrace"
+  ]
+ },
+ "OM2_nm_074": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 13,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 12,
+   "이미지 원본과 같은 사본": 11,
+   "이미지 추가": 154,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "revenant_deadlist": {
+    "combat_skills": [
+     "bend_reality",
+     "beyond_time_and_space",
+     "calming_crystals",
+     "cleansed_crystals",
+     "crystaline_resonance",
+     "protective_shells",
+     "temporal_crystals"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 88,
+  "buffs": 118,
+  "quirks": [
+   "disease_crystalized_body"
+  ],
+  "trinkets": 16,
+  "trinket_rarities": [
+   [
+    "very_rare",
+    3
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "herald",
+    2
+   ],
+   [
+    "comet",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_revenant_deadlist_permanent_riposte_set",
+   "com_revenant_deadlist_set1",
+   "com_revenant_deadlist_set2",
+   "pet_revenant_deadlist_set"
+  ],
+  "town_events": [
+   "first_revenant_deadlist",
+   "revenant_deadlist_resolve_level",
+   "the_crystal_and_the bunny"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_dot_amount_received_percent",
+    "riposte",
+    "stress_dot_amount_received_percent",
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_075": {
+  "resources": {
+   "Spine 추가": 44,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 6,
+   "json 데이터 추가": 6,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 19,
+   "이미지 원본과 같은 사본": 18,
+   "이미지 추가": 134,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "dredge": {
+    "combat_skills": [
+     "dredge_flamethrower",
+     "dredge_laser",
+     "dredge_mark",
+     "dredge_melee",
+     "dredge_ranged",
+     "dredge_taser",
+     "dredge_transform"
+    ],
+    "modes": [
+     "dredge_skill1_1",
+     "dredge_skill1_2",
+     "dredge_skill2_1",
+     "dredge_skill2_2",
+     "dredge_skill3_1",
+     "dredge_skill3_2",
+     "dredge_skill4_1",
+     "dredge_skill4_2",
+     "mech_heat_0",
+     "mech_heat_1",
+     "mech_heat_10",
+     "mech_heat_11",
+     "mech_heat_12",
+     "mech_heat_13",
+     "mech_heat_14",
+     "mech_heat_15",
+     "mech_heat_16",
+     "mech_heat_17",
+     "mech_heat_18",
+     "mech_heat_19",
+     "mech_heat_2",
+     "mech_heat_20",
+     "mech_heat_3",
+     "mech_heat_4",
+     "mech_heat_5",
+     "mech_heat_6",
+     "mech_heat_7",
+     "mech_heat_8",
+     "mech_heat_9",
+     "on_foot"
+    ]
+   }
+  },
+  "effects": 225,
+  "buffs": 297,
+  "quirks": [],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_dredge"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "buff_duration_percent",
+    "hp_dot_poison_amount_received_percent",
+    "ignore_guard",
+    "quirk_tag_evolution_duration"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_076": {
+  "resources": {
+   "Spine 추가": 32,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 72,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "duchess": {
+    "combat_skills": [
+     "castigate",
+     "iron_maiden",
+     "monstrous_affliction",
+     "monstrous_bite",
+     "noble_obligation",
+     "siphon_strike",
+     "thirst_for_power"
+    ],
+    "modes": [
+     "beast",
+     "human"
+    ]
+   }
+  },
+  "effects": 77,
+  "buffs": 69,
+  "quirks": [],
+  "trinkets": 13,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    6
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "collector",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_duchess_1",
+   "cc_duchess_2",
+   "cc_duchess_3"
+  ],
+  "town_events": [
+   "duchess_unlock",
+   "idle_resolve_level_duchess"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_077": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 6,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 57,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "duelist": {
+    "combat_skills": [
+     "backpedal_blow",
+     "come_at_me",
+     "disarm",
+     "feint",
+     "lunge",
+     "on_guard",
+     "slice"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 43,
+  "buffs": 53,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_duelist"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "tag"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_078": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 11,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 14,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 8,
+   "이미지 원본과 같은 사본": 7,
+   "이미지 추가": 122,
+   "현지화 추가": 11
+  },
+  "heroes": {
+   "eternal": {
+    "combat_skills": [
+     "ET_Aegis",
+     "ET_Channel",
+     "ET_Drain",
+     "ET_Haruspex",
+     "ET_Mark",
+     "ET_Rejuvenate",
+     "ET_Scarabs"
+    ],
+    "modes": [
+     "eternal_mode"
+    ]
+   }
+  },
+  "effects": 168,
+  "buffs": 277,
+  "quirks": [
+   "ET_quirk"
+  ],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "sunrelic_rarity_modded",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "common",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_eternal"
+  ],
+  "town_events": [
+   "bonus_eternal",
+   "eternal_regeneration",
+   "first_eternal"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "ET_CAMP_Blessing_Torchskill_TT",
+    "ambush_chance",
+    "cure_bleed_chance",
+    "cure_poison_chance",
+    "hp_dot_heal",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent",
+    "hp_heal_dot_duration_percent",
+    "torch_increase_percent",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow",
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_079": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 덮어쓰기": 7,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 4,
+   "이미지 추가": 115,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "exterminator": {
+    "combat_skills": [
+     "exterminator_blight",
+     "exterminator_disable",
+     "exterminator_mark",
+     "exterminator_pull",
+     "exterminator_sanitize",
+     "exterminator_stomp",
+     "exterminator_trap"
+    ],
+    "modes": [
+     "ext_NOSPACE_1",
+     "ext_NOSPACE_2",
+     "ext_base",
+     "ext_riposte"
+    ]
+   }
+  },
+  "effects": 143,
+  "buffs": 170,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "exterminator_cc"
+  ],
+  "town_events": [
+   "exterminator_first",
+   "exterminator_resolve"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "cure_bleed_received_chance",
+    "cure_poison_received_chance",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "tag"
+   ],
+   "new_buff_rule_types": [
+    "has_item_type"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_080": {
+  "resources": {
+   "Spine 추가": 133,
+   "darkest 데이터 추가": 99,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 18,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 4,
+   "이미지 덮어쓰기": 2,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 262,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "falconer": {
+    "combat_skills": [
+     "beakandclaw",
+     "eyethief",
+     "flight",
+     "ravage",
+     "sniper_shot",
+     "vault",
+     "volleyfire"
+    ],
+    "modes": [
+     "skillsetone",
+     "skillsettwo"
+    ]
+   }
+  },
+  "effects": 186,
+  "buffs": 104,
+  "quirks": [
+   "mark_flock"
+  ],
+  "trinkets": 14,
+  "trinket_rarities": [
+   [
+    "falconer",
+    7
+   ],
+   [
+    "trophy",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "mother_set"
+  ],
+  "town_events": [
+   "bonus_recruit_falconer"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_081": {
+  "resources": {
+   "Spine 추가": 22,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 95,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "fcrusader": {
+    "combat_skills": [
+     "bulwark_of_patience",
+     "consecration",
+     "light_of_hope",
+     "proscriptive_accusation",
+     "sacred_heal",
+     "thrust",
+     "uplifting_cry"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 51,
+  "buffs": 65,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_fcrusader"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    ".buff_ids",
+    "individual_target_actor_rolls"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_082": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 88,
+   "현지화 추가": 4
+  },
+  "heroes": {
+   "grove_tender": {
+    "combat_skills": [
+     "absorbing_light",
+     "diluted_elixir",
+     "homi_strike",
+     "lanterns_console",
+     "laxifications_hug",
+     "lotus_shield",
+     "root_powder"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 55,
+  "buffs": 49,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "very_common",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_grove_tender"
+  ],
+  "town_events": [
+   "idle_resolve_level_grove_tender"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "hp_heal_dot_amount_percent",
+    "torch_increase_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_083": {
+  "resources": {
+   "Spine 추가": 23,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 95,
+   "현지화 추가": 1
+  },
+  "heroes": {
+   "guqin": {
+    "combat_skills": [
+     "guqin_skill_five",
+     "guqin_skill_four",
+     "guqin_skill_one",
+     "guqin_skill_seven",
+     "guqin_skill_six",
+     "guqin_skill_three",
+     "guqin_skill_two"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 65,
+  "buffs": 62,
+  "quirks": [],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "comet",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "first_guqin"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_amount"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_084": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 덮어쓰기": 3,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 105,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "hedgeknight": {
+    "combat_skills": [
+     "hedge_dismember",
+     "hedge_indomitable",
+     "hedge_make_way",
+     "hedge_pummel",
+     "hedge_roundswing",
+     "hedge_splitman",
+     "hedge_splitshield"
+    ],
+    "modes": [
+     "hedge_indom",
+     "hedge_indomitable_tt_1",
+     "hedge_indomitable_tt_2",
+     "hedge_indomitable_tt_3",
+     "hedge_normal",
+     "hedge_splitshield_tt_1",
+     "hedge_splitshield_tt_2",
+     "hedge_splitshield_tt_3",
+     "hedge_splitshield_tt_4"
+    ]
+   }
+  },
+  "effects": 132,
+  "buffs": 132,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "collector",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "hedgeknight_CC_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow",
+    "target_is_guarding"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_085": {
+  "resources": {
+   "Spine 추가": 22,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 105,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "hexer": {
+    "combat_skills": [
+     "hexer_eroded_mind",
+     "hexer_excruciating_pain",
+     "hexer_ichor_incantation",
+     "hexer_malform",
+     "hexer_malicious",
+     "hexer_melt",
+     "hexer_putrefied_flesh"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 127,
+  "buffs": 144,
+  "quirks": [],
+  "trinkets": 11,
+  "trinket_rarities": [
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "collector",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "gy_rm_prizebox",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "hexer_cc"
+  ],
+  "town_events": [
+   "first_hexer"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_received_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_086": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 6,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 106,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "judicator": {
+    "combat_skills": [
+     "judi_amb_killer",
+     "judi_amber",
+     "judi_condemn",
+     "judi_exp_killer",
+     "judi_expiate",
+     "judi_guard",
+     "judi_melee"
+    ],
+    "modes": [
+     "judi_normal"
+    ]
+   }
+  },
+  "effects": 56,
+  "buffs": 89,
+  "quirks": [],
+  "trinkets": 7,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_judicator"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_087": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 97,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "keeper": {
+    "combat_skills": [
+     "k_atone",
+     "k_caco",
+     "k_conv",
+     "k_emb",
+     "k_sac",
+     "k_wail",
+     "k_writhe"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 95,
+  "buffs": 100,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_keeper"
+  ],
+  "town_events": [
+   "first_keeper"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "bsrc_crit"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "hp_dot_bleed_amount_percent",
+    "hp_heal_amount",
+    "hp_heal_dot_duration_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_088": {
+  "resources": {
+   "Spine 추가": 23,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 99,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "lamia": {
+    "combat_skills": [
+     "arietta",
+     "captivate",
+     "hiss",
+     "petrifying_gaze",
+     "refresh",
+     "slither",
+     "the_veil"
+    ],
+    "modes": [
+     "beast",
+     "human",
+     "lamia_tooltip_1",
+     "lamia_tooltip_2"
+    ]
+   }
+  },
+  "effects": 95,
+  "buffs": 41,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "idle_resolve_level_lamia"
+  ],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_089": {
+  "resources": {
+   "Spine 추가": 46,
+   "darkest 데이터 추가": 8,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 4,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 18,
+   "이미지 추가": 169,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "librarian": {
+    "combat_skills": [
+     "lib_beat_back",
+     "lib_forbidden_chant",
+     "lib_mark_skill",
+     "lib_protect_me",
+     "lib_quick_plan",
+     "lib_six",
+     "lib_stress_heal"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 75,
+  "buffs": 90,
+  "quirks": [],
+  "trinkets": 16,
+  "trinket_rarities": [
+   [
+    "very_rare",
+    8
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "trinket_vermintide",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "librarian_trinket_cozy_and_confident_set",
+   "librarian_trinket_evil_books_set",
+   "librarian_trinket_furious_facts_set"
+  ],
+  "town_events": [
+   "first_librarian"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_dot_amount_percent",
+    "hp_heal_dot_duration_percent",
+    "stealth"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_090": {
+  "resources": {
+   "Spine 추가": 17,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 9,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 50,
+   "현지화 추가": 1
+  },
+  "heroes": {
+   "martyr": {
+    "combat_skills": [
+     "bearer_of_sin",
+     "blood_of_martyr",
+     "hand_of_rapture",
+     "iron_shroud",
+     "lazarus_gift",
+     "sign_of_stigma",
+     "touch_of_judgment"
+    ],
+    "modes": [
+     "human"
+    ]
+   }
+  },
+  "effects": 135,
+  "buffs": 36,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "gy_rm_prizebox",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_martyr"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "riposte_chance_add"
+   ],
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "riposte_duration_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_091": {
+  "resources": {
+   "Spine 추가": 24,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 59,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "meister": {
+    "combat_skills": [
+     "haitai_cannon",
+     "haitai_fury",
+     "machine_preheat",
+     "meister_acupuncture",
+     "meister_crush",
+     "meister_gunpowder",
+     "meister_smokebomb"
+    ],
+    "modes": [
+     "GearFirst",
+     "preheat"
+    ]
+   }
+  },
+  "effects": 95,
+  "buffs": 131,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "meister_cc",
+   "meister_com_flavor",
+   "meister_common",
+   "meister_ship_flavor",
+   "meister_uncommon_flavor"
+  ],
+  "town_events": [
+   "meister_bonus_recruit",
+   "meister_next_mission_buff"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "max_hp_multiply"
+   ],
+   "new_buff_stat_types": [
+    "cure_bleed_chance",
+    "cure_poison_chance",
+    "tag"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_092": {
+  "resources": {
+   "Spine 추가": 23,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 3,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 60,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "iris_miller": {
+    "combat_skills": [
+     "miller_cold_snap",
+     "miller_day_off",
+     "miller_harvest",
+     "miller_immortal_beloved",
+     "miller_masters_command",
+     "miller_reaping",
+     "miller_winters_breath"
+    ],
+    "modes": [
+     "miller_fake_mode"
+    ]
+   }
+  },
+  "effects": 97,
+  "buffs": 84,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "miller_CC_set",
+   "miller_CoM_lore",
+   "miller_common_lore",
+   "miller_rare_lore",
+   "miller_uncommon_lore",
+   "miller_very_rare_lore"
+  ],
+  "town_events": [
+   "miller_more_shards",
+   "miller_north_blaze"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "Duff_source_type",
+    "daze"
+   ],
+   "new_buff_stat_types": [
+    "hp_heal_dot_duration_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_093": {
+  "resources": {
+   "Spine 추가": 38,
+   "darkest 데이터 추가": 12,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 8,
+   "이미지 원본과 같은 사본": 7,
+   "이미지 추가": 129,
+   "현지화 추가": 11
+  },
+  "heroes": {
+   "monitor": {
+    "combat_skills": [
+     "monitor_airstrike",
+     "monitor_bunker",
+     "monitor_gaze",
+     "monitor_letter",
+     "monitor_medic",
+     "monitor_pistol",
+     "monitor_resupply"
+    ],
+    "modes": [
+     "monitor_base",
+     "monitor_req"
+    ]
+   }
+  },
+  "effects": 140,
+  "buffs": 217,
+  "quirks": [
+   "ostvengr_recruit_feldwebel",
+   "ostvengr_recruit_feldwebel_ordered",
+   "ostvengr_recruit_gefreiter",
+   "ostvengr_recruit_gefreiter_ordered",
+   "ostvengr_recruit_soldat",
+   "ostvengr_recruit_soldat_ordered"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "ostvengr",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_monitor",
+   "monitor_lore_quote1",
+   "monitor_lore_quote2"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "cure_bleed_chance",
+    "cure_poison_chance",
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "activated_first"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill",
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "monitor_bunker_AD_1",
+   "monitor_bunker_AD_2",
+   "monitor_bunker_AD_3",
+   "monitor_bunker_AD_4",
+   "monitor_bunker_AD_5",
+   "monitor_letter_AD_1",
+   "monitor_letter_AD_2",
+   "monitor_letter_AD_3",
+   "monitor_letter_AD_4",
+   "monitor_letter_AD_5",
+   "monitor_medic_AD"
+  ]
+ },
+ "OM2_nm_094": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 90,
+   "현지화 추가": 11
+  },
+  "heroes": {
+   "monk": {
+    "combat_skills": [
+     "dragon_tail",
+     "howling_fist",
+     "inner_fire",
+     "iron_mountain",
+     "mantram",
+     "sacrifice",
+     "sweep_kick"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 88,
+  "buffs": 76,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_monk"
+  ],
+  "town_events": [
+   "bonus_recruit_monk",
+   "first_monk"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_heal_amount"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_095": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 7,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 2,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 65
+  },
+  "heroes": {
+   "omenseeker": {
+    "combat_skills": [
+     "blackout",
+     "entangle",
+     "expunge",
+     "piercing_dagger",
+     "sapping_charge",
+     "twin_boomerang",
+     "undercut"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 35,
+  "buffs": 47,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_omenseeker"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_096": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 12,
+   "이미지 원본과 같은 사본": 11,
+   "이미지 추가": 104,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "keg_hunter": {
+    "combat_skills": [
+     "blood_bullets",
+     "flak_shot",
+     "nail_bomb",
+     "rally",
+     "spear_thrust",
+     "staggering_shot",
+     "visceral"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 67,
+  "buffs": 88,
+  "quirks": [],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "MB_keg_hunter",
+   "cc_keg_hunter"
+  ],
+  "town_events": [
+   "bonus_recruit_keg_hunter",
+   "first_keg_hunter",
+   "idle_resolve_level_keg_hunter"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "has_description_false",
+    "on_miss_true"
+   ],
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "riposte"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_097": {
+  "resources": {
+   "Spine 추가": 39,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 18,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 17,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 84,
+   "현지화 추가": 10
+  },
+  "heroes": {
+   "LB_Privateer": {
+    "combat_skills": [
+     "priva_barrel",
+     "priva_drink",
+     "priva_fire_spit",
+     "priva_pirate_flag",
+     "priva_rifle_shoot",
+     "priva_sword_slash",
+     "priva_triple_gun"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 93,
+  "buffs": 90,
+  "quirks": [],
+  "trinkets": 11,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "very_common",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_LB_Privateer"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_heal"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill"
+   ]
+  },
+  "actor_dot_ids": [
+   "LB_Privateer_Bounty_Spawn",
+   "LB_Privateer_burn_1",
+   "LB_Privateer_burn_2",
+   "LB_Privateer_burn_3"
+  ]
+ },
+ "OM2_nm_098": {
+  "resources": {
+   "Spine 추가": 34,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 원본과 같은 사본": 2,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 17,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 3,
+   "이미지 추가": 236,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "ringmaster": {
+    "combat_skills": [
+     "barry_leon",
+     "fan_favourite",
+     "flummox",
+     "grand_entrance",
+     "kneel",
+     "last_laugh",
+     "take_a_bow"
+    ],
+    "modes": [
+     "ringmaster_mode"
+    ]
+   }
+  },
+  "effects": 155,
+  "buffs": 488,
+  "quirks": [
+   "ringmaster_fan_favourite_quirk_1",
+   "ringmaster_fan_favourite_quirk_2",
+   "ringmaster_fan_favourite_quirk_3"
+  ],
+  "trinkets": 112,
+  "trinket_rarities": [
+   [
+    "arena_SP_IMP",
+    103
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "ringmaster_cc_set",
+   "ringmaster_com_flavour_set",
+   "ringmaster_common_flavour_set",
+   "ringmaster_helmet_flavour_set",
+   "ringmaster_rare_flavour_set",
+   "ringmaster_uncommon_flavour_set_1",
+   "ringmaster_uncommon_flavour_set_2",
+   "ringmaster_veryrare_flavour_set"
+  ],
+  "town_events": [
+   "bonus_recruit_ringmaster",
+   "raise_the_stakes_ringmaster"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "heartattack_stress_heal_percent",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_amount",
+    "ignore_guard",
+    "quirk_tag_evolution_duration",
+    "stress_dot_duration_received_percent"
+   ],
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last",
+    "target_hpbelow"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill"
+   ]
+  },
+  "actor_dot_ids": [
+   "ringmaster_fan_favourite_actordot_1",
+   "ringmaster_fan_favourite_actordot_2",
+   "ringmaster_fan_favourite_actordot_3",
+   "ringmaster_fan_favourite_actordot_4",
+   "ringmaster_fan_favourite_actordot_5"
+  ]
+ },
+ "OM2_nm_099": {
+  "resources": {
+   "Spine 추가": 30,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 5,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 67,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "rudiment": {
+    "combat_skills": [
+     "creator",
+     "excellence",
+     "heavy_impact",
+     "perilous_flesh",
+     "phlebotomy",
+     "rage_n_fear",
+     "terrible_song"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 116,
+  "buffs": 127,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "rudiment_set"
+  ],
+  "town_events": [
+   "bonus_recruit_rudiment",
+   "first_rudiment"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "tag"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_100": {
+  "resources": {
+   "Spine 추가": 21,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 4,
+   "이미지 추가": 95,
+   "현지화 추가": 10
+  },
+  "heroes": {
+   "runaway": {
+    "combat_skills": [
+     "runaway_five",
+     "runaway_four",
+     "runaway_one",
+     "runaway_seven",
+     "runaway_six",
+     "runaway_three",
+     "runaway_two"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 69,
+  "buffs": 49,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_runaway_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "buff_duration_percent",
+    "hp_heal_amount",
+    "quirk_tag_evolution_duration",
+    "tag",
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_101": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 60,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "salad": {
+    "combat_skills": [
+     "salad_breath",
+     "salad_bunker",
+     "salad_glove",
+     "salad_gout",
+     "salad_kick",
+     "salad_vent",
+     "salad_yoink"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 33,
+  "buffs": 67,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "salad_cc"
+  ],
+  "town_events": [
+   "first_salad"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "torchlight_burn_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_102": {
+  "resources": {
+   "Spine 추가": 24,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 60,
+   "현지화 추가": 12
+  },
+  "heroes": {
+   "sawhunter": {
+    "combat_skills": [
+     "cr_sh_cleavingsaw",
+     "cr_sh_ebrietas",
+     "cr_sh_heckling",
+     "cr_sh_hunter_salutation",
+     "cr_sh_sawcleaver",
+     "cr_sh_serrated",
+     "cr_sh_visceral"
+    ],
+    "modes": [
+     "sawhunter1",
+     "sawhunter2"
+    ]
+   }
+  },
+  "effects": 116,
+  "buffs": 111,
+  "quirks": [
+   "saw_hunter_disease"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_set"
+  ],
+  "town_events": [
+   "bonus_recruit_sawhunter",
+   "first_sawhunter",
+   "idle_resolve_level_sawhunter"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "riposte"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_103": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 104,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "seraph": {
+    "combat_skills": [
+     "brand",
+     "cauterize",
+     "ignite",
+     "intervention",
+     "vengeance",
+     "vindicate",
+     "visage"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 73,
+  "buffs": 51,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "idle_resolve_level_seraph"
+  ],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_104": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 108,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "sisters": {
+    "combat_skills": [
+     "one_thousand_cuts",
+     "possession",
+     "revitalize",
+     "rose_thorns",
+     "shroud",
+     "trespass",
+     "weed_out"
+    ],
+    "modes": [
+     "scholar",
+     "warrior"
+    ]
+   }
+  },
+  "effects": 98,
+  "buffs": 130,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "idle_resolve_level_sisters"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_heal_dot_amount_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_105": {
+  "resources": {
+   "Spine 추가": 22,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 2,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 110
+  },
+  "heroes": {
+   "slayer": {
+    "combat_skills": [
+     "bfg",
+     "biting_blade",
+     "reeling_reload",
+     "rip_and_tear",
+     "run_and_gun",
+     "spike_sabot",
+     "tag_and_bag"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 47,
+  "buffs": 103,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "purpose",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_slayer"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_106": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 110,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "snake_charmer": {
+    "combat_skills": [
+     "calming_toxin",
+     "constriction",
+     "feast",
+     "mamba_dance",
+     "rattling_trap",
+     "venomous_fang",
+     "vicious_charm"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 99,
+  "buffs": 110,
+  "quirks": [
+   "eastern_ear",
+   "toxin_reactive"
+  ],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "collector",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_snake_charmer"
+  ],
+  "town_events": [
+   "bonus_recruit_snake_charmer",
+   "first_snake_charmer"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_poison_amount_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_107": {
+  "resources": {
+   "Spine 추가": 33,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 9,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 128,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "stargazer": {
+    "combat_skills": [
+     "StarG_CaFromBey",
+     "StarG_Conjun",
+     "StarG_Enlight",
+     "StarG_Flux",
+     "StarG_Luci",
+     "StarG_Singul",
+     "StarG_VoidManif"
+    ],
+    "modes": [
+     "sgpen",
+     "sgtran"
+    ]
+   }
+  },
+  "effects": 121,
+  "buffs": 141,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "sg_cc"
+  ],
+  "town_events": [
+   "first_stargazer"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "stress_dot"
+   ],
+   "new_buff_rule_types": [
+    "target_is_stealthed"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "Starg_friend_1",
+   "Starg_friend_2",
+   "Starg_friend_3",
+   "Starg_friend_4",
+   "Starg_friend_5"
+  ]
+ },
+ "OM2_nm_108": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 추가": 3,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 106,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "thrall": {
+    "combat_skills": [
+     "gore",
+     "indomitable_will",
+     "maim",
+     "savagery",
+     "torment",
+     "trample",
+     "tremors"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 70,
+  "buffs": 71,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "bonus_recruit_thrall"
+  ],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_nm_109": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 11,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 147,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "ushiro": {
+    "combat_skills": [
+     "ushiro_decimate",
+     "ushiro_drain",
+     "ushiro_foxfire",
+     "ushiro_fury",
+     "ushiro_kick",
+     "ushiro_slash",
+     "ushiro_transform"
+    ],
+    "modes": [
+     "beast",
+     "human"
+    ]
+   }
+  },
+  "effects": 98,
+  "buffs": 222,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "familiar",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "ushiro_cc"
+  ],
+  "town_events": [
+   "first_ushiro"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "duration_type"
+   ],
+   "new_buff_stat_types": [
+    "tag"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_110": {
+  "resources": {
+   "Spine 추가": 33,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 116,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "veiled": {
+    "combat_skills": [
+     "veil_dd_dmg",
+     "veil_dd_heal",
+     "veil_grave_grasp",
+     "veil_heal",
+     "veil_hex",
+     "veil_lifesteal",
+     "veil_unnamed_melee"
+    ],
+    "modes": [
+     "fourtyhp",
+     "fullhp",
+     "seventyhp",
+     "tenhp"
+    ]
+   }
+  },
+  "effects": 107,
+  "buffs": 89,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_veiled",
+   "veiled_com_1",
+   "veiled_com_2"
+  ],
+  "town_events": [
+   "death_dance_veiled",
+   "idle_resolve_level_veiled",
+   "immediate_recruit_veiled"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "deathblow_chance",
+    "hp_dot_poison_amount_received_percent",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "torch_decrease_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_111": {
+  "resources": {
+   "Spine 추가": 35,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 7,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 5,
+   "이미지 덮어쓰기": 2,
+   "이미지 원본과 같은 사본": 1,
+   "이미지 추가": 115,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "vigilante": {
+    "combat_skills": [
+     "anticipation",
+     "combo_chop",
+     "combo_shot",
+     "combo_smash",
+     "combo_throw",
+     "execute",
+     "wind_up"
+    ],
+    "modes": [
+     "combo_one",
+     "combo_three",
+     "combo_two"
+    ]
+   }
+  },
+  "effects": 101,
+  "buffs": 69,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    3
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_vigilante_set"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "attack_rating_multiply"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_112": {
+  "resources": {
+   "Spine 추가": 29,
+   "darkest 데이터 덮어쓰기": 7,
+   "darkest 데이터 원본과 같은 사본": 6,
+   "darkest 데이터 추가": 12,
+   "json 데이터 덮어쓰기": 3,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 20,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 21,
+   "이미지 원본과 같은 사본": 18,
+   "이미지 추가": 148,
+   "현지화 추가": 11
+  },
+  "heroes": {
+   "voivode": {
+    "combat_skills": [
+     "batform",
+     "bats",
+     "darkform",
+     "echolocate",
+     "hypnosis",
+     "souleater",
+     "vv_transform"
+    ],
+    "modes": [
+     "human",
+     "strigo"
+    ]
+   }
+  },
+  "effects": 179,
+  "buffs": 703,
+  "quirks": [
+   "VV_quirk_0",
+   "VV_quirk_1",
+   "VV_quirk_2",
+   "VV_quirk_Rage",
+   "vv_quirk_light"
+  ],
+  "trinkets": 14,
+  "trinket_rarities": [
+   [
+    "comet",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "sakura",
+    1
+   ],
+   [
+    "madman",
+    1
+   ],
+   [
+    "collector",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "very_common",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_voivode"
+  ],
+  "town_events": [
+   "bonus_Prince_of_Darkness",
+   "bonus_recruit_voivode",
+   "first_voivode",
+   "idle_resolve_level_voivode",
+   "lock_brothel_voivode"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "brsc",
+    "duartion_type",
+    "duration_type",
+    "individual_target_actor_rolls"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "cure_poison_received_chance",
+    "hp_dot_bleed",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_heal",
+    "hp_dot_poison",
+    "hp_heal_dot_amount_received_percent",
+    "quirk_tag_evolution_duration",
+    "stress_dot",
+    "stress_dot_amount_percent",
+    "stress_dot_amount_received_percent",
+    "stress_dot_duration_received_percent",
+    "tag",
+    "torch_decrease_percent",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_113": {
+  "resources": {
+   "Spine 추가": 25,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 108,
+   "현지화 추가": 14
+  },
+  "heroes": {
+   "wanderer": {
+    "combat_skills": [
+     "wand_banish",
+     "wand_forbidden",
+     "wand_perfection",
+     "wand_petals",
+     "wand_shadow",
+     "wand_stance",
+     "wand_water"
+    ],
+    "modes": [
+     "wand_filler"
+    ]
+   }
+  },
+  "effects": 164,
+  "buffs": 143,
+  "quirks": [],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "uncommon",
+    3
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "collector",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_wanderer"
+  ],
+  "town_events": [
+   "first_wanderer"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "heartattack_stress_heal_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_114": {
+  "resources": {
+   "Spine 추가": 27,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 8,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 5,
+   "이미지 추가": 119,
+   "현지화 추가": 3
+  },
+  "heroes": {
+   "warlord": {
+    "combat_skills": [
+     "warlord_advance",
+     "warlord_blow",
+     "warlord_horn",
+     "warlord_next",
+     "warlord_sentinel",
+     "warlord_trample",
+     "warlord_triumph"
+    ],
+    "modes": [
+     "warlord_charge",
+     "warlord_retreat"
+    ]
+   }
+  },
+  "effects": 87,
+  "buffs": 108,
+  "quirks": [],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "sakura",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "warlord_cc_set"
+  ],
+  "town_events": [
+   "first_warlord",
+   "warlord_xp_buff"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_nm_115": {
+  "resources": {
+   "Spine 추가": 22,
+   "darkest 데이터 덮어쓰기": 6,
+   "darkest 데이터 원본과 같은 사본": 5,
+   "darkest 데이터 추가": 3,
+   "json 데이터 덮어쓰기": 1,
+   "json 데이터 추가": 10,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 99,
+   "현지화 추가": 13
+  },
+  "heroes": {
+   "wraith_ms": {
+    "combat_skills": [
+     "chain_gang",
+     "death_sentence",
+     "guillotine",
+     "hook_and_slice",
+     "incarcerate",
+     "reap",
+     "sap"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 49,
+  "buffs": 45,
+  "quirks": [],
+  "trinkets": 5,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [],
+  "town_events": [
+   "bonus_recruit_wraith_ms"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_duration_received_percent"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_001": {
+  "resources": {
+   "Spine 추가": 50,
+   "darkest 데이터 추가": 17,
+   "json 데이터 추가": 23,
+   "오디오 뱅크 덮어쓰기": 1,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 4,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 99,
+   "현지화 추가": 4
+  },
+  "heroes": {
+   "orca": {
+    "combat_skills": [
+     "orca_Skill_1",
+     "orca_Skill_10",
+     "orca_Skill_11",
+     "orca_Skill_12",
+     "orca_Skill_13",
+     "orca_Skill_14",
+     "orca_Skill_15",
+     "orca_Skill_16",
+     "orca_Skill_17",
+     "orca_Skill_2",
+     "orca_Skill_3",
+     "orca_Skill_4",
+     "orca_Skill_5",
+     "orca_Skill_6",
+     "orca_Skill_7",
+     "orca_Skill_8",
+     "orca_Skill_9"
+    ],
+    "modes": [
+     "orca_A0",
+     "orca_A1",
+     "orca_B1",
+     "orca_B2",
+     "orca_B3",
+     "orca_C1",
+     "orca_C1_A1",
+     "orca_C1_A2",
+     "orca_C1_B1",
+     "orca_C1_B2",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 703,
+  "buffs": 874,
+  "quirks": [
+   "orca_Quirk1",
+   "orca_Quirk2",
+   "orca_Quirk3",
+   "orca_Quirk4",
+   "orca_Quirk5",
+   "orca_Quirk6"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "ancestral",
+    3
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "lls_set_1",
+   "orca_Set_0"
+  ],
+  "town_events": [
+   "First_orca"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_heal",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "hp_heal_amount",
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ],
+   "new_buff_rule_types": [
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": [
+   "orca_Skill_3_ActorDot"
+  ]
+ },
+ "OM2_dv_002": {
+  "resources": {
+   "Spine 추가": 44,
+   "darkest 데이터 추가": 7,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 24,
+   "오디오 뱅크 덮어쓰기": 1,
+   "오디오 뱅크 추가": 5,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 160,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "Astralfs": {
+    "combat_skills": [
+     "Astralfs_Skill_1",
+     "Astralfs_Skill_2",
+     "Astralfs_Skill_3",
+     "Astralfs_Skill_4",
+     "Astralfs_Skill_5",
+     "Astralfs_Skill_6",
+     "Astralfs_Skill_7",
+     "Astralfs_Skill_8",
+     "Astralfs_Skill_9"
+    ],
+    "modes": [
+     "Astralfs_A",
+     "Astralfs_B",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 703,
+  "buffs": 2587,
+  "quirks": [
+   "Astralfs_QuirkB1",
+   "Astraljk_Quirk1",
+   "Astraljk_Quirk10",
+   "Astraljk_Quirk2",
+   "Astraljk_Quirk3",
+   "Astraljk_Quirk4",
+   "Astraljk_Quirk5",
+   "Astraljk_Quirk6",
+   "Astraljk_Quirk7",
+   "Astraljk_Quirk8",
+   "Astraljk_Quirk9",
+   "Astraljk_QuirkB1",
+   "Astraljk_QuirkB2",
+   "Astraljk_QuirkC"
+  ],
+  "trinkets": 15,
+  "trinket_rarities": [
+   [
+    "Astralfs_RarityB",
+    9
+   ],
+   [
+    "Astralfs_RarityD",
+    6
+   ]
+  ],
+  "trinket_sets": [
+   "Astralfs_Set_0",
+   "Astralfs_Set_1",
+   "Astralfs_Set_2",
+   "Astralfs_Set_3",
+   "Astralfs_Set_4",
+   "Astralfs_Set_5",
+   "Astralfs_Set_6",
+   "Astralfs_Set_7",
+   "Astralfs_Set_8",
+   "Astralfs_Set_9"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_bleed_duration_received_percent",
+    "hp_dot_heal",
+    "hp_dot_poison_amount_received_percent",
+    "hp_dot_poison_duration_received_percent",
+    "hp_heal_amount",
+    "ignore_guard",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "stealth",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "stress_below",
+    "target_is_guarding",
+    "target_is_stealthed"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "Astralfs_TriACC",
+   "Astralfs_TriCRIT",
+   "Astralfs_TriDMG",
+   "Astralfs_TriDream",
+   "Astralfs_TriHeal",
+   "Astraljk_TriACC",
+   "Astraljk_TriCRIT",
+   "Astraljk_TriDMG",
+   "Astraljk_TriHeal",
+   "Astraljk_XL"
+  ]
+ },
+ "OM2_dv_003": {
+  "resources": {
+   "Spine 추가": 32,
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 7,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 180,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "Astraljk": {
+    "combat_skills": [
+     "Astraljk_Skill_1",
+     "Astraljk_Skill_2",
+     "Astraljk_Skill_3",
+     "Astraljk_Skill_4",
+     "Astraljk_Skill_5",
+     "Astraljk_Skill_6",
+     "Astraljk_Skill_7"
+    ],
+    "modes": [
+     "Astraljk_A",
+     "Astraljk_B",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 574,
+  "buffs": 1158,
+  "quirks": [
+   "Astraljk_Quirk1",
+   "Astraljk_Quirk10",
+   "Astraljk_Quirk2",
+   "Astraljk_Quirk3",
+   "Astraljk_Quirk4",
+   "Astraljk_Quirk5",
+   "Astraljk_Quirk6",
+   "Astraljk_Quirk7",
+   "Astraljk_Quirk8",
+   "Astraljk_Quirk9",
+   "Astraljk_QuirkB1",
+   "Astraljk_QuirkB2",
+   "Astraljk_QuirkC"
+  ],
+  "trinkets": 13,
+  "trinket_rarities": [
+   [
+    "Astraljk_RarityA",
+    10
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "Astraljk_omega",
+    1
+   ],
+   [
+    "Astraljk_RarityX_M",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Astraljk_Set_0",
+   "Astraljk_Set_1",
+   "Astraljk_Set_2",
+   "Astraljk_Set_3"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "hp_dot_heal",
+    "ignore_guard",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "torchlight_burn_percent"
+   ],
+   "new_buff_rule_types": [
+    "stress_below"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "Astraljk_TriACC",
+   "Astraljk_TriCRIT",
+   "Astraljk_TriDMG",
+   "Astraljk_TriHeal",
+   "Astraljk_XL"
+  ]
+ },
+ "OM2_dv_004": {
+  "resources": {
+   "Spine 추가": 32,
+   "darkest 데이터 추가": 12,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 13,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 123,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "Scourge": {
+    "combat_skills": [
+     "Scourge_Skill_1",
+     "Scourge_Skill_10",
+     "Scourge_Skill_11",
+     "Scourge_Skill_12",
+     "Scourge_Skill_13",
+     "Scourge_Skill_2",
+     "Scourge_Skill_3",
+     "Scourge_Skill_4",
+     "Scourge_Skill_5",
+     "Scourge_Skill_6",
+     "Scourge_Skill_7",
+     "Scourge_Skill_8",
+     "Scourge_Skill_9"
+    ],
+    "modes": [
+     "Scourge_A1",
+     "Scourge_A2",
+     "Scourge_B1",
+     "Scourge_B2",
+     "Scourge_C",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 647,
+  "buffs": 786,
+  "quirks": [
+   "Scourge_Quirk1",
+   "Scourge_Quirk2",
+   "Scourge_Quirk3",
+   "Scourge_Quirk4",
+   "Scourge_Quirk5"
+  ],
+  "trinkets": 10,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    2
+   ],
+   [
+    "ancestral",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Scourge_Set_0",
+   "Scourge_Set_1",
+   "Scourge_Set_10",
+   "Scourge_Set_2",
+   "Scourge_Set_3",
+   "Scourge_Set_4",
+   "Scourge_Set_5",
+   "Scourge_Set_6",
+   "Scourge_Set_7",
+   "Scourge_Set_8",
+   "Scourge_Set_9"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_heal",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "monster_surprise_chance",
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ],
+   "new_buff_rule_types": [
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": [
+   "buff_fx_g3"
+  ]
+ },
+ "OM2_dv_005": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 96,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "chiyofox": {
+    "combat_skills": [
+     "chiyofox_Skill_1",
+     "chiyofox_Skill_10",
+     "chiyofox_Skill_11",
+     "chiyofox_Skill_12",
+     "chiyofox_Skill_13",
+     "chiyofox_Skill_14",
+     "chiyofox_Skill_2",
+     "chiyofox_Skill_3",
+     "chiyofox_Skill_4",
+     "chiyofox_Skill_5",
+     "chiyofox_Skill_6",
+     "chiyofox_Skill_7",
+     "chiyofox_Skill_8",
+     "chiyofox_Skill_9"
+    ],
+    "modes": [
+     "chiyofox_A",
+     "chiyofox_A2",
+     "chiyofox_B",
+     "chiyofox_B1",
+     "chiyofox_B2",
+     "chiyofox_B3",
+     "chiyofox_B4",
+     "chiyofox_B5",
+     "chiyofox_B6",
+     "chiyofox_B7",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 545,
+  "buffs": 787,
+  "quirks": [
+   "chiyofox_Quirk1",
+   "chiyofox_Quirk2",
+   "chiyofox_Quirk3"
+  ],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "comet",
+    6
+   ]
+  ],
+  "trinket_sets": [
+   "chiyofox_Set_0",
+   "chiyofox_Set_1"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "dotPosion",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "ambush_chance",
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_heal",
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ],
+   "new_buff_rule_types": [
+    "activated_last"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_006": {
+  "resources": {
+   "Spine 덮어쓰기": 35,
+   "darkest 데이터 덮어쓰기": 1,
+   "json 데이터 덮어쓰기": 1,
+   "이미지 덮어쓰기": 79
+  },
+  "heroes": {},
+  "effects": 0,
+  "buffs": 0,
+  "quirks": [],
+  "trinkets": 0,
+  "trinket_rarities": [],
+  "trinket_sets": [],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {},
+  "actor_dot_ids": []
+ },
+ "OM2_dv_007": {
+  "resources": {
+   "Spine 추가": 24,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 6,
+   "json 데이터 추가": 14,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 84,
+   "현지화 추가": 3
+  },
+  "heroes": {
+   "EosHitomi": {
+    "combat_skills": [
+     "EosHitomi_attackFinale",
+     "EosHitomi_attackOne",
+     "EosHitomi_attackThree",
+     "EosHitomi_attackTwo",
+     "EosHitomi_bloom",
+     "EosHitomi_heal",
+     "EosHitomi_hit",
+     "EosHitomi_poison"
+    ],
+    "modes": [
+     "EosHitomi_A",
+     "EosHitomi_B",
+     "EosHitomi_C"
+    ]
+   }
+  },
+  "effects": 137,
+  "buffs": 283,
+  "quirks": [
+   "EosHitomi_CrimsonFlower",
+   "EosHitomi_DaughterOfGod",
+   "EosHitomi_SnowMoon",
+   "EosHitomi_SonOfGod"
+  ],
+  "trinkets": 11,
+  "trinket_rarities": [
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "EosHitomi_Dreamlike"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "hp_dot_heal"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_008": {
+  "resources": {
+   "Spine 추가": 28,
+   "darkest 데이터 추가": 14,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 114,
+   "현지화 추가": 3
+  },
+  "heroes": {
+   "EosScourge": {
+    "combat_skills": [
+     "EosScourge_Skill1",
+     "EosScourge_Skill10",
+     "EosScourge_Skill11",
+     "EosScourge_Skill2",
+     "EosScourge_Skill3",
+     "EosScourge_Skill4",
+     "EosScourge_Skill5",
+     "EosScourge_Skill6",
+     "EosScourge_Skill7",
+     "EosScourge_Skill8",
+     "EosScourge_Skill9"
+    ],
+    "modes": [
+     "EosScourge_A",
+     "EosScourge_B",
+     "EosScourge_C",
+     "EosScourge_D",
+     "EosScourge_X"
+    ]
+   }
+  },
+  "effects": 561,
+  "buffs": 707,
+  "quirks": [
+   "EosScourge_Quirk1",
+   "EosScourge_Quirk2",
+   "EosScourge_Quirk3",
+   "EosScourge_Quirk4",
+   "EosScourge_Quirk5"
+  ],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "EosScourge_cc"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_received_percent",
+    "ignore_guard"
+   ],
+   "new_buff_rule_types": [
+    "target_is_stealthed"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_009": {
+  "resources": {
+   "Spine 추가": 17,
+   "darkest 데이터 덮어쓰기": 3,
+   "darkest 데이터 원본과 같은 사본": 2,
+   "darkest 데이터 추가": 11,
+   "json 데이터 추가": 13,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 66,
+   "현지화 추가": 7
+  },
+  "heroes": {
+   "EosYueZhu": {
+    "combat_skills": [
+     "EosYueZhu_ConcentratedLightBolt",
+     "EosYueZhu_CrescentTail",
+     "EosYueZhu_GuidingLight",
+     "EosYueZhu_MeldIntoLight",
+     "EosYueZhu_MoonAura",
+     "EosYueZhu_MoonlightMenelaus",
+     "EosYueZhu_Regenerate"
+    ],
+    "modes": [
+     "EosYueZhu_default",
+     "EosYueZhu_love",
+     "EosYueZhu_prepare"
+    ]
+   }
+  },
+  "effects": 121,
+  "buffs": 164,
+  "quirks": [
+   "EosYueZhu_blessing_of_dark_mother",
+   "EosYueZhu_burning_soul",
+   "EosYueZhu_favor_of_snake",
+   "EosYueZhu_love_activating",
+   "EosYueZhu_love_active",
+   "EosYueZhu_love_inactivating",
+   "EosYueZhu_love_inactive",
+   "EosYueZhu_mist_guide",
+   "EosYueZhu_shadow_in_dream"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "ancestral",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Grandmaster_Set1"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "buff_duration_percent",
+    "hp_dot_heal",
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last",
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_010": {
+  "resources": {
+   "Spine 추가": 24,
+   "darkest 데이터 추가": 18,
+   "json 데이터 추가": 20,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 64,
+   "현지화 추가": 3
+  },
+  "heroes": {
+   "EosOceanDragonMaid": {
+    "combat_skills": [
+     "EosOceanDragonMaid_SK1",
+     "EosOceanDragonMaid_SK2",
+     "EosOceanDragonMaid_SK3",
+     "EosOceanDragonMaid_SK4",
+     "EosOceanDragonMaid_SK5",
+     "EosOceanDragonMaid_SK6",
+     "EosOceanDragonMaid_SK7"
+    ],
+    "modes": [
+     "EosOceanDragonMaid_A",
+     "EosOceanDragonMaid_B",
+     "EosOceanDragonMaid_C",
+     "EosOceanDragonMaid_X"
+    ]
+   }
+  },
+  "effects": 628,
+  "buffs": 884,
+  "quirks": [
+   "EosOceanDragonMaid_Quirk1",
+   "EosOceanDragonMaid_Quirk2",
+   "EosOceanDragonMaid_Quirk3",
+   "EosOceanDragonMaid_Quirk4",
+   "EosOceanDragonMaid_Quirk5",
+   "EosOceanDragonMaid_Quirk6"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ],
+   [
+    "ancestral",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "EosOceanDragonMaid_cc"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison_amount_percent",
+    "hp_dot_poison_amount_received_percent",
+    "quirk_tag_evolution_duration"
+   ]
+  },
+  "actor_dot_ids": [
+   "AcidAD1",
+   "AcidAD2"
+  ]
+ },
+ "OM2_dv_011": {
+  "resources": {
+   "Spine 추가": 26,
+   "darkest 데이터 덮어쓰기": 2,
+   "darkest 데이터 원본과 같은 사본": 1,
+   "darkest 데이터 추가": 26,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 3,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 94,
+   "현지화 추가": 7
+  },
+  "heroes": {
+   "fantasi": {
+    "combat_skills": [
+     "fantasi_cure",
+     "fantasi_healstress",
+     "fantasi_protect",
+     "fantasi_quasar",
+     "fantasi_shield",
+     "fantasi_strengthen",
+     "fantasi_supernova"
+    ],
+    "modes": [
+     "fantasi_cup",
+     "fantasi_default",
+     "fantasi_prepare"
+    ]
+   }
+  },
+  "effects": 101,
+  "buffs": 193,
+  "quirks": [
+   "celestial_witch",
+   "fantasi_cup_activating",
+   "fantasi_cup_active",
+   "fantasi_cup_inactivating",
+   "fantasi_cup_inactive",
+   "fortune's_favor",
+   "genesis_stare",
+   "innocent_and_lively",
+   "star_emissary"
+  ],
+  "trinkets": 9,
+  "trinket_rarities": [
+   [
+    "ancestral",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Grandmaster_Set1",
+   "cc_fantasi"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_heal",
+    "hp_dot_poison",
+    "hp_dot_poison_amount_received_percent",
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "activated_first",
+    "activated_last",
+    "target_hpabove",
+    "target_hpbelow"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_012": {
+  "resources": {
+   "Spine 추가": 18,
+   "darkest 데이터 추가": 5,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 12,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 85,
+   "현지화 추가": 4
+  },
+  "heroes": {
+   "Livia": {
+    "combat_skills": [
+     "Livia_Skill_1",
+     "Livia_Skill_2",
+     "Livia_Skill_3",
+     "Livia_Skill_4",
+     "Livia_Skill_5",
+     "Livia_Skill_6",
+     "Livia_Skill_7"
+    ],
+    "modes": []
+   }
+  },
+  "effects": 503,
+  "buffs": 660,
+  "quirks": [
+   "Livia_Quirk1"
+  ],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_common",
+    1
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "very_rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Livia_Set_0",
+   "Livia_Set_1",
+   "Livia_Set_2",
+   "Livia_Set_3"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_heal",
+    "quirk_tag_evolution_duration",
+    "riposte"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_013": {
+  "resources": {
+   "Spine 추가": 29,
+   "darkest 데이터 덮어쓰기": 1,
+   "darkest 데이터 추가": 11,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 121,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "Mesmer": {
+    "combat_skills": [
+     "Mesmer_Skill_1",
+     "Mesmer_Skill_10",
+     "Mesmer_Skill_11",
+     "Mesmer_Skill_12",
+     "Mesmer_Skill_13",
+     "Mesmer_Skill_2",
+     "Mesmer_Skill_3",
+     "Mesmer_Skill_4",
+     "Mesmer_Skill_5",
+     "Mesmer_Skill_6",
+     "Mesmer_Skill_7",
+     "Mesmer_Skill_8",
+     "Mesmer_Skill_9"
+    ],
+    "modes": [
+     "Mesmer_A",
+     "Mesmer_B",
+     "Mesmer_C",
+     "Mesmer_D",
+     "tooltip"
+    ]
+   },
+   "deovolente": {
+    "combat_skills": [
+     "deovolente_dawn",
+     "deovolente_dusk",
+     "deovolente_ephemeral_echo",
+     "deovolente_etherealness_a",
+     "deovolente_etherealness_b",
+     "deovolente_guardian_fiend",
+     "deovolente_nightfall",
+     "deovolente_starfall",
+     "deovolente_wine_of_arrogance"
+    ],
+    "modes": [
+     "etherealness_a",
+     "etherealness_b",
+     "etherealness_c"
+    ]
+   }
+  },
+  "effects": 633,
+  "buffs": 807,
+  "quirks": [
+   "Mesmer_Quirk1",
+   "Mesmer_Quirk2",
+   "Mesmer_Quirk3",
+   "Mesmer_Quirk4",
+   "Mesmer_Quirk5"
+  ],
+  "trinkets": 18,
+  "trinket_rarities": [
+   [
+    "very_rare",
+    6
+   ],
+   [
+    "comet",
+    3
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "uncommon",
+    2
+   ],
+   [
+    "rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "ancestral",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Mesmer_Set_0",
+   "Mesmer_Set_1",
+   "Mesmer_Set_2",
+   "Mesmer_Set_3"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "individual_target_actor_rolls",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed_amount_percent",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_bleed_duration_percent",
+    "hp_dot_heal",
+    "hp_dot_poison_amount_received_percent",
+    "hp_heal_amount",
+    "riposte"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_014": {
+  "resources": {
+   "Spine 추가": 53,
+   "darkest 데이터 추가": 34,
+   "json 데이터 추가": 23,
+   "오디오 뱅크 추가": 2,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 429,
+   "현지화 추가": 4
+  },
+  "heroes": {
+   "EosNyx": {
+    "combat_skills": [
+     "EosNyx_SK0",
+     "EosNyx_SK1",
+     "EosNyx_SK2",
+     "EosNyx_SK3",
+     "EosNyx_SK4",
+     "EosNyx_SK5",
+     "EosNyx_SK6",
+     "EosNyx_SK7",
+     "EosNyx_SK8"
+    ],
+    "modes": [
+     "EosNyx_A0",
+     "EosNyx_A1",
+     "EosNyx_B1"
+    ]
+   }
+  },
+  "effects": 196,
+  "buffs": 373,
+  "quirks": [
+   "Eos_Nyx_Quirk1",
+   "Eos_Nyx_Quirk2",
+   "Eos_Nyx_Quirk3",
+   "Eos_Nyx_Quirk4",
+   "Eos_Nyx_Quirk5"
+  ],
+  "trinkets": 12,
+  "trinket_rarities": [
+   [
+    "ancestral",
+    2
+   ],
+   [
+    "common",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    2
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "EosNyx_Set1",
+   "Grandmaster_Set1"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "hp_dot_bleed_amount_received_percent",
+    "hp_dot_poison",
+    "hp_dot_poison_amount_received_percent",
+    "tag"
+   ],
+   "new_actor_dot_update_types": [
+    "after_turn_attack_kill",
+    "after_turn_friendly"
+   ]
+  },
+  "actor_dot_ids": [
+   "nyx_ad_sk1A",
+   "nyx_ad_sk1B",
+   "nyx_ad_sk1C",
+   "nyx_ad_sk1D",
+   "nyx_ad_sk1E",
+   "nyx_ad_sk2A",
+   "nyx_ad_sk2B",
+   "nyx_ad_sk2C",
+   "nyx_ad_sk2D",
+   "nyx_ad_sk2E",
+   "nyx_ad_sk3A",
+   "nyx_ad_sk3B",
+   "nyx_ad_sk3C",
+   "nyx_ad_sk3D",
+   "nyx_ad_sk3E",
+   "nyx_ad_sk4A",
+   "nyx_ad_sk4B",
+   "nyx_ad_sk4C",
+   "nyx_ad_sk4D",
+   "nyx_ad_sk4E"
+  ]
+ },
+ "OM2_dv_015": {
+  "resources": {
+   "Spine 추가": 24,
+   "darkest 데이터 추가": 24,
+   "json 데이터 추가": 16,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 1,
+   "이미지 추가": 90,
+   "현지화 추가": 3
+  },
+  "heroes": {
+   "ygo_twin": {
+    "combat_skills": [
+     "ygo_twin_sk1",
+     "ygo_twin_sk2",
+     "ygo_twin_sk3",
+     "ygo_twin_sk4",
+     "ygo_twin_sk5",
+     "ygo_twin_sk6",
+     "ygo_twin_sk7",
+     "ygo_twin_sk8"
+    ],
+    "modes": [
+     "ygo_twin_A",
+     "ygo_twin_A0",
+     "ygo_twin_B",
+     "ygo_twin_C"
+    ]
+   }
+  },
+  "effects": 122,
+  "buffs": 135,
+  "quirks": [
+   "ygo_twin_quirk1",
+   "ygo_twin_quirk2",
+   "ygo_twin_quirk3",
+   "ygo_twin_quirk4",
+   "ygo_twin_quirk5"
+  ],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "rare",
+    3
+   ],
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "ygo_twin_cc"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_bleed",
+    "hp_dot_heal",
+    "hp_dot_poison"
+   ]
+  },
+  "actor_dot_ids": []
+ },
+ "OM2_dv_016": {
+  "resources": {
+   "Spine 추가": 20,
+   "darkest 데이터 추가": 4,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 2,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 3,
+   "이미지 원본과 같은 사본": 2,
+   "이미지 추가": 99,
+   "현지화 추가": 2
+  },
+  "heroes": {
+   "Habi": {
+    "combat_skills": [
+     "Habi_Skill_1",
+     "Habi_Skill_2",
+     "Habi_Skill_3",
+     "Habi_Skill_4",
+     "Habi_Skill_5",
+     "Habi_Skill_6",
+     "Habi_Skill_7"
+    ],
+    "modes": [
+     "Habi_A",
+     "Habi_B",
+     "Habi_C",
+     "tooltip"
+    ]
+   }
+  },
+  "effects": 545,
+  "buffs": 783,
+  "quirks": [
+   "Habi_Quirk1"
+  ],
+  "trinkets": 6,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "Habi_Set_0"
+  ],
+  "town_events": [],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "daze",
+    "uncontrol"
+   ],
+   "new_buff_stat_types": [
+    "hp_dot_heal",
+    "hp_heal_amount",
+    "quirk_tag_evolution_duration",
+    "riposte",
+    "tag"
+   ],
+   "new_buff_rule_types": [
+    "activated_last"
+   ]
+  },
+  "actor_dot_ids": [
+   "Habi_lieshang1",
+   "Habi_lieshang2",
+   "Habi_lieshang3",
+   "Habi_lieshang4",
+   "Habi_lieshang5"
+  ]
+ },
+ "OM2_dv_017": {
+  "resources": {
+   "Spine 추가": 23,
+   "darkest 데이터 추가": 6,
+   "json 데이터 덮어쓰기": 2,
+   "json 데이터 원본과 같은 사본": 1,
+   "json 데이터 추가": 15,
+   "오디오 뱅크 추가": 1,
+   "오디오 연결(json) 추가": 2,
+   "이미지 덮어쓰기": 15,
+   "이미지 원본과 같은 사본": 14,
+   "이미지 추가": 75,
+   "현지화 추가": 7
+  },
+  "heroes": {
+   "deovolente": {
+    "combat_skills": [
+     "deovolente_dawn",
+     "deovolente_dusk",
+     "deovolente_ephemeral_echo",
+     "deovolente_etherealness_a",
+     "deovolente_etherealness_b",
+     "deovolente_guardian_fiend",
+     "deovolente_nightfall",
+     "deovolente_starfall",
+     "deovolente_wine_of_arrogance"
+    ],
+    "modes": [
+     "etherealness_a",
+     "etherealness_b",
+     "etherealness_c"
+    ]
+   }
+  },
+  "effects": 119,
+  "buffs": 134,
+  "quirks": [
+   "Deo_devils_sight",
+   "Deo_fiend_ancestry",
+   "Deo_lust",
+   "Deo_superior_critical",
+   "Deo_wrath"
+  ],
+  "trinkets": 8,
+  "trinket_rarities": [
+   [
+    "crimson_court",
+    2
+   ],
+   [
+    "very_rare",
+    2
+   ],
+   [
+    "common",
+    1
+   ],
+   [
+    "uncommon",
+    1
+   ],
+   [
+    "rare",
+    1
+   ],
+   [
+    "comet",
+    1
+   ]
+  ],
+  "trinket_sets": [
+   "cc_deovolente"
+  ],
+  "town_events": [
+   "first_deovolente"
+  ],
+  "building_diff": {},
+  "new_fields": {
+   "new_effect_fields": [
+    "clear_guarding",
+    "skill"
+   ],
+   "new_buff_stat_types": [
+    "hp_heal_amount",
+    "quirk_tag_evolution_duration"
+   ],
+   "new_buff_rule_types": [
+    "monstersize",
+    "quest_end"
+   ]
+  },
+  "actor_dot_ids": [
+   "marksman_burn_1"
+  ]
+ }
+}

@@ -1,0 +1,2471 @@
+{
+ "DD1_inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_DD1.csv",
+ "DD1_text_root": "<WORK>/brdata/DD1",
+ "profiles": "<WORK>/ovc/merged2_profiles.json",
+ "deltas": "<WORK>/ovc/merged2_deltas.json",
+ "id_redefine": "<WORK>/ovc/merged2_idr.json",
+ "DD1_exclude": [
+  "dlc/000000_seidoreiseijyo_kr/",
+  "dlc/4964110_fires_edge/"
+ ],
+ "mods": {
+  "BM01_LLE": {
+   "title": "Lustiest Lair Expanded v1.8.7",
+   "origin": "로컬(mods)",
+   "inventory": "<LLE_FOLDER>/새 폴더/03_File_Inventory.csv",
+   "source": "lle",
+   "text": [
+    "<WORK>/lle/**/*"
+   ],
+   "profile_key": "BM01_LLE",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/lle"
+    ]
+   }
+  },
+  "BM02_Sunward": {
+   "title": "Sunward Isles",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<LLE_FOLDER>/새 폴더/BM02_Sunward_Isles_20261208/03_File_Inventory.csv",
+   "source": "sunward",
+   "text": [
+    "<LLE_FOLDER>/새 폴더/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "<LLE_FOLDER>/새 폴더/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   ],
+   "profile_key": "BM02_Sunward",
+   "loader": {
+    "type": "decl",
+    "dsl": "<LLE_FOLDER>/새 폴더/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "json": "<LLE_FOLDER>/새 폴더/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   }
+  },
+  "BM03_KCC": {
+   "title": "Koala's Crusader Collection(KCC)",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<LLE_FOLDER>/새 폴더/BM03_KCC_20261208/03_File_Inventory.csv",
+   "source": "kcc",
+   "text": [
+    "<LLE_FOLDER>/새 폴더/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "<LLE_FOLDER>/새 폴더/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   ],
+   "profile_key": "BM03_KCC",
+   "loader": {
+    "type": "decl",
+    "dsl": "<LLE_FOLDER>/새 폴더/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "json": "<LLE_FOLDER>/새 폴더/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   }
+  },
+  "BM04_BR": {
+   "title": "Black Reliquary",
+   "origin": "독립 실행형",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "source": null,
+   "text": [
+    "<WORK>/brdata/BR/**/*"
+   ],
+   "profile_key": "BM04_BR",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR"
+    ],
+    "skip": [
+     "_windows",
+     "_windowsnosteam"
+    ]
+   },
+   "standalone": true,
+   "skip": [
+    "_windows",
+    "_windowsnosteam"
+   ]
+  },
+  "BM05_PBD": {
+   "title": "Pitch Black Dungeon",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<LLE_FOLDER>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/03_File_Inventory.csv",
+   "source": "pbd",
+   "text": [
+    "<LLE_FOLDER>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "<LLE_FOLDER>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   ],
+   "profile_key": "BM05_PBD",
+   "loader": {
+    "type": "decl",
+    "dsl": "<LLE_FOLDER>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "json": "<LLE_FOLDER>/새 폴더/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   }
+  },
+  "BM06_Nightmare": {
+   "title": "The Nightmare",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<LLE_FOLDER>/새 폴더/BM06_The_Nightmare_20261209/03_File_Inventory.csv",
+   "source": "nightmare",
+   "text": [
+    "<LLE_FOLDER>/새 폴더/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "<LLE_FOLDER>/새 폴더/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   ],
+   "profile_key": "BM06_Nightmare",
+   "loader": {
+    "type": "decl",
+    "dsl": "<LLE_FOLDER>/새 폴더/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "json": "<LLE_FOLDER>/새 폴더/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   }
+  },
+  "BM07_Vermintide": {
+   "title": "Vermintide",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<LLE_FOLDER>/새 폴더/BM07_Vermintide_20261209/03_File_Inventory.csv",
+   "source": "vermin",
+   "text": [
+    "<LLE_FOLDER>/새 폴더/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "<LLE_FOLDER>/새 폴더/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   ],
+   "profile_key": "BM07_Vermintide",
+   "loader": {
+    "type": "decl",
+    "dsl": "<LLE_FOLDER>/새 폴더/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "json": "<LLE_FOLDER>/새 폴더/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   }
+  },
+  "OM_sfm_video": {
+   "title": "SFM Video (BM12)",
+   "origin": "로컬(LLE 배포 폴더)",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_sfm_video.csv",
+   "text": [
+    "<WORK>/om/sfm_video/**/*"
+   ],
+   "profile_key": "OM_sfm_video",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/sfm_video"
+    ]
+   },
+   "skip": [
+    "cheat/"
+   ]
+  },
+  "OM_lle_ui": {
+   "title": "Lustiest Lair: Expanded UI Overhaul",
+   "origin": "로컬(LLE 배포 폴더)",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_lle_ui.csv",
+   "text": [
+    "<WORK>/om/lle_ui/**/*"
+   ],
+   "profile_key": "OM_lle_ui",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/lle_ui"
+    ]
+   }
+  },
+  "OM_ws_3397540211": {
+   "title": "Immersive Weald Backgrounds",
+   "origin": "Workshop 3397540211",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_ws_3397540211.csv",
+   "text": [
+    "<WORK>/om/ws_3397540211/**/*"
+   ],
+   "profile_key": "OM_ws_3397540211",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/ws_3397540211"
+    ]
+   }
+  },
+  "OM_ws_3642705386": {
+   "title": "Little bandits",
+   "origin": "Workshop 3642705386",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_ws_3642705386.csv",
+   "text": [
+    "<WORK>/om/ws_3642705386/**/*"
+   ],
+   "profile_key": "OM_ws_3642705386",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/ws_3642705386"
+    ]
+   }
+  },
+  "OM_ws_3855418753": {
+   "title": "Elite bandit change",
+   "origin": "Workshop 3855418753",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_ws_3855418753.csv",
+   "text": [
+    "<WORK>/om/ws_3855418753/**/*"
+   ],
+   "profile_key": "OM_ws_3855418753",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/ws_3855418753"
+    ]
+   }
+  },
+  "OM_dd_mod_lib": {
+   "title": "DD Mod Lib",
+   "origin": "로컬(mods, DDModLoader 기능 모음)",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_dd_mod_lib.csv",
+   "text": [
+    "<WORK>/om/dd_mod_lib_empty/**/*"
+   ],
+   "profile_key": "OM_dd_mod_lib",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/dd_mod_lib_empty"
+    ]
+   }
+  },
+  "OM_hero_skin_viewer": {
+   "title": "Hero Skin Viewer 1.5",
+   "origin": "로컬(mods, 배포 ZIP 구조)",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_hero_skin_viewer.csv",
+   "text": [
+    "<WORK>/om/hero_skin_viewer/mods/Hero_Skin_Viewer_1_5/**/*"
+   ],
+   "profile_key": "OM_hero_skin_viewer",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/hero_skin_viewer/mods/Hero_Skin_Viewer_1_5"
+    ]
+   },
+   "strip_prefix": "mods/Hero_Skin_Viewer_1_5/",
+   "skip": [
+    "mods/Hero_Skin_Viewer_1_5/source/"
+   ]
+  },
+  "OM_dlc_seidoreiseijyo": {
+   "title": "seidoreiseijyo_kr (dlc 폴더 설치 영웅)",
+   "origin": "설치 폴더 dlc/000000_seidoreiseijyo_kr",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_dlc_seidoreiseijyo.csv",
+   "text": [
+    "<WORK>/om/dlc_seidoreiseijyo/**/*"
+   ],
+   "profile_key": "OM_dlc_seidoreiseijyo",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/dlc_seidoreiseijyo"
+    ]
+   },
+   "install_location": "dlc/000000_seidoreiseijyo_kr",
+   "install_outside_mods": true
+  },
+  "OM_dlc_fires_edge": {
+   "title": "Fire's Edge (공식 DLC, 참고)",
+   "origin": "공식 DLC dlc/4964110_fires_edge",
+   "inventory": "<LLE_FOLDER>/other_mods_20261219/inventory_dlc_fires_edge.csv",
+   "text": [
+    "<WORK>/om/dlc_fires_edge/**/*"
+   ],
+   "profile_key": "OM_dlc_fires_edge",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om/dlc_fires_edge"
+    ]
+   },
+   "install_location": "dlc/4964110_fires_edge",
+   "type_override": "공식 DLC(참고)",
+   "strip_features": true
+  },
+  "OM_br_fasterscouting": {
+   "title": "BR 내장: Faster Scouting",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_fasterscouting/**/*"
+   ],
+   "profile_key": "OM_br_fasterscouting",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_fasterscouting"
+    ]
+   },
+   "strip_prefix": "mods/br_fasterscouting/"
+  },
+  "OM_br_fasterwalking": {
+   "title": "BR 내장: Faster Walking",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_fasterwalking/**/*"
+   ],
+   "profile_key": "OM_br_fasterwalking",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_fasterwalking"
+    ]
+   },
+   "strip_prefix": "mods/br_fasterwalking/"
+  },
+  "OM_br_hexer": {
+   "title": "BR 내장: Hexer",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_hexer/**/*"
+   ],
+   "profile_key": "OM_br_hexer",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_hexer"
+    ]
+   },
+   "strip_prefix": "mods/br_hexer/"
+  },
+  "OM_br_philo": {
+   "title": "BR 내장: Philomath",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_philo/**/*"
+   ],
+   "profile_key": "OM_br_philo",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_philo"
+    ]
+   },
+   "strip_prefix": "mods/br_philo/"
+  },
+  "OM_br_thrall": {
+   "title": "BR 내장: Thrall",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_thrall/**/*"
+   ],
+   "profile_key": "OM_br_thrall",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_thrall"
+    ]
+   },
+   "strip_prefix": "mods/br_thrall/"
+  },
+  "OM_br_veiled": {
+   "title": "BR 내장: Veiled",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_veiled/**/*"
+   ],
+   "profile_key": "OM_br_veiled",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_veiled"
+    ]
+   },
+   "strip_prefix": "mods/br_veiled/"
+  },
+  "OM_br_visual_intensity": {
+   "title": "BR 내장: Visual Intensity",
+   "origin": "Black Reliquary 내장 mods(BR 본편 필요)",
+   "inventory": "<LLE_FOLDER>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "text": [
+    "<WORK>/brdata/BR/mods/br_visual_intensity/**/*"
+   ],
+   "profile_key": "OM_br_visual_intensity",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/brdata/BR/mods/br_visual_intensity"
+    ]
+   },
+   "strip_prefix": "mods/br_visual_intensity/"
+  },
+  "OM2_ws_1130829365": {
+   "title": "Marvin Seo's Lamia Class Mod [ws_1130829365]",
+   "origin": "Workshop 1130829365",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1130829365.csv",
+   "text": [
+    "<WORK>/om2/ws_1130829365/**/*"
+   ],
+   "profile_key": "OM2_ws_1130829365",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1130829365"
+    ]
+   }
+  },
+  "OM2_ws_1130844712": {
+   "title": "Amphitheater District Mod [ws_1130844712]",
+   "origin": "Workshop 1130844712",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1130844712.csv",
+   "text": [
+    "<WORK>/om2/ws_1130844712/**/*"
+   ],
+   "profile_key": "OM2_ws_1130844712",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1130844712"
+    ]
+   }
+  },
+  "OM2_ws_1416418524": {
+   "title": "Modded Classes Color of Madness Act-Outs [ws_1416418524]",
+   "origin": "Workshop 1416418524",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1416418524.csv",
+   "text": [
+    "<WORK>/om2/ws_1416418524/**/*"
+   ],
+   "profile_key": "OM2_ws_1416418524",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1416418524"
+    ]
+   }
+  },
+  "OM2_ws_1440851204": {
+   "title": "Modded Classes Crimson Court Act-Outs [ws_1440851204]",
+   "origin": "Workshop 1440851204",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1440851204.csv",
+   "text": [
+    "<WORK>/om2/ws_1440851204/**/*"
+   ],
+   "profile_key": "OM2_ws_1440851204",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1440851204"
+    ]
+   }
+  },
+  "OM2_ws_1655294502": {
+   "title": "The Banshee by Marvin Seo and Clair de Lune [ws_1655294502]",
+   "origin": "Workshop 1655294502",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1655294502.csv",
+   "text": [
+    "<WORK>/om2/ws_1655294502/**/*"
+   ],
+   "profile_key": "OM2_ws_1655294502",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1655294502"
+    ]
+   }
+  },
+  "OM2_ws_1907321071": {
+   "title": "Marvin Seo Mods: Shared Assets [ws_1907321071]",
+   "origin": "Workshop 1907321071",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_ws_1907321071.csv",
+   "text": [
+    "<WORK>/om2/ws_1907321071/**/*"
+   ],
+   "profile_key": "OM2_ws_1907321071",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/ws_1907321071"
+    ]
+   }
+  },
+  "OM2_nm_001": {
+   "title": "통합 한글화 [nm_001]",
+   "origin": "로컬 모음(노말 모드모음): 00_localization",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_001.csv",
+   "text": [
+    "<WORK>/om2/nm_001/**/*"
+   ],
+   "profile_key": "OM2_nm_001",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_001"
+    ]
+   }
+  },
+  "OM2_nm_002": {
+   "title": "스킬 칸 14개 조정 [nm_002]",
+   "origin": "로컬 모음(노말 모드모음): 01_01_14 skill ui",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_002.csv",
+   "text": [
+    "<WORK>/om2/nm_002/**/*"
+   ],
+   "profile_key": "OM2_nm_002",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_002"
+    ]
+   }
+  },
+  "OM2_nm_003": {
+   "title": "퀘스트 생성 조정 [nm_003]",
+   "origin": "로컬 모음(노말 모드모음): 01_03_questgeneration",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_003.csv",
+   "text": [
+    "<WORK>/om2/nm_003/**/*"
+   ],
+   "profile_key": "OM2_nm_003",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_003"
+    ]
+   }
+  },
+  "OM2_nm_004": {
+   "title": "속도 증가 모드 [nm_004]",
+   "origin": "로컬 모음(노말 모드모음): 01_0_FasterDungeon",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_004.csv",
+   "text": [
+    "<WORK>/om2/nm_004/**/*"
+   ],
+   "profile_key": "OM2_nm_004",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_004"
+    ]
+   }
+  },
+  "OM2_nm_005": {
+   "title": "1=1 가보 교환 + 수정 교환 [nm_005]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_ change",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_005.csv",
+   "text": [
+    "<WORK>/om2/nm_005/**/*"
+   ],
+   "profile_key": "OM2_nm_005",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_005"
+    ]
+   },
+   "skip": [
+    "Originals/"
+   ]
+  },
+  "OM2_nm_006": {
+   "title": "장신구 3개 장착 [nm_006]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_3trinket",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_006.csv",
+   "text": [
+    "<WORK>/om2/nm_006/**/*"
+   ],
+   "profile_key": "OM2_nm_006",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_006"
+    ]
+   }
+  },
+  "OM2_nm_007": {
+   "title": "영웅의 기상 확률 조정 [nm_007]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_50per",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_007.csv",
+   "text": [
+    "<WORK>/om2/nm_007/**/*"
+   ],
+   "profile_key": "OM2_nm_007",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_007"
+    ]
+   }
+  },
+  "OM2_nm_008": {
+   "title": "인벤토리 확장 [nm_008]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_Expanded Inventory",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_008.csv",
+   "text": [
+    "<WORK>/om2/nm_008/**/*"
+   ],
+   "profile_key": "OM2_nm_008",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_008"
+    ]
+   }
+  },
+  "OM2_nm_009": {
+   "title": "획득 경험치 증가 [nm_009]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_MoreResolve",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_009.csv",
+   "text": [
+    "<WORK>/om2/nm_009/**/*"
+   ],
+   "profile_key": "OM2_nm_009",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_009"
+    ]
+   }
+  },
+  "OM2_nm_010": {
+   "title": "던전 입장 제한 삭제 [nm_010]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_removelevel",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_010.csv",
+   "text": [
+    "<WORK>/om2/nm_010/**/*"
+   ],
+   "profile_key": "OM2_nm_010",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_010"
+    ]
+   }
+  },
+  "OM2_nm_011": {
+   "title": "로스터 상한 증가 [nm_011]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_roaster",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_011.csv",
+   "text": [
+    "<WORK>/om2/nm_011/**/*"
+   ],
+   "profile_key": "OM2_nm_011",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_011"
+    ]
+   }
+  },
+  "OM2_nm_012": {
+   "title": "아이템 중첩 상한 증가 [nm_012]",
+   "origin": "로컬 모음(노말 모드모음): 01_1_stack",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_012.csv",
+   "text": [
+    "<WORK>/om2/nm_012/**/*"
+   ],
+   "profile_key": "OM2_nm_012",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_012"
+    ]
+   }
+  },
+  "OM2_nm_013": {
+   "title": "퀘스트 화면 조정 [nm_013]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_CQS",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_013.csv",
+   "text": [
+    "<WORK>/om2/nm_013/**/*"
+   ],
+   "profile_key": "OM2_nm_013",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_013"
+    ]
+   }
+  },
+  "OM2_nm_014": {
+   "title": "핏빛 저주 약화 [nm_014]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_Crimson Court Tweaks",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_014.csv",
+   "text": [
+    "<WORK>/om2/nm_014/**/*"
+   ],
+   "profile_key": "OM2_nm_014",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_014"
+    ]
+   }
+  },
+  "OM2_nm_015": {
+   "title": "마빈서 핏빛궁정/광기의 색체 장신구 [nm_015]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_marvin",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_015.csv",
+   "text": [
+    "<WORK>/om2/nm_015/**/*"
+   ],
+   "profile_key": "OM2_nm_015",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_015"
+    ]
+   }
+  },
+  "OM2_nm_016": {
+   "title": "마빈서 에셋 [nm_016]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_marvinasset",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_016.csv",
+   "text": [
+    "<WORK>/om2/nm_016/**/*"
+   ],
+   "profile_key": "OM2_nm_016",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_016"
+    ]
+   }
+  },
+  "OM2_nm_017": {
+   "title": "마빈서 기벽 [nm_017]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_msquirk",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_017.csv",
+   "text": [
+    "<WORK>/om2/nm_017/**/*"
+   ],
+   "profile_key": "OM2_nm_017",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_017"
+    ]
+   }
+  },
+  "OM2_nm_018": {
+   "title": "마빈서 선워드 장신구 [nm_018]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_mstrinket",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_018.csv",
+   "text": [
+    "<WORK>/om2/nm_018/**/*"
+   ],
+   "profile_key": "OM2_nm_018",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_018"
+    ]
+   }
+  },
+  "OM2_nm_019": {
+   "title": "무스카린 수정 장신구 [nm_019]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_muscarine com trinkets",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_019.csv",
+   "text": [
+    "<WORK>/om2/nm_019/**/*"
+   ],
+   "profile_key": "OM2_nm_019",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_019"
+    ]
+   }
+  },
+  "OM2_nm_020": {
+   "title": "S-퍼플 선워드 장신구 [nm_020]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_spsun",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_020.csv",
+   "text": [
+    "<WORK>/om2/nm_020/**/*"
+   ],
+   "profile_key": "OM2_nm_020",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_020"
+    ]
+   }
+  },
+  "OM2_nm_021": {
+   "title": "S-퍼플 광기의 색체 장신구 [nm_021]",
+   "origin": "로컬 모음(노말 모드모음): 01_2_spurple",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_021.csv",
+   "text": [
+    "<WORK>/om2/nm_021/**/*"
+   ],
+   "profile_key": "OM2_nm_021",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_021"
+    ]
+   }
+  },
+  "OM2_nm_022": {
+   "title": "괴인 변신 스트레스 제거 [nm_022]",
+   "origin": "로컬 모음(노말 모드모음): 01_3_abomination stress",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_022.csv",
+   "text": [
+    "<WORK>/om2/nm_022/**/*"
+   ],
+   "profile_key": "OM2_nm_022",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_022"
+    ]
+   }
+  },
+  "OM2_nm_023": {
+   "title": "유물수집상 리워크 [nm_023]",
+   "origin": "로컬 모음(노말 모드모음): 01_3_antirework",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_023.csv",
+   "text": [
+    "<WORK>/om2/nm_023/**/*"
+   ],
+   "profile_key": "OM2_nm_023",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_023"
+    ]
+   }
+  },
+  "OM2_nm_024": {
+   "title": "야만인 리워크 [nm_024]",
+   "origin": "로컬 모음(노말 모드모음): 01_3_hellionrework",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_024.csv",
+   "text": [
+    "<WORK>/om2/nm_024/**/*"
+   ],
+   "profile_key": "OM2_nm_024",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_024"
+    ]
+   }
+  },
+  "OM2_nm_025": {
+   "title": "총사 리워크 [nm_025]",
+   "origin": "로컬 모음(노말 모드모음): 01_3_musketrework",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_025.csv",
+   "text": [
+    "<WORK>/om2/nm_025/**/*"
+   ],
+   "profile_key": "OM2_nm_025",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_025"
+    ]
+   }
+  },
+  "OM2_nm_026": {
+   "title": "카멜레온 토닉 (은신 보급품) [nm_026]",
+   "origin": "로컬 모음(노말 모드모음): 01_4_Chameleon Tonic",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_026.csv",
+   "text": [
+    "<WORK>/om2/nm_026/**/*"
+   ],
+   "profile_key": "OM2_nm_026",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_026"
+    ]
+   }
+  },
+  "OM2_nm_027": {
+   "title": "불사초 (회복 보급품) [nm_027]",
+   "origin": "로컬 모음(노말 모드모음): 01_4_Undying Herb",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_027.csv",
+   "text": [
+    "<WORK>/om2/nm_027/**/*"
+   ],
+   "profile_key": "OM2_nm_027",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_027"
+    ]
+   }
+  },
+  "OM2_nm_028": {
+   "title": "장신구 마차 개선 [nm_028]",
+   "origin": "로컬 모음(노말 모드모음): 01_4_nomad",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_028.csv",
+   "text": [
+    "<WORK>/om2/nm_028/**/*"
+   ],
+   "profile_key": "OM2_nm_028",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_028"
+    ]
+   }
+  },
+  "OM2_nm_029": {
+   "title": "포션 보급품 추가 [nm_029]",
+   "origin": "로컬 모음(노말 모드모음): 01_4_potion",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_029.csv",
+   "text": [
+    "<WORK>/om2/nm_029/**/*"
+   ],
+   "profile_key": "OM2_nm_029",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_029"
+    ]
+   }
+  },
+  "OM2_nm_030": {
+   "title": "보스 원정 반복 [nm_030]",
+   "origin": "로컬 모음(노말 모드모음): 01_4_repeat boss",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_030.csv",
+   "text": [
+    "<WORK>/om2/nm_030/**/*"
+   ],
+   "profile_key": "OM2_nm_030",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_030"
+    ]
+   }
+  },
+  "OM2_nm_031": {
+   "title": "던전 배경 추가 [nm_031]",
+   "origin": "로컬 모음(노말 모드모음): 02_1_background",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_031.csv",
+   "text": [
+    "<WORK>/om2/nm_031/**/*"
+   ],
+   "profile_key": "OM2_nm_031",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_031"
+    ]
+   }
+  },
+  "OM2_nm_032": {
+   "title": "골동품 힌트 [nm_032]",
+   "origin": "로컬 모음(노말 모드모음): 02_1_curio",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_032.csv",
+   "text": [
+    "<WORK>/om2/nm_032/**/*"
+   ],
+   "profile_key": "OM2_nm_032",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_032"
+    ]
+   }
+  },
+  "OM2_nm_033": {
+   "title": "이물 얼굴 삭제 [nm_033]",
+   "origin": "로컬 모음(노말 모드모음): 02_1_noeldrich",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_033.csv",
+   "text": [
+    "<WORK>/om2/nm_033/**/*"
+   ],
+   "profile_key": "OM2_nm_033",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_033"
+    ]
+   }
+  },
+  "OM2_nm_034": {
+   "title": "DD2 스타일 중독 아이콘 [nm_034]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_dd2 blight icon",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_034.csv",
+   "text": [
+    "<WORK>/om2/nm_034/**/*"
+   ],
+   "profile_key": "OM2_nm_034",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_034"
+    ]
+   }
+  },
+  "OM2_nm_035": {
+   "title": "영웅 스킨 모드 [nm_035]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_heroskin",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_035.csv",
+   "text": [
+    "<WORK>/om2/nm_035/**/*"
+   ],
+   "profile_key": "OM2_nm_035",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_035"
+    ]
+   }
+  },
+  "OM2_nm_036": {
+   "title": "몬스터 스킨 모드 [nm_036]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_monsterskin (H)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_036.csv",
+   "text": [
+    "<WORK>/om2/nm_036/**/*"
+   ],
+   "profile_key": "OM2_nm_036",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_036"
+    ]
+   }
+  },
+  "OM2_nm_037": {
+   "title": "몬스터 스킨 모드 (서커스 던전) [nm_037]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_monsterskin (circus)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_037.csv",
+   "text": [
+    "<WORK>/om2/nm_037/**/*"
+   ],
+   "profile_key": "OM2_nm_037",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_037"
+    ]
+   }
+  },
+  "OM2_nm_038": {
+   "title": "몬스터 스킨 모드 (농장+) [nm_038]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_monsterskin (farm+)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_038.csv",
+   "text": [
+    "<WORK>/om2/nm_038/**/*"
+   ],
+   "profile_key": "OM2_nm_038",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_038"
+    ]
+   }
+  },
+  "OM2_nm_039": {
+   "title": "몬스터 스킨 모드 (저택) [nm_039]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_monsterskin (manor)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_039.csv",
+   "text": [
+    "<WORK>/om2/nm_039/**/*"
+   ],
+   "profile_key": "OM2_nm_039",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_039"
+    ]
+   }
+  },
+  "OM2_nm_040": {
+   "title": "몬스터 스킨 모드 (선워드) [nm_040]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_monsterskin (sunward)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_040.csv",
+   "text": [
+    "<WORK>/om2/nm_040/**/*"
+   ],
+   "profile_key": "OM2_nm_040",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_040"
+    ]
+   }
+  },
+  "OM2_nm_041": {
+   "title": "anaertailin npc 스킨 모드 [nm_041]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_npcskin(Anaertailin)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_041.csv",
+   "text": [
+    "<WORK>/om2/nm_041/**/*"
+   ],
+   "profile_key": "OM2_nm_041",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_041"
+    ]
+   }
+  },
+  "OM2_nm_042": {
+   "title": "Mistover npc 스킨 모드 [nm_042]",
+   "origin": "로컬 모음(노말 모드모음): 02_2_npcskin(Mistover)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_042.csv",
+   "text": [
+    "<WORK>/om2/nm_042/**/*"
+   ],
+   "profile_key": "OM2_nm_042",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_042"
+    ]
+   }
+  },
+  "OM2_nm_043": {
+   "title": "Black Reliquary 타운 모드 [nm_043]",
+   "origin": "로컬 모음(노말 모드모음): 02_Black Reliquary town ui",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_043.csv",
+   "text": [
+    "<WORK>/om2/nm_043/**/*"
+   ],
+   "profile_key": "OM2_nm_043",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_043"
+    ]
+   }
+  },
+  "OM2_nm_044": {
+   "title": "서커스 아이콘 크기 감소 [nm_044]",
+   "origin": "로컬 모음(노말 모드모음): 02_circus icon",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_044.csv",
+   "text": [
+    "<WORK>/om2/nm_044/**/*"
+   ],
+   "profile_key": "OM2_nm_044",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_044"
+    ]
+   }
+  },
+  "OM2_nm_045": {
+   "title": "Amphitheater 추가 건물 모드 [nm_045]",
+   "origin": "로컬 모음(노말 모드모음): 03_amph",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_045.csv",
+   "text": [
+    "<WORK>/om2/nm_045/**/*"
+   ],
+   "profile_key": "OM2_nm_045",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_045"
+    ]
+   }
+  },
+  "OM2_nm_046": {
+   "title": "Memorial Grounds 추가 건물 모드 [nm_046]",
+   "origin": "로컬 모음(노말 모드모음): 03_memory",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_046.csv",
+   "text": [
+    "<WORK>/om2/nm_046/**/*"
+   ],
+   "profile_key": "OM2_nm_046",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_046"
+    ]
+   }
+  },
+  "OM2_nm_047": {
+   "title": "Smouldering Ruin 추가 건물 모드 [nm_047]",
+   "origin": "로컬 모음(노말 모드모음): 03_ruins",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_047.csv",
+   "text": [
+    "<WORK>/om2/nm_047/**/*"
+   ],
+   "profile_key": "OM2_nm_047",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_047"
+    ]
+   }
+  },
+  "OM2_nm_048": {
+   "title": "Snake Charmer 추가 건물 모드 [nm_048]",
+   "origin": "로컬 모음(노말 모드모음): 03_snake",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_048.csv",
+   "text": [
+    "<WORK>/om2/nm_048/**/*"
+   ],
+   "profile_key": "OM2_nm_048",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_048"
+    ]
+   }
+  },
+  "OM2_nm_049": {
+   "title": "백열의 속삭임 (몬스터 모드) [nm_049]",
+   "origin": "로컬 모음(노말 모드모음): 04_01_Whisperer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_049.csv",
+   "text": [
+    "<WORK>/om2/nm_049/**/*"
+   ],
+   "profile_key": "OM2_nm_049",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_049"
+    ]
+   }
+  },
+  "OM2_nm_050": {
+   "title": "링마스터 (보스 모드) [nm_050]",
+   "origin": "로컬 모음(노말 모드모음): 04_01_ringboss",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_050.csv",
+   "text": [
+    "<WORK>/om2/nm_050/**/*"
+   ],
+   "profile_key": "OM2_nm_050",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_050"
+    ]
+   }
+  },
+  "OM2_nm_051": {
+   "title": "돌여왕의 법정 (몬스터 모드) [nm_051]",
+   "origin": "로컬 모음(노말 모드모음): 04_01_stone queen",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_051.csv",
+   "text": [
+    "<WORK>/om2/nm_051/**/*"
+   ],
+   "profile_key": "OM2_nm_051",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_051"
+    ]
+   }
+  },
+  "OM2_nm_052": {
+   "title": "부패한 왕 (보스 모드) [nm_052]",
+   "origin": "로컬 모음(노말 모드모음): 04_02_king",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_052.csv",
+   "text": [
+    "<WORK>/om2/nm_052/**/*"
+   ],
+   "profile_key": "OM2_nm_052",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_052"
+    ]
+   }
+  },
+  "OM2_nm_053": {
+   "title": "버민-선워드 사운드 조정 [nm_053]",
+   "origin": "로컬 모음(노말 모드모음): 04_02_vermin sound",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_053.csv",
+   "text": [
+    "<WORK>/om2/nm_053/**/*"
+   ],
+   "profile_key": "OM2_nm_053",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_053"
+    ]
+   }
+  },
+  "OM2_nm_054": {
+   "title": "검은 성물 (던전 모드) [nm_054]",
+   "origin": "로컬 모음(노말 모드모음): 04_03_Black Reliquary",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_054.csv",
+   "text": [
+    "<WORK>/om2/nm_054/**/*"
+   ],
+   "profile_key": "OM2_nm_054",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_054"
+    ]
+   }
+  },
+  "OM2_nm_055": {
+   "title": "버민타이드 (던전 모드) [nm_055]",
+   "origin": "로컬 모음(노말 모드모음): 04_03_vermintide",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_055.csv",
+   "text": [
+    "<WORK>/om2/nm_055/**/*"
+   ],
+   "profile_key": "OM2_nm_055",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_055"
+    ]
+   }
+  },
+  "OM2_nm_056": {
+   "title": "선워드 재조정 [nm_056]",
+   "origin": "로컬 모음(노말 모드모음): 04_4_sunward refresh",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_056.csv",
+   "text": [
+    "<WORK>/om2/nm_056/**/*"
+   ],
+   "profile_key": "OM2_nm_056",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_056"
+    ]
+   }
+  },
+  "OM2_nm_057": {
+   "title": "영원한 이교도 (보스 모드) [nm_057]",
+   "origin": "로컬 모음(노말 모드모음): 04_Fanatic",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_057.csv",
+   "text": [
+    "<WORK>/om2/nm_057/**/*"
+   ],
+   "profile_key": "OM2_nm_057",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_057"
+    ]
+   }
+  },
+  "OM2_nm_058": {
+   "title": "도살자의 서커스 (던전 모드) [nm_058]",
+   "origin": "로컬 모음(노말 모드모음): 04_circus",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_058.csv",
+   "text": [
+    "<WORK>/om2/nm_058/**/*"
+   ],
+   "profile_key": "OM2_nm_058",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_058"
+    ]
+   }
+  },
+  "OM2_nm_059": {
+   "title": "핏빛 궁정 + (던전 모드) [nm_059]",
+   "origin": "로컬 모음(노말 모드모음): 04_court+",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_059.csv",
+   "text": [
+    "<WORK>/om2/nm_059/**/*"
+   ],
+   "profile_key": "OM2_nm_059",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_059"
+    ]
+   }
+  },
+  "OM2_nm_060": {
+   "title": "농장 + (던전 모드) [nm_060]",
+   "origin": "로컬 모음(노말 모드모음): 04_farm+",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_060.csv",
+   "text": [
+    "<WORK>/om2/nm_060/**/*"
+   ],
+   "profile_key": "OM2_nm_060",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_060"
+    ]
+   }
+  },
+  "OM2_nm_061": {
+   "title": "저택 (던전 모드) [nm_061]",
+   "origin": "로컬 모음(노말 모드모음): 04_manor",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_061.csv",
+   "text": [
+    "<WORK>/om2/nm_061/**/*"
+   ],
+   "profile_key": "OM2_nm_061",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_061"
+    ]
+   }
+  },
+  "OM2_nm_062": {
+   "title": "선워드 (던전 모드) [nm_062]",
+   "origin": "로컬 모음(노말 모드모음): 04_sunward Isle",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_062.csv",
+   "text": [
+    "<WORK>/om2/nm_062/**/*"
+   ],
+   "profile_key": "OM2_nm_062",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_062"
+    ]
+   }
+  },
+  "OM2_nm_063": {
+   "title": "NKCC (선워드 몬스터 모드) [nm_063]",
+   "origin": "로컬 모음(노말 모드모음): 04_sunward NKCC",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_063.csv",
+   "text": [
+    "<WORK>/om2/nm_063/**/*"
+   ],
+   "profile_key": "OM2_nm_063",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_063"
+    ]
+   }
+  },
+  "OM2_nm_064": {
+   "title": "라이쥬 (선워드 보스 모드) [nm_064]",
+   "origin": "로컬 모음(노말 모드모음): 04_sunward raiju",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_064.csv",
+   "text": [
+    "<WORK>/om2/nm_064/**/*"
+   ],
+   "profile_key": "OM2_nm_064",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_064"
+    ]
+   }
+  },
+  "OM2_nm_065": {
+   "title": "방화광 (영웅 모드) [nm_065]",
+   "origin": "로컬 모음(노말 모드모음): 05_arsonist",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_065.csv",
+   "text": [
+    "<WORK>/om2/nm_065/**/*"
+   ],
+   "profile_key": "OM2_nm_065",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_065"
+    ]
+   }
+  },
+  "OM2_nm_066": {
+   "title": "돌격대 (영웅 모드) [nm_066]",
+   "origin": "로컬 모음(노말 모드모음): 05_assaulter",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_066.csv",
+   "text": [
+    "<WORK>/om2/nm_066/**/*"
+   ],
+   "profile_key": "OM2_nm_066",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_066"
+    ]
+   }
+  },
+  "OM2_nm_067": {
+   "title": "흑위병 (영웅모드) [nm_067]",
+   "origin": "로컬 모음(노말 모드모음): 05_blackguard",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_067.csv",
+   "text": [
+    "<WORK>/om2/nm_067/**/*"
+   ],
+   "profile_key": "OM2_nm_067",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_067"
+    ]
+   }
+  },
+  "OM2_nm_068": {
+   "title": "보가트리 (영웅 모드) [nm_068]",
+   "origin": "로컬 모음(노말 모드모음): 05_bogatyr",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_068.csv",
+   "text": [
+    "<WORK>/om2/nm_068/**/*"
+   ],
+   "profile_key": "OM2_nm_068",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_068"
+    ]
+   }
+  },
+  "OM2_nm_069": {
+   "title": "폭파광 (영웅 모드) [nm_069]",
+   "origin": "로컬 모음(노말 모드모음): 05_bombard",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_069.csv",
+   "text": [
+    "<WORK>/om2/nm_069/**/*"
+   ],
+   "profile_key": "OM2_nm_069",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_069"
+    ]
+   }
+  },
+  "OM2_nm_070": {
+   "title": "철갑기병 (영웅 모드) [nm_070]",
+   "origin": "로컬 모음(노말 모드모음): 05_cataphract",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_070.csv",
+   "text": [
+    "<WORK>/om2/nm_070/**/*"
+   ],
+   "profile_key": "OM2_nm_070",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_070"
+    ]
+   }
+  },
+  "OM2_nm_071": {
+   "title": "사기꾼 (영웅 모드) [nm_071]",
+   "origin": "로컬 모음(노말 모드모음): 05_charlatan",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_071.csv",
+   "text": [
+    "<WORK>/om2/nm_071/**/*"
+   ],
+   "profile_key": "OM2_nm_071",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_071"
+    ]
+   }
+  },
+  "OM2_nm_072": {
+   "title": "성가대 사냥꾼 (영웅 모드) [nm_072]",
+   "origin": "로컬 모음(노말 모드모음): 05_choir_hunter",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_072.csv",
+   "text": [
+    "<WORK>/om2/nm_072/**/*"
+   ],
+   "profile_key": "OM2_nm_072",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_072"
+    ]
+   }
+  },
+  "OM2_nm_073": {
+   "title": "사령관 (영웅 모드) [nm_073]",
+   "origin": "로컬 모음(노말 모드모음): 05_commandant",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_073.csv",
+   "text": [
+    "<WORK>/om2/nm_073/**/*"
+   ],
+   "profile_key": "OM2_nm_073",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_073"
+    ]
+   }
+  },
+  "OM2_nm_074": {
+   "title": "수정체 전령관 (영웅 모드) [nm_074]",
+   "origin": "로컬 모음(노말 모드모음): 05_crystalline",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_074.csv",
+   "text": [
+    "<WORK>/om2/nm_074/**/*"
+   ],
+   "profile_key": "OM2_nm_074",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_074"
+    ]
+   }
+  },
+  "OM2_nm_075": {
+   "title": "준설자 (영웅 모드) [nm_075]",
+   "origin": "로컬 모음(노말 모드모음): 05_dredge",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_075.csv",
+   "text": [
+    "<WORK>/om2/nm_075/**/*"
+   ],
+   "profile_key": "OM2_nm_075",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_075"
+    ]
+   }
+  },
+  "OM2_nm_076": {
+   "title": "여공작 (영웅 모드) [nm_076]",
+   "origin": "로컬 모음(노말 모드모음): 05_duchess",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_076.csv",
+   "text": [
+    "<WORK>/om2/nm_076/**/*"
+   ],
+   "profile_key": "OM2_nm_076",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_076"
+    ]
+   }
+  },
+  "OM2_nm_077": {
+   "title": "결투사 (영웅 모드) [nm_077]",
+   "origin": "로컬 모음(노말 모드모음): 05_duelist",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_077.csv",
+   "text": [
+    "<WORK>/om2/nm_077/**/*"
+   ],
+   "profile_key": "OM2_nm_077",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_077"
+    ]
+   }
+  },
+  "OM2_nm_078": {
+   "title": "영생자 (영웅 모드) [nm_078]",
+   "origin": "로컬 모음(노말 모드모음): 05_eternal",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_078.csv",
+   "text": [
+    "<WORK>/om2/nm_078/**/*"
+   ],
+   "profile_key": "OM2_nm_078",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_078"
+    ]
+   }
+  },
+  "OM2_nm_079": {
+   "title": "구제업자 (영웅 모드) [nm_079]",
+   "origin": "로컬 모음(노말 모드모음): 05_exterminator",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_079.csv",
+   "text": [
+    "<WORK>/om2/nm_079/**/*"
+   ],
+   "profile_key": "OM2_nm_079",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_079"
+    ]
+   }
+  },
+  "OM2_nm_080": {
+   "title": "매조련사 (영웅 모드) [nm_080]",
+   "origin": "로컬 모음(노말 모드모음): 05_falconer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_080.csv",
+   "text": [
+    "<WORK>/om2/nm_080/**/*"
+   ],
+   "profile_key": "OM2_nm_080",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_080"
+    ]
+   }
+  },
+  "OM2_nm_081": {
+   "title": "여성전사(영웅 모드) [nm_081]",
+   "origin": "로컬 모음(노말 모드모음): 05_fcrusader",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_081.csv",
+   "text": [
+    "<WORK>/om2/nm_081/**/*"
+   ],
+   "profile_key": "OM2_nm_081",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_081"
+    ]
+   }
+  },
+  "OM2_nm_082": {
+   "title": "꽃밭지기 (영웅 모드) [nm_082]",
+   "origin": "로컬 모음(노말 모드모음): 05_grove",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_082.csv",
+   "text": [
+    "<WORK>/om2/nm_082/**/*"
+   ],
+   "profile_key": "OM2_nm_082",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_082"
+    ]
+   }
+  },
+  "OM2_nm_083": {
+   "title": "칠현 궁수 (영웅 모드) [nm_083]",
+   "origin": "로컬 모음(노말 모드모음): 05_guqin",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_083.csv",
+   "text": [
+    "<WORK>/om2/nm_083/**/*"
+   ],
+   "profile_key": "OM2_nm_083",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_083"
+    ]
+   }
+  },
+  "OM2_nm_084": {
+   "title": "번원기사 (영웅모드) [nm_084]",
+   "origin": "로컬 모음(노말 모드모음): 05_hedgeknight",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_084.csv",
+   "text": [
+    "<WORK>/om2/nm_084/**/*"
+   ],
+   "profile_key": "OM2_nm_084",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_084"
+    ]
+   }
+  },
+  "OM2_nm_085": {
+   "title": "혈병술사 (영웅 모드) [nm_085]",
+   "origin": "로컬 모음(노말 모드모음): 05_hexer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_085.csv",
+   "text": [
+    "<WORK>/om2/nm_085/**/*"
+   ],
+   "profile_key": "OM2_nm_085",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_085"
+    ]
+   }
+  },
+  "OM2_nm_086": {
+   "title": "심판관 (영웅 모드) [nm_086]",
+   "origin": "로컬 모음(노말 모드모음): 05_judicator",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_086.csv",
+   "text": [
+    "<WORK>/om2/nm_086/**/*"
+   ],
+   "profile_key": "OM2_nm_086",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_086"
+    ]
+   }
+  },
+  "OM2_nm_087": {
+   "title": "파수꾼 (영웅 모드) [nm_087]",
+   "origin": "로컬 모음(노말 모드모음): 05_keeper",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_087.csv",
+   "text": [
+    "<WORK>/om2/nm_087/**/*"
+   ],
+   "profile_key": "OM2_nm_087",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_087"
+    ]
+   }
+  },
+  "OM2_nm_088": {
+   "title": "라미아 (영웅 모드) [nm_088]",
+   "origin": "로컬 모음(노말 모드모음): 05_lamia",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_088.csv",
+   "text": [
+    "<WORK>/om2/nm_088/**/*"
+   ],
+   "profile_key": "OM2_nm_088",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_088"
+    ]
+   }
+  },
+  "OM2_nm_089": {
+   "title": "사서 (영웅모드) [nm_089]",
+   "origin": "로컬 모음(노말 모드모음): 05_librarian",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_089.csv",
+   "text": [
+    "<WORK>/om2/nm_089/**/*"
+   ],
+   "profile_key": "OM2_nm_089",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_089"
+    ]
+   }
+  },
+  "OM2_nm_090": {
+   "title": "순교자 (영웅 모드) [nm_090]",
+   "origin": "로컬 모음(노말 모드모음): 05_martyr",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_090.csv",
+   "text": [
+    "<WORK>/om2/nm_090/**/*"
+   ],
+   "profile_key": "OM2_nm_090",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_090"
+    ]
+   }
+  },
+  "OM2_nm_091": {
+   "title": "명장 (영웅 모드) [nm_091]",
+   "origin": "로컬 모음(노말 모드모음): 05_meister",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_091.csv",
+   "text": [
+    "<WORK>/om2/nm_091/**/*"
+   ],
+   "profile_key": "OM2_nm_091",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_091"
+    ]
+   }
+  },
+  "OM2_nm_092": {
+   "title": "방앗간지기 (영웅 모드) [nm_092]",
+   "origin": "로컬 모음(노말 모드모음): 05_miler",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_092.csv",
+   "text": [
+    "<WORK>/om2/nm_092/**/*"
+   ],
+   "profile_key": "OM2_nm_092",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_092"
+    ]
+   }
+  },
+  "OM2_nm_093": {
+   "title": "주시자 (영웅 모드) [nm_093]",
+   "origin": "로컬 모음(노말 모드모음): 05_monitor",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_093.csv",
+   "text": [
+    "<WORK>/om2/nm_093/**/*"
+   ],
+   "profile_key": "OM2_nm_093",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_093"
+    ]
+   }
+  },
+  "OM2_nm_094": {
+   "title": "수도사 (영웅 모드) [nm_094]",
+   "origin": "로컬 모음(노말 모드모음): 05_monk",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_094.csv",
+   "text": [
+    "<WORK>/om2/nm_094/**/*"
+   ],
+   "profile_key": "OM2_nm_094",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_094"
+    ]
+   }
+  },
+  "OM2_nm_095": {
+   "title": "징조를 찾는 자 (영웅 모드) [nm_095]",
+   "origin": "로컬 모음(노말 모드모음): 05_omen",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_095.csv",
+   "text": [
+    "<WORK>/om2/nm_095/**/*"
+   ],
+   "profile_key": "OM2_nm_095",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_095"
+    ]
+   }
+  },
+  "OM2_nm_096": {
+   "title": "화약사냥꾼 (영웅 모드) [nm_096]",
+   "origin": "로컬 모음(노말 모드모음): 05_powder",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_096.csv",
+   "text": [
+    "<WORK>/om2/nm_096/**/*"
+   ],
+   "profile_key": "OM2_nm_096",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_096"
+    ]
+   }
+  },
+  "OM2_nm_097": {
+   "title": "선장 (영웅 모드) [nm_097]",
+   "origin": "로컬 모음(노말 모드모음): 05_privateer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_097.csv",
+   "text": [
+    "<WORK>/om2/nm_097/**/*"
+   ],
+   "profile_key": "OM2_nm_097",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_097"
+    ]
+   }
+  },
+  "OM2_nm_098": {
+   "title": "단장 (영웅 모드) [nm_098]",
+   "origin": "로컬 모음(노말 모드모음): 05_ringmaster",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_098.csv",
+   "text": [
+    "<WORK>/om2/nm_098/**/*"
+   ],
+   "profile_key": "OM2_nm_098",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_098"
+    ]
+   }
+  },
+  "OM2_nm_099": {
+   "title": "원시체 (영웅 모드) [nm_099]",
+   "origin": "로컬 모음(노말 모드모음): 05_rudiment",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_099.csv",
+   "text": [
+    "<WORK>/om2/nm_099/**/*"
+   ],
+   "profile_key": "OM2_nm_099",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_099"
+    ]
+   }
+  },
+  "OM2_nm_100": {
+   "title": "도망자 (영웅 모드) [nm_100]",
+   "origin": "로컬 모음(노말 모드모음): 05_runaway",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_100.csv",
+   "text": [
+    "<WORK>/om2/nm_100/**/*"
+   ],
+   "profile_key": "OM2_nm_100",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_100"
+    ]
+   }
+  },
+  "OM2_nm_101": {
+   "title": "샐러맨더 (영웅 모드) [nm_101]",
+   "origin": "로컬 모음(노말 모드모음): 05_salad",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_101.csv",
+   "text": [
+    "<WORK>/om2/nm_101/**/*"
+   ],
+   "profile_key": "OM2_nm_101",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_101"
+    ]
+   }
+  },
+  "OM2_nm_102": {
+   "title": "톱사냥꾼 (영웅 모드) [nm_102]",
+   "origin": "로컬 모음(노말 모드모음): 05_sawhunter",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_102.csv",
+   "text": [
+    "<WORK>/om2/nm_102/**/*"
+   ],
+   "profile_key": "OM2_nm_102",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_102"
+    ]
+   }
+  },
+  "OM2_nm_103": {
+   "title": "세라프 (영웅 모드) [nm_103]",
+   "origin": "로컬 모음(노말 모드모음): 05_seraph",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_103.csv",
+   "text": [
+    "<WORK>/om2/nm_103/**/*"
+   ],
+   "profile_key": "OM2_nm_103",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_103"
+    ]
+   }
+  },
+  "OM2_nm_104": {
+   "title": "자매 (영웅 모드) [nm_104]",
+   "origin": "로컬 모음(노말 모드모음): 05_sister",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_104.csv",
+   "text": [
+    "<WORK>/om2/nm_104/**/*"
+   ],
+   "profile_key": "OM2_nm_104",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_104"
+    ]
+   }
+  },
+  "OM2_nm_105": {
+   "title": "파멸 사냥꾼 (영웅 모드) [nm_105]",
+   "origin": "로컬 모음(노말 모드모음): 05_slayer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_105.csv",
+   "text": [
+    "<WORK>/om2/nm_105/**/*"
+   ],
+   "profile_key": "OM2_nm_105",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_105"
+    ]
+   }
+  },
+  "OM2_nm_106": {
+   "title": "뱀조련사 (영웅 모드) [nm_106]",
+   "origin": "로컬 모음(노말 모드모음): 05_snake",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_106.csv",
+   "text": [
+    "<WORK>/om2/nm_106/**/*"
+   ],
+   "profile_key": "OM2_nm_106",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_106"
+    ]
+   }
+  },
+  "OM2_nm_107": {
+   "title": "천문학자 (영웅 모드) [nm_107]",
+   "origin": "로컬 모음(노말 모드모음): 05_stargazer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_107.csv",
+   "text": [
+    "<WORK>/om2/nm_107/**/*"
+   ],
+   "profile_key": "OM2_nm_107",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_107"
+    ]
+   }
+  },
+  "OM2_nm_108": {
+   "title": "스랄 (영웅 모드) [nm_108]",
+   "origin": "로컬 모음(노말 모드모음): 05_thrall",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_108.csv",
+   "text": [
+    "<WORK>/om2/nm_108/**/*"
+   ],
+   "profile_key": "OM2_nm_108",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_108"
+    ]
+   }
+  },
+  "OM2_nm_109": {
+   "title": "치령신사 (영웅모드) [nm_109]",
+   "origin": "로컬 모음(노말 모드모음): 05_ushiro",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_109.csv",
+   "text": [
+    "<WORK>/om2/nm_109/**/*"
+   ],
+   "profile_key": "OM2_nm_109",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_109"
+    ]
+   }
+  },
+  "OM2_nm_110": {
+   "title": "베일드 (영웅 모드) [nm_110]",
+   "origin": "로컬 모음(노말 모드모음): 05_veiled",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_110.csv",
+   "text": [
+    "<WORK>/om2/nm_110/**/*"
+   ],
+   "profile_key": "OM2_nm_110",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_110"
+    ]
+   }
+  },
+  "OM2_nm_111": {
+   "title": "자경단 (영웅 모드) [nm_111]",
+   "origin": "로컬 모음(노말 모드모음): 05_vigilante",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_111.csv",
+   "text": [
+    "<WORK>/om2/nm_111/**/*"
+   ],
+   "profile_key": "OM2_nm_111",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_111"
+    ]
+   }
+  },
+  "OM2_nm_112": {
+   "title": "군세장(영웅 모드) [nm_112]",
+   "origin": "로컬 모음(노말 모드모음): 05_voivode",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_112.csv",
+   "text": [
+    "<WORK>/om2/nm_112/**/*"
+   ],
+   "profile_key": "OM2_nm_112",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_112"
+    ]
+   }
+  },
+  "OM2_nm_113": {
+   "title": "방랑자 (영웅 모드) [nm_113]",
+   "origin": "로컬 모음(노말 모드모음): 05_wanderer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_113.csv",
+   "text": [
+    "<WORK>/om2/nm_113/**/*"
+   ],
+   "profile_key": "OM2_nm_113",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_113"
+    ]
+   }
+  },
+  "OM2_nm_114": {
+   "title": "전쟁 군주 (영웅 모드) [nm_114]",
+   "origin": "로컬 모음(노말 모드모음): 05_warlord",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_114.csv",
+   "text": [
+    "<WORK>/om2/nm_114/**/*"
+   ],
+   "profile_key": "OM2_nm_114",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_114"
+    ]
+   }
+  },
+  "OM2_nm_115": {
+   "title": "망령 (영웅 모드) [nm_115]",
+   "origin": "로컬 모음(노말 모드모음): 05_wraith",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_nm_115.csv",
+   "text": [
+    "<WORK>/om2/nm_115/**/*"
+   ],
+   "profile_key": "OM2_nm_115",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/nm_115"
+    ]
+   }
+  },
+  "OM2_dv_001": {
+   "title": "「契术师」 Warlock class [dv_001]",
+   "origin": "로컬 모음(데오볼렌테): 000 orca Warlock class (base mod + EN translation)",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_001.csv",
+   "text": [
+    "<WORK>/om2/dv_001/**/*"
+   ],
+   "profile_key": "OM2_dv_001",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_001"
+    ]
+   }
+  },
+  "OM2_dv_002": {
+   "title": "「黯星 · Mage」Astral Weaver · Mage [dv_002]",
+   "origin": "로컬 모음(데오볼렌테): 300 Astral FS",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_002.csv",
+   "text": [
+    "<WORK>/om2/dv_002/**/*"
+   ],
+   "profile_key": "OM2_dv_002",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_002"
+    ]
+   }
+  },
+  "OM2_dv_003": {
+   "title": "「黯星 · jk」Astral Weaver · jk's Memory [dv_003]",
+   "origin": "로컬 모음(데오볼렌테): 300 Astral JK",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_003.csv",
+   "text": [
+    "<WORK>/om2/dv_003/**/*"
+   ],
+   "profile_key": "OM2_dv_003",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_003"
+    ]
+   }
+  },
+  "OM2_dv_004": {
+   "title": "「灾厄」Scourge Class [dv_004]",
+   "origin": "로컬 모음(데오볼렌테): 300 Scourge",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_004.csv",
+   "text": [
+    "<WORK>/om2/dv_004/**/*"
+   ],
+   "profile_key": "OM2_dv_004",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_004"
+    ]
+   }
+  },
+  "OM2_dv_005": {
+   "title": "「花间诗剑」The Flowery Poet Class [dv_005]",
+   "origin": "로컬 모음(데오볼렌테): 300 chiyofox 1.6",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_005.csv",
+   "text": [
+    "<WORK>/om2/dv_005/**/*"
+   ],
+   "profile_key": "OM2_dv_005",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_005"
+    ]
+   }
+  },
+  "OM2_dv_006": {
+   "title": "Astralaria Beta Component: Main Page [dv_006]",
+   "origin": "로컬 모음(데오볼렌테): Astralaria Beta Component_ Main Page 1.0",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_006.csv",
+   "text": [
+    "<WORK>/om2/dv_006/Eos_MainPage/**/*"
+   ],
+   "profile_key": "OM2_dv_006",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_006/Eos_MainPage"
+    ]
+   },
+   "strip_prefix": "Eos_MainPage/",
+   "skip": [
+    "NSFWContent/"
+   ]
+  },
+  "OM2_dv_007": {
+   "title": "「神子」Divine Child [dv_007]",
+   "origin": "로컬 모음(데오볼렌테): EosHitomi",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_007.csv",
+   "text": [
+    "<WORK>/om2/dv_007/**/*"
+   ],
+   "profile_key": "OM2_dv_007",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_007"
+    ]
+   }
+  },
+  "OM2_dv_008": {
+   "title": "Eos「灾厄」Scourge Class [dv_008]",
+   "origin": "로컬 모음(데오볼렌테): EosScourge",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_008.csv",
+   "text": [
+    "<WORK>/om2/dv_008/**/*"
+   ],
+   "profile_key": "OM2_dv_008",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_008"
+    ]
+   }
+  },
+  "OM2_dv_009": {
+   "title": "「受选者」The Chosen Class [dv_009]",
+   "origin": "로컬 모음(데오볼렌테): EosYueZhu",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_009.csv",
+   "text": [
+    "<WORK>/om2/dv_009/**/*"
+   ],
+   "profile_key": "OM2_dv_009",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_009"
+    ]
+   }
+  },
+  "OM2_dv_010": {
+   "title": "「大海龙(女仆)」Ocean Dragon Maid Class [dv_010]",
+   "origin": "로컬 모음(데오볼렌테): Eos_Asti_Maid",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_010.csv",
+   "text": [
+    "<WORK>/om2/dv_010/**/*"
+   ],
+   "profile_key": "OM2_dv_010",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_010"
+    ]
+   }
+  },
+  "OM2_dv_011": {
+   "title": "「星辰魔女」Celestial Witch Class [dv_011]",
+   "origin": "로컬 모음(데오볼렌테): Eos_Fantasi",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_011.csv",
+   "text": [
+    "<WORK>/om2/dv_011/**/*"
+   ],
+   "profile_key": "OM2_dv_011",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_011"
+    ]
+   }
+  },
+  "OM2_dv_012": {
+   "title": "「莉薇娅」Livia Class [dv_012]",
+   "origin": "로컬 모음(데오볼렌테): Eos_Livia",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_012.csv",
+   "text": [
+    "<WORK>/om2/dv_012/**/*"
+   ],
+   "profile_key": "OM2_dv_012",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_012"
+    ]
+   }
+  },
+  "OM2_dv_013": {
+   "title": "「幻术师」The Mesmer Class [dv_013]",
+   "origin": "로컬 모음(데오볼렌테): Eos_Mesmer",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_013.csv",
+   "text": [
+    "<WORK>/om2/dv_013/**/*"
+   ],
+   "profile_key": "OM2_dv_013",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_013"
+    ]
+   }
+  },
+  "OM2_dv_014": {
+   "title": "「秘术师」Mystic Class [dv_014]",
+   "origin": "로컬 모음(데오볼렌테): Eos_Nyx",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_014.csv",
+   "text": [
+    "<WORK>/om2/dv_014/**/*"
+   ],
+   "profile_key": "OM2_dv_014",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_014"
+    ]
+   }
+  },
+  "OM2_dv_015": {
+   "title": "「邪恶双子星」Evil Twin Class [dv_015]",
+   "origin": "로컬 모음(데오볼렌테): EvilTwin",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_015.csv",
+   "text": [
+    "<WORK>/om2/dv_015/**/*"
+   ],
+   "profile_key": "OM2_dv_015",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_015"
+    ]
+   }
+  },
+  "OM2_dv_016": {
+   "title": "「哈比」Habi Class [dv_016]",
+   "origin": "로컬 모음(데오볼렌테): Harpy 2.4",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_016.csv",
+   "text": [
+    "<WORK>/om2/dv_016/**/*"
+   ],
+   "profile_key": "OM2_dv_016",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_016"
+    ]
+   }
+  },
+  "OM2_dv_017": {
+   "title": "Lilith class [dv_017]",
+   "origin": "로컬 모음(데오볼렌테): lilith",
+   "inventory": "<LLE_FOLDER>/other_mods2_20261220/inventory_dv_017.csv",
+   "text": [
+    "<WORK>/om2/dv_017/**/*"
+   ],
+   "profile_key": "OM2_dv_017",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<WORK>/om2/dv_017"
+    ]
+   }
+  }
+ },
+ "exe_catalog": "<PROJECT_FILES>/mod-load-rules/DD1_in_frame_support_catalog_20261219.json"
+}

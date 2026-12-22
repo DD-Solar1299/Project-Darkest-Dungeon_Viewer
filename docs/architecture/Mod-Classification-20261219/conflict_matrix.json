@@ -1,0 +1,335 @@
+{
+ "BM01_LLE|BM02_Sunward": {
+  "같은 경로 파일": 11,
+  "같은 id": {
+   "buff": 1,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "colours/base.colours.darkest",
+   "overlays/poptext_health_damage_block.png"
+  ]
+ },
+ "BM01_LLE|BM03_KCC": {
+  "같은 경로 파일": 17,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/poptext_guard_break.png",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/poptext_vampire_resist.png",
+   "overlays/tray_guard_break.png"
+  ]
+ },
+ "BM01_LLE|BM05_PBD": {
+  "같은 경로 파일": 239,
+  "같은 id": {
+   "buff": 1,
+   "effect": 0,
+   "quirk": 170,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 26,
+   "hero_folder": 15
+  },
+  "통째 파일 겹침": [
+   "raid/camping/default.camping_skills.json",
+   "shared/quirk/quirk_library.json",
+   "shared/rules.json"
+  ],
+  "등급": "높음",
+  "예시 경로": [
+   "audio/narration.json",
+   "campaign/quest/number.quest.generation.json",
+   "campaign/quest/quest.plot_quests.json",
+   "campaign/quest/quest.types.json",
+   "campaign/town/buildings/abbey/abbey.building.json",
+   "campaign/town/buildings/tavern/tavern.building.json",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png"
+  ]
+ },
+ "BM01_LLE|BM06_Nightmare": {
+  "같은 경로 파일": 7,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 26,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "monsters/carrion_eater/carrion_eater_n/carrion_eater_n.art.darkest",
+   "monsters/carrion_eater/carrion_eater_n/carrion_eater_n.info.darkest",
+   "monsters/carrion_eater/carrion_eater_n/tint.png",
+   "monsters/carrion_eater_big/carrion_eater_big_n/carrion_eater_big_n.art.darkest",
+   "monsters/carrion_eater_big/carrion_eater_big_n/carrion_eater_big_n.info.darkest",
+   "monsters/carrion_eater_big/carrion_eater_big_n/tint.png"
+  ]
+ },
+ "BM01_LLE|BM07_Vermintide": {
+  "같은 경로 파일": 20,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 18
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town/quest_select/quest_select.layout.darkest",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "fx/torch/torch.sprite.atlas",
+   "fx/torch/torch.sprite.png"
+  ]
+ },
+ "BM02_Sunward|BM03_KCC": {
+  "같은 경로 파일": 10,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/poptext_damage_reflect.png",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/poptext_shuffle_dot.png",
+   "overlays/poptext_shuffle_dot_resist.png"
+  ]
+ },
+ "BM02_Sunward|BM05_PBD": {
+  "같은 경로 파일": 26,
+  "같은 id": {
+   "buff": 1,
+   "effect": 1,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 5,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "colours/base.colours.darkest",
+   "monsters/collector/collector_a/collector_a.art.darkest",
+   "monsters/collector/collector_b/collector_b.art.darkest",
+   "monsters/collector/collector_c/collector_c.art.darkest"
+  ]
+ },
+ "BM02_Sunward|BM06_Nightmare": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json"
+  ]
+ },
+ "BM02_Sunward|BM07_Vermintide": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "overlays/tray_dot_shuffle.png"
+  ]
+ },
+ "BM03_KCC|BM05_PBD": {
+  "같은 경로 파일": 7,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 1,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/provision.character_background.png",
+   "monsters/siren/siren_a/siren_a.art.darkest",
+   "monsters/siren/siren_b/siren_b.art.darkest",
+   "monsters/siren/siren_c/siren_c.art.darkest",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/tray_health_damage_block.png"
+  ]
+ },
+ "BM03_KCC|BM06_Nightmare": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 1,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|BM07_Vermintide": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/tray_dot_shuffle.png",
+   "scripts/layout/crimson_court.popup_text.layout.darkest",
+   "scripts/layout/crimson_court.quirk_transition.anim.darkest"
+  ]
+ },
+ "BM05_PBD|BM06_Nightmare": {
+  "같은 경로 파일": 269,
+  "같은 id": {
+   "buff": 1221,
+   "effect": 6,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 80,
+   "monster_folder": 78,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "높음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/quest/quest.generation.json",
+   "campaign/quest/quest.restriction.json",
+   "campaign/roster/roster.settings.json",
+   "dungeons/_shared/shared.json",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.atlas",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.png",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.skel"
+  ]
+ },
+ "BM05_PBD|BM07_Vermintide": {
+  "같은 경로 파일": 11,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 2,
+   "monster_folder": 1,
+   "hero_folder": 15
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/crimson_court.quest_select.layout.darkest",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town/town_render_data.json",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "monsters/corpse_large/corpse_large_q/corpse_large_q.art.darkest",
+   "monsters/corpse_large/corpse_large_q/corpse_large_q.info.darkest",
+   "monsters/corpse_large/corpse_large_r/corpse_large_r.art.darkest"
+  ]
+ },
+ "BM06_Nightmare|BM07_Vermintide": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ }
+}

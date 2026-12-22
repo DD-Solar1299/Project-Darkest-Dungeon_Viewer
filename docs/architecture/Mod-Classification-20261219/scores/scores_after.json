@@ -1,0 +1,495 @@
+{
+ "BM01": {
+  "type": "대형 오버홀",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "3. 지역·편성·퀘스트"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "마을",
+    "headers": [
+     "6. 마을"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 24,
+  "max": 24,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM02": {
+  "type": "지역·콘텐츠 추가",
+  "sections": [
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "3. 지역·편성·퀘스트"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 16,
+  "max": 16,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM03": {
+  "type": "지역·콘텐츠 추가",
+  "sections": [
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "3. 지역·편성·퀘스트"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 16,
+  "max": 16,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM04": {
+  "type": "대형 오버홀",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "2. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "몬스터",
+    "headers": [
+     "3. 몬스터"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "4. 지역·편성"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "8. 영웅 기상·붕괴와 특수 상태"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 장신구",
+     "6. 기벽·질병"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "마을",
+    "headers": [
+     "7. 마을"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 24,
+  "max": 24,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM05": {
+  "type": "대형 오버홀",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "3. 지역·편성·퀘스트"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "마을",
+    "headers": [
+     "6. 마을"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 24,
+  "max": 24,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM06": {
+  "type": "밸런스·난이도",
+  "sections": [
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "BM07": {
+  "type": "지역·콘텐츠 추가",
+  "sections": [
+   {
+    "section": "몬스터",
+    "headers": [
+     "2. 몬스터·스킬"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "지역",
+    "headers": [
+     "3. 지역·편성·퀘스트"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "아이템",
+    "headers": [
+     "5. 아이템"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 16,
+  "max": 16,
+  "pct": 100.0,
+  "passed": true
+ }
+}
