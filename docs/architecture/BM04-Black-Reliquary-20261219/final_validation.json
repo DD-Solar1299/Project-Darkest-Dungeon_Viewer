@@ -1,0 +1,24 @@
+{
+  "main_data_checks": {
+    "all_output_structures_parse": true,
+    "parse_errors_in_outputs": [],
+    "br_files_match_brief": true,
+    "source_snapshot": "PASS_NO_DRIFT",
+    "br_failed_files_diagnosed": true,
+    "technique_cases_20": true,
+    "technique_all_observed": true,
+    "disease_edges_targets_defined": true,
+    "personal_user_paths_in_outputs": [],
+    "no_personal_user_paths": true,
+    "save_contents_accessed": false,
+    "game_executed": false
+  },
+  "analysis_data_checks_passed": true,
+  "engine_runtime": "NOT_RUN",
+  "product_runtime": "NOT_RUN",
+  "open_items": [
+    "프로그램 요구사항 1~7 원문 미제공 → 정식 매핑 보류",
+    "엔진 동작(로드 우선순위·전염·감염 진행·DoT·FMOD·Spine 렌더) NOT_RUN"
+  ],
+  "created": "2026-12-19T09:08:36+0900"
+}

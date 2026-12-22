@@ -1,0 +1,3685 @@
+{
+ "BM01_LLE|BM02_Sunward": {
+  "같은 경로 파일": 11,
+  "같은 id": {
+   "buff": 1,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "colours/base.colours.darkest",
+   "overlays/poptext_health_damage_block.png"
+  ]
+ },
+ "BM01_LLE|BM03_KCC": {
+  "같은 경로 파일": 17,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/poptext_guard_break.png",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/poptext_vampire_resist.png",
+   "overlays/tray_guard_break.png"
+  ]
+ },
+ "BM01_LLE|BM05_PBD": {
+  "같은 경로 파일": 239,
+  "같은 id": {
+   "buff": 1,
+   "effect": 0,
+   "quirk": 170,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 26,
+   "hero_folder": 15
+  },
+  "통째 파일 겹침": [
+   "raid/camping/default.camping_skills.json",
+   "shared/quirk/quirk_library.json",
+   "shared/rules.json"
+  ],
+  "등급": "높음",
+  "예시 경로": [
+   "audio/narration.json",
+   "campaign/quest/number.quest.generation.json",
+   "campaign/quest/quest.plot_quests.json",
+   "campaign/quest/quest.types.json",
+   "campaign/town/buildings/abbey/abbey.building.json",
+   "campaign/town/buildings/tavern/tavern.building.json",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png"
+  ]
+ },
+ "BM01_LLE|BM06_Nightmare": {
+  "같은 경로 파일": 7,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 26,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "monsters/carrion_eater/carrion_eater_n/carrion_eater_n.art.darkest",
+   "monsters/carrion_eater/carrion_eater_n/carrion_eater_n.info.darkest",
+   "monsters/carrion_eater/carrion_eater_n/tint.png",
+   "monsters/carrion_eater_big/carrion_eater_big_n/carrion_eater_big_n.art.darkest",
+   "monsters/carrion_eater_big/carrion_eater_big_n/carrion_eater_big_n.info.darkest",
+   "monsters/carrion_eater_big/carrion_eater_big_n/tint.png"
+  ]
+ },
+ "BM01_LLE|BM07_Vermintide": {
+  "같은 경로 파일": 20,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 18
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town/quest_select/quest_select.layout.darkest",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "fx/torch/torch.sprite.atlas",
+   "fx/torch/torch.sprite.png"
+  ]
+ },
+ "BM01_LLE|OM_sfm_video": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/quest.plot_quests.json"
+  ]
+ },
+ "BM01_LLE|OM_lle_ui": {
+  "같은 경로 파일": 117,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 17
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/town/buildings/abbey/abbey.character_background.png",
+   "campaign/town/buildings/sanitarium/disease_highlight.png",
+   "campaign/town/buildings/sanitarium/disease_treatment_backdrop.png",
+   "campaign/town/buildings/sanitarium/diseaseheader.png",
+   "campaign/town/buildings/tavern/tavern.character_background.png",
+   "campaign/town/hero_slot/hero_slot.locked_for_hero.png",
+   "campaign/town/hero_slot/hero_slot.positive_frame.png",
+   "campaign/town/quest_select/dd_effect_workshop.png"
+  ]
+ },
+ "BM01_LLE|OM_ws_3397540211": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "dungeons/weald/weald.corridor_bg.png"
+  ]
+ },
+ "BM01_LLE|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [
+   "raid/camping/default.camping_skills.json"
+  ],
+  "등급": "높음",
+  "예시 경로": [
+   "raid/camping/default.camping_skills.json"
+  ]
+ },
+ "BM01_LLE|OM_dlc_fires_edge": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "localization/localization.bat"
+  ]
+ },
+ "BM01_LLE|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM01_LLE|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|BM03_KCC": {
+  "같은 경로 파일": 10,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/poptext_damage_reflect.png",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/poptext_shuffle_dot.png",
+   "overlays/poptext_shuffle_dot_resist.png"
+  ]
+ },
+ "BM02_Sunward|BM05_PBD": {
+  "같은 경로 파일": 26,
+  "같은 id": {
+   "buff": 1,
+   "effect": 1,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 5,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "colours/base.colours.darkest",
+   "monsters/collector/collector_a/collector_a.art.darkest",
+   "monsters/collector/collector_b/collector_b.art.darkest",
+   "monsters/collector/collector_c/collector_c.art.darkest"
+  ]
+ },
+ "BM02_Sunward|BM06_Nightmare": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json"
+  ]
+ },
+ "BM02_Sunward|BM07_Vermintide": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "overlays/tray_dot_shuffle.png"
+  ]
+ },
+ "BM02_Sunward|OM_sfm_video": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_lle_ui": {
+  "같은 경로 파일": 3,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/quest_select/quest_select.background.png",
+   "colours/base.colours.darkest",
+   "overlays/tray_health_damage_block.png"
+  ]
+ },
+ "BM02_Sunward|OM_ws_3397540211": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM02_Sunward|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|BM05_PBD": {
+  "같은 경로 파일": 7,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 1,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/provision.character_background.png",
+   "monsters/siren/siren_a/siren_a.art.darkest",
+   "monsters/siren/siren_b/siren_b.art.darkest",
+   "monsters/siren/siren_c/siren_c.art.darkest",
+   "overlays/poptext_health_damage_block.png",
+   "overlays/poptext_health_damage_block_onset.png",
+   "overlays/tray_health_damage_block.png"
+  ]
+ },
+ "BM03_KCC|BM06_Nightmare": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 1,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|BM07_Vermintide": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/inventory_grid_background_party.png",
+   "campaign/town/provision/inventory_grid_background_store.png",
+   "campaign/town/provision/provision.character_background.png",
+   "overlays/tray_dot_shuffle.png",
+   "scripts/layout/crimson_court.popup_text.layout.darkest",
+   "scripts/layout/crimson_court.quirk_transition.anim.darkest"
+  ]
+ },
+ "BM03_KCC|OM_sfm_video": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_lle_ui": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 3
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "overlays/tray_guard_break.png",
+   "overlays/tray_health_damage_block.png",
+   "overlays/tray_quirk.disease_vampire_blood_lust.png",
+   "overlays/tray_quirk.disease_vampire_crave.png",
+   "overlays/tray_quirk.disease_vampire_passive.png",
+   "overlays/tray_quirk.disease_vampire_wasting.png"
+  ]
+ },
+ "BM03_KCC|OM_ws_3397540211": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM03_KCC|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|BM06_Nightmare": {
+  "같은 경로 파일": 269,
+  "같은 id": {
+   "buff": 1221,
+   "effect": 6,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 80,
+   "monster_folder": 78,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "높음",
+  "예시 경로": [
+   "campaign/quest/number.quest.generation.json",
+   "campaign/quest/quest.generation.json",
+   "campaign/quest/quest.restriction.json",
+   "campaign/roster/roster.settings.json",
+   "dungeons/_shared/shared.json",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.atlas",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.png",
+   "fx/corrupting_strength2/corrupting_strength2.sprite.skel"
+  ]
+ },
+ "BM05_PBD|BM07_Vermintide": {
+  "같은 경로 파일": 11,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 2,
+   "monster_folder": 1,
+   "hero_folder": 15
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/provision/provision.character_background.png",
+   "campaign/town/quest_select/crimson_court.quest_select.layout.darkest",
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town/town_render_data.json",
+   "campaign/town_events/town_events.quest_type_event_guarantees.json",
+   "monsters/corpse_large/corpse_large_q/corpse_large_q.art.darkest",
+   "monsters/corpse_large/corpse_large_q/corpse_large_q.info.darkest",
+   "monsters/corpse_large/corpse_large_r/corpse_large_r.art.darkest"
+  ]
+ },
+ "BM05_PBD|OM_sfm_video": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/quest/quest.plot_quests.json"
+  ]
+ },
+ "BM05_PBD|OM_lle_ui": {
+  "같은 경로 파일": 35,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 15
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "campaign/town/quest_select/quest_select.background.png",
+   "campaign/town/quest_select/quest_select_activate_6.png",
+   "campaign/town/quest_select/quest_select_cleanse_1.png",
+   "campaign/town/quest_select/quest_select_cleanse_3.png",
+   "campaign/town/quest_select/quest_select_cleanse_5.png",
+   "campaign/town/quest_select/quest_select_cleanse_6.png",
+   "campaign/town/quest_select/quest_select_explore_1.png",
+   "campaign/town/quest_select/quest_select_explore_3.png"
+  ]
+ },
+ "BM05_PBD|OM_ws_3397540211": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "dungeons/weald/weald.corridor_wall.11.png"
+  ]
+ },
+ "BM05_PBD|OM_ws_3642705386": {
+  "같은 경로 파일": 27,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "monsters/brigand_blood/brigand_blood_a/brigand_blood_a.art.darkest",
+   "monsters/brigand_blood/brigand_blood_a/brigand_blood_a.info.darkest",
+   "monsters/brigand_blood/brigand_blood_a/tint.png",
+   "monsters/brigand_blood/brigand_blood_b/brigand_blood_b.art.darkest",
+   "monsters/brigand_blood/brigand_blood_b/brigand_blood_b.info.darkest",
+   "monsters/brigand_blood/brigand_blood_b/tint.png",
+   "monsters/brigand_blood/brigand_blood_c/brigand_blood_c.art.darkest",
+   "monsters/brigand_blood/brigand_blood_c/brigand_blood_c.info.darkest"
+  ]
+ },
+ "BM05_PBD|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 9,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 3,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [
+   "raid/camping/default.camping_skills.json"
+  ],
+  "등급": "높음",
+  "예시 경로": [
+   "campaign/town/buildings/stage_coach/stage_coach.building.json",
+   "modes/radiant/campaign/town/buildings/stage_coach/stage_coach.building.json",
+   "raid/camping/default.camping_skills.json"
+  ]
+ },
+ "BM05_PBD|OM_dlc_fires_edge": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "scripts/starting_roster.darkest"
+  ]
+ },
+ "BM05_PBD|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM05_PBD|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|BM07_Vermintide": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_sfm_video": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_lle_ui": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "dungeons/town/colour_grade.png",
+   "dungeons/town/colour_grade_0.png",
+   "dungeons/town/colour_grade_1.png",
+   "dungeons/town/colour_grade_2.png",
+   "dungeons/town/colour_grade_3.png",
+   "dungeons/town/colour_grade_4.png"
+  ]
+ },
+ "BM06_Nightmare|OM_ws_3397540211": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 8,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM06_Nightmare|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_sfm_video": {
+  "같은 경로 파일": 1,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/buildings/statue/statue_media_info.json"
+  ]
+ },
+ "BM07_Vermintide|OM_lle_ui": {
+  "같은 경로 파일": 14,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 16
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "campaign/town/quest_select/dd_effect_warrens.png",
+   "campaign/town/quest_select/quest_select.background.png",
+   "fx/torch/torch.sprite.atlas",
+   "fx/torch/torch.sprite.png",
+   "fx/torch/torch.sprite.skel",
+   "fx/torch_flame/torch_flame.sprite.atlas",
+   "fx/torch_flame/torch_flame.sprite.png",
+   "fx/torch_flame/torch_flame.sprite.skel"
+  ]
+ },
+ "BM07_Vermintide|OM_ws_3397540211": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "BM07_Vermintide|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_lle_ui": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_ws_3397540211": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_sfm_video|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_ws_3397540211": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "dungeons/weald/colour_grade.png",
+   "dungeons/weald/colour_grade_0.png",
+   "dungeons/weald/colour_grade_1.png",
+   "dungeons/weald/colour_grade_2.png",
+   "dungeons/weald/colour_grade_3.png",
+   "dungeons/weald/colour_grade_4.png"
+  ]
+ },
+ "OM_lle_ui|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_lle_ui|OM_br_visual_intensity": {
+  "같은 경로 파일": 27,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "중간",
+  "예시 경로": [
+   "colours/town_screen_colour_evening.png",
+   "colours/town_screen_colour_morning.png",
+   "colours/town_screen_colour_night.png",
+   "dungeons/cove/colour_grade.png",
+   "dungeons/cove/colour_grade_0.png",
+   "dungeons/cove/colour_grade_1.png",
+   "dungeons/cove/colour_grade_2.png",
+   "dungeons/cove/colour_grade_3.png"
+  ]
+ },
+ "OM_ws_3397540211|OM_ws_3642705386": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_ws_3855418753": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3397540211|OM_br_visual_intensity": {
+  "같은 경로 파일": 6,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "dungeons/weald/colour_grade.png",
+   "dungeons/weald/colour_grade_0.png",
+   "dungeons/weald/colour_grade_1.png",
+   "dungeons/weald/colour_grade_2.png",
+   "dungeons/weald/colour_grade_3.png",
+   "dungeons/weald/colour_grade_4.png"
+  ]
+ },
+ "OM_ws_3642705386|OM_ws_3855418753": {
+  "같은 경로 파일": 9,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 3,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "낮음",
+  "예시 경로": [
+   "monsters/brigand_blood/anim/brigand_blood.sprite.combat.atlas",
+   "monsters/brigand_blood/anim/brigand_blood.sprite.combat.png",
+   "monsters/brigand_blood/anim/brigand_blood.sprite.combat.skel",
+   "monsters/brigand_cutthroat/anim/brigand_cutthroat.sprite.combat.atlas",
+   "monsters/brigand_cutthroat/anim/brigand_cutthroat.sprite.combat.png",
+   "monsters/brigand_cutthroat/anim/brigand_cutthroat.sprite.combat.skel",
+   "monsters/brigand_fusilier/anim/brigand_fusilier.sprite.combat.atlas",
+   "monsters/brigand_fusilier/anim/brigand_fusilier.sprite.combat.png"
+  ]
+ },
+ "OM_ws_3642705386|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3642705386|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_dd_mod_lib": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_ws_3855418753|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_hero_skin_viewer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dd_mod_lib|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_dlc_seidoreiseijyo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_hero_skin_viewer|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_dlc_fires_edge": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_seidoreiseijyo|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_fasterscouting": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_dlc_fires_edge|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_fasterwalking": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterscouting|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterwalking|OM_br_hexer": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterwalking|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterwalking|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterwalking|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_fasterwalking|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_hexer|OM_br_philo": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_hexer|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_hexer|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_hexer|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_philo|OM_br_thrall": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_philo|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_philo|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_thrall|OM_br_veiled": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_thrall|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ },
+ "OM_br_veiled|OM_br_visual_intensity": {
+  "같은 경로 파일": 0,
+  "같은 id": {
+   "buff": 0,
+   "effect": 0,
+   "quirk": 0,
+   "trait": 0,
+   "trinket": 0,
+   "monster_folder": 0,
+   "hero_folder": 0
+  },
+  "통째 파일 겹침": [],
+  "등급": "없음",
+  "예시 경로": []
+ }
+}

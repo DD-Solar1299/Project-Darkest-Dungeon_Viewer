@@ -1,0 +1,791 @@
+{
+  "summary": {
+    "criteria": 38,
+    "score": {
+      "BM01": 19,
+      "BM02": 26,
+      "BM03": 30,
+      "BM05": 36,
+      "BM06": 31,
+      "BM07": 35,
+      "BM04": 38
+    },
+    "standard_criteria": 33,
+    "BM04_standard_gaps": [],
+    "BM04_optional_missing": []
+  },
+  "rows": [
+    {
+      "id": "Q01",
+      "criterion": "소스 manifest·레지스트리",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "01_Source_Manifest.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q02",
+      "criterion": "전수 인벤토리(SHA·파싱상태)",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "03_File_Inventory.csv"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q03",
+      "criterion": "폴더 구조",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "02_Folder_Structure.md",
+        "folder_index.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q04",
+      "criterion": "물리 파일 diff·기준선 변화",
+      "comparators_passing": 2,
+      "level": "optional",
+      "BM01": false,
+      "BM02": false,
+      "BM03": true,
+      "BM05": false,
+      "BM06": true,
+      "BM07": false,
+      "BM04": true,
+      "BM04_hits": [
+        "04_File_Diff.csv",
+        "base_snapshot_changes.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q05",
+      "criterion": "레코드 인덱스·diff",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "05_Record_Diff.jsonl",
+        "record_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q06",
+      "criterion": "콘텐츠 분석 문서",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "06_Content_Analysis.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q07",
+      "criterion": "모딩 기법 사례",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "07_Modding_Techniques.md",
+        "modding_techniques.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q08",
+      "criterion": "이전 BM 대비 기법 비교",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "16_BM01_BM02_BM03_BM05_BM06_BM07_Technique_Comparison.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q09",
+      "criterion": "관계 그래프+역방향",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "08_Data_Relations.jsonl",
+        "reverse_relations.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q10",
+      "criterion": "typed 관계층·미해결",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "typed_data_relations.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q11",
+      "criterion": "리소스 메타데이터(PNG/atlas)",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "resource_metadata.jsonl",
+        "09_Resource_Analysis.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q12",
+      "criterion": "Spine 본문·바인딩",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "spine_file_analysis.jsonl",
+        "spine_resource_bindings.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q13",
+      "criterion": "오디오 bank·선언 해석",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": false,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "audio_bank_analysis.jsonl",
+        "audio_declarations.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q14",
+      "criterion": "XML 현지화·이슈",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "localization_index.jsonl",
+        "localization_issues.jsonl",
+        "10_Localization_Analysis.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q15",
+      "criterion": "LOC2 바이너리 교차검증",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "binary_localization_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q16",
+      "criterion": "지역·캠페인·경제",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "11_Region_Campaign_Analysis.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q17",
+      "criterion": "요구사항 검토",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "12_Requirements_Review.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q18",
+      "criterion": "기술 검증 상태 분리",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "13_Technical_Verification.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q19",
+      "criterion": "미확인·한계",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "14_Unknown_And_Limitations.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q20",
+      "criterion": "커버리지 JSON",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "15_Analysis_Coverage.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q21",
+      "criterion": "파싱 실패·malformed 진단",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "17_Parse_Failure_Investigation.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q22",
+      "criterion": "몬스터·AI·조우 인덱스",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "encounter_mash_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q23",
+      "criterion": "영웅 정의·스킬 인덱스",
+      "comparators_passing": 1,
+      "level": "optional",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": false,
+      "BM07": false,
+      "BM04": true,
+      "BM04_hits": [
+        "hero_definition_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q24",
+      "criterion": "기벽·질병 상태 전이",
+      "comparators_passing": 3,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": true,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "disease_state_edges.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q25",
+      "criterion": "아이템·장신구·Buff·loot",
+      "comparators_passing": 3,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "buff_rule_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q26",
+      "criterion": "필드 단위 전후 값",
+      "comparators_passing": 3,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "field_change_values.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q27",
+      "criterion": "JSON 중복키·스칼라 인덱스",
+      "comparators_passing": 2,
+      "level": "optional",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": true,
+      "BM07": false,
+      "BM04": true,
+      "BM04_hits": [
+        "json_duplicate_keys.jsonl",
+        "json_scalar_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q28",
+      "criterion": "속성 카탈로그·미인식 구문",
+      "comparators_passing": 3,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": false,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "attribute_catalog.jsonl",
+        "unknown_syntax.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q29",
+      "criterion": "중복 정의",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "duplicate_definitions.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q30",
+      "criterion": "원본 스냅샷 재검증·drift",
+      "comparators_passing": 3,
+      "level": "standard",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "22_Source_Boundary_And_Drift.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q31",
+      "criterion": "버전 네임스페이스",
+      "comparators_passing": 2,
+      "level": "optional",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "version_namespace_evidence.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q32",
+      "criterion": "충돌·호환 후보",
+      "comparators_passing": 2,
+      "level": "optional",
+      "BM01": false,
+      "BM02": false,
+      "BM03": false,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "19_Embedded_Mod_Override_Candidates.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q33",
+      "criterion": "등록(modfiles/package) 검증",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "embedded_mod_index.jsonl"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q34",
+      "criterion": "최종 검증·산출물 해시·체크포인트",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "final_validation.json",
+        "deliverable_hashes.json",
+        "analysis_checkpoint.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q35",
+      "criterion": "도구 재사용 provenance",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": false,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "tool_reuse_manifest.json"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q36",
+      "criterion": "인계 패키지",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": true,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "BM04_Analysis_Handoff.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q37",
+      "criterion": "도메인 심화 문서(17+ md ≥2)",
+      "comparators_passing": 4,
+      "level": "standard",
+      "BM01": true,
+      "BM02": false,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "17_Parse_Failure_Investigation.md",
+        "18_Hero_Class_And_Embedded_Mod_Analysis.md",
+        "20_Monster_Combat_AI_Analysis.md",
+        "21_Disease_Quirk_Contagion_Analysis.md",
+        "22_Source_Boundary_And_Drift.md",
+        "23_Quality_Comparison.md",
+        "24_Hero_Rebalance_Field_Changes.md",
+        "25_Cross_Overhaul_Overlap.md",
+        "26_BR_Data_Detail_Tables.md"
+      ],
+      "gap": false
+    },
+    {
+      "id": "Q38",
+      "criterion": "이전 BM 증거 통합",
+      "comparators_passing": 5,
+      "level": "standard",
+      "BM01": false,
+      "BM02": true,
+      "BM03": true,
+      "BM05": true,
+      "BM06": true,
+      "BM07": true,
+      "BM04": true,
+      "BM04_hits": [
+        "comparison_provenance.json"
+      ],
+      "gap": false
+    }
+  ],
+  "depth": {
+    "BM02": {
+      "main_source": "sunward",
+      "files": 1165,
+      "records": 5720,
+      "parse_success_pct": 97.5,
+      "failed": 2,
+      "relations": 31659,
+      "relation_referenced_pct": 47.6,
+      "typed_edges": 0,
+      "typed_resolved_pct": null,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 18,
+      "technique_comparison_rows": 18,
+      "domain_index_files": 6,
+      "md_docs": 12,
+      "md_chars": 30578
+    },
+    "BM03": {
+      "main_source": "kcc",
+      "files": 975,
+      "records": 14253,
+      "parse_success_pct": 97.2,
+      "failed": 2,
+      "relations": 65620,
+      "relation_referenced_pct": 65.5,
+      "typed_edges": 0,
+      "typed_resolved_pct": null,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 20,
+      "technique_comparison_rows": 40,
+      "domain_index_files": 14,
+      "md_docs": 13,
+      "md_chars": 61505
+    },
+    "BM05": {
+      "main_source": "pbd",
+      "files": 5701,
+      "records": 160632,
+      "parse_success_pct": 98.3,
+      "failed": 0,
+      "relations": 222330,
+      "relation_referenced_pct": 52.8,
+      "typed_edges": 0,
+      "typed_resolved_pct": null,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 20,
+      "technique_comparison_rows": 60,
+      "domain_index_files": 24,
+      "md_docs": 13,
+      "md_chars": 45200
+    },
+    "BM06": {
+      "main_source": "nightmare",
+      "files": 612,
+      "records": 10223,
+      "parse_success_pct": 96.1,
+      "failed": 0,
+      "relations": 33923,
+      "relation_referenced_pct": 51.1,
+      "typed_edges": 6395,
+      "typed_resolved_pct": 99.9,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 12,
+      "technique_comparison_rows": 48,
+      "domain_index_files": 6,
+      "md_docs": 19,
+      "md_chars": 55300
+    },
+    "BM07": {
+      "main_source": "vermin",
+      "files": 1824,
+      "records": 23903,
+      "parse_success_pct": 98.2,
+      "failed": 0,
+      "relations": 57556,
+      "relation_referenced_pct": 54.8,
+      "typed_edges": 9412,
+      "typed_resolved_pct": 99.4,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 14,
+      "technique_comparison_rows": 70,
+      "domain_index_files": 6,
+      "md_docs": 25,
+      "md_chars": 68721
+    },
+    "BM04": {
+      "main_source": "br",
+      "files": 15098,
+      "records": 91288,
+      "parse_success_pct": 96.7,
+      "failed": 1,
+      "relations": 527713,
+      "relation_referenced_pct": 69.1,
+      "typed_edges": 106064,
+      "typed_resolved_pct": 96.5,
+      "spine_attachment_match_pct": 100.0,
+      "technique_cases": 20,
+      "technique_comparison_rows": 120,
+      "domain_index_files": 19,
+      "md_docs": 21,
+      "md_chars": 56699
+    }
+  }
+}

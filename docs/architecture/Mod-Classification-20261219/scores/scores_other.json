@@ -1,0 +1,510 @@
+{
+ "OM_br_fasterscouting": {
+  "type": "지도·편의·UI",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_fasterwalking": {
+  "type": "지도·편의·UI",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_hexer": {
+  "type": "영웅 추가",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_philo": {
+  "type": "영웅 추가",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_thrall": {
+  "type": "영웅 추가",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_veiled": {
+  "type": "영웅 추가",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_br_visual_intensity": {
+  "type": "외형·리소스",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_dd_mod_lib": {
+  "type": "기능 라이브러리/DLL",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_dlc_fires_edge": {
+  "type": "공식 DLC(참고)",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_dlc_seidoreiseijyo": {
+  "type": "영웅 추가",
+  "sections": [
+   {
+    "section": "영웅",
+    "headers": [
+     "1. 영웅"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "전투",
+    "headers": [
+     "4. 전투 체계"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   },
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 12,
+  "max": 12,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_hero_skin_viewer": {
+  "type": "지도·편의·UI",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_lle_ui": {
+  "type": "지도·편의·UI",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_sfm_video": {
+  "type": "외형·리소스",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_ws_3397540211": {
+  "type": "외형·리소스",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_ws_3642705386": {
+  "type": "외형·리소스",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ },
+ "OM_ws_3855418753": {
+  "type": "외형·리소스",
+  "sections": [
+   {
+    "section": "리소스",
+    "headers": [
+     "7. 리소스"
+    ],
+    "질문응답": 1,
+    "수치완비": 1,
+    "DD1대비": 1,
+    "근거표시": 1,
+    "missing": [],
+    "points": 4,
+    "recount_mismatch": []
+   }
+  ],
+  "points": 4,
+  "max": 4,
+  "pct": 100.0,
+  "passed": true
+ }
+}

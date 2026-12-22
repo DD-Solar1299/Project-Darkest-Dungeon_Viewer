@@ -1,0 +1,130 @@
+{
+ "DD1_inventory": "<path>/BM04_BR_inventory_20261219/inventory_DD1.csv",
+ "profiles": "<path>/out/overhaul_profiles.json",
+ "deltas": "<path>/out/overhaul_deltas_vs_DD1.json",
+ "id_redefine": "<path>/out/id_redefine_counts.json",
+ "mods": {
+  "BM01_LLE": {
+   "title": "Lustiest Lair Expanded v1.8.7",
+   "origin": "로컬(mods)",
+   "inventory": "<path>/새 폴더/03_File_Inventory.csv",
+   "source": "lle",
+   "text": [
+    "<path>/**/*"
+   ],
+   "profile_key": "BM01_LLE",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<path>/lle"
+    ]
+   }
+  },
+  "BM02_Sunward": {
+   "title": "Sunward Isles",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<path>/BM02_Sunward_Isles_20261208/03_File_Inventory.csv",
+   "source": "sunward",
+   "text": [
+    "<path>/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "<path>/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   ],
+   "profile_key": "BM02_Sunward",
+   "loader": {
+    "type": "decl",
+    "dsl": "<path>/BM02_Sunward_Isles_20261208/sunward_dsl_declarations.jsonl",
+    "json": "<path>/BM02_Sunward_Isles_20261208/sunward_json_objects.jsonl"
+   }
+  },
+  "BM03_KCC": {
+   "title": "Koala's Crusader Collection(KCC)",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<path>/BM03_KCC_20261208/03_File_Inventory.csv",
+   "source": "kcc",
+   "text": [
+    "<path>/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "<path>/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   ],
+   "profile_key": "BM03_KCC",
+   "loader": {
+    "type": "decl",
+    "dsl": "<path>/BM03_KCC_20261208/kcc_dsl_declarations.jsonl",
+    "json": "<path>/BM03_KCC_20261208/kcc_json_objects.jsonl"
+   }
+  },
+  "BM04_BR": {
+   "title": "Black Reliquary",
+   "origin": "독립 실행형",
+   "inventory": "<path>/BM04_BR_inventory_20261219/inventory_BR.csv",
+   "source": null,
+   "text": [
+    "<path>/**/*"
+   ],
+   "profile_key": "BM04_BR",
+   "loader": {
+    "type": "raw",
+    "roots": [
+     "<path>/BR"
+    ],
+    "skip": [
+     "_windows",
+     "_windowsnosteam"
+    ]
+   },
+   "standalone": true,
+   "skip": [
+    "_windows",
+    "_windowsnosteam"
+   ]
+  },
+  "BM05_PBD": {
+   "title": "Pitch Black Dungeon",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<path>/BM05_Pitch_Black_Dungeon_20261209/03_File_Inventory.csv",
+   "source": "pbd",
+   "text": [
+    "<path>/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "<path>/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   ],
+   "profile_key": "BM05_PBD",
+   "loader": {
+    "type": "decl",
+    "dsl": "<path>/BM05_Pitch_Black_Dungeon_20261209/pbd_dsl_declarations.jsonl",
+    "json": "<path>/BM05_Pitch_Black_Dungeon_20261209/pbd_json_objects.jsonl"
+   }
+  },
+  "BM06_Nightmare": {
+   "title": "The Nightmare",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<path>/BM06_The_Nightmare_20261209/03_File_Inventory.csv",
+   "source": "nightmare",
+   "text": [
+    "<path>/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "<path>/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   ],
+   "profile_key": "BM06_Nightmare",
+   "loader": {
+    "type": "decl",
+    "dsl": "<path>/BM06_The_Nightmare_20261209/nightmare_dsl_declarations.jsonl",
+    "json": "<path>/BM06_The_Nightmare_20261209/nightmare_json_objects.jsonl"
+   }
+  },
+  "BM07_Vermintide": {
+   "title": "Vermintide",
+   "origin": "Workshop(분석 당시)",
+   "inventory": "<path>/BM07_Vermintide_20261209/03_File_Inventory.csv",
+   "source": "vermin",
+   "text": [
+    "<path>/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "<path>/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   ],
+   "profile_key": "BM07_Vermintide",
+   "loader": {
+    "type": "decl",
+    "dsl": "<path>/BM07_Vermintide_20261209/vermin_dsl_declarations.jsonl",
+    "json": "<path>/BM07_Vermintide_20261209/vermin_json_objects.jsonl"
+   }
+  }
+ },
+ "DD1_text_root": "<path>/DD1"
+}

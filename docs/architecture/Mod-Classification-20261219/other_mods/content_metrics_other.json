@@ -1,0 +1,2908 @@
+{
+ "DD1": {
+  "heroes": {
+   "musketeer": {
+    "skills": [
+     "aimed_shot",
+     "buckshot",
+     "call_the_shot",
+     "patch_up",
+     "sidearm",
+     "skeet_shot",
+     "smokescreen"
+    ],
+    "modes": []
+   },
+   "shieldbreaker": {
+    "skills": [
+     "adders_kiss",
+     "break_guard",
+     "expose",
+     "pierce",
+     "serpents_sway",
+     "single_out",
+     "spearing"
+    ],
+    "modes": []
+   },
+   "flagellant": {
+    "skills": [
+     "endure",
+     "exsanguinate",
+     "punish",
+     "rain_of_sorrows",
+     "reclaim",
+     "redeem",
+     "suffer"
+    ],
+    "modes": []
+   },
+   "antiquarian": {
+    "skills": [
+     "cower",
+     "festering_vapours",
+     "flashpowder",
+     "fortifying_vapours",
+     "invigorating_vapours",
+     "kris_stab",
+     "protect_me"
+    ],
+    "modes": []
+   },
+   "occultist": {
+    "skills": [
+     "abyssal_artillery",
+     "bloodlet",
+     "daemons_pull",
+     "disruptive_curse",
+     "hands_from_abyss",
+     "weakening_curse",
+     "wyrd_reconstruction"
+    ],
+    "modes": []
+   },
+   "plague_doctor": {
+    "skills": [
+     "battlefield_medicine",
+     "blinding_gas",
+     "disorienting_blast",
+     "emboldening_vapours",
+     "incision",
+     "noxious_blast",
+     "plague_grenade"
+    ],
+    "modes": []
+   },
+   "leper": {
+    "skills": [
+     "chop",
+     "focus",
+     "hew",
+     "intimidate",
+     "revenge",
+     "solemnity",
+     "withstand"
+    ],
+    "modes": []
+   },
+   "abomination": {
+    "skills": [
+     "absolution",
+     "manacles",
+     "rage",
+     "rake",
+     "slam",
+     "transform",
+     "vomit"
+    ],
+    "modes": [
+     "beast",
+     "human"
+    ]
+   },
+   "bounty_hunter": {
+    "skills": [
+     "collect_bounty",
+     "come_hither",
+     "finish_him",
+     "flashbang",
+     "hook_and_slice",
+     "target_tag",
+     "uppercut"
+    ],
+    "modes": []
+   },
+   "highwayman": {
+    "skills": [
+     "duelist_advance",
+     "grape_shot_blast",
+     "opened_vein",
+     "pistol_shot",
+     "point_blank_shot",
+     "take_aim",
+     "wicked_slice"
+    ],
+    "modes": []
+   },
+   "grave_robber": {
+    "skills": [
+     "flashing_daggers",
+     "lunge",
+     "pick",
+     "poison_dart",
+     "shadow_fade",
+     "thrown_dagger",
+     "toxin_trickery"
+    ],
+    "modes": []
+   },
+   "houndmaster": {
+    "skills": [
+     "blackjack",
+     "guard_dog",
+     "hounds_harry",
+     "hounds_rush",
+     "howl",
+     "lick_wounds",
+     "whistle"
+    ],
+    "modes": []
+   },
+   "jester": {
+    "skills": [
+     "battle_ballad",
+     "dirk_stab",
+     "harvest",
+     "heroic_end",
+     "inspiring_tune",
+     "slice_off",
+     "solo"
+    ],
+    "modes": []
+   },
+   "crusader": {
+    "skills": [
+     "battle_heal",
+     "bulwark_of_faith",
+     "holy_lance",
+     "inspiring_cry",
+     "smite",
+     "stunning_blow",
+     "zealous_accusation"
+    ],
+    "modes": []
+   },
+   "arbalest": {
+    "skills": [
+     "battlefield_bandage",
+     "blindfire",
+     "bola",
+     "flare",
+     "sniper_mark",
+     "sniper_shot",
+     "suppressing_fire"
+    ],
+    "modes": []
+   },
+   "vestal": {
+    "skills": [
+     "dazzling_light",
+     "divine_grace",
+     "gods_comfort",
+     "gods_hand",
+     "gods_illumination",
+     "judgement",
+     "mace_bash"
+    ],
+    "modes": []
+   },
+   "man_at_arms": {
+    "skills": [
+     "bellow",
+     "bolster",
+     "command",
+     "crush",
+     "defender",
+     "rampart",
+     "retribution"
+    ],
+    "modes": []
+   },
+   "hellion": {
+    "skills": [
+     "adrenaline_rush",
+     "barbaric_yawp",
+     "bleed_out",
+     "breakthru",
+     "if_it_bleeds",
+     "iron_swan",
+     "wicked_hack"
+    ],
+    "modes": []
+   }
+  },
+  "monster_families": {
+   "fishman_shaman": [
+    "fishman_shaman_A",
+    "fishman_shaman_B",
+    "fishman_shaman_C"
+   ],
+   "templar_ranged_mb": [
+    "templar_ranged_mb_D"
+   ],
+   "brigand_fuseman": [
+    "brigand_fuseman_A",
+    "brigand_fuseman_B",
+    "brigand_fuseman_C"
+   ],
+   "siren": [
+    "siren_A",
+    "siren_B",
+    "siren_C"
+   ],
+   "crone": [
+    "crone_A",
+    "crone_B",
+    "crone_C"
+   ],
+   "cultist_harpy": [
+    "cultist_harpy_D"
+   ],
+   "spider_webber": [
+    "spider_webber_A",
+    "spider_webber_B",
+    "spider_webber_C"
+   ],
+   "formless_ranged": [
+    "formless_ranged_A",
+    "formless_ranged_B",
+    "formless_ranged_C"
+   ],
+   "carrion_eater_big": [
+    "carrion_eater_big_A",
+    "carrion_eater_big_B",
+    "carrion_eater_big_C"
+   ],
+   "fishman_crabby": [
+    "fishman_crabby_A",
+    "fishman_crabby_B",
+    "fishman_crabby_C"
+   ],
+   "brigand_hunter": [
+    "brigand_hunter_D"
+   ],
+   "shambler": [
+    "shambler_A",
+    "shambler_B",
+    "shambler_C",
+    "shambler_E"
+   ],
+   "formless_weak": [
+    "formless_weak_A",
+    "formless_weak_B",
+    "formless_weak_C"
+   ],
+   "swine_prince": [
+    "swine_prince_A",
+    "swine_prince_B",
+    "swine_prince_C"
+   ],
+   "collector": [
+    "collector_A",
+    "collector_B",
+    "collector_C"
+   ],
+   "cultist_shrouded": [
+    "cultist_shrouded_D"
+   ],
+   "cell_battle": [
+    "cell_battle_D"
+   ],
+   "shuffler": [
+    "shuffler_D"
+   ],
+   "brigand_raider": [
+    "brigand_raider_D"
+   ],
+   "carrion_eater": [
+    "carrion_eater_A",
+    "carrion_eater_B",
+    "carrion_eater_C"
+   ],
+   "virago_shroom": [
+    "virago_shroom_A",
+    "virago_shroom_B",
+    "virago_shroom_C"
+   ],
+   "skeleton_common": [
+    "skeleton_common_A",
+    "skeleton_common_B",
+    "skeleton_common_C"
+   ],
+   "cultist_witch": [
+    "cultist_witch_A",
+    "cultist_witch_B",
+    "cultist_witch_C"
+   ],
+   "drowned_captain": [
+    "drowned_captain_A",
+    "drowned_captain_B",
+    "drowned_captain_C"
+   ],
+   "skeleton_captain": [
+    "skeleton_captain_A",
+    "skeleton_captain_B",
+    "skeleton_captain_C"
+   ],
+   "bloated_corpse": [
+    "bloated_corpse_A",
+    "bloated_corpse_B",
+    "bloated_corpse_C"
+   ],
+   "drowned_anchored": [
+    "drowned_anchored_A",
+    "drowned_anchored_B",
+    "drowned_anchored_C"
+   ],
+   "hag": [
+    "hag_A",
+    "hag_B",
+    "hag_C"
+   ],
+   "swinetaur": [
+    "swinetaur_A",
+    "swinetaur_B",
+    "swinetaur_C"
+   ],
+   "ectoplasm_large": [
+    "ectoplasm_large_A",
+    "ectoplasm_large_B",
+    "ectoplasm_large_C"
+   ],
+   "errant_flesh_bat": [
+    "errant_flesh_bat_D"
+   ],
+   "swine_piglet": [
+    "swine_piglet_A",
+    "swine_piglet_B",
+    "swine_piglet_C"
+   ],
+   "cultist_warlord": [
+    "cultist_warlord_D"
+   ],
+   "cyst": [
+    "cyst_D"
+   ],
+   "totem_guard": [
+    "totem_guard_D"
+   ],
+   "maggot": [
+    "maggot_A",
+    "maggot_B",
+    "maggot_C"
+   ],
+   "pew_small": [
+    "pew_small_A",
+    "pew_small_B",
+    "pew_small_C"
+   ],
+   "swine_reaver": [
+    "swine_reaver_A",
+    "swine_reaver_B",
+    "swine_reaver_C"
+   ],
+   "octotank": [
+    "octotank_A",
+    "octotank_B",
+    "octotank_C"
+   ],
+   "swine_slasher": [
+    "swine_slasher_A",
+    "swine_slasher_B",
+    "swine_slasher_C"
+   ],
+   "rabid_dog": [
+    "rabid_dog_A",
+    "rabid_dog_B",
+    "rabid_dog_C"
+   ],
+   "jellyfish": [
+    "jellyfish_A",
+    "jellyfish_B",
+    "jellyfish_C"
+   ],
+   "fishman_harpoon": [
+    "fishman_harpoon_A",
+    "fishman_harpoon_B",
+    "fishman_harpoon_C"
+   ],
+   "brigand_barrel": [
+    "brigand_barrel_D"
+   ],
+   "formless_melee": [
+    "formless_melee_A",
+    "formless_melee_B",
+    "formless_melee_C"
+   ],
+   "steward": [
+    "steward_A",
+    "steward_B",
+    "steward_C"
+   ],
+   "collector_battle": [
+    "collector_battle_A",
+    "collector_battle_B",
+    "collector_battle_C"
+   ],
+   "ancestor_big": [
+    "ancestor_big_D"
+   ],
+   "cauldron_full": [
+    "cauldron_full_A",
+    "cauldron_full_B",
+    "cauldron_full_C"
+   ],
+   "virago_hateful": [
+    "virago_hateful_A",
+    "virago_hateful_B",
+    "virago_hateful_C"
+   ],
+   "statue_hand": [
+    "statue_hand_A",
+    "statue_hand_B",
+    "statue_hand_C"
+   ],
+   "brigand_fusilier": [
+    "brigand_fusilier_A",
+    "brigand_fusilier_B",
+    "brigand_fusilier_C"
+   ],
+   "cultist_orgiastic": [
+    "cultist_orgiastic_D"
+   ],
+   "ancestor_perfect": [
+    "ancestor_perfect_D"
+   ],
+   "ghoul": [
+    "ghoul_A",
+    "ghoul_B",
+    "ghoul_C"
+   ],
+   "brigand_cutthroat": [
+    "brigand_cutthroat_A",
+    "brigand_cutthroat_B",
+    "brigand_cutthroat_C"
+   ],
+   "swine_wretch": [
+    "swine_wretch_A",
+    "swine_wretch_B",
+    "swine_wretch_C"
+   ],
+   "cauldron_empty": [
+    "cauldron_empty_A",
+    "cauldron_empty_B",
+    "cauldron_empty_C"
+   ],
+   "skeleton_spear": [
+    "skeleton_spear_A",
+    "skeleton_spear_B",
+    "skeleton_spear_C"
+   ],
+   "skeleton_bearer": [
+    "skeleton_bearer_A",
+    "skeleton_bearer_B",
+    "skeleton_bearer_C"
+   ],
+   "shambler_tentacle": [
+    "shambler_tentacle_A",
+    "shambler_tentacle_B",
+    "shambler_tentacle_C",
+    "shambler_tentacle_E"
+   ],
+   "tick_zombie": [
+    "tick_zombie_A",
+    "tick_zombie_B",
+    "tick_zombie_C"
+   ],
+   "ancestor_nebula": [
+    "ancestor_nebula_D"
+   ],
+   "ectoplasm": [
+    "ectoplasm_A",
+    "ectoplasm_B",
+    "ectoplasm_C"
+   ],
+   "brigand_blood": [
+    "brigand_blood_A",
+    "brigand_blood_B",
+    "brigand_blood_C"
+   ],
+   "cultist_brawler": [
+    "cultist_brawler_A",
+    "cultist_brawler_B",
+    "cultist_brawler_C"
+   ],
+   "skeleton_defender": [
+    "skeleton_defender_A",
+    "skeleton_defender_B",
+    "skeleton_defender_C"
+   ],
+   "skeleton_militia": [
+    "skeleton_militia_A",
+    "skeleton_militia_B",
+    "skeleton_militia_C"
+   ],
+   "skeleton_arbalist": [
+    "skeleton_arbalist_A",
+    "skeleton_arbalist_B",
+    "skeleton_arbalist_C"
+   ],
+   "ancestor_pod": [
+    "ancestor_pod_D"
+   ],
+   "statue_shield": [
+    "statue_shield_A",
+    "statue_shield_B",
+    "statue_shield_C"
+   ],
+   "pew_medium": [
+    "pew_medium_A",
+    "pew_medium_B",
+    "pew_medium_C"
+   ],
+   "skeleton_courtier": [
+    "skeleton_courtier_A",
+    "skeleton_courtier_B",
+    "skeleton_courtier_C"
+   ],
+   "madman": [
+    "madman_A",
+    "madman_B",
+    "madman_C"
+   ],
+   "swine_skiver": [
+    "swine_skiver_A",
+    "swine_skiver_B",
+    "swine_skiver_C"
+   ],
+   "collector_protect": [
+    "collector_protect_A",
+    "collector_protect_B",
+    "collector_protect_C"
+   ],
+   "fungal_bloat": [
+    "fungal_bloat_A",
+    "fungal_bloat_B",
+    "fungal_bloat_C"
+   ],
+   "pew_large": [
+    "pew_large_A",
+    "pew_large_B",
+    "pew_large_C"
+   ],
+   "drowned_pirate": [
+    "drowned_pirate_A",
+    "drowned_pirate_B",
+    "drowned_pirate_C"
+   ],
+   "ancestor_small": [
+    "ancestor_small_D"
+   ],
+   "collector_shaman": [
+    "collector_shaman_A",
+    "collector_shaman_B",
+    "collector_shaman_C"
+   ],
+   "templar_melee": [
+    "templar_melee_D"
+   ],
+   "corpse": [
+    "corpse_A",
+    "corpse_B",
+    "corpse_C",
+    "corpse_D"
+   ],
+   "crow": [
+    "crow_A",
+    "crow_B",
+    "crow_C",
+    "crow_D"
+   ],
+   "fungal_artillery": [
+    "fungal_artillery_A",
+    "fungal_artillery_B",
+    "fungal_artillery_C"
+   ],
+   "brigand_cannon": [
+    "brigand_cannon_A",
+    "brigand_cannon_B",
+    "brigand_cannon_C"
+   ],
+   "corpse_large": [
+    "corpse_large_A",
+    "corpse_large_B",
+    "corpse_large_C",
+    "corpse_large_D"
+   ],
+   "cell_white": [
+    "cell_white_D"
+   ],
+   "swine_drummer": [
+    "swine_drummer_A",
+    "swine_drummer_B",
+    "swine_drummer_C"
+   ],
+   "templar_ranged": [
+    "templar_ranged_D"
+   ],
+   "necromancer": [
+    "necromancer_A",
+    "necromancer_B",
+    "necromancer_C"
+   ],
+   "sycophant": [
+    "sycophant_A",
+    "sycophant_B",
+    "sycophant_C"
+   ],
+   "brigand_sapper": [
+    "brigand_sapper_D"
+   ],
+   "errant_flesh_dog": [
+    "errant_flesh_dog_D"
+   ],
+   "ancestor_flawed": [
+    "ancestor_flawed_D"
+   ],
+   "prophet": [
+    "prophet_A",
+    "prophet_B",
+    "prophet_C"
+   ],
+   "snail_urchin": [
+    "snail_urchin_A",
+    "snail_urchin_B",
+    "snail_urchin_C"
+   ],
+   "unclean_giant": [
+    "unclean_giant_A",
+    "unclean_giant_B",
+    "unclean_giant_C"
+   ],
+   "ancestor_heart": [
+    "ancestor_heart_D"
+   ],
+   "templar_melee_mb": [
+    "templar_melee_mb_D"
+   ],
+   "nest": [
+    "nest_A",
+    "nest_B",
+    "nest_C"
+   ],
+   "gargoyle": [
+    "gargoyle_A",
+    "gargoyle_B",
+    "gargoyle_C"
+   ],
+   "formless_guard": [
+    "formless_guard_A",
+    "formless_guard_B",
+    "formless_guard_C"
+   ],
+   "totem_attack": [
+    "totem_attack_D"
+   ],
+   "spider_spitter": [
+    "spider_spitter_A",
+    "spider_spitter_B",
+    "spider_spitter_C"
+   ],
+   "drowned_anchor": [
+    "drowned_anchor_A",
+    "drowned_anchor_B",
+    "drowned_anchor_C"
+   ],
+   "seedling_grey": [
+    "seedling_grey_D"
+   ],
+   "com_cattail": [
+    "com_cattail_D"
+   ],
+   "seed_yellow": [
+    "seed_yellow_D"
+   ],
+   "seedling_purple": [
+    "seedling_purple_D"
+   ],
+   "miller": [
+    "miller_A",
+    "miller_B",
+    "miller_C"
+   ],
+   "spire": [
+    "spire_D"
+   ],
+   "com_bulrush": [
+    "com_bulrush_D"
+   ],
+   "galaxy": [
+    "galaxy_D"
+   ],
+   "seedling_red": [
+    "seedling_red_D"
+   ],
+   "seedling_black": [
+    "seedling_black_D"
+   ],
+   "seed_black": [
+    "seed_black_D"
+   ],
+   "seed_red": [
+    "seed_red_D"
+   ],
+   "corpse_crystal": [
+    "corpse_crystal_A",
+    "corpse_crystal_B",
+    "corpse_crystal_C",
+    "corpse_crystal_D"
+   ],
+   "foreman": [
+    "foreman_A",
+    "foreman_B",
+    "foreman_C"
+   ],
+   "seedling_yellow": [
+    "seedling_yellow_D"
+   ],
+   "revenant": [
+    "revenant_A",
+    "revenant_B",
+    "revenant_C"
+   ],
+   "seed_grey": [
+    "seed_grey_D"
+   ],
+   "thing": [
+    "thing_A",
+    "thing_B",
+    "thing_C"
+   ],
+   "farmer": [
+    "farmer_A",
+    "farmer_B",
+    "farmer_C"
+   ],
+   "seed_purple": [
+    "seed_purple_D"
+   ],
+   "sprout": [
+    "sprout_D"
+   ],
+   "gatekeeper": [
+    "gatekeeper_A",
+    "gatekeeper_B",
+    "gatekeeper_C"
+   ],
+   "cocoon": [
+    "cocoon_A",
+    "cocoon_B",
+    "cocoon_C"
+   ],
+   "scarecrow": [
+    "scarecrow_A",
+    "scarecrow_B",
+    "scarecrow_C"
+   ],
+   "plowhorse": [
+    "plowhorse_A",
+    "plowhorse_B",
+    "plowhorse_C"
+   ],
+   "com_crocodile": [
+    "com_crocodile_D"
+   ],
+   "snake_big_adder": [
+    "snake_big_adder_A",
+    "snake_big_adder_B",
+    "snake_big_adder_C"
+   ],
+   "snake_cobra": [
+    "snake_cobra_A",
+    "snake_cobra_B",
+    "snake_cobra_C"
+   ],
+   "snake_rattler": [
+    "snake_rattler_A",
+    "snake_rattler_B",
+    "snake_rattler_C"
+   ],
+   "viscount": [
+    "viscount_A",
+    "viscount_B",
+    "viscount_C"
+   ],
+   "courtesan": [
+    "courtesan_A",
+    "courtesan_B",
+    "courtesan_C"
+   ],
+   "crocodile": [
+    "crocodile_A",
+    "crocodile_B",
+    "crocodile_C"
+   ],
+   "body_average": [
+    "body_average_A",
+    "body_average_B",
+    "body_average_C"
+   ],
+   "chevalier": [
+    "chevalier_A",
+    "chevalier_B",
+    "chevalier_C"
+   ],
+   "baron": [
+    "baron_A",
+    "baron_B"
+   ],
+   "castellan": [
+    "castellan_A",
+    "castellan_B",
+    "castellan_C"
+   ],
+   "statue_head": [
+    "statue_head_A",
+    "statue_head_B",
+    "statue_head_C"
+   ],
+   "body_bloated": [
+    "body_bloated_A",
+    "body_bloated_B",
+    "body_bloated_C"
+   ],
+   "cattail": [
+    "cattail_A",
+    "cattail_B",
+    "cattail_C"
+   ],
+   "body_emaciated": [
+    "body_emaciated_A",
+    "body_emaciated_B",
+    "body_emaciated_C"
+   ],
+   "fanatic": [
+    "fanatic_A",
+    "fanatic_B",
+    "fanatic_C"
+   ],
+   "pyre_full": [
+    "pyre_full_A",
+    "pyre_full_B",
+    "pyre_full_C"
+   ],
+   "bulrush": [
+    "bulrush_A",
+    "bulrush_B",
+    "bulrush_C"
+   ],
+   "countess": [
+    "countess_D",
+    "countess_E",
+    "countess_F"
+   ],
+   "esquire": [
+    "esquire_A",
+    "esquire_B",
+    "esquire_C"
+   ],
+   "curtain": [
+    "curtain_A",
+    "curtain_B",
+    "curtain_C",
+    "curtain_E",
+    "curtain_F",
+    "curtain_G",
+    "curtain_H",
+    "curtain_I",
+    "curtain_J"
+   ],
+   "pyre_empty": [
+    "pyre_empty_A",
+    "pyre_empty_B",
+    "pyre_empty_C"
+   ]
+  },
+  "monster_skills_by_family": {
+   "fishman_shaman": 4,
+   "templar_ranged_mb": 4,
+   "brigand_fuseman": 2,
+   "siren": 4,
+   "crone": 3,
+   "cultist_harpy": 3,
+   "spider_webber": 2,
+   "formless_ranged": 1,
+   "carrion_eater_big": 2,
+   "fishman_crabby": 2,
+   "brigand_hunter": 2,
+   "shambler": 3,
+   "formless_weak": 1,
+   "swine_prince": 4,
+   "collector": 4,
+   "cultist_shrouded": 2,
+   "cell_battle": 1,
+   "shuffler": 3,
+   "brigand_raider": 4,
+   "carrion_eater": 1,
+   "skeleton_common": 2,
+   "cultist_witch": 3,
+   "drowned_captain": 4,
+   "skeleton_captain": 2,
+   "bloated_corpse": 2,
+   "hag": 4,
+   "swinetaur": 4,
+   "ectoplasm_large": 3,
+   "errant_flesh_bat": 3,
+   "swine_piglet": 4,
+   "cultist_warlord": 2,
+   "cyst": 4,
+   "totem_guard": 4,
+   "maggot": 1,
+   "swine_reaver": 2,
+   "octotank": 2,
+   "swine_slasher": 1,
+   "rabid_dog": 1,
+   "jellyfish": 2,
+   "fishman_harpoon": 2,
+   "brigand_barrel": 1,
+   "formless_melee": 1,
+   "steward": 7,
+   "collector_battle": 1,
+   "ancestor_big": 4,
+   "virago_hateful": 3,
+   "statue_hand": 1,
+   "brigand_fusilier": 2,
+   "cultist_orgiastic": 2,
+   "ancestor_perfect": 2,
+   "ghoul": 3,
+   "brigand_cutthroat": 4,
+   "swine_wretch": 1,
+   "skeleton_spear": 2,
+   "skeleton_bearer": 3,
+   "shambler_tentacle": 1,
+   "tick_zombie": 2,
+   "ectoplasm": 3,
+   "brigand_blood": 3,
+   "cultist_brawler": 2,
+   "skeleton_defender": 4,
+   "skeleton_militia": 2,
+   "skeleton_arbalist": 2,
+   "ancestor_pod": 2,
+   "statue_shield": 2,
+   "skeleton_courtier": 2,
+   "madman": 2,
+   "swine_skiver": 3,
+   "collector_protect": 2,
+   "fungal_bloat": 3,
+   "drowned_pirate": 2,
+   "ancestor_small": 5,
+   "collector_shaman": 3,
+   "templar_melee": 3,
+   "crow": 5,
+   "fungal_artillery": 3,
+   "brigand_cannon": 3,
+   "cell_white": 3,
+   "swine_drummer": 2,
+   "templar_ranged": 3,
+   "necromancer": 3,
+   "sycophant": 5,
+   "brigand_sapper": 5,
+   "errant_flesh_dog": 3,
+   "ancestor_flawed": 2,
+   "prophet": 4,
+   "snail_urchin": 1,
+   "unclean_giant": 3,
+   "ancestor_heart": 4,
+   "templar_melee_mb": 4,
+   "gargoyle": 2,
+   "formless_guard": 1,
+   "totem_attack": 2,
+   "spider_spitter": 2,
+   "drowned_anchor": 1,
+   "seed_yellow": 1,
+   "miller": 7,
+   "spire": 14,
+   "galaxy": 2,
+   "seed_black": 1,
+   "seed_red": 1,
+   "corpse_crystal": 2,
+   "foreman": 3,
+   "revenant": 2,
+   "thing": 7,
+   "farmer": 4,
+   "seed_purple": 1,
+   "gatekeeper": 1,
+   "cocoon": 2,
+   "scarecrow": 4,
+   "plowhorse": 4,
+   "com_crocodile": 6,
+   "snake_big_adder": 3,
+   "snake_cobra": 2,
+   "snake_rattler": 4,
+   "viscount": 7,
+   "courtesan": 8,
+   "crocodile": 6,
+   "chevalier": 2,
+   "baron": 7,
+   "castellan": 2,
+   "statue_head": 2,
+   "fanatic": 6,
+   "countess": 11,
+   "esquire": 7,
+   "curtain": 3
+  },
+  "regions": {
+   "warrens": {
+    "mash_files": 26,
+    "top_monsters": [
+     [
+      "swine_wretch",
+      157
+     ],
+     [
+      "swine_reaver",
+      143
+     ],
+     [
+      "carrion_eater",
+      140
+     ],
+     [
+      "cultist_brawler",
+      89
+     ],
+     [
+      "swine_drummer",
+      85
+     ],
+     [
+      "tick_zombie",
+      75
+     ],
+     [
+      "sycophant",
+      72
+     ],
+     [
+      "swine_slasher",
+      56
+     ],
+     [
+      "cultist_witch",
+      55
+     ],
+     [
+      "maggot",
+      40
+     ]
+    ]
+   },
+   "weald": {
+    "mash_files": 26,
+    "top_monsters": [
+     [
+      "rabid_dog",
+      136
+     ],
+     [
+      "fungal_bloat",
+      95
+     ],
+     [
+      "tick_zombie",
+      75
+     ],
+     [
+      "ectoplasm",
+      73
+     ],
+     [
+      "sycophant",
+      72
+     ],
+     [
+      "maggot",
+      70
+     ],
+     [
+      "fungal_artillery",
+      69
+     ],
+     [
+      "cultist_witch",
+      62
+     ],
+     [
+      "crone",
+      46
+     ],
+     [
+      "unclean_giant",
+      43
+     ]
+    ]
+   },
+   "cove": {
+    "mash_files": 26,
+    "top_monsters": [
+     [
+      "fishman_harpoon",
+      210
+     ],
+     [
+      "fishman_shaman",
+      89
+     ],
+     [
+      "tick_zombie",
+      75
+     ],
+     [
+      "sycophant",
+      72
+     ],
+     [
+      "jellyfish",
+      55
+     ],
+     [
+      "cultist_brawler",
+      55
+     ],
+     [
+      "octotank",
+      47
+     ],
+     [
+      "snail_urchin",
+      44
+     ],
+     [
+      "rabid_dog",
+      42
+     ],
+     [
+      "bloated_corpse",
+      40
+     ]
+    ]
+   },
+   "crypts": {
+    "mash_files": 26,
+    "top_monsters": [
+     [
+      "skeleton_arbalist",
+      125
+     ],
+     [
+      "skeleton_militia",
+      121
+     ],
+     [
+      "skeleton_courtier",
+      101
+     ],
+     [
+      "skeleton_common",
+      96
+     ],
+     [
+      "skeleton_defender",
+      77
+     ],
+     [
+      "cultist_brawler",
+      77
+     ],
+     [
+      "tick_zombie",
+      75
+     ],
+     [
+      "sycophant",
+      72
+     ],
+     [
+      "maggot",
+      64
+     ],
+     [
+      "cultist_witch",
+      55
+     ]
+    ]
+   },
+   "farm": {
+    "mash_files": 1,
+    "top_monsters": [
+     [
+      "farmer",
+      10
+     ],
+     [
+      "plowhorse",
+      2
+     ],
+     [
+      "miller",
+      1
+     ]
+    ]
+   },
+   "courtyard": {
+    "mash_files": 10,
+    "top_monsters": [
+     [
+      "steward",
+      253
+     ],
+     [
+      "sycophant",
+      224
+     ],
+     [
+      "tick_zombie",
+      205
+     ],
+     [
+      "courtesan",
+      185
+     ],
+     [
+      "chevalier",
+      131
+     ],
+     [
+      "carrion_eater",
+      123
+     ],
+     [
+      "esquire",
+      120
+     ],
+     [
+      "maggot",
+      64
+     ],
+     [
+      "ghoul",
+      46
+     ],
+     [
+      "carrion_eater_big",
+      43
+     ]
+    ]
+   },
+   "darkestdungeon": {
+    "mash_files": 1,
+    "top_monsters": [
+     [
+      "cultist_shrouded",
+      32
+     ],
+     [
+      "errant_flesh_dog",
+      17
+     ],
+     [
+      "cultist_orgiastic",
+      15
+     ],
+     [
+      "errant_flesh_bat",
+      14
+     ],
+     [
+      "cultist_harpy",
+      9
+     ],
+     [
+      "totem_attack",
+      9
+     ],
+     [
+      "cultist_warlord",
+      8
+     ],
+     [
+      "cell_battle",
+      6
+     ],
+     [
+      "totem_guard",
+      5
+     ],
+     [
+      "templar_melee_mb",
+      2
+     ]
+    ]
+   },
+   "town": {
+    "mash_files": 6,
+    "top_monsters": [
+     [
+      "skeleton_arbalist",
+      117
+     ],
+     [
+      "skeleton_militia",
+      114
+     ],
+     [
+      "skeleton_courtier",
+      99
+     ],
+     [
+      "skeleton_common",
+      82
+     ],
+     [
+      "cultist_brawler",
+      74
+     ],
+     [
+      "skeleton_defender",
+      66
+     ],
+     [
+      "maggot",
+      64
+     ],
+     [
+      "cultist_witch",
+      52
+     ],
+     [
+      "gargoyle",
+      42
+     ],
+     [
+      "spider_webber",
+      36
+     ]
+    ]
+   },
+   "_shared": {
+    "mash_files": 4,
+    "top_monsters": [
+     [
+      "shambler",
+      3
+     ],
+     [
+      "collector",
+      3
+     ]
+    ]
+   }
+  },
+  "dungeon_dirs": [
+   "_shared",
+   "courtyard",
+   "cove",
+   "crypts",
+   "darkestdungeon",
+   "farm",
+   "town",
+   "warrens",
+   "weald"
+  ],
+  "trinket_sets": [
+   "cc_abom",
+   "cc_anti",
+   "cc_arb",
+   "cc_bh",
+   "cc_cru",
+   "cc_flag",
+   "cc_gr",
+   "cc_hel",
+   "cc_high",
+   "cc_hm",
+   "cc_jest",
+   "cc_lep",
+   "cc_maa",
+   "cc_msk",
+   "cc_occ",
+   "cc_pd",
+   "cc_vest",
+   "duelist_set1",
+   "rw_set1",
+   "sb_set1"
+  ],
+  "inventory_items": [
+   [
+    "estate",
+    "snake_scale"
+   ],
+   [
+    "estate",
+    "the_blood"
+   ],
+   [
+    "estate",
+    "the_cure"
+   ],
+   [
+    "estate_currency",
+    "crimson_court_invitation_A"
+   ],
+   [
+    "estate_currency",
+    "crimson_court_invitation_B"
+   ],
+   [
+    "estate_currency",
+    "crimson_court_invitation_C"
+   ],
+   [
+    "gem",
+    "ancient_idol"
+   ],
+   [
+    "gem",
+    "antiqrelic"
+   ],
+   [
+    "gem",
+    "antiqrelicsmall"
+   ],
+   [
+    "gem",
+    "citrine"
+   ],
+   [
+    "gem",
+    "emerald"
+   ],
+   [
+    "gem",
+    "jade"
+   ],
+   [
+    "gem",
+    "onyx"
+   ],
+   [
+    "gem",
+    "pewrelic"
+   ],
+   [
+    "gem",
+    "ruby"
+   ],
+   [
+    "gem",
+    "sapphire"
+   ],
+   [
+    "gem",
+    "trapezohedron"
+   ],
+   [
+    "gold",
+    ""
+   ],
+   [
+    "heirloom",
+    "blueprint"
+   ],
+   [
+    "heirloom",
+    "bust"
+   ],
+   [
+    "heirloom",
+    "crest"
+   ],
+   [
+    "heirloom",
+    "deed"
+   ],
+   [
+    "heirloom",
+    "memory"
+   ],
+   [
+    "heirloom",
+    "portrait"
+   ],
+   [
+    "heirloom",
+    "urn"
+   ],
+   [
+    "provision",
+    ""
+   ],
+   [
+    "quest_item",
+    "ancestors_crate"
+   ],
+   [
+    "quest_item",
+    "antivenom"
+   ],
+   [
+    "quest_item",
+    "beacon_light"
+   ],
+   [
+    "quest_item",
+    "eldritch_lantern"
+   ],
+   [
+    "quest_item",
+    "grain_sack"
+   ],
+   [
+    "quest_item",
+    "holy_relic"
+   ],
+   [
+    "quest_item",
+    "holy_water"
+   ],
+   [
+    "quest_item",
+    "key1"
+   ],
+   [
+    "quest_item",
+    "key2"
+   ],
+   [
+    "quest_item",
+    "key3"
+   ],
+   [
+    "quest_item",
+    "key4"
+   ],
+   [
+    "quest_item",
+    "medicines"
+   ],
+   [
+    "quest_item",
+    "pickaxe"
+   ],
+   [
+    "quest_item",
+    "torch_quest"
+   ],
+   [
+    "shard",
+    ""
+   ],
+   [
+    "supply",
+    "antivenom"
+   ],
+   [
+    "supply",
+    "bandage"
+   ],
+   [
+    "supply",
+    "dog_treats"
+   ],
+   [
+    "supply",
+    "firewood"
+   ],
+   [
+    "supply",
+    "holy_water"
+   ],
+   [
+    "supply",
+    "laudanum"
+   ],
+   [
+    "supply",
+    "medicinal_herbs"
+   ],
+   [
+    "supply",
+    "shovel"
+   ],
+   [
+    "supply",
+    "skeleton_key"
+   ],
+   [
+    "supply",
+    "spice"
+   ],
+   [
+    "supply",
+    "torch"
+   ]
+  ],
+  "trinkets": {
+   "count": 590,
+   "rarities": [
+    [
+     "kickstarter",
+     294
+    ],
+    [
+     "uncommon",
+     47
+    ],
+    [
+     "common",
+     47
+    ],
+    [
+     "crimson_court",
+     38
+    ],
+    [
+     "very_rare",
+     35
+    ],
+    [
+     "rare",
+     35
+    ],
+    [
+     "comet",
+     28
+    ],
+    [
+     "very_common",
+     16
+    ],
+    [
+     "trophy",
+     12
+    ],
+    [
+     "ancestral",
+     9
+    ],
+    [
+     "shieldbreaker",
+     7
+    ],
+    [
+     "ancestral_shambler",
+     5
+    ],
+    [
+     "thing",
+     4
+    ],
+    [
+     "crow",
+     4
+    ],
+    [
+     "madman",
+     3
+    ],
+    [
+     "collector",
+     3
+    ],
+    [
+     "mildred",
+     1
+    ],
+    [
+     "darkest_dungeon",
+     1
+    ],
+    [
+     "courtier",
+     1
+    ]
+   ],
+   "files": [
+    "trinkets/base.entries.trinkets.json",
+    "trinkets/com.entries.trinkets.json",
+    "trinkets/crimson_court.entries.trinkets.json",
+    "trinkets/flagellant.entries.trinkets.json",
+    "trinkets/musketeer.entries.trinkets.json",
+    "trinkets/shieldbreaker.entries.trinkets.json",
+    "trinkets/special_com.entries.trinkets.json"
+   ],
+   "class_locked": 157
+  },
+  "quirks": {
+   "positive": 91,
+   "negative": 93,
+   "disease": 29,
+   "ids": [
+    "ablutomania",
+    "accurate",
+    "alcoholism",
+    "alien_calm",
+    "alien_eye",
+    "alien_force",
+    "alien_healing",
+    "alien_isolation",
+    "alien_precision",
+    "alien_purity",
+    "alien_solidity",
+    "alien_speed",
+    "alien_stability",
+    "anemic",
+    "antsy",
+    "armor_haggler",
+    "ascetic",
+    "ashen",
+    "automatonophobia",
+    "back_tracker",
+    "bad_gambler",
+    "bad_healer",
+    "bad_humours",
+    "bloodthirsty",
+    "bulimic",
+    "calm",
+    "claustrophobia",
+    "clotter",
+    "clumsy",
+    "clutch_hitter",
+    "compulsive",
+    "corvids_appetite",
+    "corvids_blindness",
+    "corvids_curiosity",
+    "corvids_eye",
+    "corvids_grace",
+    "corvids_resilience",
+    "cove_adventurer",
+    "cove_explorer",
+    "cove_phobe",
+    "cove_scrounger",
+    "cove_tactician",
+    "creeping_cough",
+    "curious",
+    "dacnomania",
+    "daredevil",
+    "dark_temptation",
+    "demonomania",
+    "deviant_tastes",
+    "dipsomania",
+    "disease_vampire_blood_lust",
+    "disease_vampire_crave",
+    "disease_vampire_passive",
+    "disease_vampire_wasting",
+    "diurnal",
+    "dud_hitter",
+    "eagle_eye",
+    "early_riser",
+    "egomania",
+    "enlightened",
+    "ennui",
+    "evasive",
+    "fading",
+    "fairweather_fighter",
+    "faithless",
+    "fast_healer",
+    "fated",
+    "fear_of_beast",
+    "fear_of_eldritch",
+    "fear_of_man",
+    "fear_of_unholy",
+    "flagellant",
+    "flawed_release",
+    "fragile",
+    "gambler",
+    "germophobe",
+    "gift_of_the_healer",
+    "gifted",
+    "god_fearing",
+    "gothic",
+    "grey_rot",
+    "guilty_conscience",
+    "hagiomania",
+    "hard_noggin",
+    "hard_skinned",
+    "hatred_of_beast",
+    "hatred_of_eldritch",
+    "hatred_of_man",
+    "hatred_of_unholy",
+    "hemophilia",
+    "hieromania",
+    "hippocratic",
+    "hot_to_trot",
+    "husk_slayer",
+    "hylomania",
+    "hysterical_blindness",
+    "imposter_syndrome",
+    "improved_balance",
+    "inaccurate",
+    "infirm",
+    "irrepressible",
+    "kleptomaniac",
+    "known_cheat",
+    "last_gasp",
+    "lazy_eye",
+    "lethargy",
+    "love_interest",
+    "luminous",
+    "lurker",
+    "lygophobia",
+    "meditator",
+    "mercurial",
+    "musical",
+    "natural",
+    "natural_eye",
+    "natural_swing",
+    "necromania",
+    "nervous",
+    "nervous_bleeder",
+    "night_blindness",
+    "night_owl",
+    "nocturnal",
+    "nymphomania",
+    "off_guard",
+    "on_guard",
+    "paranormania",
+    "perfectionist",
+    "phengophobia",
+    "photomania",
+    "plutomania",
+    "precision_striker",
+    "quick_reflexes",
+    "quickdraw",
+    "rabies",
+    "resilient",
+    "resolution",
+    "risktaker",
+    "robust",
+    "ruins_adventurer",
+    "ruins_explorer",
+    "ruins_phobe",
+    "ruins_scrounger",
+    "ruins_tactician",
+    "ruminator",
+    "satanophobia",
+    "scattering",
+    "scientific",
+    "scurvy",
+    "scythemaster",
+    "second_wind",
+    "sensitive_to_light",
+    "shard_hungry",
+    "shocker",
+    "sickly",
+    "sitiomania",
+    "skilled_gambler",
+    "sky_taint",
+    "slayer_of_beast",
+    "slayer_of_eldritch",
+    "slayer_of_man",
+    "slayer_of_unholy",
+    "slow_reflexes",
+    "slowdraw",
+    "slugger",
+    "soft",
+    "spiritual",
+    "spotted_fever",
+    "steady",
+    "stomach_cramp",
+    "stout",
+    "stress_eater",
+    "stress_faster",
+    "suicidal",
+    "syphilis",
+    "tapeworm",
+    "tetanus",
+    "thanatophobia",
+    "the_ague",
+    "the_black_plague",
+    "the_fits",
+    "the_red_plague",
+    "the_runs",
+    "the_worries",
+    "the_yips",
+    "thick_blooded",
+    "thin_blooded",
+    "tone_deaf",
+    "torn_rotator_cuff",
+    "tough",
+    "tuckered_out",
+    "twilight_dreamer",
+    "unerring",
+    "unquiet_mind",
+    "unyielding",
+    "vampiric_spirits",
+    "vertigo",
+    "warren_adventurer",
+    "warren_explorer",
+    "warren_phobe",
+    "warren_scrounger",
+    "warren_tactician",
+    "warrior_of_light",
+    "wasting_sickness",
+    "weak_grip",
+    "weald_adventurer",
+    "weald_explorer",
+    "weald_phobe",
+    "weald_scrounger",
+    "weald_tactician",
+    "weapons_haggler",
+    "winded",
+    "witness",
+    "zoophobia"
+   ]
+  },
+  "town": {
+   "events": 70,
+   "event_files": [
+    "campaign/town_events/arena.town_events.events.json",
+    "campaign/town_events/base.town_events.events.json",
+    "campaign/town_events/com.town_events.events.json",
+    "campaign/town_events/crimson_court.town_events.events.json",
+    "campaign/town_events/districts.town_events.events.json",
+    "campaign/town_events/flagellant.town_events.events.json",
+    "campaign/town_events/mode.town_events.events.json",
+    "campaign/town_events/shieldbreaker.town_events.events.json",
+    "modes/radiant/campaign/town_events/mode.town_events.events.json"
+   ],
+   "event_ids": [
+    "arena_first",
+    "arena_win",
+    "bonus_recruit_antiquarian",
+    "bonus_recruit_bounty_hunter",
+    "bonus_recruit_crusader",
+    "bonus_recruit_flagellant",
+    "bonus_recruit_hellion",
+    "bonus_recruit_leper",
+    "bonus_recruit_occultist",
+    "bonus_recruit_shieldbreaker",
+    "bonus_recruit_vestal",
+    "bright_light",
+    "cc_districts_unlock",
+    "countess_dead",
+    "crystalline_focii",
+    "dead_recruit",
+    "embark_party_buff_affliction_chance",
+    "embark_party_buff_cove_buff",
+    "embark_party_buff_crypts_buff",
+    "embark_party_buff_virtue_chance",
+    "embark_party_buff_warrens_buff",
+    "embark_party_buff_weald_buff",
+    "fanatic_intro_0",
+    "fanatic_intro_1",
+    "fanatic_intro_2",
+    "first_flagellant",
+    "first_shieldbreaker",
+    "free_abbey",
+    "free_all_activities",
+    "free_disease",
+    "free_sanitarium",
+    "free_tavern",
+    "idle_resolve_level_abomination",
+    "idle_resolve_level_arbalest",
+    "idle_resolve_level_grave_robber",
+    "idle_resolve_level_highwayman",
+    "idle_resolve_level_houndmaster",
+    "idle_resolve_level_jester",
+    "idle_resolve_level_man_at_arms",
+    "idle_resolve_level_plague_doctor",
+    "idle_stress_heal_buff",
+    "in_activity_buff_stress_heal_buff",
+    "in_activity_buff_stress_heal_debuff",
+    "infestation_intro",
+    "infestation_repeat",
+    "lock_bar_discount_tavern",
+    "lock_brothel_discount_tavern",
+    "lock_flagellation_discount_abbey",
+    "lock_gambling_discount_tavern",
+    "lock_meditation_discount_abbey",
+    "lock_prayer_discount_abbey",
+    "nomad_wagon_trinket_discount",
+    "plot_quest_crow_trinket",
+    "plot_quest_town_invasion_0",
+    "provision_reduced_amounts",
+    "provision_supply_discount",
+    "provision_supply_free",
+    "remove_quest_hero_level_restriction",
+    "remove_vampire",
+    "return_from_CCQ1",
+    "shard_harvest",
+    "shard_hungry",
+    "stage_coach_bonus_recruits",
+    "the_lights",
+    "they_made_a_tonic",
+    "trinket_retention_add_from_storage",
+    "upgrade_tag_free_armour",
+    "upgrade_tag_free_building_upgrade",
+    "upgrade_tag_free_weapon"
+   ],
+   "buildings": [
+    "abbey.building.json",
+    "blacksmith.building.json",
+    "camping_trainer.building.json",
+    "circus.building.json",
+    "com.nomad_wagon.building.json",
+    "com.stage_coach.building.json",
+    "graveyard.building.json",
+    "guild.building.json",
+    "nomad_wagon.building.json",
+    "sanitarium.building.json",
+    "stage_coach.building.json",
+    "statue.building.json",
+    "tavern.building.json"
+   ],
+   "quest_types": [
+    "activate",
+    "cleanse",
+    "encounter_miller",
+    "explore",
+    "farm_bloodcrate",
+    "gather",
+    "inventory_activate",
+    "kill_boss",
+    "kill_miller",
+    "kill_sleeper",
+    "kill_statue",
+    "wave"
+   ],
+   "plot_quests": 44
+  }
+ },
+ "OM_sfm_video": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 34
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_lle_ui": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_ws_3397540211": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [
+   "weald"
+  ],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_ws_3642705386": {
+  "heroes": {},
+  "monster_families": {
+   "brigand_fusilier": [
+    "brigand_fusilier_A",
+    "brigand_fusilier_B",
+    "brigand_fusilier_C"
+   ],
+   "brigand_cutthroat": [
+    "brigand_cutthroat_A",
+    "brigand_cutthroat_B",
+    "brigand_cutthroat_C"
+   ],
+   "brigand_blood": [
+    "brigand_blood_A",
+    "brigand_blood_B",
+    "brigand_blood_C"
+   ]
+  },
+  "monster_skills_by_family": {
+   "brigand_fusilier": 2,
+   "brigand_cutthroat": 4,
+   "brigand_blood": 3
+  },
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_ws_3855418753": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_dlc_seidoreiseijyo": {
+  "heroes": {
+   "seidoreiseijyo": {
+    "skills": [
+     "blessedbody",
+     "kickback",
+     "kickfront",
+     "orgasm",
+     "spreadmilk",
+     "squirting",
+     "whipped"
+    ],
+    "modes": []
+   }
+  },
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 2,
+   "event_files": [
+    "campaign/town_events/seidoreiseijyo.town_events.events.json"
+   ],
+   "event_ids": [
+    "bonus_recruit_seidoreiseijyo",
+    "first_seidoreiseijyo"
+   ],
+   "buildings": [
+    "stage_coach.building.json"
+   ],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {
+   "stage_coach.building.json": {
+    "changed": 1,
+    "added": 0,
+    "removed": 0
+   }
+  },
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_dlc_fires_edge": {
+  "heroes": {
+   "duelist": {
+    "skills": [
+     "anticipation",
+     "coup_de_grace",
+     "disengage",
+     "feint",
+     "fleche",
+     "the_boot",
+     "touche"
+    ],
+    "modes": [
+     "stance_aggressive",
+     "stance_defensive"
+    ]
+   },
+   "runaway": {
+    "skills": [
+     "backdraft",
+     "controlled_burn",
+     "firefly",
+     "hearthlight",
+     "ransack",
+     "run_and_hide",
+     "searing_strike"
+    ],
+    "modes": []
+   }
+  },
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 25,
+   "rarities": [
+    [
+     "uncommon",
+     7
+    ],
+    [
+     "rare",
+     6
+    ],
+    [
+     "very_rare",
+     6
+    ],
+    [
+     "common",
+     4
+    ],
+    [
+     "runaway",
+     2
+    ]
+   ],
+   "files": [
+    "trinkets/duelist.entries.trinkets.json",
+    "trinkets/rd.entries.trinkets.json",
+    "trinkets/runaway.entries.trinkets.json"
+   ],
+   "class_locked": 10
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 9,
+   "event_files": [
+    "campaign/town_events/duelist.town_events.events.json",
+    "campaign/town_events/rd.recruit.town_events.events.json",
+    "campaign/town_events/rd.town_events.events.json",
+    "campaign/town_events/runaway.town_events.events.json"
+   ],
+   "event_ids": [
+    "a_bargain_for_twice_the_price",
+    "ashes_to_ashes",
+    "idle_resolve_level_duelist",
+    "outdoor_enthusiasts",
+    "tangible_legacy",
+    "the_fires_edge",
+    "twinkle_in_her_eye",
+    "wellness_program"
+   ],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_hero_skin_viewer": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_br_fasterscouting": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_br_fasterwalking": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ },
+ "OM_br_hexer": {
+  "heroes": {
+   "hexer": {
+    "skills": [
+     "hexer_eroded_mind",
+     "hexer_excruciating_pain",
+     "hexer_ichor_incantation",
+     "hexer_malform",
+     "hexer_malicious",
+     "hexer_melt",
+     "hexer_putrefied_flesh"
+    ],
+    "modes": [
+     "hex0",
+     "hexer_base",
+     "hexer_bliss",
+     "hexer_flesh_1",
+     "hexer_flesh_2",
+     "hexer_ichor_1",
+     "hexer_ichor_2",
+     "hexer_ichor_3",
+     "hexer_mal_1",
+     "hexer_mal_2",
+     "hexer_malfo_1",
+     "hexer_malfo_2",
+     "hexer_melt_1",
+     "hexer_melt_2",
+     "hexer_mind_1",
+     "hexer_mind_2",
+     "hexer_pain_1",
+     "hexer_pain_2",
+     "hexer_r1",
+     "hexer_r2",
+     "hexer_r3",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "monster_families": {
+   "hexer_clear": [
+    "hexer_clear_A"
+   ]
+  },
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [
+   "hexer_cc"
+  ],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 7,
+   "rarities": [
+    [
+     "uncommon",
+     2
+    ],
+    [
+     "crimson_court",
+     2
+    ],
+    [
+     "rare",
+     1
+    ],
+    [
+     "very_rare",
+     1
+    ],
+    [
+     "comet",
+     1
+    ]
+   ],
+   "files": [
+    "trinkets/hexer.entries.trinkets.json"
+   ],
+   "class_locked": 7
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 3,
+   "ids": [
+    "rictus",
+    "rictus_mortis",
+    "rictus_mortis_tended"
+   ]
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [
+   "hexer_cc"
+  ],
+  "new_inventory_items": []
+ },
+ "OM_br_philo": {
+  "heroes": {
+   "philomath": {
+    "skills": [
+     "absorbent_mind",
+     "breakdown",
+     "eldritch_safeguard",
+     "head_trauma",
+     "malevolent_pact",
+     "page_cutter",
+     "sunder"
+    ],
+    "modes": [
+     "philo_fakemode",
+     "philo_guide1",
+     "philo_guide2",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [
+   "cc_philomath"
+  ],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 7,
+   "rarities": [
+    [
+     "uncommon",
+     2
+    ],
+    [
+     "crimson_court",
+     2
+    ],
+    [
+     "rare",
+     1
+    ],
+    [
+     "very_rare",
+     1
+    ],
+    [
+     "comet",
+     1
+    ]
+   ],
+   "files": [
+    "trinkets/philo.entries.trinkets.json"
+   ],
+   "class_locked": 7
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [
+   "cc_philomath"
+  ],
+  "new_inventory_items": []
+ },
+ "OM_br_thrall": {
+  "heroes": {
+   "thrall": {
+    "skills": [
+     "gore",
+     "indomitable_will",
+     "maim",
+     "savagery",
+     "torment",
+     "trample",
+     "tremors"
+    ],
+    "modes": [
+     "thrall0",
+     "thrall_normal",
+     "thrall_punch",
+     "thrall_trinket_1",
+     "thrall_trinket_2",
+     "token_trinketjes"
+    ]
+   }
+  },
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [
+   "cc_thrall"
+  ],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 8,
+   "rarities": [
+    [
+     "uncommon",
+     2
+    ],
+    [
+     "crimson_court",
+     2
+    ],
+    [
+     "rare",
+     1
+    ],
+    [
+     "very_rare",
+     1
+    ],
+    [
+     "comet",
+     1
+    ],
+    [
+     "fight_pit",
+     1
+    ]
+   ],
+   "files": [
+    "trinkets/doot.entries.trinkets.json",
+    "trinkets/thrall.entries.trinkets.json"
+   ],
+   "class_locked": 8
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [
+   "cc_thrall"
+  ],
+  "new_inventory_items": []
+ },
+ "OM_br_veiled": {
+  "heroes": {
+   "veiled": {
+    "skills": [
+     "veil_dd_dmg",
+     "veil_dd_heal",
+     "veil_grave_grasp",
+     "veil_heal",
+     "veil_hex",
+     "veil_lifesteal",
+     "veil_unnamed_melee"
+    ],
+    "modes": [
+     "fourtyhp",
+     "fullhp",
+     "seventyhp",
+     "tenhp",
+     "token_trinketjes",
+     "veil0",
+     "veil_dd_dmg_1",
+     "veil_dd_dmg_2",
+     "veil_dd_heal_1",
+     "veil_dd_heal_2",
+     "veil_grave_1",
+     "veil_grave_2",
+     "veil_heal_1",
+     "veil_heal_2",
+     "veil_hex_1",
+     "veil_hex_21",
+     "veil_hex_22",
+     "veil_hex_23",
+     "veil_hex_24",
+     "veil_hex_25",
+     "veil_life_1",
+     "veil_life_2",
+     "veil_unnamed_1",
+     "veil_unnamed_2"
+    ]
+   }
+  },
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [
+   "cc_veiled",
+   "veiled_com_1",
+   "veiled_com_2"
+  ],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 7,
+   "rarities": [
+    [
+     "uncommon",
+     2
+    ],
+    [
+     "crimson_court",
+     2
+    ],
+    [
+     "rare",
+     1
+    ],
+    [
+     "very_rare",
+     1
+    ],
+    [
+     "comet",
+     1
+    ]
+   ],
+   "files": [
+    "trinkets/veiled.entries.trinkets.json"
+   ],
+   "class_locked": 7
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [
+   "cc_veiled",
+   "veiled_com_1",
+   "veiled_com_2"
+  ],
+  "new_inventory_items": []
+ },
+ "OM_br_visual_intensity": {
+  "heroes": {},
+  "monster_families": {},
+  "monster_skills_by_family": {},
+  "regions": {},
+  "dungeon_dirs": [],
+  "trinket_sets": [],
+  "inventory_items": [],
+  "trinkets": {
+   "count": 0,
+   "rarities": [],
+   "files": [],
+   "class_locked": 0
+  },
+  "quirks": {
+   "positive": 0,
+   "negative": 0,
+   "disease": 0,
+   "ids": []
+  },
+  "town": {
+   "events": 0,
+   "event_files": [],
+   "event_ids": [],
+   "buildings": [],
+   "quest_types": [],
+   "plot_quests": 0
+  },
+  "orphan_mash_refs": [],
+  "building_diff": {},
+  "new_trinket_sets": [],
+  "new_inventory_items": []
+ }
+}
