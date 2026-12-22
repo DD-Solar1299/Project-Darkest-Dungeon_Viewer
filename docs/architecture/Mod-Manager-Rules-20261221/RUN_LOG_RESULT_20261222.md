@@ -24,3 +24,8 @@
 
 ## 다음
 - 모드 목록 화면 캡처로 검은 성물 모드가 실제로 켜졌는지 확인 → 켜져 있었다면 "모드 폴더 바로 아래에 내용이 없음"(한 단계 깊은 설치) 같은 L 규칙 문제일 가능성.
+
+## 보충: 모드 목록 캡처 (사용자, 12-22 19:37 KST)
+켜진 순서: Merge Patch - Hotspots (0.1) → Lustiest Lair: Expanded (1.8) → The Sunward Isles (1.22) → Vermintide Mod → Farmstead Plus → Immersive Weald Backgrounds (3.2) → Courtyard Plus → Hallowed Harvester (1.0) → (캡처 아래 더 있을 수 있음, seidoreiseijyo는 로그로 켜짐 확인).
+- 검은 성물 모드는 목록에 없음 → 로그에 흔적이 없던 이유. 검사기 오류 아님.
+- 선워드·버민타이드·농장+·궁정+는 Workshop 판이고, 정적 검사는 노말 모드모음 사본(nm_*)으로 함 → 판 차이로 일부 불일치 가능(버민타이드 2건이 그 예).
